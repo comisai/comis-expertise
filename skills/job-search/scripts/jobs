@@ -1,0 +1,1261 @@
+#!/usr/bin/env python3
+"""Job search for the job-search skill.
+
+Keeps watched employers, postings, evaluations and the application pipeline
+in one SQLite file in the agent's state directory. Reads only public job
+data, through the workbench proxy like every other request: employers' own
+applicant-tracking boards (Greenhouse, Lever, Ashby, SmartRecruiters,
+Workable, BambooHR, Personio, Teamtailor, Breezy, Rippling), a few keyless
+remote-job feeds, and Hacker News's monthly hiring thread. It never signs in,
+never reads LinkedIn or Indeed, holds no credential and submits nothing.
+
+Output is compact TOON with a short help footer; --json prints JSON instead.
+A usage error prints message, code and usage and exits 2; any other error
+exits 1.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import sqlite3
+import sys
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+USER_AGENT = "comis-expertise-jobs/0.1 (+https://github.com/comisai/comis-expertise)"
+MAX_BYTES = 8_000_000
+LONG_FIELD = 500
+
+# The pipeline. A posting moves forward only; the last five are endings.
+STATES = ("saved", "evaluated", "applied", "responded", "assessment", "interview", "offer",
+          "accepted", "rejected", "withdrawn", "expired", "skipped")
+ENDINGS = ("accepted", "rejected", "withdrawn", "expired", "skipped")
+EVENTS = ("followup", "contact", "interview", "note")
+
+# Follow-up timing, in days: after applying, a first nudge after 7 and a
+# second 7 later, then the application is cold. After the employer replies,
+# answer within a day and check in every 3. Thank interviewers within a day.
+CADENCE = {"applied_first": 7, "applied_next": 7, "applied_max": 2,
+           "responded_first": 1, "responded_next": 3, "thanks": 1}
+
+# Weights for the four scored dimensions; location and the gates pass or fail.
+WEIGHTS = {"skills": 0.30, "experience": 0.25, "culture": 0.15, "career": 0.30}
+VERDICTS = ((75, "strong fit: apply and tailor everything"), (60, "good fit: apply and address the gaps"),
+            (45, "moderate fit: discuss with the owner first"), (30, "weak fit: skip unless there is a reason"),
+            (0, "poor fit: skip"))
+
+# Feeds ask to be polled a few times a day at most; one fetch an hour is
+# well inside that.
+FEED_INTERVAL = timedelta(hours=1)
+
+
+class Usage(Exception):
+    def __init__(self, message: str, usage: str = ""):
+        super().__init__(message)
+        self.usage = " ".join(usage.split())
+
+
+class Failure(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Usage(message, self.format_usage())
+
+
+# ── Output ───────────────────────────────────────────────────────────────
+
+NUMBER = re.compile(r"-?\d+(\.\d+)?([eE][+-]?\d+)?")
+CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+
+
+def scalar(value) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return str(value)
+    text = CONTROLS.sub("\ufffd", str(value))
+    if len(text) > LONG_FIELD:
+        text = f"{text[:LONG_FIELD]}… ({len(text)} characters; use --json)"
+    if (not text or text != text.strip() or text in ("true", "false", "null")
+            or NUMBER.fullmatch(text) or text.startswith("-")
+            or re.search(r'[,:"\\\[\]{}\n\r\t]', text)):
+        escaped = (text.replace("\\", "\\\\").replace('"', '\\"')
+                   .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
+        return f'"{escaped}"'
+    return text
+
+
+def toon(data: dict) -> str:
+    lines = []
+    for key, value in data.items():
+        if isinstance(value, list) and value and all(isinstance(row, dict) for row in value):
+            fields = list(value[0])
+            lines.append(f"{key}[{len(value)}]{{{','.join(fields)}}}:")
+            lines += ["  " + ",".join(scalar(row.get(field)) for field in fields) for row in value]
+        elif isinstance(value, list):
+            lines.append(f"{key}[{len(value)}]:" + (" " + ",".join(map(scalar, value)) if value else ""))
+        elif isinstance(value, dict):
+            lines.append(f"{key}:")
+            lines += [f"  {k}: {scalar(v)}" for k, v in value.items()]
+        else:
+            lines.append(f"{key}: {scalar(value)}")
+    return "\n".join(lines)
+
+
+def emit(args, data: dict, hints=()) -> None:
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False))
+        return
+    text = toon(data)
+    if hints:
+        text += f"\nhelp[{len(hints)}]:\n" + "\n".join(f"  {hint}" for hint in hints)
+    print(text)
+
+
+def count(n: int, noun: str, plural: str = "") -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {plural or noun + 's'}"
+
+
+# ── Network ──────────────────────────────────────────────────────────────
+
+def get(url: str, timeout: float = 30.0, headers: dict | None = None) -> tuple[int, str, str]:
+    """One GET through the workbench proxy: status, content type and body.
+
+    A refusal from the Gate carries a Comis-Refusal header; it becomes an
+    error that names the host, because retrying cannot change it.
+    """
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read(MAX_BYTES)
+            charset = response.headers.get_content_charset() or "utf-8"
+            return response.status, response.headers.get_content_type(), body.decode(charset, "replace")
+    except urllib.error.HTTPError as error:
+        refusal = error.headers.get("Comis-Refusal") if error.headers else None
+        if refusal:
+            host = urllib.parse.urlsplit(url).hostname
+            raise Failure("refused", f"The Gate refused the read of {host} ({refusal}). "
+                          "Ask the owner whether this agent may read that site.") from None
+        return error.code, "", ""
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        host = urllib.parse.urlsplit(url).hostname
+        raise Failure("unreachable", f"Could not reach {host}: {getattr(error, 'reason', error)}.") from None
+
+
+def get_json(url: str):
+    status, kind, text = get(url)
+    host = urllib.parse.urlsplit(url).hostname
+    if status == 404:
+        raise Failure("not_found", f"{host} has no board at that address. Check the employer's careers page.")
+    if status != 200:
+        raise Failure("upstream", f"{host} answered {status}.")
+    if "json" not in kind and not text.lstrip().startswith(("{", "[")):
+        raise Failure("not_found", f"{host} returned a web page, not job data; the board name is probably wrong.")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        raise Failure("upstream", f"{host} returned invalid JSON.") from None
+
+
+def get_xml(url: str) -> ET.Element:
+    status, _, text = get(url)
+    host = urllib.parse.urlsplit(url).hostname
+    if status != 200:
+        raise Failure("not_found" if status == 404 else "upstream", f"{host} answered {status}.")
+    try:
+        return ET.fromstring(text.encode("utf-8"))
+    except ET.ParseError:
+        raise Failure("upstream", f"{host} returned invalid XML.") from None
+
+
+# ── Text ─────────────────────────────────────────────────────────────────
+
+def plain(markup: str) -> str:
+    """Readable text from a posting's HTML: block tags become line breaks."""
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", markup or "")
+    text = re.sub(r"(?i)<\s*(br|/p|/div|/li|/h\d|/tr)\s*/?>", "\n", text)
+    text = re.sub(r"(?i)<\s*li\b[^>]*>", "\n- ", text)
+    text = html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
+    lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def slug(value: str, limit: int) -> str:
+    ascii_text = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")[:limit].strip("-")
+
+
+def job_key(company: str, title: str, location: str) -> str:
+    """The same posting gives the same key from any source, so a job seen on a
+    feed and on the employer's board is stored once. The hash keeps keys
+    distinct when a long or non-Latin title folds to the same short slug."""
+    norm = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s or "").casefold()).strip()
+    digest = hashlib.sha256(f"{norm(company)}|{norm(title)}|{norm(location)}".encode()).hexdigest()[:6]
+    return f"{slug(company, 24) or 'job'}-{slug(title, 40) or 'posting'}-{digest}"
+
+
+def read_document(path: str) -> str:
+    """Text from a .txt, .md, .docx or .pdf file, the way a parser sees it."""
+    file = Path(path)
+    try:
+        if file.suffix.lower() == ".docx":
+            with zipfile.ZipFile(file) as archive:
+                document = archive.read("word/document.xml").decode("utf-8", "replace")
+            document = re.sub(r"</w:p>", "\n", document)
+            document = re.sub(r"<w:tab/>", "\t", document)
+            return html.unescape(re.sub(r"(?s)<[^>]+>", "", document))
+        if file.suffix.lower() == ".pdf":
+            try:
+                from pypdf import PdfReader  # the workbench's documents environment has it
+            except ImportError:
+                raise Failure("unsupported", "Reading PDF needs pypdf; give the text or a .docx instead.") from None
+            return "\n".join(page.extract_text() or "" for page in PdfReader(str(file)).pages)
+        return file.read_text(encoding="utf-8")
+    except (OSError, KeyError, zipfile.BadZipFile) as error:
+        raise Failure("unreadable", f"Could not read {path}: {getattr(error, 'strerror', None) or error}.") from None
+
+
+# ── Boards ───────────────────────────────────────────────────────────────
+
+# Each board names how to find its slug in a careers URL and how to read its
+# open jobs into one shape. Detection stays pinned to the vendors' own hosts:
+# a branded careers domain is added with the ats:slug form instead.
+BOARD_HOSTS = (
+    ("greenhouse", r"(?:job-)?boards(?:\.eu)?\.greenhouse\.io/(?:embed/job_board\?for=)?([\w-]+)"),
+    ("lever", r"jobs(?:\.eu)?\.lever\.co/([\w.-]+)"),
+    ("ashby", r"jobs\.ashbyhq\.com/([\w.%-]+)"),
+    ("workable", r"apply\.workable\.com/([\w-]+)"),
+    ("smartrecruiters", r"(?:careers|jobs)\.smartrecruiters\.com/([\w-]+)"),
+    ("bamboohr", r"([\w-]+)\.bamboohr\.com"),
+    ("personio", r"([\w-]+)\.jobs\.personio\.(?:de|com)"),
+    ("teamtailor", r"([\w-]+)\.teamtailor\.com"),
+    ("breezy", r"([\w-]+)\.breezy\.hr"),
+    ("rippling", r"ats\.rippling\.com/([\w-]+)"),
+)
+UNSUPPORTED_HOSTS = {
+    "myworkdayjobs.com": "Workday lists jobs only through POST requests, which this command does not send. "
+                         "Paste single Workday postings with `jobs add` instead.",
+    "linkedin.com": "This skill does not read LinkedIn: its terms forbid automated access. "
+                    "Find the same job on the employer's own careers page and add that.",
+    "indeed.com": "This skill does not read Indeed: its terms forbid automated and AI access. "
+                  "Find the same job on the employer's own careers page and add that.",
+    "glassdoor.com": "This skill does not read Glassdoor. Find the job on the employer's own careers page.",
+    "ziprecruiter.com": "This skill does not read ZipRecruiter. Find the job on the employer's own careers page.",
+}
+
+
+def unsupported(url: str) -> str:
+    host = (urllib.parse.urlsplit(url if "://" in url else "https://" + url).hostname or "").lower()
+    return next((why for domain, why in UNSUPPORTED_HOSTS.items() if host == domain or host.endswith("." + domain)), "")
+
+
+def detect_board(ref: str) -> tuple[str, str]:
+    ref = ref.strip()
+    if re.fullmatch(r"[a-z]+:[\w.%-]+", ref):
+        ats, name = ref.split(":", 1)
+        if ats not in dict(BOARD_HOSTS):
+            raise Usage(f"Unknown board type {ats!r}. Known: {', '.join(dict(BOARD_HOSTS))}.")
+        return ats, name
+    if why := unsupported(ref):
+        raise Failure("unsupported_site", why)
+    for ats, pattern in BOARD_HOSTS:
+        match = re.search(pattern, ref, re.I)
+        if match:
+            return ats, match.group(1)
+    raise Failure("unknown_board", "That careers address is not on a board this command reads. Open it, look for "
+                  "a link to greenhouse.io, lever.co, ashbyhq.com or similar, or add it as ats:slug.")
+
+
+def posting(company, title, location, url, source, **extra) -> dict:
+    row = {"company": (company or "").strip(), "title": re.sub(r"\s+", " ", title or "").strip(),
+           "location": (location or "").strip(), "url": url or "", "source": source,
+           "remote": False, "salary": "", "published": "", "description": "", "apply_url": ""}
+    row.update({k: v for k, v in extra.items() if v not in (None, "")})
+    row["key"] = job_key(row["company"], row["title"], row["location"])
+    return row
+
+
+def iso(value) -> str:
+    """A date from epoch milliseconds, epoch seconds or an ISO string."""
+    if value in (None, ""):
+        return ""
+    if isinstance(value, (int, float)):
+        seconds = value / 1000 if value > 10**11 else value
+        return datetime.fromtimestamp(seconds, timezone.utc).date().isoformat()
+    match = re.match(r"\d{4}-\d{2}-\d{2}", str(value))
+    return match.group(0) if match else ""
+
+
+def read_board(ats: str, name: str, company: str) -> list[dict]:
+    quoted = urllib.parse.quote(name, safe="")
+    if ats == "greenhouse":
+        data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{quoted}/jobs?content=true&pay_transparency=true")
+        jobs = []
+        for job in data.get("jobs") or []:
+            pay = (job.get("pay_input_ranges") or [{}])[0]
+            salary = (f"{pay['min_cents'] // 100}-{pay['max_cents'] // 100} {pay.get('currency_type', '')}".strip()
+                      if pay.get("min_cents") and pay.get("max_cents") else "")
+            jobs.append(posting(company, job.get("title"), (job.get("location") or {}).get("name"),
+                                job.get("absolute_url"), f"greenhouse:{name}", salary=salary,
+                                published=iso(job.get("first_published") or job.get("updated_at")),
+                                description=plain(html.unescape(job.get("content") or "")),
+                                requisition=str(job.get("requisition_id") or "")))
+        return jobs
+    if ats == "lever":
+        data = get_json(f"https://api.lever.co/v0/postings/{quoted}?mode=json")
+        return [posting(company, job.get("text"), (job.get("categories") or {}).get("location"), job.get("hostedUrl"),
+                        f"lever:{name}", apply_url=job.get("applyUrl"), published=iso(job.get("createdAt")),
+                        remote=job.get("workplaceType") == "remote",
+                        description="\n\n".join(filter(None, [job.get("descriptionPlain")]
+                                                       + [f"{l.get('text')}\n{plain(l.get('content', ''))}"
+                                                          for l in job.get("lists") or []]
+                                                       + [job.get("additionalPlain")])))
+                for job in data if isinstance(job, dict)]
+    if ats == "ashby":
+        data = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{quoted}?includeCompensation=true")
+        return [posting(company, job.get("title"), job.get("location"), job.get("jobUrl"), f"ashby:{name}",
+                        apply_url=job.get("applyUrl"), remote=bool(job.get("isRemote")),
+                        published=iso(job.get("publishedAt")),
+                        salary=(job.get("compensation") or {}).get("compensationTierSummary") or "",
+                        description=job.get("descriptionPlain") or plain(job.get("descriptionHtml", "")))
+                for job in data.get("jobs") or [] if job.get("isListed", True)]
+    if ats == "workable":
+        data = get_json(f"https://apply.workable.com/api/v1/widget/accounts/{quoted}?details=true")
+        return [posting(company or data.get("name"), job.get("title"),
+                        ", ".join(filter(None, [job.get("city"), job.get("state"), job.get("country")])),
+                        job.get("url"), f"workable:{name}", apply_url=job.get("application_url"),
+                        remote=bool(job.get("telecommuting")), published=iso(job.get("published_on")),
+                        description=plain(job.get("description", "")))
+                for job in data.get("jobs") or []]
+    if ats == "smartrecruiters":
+        data = get_json(f"https://api.smartrecruiters.com/v1/companies/{quoted}/postings?limit=100")
+        if not data.get("totalFound"):
+            raise Failure("not_found", f"SmartRecruiters lists no jobs for {name!r}; the name may be wrong.")
+        return [posting(company or (job.get("company") or {}).get("name"), job.get("name"),
+                        ", ".join(filter(None, [(job.get("location") or {}).get(k) for k in ("city", "region", "country")])),
+                        f"https://jobs.smartrecruiters.com/{quoted}/{job.get('id')}", f"smartrecruiters:{name}",
+                        remote=bool((job.get("location") or {}).get("remote")), published=iso(job.get("releasedDate")))
+                for job in data.get("content") or []]
+    if ats == "bamboohr":
+        data = get_json(f"https://{quoted}.bamboohr.com/careers/list")
+        return [posting(company, job.get("jobOpeningName"),
+                        ", ".join(filter(None, [(job.get("location") or {}).get("city"), (job.get("location") or {}).get("state")])),
+                        f"https://{quoted}.bamboohr.com/careers/{job.get('id')}", f"bamboohr:{name}",
+                        remote=bool(job.get("isRemote")))
+                for job in data.get("result") or []]
+    if ats == "personio":
+        root = get_xml(f"https://{quoted}.jobs.personio.de/xml")
+        jobs = []
+        for position in root.iter("position"):
+            text = lambda tag: (position.findtext(tag) or "").strip()
+            parts = [f"{d.findtext('name') or ''}\n{plain(d.findtext('value') or '')}" for d in position.iter("jobDescription")]
+            jobs.append(posting(company or text("subcompany"), text("name"), text("office"),
+                                f"https://{quoted}.jobs.personio.de/job/{text('id')}", f"personio:{name}",
+                                published=iso(text("createdAt")), description="\n\n".join(parts)))
+        return jobs
+    if ats == "teamtailor":
+        root = get_xml(f"https://{quoted}.teamtailor.com/jobs.rss")
+        return [posting(company, item.findtext("title"), "", item.findtext("link"), f"teamtailor:{name}",
+                        published=rss_date(item.findtext("pubDate")), description=plain(item.findtext("description") or ""))
+                for item in root.iter("item")]
+    if ats == "breezy":
+        data = get_json(f"https://{quoted}.breezy.hr/json")
+        return [posting(company, job.get("name"), (job.get("location") or {}).get("name", ""), job.get("url"),
+                        f"breezy:{name}", published=iso(job.get("published_date")),
+                        remote=bool((job.get("location") or {}).get("is_remote")))
+                for job in data if isinstance(job, dict)]
+    if ats == "rippling":
+        data = get_json(f"https://api.rippling.com/platform/api/ats/v1/board/{quoted}/jobs")
+        return [posting(company, job.get("name"), (job.get("workLocation") or {}).get("label", ""), job.get("url"),
+                        f"rippling:{name}")
+                for job in (data if isinstance(data, list) else data.get("jobs") or [])]
+    raise Usage(f"Unknown board type {ats!r}.")
+
+
+def rss_date(value: str | None) -> str:
+    try:
+        return datetime.strptime((value or "").strip()[:25], "%a, %d %b %Y %H:%M:%S").date().isoformat()
+    except ValueError:
+        return iso(value)
+
+
+# ── Feeds ────────────────────────────────────────────────────────────────
+
+FEEDS = {
+    "remotive": ("Remotive", "Credit Remotive and link to the job; do not republish its jobs elsewhere."),
+    "remoteok": ("Remote OK", "Credit Remote OK and link to the job."),
+    "himalayas": ("Himalayas", "Credit Himalayas and link to the job; do not republish its jobs elsewhere."),
+    "jobicy": ("Jobicy", "Credit Jobicy and link to the job; apply on the original job page."),
+    "arbeitnow": ("Arbeitnow", "Credit Arbeitnow and link back to it."),
+    "weworkremotely": ("We Work Remotely", "Credit We Work Remotely and link to the job."),
+    "hn": ("Hacker News: Who is hiring?", "Link to the comment; contact details are the poster's."),
+}
+
+
+def read_feed(feed: str, search: str) -> list[dict]:
+    q = urllib.parse.quote(search)
+    if feed == "remotive":
+        data = get_json(f"https://remotive.com/api/remote-jobs?search={q}&limit=100")
+        return [posting(job.get("company_name"), job.get("title"), job.get("candidate_required_location"), job.get("url"),
+                        feed, remote=True, salary=job.get("salary"), published=iso(job.get("publication_date")),
+                        description=plain(job.get("description", "")))
+                for job in data.get("jobs") or []]
+    if feed == "remoteok":
+        data = get_json("https://remoteok.com/api")
+        return [posting(job.get("company"), job.get("position"), job.get("location"), job.get("url"), feed, remote=True,
+                        apply_url=job.get("apply_url"), published=iso(job.get("date")),
+                        salary=f"{job['salary_min']}-{job['salary_max']}" if job.get("salary_min") and job.get("salary_max") else "",
+                        description=plain(job.get("description", "")))
+                for job in data if isinstance(job, dict) and job.get("position")
+                and (not search or search.lower() in json.dumps([job.get("position"), job.get("tags")]).lower())]
+    if feed == "himalayas":
+        data = get_json(f"https://himalayas.app/jobs/api/search?q={q}" if search else "https://himalayas.app/jobs/api?limit=100")
+        return [posting(job.get("companyName"), job.get("title"), ", ".join(job.get("locationRestrictions") or []),
+                        job.get("applicationLink") or job.get("guid"), feed, remote=True, published=iso(job.get("pubDate")),
+                        salary=f"{job['minSalary']}-{job['maxSalary']} {job.get('currency') or ''}".strip()
+                        if job.get("minSalary") and job.get("maxSalary") else "",
+                        description=plain(job.get("description", "")))
+                for job in data.get("jobs") or []]
+    if feed == "jobicy":
+        data = get_json(f"https://jobicy.com/api/v2/remote-jobs?count=100" + (f"&tag={q}" if search else ""))
+        return [posting(job.get("companyName"), job.get("jobTitle"), job.get("jobGeo"), job.get("url"), feed, remote=True,
+                        published=iso(job.get("pubDate")),
+                        salary=f"{job['salaryMin']}-{job['salaryMax']} {job.get('salaryCurrency') or ''}".strip()
+                        if job.get("salaryMin") and job.get("salaryMax") else "",
+                        description=plain(job.get("jobDescription", "")))
+                for job in data.get("jobs") or []]
+    if feed == "arbeitnow":
+        data = get_json("https://www.arbeitnow.com/api/job-board-api")
+        return [posting(job.get("company_name"), job.get("title"), job.get("location"), job.get("url"), feed,
+                        remote=bool(job.get("remote")), published=iso(job.get("created_at")),
+                        description=plain(job.get("description", "")))
+                for job in data.get("data") or []
+                if not search or search.lower() in (job.get("title", "") + " " + " ".join(job.get("tags") or [])).lower()]
+    if feed == "weworkremotely":
+        root = get_xml("https://weworkremotely.com/remote-jobs.rss")
+        jobs = []
+        for item in root.iter("item"):
+            company, _, title = (item.findtext("title") or "").partition(": ")
+            if search and search.lower() not in (item.findtext("title") or "").lower():
+                continue
+            jobs.append(posting(company, title or company, item.findtext("region") or "", item.findtext("link"), feed,
+                                remote=True, published=rss_date(item.findtext("pubDate")),
+                                description=plain(item.findtext("description") or "")))
+        return jobs
+    if feed == "hn":
+        threads = get_json("https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=10")
+        story = next((hit for hit in threads.get("hits") or [] if "who is hiring" in (hit.get("title") or "").lower()), None)
+        if not story:
+            raise Failure("upstream", "Could not find this month's Who is hiring? thread.")
+        comments = get_json(f"https://hn.algolia.com/api/v1/search?tags=comment,story_{story['objectID']}"
+                            f"&hitsPerPage=200&query={q}")
+        jobs = []
+        for hit in comments.get("hits") or []:
+            text = plain(hit.get("comment_text") or "")
+            company, title, location = hn_fields(text.splitlines()[0] if text else "")
+            if not company:
+                continue
+            jobs.append(posting(company, title, location,
+                                f"https://news.ycombinator.com/item?id={hit.get('objectID')}", feed,
+                                remote="remote" in text.splitlines()[0].lower(), published=iso(hit.get("created_at")),
+                                description=text))
+        return jobs
+    raise Usage(f"Unknown feed {feed!r}. Known: {', '.join(FEEDS)}.")
+
+
+HN_URL = re.compile(r"\(?\s*https?://\S+\s*\)?|\b[\w-]+\.(?:com|io|ai|co|dev|org|net|de|us)\b\S*", re.I)
+HN_PLACE = re.compile(r"remote|on-?site|hybrid|in-?office|\b(usa?|uk|eu|europe|emea|apac|nyc|sf|bay area|london|"
+                      r"berlin|paris|toronto|new york|san francisco|seattle|boston|austin|chicago|tel aviv|"
+                      r"amsterdam|worldwide|anywhere)\b|\b[A-Z][a-z]+, ?[A-Z]{2}\b", re.I)
+HN_TERMS = re.compile(r"^(full[- ]?time|part[- ]?time|contract(or)?|freelance|intern(ship)?|visa|salary|equity|"
+                      r"\$|€|£|\d+k)", re.I)
+
+
+def hn_fields(line: str) -> tuple[str, str, str]:
+    """Company, role and place from a "Company | Role | Place | ..." line,
+    whose fields posters write in any order."""
+    fields = [HN_URL.sub("", part).strip(" -–,") for part in line.split("|")]
+    fields = [f for f in fields if f]
+    if len(fields) < 2:
+        return "", "", ""
+    company, rest = fields[0], fields[1:]
+    places = [f for f in rest if HN_PLACE.search(f)]
+    roles = [f for f in rest if f not in places and not HN_TERMS.match(f)]
+    return company, roles[0] if roles else "Role in the comment", "; ".join(places[:2])
+
+
+# ── Store ────────────────────────────────────────────────────────────────
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS boards (
+  ref TEXT PRIMARY KEY, ats TEXT NOT NULL, name TEXT NOT NULL, company TEXT NOT NULL,
+  added TEXT NOT NULL, scanned TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS postings (
+  key TEXT PRIMARY KEY, company TEXT NOT NULL, title TEXT NOT NULL, location TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL DEFAULT '', apply_url TEXT NOT NULL DEFAULT '', source TEXT NOT NULL,
+  remote INTEGER NOT NULL DEFAULT 0, salary TEXT NOT NULL DEFAULT '', published TEXT NOT NULL DEFAULT '',
+  requisition TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
+  first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, gone TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS applications (
+  key TEXT PRIMARY KEY REFERENCES postings(key),
+  state TEXT NOT NULL CHECK (state IN ('saved','evaluated','applied','responded','assessment','interview','offer',
+                                       'accepted','rejected','withdrawn','expired','skipped')),
+  score INTEGER, verdict TEXT NOT NULL DEFAULT '', evaluation TEXT NOT NULL DEFAULT '{}', updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, key TEXT NOT NULL REFERENCES postings(key), kind TEXT NOT NULL,
+  from_state TEXT NOT NULL DEFAULT '', to_state TEXT NOT NULL DEFAULT '',
+  occurred TEXT NOT NULL, recorded TEXT NOT NULL, note TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS events_key ON events(key, occurred);
+CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
+"""
+
+
+def store() -> sqlite3.Connection:
+    base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local", "state")
+    path = Path(base) / "comis-jobs" / "jobs.db"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    db.executescript(SCHEMA_SQL)
+    return db
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def today(args) -> date:
+    return date.fromisoformat(args.today) if getattr(args, "today", None) else date.today()
+
+
+def setting(db, name: str, default):
+    row = db.execute("SELECT value FROM settings WHERE name = ?", (name,)).fetchone()
+    return json.loads(row["value"]) if row else default
+
+
+def save_postings(db, jobs: list[dict]) -> list[dict]:
+    """Store postings; return the ones never seen before."""
+    stamp, new = now(), []
+    for job in jobs:
+        if not job["title"] or not job["company"]:
+            continue
+        existing = db.execute("SELECT key FROM postings WHERE key = ?", (job["key"],)).fetchone()
+        if existing:
+            db.execute("UPDATE postings SET last_seen = ?, gone = '', "
+                       "description = CASE WHEN ? != '' THEN ? ELSE description END, "
+                       "salary = CASE WHEN ? != '' THEN ? ELSE salary END WHERE key = ?",
+                       (stamp, job["description"], job["description"], job["salary"], job["salary"], job["key"]))
+            continue
+        db.execute("INSERT INTO postings (key, company, title, location, url, apply_url, source, remote, salary, published, "
+                   "requisition, description, first_seen, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                   (job["key"], job["company"], job["title"], job["location"], job["url"], job["apply_url"],
+                    job["source"], int(bool(job["remote"])), job["salary"], job["published"],
+                    job.get("requisition", ""), job["description"], stamp, stamp))
+        new.append(job)
+    return new
+
+
+def matches_targets(db, job: dict) -> bool:
+    targets = setting(db, "targets", {})
+    title = job["title"].lower()
+    where = f"{job['location']} {'remote' if job['remote'] else ''}".lower()
+    words = lambda phrase: [w for w in re.split(r"\W+", phrase.lower()) if w]
+    if targets.get("titles") and not any(all(w in re.split(r"\W+", title) for w in words(p)) for p in targets["titles"]):
+        return False
+    if any(all(w in re.split(r"\W+", title) for w in words(p)) for p in targets.get("exclude", [])):
+        return False
+    if targets.get("locations") and not any(place.lower() in where for place in targets["locations"]):
+        return False
+    return True
+
+
+def find_posting(db, ref: str):
+    row = db.execute("SELECT * FROM postings WHERE key = ?", (ref,)).fetchone()
+    if row:
+        return row
+    rows = db.execute("SELECT * FROM postings WHERE key LIKE ? OR url = ?", (f"{ref}%", ref)).fetchall()
+    if len(rows) == 1:
+        return rows[0]
+    if len(rows) > 1:
+        raise Failure("ambiguous", f"{len(rows)} postings start with {ref!r}; give more of the key.")
+    raise Failure("not_found", f"No posting {ref!r}. Run `jobs pipeline` or `jobs new` to see keys.")
+
+
+def application(db, key: str):
+    return db.execute("SELECT * FROM applications WHERE key = ?", (key,)).fetchone()
+
+
+def ensure_application(db, key: str):
+    if not application(db, key):
+        db.execute("INSERT INTO applications (key, state, updated) VALUES (?, 'saved', ?)", (key, now()))
+    return application(db, key)
+
+
+def reposts(db, row) -> int:
+    """Other postings for the same title words at the same company, first seen
+    on a different day within 90 days: a repost cluster, a ghost-job signal."""
+    words = sorted(set(re.findall(r"\w+", row["title"].lower())))
+    since = (datetime.fromisoformat(row["first_seen"]) - timedelta(days=90)).isoformat()
+    others = db.execute("SELECT title, first_seen FROM postings WHERE company = ? COLLATE NOCASE AND key != ? "
+                        "AND first_seen >= ?", (row["company"], row["key"], since)).fetchall()
+    return sum(1 for o in others if sorted(set(re.findall(r"\w+", o["title"].lower()))) == words
+               and o["first_seen"][:10] != row["first_seen"][:10])
+
+
+# ── Matching ─────────────────────────────────────────────────────────────
+
+STOP = set("""a about above across after again all also an and any are as at be because been being below both but
+by can could did do does doing during each either etc for from further get had has have having he her here his how
+i if in into is it its just like may me might more most must my no nor not now of off on once only or other our out
+over own per please same she should so some such than that the their them then there these they this those through
+to too under until up us very via was we were what when where which while who whom why will with within without
+would you your yours ability able across apply applicant applicants based benefits bonus candidate candidates
+company culture day days degree environment equal etc experience experienced excellent familiar familiarity
+great help hire hiring ideal including job jobs join knowledge level looking new offer opportunity opportunities
+our plus position preferred proven related required requirements responsibilities role roles salary skill skills
+strong success successful team teams understanding well work working world year years build building
+create creating deliver delivering design designing develop developing drive ensure ensuring grow growing own
+owning provide providing support supporting use using senior junior mid principal staff lead""".split())
+REQUIREMENT_HEADINGS = re.compile(r"(?im)^.{0,40}(requirement|qualification|must have|what you('ll)? (need|bring)|"
+                                  r"you have|skills|about you|who you are|nice to have)")
+
+
+def terms(text: str) -> dict[str, float]:
+    """Weighted keywords of a posting: single words and two-word phrases,
+    counted more in the requirements part and when written as a name."""
+    weights: dict[str, float] = {}
+    marker = REQUIREMENT_HEADINGS.search(text)
+    cut = marker.start() if marker else len(text)
+    for part, boost in ((text[:cut], 1.0), (text[cut:], 2.0)):
+        for sentence in re.split(r"[.\n;:!?•,()]+", part):
+            tokens = re.findall(r"[A-Za-z][A-Za-z0-9+#./-]*[A-Za-z0-9+#]|[A-Za-z]", sentence)
+            clean = [t.lower().strip("./-") for t in tokens]
+            for i, token in enumerate(clean):
+                if token in STOP or len(token) < 2:
+                    continue
+                named = tokens[i][0].isupper() and i > 0 or tokens[i].isupper() or re.search(r"[+#./]", tokens[i])
+                weights[token] = weights.get(token, 0) + boost * (1.5 if named else 1.0)
+                if i + 1 < len(clean) and clean[i + 1] not in STOP and len(clean[i + 1]) > 1:
+                    phrase = f"{token} {clean[i + 1]}"
+                    weights[phrase] = weights.get(phrase, 0) + boost * 1.2
+    # A phrase seen once is noise; a word that only appears inside one
+    # phrase is counted by the phrase.
+    return {t: w for t, w in weights.items() if " " not in t or w >= 2.4}
+
+
+def present(term: str, text: str) -> bool:
+    forms = {term, term[:-1] if term.endswith("s") and len(term) > 3 else term + "s"}
+    return any(re.search(rf"(?<![a-z0-9]){re.escape(form)}(?![a-z0-9])", text) for form in forms)
+
+
+NUMBERS = re.compile(r"[$€£]?\d[\d,.]*\s?(?:%|k|m|bn|x|\+)?(?![\w])", re.I)
+CONNECTORS = {"of", "and", "&", "for", "de", "la"}
+
+
+def proper_names(text: str) -> set[str]:
+    """Runs of capitalized words that do not start a sentence: employers,
+    products, tools, titles and places."""
+    names = set()
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
+        tokens = re.findall(r"[A-Za-z][\w&.+#-]*[\w+#]|[A-Za-z]", sentence)
+        run: list[str] = []
+        for index, token in enumerate(tokens + [""]):
+            capital = token[:1].isupper() and token != "I" and index > 0
+            if capital or (run and token.lower() in CONNECTORS):
+                run.append(token)
+                continue
+            while run and run[-1].lower() in CONNECTORS:
+                run.pop()
+            if run:
+                names.add(" ".join(run))
+            run = []
+    return names
+
+
+def unbacked(draft: str, sources: str) -> tuple[list[str], list[str]]:
+    """Numbers and names in a draft that its sources never mention: each is a
+    claim to check before the owner sends anything."""
+    source = re.sub(r"\s+", " ", sources.lower())
+    squash = lambda s: re.sub(r"[\s,]", "", s.lower())
+    flat = squash(sources)
+    numbers = sorted({n.strip() for n in NUMBERS.findall(draft) if squash(n.strip().rstrip("+")) not in flat
+                      and not re.fullmatch(r"[12]", n.strip())})
+    names = sorted(n for n in proper_names(draft) if len(n) > 2 and n.lower() not in STOP and n.lower() not in source)
+    return numbers, names
+
+
+# ── Commands ─────────────────────────────────────────────────────────────
+
+def cmd_targets(args, db):
+    targets = setting(db, "targets", {})
+    for field in ("titles", "exclude", "locations"):
+        value = getattr(args, field)
+        if value is not None:
+            targets[field] = [v.strip() for v in value.split(",") if v.strip()]
+    if any(getattr(args, f) is not None for f in ("titles", "exclude", "locations")):
+        with db:
+            db.execute("INSERT OR REPLACE INTO settings (name, value) VALUES ('targets', ?)", (json.dumps(targets),))
+    emit(args, {"titles": targets.get("titles", []), "exclude": targets.get("exclude", []),
+                "locations": targets.get("locations", [])},
+         ["jobs watch <careers-url>", "jobs scan"])
+
+
+def cmd_watch(args, db):
+    if args.ref == "list" or args.ref is None:
+        rows = db.execute("SELECT * FROM boards ORDER BY company").fetchall()
+        emit(args, {"summary": count(len(rows), "watched employer"),
+                    "boards": [{"company": r["company"], "board": r["ref"], "scanned": r["scanned"][:16]} for r in rows]},
+             ["jobs scan"] if rows else ["jobs watch <careers-url> --company <name>"])
+        return
+    if args.remove:
+        with db:
+            gone = db.execute("DELETE FROM boards WHERE ref = ? OR company = ? COLLATE NOCASE", (args.ref, args.ref)).rowcount
+        if not gone:
+            raise Failure("not_found", f"No watched board {args.ref!r}.")
+        emit(args, {"removed": args.ref})
+        return
+    ats, name = detect_board(args.ref)
+    company = args.company or name.replace("-", " ").title()
+    jobs = read_board(ats, name, company)
+    with db:
+        db.execute("INSERT OR REPLACE INTO boards (ref, ats, name, company, added, scanned) VALUES (?, ?, ?, ?, ?, ?)",
+                   (f"{ats}:{name}", ats, name, company, now(), now()))
+        new = save_postings(db, jobs)
+    wanted = [j for j in new if matches_targets(db, j)]
+    emit(args, {"board": f"{ats}:{name}", "company": company,
+                "summary": f"{count(len(jobs), 'open posting')}, {len(wanted)} matching your targets",
+                "matching": [{"key": j["key"], "title": j["title"], "location": j["location"]} for j in wanted[:20]]},
+         ["jobs show <key>", "jobs targets --titles <a,b>"])
+
+
+def cmd_scan(args, db):
+    boards = db.execute("SELECT * FROM boards" + (" WHERE company = ? COLLATE NOCASE OR ref = ?" if args.company else "")
+                        + " ORDER BY company", (args.company, args.company) if args.company else ()).fetchall()
+    if not boards and not args.check:
+        raise Failure("nothing_watched", "No employers are watched yet. Add one with `jobs watch <careers-url>`.")
+    found, failures = [], []
+    for board in boards:
+        try:
+            jobs = read_board(board["ats"], board["name"], board["company"])
+        except Failure as error:
+            failures.append({"board": board["ref"], "problem": str(error)})
+            continue
+        with db:
+            new = save_postings(db, jobs)
+            keys = {j["key"] for j in jobs}
+            stamp = now()
+            # A posting missing from its own board's answer has closed.
+            for row in db.execute("SELECT key FROM postings WHERE source = ? AND gone = ''", (board["ref"],)).fetchall():
+                if row["key"] not in keys:
+                    db.execute("UPDATE postings SET gone = ? WHERE key = ?", (stamp, row["key"]))
+            db.execute("UPDATE boards SET scanned = ? WHERE ref = ?", (stamp, board["ref"]))
+        found += [j for j in new if matches_targets(db, j)]
+    rows = [{"key": j["key"], "company": j["company"], "title": j["title"], "location": j["location"]} for j in found]
+    if args.check:
+        # A scheduled check prints only what is new, so an unchanged search
+        # costs no model call; a failed read still says so.
+        for row in rows:
+            print(f"new {row['key']} {row['company']}: {row['title']} ({row['location'] or 'no location'})")
+        for failure in failures:
+            print(f"failed {failure['board']}: {failure['problem']}")
+        return 1 if failures and not rows else 0
+    emit(args, {"summary": f"{count(len(rows), 'new matching posting')} from {count(len(boards), 'employer')}",
+                "postings": rows, "failed": failures},
+         ["jobs show <key>", "jobs evaluate <key> ..."] if rows else ["jobs targets", "jobs watch <careers-url>"])
+
+
+def cmd_feed(args, db):
+    if args.feed not in FEEDS:
+        raise Usage(f"Unknown feed {args.feed!r}. Known: {', '.join(FEEDS)}.")
+    last = setting(db, f"feed:{args.feed}", "")
+    if last and datetime.now(timezone.utc) - datetime.fromisoformat(last) < FEED_INTERVAL and not args.force:
+        raise Failure("too_soon", f"{FEEDS[args.feed][0]} was read less than an hour ago. Its owners ask for a few "
+                      "reads a day; use the postings already stored (`jobs new`).")
+    jobs = read_feed(args.feed, args.search or "")
+    with db:
+        db.execute("INSERT OR REPLACE INTO settings (name, value) VALUES (?, ?)", (f"feed:{args.feed}", json.dumps(now())))
+        new = save_postings(db, jobs)
+    wanted = [j for j in new if matches_targets(db, j)]
+    emit(args, {"summary": f"{count(len(jobs), 'posting')} read, {len(new)} new, {len(wanted)} matching your targets",
+                "credit": FEEDS[args.feed][1],
+                "postings": [{"key": j["key"], "company": j["company"], "title": j["title"], "location": j["location"]}
+                             for j in wanted[:30]]},
+         ["jobs show <key>"] if wanted else ["jobs targets"])
+
+
+def cmd_add(args, db):
+    if why := unsupported(args.url):
+        raise Failure("unsupported_site", why)
+    job = None
+    gh = re.search(r"greenhouse\.io/(?:embed/job_app\?for=)?([\w-]+)/jobs/(\d+)", args.url)
+    lever = re.search(r"jobs(?:\.eu)?\.lever\.co/([\w.-]+)/([0-9a-f-]{36})", args.url)
+    if gh:
+        data = get_json(f"https://boards-api.greenhouse.io/v1/boards/{gh.group(1)}/jobs/{gh.group(2)}?pay_transparency=true")
+        job = posting(args.company or gh.group(1).title(), data.get("title"), (data.get("location") or {}).get("name"),
+                      data.get("absolute_url") or args.url, f"greenhouse:{gh.group(1)}",
+                      published=iso(data.get("first_published") or data.get("updated_at")),
+                      description=plain(html.unescape(data.get("content") or "")))
+    elif lever:
+        data = get_json(f"https://api.lever.co/v0/postings/{lever.group(1)}/{lever.group(2)}")
+        job = posting(args.company or lever.group(1).title(), data.get("text"),
+                      (data.get("categories") or {}).get("location"), data.get("hostedUrl") or args.url,
+                      f"lever:{lever.group(1)}", published=iso(data.get("createdAt")),
+                      description=data.get("descriptionPlain") or "")
+    else:
+        if not (args.company and args.title):
+            raise Usage("For a page that is not a Greenhouse or Lever posting, give --company and --title, and "
+                        "--text with a file holding the posting text.")
+        text = read_document(args.text) if args.text else ""
+        job = posting(args.company, args.title, args.location or "", args.url, "manual", description=plain(text) if "<" in text else text)
+    with db:
+        save_postings(db, [job])
+        ensure_application(db, job["key"])
+    emit(args, {"key": job["key"], "company": job["company"], "title": job["title"], "location": job["location"]},
+         [f"jobs show {job['key']}", f"jobs evaluate {job['key']} ..."])
+
+
+def cmd_new(args, db):
+    sql = ("SELECT p.* FROM postings p LEFT JOIN applications a ON a.key = p.key WHERE a.key IS NULL AND p.gone = '' "
+           "ORDER BY p.first_seen DESC, p.company")
+    rows = [dict(r) for r in db.execute(sql).fetchall()]
+    rows = [r for r in rows if matches_targets(db, r)]
+    shown = rows if args.json else rows[: args.limit]
+    emit(args, {"summary": f"{count(len(rows), 'unreviewed posting')}" + (f", showing {len(shown)}" if len(shown) < len(rows) else ""),
+                "postings": [{"key": r["key"], "company": r["company"], "title": r["title"], "location": r["location"]}
+                             for r in shown]},
+         ["jobs show <key>", "jobs status <key> skipped"] if rows else ["jobs scan", "jobs feed <name> --search <words>"])
+
+
+def cmd_show(args, db):
+    row = find_posting(db, args.key)
+    app = application(db, row["key"])
+    published = row["published"] or row["first_seen"][:10]
+    age = (today(args) - date.fromisoformat(published)).days if published else None
+    events = db.execute("SELECT * FROM events WHERE key = ? ORDER BY occurred, id", (row["key"],)).fetchall()
+    data = {"posting": {"key": row["key"], "company": row["company"], "title": row["title"], "location": row["location"],
+                        "remote": bool(row["remote"]), "salary": row["salary"] or "not stated", "url": row["url"],
+                        "apply": row["apply_url"] or row["url"], "source": row["source"], "published": published,
+                        "age_days": age, "reposts": reposts(db, row), "requisition": row["requisition"] or "none",
+                        "open": not row["gone"]},
+            "application": {"state": app["state"] if app else "not started", "score": app["score"] if app else None,
+                            "verdict": app["verdict"] if app else ""},
+            "events": [{"date": e["occurred"], "kind": e["kind"], "change": f"{e['from_state']}>{e['to_state']}" if e["to_state"] else "",
+                        "note": e["note"]} for e in events]}
+    if args.full:
+        data["description"] = row["description"] or "(no description stored; read the posting page)"
+        if args.json:
+            pass
+        else:
+            emit(args, {k: v for k, v in data.items() if k != "description"})
+            print("description: |")
+            print("\n".join(f"  {line}" for line in data["description"].splitlines()))
+            return
+    emit(args, data, [f"jobs show {row['key']} --full", f"jobs evaluate {row['key']} ...",
+                      f"jobs keywords {row['key']} --cv <file>"])
+
+
+def cmd_evaluate(args, db):
+    row = find_posting(db, args.key)
+    gates = {"eligibility": args.eligibility, "language": args.language, "location": args.location}
+    failed = [name for name, value in gates.items() if value == "fail"]
+    flags = [name for name, value in gates.items() if value in ("flag", "unverified")]
+    scores = {name: getattr(args, name) for name in WEIGHTS}
+    for name, value in scores.items():
+        if value is None and not failed:
+            raise Usage(f"--{name} is needed (0 to 100) unless a gate fails.")
+        if value is not None and not 0 <= value <= 100:
+            raise Usage(f"--{name} takes 0 to 100.")
+    if failed:
+        score, verdict = None, f"skip: failed the {' and '.join(failed)} gate"
+    else:
+        score = round(sum(scores[n] * w for n, w in WEIGHTS.items()))
+        verdict = next(text for floor, text in VERDICTS if score >= floor)
+    evaluation = {"scores": scores, "gates": gates, "legitimacy": args.legitimacy, "confidence": args.confidence,
+                  "flags": flags, "note": args.note or ""}
+    with db:
+        app = ensure_application(db, row["key"])
+        state = app["state"]
+        if state == "saved" or (failed and state == "evaluated"):
+            state = "skipped" if failed else "evaluated"
+            db.execute("INSERT INTO events (key, kind, from_state, to_state, occurred, recorded, note) VALUES (?, 'status', ?, ?, ?, ?, ?)",
+                       (row["key"], app["state"], state, today(args).isoformat(), now(), verdict))
+        db.execute("UPDATE applications SET state = ?, score = ?, verdict = ?, evaluation = ?, updated = ? WHERE key = ?",
+                   (state, score, verdict, json.dumps(evaluation), now(), row["key"]))
+    emit(args, {"key": row["key"], "score": score, "verdict": verdict, "state": state,
+                "flags": flags, "legitimacy": args.legitimacy, "confidence": args.confidence},
+         [f"jobs keywords {row['key']} --cv <file>", f"jobs status {row['key']} applied --on <date>"] if not failed else
+         ["jobs new"])
+
+
+def cmd_keywords(args, db):
+    row = find_posting(db, args.key)
+    if not row["description"]:
+        raise Failure("no_description", "This posting has no stored text. Save the posting text to a file and add it "
+                      "with `jobs add <url> --company ... --title ... --text <file>`.")
+    cv = re.sub(r"\s+", " ", read_document(args.cv).lower())
+    weighted = sorted(terms(row["description"]).items(), key=lambda item: (-item[1], item[0]))[: args.top]
+    total = sum(w for _, w in weighted) or 1
+    covered = [t for t, _ in weighted if present(t, cv)]
+    missing = [t for t, _ in weighted if not present(t, cv)]
+    coverage = round(100 * sum(w for t, w in weighted if t in covered) / total)
+    emit(args, {"key": row["key"], "coverage": f"{coverage}%", "covered": covered, "missing": missing,
+                "note": "Add a missing term only where the CV's owner really has it. A gap stays a gap."},
+         [f"jobs facts <draft> --profile <file> --posting {row['key']}"])
+
+
+def cmd_facts(args, db):
+    draft = read_document(args.draft)
+    sources = "\n".join(read_document(p) for p in args.profile)
+    if args.posting:
+        row = find_posting(db, args.posting)
+        sources += f"\n{row['company']}\n{row['title']}\n{row['location']}\n{row['description']}"
+    numbers, names = unbacked(draft, sources)
+    emit(args, {"ok": not numbers, "numbers": numbers, "names": names,
+                "note": "Every number must come from the profile. Each name here is either the employer's, a "
+                        "plain word, or a claim to check against the profile."},
+         [] if numbers else ["jobs lint <draft> --kind <kind>"])
+    return 1 if numbers else 0
+
+
+ATS_HEADINGS = ("experience", "education", "skills")
+
+
+def cmd_ats(args, db):
+    path = Path(args.cv)
+    text = read_document(args.cv)
+    problems, warnings = [], []
+    if not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
+        problems.append("no email address in the text layer; a parser cannot contact the candidate")
+    if not re.search(r"\+?\d[\d ()./-]{7,}\d", text):
+        warnings.append("no phone number in the text layer")
+    missing = [h for h in ATS_HEADINGS if not re.search(rf"(?im)^\s*(work |professional )?{h}", text)]
+    if missing:
+        warnings.append(f"no standard heading for: {', '.join(missing)}")
+    words = len(text.split())
+    if words < 150:
+        problems.append(f"only {words} words of text; the file may be an image or text boxes a parser skips")
+    elif words > 1100:
+        warnings.append(f"{words} words; more than about two pages")
+    if re.search(r"[\uf000-\uf8ff]", text):
+        problems.append("private-use glyphs (icon fonts) in the text; parsers read them as garbage")
+    if path.suffix.lower() == ".docx":
+        with zipfile.ZipFile(path) as archive:
+            xml_text = archive.read("word/document.xml").decode("utf-8", "replace")
+            headers = " ".join(archive.read(n).decode("utf-8", "replace") for n in archive.namelist()
+                               if re.match(r"word/(header|footer)\d*\.xml", n))
+        if "<w:tbl>" in xml_text or "<w:tbl " in xml_text:
+            warnings.append("tables in the layout; some parsers read cells out of order")
+        if "w:txbxContent" in xml_text:
+            problems.append("text boxes; many parsers skip their text")
+        if re.search(r'<w:cols [^>]*w:num="[2-9]"', xml_text):
+            warnings.append("more than one column; reading order may scramble")
+        if re.search(r"@|\d{3}", re.sub(r"(?s)<[^>]+>", "", headers)):
+            warnings.append("contact details in the page header or footer; some parsers ignore those")
+    elif path.suffix.lower() not in (".pdf", ".txt", ".md"):
+        warnings.append("send a .docx or a text-based .pdf; other formats parse poorly")
+    emit(args, {"ok": not problems, "words": words, "problems": problems, "warnings": warnings})
+    return 1 if problems else 0
+
+
+LETTER_LIMITS = {"cover": 400, "followup": 120, "thanks": 150, "outreach": 120, "answer": 250}
+CLICHES = ("i am passionate", "i'm passionate", "great fit", "perfect fit", "leverage my", "hit the ground running",
+           "drive results", "synerg", "team player", "go-getter", "think outside the box", "detail-oriented",
+           "results-driven", "dynamic", "to whom it may concern", "i believe i would", "i think i could",
+           "hope this finds you", "just following up", "just checking in", "touch base", "circle back",
+           "dear sir or madam", "esteemed", "humbly", "as an ai", "as a language model")
+
+
+def cmd_lint(args, db):
+    try:
+        text = sys.stdin.read() if args.draft == "-" else read_document(args.draft)
+    except OSError as error:
+        raise Failure("unreadable", f"Could not read {args.draft}: {error}.") from None
+    lowered = text.lower()
+    words = len(text.split())
+    errors, warnings = [], []
+    if re.search(r"\{\{\s*\w+\s*\}\}|\[(your|company|name|role|title)[^\]]*\]", text, re.I):
+        errors.append("unfilled placeholders")
+    if words > LETTER_LIMITS[args.kind]:
+        errors.append(f"{words} words; keep a {args.kind} under {LETTER_LIMITS[args.kind]}")
+    if "\u2014" in text:
+        warnings.append("em dash; use a comma or a period")
+    if "!" in text:
+        warnings.append("exclamation mark")
+    hits = [c for c in CLICHES if c in lowered]
+    if hits:
+        warnings.append(f"cliches: {hits[:4]}")
+    if args.kind in ("followup", "outreach") and text.count("?") > 1:
+        warnings.append("more than one question")
+    if args.limit and len(text.strip()) > args.limit:
+        errors.append(f"{len(text.strip())} characters; the field allows {args.limit}")
+    emit(args, {"ok": not errors, "words": words, "characters": len(text.strip()), "errors": errors, "warnings": warnings},
+         [] if errors or warnings else ["Show the draft to the owner; nothing is sent from here."])
+    return 1 if errors else 0
+
+
+def transition_ok(current: str, target: str) -> bool:
+    if current in ENDINGS:
+        return False
+    if target in ENDINGS:
+        return True
+    return STATES.index(target) > STATES.index(current)
+
+
+def cmd_status(args, db):
+    if args.state not in STATES:
+        raise Usage(f"State must be one of {', '.join(STATES)}.")
+    row = find_posting(db, args.key)
+    on = args.on or today(args).isoformat()
+    date.fromisoformat(on)
+    with db:
+        app = ensure_application(db, row["key"])
+        if not transition_ok(app["state"], args.state):
+            raise Failure("bad_transition", f"{row['key']} is {app['state']}; it cannot move to {args.state}. "
+                          "Record extra rounds with `jobs log <key> interview`.")
+        db.execute("UPDATE applications SET state = ?, updated = ? WHERE key = ?", (args.state, now(), row["key"]))
+        db.execute("INSERT INTO events (key, kind, from_state, to_state, occurred, recorded, note) VALUES (?, 'status', ?, ?, ?, ?, ?)",
+                   (row["key"], app["state"], args.state, on, now(), args.note or ""))
+    emit(args, {"key": row["key"], "state": args.state, "on": on}, ["jobs due", "jobs pipeline"])
+
+
+def cmd_log(args, db):
+    row = find_posting(db, args.key)
+    on = args.on or today(args).isoformat()
+    date.fromisoformat(on)
+    with db:
+        ensure_application(db, row["key"])
+        db.execute("INSERT INTO events (key, kind, occurred, recorded, note) VALUES (?, ?, ?, ?, ?)",
+                   (row["key"], args.kind, on, now(), args.note or ""))
+    emit(args, {"key": row["key"], "logged": args.kind, "on": on}, ["jobs due"])
+
+
+def due_items(db, day: date) -> list[dict]:
+    items = []
+    for app in db.execute("SELECT a.*, p.company, p.title FROM applications a JOIN postings p ON p.key = a.key "
+                          "WHERE a.state IN ('applied', 'responded', 'assessment', 'interview')").fetchall():
+        events = db.execute("SELECT * FROM events WHERE key = ? ORDER BY occurred, id", (app["key"],)).fetchall()
+        entered = max((e["occurred"] for e in events if e["to_state"] == app["state"]), default=app["updated"][:10])
+        later = [e for e in events if e["occurred"] >= entered]
+        followups = [e for e in later if e["kind"] in ("followup", "contact")]
+        last = max([entered] + [e["occurred"] for e in followups])
+        since = (day - date.fromisoformat(last)).days
+        item = {"key": app["key"], "company": app["company"], "state": app["state"]}
+        if app["state"] == "applied":
+            if len(followups) >= CADENCE["applied_max"]:
+                if since >= CADENCE["applied_next"]:
+                    items.append({**item, "action": "no reply after two follow-ups: mark it expired or keep waiting",
+                                  "days": since})
+                continue
+            wait = CADENCE["applied_first"] if not followups else CADENCE["applied_next"]
+            if since >= wait:
+                items.append({**item, "action": f"follow-up {len(followups) + 1} of {CADENCE['applied_max']}", "days": since})
+        elif app["state"] in ("responded", "assessment"):
+            wait = CADENCE["responded_first"] if not followups else CADENCE["responded_next"]
+            if since >= wait:
+                items.append({**item, "action": "reply or check in", "days": since})
+        elif app["state"] == "interview":
+            rounds = [e for e in events if e["kind"] == "interview" or e["to_state"] == "interview"]
+            last_round = max(e["occurred"] for e in rounds)
+            thanked = [e for e in followups if e["occurred"] >= last_round and "thank" in e["note"].lower()]
+            gap = (day - date.fromisoformat(last_round)).days
+            if not thanked and CADENCE["thanks"] <= gap <= 3:
+                items.append({**item, "action": "thank-you note for the interview", "days": gap})
+            elif since >= 7:
+                items.append({**item, "action": "ask about next steps", "days": since})
+    return sorted(items, key=lambda i: -i["days"])
+
+
+def cmd_due(args, db):
+    items = due_items(db, today(args))
+    emit(args, {"summary": f"{count(len(items), 'action')} due", "due": items},
+         ["jobs lint <draft> --kind followup", "jobs log <key> followup --note <what was sent>"] if items else [])
+
+
+def cmd_pipeline(args, db):
+    rows = db.execute("SELECT a.state, COUNT(*) AS n FROM applications a GROUP BY a.state").fetchall()
+    counts = {r["state"]: r["n"] for r in rows}
+    active = db.execute("SELECT a.key, a.state, a.score, p.company, p.title FROM applications a JOIN postings p ON p.key = a.key "
+                        "WHERE a.state NOT IN ('saved', 'skipped') ORDER BY CASE a.state " +
+                        " ".join(f"WHEN '{s}' THEN {i}" for i, s in enumerate(reversed(STATES))) + " END, a.updated DESC").fetchall()
+    applied = sum(counts.get(s, 0) for s in STATES[2:] if s not in ("expired", "skipped", "withdrawn")) + counts.get("withdrawn", 0)
+    replied = sum(counts.get(s, 0) for s in ("responded", "assessment", "interview", "offer", "accepted"))
+    emit(args, {"summary": f"{applied} applied, {replied} with a reply, {counts.get('interview', 0)} interviewing, "
+                           f"{counts.get('offer', 0)} offers",
+                "states": [{"state": s, "count": counts.get(s, 0)} for s in STATES if counts.get(s)],
+                "applications": [{"key": r["key"], "company": r["company"], "state": r["state"], "score": r["score"]}
+                                 for r in (active if args.json else active[: args.limit])]},
+         ["jobs due", "jobs export --out applications.csv"])
+
+
+EXPORT_FIELDS = ("key", "company", "title", "location", "state", "score", "verdict", "salary", "url", "first_seen", "updated")
+
+
+def cmd_export(args, db):
+    rows = db.execute("SELECT p.*, a.state, a.score, a.verdict, a.updated FROM applications a "
+                      "JOIN postings p ON p.key = a.key ORDER BY a.updated DESC").fetchall()
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(EXPORT_FIELDS)
+    for r in rows:
+        writer.writerow([r[f] if f in r.keys() else "" for f in EXPORT_FIELDS])
+    if not args.out:
+        sys.stdout.write(buffer.getvalue())
+        return
+    Path(args.out).write_text(buffer.getvalue(), encoding="utf-8")
+    emit(args, {"summary": f"{count(len(rows), 'application')} written to {args.out}"})
+
+
+def build_parser() -> Parser:
+    common = Parser(add_help=False)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="print JSON instead of TOON")
+    # A fixed date for tests and replays; suppressed like --json.
+    common.add_argument("--today", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
+    parser = Parser(prog="jobs", description="Job search for the job-search skill.", parents=[common])
+    sub = parser.add_subparsers(dest="command", required=True, parser_class=Parser)
+
+    def command(name, run, help_text):
+        p = sub.add_parser(name, parents=[common], help=help_text)
+        p.set_defaults(run=run, usage=p.format_usage())
+        return p
+
+    p = command("targets", cmd_targets, "show or set the titles and places the search wants")
+    p.add_argument("--titles", help="comma-separated title phrases, such as 'data engineer,analytics engineer'")
+    p.add_argument("--exclude", help="comma-separated title phrases to leave out, such as 'senior,intern'")
+    p.add_argument("--locations", help="comma-separated places; 'remote' matches remote postings")
+
+    p = command("watch", cmd_watch, "watch an employer's job board, list watched boards, or stop watching")
+    p.add_argument("ref", nargs="?", help="a careers URL, an ats:slug such as greenhouse:example, or 'list'")
+    p.add_argument("--company", help="the employer's name as you want it shown")
+    p.add_argument("--remove", action="store_true")
+
+    p = command("scan", cmd_scan, "read every watched board; show new matching postings")
+    p.add_argument("--company", help="scan one watched employer")
+    p.add_argument("--check", action="store_true", help="print only new postings, one per line, for a schedule")
+
+    p = command("feed", cmd_feed, "read a keyless job feed")
+    p.add_argument("feed", help=", ".join(FEEDS))
+    p.add_argument("--search", help="words to look for")
+    p.add_argument("--force", action="store_true", help="read again within the hour")
+
+    p = command("add", cmd_add, "add one posting from its URL")
+    p.add_argument("url")
+    p.add_argument("--company")
+    p.add_argument("--title")
+    p.add_argument("--location")
+    p.add_argument("--text", help="a file holding the posting text, for pages this command cannot read")
+
+    p = command("new", cmd_new, "postings not yet reviewed, newest first")
+    p.add_argument("--limit", type=int, default=20)
+
+    p = command("show", cmd_show, "one posting with its signals and history")
+    p.add_argument("key")
+    p.add_argument("--full", action="store_true", help="include the posting text")
+
+    p = command("evaluate", cmd_evaluate, "record a fit evaluation; computes the score and verdict")
+    p.add_argument("key")
+    for name in WEIGHTS:
+        p.add_argument(f"--{name}", type=int, help="0 to 100")
+    p.add_argument("--eligibility", choices=("pass", "fail", "unverified"), default="unverified",
+                   help="may the candidate legally hold this job")
+    p.add_argument("--language", choices=("pass", "fail", "flag"), default="pass")
+    p.add_argument("--location", choices=("pass", "fail", "flag"), default="pass")
+    p.add_argument("--legitimacy", choices=("high", "caution", "suspicious"), default="high",
+                   help="is this a real, open posting")
+    p.add_argument("--confidence", choices=("high", "medium", "low"), default="medium",
+                   help="how complete the evidence behind the scores is")
+    p.add_argument("--note")
+
+    p = command("keywords", cmd_keywords, "compare a posting's keywords with a CV")
+    p.add_argument("key")
+    p.add_argument("--cv", required=True, help="a .docx, .pdf, .md or .txt file")
+    p.add_argument("--top", type=int, default=30)
+
+    p = command("facts", cmd_facts, "find numbers and names in a draft that the profile does not back")
+    p.add_argument("draft")
+    p.add_argument("--profile", action="append", required=True, help="a profile or CV file; repeat for several")
+    p.add_argument("--posting", help="a posting key whose text may also be quoted")
+
+    p = command("ats", cmd_ats, "check that a CV file parses cleanly")
+    p.add_argument("cv")
+
+    p = command("lint", cmd_lint, "check a letter, follow-up or form answer before the owner sees it")
+    p.add_argument("draft", help="a file, or - for standard input")
+    p.add_argument("--kind", choices=tuple(LETTER_LIMITS), default="cover")
+    p.add_argument("--limit", type=int, help="a form field's character limit")
+
+    p = command("status", cmd_status, "move an application to a new state")
+    p.add_argument("key")
+    p.add_argument("state", help=", ".join(STATES))
+    p.add_argument("--on", help="the date it happened, YYYY-MM-DD; default today")
+    p.add_argument("--note")
+
+    p = command("log", cmd_log, "record a follow-up, contact, interview round or note")
+    p.add_argument("key")
+    p.add_argument("kind", choices=EVENTS)
+    p.add_argument("--on", help="the date it happened, YYYY-MM-DD; default today")
+    p.add_argument("--note")
+
+    command("due", cmd_due, "follow-ups and thank-you notes due now")
+
+    p = command("pipeline", cmd_pipeline, "counts by state and the active applications")
+    p.add_argument("--limit", type=int, default=20)
+
+    p = command("export", cmd_export, "the applications as CSV")
+    p.add_argument("--out", help="write the CSV to this file instead of printing it")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    as_json = "--json" in (argv if argv is not None else sys.argv[1:])
+    args = None
+    try:
+        args = parser.parse_args(argv)
+        args.json = getattr(args, "json", False)
+        db = store()
+        try:
+            return args.run(args, db) or 0
+        finally:
+            db.close()
+    except Usage as error:
+        usage = error.usage or " ".join((getattr(args, "usage", None) or parser.format_usage()).split())
+        data = {"message": str(error), "code": "usage", "usage": usage}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except ValueError as error:
+        data = {"message": f"Bad value: {error}.", "code": "usage",
+                "usage": " ".join((getattr(args, "usage", None) or parser.format_usage()).split())}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except Failure as error:
+        data = {"message": str(error), "code": error.code}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+    except sqlite3.Error as error:
+        data = {"message": f"The job store failed: {error}.", "code": "store"}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

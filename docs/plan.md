@@ -48,18 +48,23 @@ output; every import finding listed and explained.
 - `tools/comis-import.mjs`, which runs Comis's real importer on a commit.
 - The `sales` skill, converted from Harvey, with 18 unit tests.
 - The Harvey review.
+- The `job-search` skill, adapted from ai-job-search and career-ops after the
+  research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
+  with 18 unit tests, a live read of all ten board types and seven feeds,
+  and seven evaluation scenarios in `evals/job-search.json` (not yet run).
 
 ### 2. Prove it on a real stack (next)
 
 1. Publish the repository. The owner chooses its name, organization and
    visibility; it must be HTTPS-reachable for `comis skills add`.
-2. Import `sales` on a running Comis stack, on an agent with an open-web
-   profile, and run each command once through the real Gate. Record the
-   Gate's ledger lines for the reads.
-3. Add `tests/evals/sales.json`: ten briefs (find ten dentists in a city,
-   draft a first email from a profile, classify six replies including an
-   opt-out and a legal threat) with pass criteria. Run it only when the
-   owner authorizes a spend ceiling, and record the result.
+2. Import `sales` and `job-search` on a running Comis stack, on an agent
+   with an open-web profile, and run each command once through the real
+   Gate. Record the Gate's ledger lines for the reads.
+3. Add `evals/sales.json` beside `evals/job-search.json`: ten briefs (find
+   ten dentists in a city, draft a first email from a profile, classify six
+   replies including an opt-out and a legal threat) with pass criteria. Run
+   both only when the owner authorizes a spend ceiling, and record the
+   results.
 4. Run `tools/check` and the unit tests in CI on the owner's self-hosted
    runners, the same way Comis's own checks run.
 
@@ -72,6 +77,9 @@ output; every import finding listed and explained.
 | Keys in query strings | Decline Reoon and ZeroBounce unless the Gate gains query-parameter custody; Hunter's header key covers verification first | A second verifier |
 | No mail write path | A Gmail draft-create rule that always asks the owner, so a worker can place drafts in the mailbox; sending stays the owner's | One-click hand-over of drafts |
 | One skill per import command | `comis skills add <repo>#<commit>:skills/a,skills/b` with one review | Installing a discipline bundle |
+| Some public listings need POST | Narrow read rules for Workday's job list (`*.myworkdayjobs.com/wday/cxs/*`), Grants.gov `search2` and TED search | Workday employers, grants and tenders |
+| One worker cannot both browse and read mail | Document the split for each skill: an open-web worker discovers and drafts; a connected worker reads replies and proposes tracker changes | Reading application replies from mail |
+| A CV carries personal data on the open web | Put phone number, national ID, date of birth and home address on the owner's never-send list | Safer open-web drafting |
 
 Each proposal goes to Comis as its own pull request with tests first, as
 Comis's rules require. None is needed for the repository to be useful.
@@ -80,18 +88,35 @@ Comis's rules require. None is needed for the repository to be useful.
 
 Choose by three tests: the value is mostly knowledge; the data is public or
 comes through a connector Comis already has; the skill needs no new
-authority. In order:
+authority. The research ranks these next, by stakes and portability:
 
-1. **`seo-audit`**: audits a site's pages, structured data and local
-   listings. Reuses `sales profile`'s detection; public pages only.
-2. **`recruiting`**: sources candidates from public pages and drafts
-   outreach. Same mechanics and rules as `sales`.
-3. **`bookkeeping`**: categorizing, reconciling and month-end checks, over
-   the YNAB, SimpleFIN and Firefly III connectors and the `books` pack.
-4. **`support-triage`**: classifies and drafts answers to customer mail,
-   over the Gmail and Intercom readers.
-5. **`market-research`**: competitor and market scans with sources, built on
-   Comis's `research` and `verify` skills.
+1. **`health-appeals`**: insurance denial appeals and medical-bill audits,
+   from Fight Health Insurance (mostly Apache-2.0) and fairbill (MIT): state
+   regulator data, appeal deadlines by plan type, dated legal citations and
+   an itemized-bill checklist. Few people appeal; the knowledge is already
+   structured. Personal health data stays with the owner.
+2. **`small-business`**: invoice chasing, review replies, support triage and
+   local SEO, from Anthropic's knowledge-work-plugins (Apache-2.0),
+   marketingskills (MIT) and claude-seo (MIT). Already in SKILL.md form;
+   the work is mapping their connector placeholders to Comis's.
+3. **`tax-credits`**: a US credit and return check from the IRS Direct File
+   rules and Tax-Calculator parameters (public domain), refusing tax years
+   it has no data for.
+4. **`benefits`**: an eligibility screener from MyFriendBen (MPL-2.0) and
+   the Atlanta Fed's rules manual, with official application links.
+5. **`grants`**: a grants and tenders finder with a go/no-go check and a
+   claim-and-evidence ledger, from Anthropic's grant writer and Microsoft's
+   proposal-response skill (MIT).
+
+After those: personal-finance rules and Social Security claiming, legal
+self-help and data-rights requests, systematic literature review, and
+employer-side recruiting. Immigration, insurance shopping, car buying and
+eldercare have nothing portable and would be written from primary sources.
+
+Two helpers recur in every skill that drafts outward messages: a fact check
+against the owner's own sources (`jobs facts`) and an outbound lint
+(`sales lint`). Each skill keeps its own copy for now; promote them to a
+shared tool only when a third skill needs them.
 
 ### 5. Releases
 
@@ -107,4 +132,7 @@ authority. In order:
 1. Repository name, organization and visibility (the draft uses
    `comisai/comis-expertise`, which the `sales` command's User-Agent names).
 2. Whether to send the Phase 3 proposals to Comis now or after Phase 2.
-3. Which discipline follows `sales`.
+3. Which discipline follows `job-search`.
+4. Whether to allow the narrow POST reads above for Workday, Grants.gov and
+   TED, and whether the Gate should ever inject keys into query strings
+   (SAM.gov, Adzuna and two email verifiers need it).
