@@ -1,0 +1,64 @@
+{
+ "about": "State probate facts read at an official state court website on the checked date. Only states listed here have any; for every other state the command says so and points to the state's own courts. Probate is state law and changes: a lawyer licensed in the state is the right next step for anything beyond these facts. The dates in 'covers' are dates of death.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2025-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "ca-court",
+   "state": "CA",
+   "kind": "court",
+   "title": "Probate division of the superior court",
+   "detail": "The probate division of the superior court handles property, bills and debts after a death. Anyone who finds an original will must deliver it to the court ('lodging the will') and send a copy to the executor named in it, or to a beneficiary if the executor cannot be found. The court self-help pages list the steps; a lawyer's fees can usually be paid from the estate.",
+   "source": {"cite": "California Courts Self Help Guide, Guide to property after someone dies", "url": "https://selfhelp.courts.ca.gov/probate"}
+  },
+  {
+   "id": "ca-small-estate-2022",
+   "state": "CA",
+   "kind": "small-estate",
+   "in_force_from": "2022-04-01", "in_force_until": "2025-03-31",
+   "title": "Small estate affidavit (Probate Code 13100, 13101)",
+   "detail": "Personal property can be collected or transferred without the full probate process when the estate is under the limit and 40 days have passed since the death. Count only what the court page lists; do not subtract debts.",
+   "limit": 184500,
+   "clock": {"from": "death", "amount": 40, "unit": "days", "roll": false, "means": "earliest", "label": "earliest date to use a small estate affidavit"},
+   "source": {"cite": "California Courts Self Help Guide, Check if you can use a simple process to transfer property (Probate Code 13100, 13101)", "url": "https://selfhelp.courts.ca.gov/probate/simple-transfer"}
+  },
+  {
+   "id": "ca-small-estate-2025",
+   "state": "CA",
+   "kind": "small-estate",
+   "in_force_from": "2025-04-01", "in_force_until": "2028-03-31",
+   "title": "Small estate affidavit (Probate Code 13100, 13101)",
+   "detail": "Personal property can be collected or transferred without the full probate process when the estate is under the limit and 40 days have passed since the death. Count only what the court page lists; do not subtract debts. The court says the limits are next updated on 1 April 2028.",
+   "limit": 208850,
+   "clock": {"from": "death", "amount": 40, "unit": "days", "roll": false, "means": "earliest", "label": "earliest date to use a small estate affidavit"},
+   "source": {"cite": "California Courts Self Help Guide, Check if you can use a simple process to transfer property (Probate Code 13100, 13101)", "url": "https://selfhelp.courts.ca.gov/probate/simple-transfer"}
+  },
+  {
+   "id": "ca-home-2025",
+   "state": "CA",
+   "kind": "small-estate",
+   "in_force_from": "2025-04-01", "in_force_until": "2028-03-31",
+   "title": "Petition for the main home (Probate Code 13150-13157)",
+   "detail": "If the person's main home in California is worth less than the limit, the court can be asked to transfer it without the full probate process.",
+   "limit": 750000,
+   "source": {"cite": "California Courts Self Help Guide, Check if you can use a simple process to transfer property (Probate Code 13151-13154)", "url": "https://selfhelp.courts.ca.gov/probate/simple-transfer"}
+  },
+  {
+   "id": "ny-court",
+   "state": "NY",
+   "kind": "court",
+   "title": "Surrogate's Court",
+   "detail": "In New York State the Surrogate's Court decides what happens to a person's property when they die. With a will the case is probate; without one it is administration.",
+   "source": {"cite": "New York State Unified Court System, When Someone Dies", "url": "https://www.nycourts.gov/help/when-someone-dies"}
+  },
+  {
+   "id": "ny-small-estate",
+   "state": "NY",
+   "kind": "small-estate",
+   "title": "Small estate (voluntary administration)",
+   "detail": "If the person died with less than $50,000 of personal property (cash, bank accounts, bonds, a car; not a house or land), a small estate can be filed, with or without a will. It is simpler and cheaper than probate or administration.",
+   "limit": 50000,
+   "source": {"cite": "New York State Unified Court System, When Someone Dies", "url": "https://www.nycourts.gov/help/when-someone-dies/small-estate-when-person-dies-less-50000"}
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "about": "What to do after a death in the UK, following GOV.UK's 'What to do when someone dies: step by step' (ten steps, page updated 2025-08-14) and the guides it links. Contains public sector information licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); the steps are condensed and reworded, and clocks are added. The dates in 'covers' are dates of death. Scotland and Northern Ireland have their own probate rules. Information, not legal or tax advice.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2025-01-01", "until": "2027-12-31"},
+ "phases": {
+  "first-days": "the first days",
+  "first-weeks": "the first weeks",
+  "first-months": "the first months",
+  "later": "later, as the estate is settled"
+ },
+ "conditions": {
+  "all": "everyone",
+  "partner": "the owner's husband, wife, civil partner or partner died",
+  "child-died": "a child died",
+  "child-benefit": "Child Benefit was paid for a child, and the child or the parent died",
+  "guardian": "the owner is bringing up a child whose parents have died",
+  "low-income": "the person paying for the funeral gets a qualifying benefit",
+  "visa": "the owner's right to live in the UK depended on the person who died",
+  "inheritance-tax": "the estate may owe Inheritance Tax",
+  "no-tell-us-once": "Tell Us Once cannot be used (the person lived in Northern Ireland or abroad permanently)"
+ },
+ "rules": [
+  {
+   "id": "uk-register",
+   "kind": "deadline", "phase": "first-days", "order": 10, "govuk_step": 1, "applies": ["all"],
+   "title": "Register the death",
+   "contact": "the register office",
+   "detail": "The doctor confirms the death and a medical examiner checks the cause. Wait until the medical examiner's office confirms you can register, then register within 5 days of that confirmation (8 days in Scotland), counting weekends and bank holidays. If you need longer, tell the register office straight away. You get the certificate for burial or cremation (the 'green form') for the funeral director. Different steps apply if the death was reported to a coroner or happened abroad.",
+   "clock": {"from": "confirmation", "amount": 5, "unit": "days", "scotland": 8, "roll": false, "means": "deadline", "label": "register the death by"},
+   "source": {"cite": "GOV.UK, What to do after someone dies: Register the death", "url": "https://www.gov.uk/after-a-death"}
+  },
+  {
+   "id": "uk-secure-devices",
+   "kind": "step", "phase": "first-days", "order": 20, "applies": ["all"],
+   "title": "Keep the phone charged and the number active; do not reset devices",
+   "contact": "the family",
+   "detail": "The phone often receives the sign-in codes for every other account; if the contract lapses the number can be reassigned. Do not factory reset devices or reset passwords, and do not sign in to the person's accounts as them: use each company's own process for a deceased user.",
+   "source": {"cite": "Digital Estate Inventory skill, Reactive mode, Track A (CC BY 4.0)", "url": "https://github.com/digital-estate-inventory/digital-estate-inventory"}
+  },
+  {
+   "id": "uk-tell-us-once",
+   "kind": "deadline", "phase": "first-days", "order": 30, "govuk_step": 2, "applies": ["all"],
+   "title": "Tell government once, with Tell Us Once",
+   "contact": "the registrar; Tell Us Once online or by phone",
+   "detail": "Tell Us Once reports a death to most government organisations in one go, including HMRC and DWP. The registrar explains it when you register, and either completes it with you or gives you a unique reference number. Use the service within 28 days of getting the number. It works if the person lived in England, Scotland or Wales; not if they lived in Northern Ireland or permanently abroad. You need permission from the surviving spouse or civil partner, next of kin, executor or administrator before giving their details. Have ready the person's National Insurance number, passport and driving licence numbers, vehicle registrations, council, benefits and public-sector pension details.",
+   "clock": {"from": "reference", "amount": 28, "unit": "days", "roll": false, "means": "deadline", "label": "use Tell Us Once by"},
+   "source": {"cite": "GOV.UK, What to do after someone dies: Tell Us Once", "url": "https://www.gov.uk/after-a-death/organisations-you-need-to-contact-and-tell-us-once"}
+  },
+  {
+   "id": "uk-without-tell-us-once",
+   "kind": "step", "phase": "first-days", "order": 40, "govuk_step": 2, "applies": ["no-tell-us-once"],
+   "title": "Tell government yourself if you cannot use Tell Us Once",
+   "contact": "HMRC Bereavement Helpline; DWP Bereavement Service 0800 151 2012; DVLA; HM Passport Office",
+   "detail": "Call HMRC's Bereavement Helpline (or send form P1000), the DWP Bereavement Service to stop benefits and State Pension, DVLA for a licence or vehicle, and HM Passport Office with its form. If the person lived abroad, contact the International Pension Centre instead of DWP.",
+   "source": {"cite": "GOV.UK, What to do after someone dies: Report the death without a Tell Us Once reference number", "url": "https://www.gov.uk/after-a-death/report-without-tell-us-once"}
+  },
+  {
+   "id": "uk-child-benefit",
+   "kind": "deadline", "phase": "first-weeks", "order": 50, "applies": ["child-benefit"],
+   "title": "Tell the Child Benefit Office",
+   "contact": "Child Benefit Office",
+   "detail": "Report the death of a child, or of the parent getting Child Benefit, within 8 weeks of the death.",
+   "clock": {"from": "death", "amount": 56, "unit": "days", "roll": false, "means": "deadline", "label": "tell the Child Benefit Office by"},
+   "source": {"cite": "GOV.UK, What to do after someone dies: Report the death without a Tell Us Once reference number", "url": "https://www.gov.uk/after-a-death/report-without-tell-us-once"}
+  },
+  {
+   "id": "uk-tell-others",
+   "kind": "step", "phase": "first-weeks", "order": 60, "govuk_step": 2, "applies": ["all"],
+   "title": "Tell organisations outside government",
+   "contact": "employer, private and workplace pension providers, banks, mortgage and insurance providers, utilities, landlord",
+   "detail": "Tell Us Once does not reach them. If the person was getting pension payments, contact the provider as soon as possible to avoid having to repay. The Pension Tracing Service helps find workplace and personal pensions. Run `estate close` and `estate letter notify` for accounts.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 2); Report the death without a Tell Us Once reference number", "url": "https://www.gov.uk/when-someone-dies"}
+  },
+  {
+   "id": "uk-funeral",
+   "kind": "step", "phase": "first-weeks", "order": 70, "govuk_step": 3, "applies": ["all"],
+   "title": "Arrange the funeral",
+   "contact": "a funeral director",
+   "detail": "Give the green form to the funeral director, crematorium or burial authority before the funeral. Check for funeral wishes in the will or the person's papers.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 3); What to do after someone dies: Register the death", "url": "https://www.gov.uk/when-someone-dies"}
+  },
+  {
+   "id": "uk-funeral-payment",
+   "kind": "benefit", "phase": "first-weeks", "order": 80, "govuk_step": 3, "applies": ["low-income"],
+   "title": "Apply for a Funeral Expenses Payment",
+   "contact": "DWP Bereavement Service",
+   "detail": "Someone on a qualifying benefit who pays for a funeral may get help. Apply within 6 months of the funeral, even while waiting for a decision on the qualifying benefit. You can claim before the funeral with an invoice or signed contract from the funeral director, not an estimate. Northern Ireland has a different way to claim.",
+   "clock": {"from": "funeral", "amount": 6, "unit": "months", "roll": false, "means": "deadline", "label": "Funeral Expenses Payment claim due"},
+   "source": {"cite": "GOV.UK, Get help with funeral costs (Funeral Expenses Payment): Make a claim", "url": "https://www.gov.uk/funeral-payments"}
+  },
+  {
+   "id": "uk-bereavement-support",
+   "kind": "benefit", "phase": "first-weeks", "order": 90, "govuk_step": 4, "applies": ["partner"],
+   "title": "Claim Bereavement Support Payment",
+   "contact": "DWP Bereavement Service, 0800 151 2012, or online",
+   "detail": "For someone under State Pension age whose husband, wife, civil partner or live-in partner died, if the partner paid enough National Insurance or died from a work accident or disease. It is not means-tested. Claim within 3 months of the death to get the one-off payment and all 18 monthly payments; later claims get less; claims are usually possible up to 21 months after the death.",
+   "clock": {"from": "death", "amount": 3, "unit": "months", "roll": false, "means": "deadline", "label": "claim for the full amount by"},
+   "second_clock": {"from": "death", "amount": 21, "unit": "months", "roll": false, "means": "deadline", "label": "usual last day to claim"},
+   "source": {"cite": "GOV.UK, Bereavement Support Payment", "url": "https://www.gov.uk/bereavement-support-payment"}
+  },
+  {
+   "id": "uk-other-bereavement",
+   "kind": "benefit", "phase": "first-weeks", "order": 100, "govuk_step": 4, "applies": ["child-died", "guardian"],
+   "title": "Check Parental Bereavement Pay and Leave, or Guardian's Allowance",
+   "contact": "employer; HMRC Guardian's Allowance",
+   "detail": "Statutory Parental Bereavement Pay and Leave may apply if a child died or a baby was stillborn. Guardian's Allowance may apply to someone bringing up a child whose parents have died.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 4)", "url": "https://www.gov.uk/when-someone-dies"}
+  },
+  {
+   "id": "uk-own-benefits",
+   "kind": "step", "phase": "first-months", "order": 110, "govuk_step": 5, "applies": ["partner", "child-died"],
+   "title": "Sort out your own tax, pension and benefits",
+   "contact": "HMRC; DWP; your pension provider",
+   "detail": "Your tax, benefit claims and pension may change depending on your relationship with the person who died.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 5)", "url": "https://www.gov.uk/death-spouse-benefits-tax-pension"}
+  },
+  {
+   "id": "uk-support",
+   "kind": "step", "phase": "first-months", "order": 120, "govuk_step": 6, "applies": ["all"],
+   "title": "Find bereavement support",
+   "contact": "local council bereavement services; support organisations",
+   "detail": "GOV.UK lists help with grief and with the practical tasks, and local council services.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 6)", "url": "https://www.gov.uk/after-a-death/bereavement-help-and-support"}
+  },
+  {
+   "id": "uk-visa",
+   "kind": "step", "phase": "first-months", "order": 130, "govuk_step": 7, "applies": ["visa"],
+   "title": "Check whether you need to apply to stay in the UK",
+   "contact": "UK Visas and Immigration",
+   "detail": "If your right to live in the UK depends on your relationship with the person who died, you might need a new visa. Check the rules for partners of British citizens or settled people and of HM Forces members, or contact UKVI.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 7)", "url": "https://www.gov.uk/visas-partner-dies"}
+  },
+  {
+   "id": "uk-value-estate",
+   "kind": "step", "phase": "first-months", "order": 140, "govuk_step": 8, "applies": ["all"],
+   "title": "Value the estate and check for Inheritance Tax",
+   "contact": "HMRC; a probate practitioner or solicitor",
+   "detail": "Estimate the value of the property, money and possessions. Even with no tax to pay, the probate application needs the estimated value. If the estate owes Inheritance Tax, its value must be reported on form IHT400 within one year, and probate cannot be applied for until that is done.",
+   "source": {"cite": "GOV.UK, Applying for probate: What is probate; What to do when someone dies: step by step (step 8)", "url": "https://www.gov.uk/valuing-estate-of-someone-who-died"}
+  },
+  {
+   "id": "uk-iht-pay",
+   "kind": "deadline", "phase": "first-months", "order": 150, "govuk_step": 8, "applies": ["inheritance-tax"],
+   "title": "Pay any Inheritance Tax by the end of the sixth month",
+   "contact": "HMRC",
+   "detail": "Inheritance Tax must be paid by the end of the sixth month after the person died (a death in January means 31 July). HMRC charges interest after that. Get a payment reference number at least 3 weeks before paying. A payment usually has to be made before probate is granted. Trusts have different dates.",
+   "clock": {"from": "death", "amount": 6, "unit": "end_of_month", "roll": false, "means": "deadline", "label": "Inheritance Tax due"},
+   "source": {"cite": "GOV.UK, Pay your Inheritance Tax bill", "url": "https://www.gov.uk/paying-inheritance-tax"}
+  },
+  {
+   "id": "uk-probate",
+   "kind": "step", "phase": "first-months", "order": 160, "govuk_step": 9, "applies": ["all"],
+   "title": "Check whether probate is needed, then apply",
+   "contact": "each bank and financial company; HM Courts and Tribunals Service probate service",
+   "detail": "Probate is the legal right to deal with the estate. Each organisation has its own rules; probate may not be needed if the person only had savings, or owned money or property jointly as joint tenants. Executors named in the will can apply; with no will, the closest living relative. The original will must be sent, not a photocopy. Do not make financial plans or put property on the market until probate is granted. Scotland ('confirmation') and Northern Ireland have different rules.",
+   "source": {"cite": "GOV.UK, Applying for probate", "url": "https://www.gov.uk/applying-for-probate"}
+  },
+  {
+   "id": "uk-deal-with-estate",
+   "kind": "step", "phase": "later", "order": 170, "govuk_step": 10, "applies": ["all"],
+   "title": "Pay debts and taxes, then distribute the estate",
+   "contact": "the executor or administrator; HM Land Registry for property records",
+   "detail": "Pay any debts or taxes the person owed, then distribute the estate as the will or the law sets out, and update property records.",
+   "source": {"cite": "GOV.UK, What to do when someone dies: step by step (step 10)", "url": "https://www.gov.uk/probate-estate"}
+  },
+  {
+   "id": "uk-digital-accounts",
+   "kind": "step", "phase": "first-months", "order": 180, "applies": ["all"],
+   "title": "Save photos and files, then memorialize or close online accounts",
+   "contact": "each platform's deceased-user process",
+   "detail": "Download what the family wants to keep before closing anything; some companies delete data once an account closes. Check for a legacy contact first. Companies do not hand over passwords. Run `estate platforms` and `estate close`.",
+   "source": {"cite": "Google, Submit a request regarding a deceased user's account; Digital Estate Inventory skill, Reactive mode (CC BY 4.0)", "url": "https://support.google.com/accounts/troubleshooter/6357590?hl=en"}
+  }
+ ]
+}
