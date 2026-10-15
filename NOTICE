@@ -248,3 +248,13 @@ Dedicated to the public domain under CC0 1.0 Universal; credited, not required.
 == real-estate (skills/real-estate) ==
 
 Adapts no third-party code or text. Its rules restate US government works (the United States Code, the Code of Federal Regulations, Federal Register notices, FBI IC3 publications and a 1995 HUD memorandum), state statutes, and facts from the National Association of REALTORS' public pages, in its own words.
+
+== legal-self-help (skills/legal-self-help) ==
+
+Bundles a subset of the Datenanfragen company database (https://github.com/datenanfragen/data), commit 7fafd2f73603: companies' privacy contacts and the data protection supervisory authorities, in references/data/companies.json, selected and reshaped by tools/build-legal-self-help-data.py. Its GDPR request letters follow the structure of that repository's English request templates, shortened, reworded and checked against the Regulation. Neither Datenanfragen nor any court or agency endorses this skill.
+
+Dedicated to the public domain under CC0 1.0 Universal; credited, not required.
+
+Its triage classes, cross-issue spotting and deadline warning steps were informed by the legal-clinic plugin in Anthropic's claude-for-legal (https://github.com/anthropics/claude-for-legal, Apache-2.0, commit 4a6c651889c9), and its small-claims checklists by Suffolk LIT Lab's docassemble-AssemblyLine (https://github.com/SuffolkLITLab/docassemble-AssemblyLine, MIT, commit eb37e033b08d) and Illinois Legal Aid Online's docassemble-SmallClaimsComplaint (https://github.com/IllinoisLegalAidOnline/docassemble-SmallClaimsComplaint, MIT, commit 311319b7007d). Its rules come from US federal and state statutes, regulations and court pages, EU and UK legislation, and California Privacy Protection Agency publications, each cited in references/data/.
+
+Ideas only: no code or text was copied.
