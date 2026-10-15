@@ -1,0 +1,37 @@
+{
+ "about": "The document-request ladder firm remind drafts from: four stages, each sent only after the owner approves it. A stage is offered once the previous stage was logged as sent at least 'after_days' days earlier. Placeholders in braces are filled by the command from the client record, the missing items and the deadline calendar; anything it cannot fill stays visible so the draft fails firm lint. Written for this skill.",
+ "need_by_days_before_deadline": {"1": 21, "2": 21, "3": 10, "4": 5},
+ "need_by_min_days_from_today": {"1": 7, "2": 7, "3": 5, "4": 3},
+ "stages": [
+  {
+   "stage": 1, "name": "request", "after_days": 0,
+   "subject": "Documents for your {year} {return_label}",
+   "email": "Hi {first},\n\nTo prepare your {year} {return_label}, we need the following:\n{items_list}\n\nPlease send them through {portal} by {need_by}. Please do not send Social Security numbers or bank account numbers by email or text. If an item does not apply this year, just let us know and we will take it off the list.\n\nThank you,\n{firm}",
+   "message": "Hi {first}, this is {firm}. For your {year} {return_label} we need: {items_inline}. Please send them through {portal} by {need_by}. If something does not apply this year, just tell us."
+  },
+  {
+   "stage": 2, "name": "reminder", "after_days": 7,
+   "subject": "Reminder: documents for your {year} {return_label}",
+   "email": "Hi {first},\n\nA quick reminder about your {year} {return_label}. {received_line}We still need:\n{items_list}\n\nCould you send them through {portal} by {need_by}? If you have questions about any item, reply here or call us.\n\nThank you,\n{firm}",
+   "message": "Hi {first}, a reminder from {firm}. {received_line}For your {year} {return_label} we still need: {items_inline}. Could you send them through {portal} by {need_by}?"
+  },
+  {
+   "stage": 3, "name": "deadline", "after_days": 7,
+   "subject": "Your {year} {return_label}: items needed by {need_by}",
+   "email": "Hi {first},\n\nThe federal deadline for your {year} {return_label} is {deadline}. To finish on time we need these items by {need_by}:\n{items_list}\n\n{extension_line}Would a short call help? We are glad to go through the list with you.\n\nThank you,\n{firm}",
+   "message": "Hi {first}, {firm} here. Your {year} {return_label} is due {deadline}. To finish on time we need by {need_by}: {items_inline}. {extension_line}Would a short call help?"
+  },
+  {
+   "stage": 4, "name": "final", "after_days": 7,
+   "subject": "Last reminder before {deadline}: your {year} {return_label}",
+   "email": "Hi {first},\n\nThis is our last reminder before the {deadline} deadline for your {year} {return_label}. We still need:\n{items_list}\n\n{fallback_line}Please send what you have through {portal} by {need_by}, even if something is still missing.\n\nThank you,\n{firm}",
+   "message": "Hi {first}, last reminder from {firm} before your {year} {return_label} deadline of {deadline}. Still needed: {items_inline}. {fallback_line}Please send what you have by {need_by}."
+  }
+ ],
+ "lines": {
+  "received": "Thank you for the {received_count} you have already sent. ",
+  "extension": "If the items will not be ready, we can talk about an extension. An extension gives more time to file, not more time to pay. ",
+  "fallback_extension": "Without these items we will need to file an extension and finish the return when they arrive. An extension gives more time to file, not more time to pay. ",
+  "fallback_none": "Without these items we may not be able to file on time. "
+ }
+}

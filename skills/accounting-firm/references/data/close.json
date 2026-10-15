@@ -1,0 +1,28 @@
+{
+ "about": "A month-end close checklist for a small bookkeeping client and the matching rules firm close rec uses on owner-exported CSVs. Adapted from the close-management and reconciliation skills (finance plugin) and the month-end-prep skill (small-business plugin) of Anthropic's knowledge-work-plugins, commit e6b505348c39, Apache License 2.0: shortened for a small client with one ledger, connectors replaced by CSV exports, steps renamed and regrouped, dependencies simplified to business days after month end, and a bank-reconciliation summary added. These are working conventions, not law; the firm may change them.",
+ "source": {"cite": "anthropics/knowledge-work-plugins, finance/skills/close-management, finance/skills/reconciliation, small-business/skills/month-end-prep (Apache-2.0), changed as described", "url": "https://github.com/anthropics/knowledge-work-plugins"},
+ "tasks": [
+  {"id": "statements", "title": "Get the month-end bank, card and loan statements and the processor payout reports", "day": 1},
+  {"id": "cash", "title": "Record all receipts and payments through the last day of the month", "day": 1},
+  {"id": "uncategorized", "title": "Clear uncategorized and needs-review transactions with the client", "day": 2},
+  {"id": "bank-rec", "title": "Reconcile each bank and card account to its statement (firm close rec)", "day": 2},
+  {"id": "processors", "title": "Match processor payouts (net of fees) to bank deposits; refunds to credit memos", "day": 2},
+  {"id": "duplicates", "title": "Review possible duplicate bills, charges and deposits", "day": 2},
+  {"id": "receipts", "title": "Request missing receipts from the client", "day": 3},
+  {"id": "payroll", "title": "Tie payroll expense and liabilities to the payroll reports", "day": 3},
+  {"id": "ar-ap", "title": "Tie receivables and payables to their aging reports", "day": 3},
+  {"id": "accruals", "title": "Post recurring entries the engagement covers (depreciation, prepaids, accruals)", "day": 3},
+  {"id": "balance-sheet", "title": "Reconcile the remaining balance sheet accounts; carry open items with their age", "day": 4},
+  {"id": "review", "title": "Review the profit and loss against last month and last year; explain large swings", "day": 4},
+  {"id": "signoff", "title": "Client or owner sign-off on open items before the packet goes out", "day": 5},
+  {"id": "packet", "title": "Send the close packet and lock the period in the ledger", "day": 5}
+ ],
+ "matching": {
+  "date_window_days": 2,
+  "rounding_tolerance": 0.50,
+  "duplicate_amount_tolerance": 0.01,
+  "duplicate_window_days": 5,
+  "receipt_minimum": 25.00,
+  "aging_buckets": [[0, 30, "current"], [31, 60, "aging"], [61, 90, "overdue"], [91, null, "stale"]]
+ }
+}

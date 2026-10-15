@@ -1,0 +1,171 @@
+{
+ "about": "Outlines for an engagement letter, one per service, written for this skill (no AICPA or other copyrighted template is used). Each outline lists the sections a letter covers and the questions the owner answers; legal duties that shape a section name their source. The owner, or the firm's lawyer, writes and approves the final letter; the outline is not a contract.",
+ "checked": "2026-10-15",
+ "common": [
+  {
+   "id": "parties",
+   "section": "Parties and the tax years or periods covered"
+  },
+  {
+   "id": "scope",
+   "section": "Services included, stated as a list"
+  },
+  {
+   "id": "exclusions",
+   "section": "Services not included (for example state returns not listed, amended returns, audits and notices, bookkeeping clean-up, tax planning)"
+  },
+  {
+   "id": "client-duties",
+   "section": "What the client provides and by when: complete and accurate information, documents by the firm's cut-off date, prompt answers"
+  },
+  {
+   "id": "accuracy",
+   "section": "The client is responsible for the accuracy of the information and for keeping records that support the return; the firm relies on it but asks about anything that looks incorrect, inconsistent or incomplete",
+   "source": {
+    "cite": "31 CFR 10.34(d)",
+    "url": "https://www.ecfr.gov/current/title-31/section-10.34"
+   }
+  },
+  {
+   "id": "errors",
+   "section": "If the firm learns of an error or omission on a return, it tells the client promptly and explains the consequences",
+   "source": {
+    "cite": "31 CFR 10.21",
+    "url": "https://www.ecfr.gov/current/title-31/section-10.21"
+   }
+  },
+  {
+   "id": "deadlines",
+   "section": "Deadlines and extensions: documents received after the cut-off date may require an extension; an extension of time to file is not an extension of time to pay"
+  },
+  {
+   "id": "fees",
+   "section": "Fees, billing and payment terms, and what happens to work if fees are unpaid"
+  },
+  {
+   "id": "records",
+   "section": "Return of client records on request, even during a fee dispute (state law may allow keeping the firm's own work product); the firm keeps copies",
+   "source": {
+    "cite": "31 CFR 10.28",
+    "url": "https://www.ecfr.gov/current/title-31/section-10.28"
+   }
+  },
+  {
+   "id": "confidentiality",
+   "section": "Confidentiality and data security under the firm's written information security plan; how documents are exchanged (secure portal, never plain email for personal data)",
+   "source": {
+    "cite": "16 CFR 314.4; IRS Publication 5708",
+    "url": "https://www.irs.gov/pub/irs-pdf/p5708.pdf"
+   }
+  },
+  {
+   "id": "consent-7216",
+   "section": "Any consent to disclose or use tax return information beyond preparing the return is a separate signed document attached to the letter, never a clause in it",
+   "source": {
+    "cite": "26 CFR 301.7216-3; Rev. Proc. 2013-14, section 5.01",
+    "url": "https://www.irs.gov/irb/2013-03_IRB"
+   }
+  },
+  {
+   "id": "ai-use",
+   "section": "How the firm uses software and AI assistants: what they do, that a professional reviews every output, where client data is processed and stored, and whether any provider is outside the United States"
+  },
+  {
+   "id": "term",
+   "section": "Term, ending the engagement and what the firm delivers at the end"
+  },
+  {
+   "id": "signatures",
+   "section": "Signatures and dates of the client and the firm"
+  }
+ ],
+ "services": {
+  "individual-return": {
+   "label": "Individual income tax return (Form 1040)",
+   "sections": [
+    "e-file signature authorization on Form 8879 after the client reviews the completed return",
+    "a complete copy of the return given to the client no later than when it is presented for signature, and the firm keeps a copy or record for 3 years",
+    "estimated tax vouchers for next year if the client wants them",
+    "dependents, filing status and credit eligibility facts the client confirms"
+   ],
+   "sources": [
+    {
+     "cite": "26 CFR 1.6107-1(a)-(b)",
+     "url": "https://www.ecfr.gov/current/title-26/section-1.6107-1"
+    }
+   ]
+  },
+  "business-return": {
+   "label": "Business income tax return (Form 1120-S, 1065 or 1120)",
+   "sections": [
+    "the entity, its year end and the states included",
+    "whether the firm prepares the owners' K-1s and the owners' own returns",
+    "books: whether the client delivers closed books or the firm does year-end adjustments",
+    "the client's responsibility for Forms 1099 and payroll filings unless engaged separately",
+    "a complete copy of the return for the client and the firm's copy kept for 3 years"
+   ],
+   "sources": [
+    {
+     "cite": "26 CFR 1.6107-1(a)-(b)",
+     "url": "https://www.ecfr.gov/current/title-26/section-1.6107-1"
+    }
+   ]
+  },
+  "nonprofit-return": {
+   "label": "Exempt organization return (Form 990 series)",
+   "sections": [
+    "which form the organization files and why",
+    "the organization provides board-approved financial statements and governance answers",
+    "public inspection: the completed Form 990 is generally open to public inspection; parts of Schedule B can be, and all of it for section 527 organizations"
+   ],
+   "sources": [
+    {
+     "cite": "Instructions for Form 990 (2025), public inspection",
+     "url": "https://www.irs.gov/instructions/i990"
+    }
+   ]
+  },
+  "bookkeeping": {
+   "label": "Monthly bookkeeping and close",
+   "sections": [
+    "the ledger, the accounts and the month-end deadline",
+    "the client keeps receipts and answers categorization questions within an agreed time",
+    "the firm does not hold the client's bank or ledger passwords; access is by the client's invitation",
+    "what the monthly close packet contains",
+    "the firm does not approve or send payments for the client unless separately agreed in writing"
+   ]
+  },
+  "payroll": {
+   "label": "Payroll tax filings",
+   "sections": [
+    "which returns the firm prepares (941, 940, W-2 and W-3, state filings if engaged)",
+    "who makes deposits and by when; the client remains responsible for timely deposits",
+    "the client reports hires, terminations and pay changes before each payroll"
+   ]
+  },
+  "information-returns": {
+   "label": "Forms 1099 for the client's payees",
+   "sections": [
+    "the client provides the vendor payment report and a Form W-9 for each payee by the firm's cut-off date",
+    "the firm applies the reporting threshold for the payment year",
+    "payments by card or payment app are reported on Form 1099-K by the processor, not by the client"
+   ],
+   "sources": [
+    {
+     "cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+     "url": "https://www.irs.gov/instructions/i1099mec"
+    }
+   ]
+  },
+  "notice-representation": {
+   "label": "IRS notice response and representation",
+   "sections": [
+    "the notice, tax year and issue covered; other years or issues need a new agreement",
+    "Form 2848 (representation) or Form 8821 (information only) signed by the client",
+    "the client provides documents by the date the firm needs to meet the response deadline",
+    "the firm drafts responses for the client's review; it makes no promise about the IRS's decision",
+    "a Tax Court petition or other litigation is outside this engagement unless agreed in writing"
+   ]
+  }
+ }
+}
