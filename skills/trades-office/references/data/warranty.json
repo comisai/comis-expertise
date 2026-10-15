@@ -1,0 +1,51 @@
+{
+  "about": "Manufacturer warranty registration windows for residential HVAC equipment, read on each manufacturer's own page on the checked date. A window counts from the installation date (or, where the page says so, the closing date of a newly built home). The command refuses installation dates outside 'covers'. Manufacturers change their terms; the warranty certificate that ships with the unit governs. A brand that is not listed has no verified window here: the owner reads its warranty and records the date with --due.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2026-01-01", "until": "2027-06-30"},
+  "rules": [
+    {
+      "id": "trane",
+      "brand": "Trane",
+      "aliases": ["trane"],
+      "in_force_from": null,
+      "in_force_until": null,
+      "window_days": 60,
+      "counts_from": "installation",
+      "if_missed": "The unit keeps only the Base Limited Warranty, which Trane says typically lasts five years instead of the Registered Limited Warranty's typical ten. Both cover parts, not labor.",
+      "exempt": [],
+      "exempt_note": "Trane says registration exclusions vary by US state and Canadian province.",
+      "source": {"cite": "Trane, Warranty and Registration", "url": "https://www.trane.com/residential/en/resources/warranty-and-registration/"}
+    },
+    {
+      "id": "american-standard",
+      "brand": "American Standard",
+      "aliases": ["american standard", "americanstandard", "american standard heating and air conditioning"],
+      "in_force_from": null,
+      "in_force_until": null,
+      "window_days": 60,
+      "counts_from": "installation",
+      "if_missed": "The unit keeps only the Base Limited Warranty, which American Standard says typically lasts five years instead of up to ten when registered. Both cover parts, not labor.",
+      "exempt": [],
+      "exempt_note": "Check the warranty certificate for state exclusions.",
+      "source": {"cite": "American Standard, Warranty and Registration", "url": "https://www.americanstandardair.com/resources/warranty-and-registration/"}
+    },
+    {
+      "id": "lennox",
+      "brand": "Lennox",
+      "aliases": ["lennox"],
+      "in_force_from": null,
+      "in_force_until": null,
+      "window_days": 60,
+      "counts_from": "installation, or the closing date for a newly built home",
+      "if_missed": "Registration is needed outside the exempt places to obtain the registered warranty benefits; read the certificate for the unregistered terms.",
+      "exempt": [
+        {"region": "CA", "installed_from": null},
+        {"region": "FL", "installed_from": null},
+        {"region": "GA", "installed_from": "2026-01-01"},
+        {"region": "QC", "installed_from": null}
+      ],
+      "exempt_note": "In California, Florida, Georgia (units installed on or after 1 January 2026), Quebec and other places that prohibit registration requirements, eligible equipment gets the parts-only Extended Limited Warranty automatically, and the homeowner has 60 days to choose the alternative coverage that shortens the parts term but includes labor.",
+      "source": {"cite": "Lennox Support FAQ, 'Can equipment be registered after 60 days...' (modified March 19, 2026)", "url": "https://www.lennox.com/buyers-guide/guide-to-hvac/faqs/equipment-registered-after-installation-or-closing"}
+    }
+  ]
+}
