@@ -1,0 +1,199 @@
+{
+  "about": "Debt-collection rules under Regulation F (12 CFR part 1006) and the Fair Debt Collection Practices Act (15 U.S.C. 1692-1692p) that the debt command uses. Regulation F took effect on 30 November 2021 (85 FR 76734; 86 FR 5766). Each rule was read in the eCFR text in force on 2026-10-13; part 1006 was last amended on 2023-04-19. Summaries are this skill's own words; quotes are marked. US government works, public domain.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2021-11-30", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "regf-coverage",
+      "topic": "coverage",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "Regulation F covers debt collectors collecting consumer debt: money owed for personal, family or household purposes. A debt collector is a business whose main purpose is collecting debts, or that regularly collects debts owed to someone else. A creditor collecting its own debt in its own name is generally not covered; a creditor using another name that suggests a third party is.",
+      "source": {"cite": "12 CFR 1006.2(h), (i)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.2"}
+    },
+    {
+      "id": "regf-validation-info",
+      "topic": "validation",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector must give the validation information in its first communication or within five days of it, in a validation notice or orally. Model Form B-1 is a safe harbor.",
+      "elements": [
+        {"id": "debt-collector-statement", "text": "a statement that the communication is from a debt collector attempting to collect a debt", "cite": "12 CFR 1006.34(c)(1); 1006.18(e)"},
+        {"id": "collector-name-address", "text": "the collector's name and the mailing address where it accepts disputes", "cite": "12 CFR 1006.34(c)(2)(i)"},
+        {"id": "consumer-name-address", "text": "the consumer's name and mailing address", "cite": "12 CFR 1006.34(c)(2)(ii)"},
+        {"id": "itemization-creditor", "text": "for a consumer financial product, the creditor on the itemization date", "cite": "12 CFR 1006.34(c)(2)(iii)"},
+        {"id": "account-number", "text": "the account number (or a truncated one) on the itemization date", "cite": "12 CFR 1006.34(c)(2)(iv)"},
+        {"id": "current-creditor", "text": "the name of the creditor the debt is owed to now", "cite": "12 CFR 1006.34(c)(2)(v)"},
+        {"id": "itemization-date", "text": "the itemization date (last statement, charge-off, last payment, transaction or judgment date)", "cite": "12 CFR 1006.34(b)(3), (c)(2)(vi)"},
+        {"id": "itemization-amount", "text": "the amount of the debt on the itemization date", "cite": "12 CFR 1006.34(c)(2)(vii)"},
+        {"id": "itemization", "text": "an itemization of interest, fees, payments and credits since the itemization date", "cite": "12 CFR 1006.34(c)(2)(viii)"},
+        {"id": "current-amount", "text": "the current amount of the debt", "cite": "12 CFR 1006.34(c)(2)(ix)"},
+        {"id": "dispute-end-date", "text": "the validation period end date, with the right to dispute in writing by then", "cite": "12 CFR 1006.34(c)(3)(i)"},
+        {"id": "original-creditor-request", "text": "the right to ask in writing by the end date for the original creditor's name and address", "cite": "12 CFR 1006.34(c)(3)(ii)"},
+        {"id": "assumed-valid", "text": "a statement that the collector will assume the debt is valid unless the consumer disputes by the end date", "cite": "12 CFR 1006.34(c)(3)(iii)"},
+        {"id": "cfpb-website", "text": "for a consumer financial product, a pointer to www.cfpb.gov/debt-collection", "cite": "12 CFR 1006.34(c)(3)(iv)"},
+        {"id": "response-prompts", "text": "a response section with dispute prompts such as \"This is not my debt.\" and \"The amount is wrong.\"", "cite": "12 CFR 1006.34(c)(4)"}
+      ],
+      "source": {"cite": "12 CFR 1006.34(a), (c), (d)(2)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.34"}
+    },
+    {
+      "id": "regf-validation-period",
+      "topic": "validation",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "The validation period starts when the collector provides the validation information and ends 30 days after the consumer receives it or is assumed to receive it. The collector may assume receipt on any date at least five days after providing it, not counting Saturdays, Sundays and the legal public holidays in 5 U.S.C. 6103(a). So the earliest end date a collector may use is: date provided, plus five such business days, plus 30 calendar days. The rule does not move an end date that falls on a weekend or holiday.",
+      "quote": "ending 30 days after the consumer receives or is assumed to receive the validation information",
+      "assumed_receipt_business_days": 5,
+      "period_days": 30,
+      "holidays": "5 U.S.C. 6103(a)",
+      "source": {"cite": "12 CFR 1006.34(b)(5); Supplement I, comment 34(b)(5)-1 and -2", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.34#p-1006.34(b)(5)"}
+    },
+    {
+      "id": "regf-dispute-effect",
+      "topic": "validation",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "If the consumer disputes the debt in writing within the validation period, the collector must stop collecting the debt, or the disputed part, until it sends verification of the debt or a copy of a judgment. Regulation F sets no deadline for sending verification; collection simply stays paused until it does. A dispute after the period is still worth sending, but this pause is not required.",
+      "source": {"cite": "12 CFR 1006.38(d)(2); 15 U.S.C. 1692g(b)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.38"}
+    },
+    {
+      "id": "regf-original-creditor",
+      "topic": "validation",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "If the consumer asks in writing within the validation period for the original creditor's name and address, the collector must stop collecting until it sends them, or tells the consumer the original and current creditor are the same.",
+      "source": {"cite": "12 CFR 1006.38(c)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.38"}
+    },
+    {
+      "id": "regf-no-admission",
+      "topic": "validation",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "Not disputing a debt is not a legal admission that the consumer owes it.",
+      "source": {"cite": "12 CFR 1006.38(d)(1)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.38"}
+    },
+    {
+      "id": "regf-overshadowing",
+      "topic": "validation",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "During the validation period a collector must not act or communicate in a way that overshadows or contradicts the consumer's rights to dispute and to ask for the original creditor, for example by demanding payment before the end date in a way that hides those rights.",
+      "source": {"cite": "12 CFR 1006.38(b)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.38"}
+    },
+    {
+      "id": "regf-call-frequency",
+      "topic": "calls",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector is presumed to violate the ban on repeated calls if it calls a person about a particular debt more than seven times within seven consecutive days, or calls within seven consecutive days after a telephone conversation about that debt (the conversation day is day one). Calls made with the person's prior consent (for seven days), calls that do not connect, and calls to the person's attorney or the creditor do not count. The presumption can be rebutted; it applies per person and per debt (student loans serviced under one account number count as one debt).",
+      "max_calls": 7,
+      "window_days": 7,
+      "after_conversation_days": 7,
+      "source": {"cite": "12 CFR 1006.14(b)(2)-(4)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.14"}
+    },
+    {
+      "id": "regf-inconvenient-times",
+      "topic": "contact",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "Without knowing otherwise, a collector must treat times before 8:00 a.m. and after 9:00 p.m. local time at the consumer's location as inconvenient. It also must not contact the consumer at a time or place it knows is inconvenient, at work if it knows the employer prohibits it, or directly if it knows the consumer has a lawyer for the debt (unless the lawyer fails to respond or consents).",
+      "source": {"cite": "12 CFR 1006.6(b)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.6"}
+    },
+    {
+      "id": "regf-cease",
+      "topic": "cease",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "If the consumer tells a collector in writing to stop communicating, or that they refuse to pay, the collector must stop, except to say it is ending its efforts or to notify the consumer of a specific remedy it or the creditor may use or intends to use, such as a lawsuit. Stopping contact does not cancel the debt.",
+      "source": {"cite": "12 CFR 1006.6(c); 15 U.S.C. 1692c(c)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.6"}
+    },
+    {
+      "id": "regf-medium",
+      "topic": "contact",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A person can ask a collector not to use a particular medium, such as phone, text or email, and the collector must honor it. Every electronic message from a collector must include a simple way to opt out of that address or number.",
+      "source": {"cite": "12 CFR 1006.14(h); 1006.6(e)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.14"}
+    },
+    {
+      "id": "regf-time-barred",
+      "topic": "time-barred",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector must not sue or threaten to sue to collect a time-barred debt, one whose statute of limitations has run. The time limit is set by state law and varies by state and type of debt. A collector may still ask for voluntary payment. In some states a payment, a promise to pay or a written acknowledgment can restart the time limit (FTC).",
+      "quote": "A debt collector must not bring or threaten to bring a legal action against a consumer to collect a time-barred debt.",
+      "source": {"cite": "12 CFR 1006.26(b)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.26"},
+      "also": {"cite": "FTC, Debt Collection FAQs (March 2023)", "url": "https://consumer.ftc.gov/articles/debt-collection-faqs"}
+    },
+    {
+      "id": "regf-false-threats",
+      "topic": "conduct",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector must not suggest that not paying will lead to arrest, jail, or seizure or garnishment of property or wages unless that action is lawful and actually intended, must not threaten any action it cannot legally take or does not intend to take, and must not misstate the amount or legal status of the debt.",
+      "source": {"cite": "12 CFR 1006.18(b)(2)-(3), (c)(1)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.18"}
+    },
+    {
+      "id": "regf-false-identity",
+      "topic": "conduct",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector must not falsely claim to be or work for the government, a credit bureau or a lawyer, must not send papers that look like court or government documents, and must use its true business name.",
+      "source": {"cite": "12 CFR 1006.18(b)(1), (c)(3)-(4)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.18"}
+    },
+    {
+      "id": "regf-disputed-reporting",
+      "topic": "credit",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector that reports a debt to a credit bureau must not report information it knows is false, including failing to say that a disputed debt is disputed. Before it first reports a debt, it must speak with the consumer or mail or send a message and wait a reasonable time for a notice that it could not be delivered.",
+      "source": {"cite": "12 CFR 1006.18(c)(2); 1006.30(a)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.30"}
+    },
+    {
+      "id": "regf-unauthorized-amounts",
+      "topic": "conduct",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector may collect only amounts, including interest and fees, that the agreement creating the debt expressly allows or that the law permits. A single payment covering several debts must not be applied to a disputed debt, and must follow the consumer's directions.",
+      "source": {"cite": "12 CFR 1006.22(b); 1006.30(c)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.22"}
+    },
+    {
+      "id": "regf-media-limits",
+      "topic": "conduct",
+      "in_force_from": "2021-11-30",
+      "in_force_until": null,
+      "summary": "A collector must not write to a consumer about a debt on a postcard, put collection language on an envelope, email a work address it knows the employer provides (with narrow exceptions), or contact a person on social media in a way the public or the person's contacts can see.",
+      "source": {"cite": "12 CFR 1006.22(f)", "url": "https://www.ecfr.gov/current/title-12/part-1006/section-1006.22"}
+    },
+    {
+      "id": "fdcpa-suit-limit",
+      "topic": "escalation",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A lawsuit to enforce the FDCPA must be brought within one year from the date of the violation. How the date applies is a question for a consumer attorney; talk to one well before the year ends.",
+      "years": 1,
+      "source": {"cite": "15 U.S.C. 1692k(d)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapV-sec1692k.htm"}
+    },
+    {
+      "id": "nonprofit-hospital-collections",
+      "topic": "medical",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A nonprofit hospital must notify a patient about its financial assistance policy and wait at least 120 days after the first post-discharge bill, with 30 days' written notice, before extraordinary collection actions such as credit reporting, selling the debt or suing. It must accept assistance applications for at least 240 days after that bill. The health-appeals skill covers hospital bills and charity care in depth.",
+      "source": {"cite": "26 CFR 1.501(r)-6(c); 1.501(r)-1(b)(3)", "url": "https://www.ecfr.gov/current/title-26/section-1.501(r)-6"}
+    }
+  ],
+  "not_in_force": [
+    {
+      "id": "cfpb-medical-debt-guidance-withdrawn",
+      "summary": "The CFPB's 2024 advisory opinion on collecting medical debt under Regulation F (89 FR 80715) and its 2022 No Surprises Act bulletin (87 FR 3025) were withdrawn on 12 May 2025. Do not cite them.",
+      "source": {"cite": "90 FR 20084 (12 May 2025)", "url": "https://www.federalregister.gov/documents/2025/05/12/2025-08286/interpretive-rules-policy-statements-and-advisory-opinions-withdrawal"}
+    }
+  ],
+  "not_covered": [
+    "State statutes of limitations: the skill ships no state table. Ask the owner's state and the type of debt, and read the state's own code or ask legal aid.",
+    "State collection laws and collector licensing.",
+    "Collection by original creditors collecting in their own name, which Regulation F generally does not cover.",
+    "Garnishment, levy and exemption rules after a judgment."
+  ]
+}

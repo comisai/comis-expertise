@@ -1,0 +1,187 @@
+{
+  "about": "Federal Direct Loan repayment rules after P.L. 119-21 (signed 4 July 2025; the Education Department now calls it the Working Families Tax Cuts Act), as written in 34 CFR part 685 by the final rule at 91 FR 23768 (1 May 2026, effective 1 July 2026). The regulation text was read in the eCFR in force on 2026-10-13. Status items record court actions and Education Department statements with their dates. Summaries are this skill's own words. US government works, public domain. This module is dated: it refuses dates outside covers, and it says so when a question is unsettled.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2026-07-01", "until": "2027-06-30"},
+  "rules": [
+    {
+      "id": "rap-base-payment",
+      "topic": "rap",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "The Repayment Assistance Plan (RAP) starts from a yearly base payment set by adjusted gross income (AGI): $120 a year if AGI is $10,000 or less; otherwise a percentage of the whole AGI, 1% for AGI over $10,000 up to $20,000, rising one point per $10,000 band, to 10% for AGI over $100,000. Married borrowers filing jointly use combined AGI.",
+      "bands": [
+        {"up_to": 10000, "fixed": 120},
+        {"up_to": 20000, "percent": 1},
+        {"up_to": 30000, "percent": 2},
+        {"up_to": 40000, "percent": 3},
+        {"up_to": 50000, "percent": 4},
+        {"up_to": 60000, "percent": 5},
+        {"up_to": 70000, "percent": 6},
+        {"up_to": 80000, "percent": 7},
+        {"up_to": 90000, "percent": 8},
+        {"up_to": 100000, "percent": 9},
+        {"up_to": null, "percent": 10}
+      ],
+      "source": {"cite": "34 CFR 685.209(b)(2), (e)(1)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "rap-monthly-payment",
+      "topic": "rap",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "The RAP monthly payment is the base payment divided by 12, minus $50 for each dependent claimed on the borrower's tax return. A payment under $10 becomes $10. When a spouse's loans are included, the payment is multiplied by the borrower's share of the couple's eligible balance, again with a $10 floor.",
+      "dependent_reduction": 50,
+      "minimum": 10,
+      "source": {"cite": "34 CFR 685.209(b)(3), (f)(5), (g)(3)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "rap-interest",
+      "topic": "rap",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "Under RAP, interest that an on-time payment does not cover is not charged.",
+      "source": {"cite": "34 CFR 685.209(h)(4)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "rap-principal-match",
+      "topic": "rap",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "For each on-time RAP payment outside deferment or forbearance that lowers principal by less than $50, the Department lowers principal by the lesser of $50 or the payment, minus the part of the payment that went to principal. Paying ahead and advancing the due date gives up the match for those months.",
+      "max_match": 50,
+      "source": {"cite": "34 CFR 685.209(o)(2)-(3)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "rap-forgiveness",
+      "topic": "rap",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "RAP forgives the remaining balance after 360 qualifying monthly payments over at least 30 years.",
+      "payments": 360,
+      "source": {"cite": "34 CFR 685.209(k)(7)-(8)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "rap-eligible-loans",
+      "topic": "rap",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "RAP can repay Direct Subsidized and Unsubsidized Loans, Direct PLUS Loans made to graduate or professional students, and Direct Consolidation Loans that are not excepted consolidation loans, including loans in default. Parent PLUS Loans, and consolidation loans that repaid them, are excepted.",
+      "source": {"cite": "34 CFR 685.209(b)(6)-(8), (d)(4)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "new-loans-plans",
+      "topic": "plans",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "Direct Loans made on or after 1 July 2026 can be repaid only under the Tiered Standard plan or RAP. Only loans made before 1 July 2026 may use PAYE, IBR or ICR.",
+      "source": {"cite": "34 CFR 685.208(c); 685.209(d)(5)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "tiered-standard",
+      "topic": "tiered",
+      "in_force_from": "2026-07-01",
+      "in_force_until": null,
+      "summary": "The Tiered Standard plan has fixed monthly payments of at least $50 over a term set by the total Direct Loan balance when the borrower enters repayment: under $25,000, 10 years; $25,000 to under $50,000, 15 years; $50,000 to under $100,000, 20 years; $100,000 or more, 25 years. It applies to borrowers with a Direct Loan made on or after 1 July 2026, including those who also have older loans.",
+      "tiers": [
+        {"under": 25000, "years": 10},
+        {"under": 50000, "years": 15},
+        {"under": 100000, "years": 20},
+        {"under": null, "years": 25}
+      ],
+      "minimum": 50,
+      "source": {"cite": "34 CFR 685.208(b)(8), (c)(1)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.208"}
+    },
+    {
+      "id": "standard-10-year",
+      "topic": "plans",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A borrower with no Direct Loan made on or after 1 July 2026 keeps the older fixed plans: the 10-year standard plan (payments of at least $50), graduated and extended plans, and the consolidation standard plan whose term depends on the balance.",
+      "years": 10,
+      "minimum": 50,
+      "source": {"cite": "34 CFR 685.208(b)(1)-(7)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.208"}
+    },
+    {
+      "id": "ibr",
+      "topic": "ibr",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "Income-Based Repayment (IBR), for loans made before 1 July 2026: the monthly payment is 10% (a new borrower) or 15% (not a new borrower) of the amount by which AGI exceeds 150% of the HHS poverty guideline for the family size, divided by 12, but never more than the 10-year standard payment figured when the borrower entered IBR. A new borrower had no Direct or FFEL balance when taking a loan on or after 1 July 2014. A computed payment under $5 is $0, and $5 to under $10 is $10. Forgiveness comes after 240 payments (new borrower) or 300.",
+      "new_borrower_percent": 10,
+      "other_percent": 15,
+      "poverty_multiple": 1.5,
+      "forgiveness_payments": {"new": 240, "other": 300},
+      "source": {"cite": "34 CFR 685.209(b)(1), (b)(13)(ii), (f)(2)-(3), (g)(1)(iii), (k)(1)-(2)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "paye-icr-sunset",
+      "topic": "plans",
+      "in_force_from": null,
+      "in_force_until": "2028-06-30",
+      "summary": "PAYE and ICR stay open only to borrowers already using them on 1 July 2024 (and, for ICR, certain Parent PLUS consolidation borrowers) and only through 30 June 2028. Borrowers in PAYE or ICR must choose another plan before 1 July 2028; those who do not are moved to RAP, or to IBR for loans RAP cannot repay.",
+      "source": {"cite": "34 CFR 685.209(c)(4), (c)(5), (c)(7)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.209"}
+    },
+    {
+      "id": "pslf-qualifying-plans",
+      "topic": "pslf",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "Public Service Loan Forgiveness needs 120 qualifying monthly payments while working full time for a qualifying employer. Qualifying plans are the income-driven plans (including RAP), the 10-year standard plan, ICR payments received by 30 June 2028, and any other plan except the alternative plan when the payment is at least the 10-year standard payment. The Tiered Standard plan is not named, so its payments count only when they meet that last test.",
+      "payments": 120,
+      "source": {"cite": "34 CFR 685.219(b)(28), (c)", "url": "https://www.ecfr.gov/current/title-34/part-685/section-685.219"}
+    }
+  ],
+  "status": [
+    {
+      "id": "save-ended",
+      "settled": true,
+      "summary": "SAVE (also called REPAYE) has ended. On 27 March 2026 the Education Department said a court had approved its settlement with Missouri earlier that month, that it will enroll no new SAVE borrowers and will move all SAVE borrowers to other plans. From 1 July 2026 servicers send each SAVE borrower a notice with a 90-day deadline to choose a plan; borrowers who do not choose are placed in the Standard or the Tiered Standard plan. A motion by borrowers to intervene in that case was denied on 30 July 2026. The eCFR text of 34 CFR 685.209 still lists REPAYE through 30 June 2028; follow the servicer's notice and studentaid.gov, not that text.",
+      "dates": {"ed_announcement": "2026-03-27", "servicer_notices_from": "2026-07-01", "intervention_denied": "2026-07-30"},
+      "sources": [
+        {"cite": "US Department of Education press release (27 March 2026)", "url": "https://www.ed.gov/about/news/press-release/us-department-of-education-announces-next-steps-borrowers-enrolled-unlawful-save-plan"},
+        {"cite": "State of Missouri v. Trump, E.D. Mo. No. 4:24-cv-00520, ECF 116 (30 July 2026)", "url": "https://www.courtlistener.com/docket/68419292/state-of-missouri-v-trump/"},
+        {"cite": "Federal Student Aid, court actions", "url": "https://studentaid.gov/courtactions"}
+      ]
+    },
+    {
+      "id": "pslf-employer-rule",
+      "settled": false,
+      "summary": "Unsettled. The 31 October 2025 PSLF rule letting the Department exclude employers it finds have a \"substantial illegal purpose\" (90 FR 48966, effective 1 July 2026) was held unlawful and set aside on 30 June 2026 by the US District Court for the District of Massachusetts (Commonwealth of Massachusetts v. Department of Education; National Council of Nonprofits v. McMahon) and the US District Court for the District of Columbia (Robert F. Kennedy Center for Justice and Human Rights v. McMahon). The Department appealed on 27 August 2026 to the First Circuit (Nos. 26-1972, 26-1973) and the DC Circuit. The rule text still appears in 34 CFR 685.219. The skill does not predict the appeals; for a specific employer, the owner should check studentaid.gov and talk to the servicer or a lawyer.",
+      "dates": {"rule_published": "2025-10-31", "set_aside": "2026-06-30", "appealed": "2026-08-27"},
+      "sources": [
+        {"cite": "90 FR 48966 (31 October 2025)", "url": "https://www.federalregister.gov/documents/2025/10/31/2025-19729/william-d-ford-federal-direct-loan-direct-loan-program"},
+        {"cite": "D. Mass. No. 1:25-cv-13244, ECF 113 (30 June 2026) and ECF 115 notice of appeal (27 August 2026)", "url": "https://www.courtlistener.com/docket/71865482/commonwealth-of-massachusetts-v-us-department-of-education/"},
+        {"cite": "D. Mass. No. 1:25-cv-13242, ECF 127 (30 June 2026) and ECF 129 notice of appeal (27 August 2026)", "url": "https://www.courtlistener.com/docket/71865156/national-council-of-nonprofits-v-mcmahon/"},
+        {"cite": "D.D.C. No. 1:25-cv-03860, ECF 47 (30 June 2026) and ECF 52 notice of appeal (27 August 2026)", "url": "https://www.courtlistener.com/docket/71872572/robert-f-kennedy-center-for-justice-and-human-rights-v-mcmahon/"}
+      ]
+    },
+    {
+      "id": "rap-launch",
+      "settled": true,
+      "summary": "RAP and the Tiered Standard plan became available on 1 July 2026 under the final rule at 91 FR 23768.",
+      "dates": {"published": "2026-05-01", "effective": "2026-07-01"},
+      "sources": [
+        {"cite": "91 FR 23768 (1 May 2026)", "url": "https://www.federalregister.gov/documents/2026/05/01/2026-08556/reimagining-and-improving-student-education-federal-student-loan-program-final-regulations"}
+      ]
+    }
+  ],
+  "poverty_guidelines": {
+    "2026": {
+      "name": "2026 HHS poverty guidelines",
+      "covers": {"from": "2026-01-13", "until": "2026-12-31"},
+      "cite": "91 FR 1797 (15 January 2026)",
+      "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+      "48": {"sizes": [15960, 21640, 27320, 33000, 38680, 44360, 50040, 55720], "extra": 5680},
+      "ak": {"sizes": [19950, 27050, 34150, 41250, 48350, 55450, 62550, 69650], "extra": 7100},
+      "hi": {"sizes": [18360, 24890, 31420, 37950, 44480, 51010, 57540, 64070], "extra": 6530}
+    }
+  },
+  "not_covered": [
+    "Parent PLUS Loans and consolidation loans that repaid them: their plan choices depend on dates and past enrollment; read 34 CFR 685.209(b)(6), (c)(5) with the servicer.",
+    "FFEL, Perkins and private student loans.",
+    "Default, rehabilitation, wage garnishment and Treasury offset.",
+    "Federal and state income tax on forgiven balances (not verified for this skill).",
+    "The exact payment a servicer will bill: the command's figures are estimates from the regulation's formulas.",
+    "Application backlogs and processing times (no primary figures were verified)."
+  ]
+}

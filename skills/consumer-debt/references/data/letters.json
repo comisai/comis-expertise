@@ -1,0 +1,157 @@
+{
+  "about": "Letter templates from the Consumer Financial Protection Bureau's public sample letters, read on 2026-10-15. US government works (17 U.S.C. 105), in the public domain. Changes made here: the bracketed blanks became named fields the debt command fills, the choice between phone and mail became a field, optional paragraphs became flags, a missing word was restored in the contact letter (\"in any other way\"), and the CFPB's instructions moved to references/letters.md. The wording of each letter is otherwise the CFPB's. The CFPB says these sample letters are not legal advice.",
+  "checked": "2026-10-15",
+  "fields": {
+    "owner_name": "your name",
+    "owner_address": "your return address",
+    "date": "date",
+    "to_name": "recipient name",
+    "to_address": "recipient address",
+    "account": "account number for the debt, if you have it",
+    "contact_method": "phone or mail",
+    "contact_date": "date they contacted you",
+    "debt_description": "how they described the debt",
+    "lawyer_contact": "your lawyer's contact information",
+    "contact_at": "how and when they may contact you",
+    "bureau": "Equifax, Experian or TransUnion",
+    "report_number": "report confirmation number, if available"
+  },
+  "letters": {
+    "dispute": {
+      "title": "Tell me more about this debt (dispute and verification request)",
+      "use_when": "The owner wants proof of the debt and to dispute it, ideally within the validation period.",
+      "source": {"cite": "CFPB, Debt collector response sample letter: Tell me more about this debt", "url": "https://files.consumerfinance.gov/f/documents/cfpb_debt-collection-letter-2_more-information.doc"},
+      "to": "collector",
+      "body": [
+        "I am responding to your contact about a debt you are trying to collect. You contacted me by <<contact_method>>, on <<contact_date>> and identified the debt as <<debt_description>>. Please supply the information below so that I can be fully informed:",
+        "Why you think I owe the debt and to whom I owe it, including:",
+        "- The name and address of the creditor to whom the debt is currently owed, the account number used by that creditor, and the amount owed.",
+        "- If this debt started with a different creditor, provide the name and address of the original creditor, the account number used by that creditor, and the amount owed to that creditor at the time it was transferred. When you identify the original creditor, please provide any other name by which I might know them, if that is different from the official name. In addition, tell me when the current creditor obtained the debt and who the current creditor obtained it from.",
+        "- Provide verification and documentation that there is a valid basis for claiming that I am required to pay the debt to the current creditor. For example, can you provide a copy of the written agreement that created my original requirement to pay?",
+        "- If you are asking that I pay a debt that somebody else is or was required to pay, identify that person. Provide verification and documentation about why this is a debt that I am required to pay.",
+        "The amount and age of the debt, including:",
+        "- A copy of the last billing statement sent to me by the original creditor.",
+        "- State the amount of the debt when you obtained it, and when that was.",
+        "- If there have been any additional interest, fees or charges added since the last billing statement from the original creditor, provide an itemization showing the dates and amount of each added amount. In addition, explain how the added interest, fees or other charges are expressly authorized by the agreement creating the debt or are permitted by law.",
+        "- If there have been any payments or other reductions since the last billing statement from the original creditor, provide an itemization showing the dates and amount of each of them.",
+        "- If there have been any other changes or adjustments since the last billing statement from the original creditor, please provide full verification and documentation of the amount you are trying to collect. Explain how that amount was calculated. In addition, explain how the other changes or adjustments are expressly authorized by the agreement creating the debt or permitted by law.",
+        "- Tell me when the creditor claims this debt became due and when it became delinquent.",
+        "- Identify the date of the last payment made on this account.",
+        "- Have you made a determination that this debt is within the statute of limitations applicable to it? Tell me when you think the statute of limitations expires for this debt, and how you determined that.",
+        "Details about your authority to collect this debt.",
+        "- I would like more information about your firm before I discuss the debt with you. Does your firm have a debt collection license from my state? If not, say why not. If so, provide the date of the license, the name on the license, the license number, and the name, address and telephone number of the state agency issuing the license.",
+        "- If you are contacting me from a place outside my state, does your firm have a debt collection license from that place? If so, provide the date of the license, the name on the license, the license number, and the name, address and telephone number of the state agency issuing the license.",
+        "I have asked for this information because I have some questions. I need to hear from you to make an informed decision about your claim that I owe this money. I am open to communicating with you for this purpose. In order to make sure that I am not put at any disadvantage, in the meantime please treat this debt as being in dispute and under discussion between us."
+      ],
+      "optional": {
+        "ask_settlement": "In addition to providing the information requested above, please let me know whether you are prepared to accept less than the balance you are claiming is owed. If so, please tell me in writing your offer with the amount you will accept to fully resolve the account."
+      },
+      "closing": "Thank you for your cooperation."
+    },
+    "not-mine": {
+      "title": "This is not my debt",
+      "use_when": "The owner says they are not responsible for the debt and do not want to be contacted again.",
+      "source": {"cite": "CFPB, Debt collector response sample letter: This is not my debt", "url": "https://files.consumerfinance.gov/f/documents/cfpb_debt-collection-letter_1-not-my-debt.doc"},
+      "to": "collector",
+      "body": [
+        "I am responding to your contact about collecting a debt. You contacted me by <<contact_method>>, on <<contact_date>> and identified the debt as <<debt_description>>. I do not have any responsibility for the debt you're trying to collect.",
+        "If you have good reason to believe that I am responsible for this debt, mail me the documents that make you believe that. Stop all other communication with me and with this address, and record that I dispute having any obligation for this debt. If you stop your collection of this debt, and forward or return it to another company, please indicate to them that it is disputed. If you report it to a credit bureau (or have already done so), also report that the debt is disputed."
+      ],
+      "closing": "Thank you for your cooperation."
+    },
+    "stop": {
+      "title": "Stop contacting me",
+      "use_when": "The owner wants the collector to stop contacting them. Stopping contact does not cancel the debt.",
+      "source": {"cite": "CFPB, Debt collector response sample letter: Stop contacting me", "url": "https://files.consumerfinance.gov/f/documents/cfpb_debt-collection-letter-3_stop-contacting.doc"},
+      "to": "collector",
+      "body": [
+        "I am responding to your contact about a debt you are attempting to collect. You contacted me by <<contact_method>>, on <<contact_date>>. You identified the debt as <<debt_description>>.",
+        "Please stop all communication with me and with this address about this debt."
+      ],
+      "optional": {
+        "dispute": "Record that I dispute having any obligation for this debt. If you forward or return this debt to another company, please indicate to them that it is disputed. If you report it to a credit bureau (or have already done so), also report that the debt is disputed."
+      },
+      "closing": "Thank you for your cooperation."
+    },
+    "lawyer": {
+      "title": "Only contact my lawyer",
+      "use_when": "A lawyer represents the owner about this debt.",
+      "source": {"cite": "CFPB, Debt collector response sample letter: Only contact my lawyer", "url": "https://files.consumerfinance.gov/f/documents/cfpb_debt-collection-letter-4_contact-my-lawyer.doc"},
+      "to": "collector",
+      "salutation": "Dear debt collector:",
+      "body": [
+        "I am responding to your contact about collecting a debt. You contacted me by <<contact_method>>, on <<contact_date>> and identified the debt as <<debt_description>>.",
+        "Please contact my lawyer about this debt, and do not contact me directly again. My lawyer's contact information is:",
+        "<<lawyer_contact>>"
+      ],
+      "closing": "Thank you for your cooperation."
+    },
+    "contact": {
+      "title": "Here's how to contact me",
+      "use_when": "The owner wants to limit how and when the collector contacts them, without stopping contact.",
+      "source": {"cite": "CFPB, Debt collector response sample letter: Here's how to contact me", "url": "https://files.consumerfinance.gov/f/documents/cfpb_debt-collection-letter-5_heres-how-to-contact-me.doc"},
+      "to": "collector",
+      "body": [
+        "I am responding to your contact about collecting a debt. You contacted me by <<contact_method>>, on <<contact_date>> and identified the debt as <<debt_description>>.",
+        "You can contact me about this debt, but only in the way I say below. Don't contact me about this debt in any other way, or at any other place or time. It is inconvenient to me to be contacted except as I authorize below.",
+        "You can only contact me at:",
+        "<<contact_at>>"
+      ],
+      "optional": {
+        "employer_prohibits": "My employer prohibits me from receiving communications like this at work."
+      },
+      "closing": "Thank you for your cooperation."
+    },
+    "bureau": {
+      "title": "Credit report dispute to a credit bureau",
+      "use_when": "An item on the owner's credit report is inaccurate or incomplete.",
+      "source": {"cite": "CFPB, Sample letter: Credit report dispute (September 2016) and its dispute letter", "url": "https://files.consumerfinance.gov/f/documents/092016_cfpb__CreditReportingSampleLetter.pdf"},
+      "to": "bureau",
+      "intro": "I am writing to dispute the following information that appears on my <<bureau>> consumer report:",
+      "item_lines": [
+        ["account", "Account Number or other information to identify account"],
+        ["source", "Source of dispute information"],
+        ["type", "Type of disputed information"],
+        ["dates", "Dates associated with item being disputed"],
+        ["why", "Explanation of item being disputed"]
+      ],
+      "optional": {
+        "attached_report": "I have attached a copy of my report with the accounts in question circled."
+      },
+      "closing": "Thank you for your assistance."
+    },
+    "furnisher": {
+      "title": "Credit report dispute to the company that furnished the information",
+      "use_when": "The owner disputes an item directly with the bank, lender, landlord or other company that reported it.",
+      "source": {"cite": "CFPB, Sample letter: Dispute information provided for your credit report (September 2016) and its dispute letter", "url": "https://files.consumerfinance.gov/f/documents/092016_cfpb_FurnisherSampleLetter.pdf"},
+      "to": "furnisher",
+      "subject": "Re: Disputing error(s) on credit report",
+      "intro": "I am writing to request a correction of the following information that appears on my <<bureau>> consumer report:",
+      "item_lines": [
+        ["account", "Account Number or other information to identify account"],
+        ["dates", "Dates associated with item being disputed"],
+        ["why", "Explanation of item being disputed"]
+      ],
+      "optional": {
+        "attached_report": "I have attached a copy of my report with the accounts in question circled."
+      },
+      "closing": "Thank you for your assistance."
+    }
+  },
+  "dispute_reasons": {
+    "about": "Example explanations from the CFPB's dispute letters. The owner picks one that is true or writes their own.",
+    "bureau": [
+      "My report includes accounts with a reported name that is different than mine.",
+      "I don't recognize the accounts in question.",
+      "The report shows I owed money to the company that I have already repaid.",
+      "The current status of my account is not correct. The report shows that I am delinquent but I have made all of my payments on time.",
+      "I'm the victim of identity theft and I don't recognize one or more of the accounts on my report."
+    ],
+    "furnisher": [
+      "The report shows I currently owe money to your company that I have already repaid.",
+      "The date of first delinquency on my report is not accurate.",
+      "My student loan shows a period of delinquency when I was actually in an income-driven repayment plan.",
+      "I'm the victim of identity theft and I don't recognize one or more of the accounts on my report."
+    ]
+  }
+}
