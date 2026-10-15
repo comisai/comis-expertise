@@ -1,0 +1,516 @@
+{
+  "about": "The clauses a creator reads in a brand deal, with what each means in plain words, the wording that should prompt a question, and the questions to ask. Written for this skill; it is a reading aid, not legal advice. Patterns match case-insensitively, sentence by sentence. 'missing' is the note shown when no sentence matches.",
+  "checked": "2026-10-15",
+  "items": [
+    {
+      "id": "payment-terms",
+      "title": "Payment terms",
+      "means": "When and how you are paid. 'Net 60' means 60 days after the invoice (or another trigger the contract names). A pay-when-paid clause means an agency pays you only after the brand pays it.",
+      "look_for": [
+        "\\bnet[- ]?\\d{1,3}\\b",
+        "payment (?:terms|schedule|shall be made|will be made|is due)",
+        "within \\d{1,3} (?:calendar |business )?days (?:of|after|from|following)",
+        "upon receipt of (?:a |an |the )?(?:valid )?invoice",
+        "\\bfee\\b.*\\bpaid\\b",
+        "\\bpay(?:ment)?s? (?:to|of) (?:creator|influencer|talent)"
+      ],
+      "risky": [
+        {
+          "pattern": "(?:upon|after|following) (?:the )?receipt of (?:payment|funds) from (?:the )?(?:client|brand|advertiser)|pay(?:-| )when(?:-| )paid|contingent (?:up)?on (?:payment|receipt of payment) (?:by|from)",
+          "flag": "pay-when-paid: the agency pays only after the brand pays it"
+        },
+        {
+          "pattern": "net[- ]?(?:6\\d|7\\d|8\\d|9\\d|1\\d\\d)\\b|within (?:6\\d|7\\d|8\\d|9\\d|1\\d\\d) (?:calendar |business )?days",
+          "flag": "60 days or longer to pay"
+        },
+        {
+          "pattern": "(?:after|following|upon) (?:the )?(?:end of the )?campaign (?:end|completion|conclusion|report)",
+          "flag": "the payment clock starts at the campaign's end, not your invoice"
+        }
+      ],
+      "missing": "No payment terms found. Ask for a due date in writing.",
+      "questions": [
+        "What starts the payment clock: my invoice, the posting date, or something else?",
+        "Can we agree net 30, or a deposit up front with the rest on posting?",
+        "If an agency pays me, is my payment tied to the brand paying the agency?"
+      ],
+      "counter": "Net 30 from invoice, with 50% on signing for larger deals."
+    },
+    {
+      "id": "late-fee",
+      "title": "Late payment",
+      "means": "What happens if they pay late. Without a clause you have only the general law where you are.",
+      "look_for": [
+        "late (?:fee|payment|charge)",
+        "interest (?:on|at|of)",
+        "overdue (?:amounts|invoices|payments)",
+        "past due"
+      ],
+      "risky": [],
+      "missing": "No late-payment clause found.",
+      "questions": [
+        "Will you agree a late fee or interest on invoices more than 30 days overdue?"
+      ],
+      "counter": "A modest monthly late fee on overdue balances, at a rate lawful where you are."
+    },
+    {
+      "id": "kill-fee",
+      "title": "Kill fee and cancellation",
+      "means": "What you are paid if the brand cancels after you started. Without one, a cancelled deal can leave you unpaid for finished work.",
+      "look_for": [
+        "kill fee",
+        "cancel(?:lation|led|s|ling)?",
+        "terminat(?:e|ion)(?: this agreement)? (?:for convenience|at any time|without cause)"
+      ],
+      "risky": [
+        {
+          "pattern": "^(?!.*(?:pa(?:y|id)|fee|compensat)).*terminat(?:e|ion)(?: this agreement)? (?:at any time|for convenience|without cause)",
+          "flag": "the brand can cancel at any time with no payment stated"
+        },
+        {
+          "pattern": "no (?:fee|payment|compensation) (?:shall be|will be|is) (?:due|owed|payable)",
+          "flag": "nothing is owed on cancellation"
+        }
+      ],
+      "missing": "No kill fee found.",
+      "questions": [
+        "If you cancel after I start, what do I receive? Can we set 50% after the brief is approved and 100% once the content is delivered?"
+      ],
+      "counter": "A kill fee that rises with the work done: a share after concept approval, the full fee after delivery."
+    },
+    {
+      "id": "usage-rights",
+      "title": "Usage rights: scope and duration",
+      "means": "How the brand may use your content after you post it: where, for how long, and whether on its own channels, in ads, or in print. Usage is worth money; brands treat it as valuable, so price it.",
+      "look_for": [
+        "usage",
+        "licen[cs]e",
+        "right to (?:use|repost|reuse|repurpose|share|distribute|edit|modify)",
+        "repost",
+        "repurpose",
+        "(?:owned|organic|paid) (?:channels|social|media)"
+      ],
+      "risky": [
+        {
+          "pattern": "perpetu(?:al|ity)|in perpetuity|forever",
+          "flag": "perpetual use"
+        },
+        {
+          "pattern": "irrevocabl[ey]",
+          "flag": "irrevocable"
+        },
+        {
+          "pattern": "now known or here(?:after|inafter) (?:devised|developed|invented)|all (?:media|formats|channels)|any and all (?:media|channels|formats|purposes)",
+          "flag": "every medium, including ones not yet invented"
+        },
+        {
+          "pattern": "worldwide|throughout the (?:world|universe)",
+          "flag": "worldwide"
+        },
+        {
+          "pattern": "(?:edit|modify|alter|adapt|create derivative)",
+          "flag": "the brand may edit or adapt your content"
+        }
+      ],
+      "missing": "No usage clause found. Ask how they plan to use the content, and put it in writing.",
+      "questions": [
+        "Where exactly will you use the content (your organic channels, paid ads, website, email, print)?",
+        "For how many months, starting when?",
+        "Is usage beyond the base term priced separately per month?"
+      ],
+      "counter": "Organic reposting for a set term; paid or extended usage priced per month on your rate card."
+    },
+    {
+      "id": "paid-amplification",
+      "title": "Whitelisting and paid amplification",
+      "means": "The brand runs your post as an ad, often from your handle (whitelisting, Spark Ads, Partnership Ads, dark posts). Your face and name sell their product to new audiences, so it is priced on its own.",
+      "look_for": [
+        "whitelist(?:ing|ed)?",
+        "allowlist(?:ing|ed)?",
+        "spark ads?",
+        "partnership ads?",
+        "branded content ads?",
+        "dark post",
+        "boost(?:ing|ed)?",
+        "paid (?:media|social|amplification|promotion|ads?|advertising)",
+        "(?:run|use|serve) (?:as|in) (?:an? )?(?:ad|ads|advertis)",
+        "creator (?:handle|account) access",
+        "ad account"
+      ],
+      "risky": [
+        {
+          "pattern": "(?:access|login|log-in|credentials) (?:to|for) (?:your|creator'?s?|influencer'?s?) (?:account|handle|channel)",
+          "flag": "asks for access to your account"
+        },
+        {
+          "pattern": "^(?!.*(?:month|day|week|year|term|period)).*(?:paid (?:media|social|amplification|promotion|ads?|advertising)|whitelist|allowlist|spark ads?|partnership ads?|dark post|boost)",
+          "flag": "paid use with no time limit stated in that sentence"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Will you run my content as paid ads? From your account or through my handle?",
+        "For how long, on which platforms, and with what spend cap?",
+        "Will I see the ad copy that runs under my name?"
+      ],
+      "counter": "Paid amplification only for a fixed number of months, through the platform's partner tools (never your password), priced per month."
+    },
+    {
+      "id": "exclusivity",
+      "title": "Exclusivity",
+      "means": "You agree not to work with competitors for a time. It costs you deals, so it is priced by category and by month.",
+      "look_for": [
+        "exclusiv",
+        "non-compet",
+        "competitor",
+        "competing (?:brand|product|company)",
+        "shall not (?:promote|endorse|work with|partner)"
+      ],
+      "risky": [
+        {
+          "pattern": "any (?:brand|company|product|business) (?:in|within|that)|similar (?:products|brands|services)|(?:the )?same (?:category|industry)",
+          "flag": "broad category"
+        },
+        {
+          "pattern": "(?:[4-9]|1[0-2]) months|(?:1[2-9]\\d|[2-9]\\d\\d) days|\\byear\\b|\\byears\\b|12 months",
+          "flag": "four months or longer"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Which brands or products exactly count as competitors? Can we name them?",
+        "When does exclusivity start and end?",
+        "What is the exclusivity fee?"
+      ],
+      "counter": "A named list of competitors, for the posting window plus a short tail, priced per month."
+    },
+    {
+      "id": "revisions",
+      "title": "Revisions and approval",
+      "means": "How many rounds of changes the brand may ask for, and how quickly each side answers. Unlimited rounds can eat a deal's value.",
+      "look_for": [
+        "revision",
+        "re-?shoots?",
+        "re-?edits?",
+        "edits",
+        "approv(?:e|al)",
+        "feedback",
+        "changes requested"
+      ],
+      "risky": [
+        {
+          "pattern": "unlimited|as many (?:revisions|rounds|times)|until (?:the )?(?:brand|client|company|agency) is (?:fully )?satisfied|sole (?:and absolute )?discretion",
+          "flag": "no limit on revisions or approval at the brand's sole discretion"
+        },
+        {
+          "pattern": "re-?shoots?",
+          "flag": "reshoots may be required"
+        }
+      ],
+      "missing": "No revision limit found.",
+      "questions": [
+        "How many rounds of revisions are included, and how many business days does each side have to respond?",
+        "Are extra rounds or reshoots paid?"
+      ],
+      "counter": "One or two rounds included, extra rounds billed, and approval deemed given if the brand does not answer in a set number of business days."
+    },
+    {
+      "id": "deliverables",
+      "title": "Deliverables, posting dates and how long posts stay up",
+      "means": "Exactly what you make, where, and by when, and how long the post must stay live.",
+      "look_for": [
+        "deliverable",
+        "(?:posting|publish(?:ing)?|go-?live|live) date",
+        "shall (?:post|publish|create|produce|deliver)",
+        "(?:remain|stay|kept|keep) (?:live|up|posted|published)",
+        "shall not (?:delete|remove|archive)",
+        "content calendar"
+      ],
+      "risky": [
+        {
+          "pattern": "(?:remain|stay|kept|keep) (?:live|up|posted|published) (?:permanently|indefinitely|forever|in perpetuity)|shall not (?:ever )?(?:delete|remove|archive)",
+          "flag": "posts must stay up forever"
+        },
+        {
+          "pattern": "(?:and|or) (?:any )?(?:other|additional) (?:content|deliverables|posts) (?:as|that) (?:reasonably )?(?:requested|required)",
+          "flag": "open-ended extra deliverables"
+        }
+      ],
+      "missing": "No list of deliverables or dates found.",
+      "questions": [
+        "Can we list each deliverable with its platform, length and date?",
+        "How long must each post stay live?"
+      ],
+      "counter": "A numbered list of deliverables with dates, and a fixed live period."
+    },
+    {
+      "id": "ip-ownership",
+      "title": "Who owns the content",
+      "means": "Whether you keep the copyright and license it, or hand it over. 'Work made for hire' or an assignment of 'all right, title and interest' gives the brand ownership.",
+      "look_for": [
+        "work(?:s)? (?:made )?for hire",
+        "work-for-hire",
+        "assign(?:s|ment)?",
+        "all right,? title,? and interest",
+        "intellectual property",
+        "copyright",
+        "(?:shall|will) own",
+        "ownership"
+      ],
+      "risky": [
+        {
+          "pattern": "work(?:s)? (?:made )?for hire|work-for-hire",
+          "flag": "work made for hire: the brand owns it"
+        },
+        {
+          "pattern": "(?:hereby )?assigns? (?:to (?:the )?(?:brand|company|client|agency) )?all (?:of (?:its|their|creator'?s?|influencer'?s?) )?right,? title,? and interest",
+          "flag": "you assign your rights"
+        },
+        {
+          "pattern": "(?:raw|unedited) (?:footage|files|content)|source files",
+          "flag": "raw footage or source files must be handed over"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Can I keep the copyright and give you a license for the agreed use instead?",
+        "Do you need raw footage? If so, what is it for and is it paid?"
+      ],
+      "counter": "You keep ownership; the brand gets a license limited by use, media and time."
+    },
+    {
+      "id": "likeness-ai",
+      "title": "Name, likeness, voice and AI",
+      "means": "Rights to use your name, face and voice, and whether the brand may train AI on your content or make a digital replica. These can outlast the deal and compete with you.",
+      "look_for": [
+        "likeness",
+        "name,? (?:image|voice)",
+        "\\bvoice\\b",
+        "\\bimage\\b",
+        "biometric",
+        "artificial intelligence",
+        "\\bai\\b",
+        "machine learning",
+        "\\btrain(?:ing)?\\b",
+        "synthetic",
+        "digital (?:replica|twin|double|avatar)",
+        "voice clon"
+      ],
+      "risky": [
+        {
+          "pattern": "artificial intelligence|\\bai\\b|machine learning|\\btrain(?:ing)? (?:data|models?|algorithms?)|synthetic|digital (?:replica|twin|double|avatar)|voice clon",
+          "flag": "AI training, synthetic media or a digital replica"
+        },
+        {
+          "pattern": "^(?!.*(?:month|day|week|year|term|period|campaign)).*likeness",
+          "flag": "likeness use with no time limit stated in that sentence"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Will you use my content, voice or face to train AI or make synthetic versions of me? Can we exclude that?",
+        "Is likeness use limited to this campaign and its term?"
+      ],
+      "counter": "No AI training, no synthetic or replica use, and likeness only within the campaign's term."
+    },
+    {
+      "id": "morality",
+      "title": "Morality clause",
+      "means": "Lets the brand end the deal (sometimes taking money back) if you do something it says harms its reputation.",
+      "look_for": [
+        "moral(?:s|ity)? clause",
+        "morals",
+        "morality",
+        "disrepute",
+        "(?:public )?scandal",
+        "(?:offensive|controversial) (?:conduct|content|behavior|behaviour)",
+        "reflects? (?:poorly|negatively|unfavorably)"
+      ],
+      "risky": [
+        {
+          "pattern": "sole (?:and absolute )?(?:discretion|judgment|opinion)",
+          "flag": "decided at the brand's sole discretion"
+        },
+        {
+          "pattern": "(?:refund|repay|return|reimburse) (?:all|any)?\\s*(?:fees|amounts|payments|compensation)",
+          "flag": "you may have to return fees"
+        },
+        {
+          "pattern": "(?:past|prior|previous) (?:conduct|content|posts|statements)",
+          "flag": "covers your past content too"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Can we define the conduct that triggers it, and make it mutual (covering the brand's conduct too)?",
+        "Will I be paid for work already delivered if it is used?"
+      ],
+      "counter": "Defined triggers, mutual, payment kept for delivered work."
+    },
+    {
+      "id": "disclosure",
+      "title": "Disclosure responsibility",
+      "means": "Who makes sure the post is disclosed as an ad. Under the FTC's guides both you and the brand can be liable, so the contract should require a clear disclosure and must never ask you to hide the deal.",
+      "look_for": [
+        "disclos",
+        "\\bftc\\b",
+        "endorsement guides",
+        "#ad\\b",
+        "sponsored",
+        "paid partnership",
+        "branded content (?:tool|label|tag)"
+      ],
+      "risky": [
+        {
+          "pattern": "(?:shall|will|must) not (?:disclose|mention|reveal|indicate) (?:the |that |any )?(?:relationship|partnership|sponsorship|payment|compensation|that (?:the )?(?:content|post) is (?:sponsored|paid))|(?:appear|seem) (?:organic|unsponsored|natural)|without (?:any )?(?:#ad|disclosure|label)",
+          "flag": "asks you to hide the paid relationship (do not agree)"
+        }
+      ],
+      "missing": "The contract is silent on disclosure. Add that you will disclose clearly and use the platform's label.",
+      "questions": [
+        "Can we add that every deliverable carries a clear disclosure and the platform's paid-partnership label, and that the brand will not ask me to remove it?"
+      ],
+      "counter": "A clause requiring clear disclosure in every deliverable, consistent with 16 CFR 255."
+    },
+    {
+      "id": "claims",
+      "title": "Product claims and scripts",
+      "means": "Statements the brand wants you to say. You can be liable for claims you cannot back up, so ask for proof of any health, money or performance claim and never say you used something you have not.",
+      "look_for": [
+        "talking points",
+        "\\bscript",
+        "(?:must|shall) (?:say|state|mention|include)",
+        "(?:approved|key) (?:claims|messages|messaging)",
+        "substantiat",
+        "clinically",
+        "guarantee"
+      ],
+      "risky": [
+        {
+          "pattern": "word[- ]for[- ]word|verbatim|exactly as (?:written|provided)",
+          "flag": "a word-for-word script"
+        },
+        {
+          "pattern": "clinically (?:proven|tested)|cures?|treats?|guarantee(?:d|s)? (?:results|income|returns|weight)",
+          "flag": "health, money or results claims"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "What evidence backs each claim you want me to make?",
+        "Can I say it in my own words, from my own use of the product?"
+      ],
+      "counter": "Talking points rather than a script, with the brand responsible for substantiating its own claims."
+    },
+    {
+      "id": "indemnity",
+      "title": "Indemnity and liability",
+      "means": "Who pays if someone sues. A one-way indemnity can make you cover the brand's costs, even for its own product.",
+      "look_for": [
+        "indemnif",
+        "hold harmless",
+        "liabilit",
+        "liquidated damages",
+        "damages",
+        "penalt"
+      ],
+      "risky": [
+        {
+          "pattern": "liquidated damages|penalt(?:y|ies) of",
+          "flag": "fixed damages or penalties"
+        },
+        {
+          "pattern": "(?:creator|influencer|talent|you) (?:shall|will|agrees? to) (?:defend,? )?indemnif",
+          "flag": "you indemnify the brand (check it is mutual)"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Can the indemnity be mutual, with the brand covering claims about its own product?",
+        "Can liability be capped at the fee?"
+      ],
+      "counter": "Mutual indemnity, each side for its own part, capped at the fee."
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality and non-disparagement",
+      "means": "What you may not say, during the deal and after. A broad non-disparagement clause can stop honest reviews later.",
+      "look_for": [
+        "confidential",
+        "non-?disclosure",
+        "disparag",
+        "negative (?:comments|statements|reviews)"
+      ],
+      "risky": [
+        {
+          "pattern": "^(?!.*(?:month|year|term|period)).*disparag",
+          "flag": "non-disparagement with no end date stated in that sentence"
+        },
+        {
+          "pattern": "(?:rates?|fees?|compensation|terms) (?:of this agreement )?(?:are|is|shall be|shall remain) confidential",
+          "flag": "you may not share your rate"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Does non-disparagement end with the deal, and does it still let me give an honest opinion?"
+      ],
+      "counter": "Non-disparagement limited to the term, never blocking honest opinion."
+    },
+    {
+      "id": "renewal",
+      "title": "Renewal, options and first refusal",
+      "means": "Clauses that extend the deal or give the brand first claim on future work.",
+      "look_for": [
+        "automatically renew",
+        "auto-?renew",
+        "option to (?:extend|renew)",
+        "right of first (?:refusal|negotiation)",
+        "renewal term"
+      ],
+      "risky": [
+        {
+          "pattern": "automatically renew|auto-?renew",
+          "flag": "renews automatically"
+        },
+        {
+          "pattern": "right of first (?:refusal|negotiation)",
+          "flag": "the brand gets first claim on future deals"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Will any renewal or option be at a new, agreed rate?"
+      ],
+      "counter": "Renewal only by a new written agreement at a new rate."
+    },
+    {
+      "id": "disputes",
+      "title": "Governing law and disputes",
+      "means": "Whose law applies and where a dispute is heard. A far-away venue or forced arbitration can make a small claim impractical.",
+      "look_for": [
+        "governing law",
+        "governed by",
+        "jurisdiction",
+        "venue",
+        "arbitrat",
+        "class action"
+      ],
+      "risky": [
+        {
+          "pattern": "arbitrat",
+          "flag": "disputes go to arbitration"
+        },
+        {
+          "pattern": "class action waiver|waives? (?:any )?right to (?:a )?(?:jury|class)",
+          "flag": "waives a jury or class action"
+        }
+      ],
+      "missing": null,
+      "questions": [
+        "Can disputes be heard where I live, and can small claims court stay available?"
+      ],
+      "counter": "Your home state's law and courts, small claims allowed."
+    }
+  ]
+}
