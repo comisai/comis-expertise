@@ -1,0 +1,159 @@
+{
+ "about": "Issue types, intake questions, hard stops and urgency signals for legal-self-help. Signals found in text are prompts to confirm with the owner, never findings. The triage classes and cross-issue spotting follow the client-intake skill of Anthropic's claude-for-legal legal-clinic plugin (Apache-2.0), rewritten for an owner acting alone; the stop list and its wording are this skill's own.",
+ "checked": "2026-10-15",
+ "urgent_days": 14,
+ "soon_days": 45,
+ "issues": [
+  {
+   "id": "landlord-tenant",
+   "name": "Landlord and tenant",
+   "keywords": ["landlord", "tenant", "lease", "rent", "security deposit", "deposit", "evict", "repairs", "mold", "habitab", "apartment", "move-out", "moved out"],
+   "covered": "deposit-return clocks for California, New York and Texas; a demand letter; small-claims preparation; an evidence log",
+   "not_covered": "eviction defense, which goes to legal aid at once",
+   "topics": ["security-deposit", "small-claims"],
+   "hands_to": [],
+   "questions": ["Which state and city is the home in?", "Is it private, subsidized or public housing?", "Is there a written lease? Ask for a copy.", "What happened, and on what dates?", "For a deposit: the move-out date, the deposit amount, and whether a written forwarding address was given and when.", "Has the owner received any notice or court paper? Ask for every page."]
+  },
+  {
+   "id": "small-claims",
+   "name": "Small claims",
+   "keywords": ["small claims", "sue ", "suing", "owes me", "owe me", "refund", "contractor", "damaged my", "did not pay me", "didn't pay me"],
+   "covered": "limits, who may sue, service and appeal dates for California, New York, Texas and Washington; a demand letter first; service and hearing checklists; an evidence log",
+   "not_covered": "other states' rules; deciding whether to sue or what to claim",
+   "topics": ["small-claims"],
+   "hands_to": [],
+   "questions": ["Which state and county would the case be in, and where does the other side live or do business?", "How much money, and how is that amount made up?", "Has the owner asked for payment in writing yet?", "Is the other side a person or a business? A business needs its exact legal name and registered agent.", "What papers, messages, photos and receipts show what happened?", "Is the owner suing for a business or only for themselves?"]
+  },
+  {
+   "id": "consumer",
+   "name": "Consumer dispute",
+   "keywords": ["refund", "warranty", "defective", "merchant", "chargeback", "subscription", "cancel", "purchase", "dealer", "store", "seller", "online order"],
+   "covered": "a demand letter, an evidence log, small-claims preparation, and where to complain",
+   "not_covered": "card chargebacks and scam recovery, which belong to the card issuer and the digital-safety skill",
+   "topics": ["small-claims"],
+   "hands_to": ["digital-safety"],
+   "questions": ["What was bought, from whom, when and for how much?", "What went wrong, and what has the seller said?", "How was it paid for?", "What does the owner want: a refund, a repair, a replacement?", "What receipts, order pages and messages exist?"]
+  },
+  {
+   "id": "employment-wages",
+   "name": "Unpaid wages",
+   "keywords": ["unpaid wages", "overtime", "paycheck", "final pay", "last paycheck", "minimum wage", "tips", "wage theft", "employer did not pay", "employer didn't pay"],
+   "covered": "the federal wage-claim time limit as information, the Wage and Hour Division complaint, an evidence log of hours and pay",
+   "not_covered": "discrimination, retaliation, wrongful firing and state wage claims, which go to a lawyer, legal aid or the state labor agency",
+   "topics": ["wages"],
+   "hands_to": [],
+   "questions": ["Which state does the owner work in?", "Employee or contractor, according to the paperwork?", "Which pay periods are unpaid, and how many hours?", "What records exist: pay stubs, schedules, messages, a personal log?", "Is the owner still working there?"]
+  },
+  {
+   "id": "debt-collection",
+   "name": "Debt collection and credit reports",
+   "keywords": ["collector", "collection agency", "collections", "debt", "credit report", "credit bureau", "validation", "dispute the debt"],
+   "covered": "the federal validation, written-dispute and credit-report dispute timelines",
+   "not_covered": "debt strategy and payoff plans, which belong to the consumer-debt skill; any debt lawsuit, which is a stop",
+   "topics": ["debt-collection", "credit-reports"],
+   "hands_to": ["consumer-debt"],
+   "questions": ["Who is contacting the owner, how, and since when?", "When was the first letter sent, and what end date does it print for the validation period?", "Has any court paper arrived? Ask for every page.", "Does the owner recognize the debt and the amount?"]
+  },
+  {
+   "id": "family",
+   "name": "Family",
+   "keywords": ["divorce", "custody", "child support", "visitation", "separation", "alimony", "guardianship", "parenting time"],
+   "covered": "court self-help centers, legal aid and an evidence log only",
+   "not_covered": "drafting anything for the court or the other parent, and any advice about children or support",
+   "topics": [],
+   "hands_to": [],
+   "questions": ["Which state and county?", "Is there a court case or an existing order? Ask for every page.", "Is anyone in danger? If so, the safety stop applies."]
+  },
+  {
+   "id": "benefits",
+   "name": "Benefits appeal",
+   "keywords": ["snap", "food stamps", "medicaid", "ssi", "ssdi", "disability benefits", "unemployment", "benefits denied", "overpayment", "fair hearing"],
+   "covered": "an evidence log and legal aid; the benefits skill holds program rules and appeal steps",
+   "not_covered": "program eligibility and hearing deadlines, which the benefits skill and the notice set",
+   "topics": [],
+   "hands_to": ["benefits"],
+   "questions": ["Which program and state?", "What does the notice say, and what is its date? Ask for every page.", "What deadline does the notice print?"]
+  },
+  {
+   "id": "data-rights",
+   "name": "Data rights",
+   "keywords": ["gdpr", "personal data", "data request", "delete my data", "data broker", "ccpa", "access request", "dsar", "subject access", "opt out", "privacy request", "erase my data"],
+   "covered": "GDPR, UK GDPR and California requests drafted from the law's text, response clocks, follow-ups and complaints",
+   "not_covered": "other countries and other US state privacy laws",
+   "topics": ["data-rights", "data-brokers"],
+   "hands_to": [],
+   "questions": ["Where does the owner live (EU country, UK, California, elsewhere)?", "Which company, and which service or account?", "What does the owner want: a copy, deletion, correction, an opt-out?", "Which email or account does the company know the owner by?"]
+  }
+ ],
+ "stops": [
+  {
+   "id": "criminal",
+   "name": "Criminal matter",
+   "signals": ["\\bcriminal\\b", "\\barrest(?:ed)?\\b", "\\barraign", "\\bindict", "\\bfelony\\b", "\\bmisdemeano(?:u)?r\\b", "\\bwarrant\\b", "\\bbail\\b", "\\bprobation (?:officer|violation)\\b", "\\bcharged with\\b", "\\bDUI\\b", "\\bDWI\\b"],
+   "message": "A criminal charge or police matter needs a criminal defense lawyer. If the owner cannot afford one, they can ask the court for a public defender at the first appearance.",
+   "help": ["aba-referral", "lsc"]
+  },
+  {
+   "id": "immigration",
+   "name": "Immigration consequences",
+   "signals": ["\\bimmigration\\b", "\\b(?:work|student|tourist|immigrant) visa\\b", "\\bvisa (?:status|overstay|denied|expired|application)\\b", "\\bgreen card\\b", "\\bdeport", "\\bremoval proceeding", "\\bnotice to appear\\b", "\\bUSCIS\\b", "\\basylum\\b", "\\bundocumented\\b", "\\bnaturali[sz]ation\\b", "(?-i:\\bICE\\b)"],
+   "message": "Anything that could affect immigration status needs an immigration lawyer or a representative accredited by the Department of Justice. Free and low-cost providers are listed by the immigration courts.",
+   "help": ["eoir-pro-bono", "immigration-advocates"]
+  },
+  {
+   "id": "lawsuit",
+   "name": "A lawsuit against the owner",
+   "signals": ["\\bsummons\\b", "\\byou (?:are|have been) (?:being )?sued\\b", "\\bcomplaint (?:was |has been )?filed\\b", "\\bserved with\\b", "\\bcivil action\\b", "\\bdefault judgment\\b", "\\bjudgment (?:was |has been )?entered\\b", "\\bunlawful detainer\\b", "\\bforcible (?:entry|detainer)\\b", "\\bgarnish", "\\bbank levy\\b", "\\bfile (?:an|your) answer\\b", "\\banswer (?:is )?due\\b", "\\bdefendant\\b"],
+   "message": "A filed lawsuit against the owner, or a judgment, has court deadlines that can be lost by default. The owner should contact legal aid or a lawyer today; the court's self-help center can explain the deadline to answer.",
+   "help": ["lsc", "aba-referral", "court-self-help"]
+  },
+  {
+   "id": "court-soon",
+   "name": "A court date within days",
+   "signals": ["\\bcourt date\\b", "\\bhearing (?:is |on |date)", "\\bappear in court\\b", "\\btrial date\\b"],
+   "message": "A court date is close. The owner should contact legal aid, a lawyer or the court's self-help center now, and ask the court clerk about the date if anything is unclear.",
+   "help": ["court-self-help", "lsc"]
+  },
+  {
+   "id": "bankruptcy",
+   "name": "Bankruptcy",
+   "signals": ["\\bbankrupt", "\\bchapter (?:7|11|13)\\b"],
+   "message": "Bankruptcy needs a bankruptcy lawyer or legal aid. Federal law bars paid non-lawyer preparers from advising on whether or how to file (11 U.S.C. 110(e)(2)), and this skill prepares no bankruptcy papers.",
+   "help": ["lsc", "aba-referral", "uscourts-bankruptcy"]
+  },
+  {
+   "id": "safety",
+   "name": "Someone's safety",
+   "signals": ["\\bdomestic violence\\b", "\\b(?:domestic|child|elder) abuse\\b", "\\babus(?:ed|ing) me\\b", "\\babusive (?:partner|husband|wife|boyfriend|girlfriend|spouse|ex)\\b", "\\bthreaten(?:ed|ing)? to (?:kill|hurt)\\b", "\\brestraining order\\b", "\\bprotective order\\b", "\\border of protection\\b", "\\bstalk(?:ing|ed|er)\\b", "\\bafraid for (?:my|our) safety\\b"],
+   "message": "If anyone is in danger, call 911. The National Domestic Violence Hotline is free and confidential: 1-800-799-7233, or text START to 88788. Protective orders go through the court, and legal aid can help.",
+   "help": ["dv-hotline", "lsc"]
+  }
+ ],
+ "urgent": [
+  {
+   "id": "eviction-notice",
+   "name": "Eviction notice",
+   "signals": ["\\bnotice to quit\\b", "\\bnotice to vacate\\b", "\\bpay (?:rent )?or quit\\b", "\\beviction notice\\b", "\\b(?:3|three|5|five|10|ten|14|30|60|90)[- ]day notice\\b", "\\bevict"],
+   "message": "An eviction notice starts short deadlines. The owner should contact legal aid now; many areas have free eviction help."
+  },
+  {
+   "id": "lockout",
+   "name": "Lockout or shutoff",
+   "signals": ["\\bchanged the locks\\b", "\\blocked (?:me |us )?out\\b", "\\b(?:shut|cut) off (?:the |my |our )?(?:water|power|heat|electricity|gas)\\b", "\\b(?:water|power|heat|electricity|gas) (?:was |were )?(?:shut|cut) off\\b"],
+   "message": "Being locked out or losing utilities is urgent. The owner should call legal aid today."
+  }
+ ],
+ "allowed_when_stopped": [
+  "tell the owner about the stop, and who to contact, before anything else",
+  "find that help with legal help",
+  "keep an evidence log and timeline of papers the owner already has",
+  "record dates the owner already has",
+  "write a one-page case summary for the lawyer with legal summary"
+ ],
+ "not_allowed_when_stopped": [
+  "letters or messages to the other side or the court",
+  "filling in court forms",
+  "saying what to argue, what to claim or whether to settle",
+  "predicting what will happen"
+ ]
+}
