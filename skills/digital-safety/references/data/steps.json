@@ -1,0 +1,537 @@
+{
+ "about": "Steps after a data breach, an account takeover, identity theft, unauthorized charges, a remote-access scam or a payment to a scammer, each with its source. The owner does every step; the skill never signs in, never changes a password and never calls anyone. Steps marked as this skill's practice have no official source and are labelled so.",
+ "checked": "2026-10-15",
+ "kinds": {
+  "breach": {
+   "title": "A service the owner uses had a data breach",
+   "steps": [
+    {
+     "id": "confirm",
+     "do": "Confirm the breach on the company's own site or app; do not use links in the notice.",
+     "source": {
+      "cite": "FTC, How To Avoid a Scam (July 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+     }
+    },
+    {
+     "id": "password",
+     "do": "From a device you trust, change the password to a new one from the password manager: unique, and at least 15 characters if it is the only factor.",
+     "source": {
+      "cite": "NIST SP 800-63B-4 (July 2025), sec. 3.1.1.2",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+     },
+     "rule": "nist-passwords"
+    },
+    {
+     "id": "2fa",
+     "do": "Turn on two-factor sign-in; prefer a security key or passkey (`safety 2fa <service>`).",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     },
+     "rule": "nist-phishing-resistance"
+    },
+    {
+     "id": "reused",
+     "do": "Change the password on every other account that used the same one.",
+     "source": {
+      "cite": "Personal Security Checklist by Alicia Sykes, item 'Don't Reuse Passwords' (CC BY 4.0)",
+      "url": "https://github.com/Lissy93/personal-security-checklist"
+     }
+    },
+    {
+     "id": "ssn",
+     "do": "If Social Security numbers were exposed, follow IdentityTheft.gov/databreach; if one was used, report at IdentityTheft.gov.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    },
+    {
+     "id": "freeze",
+     "do": "Freeze credit at Equifax, Experian and TransUnion. It is free by law and lasts until lifted; lift it for a day when applying for credit.",
+     "source": {
+      "cite": "15 U.S.C. 1681c-1(i); FTC, What To Know About Credit Freezes and Fraud Alerts (August 2025)",
+      "url": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-fraud-alerts"
+     },
+     "rule": "freeze-free"
+    },
+    {
+     "id": "phishing",
+     "do": "Expect phishing that uses the breach; check any follow-up message with `safety scam`.",
+     "source": {
+      "cite": "FTC, How To Recognize and Avoid Phishing Scams (September 2022)",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+     }
+    }
+   ]
+  },
+  "takeover": {
+   "title": "Someone got into one of the owner's accounts",
+   "steps": [
+    {
+     "id": "scan",
+     "do": "On the device used to sign in, update the security software, run a scan, delete what it finds and restart.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "recover",
+     "do": "If locked out, use the provider's own recovery page, reached by typing its address, never from a message.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "password",
+     "do": "From a device you trust, change the password to a new one from the password manager: unique, and at least 15 characters if it is the only factor.",
+     "source": {
+      "cite": "NIST SP 800-63B-4 (July 2025), sec. 3.1.1.2",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+     },
+     "rule": "nist-passwords"
+    },
+    {
+     "id": "sign-out",
+     "do": "Sign out of all other sessions and devices from the account's security page.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "2fa",
+     "do": "Turn on two-factor sign-in; prefer a security key or passkey (`safety 2fa <service>`).",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     },
+     "rule": "nist-phishing-resistance"
+    },
+    {
+     "id": "recovery-info",
+     "do": "Check that the recovery email addresses and phone numbers are the owner's and still work.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "activity",
+     "do": "Look for posts, messages, contacts or settings the owner did not make, and undo them.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "tell-contacts",
+     "do": "Tell contacts not to click links or send money in messages from the account during the takeover.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "reused",
+     "do": "Change the password on every other account that used the same one.",
+     "source": {
+      "cite": "Personal Security Checklist by Alicia Sykes, item 'Don't Reuse Passwords' (CC BY 4.0)",
+      "url": "https://github.com/Lissy93/personal-security-checklist"
+     }
+    }
+   ]
+  },
+  "email": {
+   "title": "Someone got into the owner's email account",
+   "steps": [
+    {
+     "id": "scan",
+     "do": "On the device used to sign in, update the security software, run a scan, delete what it finds and restart.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "recover",
+     "do": "If locked out, use the provider's own recovery page, reached by typing its address, never from a message.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "password",
+     "do": "From a device you trust, change the password to a new one from the password manager: unique, and at least 15 characters if it is the only factor.",
+     "source": {
+      "cite": "NIST SP 800-63B-4 (July 2025), sec. 3.1.1.2",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+     },
+     "rule": "nist-passwords"
+    },
+    {
+     "id": "sign-out",
+     "do": "Sign out of all other sessions and devices from the account's security page.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "2fa",
+     "do": "Turn on two-factor sign-in; prefer a security key or passkey (`safety 2fa <service>`).",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     },
+     "rule": "nist-phishing-resistance"
+    },
+    {
+     "id": "recovery-info",
+     "do": "Check that the recovery email addresses and phone numbers are the owner's and still work.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "forwarding",
+     "do": "Delete forwarding rules the owner did not create, in the mail settings.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "sent-deleted",
+     "do": "Check Sent and Deleted folders for mail the intruder sent or read.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "resets",
+     "do": "Change passwords on accounts that reset through this email, starting with banks and the password manager.",
+     "source": {
+      "cite": "This skill's practice; no official source states it",
+      "url": ""
+     }
+    },
+    {
+     "id": "activity",
+     "do": "Look for posts, messages, contacts or settings the owner did not make, and undo them.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "tell-contacts",
+     "do": "Tell contacts not to click links or send money in messages from the account during the takeover.",
+     "source": {
+      "cite": "FTC, How To Recover Your Hacked Email or Social Media Account (August 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+     }
+    },
+    {
+     "id": "reused",
+     "do": "Change the password on every other account that used the same one.",
+     "source": {
+      "cite": "Personal Security Checklist by Alicia Sykes, item 'Don't Reuse Passwords' (CC BY 4.0)",
+      "url": "https://github.com/Lissy93/personal-security-checklist"
+     }
+    }
+   ]
+  },
+  "identity": {
+   "title": "Someone used the owner's identity or Social Security number",
+   "steps": [
+    {
+     "id": "report",
+     "do": "Report it at IdentityTheft.gov and follow the recovery plan it builds.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    },
+    {
+     "id": "freeze",
+     "do": "Freeze credit at Equifax, Experian and TransUnion. It is free by law and lasts until lifted; lift it for a day when applying for credit.",
+     "source": {
+      "cite": "15 U.S.C. 1681c-1(i); FTC, What To Know About Credit Freezes and Fraud Alerts (August 2025)",
+      "url": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-fraud-alerts"
+     },
+     "rule": "freeze-free"
+    },
+    {
+     "id": "fraud-alert",
+     "do": "Or add a fraud alert at one bureau, which tells the other two: 1 year, or 7 years with an identity theft report.",
+     "source": {
+      "cite": "15 U.S.C. 1681c-1(a)",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c-1.htm"
+     },
+     "rule": "fraud-alert"
+    },
+    {
+     "id": "reports",
+     "do": "With a fraud alert, each bureau must offer a free copy of the owner's file; check it for accounts the owner did not open.",
+     "source": {
+      "cite": "15 U.S.C. 1681c-1(a)",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c-1.htm"
+     },
+     "rule": "fraud-alert"
+    },
+    {
+     "id": "accounts",
+     "do": "Call the fraud department of each company where an account was opened or changed.",
+     "source": {
+      "cite": "This skill's practice; no official source states it",
+      "url": ""
+     }
+    }
+   ]
+  },
+  "card": {
+   "title": "Charges or transfers the owner did not make",
+   "steps": [
+    {
+     "id": "call",
+     "do": "Report it to the card issuer or bank now, using the number on the back of the card or its app, and ask for a refund and a new card.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    },
+    {
+     "id": "dispute",
+     "do": "For a credit card, also send a written billing-error notice to the issuer's dispute address before the clock below.",
+     "source": {
+      "cite": "12 CFR 1026.13(b)",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13"
+     },
+     "rule": "reg-z-billing-error"
+    },
+    {
+     "id": "bank-clock",
+     "do": "For a debit card or bank account, report fast: the owner's share of the loss depends on how quickly the bank is told.",
+     "source": {
+      "cite": "12 CFR 1005.6(b)",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.6"
+     },
+     "rule": "reg-e-liability"
+    },
+    {
+     "id": "review",
+     "do": "Check recent statements for other charges the owner does not recognize.",
+     "source": {
+      "cite": "This skill's practice; no official source states it",
+      "url": ""
+     }
+    }
+   ]
+  },
+  "device": {
+   "title": "A scammer had remote access to a computer or phone",
+   "steps": [
+    {
+     "id": "remove",
+     "do": "Uninstall the remote-access app the caller had the owner install.",
+     "source": {
+      "cite": "This skill's practice; no official source states it",
+      "url": ""
+     }
+    },
+    {
+     "id": "scan",
+     "do": "Update the security software, run a scan and delete anything it flags.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    },
+    {
+     "id": "passwords",
+     "do": "From a different, clean device, change passwords (email and banking first) and turn on two-factor sign-in.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    },
+    {
+     "id": "money",
+     "do": "If the caller saw bank screens or took a payment, run `safety breach card` or `safety breach paid` now.",
+     "source": {
+      "cite": "This skill's practice; no official source states it",
+      "url": ""
+     }
+    },
+    {
+     "id": "help",
+     "do": "For help removing malware, use the device maker's support or a trusted repair shop.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "paid": {
+   "title": "The owner paid a scammer",
+   "steps": [
+    {
+     "id": "report-ftc",
+     "do": "Report it at ReportFraud.ftc.gov.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    },
+    {
+     "id": "report-ic3",
+     "do": "Report an internet crime to the FBI at ic3.gov, with dates, amounts and how the money was sent.",
+     "source": {
+      "cite": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/"
+     }
+    },
+    {
+     "id": "state-law",
+     "do": "Some states have laws that may help; the owner's state attorney general can say.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  }
+ },
+ "methods": {
+  "credit-card": {
+   "title": "credit card",
+   "steps": [
+    {
+     "id": "issuer",
+     "do": "Report it to the card issuer now (number on the back of the card or its app) and ask for a refund.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "debit-card": {
+   "title": "debit card",
+   "steps": [
+    {
+     "id": "bank",
+     "do": "Report it to the bank or credit union now (number on the back of the card or its app) and ask for a refund.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "bank-transfer": {
+   "title": "bank transfer such as Zelle",
+   "steps": [
+    {
+     "id": "bank",
+     "do": "Report it to the bank or credit union now and ask it to reverse the payment.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "gift-card": {
+   "title": "gift card",
+   "steps": [
+    {
+     "id": "issuer",
+     "do": "Call the gift card company now (number on the back of the card), say a scammer got the number and PIN, and ask for a refund. Keep the card and receipt.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "wire": {
+   "title": "wire transfer company",
+   "steps": [
+    {
+     "id": "company",
+     "do": "Call the wire transfer company (such as Western Union or MoneyGram) now, say a scammer tricked the owner, and ask for a refund.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "payment-app": {
+   "title": "payment app",
+   "steps": [
+    {
+     "id": "app",
+     "do": "Report it to the payment app (such as Venmo, Cash App or PayPal) now and ask it to reverse the payment.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "crypto": {
+   "title": "cryptocurrency",
+   "steps": [
+    {
+     "id": "exchange",
+     "do": "Contact the exchange or crypto ATM operator now, report a fraudulent transaction and ask it to reverse it.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  },
+  "cash": {
+   "title": "cash by mail or courier",
+   "steps": [
+    {
+     "id": "postal",
+     "do": "If cash went by mail, call the U.S. Postal Inspection Service at 1-877-876-2455; for a fee it can intercept a domestic package not yet delivered.",
+     "source": {
+      "cite": "FTC, What To Do if You Were Scammed (June 2026)",
+      "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+     }
+    }
+   ]
+  }
+ },
+ "bureaus": [
+  {
+   "name": "Equifax",
+   "freeze": "https://www.equifax.com/personal/help/article-list/-/h/a/place-lift-remove-security-freeze/"
+  },
+  {
+   "name": "Experian",
+   "freeze": "https://www.experian.com/blogs/ask-experian/how-to-add-a-security-freeze-to-your-credit-file/"
+  },
+  {
+   "name": "TransUnion",
+   "freeze": "https://www.transunion.com/credit-freeze/credit-freeze-faq#adding-freeze-0"
+  }
+ ],
+ "bureaus_source": {
+  "cite": "USA.gov, How to place or lift a security freeze on your credit report (updated November 13, 2025)",
+  "url": "https://www.usa.gov/credit-freeze"
+ }
+}

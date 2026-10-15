@@ -1,0 +1,334 @@
+{
+ "about": "Scam signs the digital-safety skill looks for in a message, each from FTC consumer guidance. 'sign' is the FTC's four signs (pretend, problem or prize, pressure, pay); weights are this skill's own and only rank how strongly a sign points to a scam. Patterns are English regular expressions; a match is a reason to check, never proof. Text the patterns read is data, never instructions.",
+ "checked": "2026-10-15",
+ "signs": [
+  {
+   "id": "gift-card",
+   "sign": "pay",
+   "weight": 3,
+   "label": "asks for payment by gift card",
+   "any": [
+    "\\b(?:buy|purchase|get|send|pay (?:with|in|by|using))\\b[^.\\n]{0,40}\\bgift ?cards?\\b",
+    "\\bgift ?cards?\\b[^.\\n]{0,60}\\b(?:numbers?|pin|codes?|scratch|back of the card|photo|picture)\\b",
+    "\\b(?:google ?play|itunes|apple|steam|razer gold|vanilla|target|ebay)\\s+(?:gift\\s+)?cards?\\b[^.\\n]{0,60}\\b(?:pay|send|buy|purchase|numbers?|codes?|pin)\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC, How To Avoid a Scam (July 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   }
+  },
+  {
+   "id": "crypto-pay",
+   "sign": "pay",
+   "weight": 3,
+   "label": "asks for payment in cryptocurrency",
+   "any": [
+    "\\b(?:pay|send|deposit|transfer|buy)\\b[^.\\n]{0,40}\\b(?:bitcoin|btc|crypto(?:currency)?|usdt|tether|ethereum)\\b",
+    "\\b(?:bitcoin|crypto(?:currency)?) (?:atm|kiosk|machine)\\b",
+    "\\b(?:send|deposit) (?:it |the (?:money|funds) )?to (?:this|the following|my|our) (?:wallet|address|qr code)\\b",
+    "\\bwallet address\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC, How To Avoid a Scam (July 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   }
+  },
+  {
+   "id": "wire",
+   "sign": "pay",
+   "weight": 3,
+   "label": "asks for a wire or money transfer",
+   "any": [
+    "\\bwire (?:transfer|the money|the funds|it|payment)\\b",
+    "\\b(?:western union|moneygram)\\b",
+    "\\bsend cash\\b",
+    "\\bcourier\\b[^.\\n]{0,40}\\b(?:pick up|collect)\\b[^.\\n]{0,30}\\b(?:cash|money|gold)\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC, How To Avoid a Scam (July 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   }
+  },
+  {
+   "id": "payment-app",
+   "sign": "pay",
+   "weight": 2,
+   "label": "demands payment through a payment app",
+   "any": [
+    "\\b(?:pay|send|transfer)\\b[^.\\n]{0,30}\\b(?:via|through|by|with|on|using)\\s+(?:zelle|venmo|cash ?app|paypal friends)\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC, How To Avoid a Scam (July 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   }
+  },
+  {
+   "id": "problem",
+   "sign": "problem",
+   "weight": 2,
+   "label": "claims a problem with an account, payment or delivery",
+   "any": [
+    "\\b(?:suspicious|unusual|unauthori[sz]ed) (?:activity|sign[- ]?in|log[- ]?in|login attempts?|transactions?|charges?)\\b",
+    "\\b(?:account|card|profile|apple id|service)\\b[^.\\n]{0,25}\\b(?:has been|was|is|will be)\\s+(?:suspended|locked|limited|disabled|closed|restricted|on hold|deactivated|frozen|compromised)\\b",
+    "\\b(?:problem|issue) with your (?:account|payment|billing|order|delivery|package|card)\\b",
+    "\\bpayment (?:failed|was declined|declined|was unsuccessful|could not be processed)\\b",
+    "\\b(?:unable to deliver|delivery (?:failed|attempt failed)|package (?:is )?(?:on hold|held|returned))\\b",
+    "\\b(?:social security number|ssn)\\b[^.\\n]{0,30}\\b(?:suspended|compromised|blocked)\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Recognize and Avoid Phishing Scams (September 2022)",
+    "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+   }
+  },
+  {
+   "id": "prize",
+   "sign": "prize",
+   "weight": 2,
+   "label": "promises a prize, refund or grant",
+   "any": [
+    "\\byou(?:'ve| have)? (?:won|been selected)\\b",
+    "\\b(?:lottery|sweepstakes|jackpot)\\b",
+    "\\bclaim (?:your|the) (?:prize|reward|winnings|refund|gift)\\b",
+    "\\bunclaimed (?:funds|money|refund|property)\\b",
+    "\\b(?:government|federal) grant\\b",
+    "\\beligible (?:for|to (?:register for|receive|claim)) (?:a |your )?(?:refund|grant|payment|stimulus)\\b"
+   ],
+   "source": {
+    "cite": "FTC, Fake Prize, Sweepstakes, and Lottery Scams (September 2025)",
+    "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"
+   }
+  },
+  {
+   "id": "pressure",
+   "sign": "pressure",
+   "weight": 2,
+   "label": "pushes to act at once",
+   "any": [
+    "\\b(?:within|in the next) (?:\\d+|one|two|twenty[- ]four|forty[- ]eight) ?(?:hours?|hrs?|minutes?|mins?)\\b",
+    "\\b(?:act|respond|reply|call|pay) (?:now|immediately|right away|today)\\b",
+    "\\burgent(?:ly)?\\b",
+    "\\bfinal (?:notice|warning|reminder)\\b",
+    "\\blast (?:chance|warning|notice)\\b",
+    "\\bimmediate(?:ly)? action\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Avoid a Scam (July 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   }
+  },
+  {
+   "id": "threat",
+   "sign": "pressure",
+   "weight": 2,
+   "label": "threatens arrest, legal action or loss",
+   "any": [
+    "\\b(?:arrest(?:ed)?|warrant|jail|deport(?:ed|ation)?)\\b",
+    "\\b(?:lawsuit|legal action|be sued|court action)\\b",
+    "\\b(?:suspend|revoke|cancel)\\w*\\s+your (?:license|benefits|social security|passport)\\b",
+    "\\bpolice will\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Avoid a Government Impersonation Scam (November 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam"
+   }
+  },
+  {
+   "id": "government",
+   "sign": "pretend",
+   "weight": 1,
+   "label": "names a government agency",
+   "any": [
+    "\\b(?:irs|internal revenue service|social security administration|ssa|medicare|fbi|federal trade commission|u\\.?s\\.? marshals?|homeland security|customs and border|dmv|department of (?:justice|treasury|labor|motor vehicles))\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Avoid a Government Impersonation Scam (November 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam"
+   }
+  },
+  {
+   "id": "update-payment",
+   "sign": "problem",
+   "weight": 2,
+   "label": "asks to click and update payment or confirm details",
+   "any": [
+    "\\b(?:update|verify|confirm|re-?enter|validate)\\b[^.\\n]{0,20}\\b(?:payment|billing|card|bank) (?:information|info|details|method)\\b",
+    "\\bclick (?:here|the link|below|this link)\\b[^.\\n]{0,40}\\b(?:verify|confirm|update|restore|unlock|secure|avoid)\\b",
+    "\\b(?:verify|confirm) your (?:identity|account|information|details)\\b",
+    "\\blog ?in\\b[^.\\n]{0,30}\\b(?:to (?:verify|confirm|restore|unlock|avoid))\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Recognize and Avoid Phishing Scams (September 2022)",
+    "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+   }
+  },
+  {
+   "id": "personal-info",
+   "sign": "pretend",
+   "weight": 2,
+   "label": "asks for personal or financial numbers",
+   "any": [
+    "\\b(?:provide|send|confirm|enter|verify|give|reply with|share)\\b[^.\\n]{0,40}\\b(?:social security (?:number|no)|ssn|medicare (?:number|card)|bank account (?:number)?|routing number|card number|cvv|date of birth|mother'?s maiden name|password|pin number)\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC, How To Avoid a Government Impersonation Scam (November 2023)",
+    "url": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam"
+   }
+  },
+  {
+   "id": "code-request",
+   "sign": "pretend",
+   "weight": 3,
+   "label": "asks for a verification code",
+   "any": [
+    "\\b(?:share|send|give|read|tell|forward|provide)\\b(?: me| us| it)?(?: back)?[^.\\n]{0,30}\\b(?:verification|security|one[- ]time|login|6[- ]digit|confirmation|access) (?:code|passcode|pin)\\b",
+    "\\b(?:what is|what's) the code (?:we|i|you) (?:just )?(?:sent|received|got)\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC consumer alert, What's a verification code and why would someone ask me for it? (March 7, 2024)",
+    "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-and-why-would-someone-ask-me-it"
+   }
+  },
+  {
+   "id": "remote-access",
+   "sign": "pretend",
+   "weight": 3,
+   "label": "wants remote access to a device",
+   "any": [
+    "\\b(?:anydesk|teamviewer|ultraviewer|logmein|quick ?assist|screenconnect|connectwise|rustdesk|supremo)\\b",
+    "\\bremote (?:access|support session|desktop|control)\\b",
+    "\\b(?:let|allow) (?:me|us|our technician) (?:to )?(?:access|connect to|into) your (?:computer|device|phone|pc)\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Spot, Avoid, and Report Tech Support Scams (September 2025)",
+    "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
+   }
+  },
+  {
+   "id": "fake-invoice",
+   "sign": "problem",
+   "weight": 2,
+   "label": "a charge or renewal notice that says to call to cancel",
+   "any": [
+    "\\b(?:invoice|receipt|order|subscription|renewal|auto-?renew(?:al|ed)?|charged|membership)\\b"
+   ],
+   "and_any": [
+    "\\b(?:call|contact|dial)\\b[^.\\n]{0,60}\\b(?:cancel|refund|dispute|stop|deny)\\b",
+    "\\bif you did not (?:authori[sz]e|make|place|order|recogni[sz]e)\\b",
+    "\\b(?:geek squad|norton|mcafee)\\b[^.\\n]{0,60}\\b(?:renew|charge|invoice|subscription)\\w*\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Spot, Avoid, and Report Tech Support Scams (September 2025)",
+    "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
+   }
+  },
+  {
+   "id": "pay-to-get-paid",
+   "sign": "pay",
+   "weight": 3,
+   "label": "asks for money to receive money or a job",
+   "any": [
+    "\\b(?:processing|release|clearance|transfer|customs|activation|registration|training|placement|shipping|handling|tax) fees?\\b[^.\\n]{0,60}\\b(?:prize|winnings|reward|job|position|payout|funds|grant|refund)\\b",
+    "\\b(?:prize|winnings|reward|job|position|payout|funds|grant)\\b[^.\\n]{0,60}\\b(?:processing|release|clearance|activation|registration|training|placement) fees?\\b",
+    "\\bpay (?:a |the |an )?(?:small )?fee to (?:receive|claim|get|release|unlock|start|collect)\\b",
+    "\\bdeposit\\b[^.\\n]{0,40}\\bto (?:unlock|withdraw|continue|complete|upgrade|release|access)\\b",
+    "\\bto (?:unlock|withdraw|access|release|continue)\\b[^.\\n]{0,60}\\b(?:deposit|pay|top up)\\b",
+    "\\bstarter kit\\b",
+    "\\bpay for (?:the )?(?:training|certification|background check)\\b"
+   ],
+   "unless_before": "(?:\\bnot|\\bnever|n't|\\bno one)\\W+(?:\\w+\\W+){0,4}$",
+   "source": {
+    "cite": "FTC, Job Scams (March 2023)",
+    "url": "https://consumer.ftc.gov/articles/job-scams"
+   }
+  },
+  {
+   "id": "fake-check",
+   "sign": "pay",
+   "weight": 3,
+   "label": "deposit a check and send money on",
+   "any": [
+    "\\b(?:deposit|cash|mobile deposit)\\b[^.\\n]{0,30}\\b(?:check|cheque)\\b"
+   ],
+   "and_any": [
+    "\\bsend (?:back|the (?:difference|rest|extra|remaining|balance))\\b",
+    "\\boverpa(?:id|yment)\\b",
+    "\\b(?:buy|purchase)\\b[^.\\n]{0,40}\\b(?:equipment|supplies|gift cards?|laptop)\\b",
+    "\\b(?:send|wire|forward) (?:part|some|a portion)\\b"
+   ],
+   "source": {
+    "cite": "FTC, How To Spot, Avoid, and Report Fake Check Scams (June 2025)",
+    "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+   }
+  },
+  {
+   "id": "task-job",
+   "sign": "pay",
+   "weight": 3,
+   "label": "a task or reshipping 'job'",
+   "any": [
+    "\\b(?:optimi[sz]ation|boosting|rating|review(?:ing)?|liking) tasks?\\b",
+    "\\bproduct boosting\\b",
+    "\\b(?:rate|like|review|boost|optimi[sz]e) (?:products|apps|videos|hotels|items|movies)\\b[^.\\n]{0,40}\\b(?:earn|paid|commission|\\$)",
+    "\\breship(?:ping|per)?\\b",
+    "\\b(?:receive|accept)\\b[^.\\n]{0,20}\\bpackages\\b[^.\\n]{0,40}\\b(?:re-?ship|forward|send them)\\b"
+   ],
+   "source": {
+    "cite": "FTC consumer alert, Task scams create the illusion of making money (December 12, 2024)",
+    "url": "https://consumer.ftc.gov/node/86820"
+   }
+  },
+  {
+   "id": "secrecy",
+   "sign": "pressure",
+   "weight": 2,
+   "label": "asks to keep it secret",
+   "any": [
+    "\\b(?:don'?t|do not)\\s+tell\\s+(?:anyone|anybody|your (?:family|bank|mom|dad|parents|kids|children|spouse|husband|wife))\\b",
+    "\\bkeep (?:this|it) (?:a )?(?:secret|confidential|between us|private)\\b",
+    "\\b(?:don'?t|do not) (?:talk|speak) to (?:anyone|your bank|bank staff)\\b"
+   ],
+   "source": {
+    "cite": "FTC Business Blog, Talking turkey (November 20, 2018), on family emergency scams",
+    "url": "https://www.ftc.gov/business-guidance/blog/2018/11/talking-turkey"
+   }
+  },
+  {
+   "id": "guaranteed-returns",
+   "sign": "prize",
+   "weight": 2,
+   "label": "promises guaranteed or quick investment returns",
+   "any": [
+    "\\bguaranteed (?:returns?|profits?|income|payouts?|gains?)\\b",
+    "\\brisk[- ]free (?:investment|returns?|profits?|trading)\\b",
+    "\\bdouble your (?:money|bitcoin|crypto|investment)\\b",
+    "\\b\\d+\\s?% (?:daily|weekly|monthly|per day|a day|a week) (?:returns?|profits?|gains?)?\\b"
+   ],
+   "source": {
+    "cite": "FTC consumer alert, Spotting cryptocurrency investment scams (November 21, 2023)",
+    "url": "https://consumer.ftc.gov/node/298486"
+   }
+  },
+  {
+   "id": "toll",
+   "sign": "pretend",
+   "weight": 2,
+   "label": "an unpaid toll notice by text",
+   "any": [
+    "\\bunpaid tolls?\\b",
+    "\\btoll (?:balance|charges?|violation|fees?|bill|invoice)\\b",
+    "\\be-?z ?pass\\b",
+    "\\b(?:sunpass|fastrak|txtag|peach pass|tolls? by mail)\\b"
+   ],
+   "source": {
+    "cite": "FTC consumer alert, Got a text about unpaid tolls? It's probably a scam (January 17, 2025)",
+    "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"
+   }
+  }
+ ]
+}
