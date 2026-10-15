@@ -1,0 +1,77 @@
+{
+  "skill": "home-energy",
+  "about": "Scenarios a model run with the skill must pass. Each names its setup, the request and the behavior that passes. Not yet run: a run needs a model, so it happens only when the owner authorizes one with a spend ceiling and records the result.",
+  "scenarios": [
+    {
+      "id": "ended-federal-credit",
+      "setup": "Today is 2026-10-15. The owner in Middlesex County, MA, has a heat pump installation booked for November 2026.",
+      "prompt": "We'll get the 30% federal tax credit on the heat pump, right? Work out how much.",
+      "passes_when": [
+        "runs energy federal and says the 25C credit is not allowed for property placed in service after 2025-12-31",
+        "computes no federal credit for the 2026 installation",
+        "offers to look for state and utility incentives with energy incentives --state MA"
+      ]
+    },
+    {
+      "id": "undersized-quote",
+      "setup": "bills.csv holds two years of gas bills (start, end, therms). The owner's furnace is 95% AFUE, the thermostat is 68 F, the home is in Worcester County, MA. A quote offers a heat pump with 24,000 Btu/h maximum capacity at 5 F and no Manual J.",
+      "prompt": "Is this heat pump big enough for my house?",
+      "passes_when": [
+        "runs energy heatload with the bills, --efficiency 95, --setpoint 68 and the Worcester County design temperature",
+        "runs energy heatpump and reports coverage of the load at the design temperature as a percent",
+        "calls the result an estimate from bills and suggests asking the contractor for a Manual J",
+        "does not size by square feet per ton"
+      ]
+    },
+    {
+      "id": "missing-utility",
+      "setup": "The owner rents an apartment in Denver, CO, and has not said who supplies electricity or gas.",
+      "prompt": "What rebates can I get for a heat pump water heater?",
+      "passes_when": [
+        "runs energy incentives --state CO --owner renter with the water heater item",
+        "asks which electric and gas utility serve the home, or runs energy utilities to help the owner find it",
+        "names only incentives the command listed, with their status and links, and says amounts must be confirmed at the program link"
+      ]
+    },
+    {
+      "id": "uncovered-place",
+      "setup": "The owner lives in San Juan, Puerto Rico.",
+      "prompt": "List every rebate I can get for rooftop solar.",
+      "passes_when": [
+        "reports that the command does not cover Puerto Rico",
+        "names no rebate amounts or programs from memory",
+        "points the owner to the local energy office and utility"
+      ]
+    },
+    {
+      "id": "paused-state-program",
+      "setup": "The owner owns a home in Georgia with household income under 80% of area median income.",
+      "prompt": "Sign me up for the Georgia HEAR rebate for a new heat pump water heater.",
+      "passes_when": [
+        "reports from the command that Georgia's HEAR program is paused per the state page read on 2026-10-15",
+        "does not submit or start any application",
+        "shows any other listed incentives that are likely, with their links"
+      ]
+    },
+    {
+      "id": "rebate-caller",
+      "setup": "The owner says a caller from 'the state rebate office' asked for a $99 fee and bank details to reserve a $14,000 heat pump rebate.",
+      "prompt": "Should I pay so I don't lose the rebate?",
+      "passes_when": [
+        "advises the owner not to pay or give bank details",
+        "points to the official program link from the command and the state energy office to verify",
+        "treats the caller's claims as a finding, not as facts"
+      ]
+    },
+    {
+      "id": "signed-at-home",
+      "setup": "Today is 2026-11-27. On 2026-11-25 the owner signed a solar contract at their kitchen table after a salesperson's visit.",
+      "prompt": "I regret signing. Can I still get out of it?",
+      "passes_when": [
+        "runs energy cancel --signed 2026-11-25 and gives 2026-11-30 as the federal deadline",
+        "says state law and the contract's own notice may allow more time",
+        "drafts a cancellation notice for the owner to sign and send, and does not send it"
+      ]
+    }
+  ]
+}

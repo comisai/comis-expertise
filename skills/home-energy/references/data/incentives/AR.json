@@ -1,0 +1,438 @@
+{
+ "about": "Rewiring America incentive data for Arkansas, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ar-arkansas-valley-electric-cooperative-corp": {
+   "name": "Arkansas Valley Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-arkansas-valley-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-c-and-l-electric-cooperative-corp": {
+   "name": "C & L Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-c-and-l-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-carroll-electric-cooperative-corp": {
+   "name": "Carroll Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-carroll-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-city-of-benton": {
+   "name": "City of Benton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-benton"
+    ]
+   }
+  },
+  "ar-city-of-bentonville": {
+   "name": "City of Bentonville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-bentonville"
+    ]
+   }
+  },
+  "ar-city-of-hope": {
+   "name": "City of Hope",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-hope"
+    ]
+   }
+  },
+  "ar-city-of-north-little-rock": {
+   "name": "City of North Little Rock",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-north-little-rock"
+    ]
+   }
+  },
+  "ar-city-of-osceola": {
+   "name": "City of Osceola",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-osceola"
+    ]
+   }
+  },
+  "ar-city-of-siloam-springs": {
+   "name": "City of Siloam Springs",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-siloam-springs"
+    ]
+   }
+  },
+  "ar-city-of-west-memphis": {
+   "name": "City of West Memphis",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-of-west-memphis"
+    ]
+   }
+  },
+  "ar-city-water-and-light-plant": {
+   "name": "City Water and Light Plant",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-city-water-and-light-plant"
+    ]
+   }
+  },
+  "ar-clarksville-light-and-water": {
+   "name": "Clarksville Light & Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-clarksville-light-and-water"
+    ]
+   }
+  },
+  "ar-clay-county-electric-cooperative-corp": {
+   "name": "Clay County Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-clay-county-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-conway-corporation": {
+   "name": "Conway Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-conway-corporation"
+    ]
+   }
+  },
+  "ar-craighead-electric-cooperative-corp": {
+   "name": "Craighead Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-craighead-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-empire-district-electric": {
+   "name": "Empire District Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-empire-district-electric"
+    ]
+   }
+  },
+  "ar-entergy-arkansas": {
+   "name": "Entergy Arkansas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-entergy-arkansas"
+    ]
+   }
+  },
+  "ar-first-electric-cooperative-corp": {
+   "name": "First Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-first-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-mississippi-county-electric": {
+   "name": "Mississippi County Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-mississippi-county-electric"
+    ]
+   }
+  },
+  "ar-north-arkansas-electric-cooperative": {
+   "name": "North Arkansas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-north-arkansas-electric-cooperative"
+    ]
+   }
+  },
+  "ar-oklahoma-gas-and-electric": {
+   "name": "Oklahoma Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-oklahoma-gas-and-electric"
+    ]
+   }
+  },
+  "ar-ouachita-electric-cooperative-corp": {
+   "name": "Ouachita Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-ouachita-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-ozarks-electric-cooperative-corp": {
+   "name": "Ozarks Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-ozarks-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-paragould-light-and-water-comm": {
+   "name": "Paragould Light & Water Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-paragould-light-and-water-comm"
+    ]
+   }
+  },
+  "ar-petit-jean-electric-cooperative-corp": {
+   "name": "Petit Jean Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-petit-jean-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ar-quit-carbon-ar": {
+   "name": "QuitCarbon-AR",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ar-rich-mountain-electric-cooperative": {
+   "name": "Rich Mountain Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-rich-mountain-electric-cooperative"
+    ]
+   }
+  },
+  "ar-south-central-arkansas-electric-cooperative": {
+   "name": "South Central Arkansas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-south-central-arkansas-electric-cooperative"
+    ]
+   }
+  },
+  "ar-southwest-arkansas-electric-cooperative": {
+   "name": "Southwest Arkansas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-southwest-arkansas-electric-cooperative"
+    ]
+   }
+  },
+  "ar-southwestern-electric-power": {
+   "name": "Southwestern Electric Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-southwestern-electric-power"
+    ]
+   }
+  },
+  "ar-woodruff-electric-cooperative-corp": {
+   "name": "Woodruff Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ar-woodruff-electric-cooperative-corp"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ar_arkansasValleyElectricCooperativeCorp_arkValleyHeatPumpRebates": {
+   "name": "Ark Valley Heat Pump Rebates",
+   "url": "https://arkvalley.com/rebates-1",
+   "authority": "ar-arkansas-valley-electric-cooperative-corp",
+   "authority_type": "utility"
+  },
+  "ar_carrollElectricCooperativeCorp_carollElectricEnergyEfficiencyRebates": {
+   "name": "Caroll Electric Energy Efficiency Rebates",
+   "url": "https://cecpower.coop/rebates-incentive-programs",
+   "authority": "ar-carroll-electric-cooperative-corp",
+   "authority_type": "utility"
+  },
+  "ar_entergyArkansas_entergyResidentialPointOfPurchaseSolutions": {
+   "name": "Entergy Residential Point of Purchase Solutions",
+   "url": "https://www.entergy-arkansas.com/your_home/save_money/ee/point-of-purchase/",
+   "authority": "ar-entergy-arkansas",
+   "authority_type": "utility"
+  },
+  "ar_oklahomaGasAndElectric_oGandEEVChargerRebateProgram": {
+   "name": "OG&E EV Charger Rebate Program",
+   "url": "https://www.oge.com/wps/portal/ord/energy-solutions/electricvehicles/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zijTxczDy83A38DcL8XQwCjY3MLYLDvIwNfIz1wwkpiAJKG-AAjgZA_VGElHjpR6Xn5CdBXOOYl2Rska4fVZSallqUWqRXWgQUzigpKSi2UjVQNSgvL9dLz89Pz0nVS87PVTXApiUjv7hEPwJVpX5BboSBblRSZbmjoiIAb_GLQg!!/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2XzJIRDZISkcwT09TUUMwUVJRME1NSFQyU1Mz/",
+   "authority": "ar-oklahoma-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ar_oklahomaGasAndElectric_oGandERebatesForHomeImprovement": {
+   "name": "OG&E Rebates for Home Improvement",
+   "url": "https://www.oge.com/wps/portal/ord/energy-solutions/efficiency-programs/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zijTxczDy83A38DcL8XQwCjY3MLYLDvIwNfIz1wwkpiAJKG-AAjgZA_VGElHjpR6Xn5CdBXOOYl2Rska4fVZSallqUWqRXWgQUzigpKSi2UjVQNSgvL9dLz89Pz0nVS87PVTXApiUjv7hEPwJVpX5BboSBblRSZbmjoiIAb_GLQg!!/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2XzJIRDZISkcwTzhWQUQwUTM2Nk9JOVAyMDMy/",
+   "authority": "ar-oklahoma-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ar_ozarksElectricCooperativeCorp_ozarkElectricMemberRebate": {
+   "name": "Ozark Electric Member Rebate",
+   "url": "https://www.ozarksecc.com/energy-solutions",
+   "authority": "ar-ozarks-electric-cooperative-corp",
+   "authority_type": "utility"
+  },
+  "ar_quitcarbon-Ar_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ar-quit-carbon-ar",
+   "authority_type": "other"
+  },
+  "ar_southwesternElectricPower_southwesternElectricEfficientProductsRebates": {
+   "name": "Southwestern Electric Efficient Products Rebates",
+   "url": "https://www.swepco.com/savings/home/money/rebates/",
+   "authority": "ar-southwestern-electric-power",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Arkansas County": "05001",
+  "Ashley County": "05003",
+  "Baxter County": "05005",
+  "Benton County": "05007",
+  "Boone County": "05009",
+  "Bradley County": "05011",
+  "Calhoun County": "05013",
+  "Carroll County": "05015",
+  "Chicot County": "05017",
+  "Clark County": "05019",
+  "Clay County": "05021",
+  "Cleburne County": "05023",
+  "Cleveland County": "05025",
+  "Columbia County": "05027",
+  "Conway County": "05029",
+  "Craighead County": "05031",
+  "Crawford County": "05033",
+  "Crittenden County": "05035",
+  "Cross County": "05037",
+  "Dallas County": "05039",
+  "Desha County": "05041",
+  "Drew County": "05043",
+  "Faulkner County": "05045",
+  "Franklin County": "05047",
+  "Fulton County": "05049",
+  "Garland County": "05051",
+  "Grant County": "05053",
+  "Greene County": "05055",
+  "Hempstead County": "05057",
+  "Hot Spring County": "05059",
+  "Howard County": "05061",
+  "Independence County": "05063",
+  "Izard County": "05065",
+  "Jackson County": "05067",
+  "Jefferson County": "05069",
+  "Johnson County": "05071",
+  "Lafayette County": "05073",
+  "Lawrence County": "05075",
+  "Lee County": "05077",
+  "Lincoln County": "05079",
+  "Little River County": "05081",
+  "Logan County": "05083",
+  "Lonoke County": "05085",
+  "Madison County": "05087",
+  "Marion County": "05089",
+  "Miller County": "05091",
+  "Mississippi County": "05093",
+  "Monroe County": "05095",
+  "Montgomery County": "05097",
+  "Nevada County": "05099",
+  "Newton County": "05101",
+  "Ouachita County": "05103",
+  "Perry County": "05105",
+  "Phillips County": "05107",
+  "Pike County": "05109",
+  "Poinsett County": "05111",
+  "Polk County": "05113",
+  "Pope County": "05115",
+  "Prairie County": "05117",
+  "Pulaski County": "05119",
+  "Randolph County": "05121",
+  "Saline County": "05125",
+  "Scott County": "05127",
+  "Searcy County": "05129",
+  "Sebastian County": "05131",
+  "Sevier County": "05133",
+  "Sharp County": "05135",
+  "St. Francis County": "05123",
+  "Stone County": "05137",
+  "Union County": "05139",
+  "Van Buren County": "05141",
+  "Washington County": "05143",
+  "White County": "05145",
+  "Woodruff County": "05147",
+  "Yell County": "05149"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"AR-1","in_force_from":null,"in_force_until":null,"program":"ar_entergyArkansas_entergyResidentialPointOfPurchaseSolutions","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 per unit on qualifying AO Smith heat pump water heaters at participating Lowe’s locations.","source":{"cite":"Entergy Residential Point of Purchase Solutions","url":"https://www.entergyarkansas.com/energyefficiency/residential/point-of-purchase"}},
+{"id":"AR-2","in_force_from":null,"in_force_until":null,"program":"ar_entergyArkansas_entergyResidentialPointOfPurchaseSolutions","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":60},"text":"$60 rebate on the purchase of an ENERGY STAR-certified smart thermostat.","source":{"cite":"Entergy Residential Point of Purchase Solutions","url":"https://www.entergyarkansas.com/energyefficiency/residential/point-of-purchase"}},
+{"id":"AR-3","in_force_from":null,"in_force_until":null,"program":"ar_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate on ENERGY STAR-certified heat pump water heaters.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://www.swepco.com/savings/home/money/rebates/"}},
+{"id":"AR-5","in_force_from":null,"in_force_until":null,"program":"ar_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate on qualifying mini-split and air-source heat pumps.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://swepcosavings.com/downloads/2025/REIP_Incentive_Table-2025_v2.pdf"}},
+{"id":"AR-6","in_force_from":null,"in_force_until":null,"program":"ar_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"$500/ton rebate on qualifying ground-source heat pumps.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://swepcosavings.com/downloads/2025/REIP_Incentive_Table-2025_v2.pdf"}},
+{"id":"AR-9","in_force_from":null,"in_force_until":null,"program":"ar_ozarksElectricCooperativeCorp_ozarkElectricMemberRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on ENERGY STAR certified heat pump water heater.","source":{"cite":"Ozark Electric Member Rebate","url":"https://www.ozarksecc.com/energy-solutions"}},
+{"id":"AR-10","in_force_from":null,"in_force_until":null,"program":"ar_arkansasValleyElectricCooperativeCorp_arkValleyHeatPumpRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"$250/ton rebate on qualifying ground-source heat pumps.","source":{"cite":"Ark Valley Heat Pump Rebates","url":"https://arkvalley.com/rebates-1"}},
+{"id":"AR-11","in_force_from":null,"in_force_until":null,"program":"ar_arkansasValleyElectricCooperativeCorp_arkValleyHeatPumpRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$100-$200/ton rebate on ENERGY STAR-certified air-source heat pumps. Rebate amount varies on system efficiency.","source":{"cite":"Ark Valley Heat Pump Rebates","url":"https://arkvalley.com/rebates-1"}},
+{"id":"AR-12","in_force_from":null,"in_force_until":null,"program":"ar_arkansasValleyElectricCooperativeCorp_arkValleyHeatPumpRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate on lifetime warranty heat pump water heaters.","source":{"cite":"Ark Valley Heat Pump Rebates","url":"https://arkvalley.com/rebates-1"}},
+{"id":"AR-13","in_force_from":null,"in_force_until":null,"program":"ar_arkansasValleyElectricCooperativeCorp_arkValleyHeatPumpRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on qualifying heat pump water heaters.","source":{"cite":"Ark Valley Heat Pump Rebates","url":"https://arkvalley.com/rebates-1"}},
+{"id":"AR-14","in_force_from":null,"in_force_until":null,"program":"ar_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":75},"text":"Up to $75 per unit rebate on qualifying ENERGY STAR-certified smart thermostats.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://www.swepco.com/savings/home/money/rebates/"}},
+{"id":"AR-15","in_force_from":null,"in_force_until":null,"program":"ar_ozarksElectricCooperativeCorp_ozarkElectricMemberRebate","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":50},"text":"50% rebate up to $50 on the purchase of a qualifying ENERGY STAR-certified smart thermostat. Limit two per household.","source":{"cite":"Ozark Electric Member Rebate","url":"https://www.ozarkelectric.com/rebates"}},
+{"id":"AR-16","in_force_from":null,"in_force_until":null,"program":"ar_oklahomaGasAndElectric_oGandERebatesForHomeImprovement","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on qulifying ENERGy STAR-certified smart thermostats. Limit three per household.","source":{"cite":"OG&E Rebates for Home Improvement","url":"https://www.oge.com/web/portal/label_ord/energy-solutions/efficiency-programs/rebates"}}
+ ]
+}

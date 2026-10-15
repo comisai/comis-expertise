@@ -1,0 +1,525 @@
+{
+ "about": "Rewiring America incentive data for South Carolina, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "sc-aiken-electric-cooperative": {
+   "name": "Aiken Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-aiken-electric-cooperative"
+    ]
+   }
+  },
+  "sc-berkeley-electric-cooperative": {
+   "name": "Berkeley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-berkeley-electric-cooperative"
+    ]
+   }
+  },
+  "sc-black-river-electric-cooperative": {
+   "name": "Black River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-black-river-electric-cooperative"
+    ]
+   }
+  },
+  "sc-blue-ridge-electric-cooperative": {
+   "name": "Blue Ridge Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-blue-ridge-electric-cooperative"
+    ]
+   }
+  },
+  "sc-broad-river-electric-cooperative": {
+   "name": "Broad River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-broad-river-electric-cooperative"
+    ]
+   }
+  },
+  "sc-city-of-bennettsville": {
+   "name": "City of Bennettsville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-bennettsville"
+    ]
+   }
+  },
+  "sc-city-of-camden": {
+   "name": "City of Camden",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-camden"
+    ]
+   }
+  },
+  "sc-city-of-clinton": {
+   "name": "City of Clinton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-clinton"
+    ]
+   }
+  },
+  "sc-city-of-gaffney": {
+   "name": "City of Gaffney",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-gaffney"
+    ]
+   }
+  },
+  "sc-city-of-georgetown": {
+   "name": "City of Georgetown",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-georgetown"
+    ]
+   }
+  },
+  "sc-city-of-laurens": {
+   "name": "City of Laurens",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-laurens"
+    ]
+   }
+  },
+  "sc-city-of-newberry": {
+   "name": "City of Newberry",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-newberry"
+    ]
+   }
+  },
+  "sc-city-of-orangeburg": {
+   "name": "City of Orangeburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-orangeburg"
+    ]
+   }
+  },
+  "sc-city-of-rock-hill": {
+   "name": "City of Rock Hill",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-rock-hill"
+    ]
+   }
+  },
+  "sc-city-of-seneca": {
+   "name": "City of Seneca",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-seneca"
+    ]
+   }
+  },
+  "sc-city-of-union": {
+   "name": "City of Union",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-city-of-union"
+    ]
+   }
+  },
+  "sc-coastal-electric-cooperative": {
+   "name": "Coastal Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-coastal-electric-cooperative"
+    ]
+   }
+  },
+  "sc-duke-energy-carolinas": {
+   "name": "Duke Energy Carolinas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-duke-energy-carolinas"
+    ]
+   }
+  },
+  "sc-duke-energy-progress": {
+   "name": "Duke Energy Progress",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-duke-energy-progress"
+    ]
+   }
+  },
+  "sc-easley-combined-utility-system": {
+   "name": "Easley Combined Utility System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-easley-combined-utility-system"
+    ]
+   }
+  },
+  "sc-edisto-electric-cooperative": {
+   "name": "Edisto Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-edisto-electric-cooperative"
+    ]
+   }
+  },
+  "sc-fairfield-electric-cooperative": {
+   "name": "Fairfield Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-fairfield-electric-cooperative"
+    ]
+   }
+  },
+  "sc-greenwood-cpw": {
+   "name": "Greenwood CPW",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-greenwood-cpw"
+    ]
+   }
+  },
+  "sc-greer-cpw": {
+   "name": "Greer CPW",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-greer-cpw"
+    ]
+   }
+  },
+  "sc-haywood-electric-member-corp": {
+   "name": "Haywood Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-haywood-electric-member-corp"
+    ]
+   }
+  },
+  "sc-horry-electric-cooperative": {
+   "name": "Horry Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-horry-electric-cooperative"
+    ]
+   }
+  },
+  "sc-laurens-electric-cooperative": {
+   "name": "Laurens Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-laurens-electric-cooperative"
+    ]
+   }
+  },
+  "sc-little-river-electric-cooperative": {
+   "name": "Little River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-little-river-electric-cooperative"
+    ]
+   }
+  },
+  "sc-lockhart-power": {
+   "name": "Lockhart Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-lockhart-power"
+    ]
+   }
+  },
+  "sc-lynches-river-electric-cooperative": {
+   "name": "Lynches River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-lynches-river-electric-cooperative"
+    ]
+   }
+  },
+  "sc-marlboro-electric-cooperative": {
+   "name": "Marlboro Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-marlboro-electric-cooperative"
+    ]
+   }
+  },
+  "sc-mid-carolina-electric-cooperative": {
+   "name": "Mid-Carolina Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-mid-carolina-electric-cooperative"
+    ]
+   }
+  },
+  "sc-newberry-electric-cooperative": {
+   "name": "Newberry Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-newberry-electric-cooperative"
+    ]
+   }
+  },
+  "sc-palmetto-electric-cooperative": {
+   "name": "Palmetto Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-palmetto-electric-cooperative"
+    ]
+   }
+  },
+  "sc-pee-dee-electric-cooperative": {
+   "name": "Pee Dee Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-pee-dee-electric-cooperative"
+    ]
+   }
+  },
+  "sc-quit-carbon-sc": {
+   "name": "QuitCarbon-SC",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "sc-santee-electric-cooperative": {
+   "name": "Santee Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-santee-electric-cooperative"
+    ]
+   }
+  },
+  "sc-south-carolina-electric-and-gas-company": {
+   "name": "South Carolina Electric&Gas Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-south-carolina-electric-and-gas-company"
+    ]
+   }
+  },
+  "sc-south-carolina-public-service-authority": {
+   "name": "South Carolina Public Service Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-south-carolina-public-service-authority"
+    ]
+   }
+  },
+  "sc-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "sc-york-electric-cooperative": {
+   "name": "York Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sc-york-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "sc_aikenElectricCooperative_aikenElectricH2OSelectPLUS2": {
+   "name": "Aiken Electric H2O Select PLUS 2",
+   "url": "https://www.aikenco-op.org/water-heater",
+   "authority": "sc-aiken-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_berkeleyElectricCooperative_bECEarthConnectGeothermal": {
+   "name": "BEC Earth Connect Geothermal",
+   "url": "https://www.berkeleyelectric.coop/earth-connect-geothermal-heat-pump",
+   "authority": "sc-berkeley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_berkeleyElectricCooperative_berkeleyH20Advantage": {
+   "name": "Berkeley H20 Advantage",
+   "url": "https://www.berkeleyelectric.coop/electric-water-heater-programs",
+   "authority": "sc-berkeley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_blueRidgeElectricCooperative_blueRidgeHeatPumpLoanProgram": {
+   "name": "Blue Ridge Heat Pump Loan Program",
+   "url": "https://blueridge.coop/hvac",
+   "authority": "sc-blue-ridge-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_cityOfRockHill_rockHillSmartChoiceRebates": {
+   "name": "Rock Hill SmartChoice Rebates",
+   "url": "https://www.cityofrockhill.com/departments/utilities/residential-services/smartchoice-rebates-loans",
+   "authority": "sc-city-of-rock-hill",
+   "authority_type": "utility"
+  },
+  "sc_dukeEnergyCarolinas_dECSmartSaver": {
+   "name": "DEC Smart Saver",
+   "url": "https://www.duke-energy.com/home/products/smart-saver",
+   "authority": "sc-duke-energy-carolinas",
+   "authority_type": "utility"
+  },
+  "sc_dukeEnergyProgress_dEPSmartSaver": {
+   "name": "DEP Smart Saver",
+   "url": "https://www.duke-energy.com/home/products/smart-saver",
+   "authority": "sc-duke-energy-progress",
+   "authority_type": "utility"
+  },
+  "sc_laurensElectricCooperative_laurensElectricHomeRewardsProgram": {
+   "name": "Laurens Electric Home Rewards Program",
+   "url": "https://laurenselectric.com/energy-programs/rebates-home-rewards-program/",
+   "authority": "sc-laurens-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_palmettoElectricCooperative_pEBuriedTreasure": {
+   "name": "PE Buried Treasure",
+   "url": "https://www.palmetto.coop/buried-treasure",
+   "authority": "sc-palmetto-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_quitcarbon-Sc_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "sc-quit-carbon-sc",
+   "authority_type": "other"
+  },
+  "sc_santeeElectricCooperative_santeeEmpowerHomeRebates": {
+   "name": "Santee Empower Home Rebates",
+   "url": "https://www.santeecooper.com/programs-incentives/empowerhome/",
+   "authority": "sc-santee-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sc_yorkElectricCooperative_yorkElectricResidentialRebates": {
+   "name": "York Electric Residential Rebates",
+   "url": "https://www.yorkelectric.net/energy-savings/",
+   "authority": "sc-york-electric-cooperative",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Abbeville County": "45001",
+  "Aiken County": "45003",
+  "Allendale County": "45005",
+  "Anderson County": "45007",
+  "Bamberg County": "45009",
+  "Barnwell County": "45011",
+  "Beaufort County": "45013",
+  "Berkeley County": "45015",
+  "Calhoun County": "45017",
+  "Charleston County": "45019",
+  "Cherokee County": "45021",
+  "Chester County": "45023",
+  "Chesterfield County": "45025",
+  "Clarendon County": "45027",
+  "Colleton County": "45029",
+  "Darlington County": "45031",
+  "Dillon County": "45033",
+  "Dorchester County": "45035",
+  "Edgefield County": "45037",
+  "Fairfield County": "45039",
+  "Florence County": "45041",
+  "Georgetown County": "45043",
+  "Greenville County": "45045",
+  "Greenwood County": "45047",
+  "Hampton County": "45049",
+  "Horry County": "45051",
+  "Jasper County": "45053",
+  "Kershaw County": "45055",
+  "Lancaster County": "45057",
+  "Laurens County": "45059",
+  "Lee County": "45061",
+  "Lexington County": "45063",
+  "Marion County": "45067",
+  "Marlboro County": "45069",
+  "McCormick County": "45065",
+  "Newberry County": "45071",
+  "Oconee County": "45073",
+  "Orangeburg County": "45075",
+  "Pickens County": "45077",
+  "Richland County": "45079",
+  "Saluda County": "45081",
+  "Spartanburg County": "45083",
+  "Sumter County": "45085",
+  "Union County": "45087",
+  "Williamsburg County": "45089",
+  "York County": "45091"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"SC-1","in_force_from":null,"in_force_until":null,"program":"sc_dukeEnergyCarolinas_dECSmartSaver","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"DEC Smart Saver","url":"https://www.duke-energy.com/home/products/smart-saver/heat-pump-water-heater"}},
+{"id":"SC-2","in_force_from":null,"in_force_until":null,"program":"sc_berkeleyElectricCooperative_berkeleyH20Advantage","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":200,"maximum":300},"text":"Up to $300 rebate on a new electric water heater with load management in new or existing homes.","source":{"cite":"Berkeley H20 Advantage","url":"https://www.berkeleyelectric.coop/electric-water-heater-programs"}},
+{"id":"SC-3","in_force_from":null,"in_force_until":null,"program":"sc_palmettoElectricCooperative_pEBuriedTreasure","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton","minimum":200,"maximum":1000},"text":"$200 per ton rebate (up to $1,000 per household) on ground-source heat pump system.","source":{"cite":"PE Buried Treasure","url":"https://palmetto.coop/buried-treasure#:~:text=To%20help%20you%20finance%20this,members%20who%20install%20qualified%20systems."}},
+{"id":"SC-4","in_force_from":null,"in_force_until":null,"program":"sc_blueRidgeElectricCooperative_blueRidgeHeatPumpLoanProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"dollar_amount","number":15000,"minimum":1000,"maximum":15000},"text":"Borrow $1000 to $10,000 for one high efficiency electric heat pump, up to $15,000 for two or more high efficiency electric heat pumps/","source":{"cite":"Blue Ridge Heat Pump Loan Program","url":"http://blueridge.coop/hvac"}},
+{"id":"SC-5","in_force_from":null,"in_force_until":null,"program":"sc_laurensElectricCooperative_laurensElectricHomeRewardsProgram","items":["ducted_heat_pump","geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on qualifying electric or geothermal heat pump.","source":{"cite":"Laurens Electric Home Rewards Program","url":"https://laurenselectric.com/energy-programs/rebates-home-rewards-program/"}},
+{"id":"SC-6","in_force_from":null,"in_force_until":null,"program":"sc_laurensElectricCooperative_laurensElectricHomeRewardsProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a Level 2 electric vehicle (EV) charger when purchased through the co-op and enrolled in peak load management efforts.","source":{"cite":"Laurens Electric Home Rewards Program","url":"https://laurenselectric.com/energy-programs/chooseev/"}},
+{"id":"SC-7","in_force_from":null,"in_force_until":null,"program":"sc_aikenElectricCooperative_aikenElectricH2OSelectPLUS2","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free high-efficiency electric hot water heater when installed with a timer.","source":{"cite":"Aiken Electric H2O Select PLUS 2","url":"https://www.aikenco-op.org/water-heater"}},
+{"id":"SC-8","in_force_from":null,"in_force_until":null,"program":"sc_santeeElectricCooperative_santeeEmpowerHomeRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":160,"unit":"ton"},"text":"$80 per 1/2 ton rebate on qualifying heat pumps.","source":{"cite":"Santee Empower Home Rebates","url":"https://www.santeecooper.com/programs-incentives/empowerhome/heat-pumps/"}},
+{"id":"SC-9","in_force_from":null,"in_force_until":null,"program":"sc_santeeElectricCooperative_santeeEmpowerHomeRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":80,"unit":"ton"},"text":"$40 per 1/2 ton rebate on qualifying heat pumps.","source":{"cite":"Santee Empower Home Rebates","url":"https://www.santeecooper.com/programs-incentives/empowerhome/heat-pumps/"}},
+{"id":"SC-10","in_force_from":null,"in_force_until":null,"program":"sc_santeeElectricCooperative_santeeEmpowerHomeRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on high efficiency single phase heat pump system.","source":{"cite":"Santee Empower Home Rebates","url":"https://www.santeecooper.com/programs-incentives/empowerhome/heat-pumps/"}},
+{"id":"SC-11","in_force_from":null,"in_force_until":null,"program":"sc_santeeElectricCooperative_santeeEmpowerHomeRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on high efficiency single phase heat pump system.","source":{"cite":"Santee Empower Home Rebates","url":"https://www.santeecooper.com/programs-incentives/empowerhome/heat-pumps/"}},
+{"id":"SC-12","in_force_from":null,"in_force_until":null,"program":"sc_santeeElectricCooperative_santeeEmpowerHomeRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on an ENERGY STAR Certified Geothermal System.","source":{"cite":"Santee Empower Home Rebates","url":"https://www.santeecooper.com/programs-incentives/empowerhome/heat-pumps/"}},
+{"id":"SC-13","in_force_from":null,"in_force_until":null,"program":"sc_santeeElectricCooperative_santeeEmpowerHomeRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an ENERGY STAR Certified heat pump water heater.","source":{"cite":"Santee Empower Home Rebates","url":"https://www.santeecooper.com/programs-incentives/empowerhome/heat-pumps/"}},
+{"id":"SC-14","in_force_from":null,"in_force_until":null,"program":"sc_cityOfRockHill_rockHillSmartChoiceRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":225},"text":"$225 rebate on a new electric water heater.","source":{"cite":"Rock Hill SmartChoice Rebates","url":"https://www.cityofrockhill.com/departments/utilities/residential-services/smartchoice-rebates-loans"}},
+{"id":"SC-15","in_force_from":null,"in_force_until":null,"program":"sc_cityOfRockHill_rockHillSmartChoiceRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on electric heat pumps replacing an existing heating system.","source":{"cite":"Rock Hill SmartChoice Rebates","url":"https://www.cityofrockhill.com/departments/utilities/residential-services/smartchoice-rebates-loans"}}
+ ]
+}

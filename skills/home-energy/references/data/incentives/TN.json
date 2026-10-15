@@ -1,0 +1,1046 @@
+{
+ "about": "Rewiring America incentive data for Tennessee, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "tn-appalachian-electric-cooperative": {
+   "name": "Appalachian Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-appalachian-electric-cooperative"
+    ]
+   }
+  },
+  "tn-athens-utility-board": {
+   "name": "Athens Utility Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-athens-utility-board"
+    ]
+   }
+  },
+  "tn-benton-county": {
+   "name": "Benton County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-benton-county"
+    ]
+   }
+  },
+  "tn-bolivar-energy-authority": {
+   "name": "Bolivar Energy Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-bolivar-energy-authority"
+    ]
+   }
+  },
+  "tn-caney-fork-electric-cooperative": {
+   "name": "Caney Fork Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-caney-fork-electric-cooperative"
+    ]
+   }
+  },
+  "tn-carroll-county": {
+   "name": "Carroll County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-carroll-county"
+    ]
+   }
+  },
+  "tn-chickasaw-electric-cooperative": {
+   "name": "Chickasaw Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-chickasaw-electric-cooperative"
+    ]
+   }
+  },
+  "tn-city-of-alcoa-utilities": {
+   "name": "City of Alcoa Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-alcoa-utilities"
+    ]
+   }
+  },
+  "tn-city-of-bristol": {
+   "name": "City of Bristol",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-bristol"
+    ]
+   }
+  },
+  "tn-city-of-brownsville": {
+   "name": "City of Brownsville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-brownsville"
+    ]
+   }
+  },
+  "tn-city-of-chattanooga": {
+   "name": "City of Chattanooga",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-chattanooga"
+    ]
+   }
+  },
+  "tn-city-of-clarksville": {
+   "name": "City of Clarksville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-clarksville"
+    ]
+   }
+  },
+  "tn-city-of-cleveland": {
+   "name": "City of Cleveland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-cleveland"
+    ]
+   }
+  },
+  "tn-city-of-clinton": {
+   "name": "City of Clinton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-clinton"
+    ]
+   }
+  },
+  "tn-city-of-cookeville": {
+   "name": "City of Cookeville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-cookeville"
+    ]
+   }
+  },
+  "tn-city-of-covington": {
+   "name": "City of Covington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-covington"
+    ]
+   }
+  },
+  "tn-city-of-dayton": {
+   "name": "City of Dayton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-dayton"
+    ]
+   }
+  },
+  "tn-city-of-dickson": {
+   "name": "City of Dickson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-dickson"
+    ]
+   }
+  },
+  "tn-city-of-dyersburg": {
+   "name": "City of Dyersburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-dyersburg"
+    ]
+   }
+  },
+  "tn-city-of-elizabethton": {
+   "name": "City of Elizabethton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-elizabethton"
+    ]
+   }
+  },
+  "tn-city-of-etowah": {
+   "name": "City of Etowah",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-etowah"
+    ]
+   }
+  },
+  "tn-city-of-fayetteville": {
+   "name": "City of Fayetteville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-fayetteville"
+    ]
+   }
+  },
+  "tn-city-of-gallatin": {
+   "name": "City of Gallatin",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-gallatin"
+    ]
+   }
+  },
+  "tn-city-of-greeneville": {
+   "name": "City of Greeneville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-greeneville"
+    ]
+   }
+  },
+  "tn-city-of-harriman": {
+   "name": "City of Harriman",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-harriman"
+    ]
+   }
+  },
+  "tn-city-of-humboldt": {
+   "name": "City of Humboldt",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-humboldt"
+    ]
+   }
+  },
+  "tn-city-of-jackson": {
+   "name": "City of Jackson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-jackson"
+    ]
+   }
+  },
+  "tn-city-of-jellico": {
+   "name": "City of Jellico",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-jellico"
+    ]
+   }
+  },
+  "tn-city-of-la-follette": {
+   "name": "City of LaFollette",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-la-follette"
+    ]
+   }
+  },
+  "tn-city-of-lawrenceburg": {
+   "name": "City of Lawrenceburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-lawrenceburg"
+    ]
+   }
+  },
+  "tn-city-of-lenoir": {
+   "name": "City of Lenoir",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-lenoir"
+    ]
+   }
+  },
+  "tn-city-of-lewisburg": {
+   "name": "City of Lewisburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-lewisburg"
+    ]
+   }
+  },
+  "tn-city-of-lexington": {
+   "name": "City of Lexington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-lexington"
+    ]
+   }
+  },
+  "tn-city-of-memphis": {
+   "name": "City of Memphis",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-memphis"
+    ]
+   }
+  },
+  "tn-city-of-milan": {
+   "name": "City of Milan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-milan"
+    ]
+   }
+  },
+  "tn-city-of-morristown": {
+   "name": "City of Morristown",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-morristown"
+    ]
+   }
+  },
+  "tn-city-of-mt-pleasant": {
+   "name": "City of Mt Pleasant",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-mt-pleasant"
+    ]
+   }
+  },
+  "tn-city-of-murfreesboro": {
+   "name": "City of Murfreesboro",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-murfreesboro"
+    ]
+   }
+  },
+  "tn-city-of-newbern": {
+   "name": "City of Newbern",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-newbern"
+    ]
+   }
+  },
+  "tn-city-of-newport": {
+   "name": "City of Newport",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-newport"
+    ]
+   }
+  },
+  "tn-city-of-oak-ridge": {
+   "name": "City of Oak Ridge",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-oak-ridge"
+    ]
+   }
+  },
+  "tn-city-of-paris": {
+   "name": "City of Paris",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-paris"
+    ]
+   }
+  },
+  "tn-city-of-pulaski": {
+   "name": "City of Pulaski",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-pulaski"
+    ]
+   }
+  },
+  "tn-city-of-ripley": {
+   "name": "City of Ripley",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-ripley"
+    ]
+   }
+  },
+  "tn-city-of-rockwood": {
+   "name": "City of Rockwood",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-rockwood"
+    ]
+   }
+  },
+  "tn-city-of-shelbyville": {
+   "name": "City of Shelbyville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-shelbyville"
+    ]
+   }
+  },
+  "tn-city-of-smithville": {
+   "name": "City of Smithville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-smithville"
+    ]
+   }
+  },
+  "tn-city-of-sparta": {
+   "name": "City of Sparta",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-sparta"
+    ]
+   }
+  },
+  "tn-city-of-springfield": {
+   "name": "City of Springfield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-springfield"
+    ]
+   }
+  },
+  "tn-city-of-sweetwater": {
+   "name": "City of Sweetwater",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-sweetwater"
+    ]
+   }
+  },
+  "tn-city-of-trenton": {
+   "name": "City of Trenton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-trenton"
+    ]
+   }
+  },
+  "tn-city-of-union-city": {
+   "name": "City of Union City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-union-city"
+    ]
+   }
+  },
+  "tn-city-of-winchester": {
+   "name": "City of Winchester",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-city-of-winchester"
+    ]
+   }
+  },
+  "tn-columbia-power-system": {
+   "name": "Columbia Power System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-columbia-power-system"
+    ]
+   }
+  },
+  "tn-cumberland-electric-member-corp": {
+   "name": "Cumberland Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-cumberland-electric-member-corp"
+    ]
+   }
+  },
+  "tn-cumberland-valley-electric": {
+   "name": "Cumberland Valley Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-cumberland-valley-electric"
+    ]
+   }
+  },
+  "tn-duck-river-electric-member-corp": {
+   "name": "Duck River Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-duck-river-electric-member-corp"
+    ]
+   }
+  },
+  "tn-entergy-arkansas": {
+   "name": "Entergy Arkansas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-entergy-arkansas"
+    ]
+   }
+  },
+  "tn-forked-deer-electric-cooperative": {
+   "name": "Forked Deer Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-forked-deer-electric-cooperative"
+    ]
+   }
+  },
+  "tn-fort-loudoun-electric-cooperative": {
+   "name": "Fort Loudoun Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-fort-loudoun-electric-cooperative"
+    ]
+   }
+  },
+  "tn-french-broad-electric-member-corp": {
+   "name": "French Broad Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-french-broad-electric-member-corp"
+    ]
+   }
+  },
+  "tn-gibson-electric-members-corp": {
+   "name": "Gibson Electric Members Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-gibson-electric-members-corp"
+    ]
+   }
+  },
+  "tn-hickman-fulton-counties-recc": {
+   "name": "Hickman-Fulton Counties RECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-hickman-fulton-counties-recc"
+    ]
+   }
+  },
+  "tn-holston-electric-cooperative": {
+   "name": "Holston Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-holston-electric-cooperative"
+    ]
+   }
+  },
+  "tn-johnson-city": {
+   "name": "Johnson City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-johnson-city"
+    ]
+   }
+  },
+  "tn-kentucky-utilities": {
+   "name": "Kentucky Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-kentucky-utilities"
+    ]
+   }
+  },
+  "tn-kingsport-power": {
+   "name": "Kingsport Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-kingsport-power"
+    ]
+   }
+  },
+  "tn-knoxville-utilities-board": {
+   "name": "Knoxville Utilities Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-knoxville-utilities-board"
+    ]
+   }
+  },
+  "tn-loudon-utilities-board": {
+   "name": "Loudon Utilities Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-loudon-utilities-board"
+    ]
+   }
+  },
+  "tn-maryville-utilities": {
+   "name": "Maryville Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-maryville-utilities"
+    ]
+   }
+  },
+  "tn-mc-minnville-electric-system": {
+   "name": "McMinnville Electric System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-mc-minnville-electric-system"
+    ]
+   }
+  },
+  "tn-meriwether-lewis-electric-cooperative": {
+   "name": "Meriwether Lewis Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-meriwether-lewis-electric-cooperative"
+    ]
+   }
+  },
+  "tn-middle-tennessee-emc": {
+   "name": "Middle Tennessee EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-middle-tennessee-emc"
+    ]
+   }
+  },
+  "tn-mountain-electric-cooperative": {
+   "name": "Mountain Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-mountain-electric-cooperative"
+    ]
+   }
+  },
+  "tn-nashville-electric-service": {
+   "name": "Nashville Electric Service",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-nashville-electric-service"
+    ]
+   }
+  },
+  "tn-pickwick-electric-cooperative": {
+   "name": "Pickwick Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-pickwick-electric-cooperative"
+    ]
+   }
+  },
+  "tn-plateau-electric-cooperative": {
+   "name": "Plateau Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-plateau-electric-cooperative"
+    ]
+   }
+  },
+  "tn-powell-valley-electric-cooperative": {
+   "name": "Powell Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-powell-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tn-quit-carbon-tn": {
+   "name": "QuitCarbon-TN",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "tn-sequachee-valley-electric-cooperative": {
+   "name": "Sequachee Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-sequachee-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tn-sevier-county-electric-system": {
+   "name": "Sevier County Electric System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-sevier-county-electric-system"
+    ]
+   }
+  },
+  "tn-south-kentucky-rural-ecc": {
+   "name": "South Kentucky Rural ECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-south-kentucky-rural-ecc"
+    ]
+   }
+  },
+  "tn-southwest-tennessee-emc": {
+   "name": "Southwest Tennessee EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-southwest-tennessee-emc"
+    ]
+   }
+  },
+  "tn-tennessee-valley-authority": {
+   "name": "Tennessee Valley Authority",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "tn-appalachian-electric-cooperative",
+     "tn-athens-utility-board",
+     "tn-benton-county",
+     "tn-bolivar-energy-authority",
+     "tn-caney-fork-electric-cooperative",
+     "tn-carroll-county",
+     "tn-chickasaw-electric-cooperative",
+     "tn-city-of-alcoa-utilities",
+     "tn-city-of-bristol",
+     "tn-city-of-brownsville",
+     "tn-city-of-chattanooga",
+     "tn-city-of-cleveland",
+     "tn-city-of-clinton",
+     "tn-city-of-cookeville",
+     "tn-city-of-covington",
+     "tn-city-of-dayton",
+     "tn-city-of-dickson",
+     "tn-city-of-dyersburg",
+     "tn-city-of-elizabethton",
+     "tn-city-of-etowah",
+     "tn-city-of-fayetteville",
+     "tn-city-of-gallatin",
+     "tn-city-of-greeneville",
+     "tn-city-of-harriman",
+     "tn-city-of-humboldt",
+     "tn-city-of-jackson",
+     "tn-city-of-jellico",
+     "tn-city-of-la-follette",
+     "tn-city-of-lawrenceburg",
+     "tn-city-of-lenoir",
+     "tn-city-of-lewisburg",
+     "tn-city-of-lexington",
+     "tn-city-of-memphis",
+     "tn-city-of-milan",
+     "tn-city-of-morristown",
+     "tn-city-of-mt-pleasant",
+     "tn-city-of-murfreesboro",
+     "tn-city-of-newbern",
+     "tn-city-of-newport",
+     "tn-city-of-oak-ridge",
+     "tn-city-of-paris",
+     "tn-city-of-pulaski",
+     "tn-city-of-ripley",
+     "tn-city-of-rockwood",
+     "tn-city-of-shelbyville",
+     "tn-city-of-smithville",
+     "tn-city-of-sparta",
+     "tn-city-of-springfield",
+     "tn-city-of-sweetwater",
+     "tn-city-of-trenton",
+     "tn-city-of-union-city",
+     "tn-city-of-winchester",
+     "tn-columbia-power-system",
+     "tn-cumberland-electric-member-corp",
+     "tn-duck-river-electric-member-corp",
+     "tn-forked-deer-electric-cooperative",
+     "tn-fort-loudoun-electric-cooperative",
+     "tn-gibson-electric-members-corp",
+     "tn-holston-electric-cooperative",
+     "tn-knoxville-utilities-board",
+     "tn-loudon-utilities-board",
+     "tn-maryville-utilities",
+     "tn-mc-minnville-electric-system",
+     "tn-meriwether-lewis-electric-cooperative",
+     "tn-middle-tennessee-emc",
+     "tn-mountain-electric-cooperative",
+     "tn-nashville-electric-service",
+     "tn-pickwick-electric-cooperative",
+     "tn-plateau-electric-cooperative",
+     "tn-powell-valley-electric-cooperative",
+     "tn-sequachee-valley-electric-cooperative",
+     "tn-sevier-county-electric-system",
+     "tn-southwest-tennessee-emc",
+     "tn-tennessee-valley-electric-cooperative",
+     "tn-town-of-erwin",
+     "tn-tri-county-electric-member-corp",
+     "tn-tullahoma-board-public-utils",
+     "tn-upper-cumberland-emc",
+     "tn-volunteer-electric-cooperative",
+     "tn-weakley-county-municipal-electric-system"
+    ]
+   }
+  },
+  "tn-tennessee-valley-electric-cooperative": {
+   "name": "Tennessee Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-tennessee-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tn-town-of-erwin": {
+   "name": "Town of Erwin",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-town-of-erwin"
+    ]
+   }
+  },
+  "tn-tri-county-electric-member-corp": {
+   "name": "Tri-County Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-tri-county-electric-member-corp"
+    ]
+   }
+  },
+  "tn-tri-state-electric-member-corp": {
+   "name": "Tri-State Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-tri-state-electric-member-corp"
+    ]
+   }
+  },
+  "tn-tullahoma-board-public-utils": {
+   "name": "Tullahoma Board-Public Utils",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-tullahoma-board-public-utils"
+    ]
+   }
+  },
+  "tn-upper-cumberland-emc": {
+   "name": "Upper Cumberland EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-upper-cumberland-emc"
+    ]
+   }
+  },
+  "tn-volunteer-electric-cooperative": {
+   "name": "Volunteer Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-volunteer-electric-cooperative"
+    ]
+   }
+  },
+  "tn-weakley-county-municipal-electric-system": {
+   "name": "Weakley County Municipal Electric System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tn-weakley-county-municipal-electric-system"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "tn_quitcarbon-Tn_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "tn-quit-carbon-tn",
+   "authority_type": "other"
+  },
+  "tn_tennesseeValleyAuthority_tVAEnergyRight": {
+   "name": "TVA Energy Right",
+   "url": "https://energyright.com/residential/",
+   "authority": "tn-tennessee-valley-authority",
+   "authority_type": "other"
+  },
+  "tn_tennesseeValleyAuthority_tennesseeValleyAuthorityAL": {
+   "name": "Tennessee Valley Authority (AL)",
+   "url": "https://energyright.com/",
+   "authority": "tn-tennessee-valley-authority",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Anderson County": "47001",
+  "Bedford County": "47003",
+  "Benton County": "47005",
+  "Bledsoe County": "47007",
+  "Blount County": "47009",
+  "Bradley County": "47011",
+  "Campbell County": "47013",
+  "Cannon County": "47015",
+  "Carroll County": "47017",
+  "Carter County": "47019",
+  "Cheatham County": "47021",
+  "Chester County": "47023",
+  "Claiborne County": "47025",
+  "Clay County": "47027",
+  "Cocke County": "47029",
+  "Coffee County": "47031",
+  "Crockett County": "47033",
+  "Cumberland County": "47035",
+  "Davidson County": "47037",
+  "DeKalb County": "47041",
+  "Decatur County": "47039",
+  "Dickson County": "47043",
+  "Dyer County": "47045",
+  "Fayette County": "47047",
+  "Fentress County": "47049",
+  "Franklin County": "47051",
+  "Gibson County": "47053",
+  "Giles County": "47055",
+  "Grainger County": "47057",
+  "Greene County": "47059",
+  "Grundy County": "47061",
+  "Hamblen County": "47063",
+  "Hamilton County": "47065",
+  "Hancock County": "47067",
+  "Hardeman County": "47069",
+  "Hardin County": "47071",
+  "Hawkins County": "47073",
+  "Haywood County": "47075",
+  "Henderson County": "47077",
+  "Henry County": "47079",
+  "Hickman County": "47081",
+  "Houston County": "47083",
+  "Humphreys County": "47085",
+  "Jackson County": "47087",
+  "Jefferson County": "47089",
+  "Johnson County": "47091",
+  "Knox County": "47093",
+  "Lake County": "47095",
+  "Lauderdale County": "47097",
+  "Lawrence County": "47099",
+  "Lewis County": "47101",
+  "Lincoln County": "47103",
+  "Loudon County": "47105",
+  "Macon County": "47111",
+  "Madison County": "47113",
+  "Marion County": "47115",
+  "Marshall County": "47117",
+  "Maury County": "47119",
+  "McMinn County": "47107",
+  "McNairy County": "47109",
+  "Meigs County": "47121",
+  "Monroe County": "47123",
+  "Montgomery County": "47125",
+  "Moore County": "47127",
+  "Morgan County": "47129",
+  "Obion County": "47131",
+  "Overton County": "47133",
+  "Perry County": "47135",
+  "Pickett County": "47137",
+  "Polk County": "47139",
+  "Putnam County": "47141",
+  "Rhea County": "47143",
+  "Roane County": "47145",
+  "Robertson County": "47147",
+  "Rutherford County": "47149",
+  "Scott County": "47151",
+  "Sequatchie County": "47153",
+  "Sevier County": "47155",
+  "Shelby County": "47157",
+  "Smith County": "47159",
+  "Stewart County": "47161",
+  "Sullivan County": "47163",
+  "Sumner County": "47165",
+  "Tipton County": "47167",
+  "Trousdale County": "47169",
+  "Unicoi County": "47171",
+  "Union County": "47173",
+  "Van Buren County": "47175",
+  "Warren County": "47177",
+  "Washington County": "47179",
+  "Wayne County": "47181",
+  "Weakley County": "47183",
+  "White County": "47185",
+  "Williamson County": "47187",
+  "Wilson County": "47189"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"TN-1","in_force_from":null,"in_force_until":null,"program":"tn_tennesseeValleyAuthority_tVAEnergyRight","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 on a ground-source heat pump system.","source":{"cite":"TVA Energy Right","url":"https://energyright.com/residential/rebates/"}},
+{"id":"TN-2","in_force_from":null,"in_force_until":null,"program":"tn_tennesseeValleyAuthority_tVAEnergyRight","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":500,"maximum":800},"text":"Up to $800 on a qualifying air source heat pump.","source":{"cite":"TVA Energy Right","url":"https://energyright.com/residential/rebates/mini-split/"}},
+{"id":"TN-3","in_force_from":null,"in_force_until":null,"program":"tn_tennesseeValleyAuthority_tVAEnergyRight","items":["duct_sealing","duct_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebates on duct sealing, repair, insulation, or replacement.","source":{"cite":"TVA Energy Right","url":"https://energyright.com/residential/rebates/heat-pump/"}}
+ ]
+}

@@ -1,0 +1,677 @@
+{
+ "about": "Rewiring America incentive data for Florida, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "fl-beaches-energy-services": {
+   "name": "Beaches Energy Services",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-beaches-energy-services"
+    ]
+   }
+  },
+  "fl-central-florida-electric-cooperative": {
+   "name": "Central Florida Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-central-florida-electric-cooperative"
+    ]
+   }
+  },
+  "fl-choctawhatche-electric-cooperative": {
+   "name": "Choctawhatche Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-choctawhatche-electric-cooperative"
+    ]
+   }
+  },
+  "fl-city-of-alachua": {
+   "name": "City of Alachua",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-alachua"
+    ]
+   }
+  },
+  "fl-city-of-bartow": {
+   "name": "City of Bartow",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-bartow"
+    ]
+   }
+  },
+  "fl-city-of-clewiston": {
+   "name": "City of Clewiston",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-clewiston"
+    ]
+   }
+  },
+  "fl-city-of-green-cove-springs": {
+   "name": "City of Green Cove Springs",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-green-cove-springs"
+    ]
+   }
+  },
+  "fl-city-of-homestead": {
+   "name": "City of Homestead",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-homestead"
+    ]
+   }
+  },
+  "fl-city-of-key-west": {
+   "name": "City of Key West",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-key-west"
+    ]
+   }
+  },
+  "fl-city-of-lake-worth": {
+   "name": "City of Lake Worth",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-lake-worth"
+    ]
+   }
+  },
+  "fl-city-of-lakeland": {
+   "name": "City of Lakeland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-lakeland"
+    ]
+   }
+  },
+  "fl-city-of-leesburg": {
+   "name": "City of Leesburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-leesburg"
+    ]
+   }
+  },
+  "fl-city-of-ocala": {
+   "name": "City of Ocala",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-ocala"
+    ]
+   }
+  },
+  "fl-city-of-quincy": {
+   "name": "City of Quincy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-quincy"
+    ]
+   }
+  },
+  "fl-city-of-starke": {
+   "name": "City of Starke",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-starke"
+    ]
+   }
+  },
+  "fl-city-of-tallahassee": {
+   "name": "City of Tallahassee",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-tallahassee"
+    ]
+   }
+  },
+  "fl-city-of-vero-beach": {
+   "name": "City of Vero Beach",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-city-of-vero-beach"
+    ]
+   }
+  },
+  "fl-clay-electric-cooperative": {
+   "name": "Clay Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-clay-electric-cooperative"
+    ]
+   }
+  },
+  "fl-duke-energy-florida": {
+   "name": "Duke Energy Florida",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-duke-energy-florida"
+    ]
+   }
+  },
+  "fl-escambia-river-electric-cooperative": {
+   "name": "Escambia River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-escambia-river-electric-cooperative"
+    ]
+   }
+  },
+  "fl-florida-keys-electric-cooperative": {
+   "name": "Florida Keys Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-florida-keys-electric-cooperative"
+    ]
+   }
+  },
+  "fl-florida-power-and-light": {
+   "name": "Florida Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-florida-power-and-light"
+    ]
+   }
+  },
+  "fl-florida-public-utilities": {
+   "name": "Florida Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-florida-public-utilities"
+    ]
+   }
+  },
+  "fl-fort-pierce-utilities-authority": {
+   "name": "Fort Pierce Utilities Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-fort-pierce-utilities-authority"
+    ]
+   }
+  },
+  "fl-gainesville-regional-utilities": {
+   "name": "Gainesville Regional Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-gainesville-regional-utilities"
+    ]
+   }
+  },
+  "fl-glades-electric-cooperative": {
+   "name": "Glades Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-glades-electric-cooperative"
+    ]
+   }
+  },
+  "fl-gulf-coast-electric-cooperative": {
+   "name": "Gulf Coast Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-gulf-coast-electric-cooperative"
+    ]
+   }
+  },
+  "fl-gulf-power": {
+   "name": "Gulf Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-gulf-power"
+    ]
+   }
+  },
+  "fl-havana-power-and-light-company": {
+   "name": "Havana Power & Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-havana-power-and-light-company"
+    ]
+   }
+  },
+  "fl-jea": {
+   "name": "JEA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-jea"
+    ]
+   }
+  },
+  "fl-kissimmee-utility-authority": {
+   "name": "Kissimmee Utility Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-kissimmee-utility-authority"
+    ]
+   }
+  },
+  "fl-lee-county-electric-cooperative": {
+   "name": "Lee County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-lee-county-electric-cooperative"
+    ]
+   }
+  },
+  "fl-mount-dora-utilities": {
+   "name": "Mount Dora Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-mount-dora-utilities"
+    ]
+   }
+  },
+  "fl-new-smyrna-beach-city-of": {
+   "name": "New Smyrna Beach City of",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-new-smyrna-beach-city-of"
+    ]
+   }
+  },
+  "fl-okefenoke-remc": {
+   "name": "Okefenoke REMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-okefenoke-remc"
+    ]
+   }
+  },
+  "fl-orlando-utilities-commission": {
+   "name": "Orlando Utilities Commission",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-orlando-utilities-commission"
+    ]
+   }
+  },
+  "fl-peace-river-electric-cooperative": {
+   "name": "Peace River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-peace-river-electric-cooperative"
+    ]
+   }
+  },
+  "fl-quit-carbon-fl": {
+   "name": "QuitCarbon-FL",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "fl-sumter-electric-cooperative": {
+   "name": "Sumter Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-sumter-electric-cooperative"
+    ]
+   }
+  },
+  "fl-suwannee-valley-electric-cooperative": {
+   "name": "Suwannee Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-suwannee-valley-electric-cooperative"
+    ]
+   }
+  },
+  "fl-talquin-electric-cooperative": {
+   "name": "Talquin Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-talquin-electric-cooperative"
+    ]
+   }
+  },
+  "fl-tampa-electric": {
+   "name": "Tampa Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-tampa-electric"
+    ]
+   }
+  },
+  "fl-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "fl-vero-beach-municipal-utilities": {
+   "name": "Vero Beach Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-vero-beach-municipal-utilities"
+    ]
+   }
+  },
+  "fl-west-florida-electric-cooperative": {
+   "name": "West Florida Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-west-florida-electric-cooperative"
+    ]
+   }
+  },
+  "fl-withlacoochee-river-electric-cooperative": {
+   "name": "Withlacoochee River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "fl-withlacoochee-river-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "fl_beachesEnergyServices_beachesEnergyRebates": {
+   "name": "Beaches Energy Rebates",
+   "url": "https://beachesenergy.com/my-account/energy-rebates",
+   "authority": "fl-beaches-energy-services",
+   "authority_type": "utility"
+  },
+  "fl_choctawhatcheElectricCooperative_choctawhatcheRebates": {
+   "name": "Choctawhatche Rebates",
+   "url": "https://www.chelco.com/rebates",
+   "authority": "fl-choctawhatche-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "fl_cityOfLakeland_lakelandEnergyRebates": {
+   "name": "Lakeland Energy Rebates",
+   "url": "https://lakelandelectric.com/programs-and-services/energy",
+   "authority": "fl-city-of-lakeland",
+   "authority_type": "utility"
+  },
+  "fl_cityOfOcala_ocalaEnergyStarApplianceRebates": {
+   "name": "Ocala Energy Star Appliance Rebates",
+   "url": "https://www.ocalafl.gov/government/electric-utility/rebates",
+   "authority": "fl-city-of-ocala",
+   "authority_type": "utility"
+  },
+  "fl_cityOfTallahassee_tallahasseeACAndHeatPumpRebates": {
+   "name": "Tallahassee AC & Heat Pump Rebates",
+   "url": "https://www.talgov.com/you/you-products-home-hvac-rebates",
+   "authority": "fl-city-of-tallahassee",
+   "authority_type": "utility"
+  },
+  "fl_clayElectricCooperative_clayElectricEnergyRebatesAndLoans": {
+   "name": "Clay Electric Energy Rebates & Loans",
+   "url": "https://clayelectric.com/energy-rebates-loans",
+   "authority": "fl-clay-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "fl_dukeEnergyFlorida_dukeEnergyFloridaEVChargerPrepCredit": {
+   "name": "Duke Energy Florida EV Charger Prep Credit",
+   "url": "https://www.duke-energy.com/home/products/ev-complete/charger-prep-credit/",
+   "authority": "fl-duke-energy-florida",
+   "authority_type": "utility"
+  },
+  "fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram": {
+   "name": "Duke Energy Florida Home Energy Improvement Program",
+   "url": "https://www.duke-energy.com/-/media/pdfs/for-your-home/hei-rebates-forms/hei-def-programs-at-a-glance-update.pdf?rev=b6d2fc07d9644b6a95c3720745ec7e84",
+   "authority": "fl-duke-energy-florida",
+   "authority_type": "utility"
+  },
+  "fl_dukeEnergyFlorida_dukeEnergyHomeImprovementRebates": {
+   "name": "Duke Energy Home Improvement Rebates",
+   "url": "https://www.duke-energy.com/home/products/home-energy-improvement",
+   "authority": "fl-duke-energy-florida",
+   "authority_type": "utility"
+  },
+  "fl_floridaKeysElectricCooperative_fKECResidentialRebateProgram": {
+   "name": "FKEC Residential Rebate Program",
+   "url": "https://fkec.com/services/residential-rebate/",
+   "authority": "fl-florida-keys-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "fl_floridaPowerAndLight_fPLWaysToSave": {
+   "name": "FPL Ways to Save",
+   "url": "https://www.fpl.com/save/programs/ac-rebate.html",
+   "authority": "fl-florida-power-and-light",
+   "authority_type": "utility"
+  },
+  "fl_floridaPublicUtilities_fPUResidentialElectricRebates": {
+   "name": "FPU Residential Electric Rebates",
+   "url": "https://www.fpuc.com/electric/residential/rebates/",
+   "authority": "fl-florida-public-utilities",
+   "authority_type": "utility"
+  },
+  "fl_fortPierceUtilitiesAuthority_fPUASaveEnergyAndWater": {
+   "name": "FPUA Save Energy and Water",
+   "url": "https://fpua.com/ways-to-save/",
+   "authority": "fl-fort-pierce-utilities-authority",
+   "authority_type": "utility"
+  },
+  "fl_jea_jEAHeatingAndCoolingRebates": {
+   "name": "JEA Heating and Cooling Rebates",
+   "url": "https://www.jea.com/residential_customers/residential_rebates/heating_and_cooling_rebates/",
+   "authority": "fl-jea",
+   "authority_type": "utility"
+  },
+  "fl_kissimmeeUtilityAuthority_kUARebates": {
+   "name": "KUA Rebates",
+   "url": "https://kua.com/energy-conservation-and-renewables/rebates/",
+   "authority": "fl-kissimmee-utility-authority",
+   "authority_type": "utility"
+  },
+  "fl_kissimmeeUtilityAuthority_kissimmeeEnergyConservationRebates": {
+   "name": "Kissimmee Energy Conservation Rebates",
+   "url": "https://kua.com/energy-conservation/rebates/",
+   "authority": "fl-kissimmee-utility-authority",
+   "authority_type": "utility"
+  },
+  "fl_newSmyrnaBeachCityOf_nSBUEnergyConservation": {
+   "name": "NSBU Energy Conservation",
+   "url": "https://www.nsbufl.com/energy-conservation",
+   "authority": "fl-new-smyrna-beach-city-of",
+   "authority_type": "utility"
+  },
+  "fl_orlandoUtilitiesCommission_orlandoUtilitiesCommissionEfficiencyRebates": {
+   "name": "Orlando Utilities Commission Efficiency Rebates",
+   "url": "https://www.ouc.com/solutions-programs/savings/rebates/?cn-reloaded=1",
+   "authority": "fl-orlando-utilities-commission",
+   "authority_type": "utility"
+  },
+  "fl_quitcarbon-Fl_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "fl-quit-carbon-fl",
+   "authority_type": "other"
+  },
+  "fl_tampaElectric_tampaElectricEnergySavings": {
+   "name": "Tampa Electric Energy Savings",
+   "url": "https://www.tampaelectric.com/residential/saveenergy/",
+   "authority": "fl-tampa-electric",
+   "authority_type": "utility"
+  },
+  "fl_tampaElectric_tampaElectricHeatingAndCoolingProgram": {
+   "name": "Tampa Electric Heating and Cooling Program",
+   "url": "https://www.tampaelectric.com/residential/saveenergy/heatingcooling/",
+   "authority": "fl-tampa-electric",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Alachua County": "12001",
+  "Baker County": "12003",
+  "Bay County": "12005",
+  "Bradford County": "12007",
+  "Brevard County": "12009",
+  "Broward County": "12011",
+  "Calhoun County": "12013",
+  "Charlotte County": "12015",
+  "Citrus County": "12017",
+  "Clay County": "12019",
+  "Collier County": "12021",
+  "Columbia County": "12023",
+  "DeSoto County": "12027",
+  "Dixie County": "12029",
+  "Duval County": "12031",
+  "Escambia County": "12033",
+  "Flagler County": "12035",
+  "Franklin County": "12037",
+  "Gadsden County": "12039",
+  "Gilchrist County": "12041",
+  "Glades County": "12043",
+  "Gulf County": "12045",
+  "Hamilton County": "12047",
+  "Hardee County": "12049",
+  "Hendry County": "12051",
+  "Hernando County": "12053",
+  "Highlands County": "12055",
+  "Hillsborough County": "12057",
+  "Holmes County": "12059",
+  "Indian River County": "12061",
+  "Jackson County": "12063",
+  "Jefferson County": "12065",
+  "Lafayette County": "12067",
+  "Lake County": "12069",
+  "Lee County": "12071",
+  "Leon County": "12073",
+  "Levy County": "12075",
+  "Liberty County": "12077",
+  "Madison County": "12079",
+  "Manatee County": "12081",
+  "Marion County": "12083",
+  "Martin County": "12085",
+  "Miami-Dade County": "12086",
+  "Monroe County": "12087",
+  "Nassau County": "12089",
+  "Okaloosa County": "12091",
+  "Okeechobee County": "12093",
+  "Orange County": "12095",
+  "Osceola County": "12097",
+  "Palm Beach County": "12099",
+  "Pasco County": "12101",
+  "Pinellas County": "12103",
+  "Polk County": "12105",
+  "Putnam County": "12107",
+  "Santa Rosa County": "12113",
+  "Sarasota County": "12115",
+  "Seminole County": "12117",
+  "St. Johns County": "12109",
+  "St. Lucie County": "12111",
+  "Sumter County": "12119",
+  "Suwannee County": "12121",
+  "Taylor County": "12123",
+  "Union County": "12125",
+  "Volusia County": "12127",
+  "Wakulla County": "12129",
+  "Walton County": "12131",
+  "Washington County": "12133"
+ },
+ "relationships": {
+  "prerequisites": {
+   "FL-5": {
+    "allOf": [
+     "FL-1"
+    ]
+   },
+   "FL-34": {
+    "allOf": [
+     "FL-1"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"FL-1","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyHomeImprovementRebates","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy assessment. This is a prerequisite for further Duke Energy Florida rebates.","source":{"cite":"Duke Energy Home Improvement Rebates","url":"https://www.duke-energy.com/home/products/home-energy-improvement"}},
+{"id":"FL-2","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":0.31,"unit":"square_foot","maximum":800},"text":"Up to $800 rebate on attic insulation measures for qualifying homes.","source":{"cite":"Duke Energy Florida Home Energy Improvement Program","url":"https://www.duke-energy.com/home/products/home-energy-improvement/attic-insulation-upgrade#tab-65ee45cf-136e-43d4-acfa-c82490cd6e08"}},
+{"id":"FL-3","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram","items":["duct_replacement"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Up to $400 toward the cost of duct repairs.","source":{"cite":"Duke Energy Florida Home Energy Improvement Program","url":"https://www.duke-energy.com/home/products/home-energy-improvement/duct-test-and-repair#tab-b2c13b04-0141-48a7-b58e-6fa25833b8fd"}},
+{"id":"FL-4","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram","items":["window_replacement"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":4,"unit":"square_foot","maximum":800},"text":"Up to $800 on east-, west-, and south-facing energy efficient windows on qualifying homes.","source":{"cite":"Duke Energy Florida Home Energy Improvement Program","url":"https://www.duke-energy.com/home/products/home-energy-improvement/energy-efficient-windows"}},
+{"id":"FL-5","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a qualifying heat pump replacement.","source":{"cite":"Duke Energy Florida Home Energy Improvement Program","url":"https://www.duke-energy.com/-/media/pdfs/for-your-home/hei-rebates-forms/hei-def-hvac-rebates-handout.pdf?rev=5e9e8bd0e74d4499b34ce0666fafbae3"}},
+{"id":"FL-6","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram","items":["heat_pump_water_heater","electric_wiring","energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":500,"maximum":800},"text":"Up to $800 rebate on a new heat pump water heater.","source":{"cite":"Duke Energy Florida Home Energy Improvement Program","url":"https://www.duke-energy.com/home/products/home-energy-improvement/heat-pump-water-heater"}},
+{"id":"FL-7","in_force_from":null,"in_force_until":null,"program":"fl_tampaElectric_tampaElectricEnergySavings","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":550,"minimum":40,"maximum":550},"text":"$40-$550 rebate on qualifying heat pump systems.","source":{"cite":"Tampa Electric Energy Savings","url":"https://www.tampaelectric.com/residential/saveenergy/heatingcooling/"}},
+{"id":"FL-8","in_force_from":null,"in_force_until":null,"program":"fl_tampaElectric_tampaElectricEnergySavings","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":550,"minimum":40,"maximum":550},"text":"$40-$550 rebate on qualifying ground-source heat pump systems.","source":{"cite":"Tampa Electric Energy Savings","url":"https://www.tampaelectric.com/residential/saveenergy/heatingcooling/"}},
+{"id":"FL-10","in_force_from":null,"in_force_until":null,"program":"fl_jea_jEAHeatingAndCoolingRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate on qualifying ENERGY STAR-certified ductless heat pump.","source":{"cite":"JEA Heating and Cooling Rebates","url":"https://www.jea.com/residential_customers/residential_rebates/heating_and_cooling_rebates/"}},
+{"id":"FL-11","in_force_from":null,"in_force_until":null,"program":"fl_orlandoUtilitiesCommission_orlandoUtilitiesCommissionEfficiencyRebates","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate when you buy or lease an electric vehicle (EV).","source":{"cite":"Orlando Utilities Commission Efficiency Rebates","url":"https://www.ouc.com/solutions-programs/savings/rebates/electric-vehicle-purchase-lease/"}},
+{"id":"FL-12","in_force_from":null,"in_force_until":null,"program":"fl_orlandoUtilitiesCommission_orlandoUtilitiesCommissionEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 rebate on an ENERGY STAR heat pump water heater.","source":{"cite":"Orlando Utilities Commission Efficiency Rebates","url":"https://www.ouc.com/solutions-programs/savings/rebates/heat-pump-water-heater/"}},
+{"id":"FL-13","in_force_from":null,"in_force_until":null,"program":"fl_orlandoUtilitiesCommission_orlandoUtilitiesCommissionEfficiencyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":1150,"minimum":55,"maximum":1150},"text":"Up to $1,150 rebate on a new heat pump HVAC system.","source":{"cite":"Orlando Utilities Commission Efficiency Rebates","url":"https://www.ouc.com/solutions-programs/savings/rebates/heat-pump-ac/"}},
+{"id":"FL-14","in_force_from":null,"in_force_until":null,"program":"fl_clayElectricCooperative_clayElectricEnergyRebatesAndLoans","items":["ducted_heat_pump","ductless_heat_pump","other_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 rebate on a high efficiency electric heat pump.","source":{"cite":"Clay Electric Energy Rebates & Loans","url":"https://www.clayelectric.com/energy-rebates-loans"}},
+{"id":"FL-15","in_force_from":null,"in_force_until":null,"program":"fl_clayElectricCooperative_clayElectricEnergyRebatesAndLoans","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":175,"maximum":175},"text":"$175 rebate on an electric hybrid heat pump water heater.","source":{"cite":"Clay Electric Energy Rebates & Loans","url":"https://www.clayelectric.com/energy-rebates-loans"}},
+{"id":"FL-16","in_force_from":null,"in_force_until":null,"program":"fl_cityOfLakeland_lakelandEnergyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":450,"maximum":450},"text":"$450 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Lakeland Energy Rebates","url":"https://lakelandelectric.com/programs-and-services/energy"}},
+{"id":"FL-17","in_force_from":null,"in_force_until":null,"program":"fl_cityOfLakeland_lakelandEnergyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"Up to $300 rebate for a new energy-efficient heat pump.","source":{"cite":"Lakeland Energy Rebates","url":"https://lakelandelectric.com/programs-and-services/energy"}},
+{"id":"FL-18","in_force_from":null,"in_force_until":null,"program":"fl_cityOfLakeland_lakelandEnergyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"$150 rebate for a new energy-efficient heat pump mini split. Limit two (2) per household.","source":{"cite":"Lakeland Energy Rebates","url":"https://lakelandelectric.com/programs-and-services/energy"}},
+{"id":"FL-19","in_force_from":null,"in_force_until":null,"program":"fl_cityOfTallahassee_tallahasseeACAndHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"Up to $350 rebate on qualifying heat pumps.","source":{"cite":"Tallahassee AC & Heat Pump Rebates","url":"https://www.talgov.com/you/you-products-home-hvac-rebates"}},
+{"id":"FL-20","in_force_from":null,"in_force_until":null,"program":"fl_cityOfTallahassee_tallahasseeACAndHeatPumpRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"$300 rebate on an ENERGY STAR heat pump water heater.","source":{"cite":"Tallahassee AC & Heat Pump Rebates","url":"https://www.talgov.com/you/you-products-home-hvac-rebates"}},
+{"id":"FL-21","in_force_from":null,"in_force_until":null,"program":"fl_kissimmeeUtilityAuthority_kUARebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.25,"maximum":325},"text":"25% of costs up to $325 on an ENERGY STAR electric hybrid heat pump water heater.","source":{"cite":"KUA Rebates","url":"https://kua.com/energy-conservation/rebates/"}},
+{"id":"FL-22","in_force_from":null,"in_force_until":null,"program":"fl_kissimmeeUtilityAuthority_kUARebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.5,"maximum":100},"text":"50% of costs up to $100 on a Smart Thermostat.","source":{"cite":"KUA Rebates","url":"https://kua.com/energy-conservation/rebates/"}},
+{"id":"FL-23","in_force_from":null,"in_force_until":null,"program":"fl_kissimmeeUtilityAuthority_kUARebates","items":["duct_sealing","duct_replacement"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.5,"maximum":200},"text":"50% of costs up to $200 on duct sealing and repairs.","source":{"cite":"KUA Rebates","url":"https://kua.com/energy-conservation/rebates/"}},
+{"id":"FL-24","in_force_from":null,"in_force_until":null,"program":"fl_kissimmeeUtilityAuthority_kUARebates","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":0.09,"unit":"square_foot","maximum":300},"text":"$0.09 per square foot up to $300 max on insulation upgrades.","source":{"cite":"KUA Rebates","url":"https://kua.com/energy-conservation/rebates/"}},
+{"id":"FL-25","in_force_from":null,"in_force_until":null,"program":"fl_kissimmeeUtilityAuthority_kUARebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 on a qualifying heat pump replacing a central A/C.","source":{"cite":"KUA Rebates","url":"https://kua.com/energy-conservation/rebates/"}},
+{"id":"FL-26","in_force_from":null,"in_force_until":null,"program":"fl_kissimmeeUtilityAuthority_kUARebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 on a Level 2 home EV charger.","source":{"cite":"KUA Rebates","url":"https://kua.com/energy-conservation/rebates/"}},
+{"id":"FL-27","in_force_from":null,"in_force_until":null,"program":"fl_choctawhatcheElectricCooperative_choctawhatcheRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton"},"text":"$350/ton rebate on qualifying mini-split heat pumps.","source":{"cite":"Choctawhatche Rebates","url":"https://www.chelco.com/heat-pump-rebate-program"}},
+{"id":"FL-28","in_force_from":null,"in_force_until":null,"program":"fl_cityOfOcala_ocalaEnergyStarApplianceRebates","items":["solar_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450,"maximum":450},"text":"$450 rebate on solar hot water heaters.","source":{"cite":"Ocala Energy Star Appliance Rebates","url":"https://www.ocalafl.gov/government/electric-utility/rebates"}},
+{"id":"FL-29","in_force_from":null,"in_force_until":null,"program":"fl_cityOfOcala_ocalaEnergyStarApplianceRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate on a Smart Thermostat.","source":{"cite":"Ocala Energy Star Appliance Rebates","url":"https://www.ocalafl.gov/government/electric-utility/rebates"}},
+{"id":"FL-30","in_force_from":null,"in_force_until":null,"program":"fl_floridaPowerAndLight_fPLWaysToSave","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 upfront rebate for a central air conditioner.","source":{"cite":"FPL Ways to Save","url":"https://www.fpl.com/save/programs/ac-rebate.html"}},
+{"id":"FL-31","in_force_from":null,"in_force_until":null,"program":"fl_floridaPowerAndLight_fPLWaysToSave","items":["other_insulation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":220},"text":"$220 rebate on ceiling insulation for qualifying homes.","source":{"cite":"FPL Ways to Save","url":"https://www.fpl.com/save/resources/ceiling-insulation.html"}},
+{"id":"FL-32","in_force_from":null,"in_force_until":null,"program":"fl_floridaPowerAndLight_fPLWaysToSave","items":["electric_vehicle_charger","electric_wiring"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Enroll in the electric vehicle (EV) charging subscription program and receive a free Level 2 EV charger and wiring.","source":{"cite":"FPL Ways to Save","url":"https://www.fpl.com/electric-vehicles/for-drivers/evolution-home.html"}},
+{"id":"FL-33","in_force_from":null,"in_force_until":null,"program":"fl_jea_jEAHeatingAndCoolingRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate on qualifying ENERGY STAR-certified ducted heat pump.","source":{"cite":"JEA Heating and Cooling Rebates","url":"https://www.jea.com/residential_customers/residential_rebates/heating_and_cooling_rebates/"}},
+{"id":"FL-34","in_force_from":null,"in_force_until":null,"program":"fl_dukeEnergyFlorida_dukeEnergyFloridaHomeEnergyImprovementProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":600,"maximum":1000},"text":"Up to $1000 rebate for a qualifying heat pump when replacing existing strip heat, depending on efficiency.","source":{"cite":"Duke Energy Florida Home Energy Improvement Program","url":"https://www.duke-energy.com/-/media/pdfs/for-your-home/hei-rebates-forms/hei-def-hvac-rebates-handout.pdf?rev=5e9e8bd0e74d4499b34ce0666fafbae3"}},
+{"id":"FL-35","in_force_from":null,"in_force_until":null,"program":"fl_cityOfTallahassee_tallahasseeACAndHeatPumpRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate on qualifying ground source heat pumps.","source":{"cite":"Tallahassee AC & Heat Pump Rebates","url":"https://www.talgov.com/you/you-products-home-hvac-rebates"}}
+ ]
+}

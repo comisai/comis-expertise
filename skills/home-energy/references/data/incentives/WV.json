@@ -1,0 +1,154 @@
+{
+ "about": "Rewiring America incentive data for West Virginia, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "wv-appalachian-power": {
+   "name": "Appalachian Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wv-appalachian-power"
+    ]
+   }
+  },
+  "wv-black-diamond-power": {
+   "name": "Black Diamond Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wv-black-diamond-power"
+    ]
+   }
+  },
+  "wv-craig-botetourt-electric-cooperative": {
+   "name": "Craig-Botetourt Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wv-craig-botetourt-electric-cooperative"
+    ]
+   }
+  },
+  "wv-monongahela-power": {
+   "name": "Monongahela Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wv-monongahela-power"
+    ]
+   }
+  },
+  "wv-potomac-edison": {
+   "name": "Potomac Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wv-potomac-edison"
+    ]
+   }
+  },
+  "wv-quit-carbon-wv": {
+   "name": "QuitCarbon-WV",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "wv-wheeling-power": {
+   "name": "Wheeling Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wv-wheeling-power"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "wv_appalachianPower_takeChargeWestVirginia": {
+   "name": "Take Charge West Virginia",
+   "url": "https://takechargewv.com/programs/for-your-home",
+   "authority": "wv-appalachian-power",
+   "authority_type": "utility"
+  },
+  "wv_quitcarbon-Wv_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "wv-quit-carbon-wv",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Barbour County": "54001",
+  "Berkeley County": "54003",
+  "Boone County": "54005",
+  "Braxton County": "54007",
+  "Brooke County": "54009",
+  "Cabell County": "54011",
+  "Calhoun County": "54013",
+  "Clay County": "54015",
+  "Doddridge County": "54017",
+  "Fayette County": "54019",
+  "Gilmer County": "54021",
+  "Grant County": "54023",
+  "Greenbrier County": "54025",
+  "Hampshire County": "54027",
+  "Hancock County": "54029",
+  "Hardy County": "54031",
+  "Harrison County": "54033",
+  "Jackson County": "54035",
+  "Jefferson County": "54037",
+  "Kanawha County": "54039",
+  "Lewis County": "54041",
+  "Lincoln County": "54043",
+  "Logan County": "54045",
+  "Marion County": "54049",
+  "Marshall County": "54051",
+  "Mason County": "54053",
+  "McDowell County": "54047",
+  "Mercer County": "54055",
+  "Mineral County": "54057",
+  "Mingo County": "54059",
+  "Monongalia County": "54061",
+  "Monroe County": "54063",
+  "Morgan County": "54065",
+  "Nicholas County": "54067",
+  "Ohio County": "54069",
+  "Pendleton County": "54071",
+  "Pleasants County": "54073",
+  "Pocahontas County": "54075",
+  "Preston County": "54077",
+  "Putnam County": "54079",
+  "Raleigh County": "54081",
+  "Randolph County": "54083",
+  "Ritchie County": "54085",
+  "Roane County": "54087",
+  "Summers County": "54089",
+  "Taylor County": "54091",
+  "Tucker County": "54093",
+  "Tyler County": "54095",
+  "Upshur County": "54097",
+  "Wayne County": "54099",
+  "Webster County": "54101",
+  "Wetzel County": "54103",
+  "Wirt County": "54105",
+  "Wood County": "54107",
+  "Wyoming County": "54109"
+ },
+ "relationships": {},
+ "rules": [
+
+ ]
+}

@@ -1,0 +1,812 @@
+{
+ "about": "Rewiring America incentive data for Washington, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "wa-avista-utilities": {
+   "name": "Avista Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-avista-utilities"
+    ]
+   }
+  },
+  "wa-benton-rural-electric-association": {
+   "name": "Benton Rural Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-benton-rural-electric-association"
+    ]
+   }
+  },
+  "wa-big-bend-electric-cooperative": {
+   "name": "Big Bend Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-big-bend-electric-cooperative"
+    ]
+   }
+  },
+  "wa-cen-trio-seattle-formerly-enwave-seattle": {
+   "name": "CenTrio Seattle (formerly Enwave Seattle)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-cen-trio-seattle-formerly-enwave-seattle"
+    ]
+   }
+  },
+  "wa-city-of-blaine": {
+   "name": "City of Blaine",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-city-of-blaine"
+    ]
+   }
+  },
+  "wa-city-of-centralia": {
+   "name": "City of Centralia",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-city-of-centralia"
+    ]
+   }
+  },
+  "wa-city-of-cheney": {
+   "name": "City of Cheney",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-city-of-cheney"
+    ]
+   }
+  },
+  "wa-city-of-ellensburg": {
+   "name": "City of Ellensburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-city-of-ellensburg"
+    ]
+   }
+  },
+  "wa-city-of-port-angeles": {
+   "name": "City of Port Angeles",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-city-of-port-angeles"
+    ]
+   }
+  },
+  "wa-city-of-richland": {
+   "name": "City of Richland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-city-of-richland"
+    ]
+   }
+  },
+  "wa-clark-public-utilities": {
+   "name": "Clark Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-clark-public-utilities"
+    ]
+   }
+  },
+  "wa-clearwater-power-company": {
+   "name": "Clearwater Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-clearwater-power-company"
+    ]
+   }
+  },
+  "wa-columbia-rural-electric-association": {
+   "name": "Columbia Rural Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-columbia-rural-electric-association"
+    ]
+   }
+  },
+  "wa-cowlitz-public-utility-district": {
+   "name": "Cowlitz Public Utility District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-cowlitz-public-utility-district"
+    ]
+   }
+  },
+  "wa-elmhurst-mutual-power-and-light": {
+   "name": "Elmhurst Mutual Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-elmhurst-mutual-power-and-light"
+    ]
+   }
+  },
+  "wa-inland-power-and-light-company": {
+   "name": "Inland Power & Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-inland-power-and-light-company"
+    ]
+   }
+  },
+  "wa-kootenai-electric-cooperative": {
+   "name": "Kootenai Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-kootenai-electric-cooperative"
+    ]
+   }
+  },
+  "wa-lakeview-light-and-power": {
+   "name": "Lakeview Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-lakeview-light-and-power"
+    ]
+   }
+  },
+  "wa-modern-electric-water-company": {
+   "name": "Modern Electric Water Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-modern-electric-water-company"
+    ]
+   }
+  },
+  "wa-nespelem-valley-electric-cooperative": {
+   "name": "Nespelem Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-nespelem-valley-electric-cooperative"
+    ]
+   }
+  },
+  "wa-northern-lights": {
+   "name": "Northern Lights",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-northern-lights"
+    ]
+   }
+  },
+  "wa-ohop-mutual-light-company": {
+   "name": "Ohop Mutual Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-ohop-mutual-light-company"
+    ]
+   }
+  },
+  "wa-okanogan-county-electric-cooperative": {
+   "name": "Okanogan County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-okanogan-county-electric-cooperative"
+    ]
+   }
+  },
+  "wa-orcas-power-and-light-cooperative": {
+   "name": "Orcas Power & Light Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-orcas-power-and-light-cooperative"
+    ]
+   }
+  },
+  "wa-pacific-power": {
+   "name": "Pacific Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pacific-power"
+    ]
+   }
+  },
+  "wa-parkland-light-and-water": {
+   "name": "Parkland Light & Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-parkland-light-and-water"
+    ]
+   }
+  },
+  "wa-peninsula-light-company": {
+   "name": "Peninsula Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-peninsula-light-company"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-benton-county": {
+   "name": "PUD No 1 of Benton County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-benton-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-chelan-county": {
+   "name": "PUD No 1 of Chelan County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-chelan-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-clallam-county": {
+   "name": "PUD No 1 of Clallam County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-clallam-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-douglas-county": {
+   "name": "PUD No 1 of Douglas County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-douglas-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-ferry-county": {
+   "name": "PUD No 1 of Ferry County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-ferry-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-franklin-county": {
+   "name": "PUD No 1 of Franklin County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-franklin-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-grays-harbor-county": {
+   "name": "PUD No 1 of Grays Harbor County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-grays-harbor-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-klickitat-county": {
+   "name": "PUD No 1 of Klickitat County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-klickitat-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-lewis-county": {
+   "name": "PUD No 1 of Lewis County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-lewis-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-okanogan-county": {
+   "name": "PUD No 1 of Okanogan County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-okanogan-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-pend-oreille-county": {
+   "name": "PUD No 1 of Pend Oreille County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-pend-oreille-county"
+    ]
+   }
+  },
+  "wa-pud-no-1-of-skamania": {
+   "name": "PUD No 1 of Skamania",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-1-of-skamania"
+    ]
+   }
+  },
+  "wa-pud-no-2-of-grant-county": {
+   "name": "PUD No 2 of Grant County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-2-of-grant-county"
+    ]
+   }
+  },
+  "wa-pud-no-2-of-pacific-county": {
+   "name": "PUD No 2 of Pacific County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-2-of-pacific-county"
+    ]
+   }
+  },
+  "wa-pud-no-3-of-mason-county": {
+   "name": "PUD No 3 of Mason County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-pud-no-3-of-mason-county"
+    ]
+   }
+  },
+  "wa-puget-sound-energy": {
+   "name": "Puget Sound Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-puget-sound-energy"
+    ]
+   }
+  },
+  "wa-quit-carbon-wa": {
+   "name": "QuitCarbon-WA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "wa-seattle-city-light": {
+   "name": "Seattle City Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-seattle-city-light"
+    ]
+   }
+  },
+  "wa-snohomish-pud": {
+   "name": "Snohomish PUD",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-snohomish-pud"
+    ]
+   }
+  },
+  "wa-tacoma-public-utilities": {
+   "name": "Tacoma Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-tacoma-public-utilities"
+    ]
+   }
+  },
+  "wa-tanner-electric-cooperative": {
+   "name": "Tanner Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-tanner-electric-cooperative"
+    ]
+   }
+  },
+  "wa-town-of-steilacoom": {
+   "name": "Town of Steilacoom",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-town-of-steilacoom"
+    ]
+   }
+  },
+  "wa-vera-water-and-power": {
+   "name": "Vera Water and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wa-vera-water-and-power"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "wa_avistaUtilities_single-FamilyEnergyRebates": {
+   "name": "Single-Family Energy Rebates",
+   "url": "https://www.myavista.com/energy-savings/rebates-washington/single-family-energy-rebates-washington",
+   "authority": "wa-avista-utilities",
+   "authority_type": "utility"
+  },
+  "wa_clarkPublicUtilities_clarkPublicUtilitiesElectricVehicleProgram": {
+   "name": "Clark Public Utilities Electric Vehicle Program",
+   "url": "https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/electric-vehicle-program/",
+   "authority": "wa-clark-public-utilities",
+   "authority_type": "utility"
+  },
+  "wa_clarkPublicUtilities_clarkPublicUtilitiesHeatPumpProgram": {
+   "name": "Clark Public Utilities Heat Pump Program",
+   "url": "https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/heat-pump-program/",
+   "authority": "wa-clark-public-utilities",
+   "authority_type": "utility"
+  },
+  "wa_clarkPublicUtilities_clarkPublicUtilitiesHeatPumpWaterHeaterProgram": {
+   "name": "Clark Public Utilities Heat Pump Water Heater Program",
+   "url": "https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/heat-pump-water-heater-program/",
+   "authority": "wa-clark-public-utilities",
+   "authority_type": "utility"
+  },
+  "wa_clarkPublicUtilities_clarkPublicUtilitiesWeatherizationProgram": {
+   "name": "Clark Public Utilities Weatherization Program",
+   "url": "https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/weatherization-program/",
+   "authority": "wa-clark-public-utilities",
+   "authority_type": "utility"
+  },
+  "wa_cowlitzPublicUtilityDistrict_residentialEfficiencyPrograms": {
+   "name": "Residential Efficiency Programs",
+   "url": "https://www.cowlitzpud.org/efficiency/residential-programs/residential-efficiency-programs/",
+   "authority": "wa-cowlitz-public-utility-district",
+   "authority_type": "utility"
+  },
+  "wa_inlandPowerAndLightCompany_residentialIncentivesRebates": {
+   "name": "Residential Incentives Rebates",
+   "url": "https://www.inlandpower.com/residential-incentives-rebates",
+   "authority": "wa-inland-power-and-light-company",
+   "authority_type": "utility"
+  },
+  "wa_pacificPower_wattsmartSavings": {
+   "name": "Wattsmart Savings",
+   "url": "https://wattsmartsavings.net/washington-residential/",
+   "authority": "wa-pacific-power",
+   "authority_type": "utility"
+  },
+  "wa_pacificPower_wattsmartSavingsEnhancedIncentives": {
+   "name": "Wattsmart Savings Enhanced Incentives",
+   "url": "https://wattsmartsavings.net/washington-residential/",
+   "authority": "wa-pacific-power",
+   "authority_type": "utility"
+  },
+  "wa_pudNo1OfBentonCounty_residentialRebates": {
+   "name": "Residential Rebates",
+   "url": "https://www.bentonpud.org/rebates-savings/rebates/residential-rebates",
+   "authority": "wa-pud-no-1-of-benton-county",
+   "authority_type": "utility"
+  },
+  "wa_pudNo1OfChelanCounty_residentialRebates": {
+   "name": "Residential Rebates",
+   "url": "https://www.chelanpud.org/conservationhome/residential",
+   "authority": "wa-pud-no-1-of-chelan-county",
+   "authority_type": "utility"
+  },
+  "wa_pudNo1OfGraysHarborCounty_residentialPrograms": {
+   "name": "Residential Programs",
+   "url": "https://www.ghpud.org/energy-efficiency/residential-programs/",
+   "authority": "wa-pud-no-1-of-grays-harbor-county",
+   "authority_type": "utility"
+  },
+  "wa_pugetSoundEnergy_efficiencyBoost": {
+   "name": "Efficiency Boost",
+   "url": "https://www.pse.com/rebates/efficiency-boost?utm_source=direct&utm_medium=shorturl&utm_campaign=ee-dlr-boost&sc_camp=4BEB17E401BB4493EC7FD22C1625BAAD",
+   "authority": "wa-puget-sound-energy",
+   "authority_type": "utility"
+  },
+  "wa_pugetSoundEnergy_energyEfficiencyRebates": {
+   "name": "Energy Efficiency Rebates",
+   "url": "https://www.pse.com/en/rebates",
+   "authority": "wa-puget-sound-energy",
+   "authority_type": "utility"
+  },
+  "wa_quitcarbon-Wa_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "wa-quit-carbon-wa",
+   "authority_type": "other"
+  },
+  "wa_seattleCityLight_homeEnergySolutionRebates": {
+   "name": "Home Energy Solution Rebates",
+   "url": "https://www.seattle.gov/city-light/residential-services/home-energy-solutions#rebates",
+   "authority": "wa-seattle-city-light",
+   "authority_type": "utility"
+  },
+  "wa_snohomishPud_connectToSave": {
+   "name": "Connect to Save",
+   "url": "https://www.snopud.com/save-energy/residential/rebates/",
+   "authority": "wa-snohomish-pud",
+   "authority_type": "utility"
+  },
+  "wa_tacomaPublicUtilities_residentialIncentives": {
+   "name": "Residential Incentives",
+   "url": "https://www.mytpu.org/ways-to-save/residential-incentives/",
+   "authority": "wa-tacoma-public-utilities",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "wa-clark-public-utilities-li-threshold": {
+   "type": "hhsize",
+   "source_url": "https://www.clarkpublicutilities.com/wp-content/uploads/2024/10/Used-EV-Rebate-Form-Oct-2024.pdf",
+   "description": "Gross monthly income threshold for Clark Public Utilities used electric vehicle rebate program. ",
+   "thresholds": {
+    "1": 38280,
+    "2": 51720,
+    "3": 65160,
+    "4": 78600,
+    "5": 92040,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   }
+  },
+  "wa-puget-sound-mmi-by-county": {
+   "type": "county-hhsize",
+   "source_url": "https://www.pse.com/-/media/PDFs/REBATES/8255_Income-Qualification-Table.pdf?rev=daa5e4b1a81e4f5ba2cd73705340bf96&sc_lang=en&modified=20250603191942&hash=5D6707E006BE81D8B937259059E8501B",
+   "description": "Customers eligible for Efficiency Boost must have a gross monthly household income equal or less than the maximum income for their county and household size.",
+   "thresholds": {
+    "53029": {
+     "1": 5850,
+     "2": 6684,
+     "3": 7519,
+     "4": 8353,
+     "5": 9090,
+     "6": 10344,
+     "7": 10579,
+     "8": 11695
+    },
+    "53033": {
+     "1": 7955,
+     "2": 9089,
+     "3": 10233,
+     "4": 11358,
+     "5": 12267,
+     "6": 13177,
+     "7": 14086,
+     "8": 14995
+    },
+    "53035": {
+     "1": 6530,
+     "2": 7463,
+     "3": 8395,
+     "4": 9323,
+     "5": 10073,
+     "6": 10819,
+     "7": 11564,
+     "8": 12309
+    },
+    "53037": {
+     "1": 5658,
+     "2": 6464,
+     "3": 7270,
+     "4": 8077,
+     "5": 9090,
+     "6": 10344,
+     "7": 10579,
+     "8": 10814
+    },
+    "53041": {
+     "1": 4978,
+     "2": 5691,
+     "3": 6582,
+     "4": 7836,
+     "5": 9090,
+     "6": 10344,
+     "7": 10579,
+     "8": 10814
+    },
+    "53053": {
+     "1": 6347,
+     "2": 7252,
+     "3": 8156,
+     "4": 9061,
+     "5": 9788,
+     "6": 10514,
+     "7": 11236,
+     "8": 11963
+    },
+    "53057": {
+     "1": 5742,
+     "2": 6563,
+     "3": 7383,
+     "4": 8203,
+     "5": 9090,
+     "6": 10344,
+     "7": 10579,
+     "8": 10828
+    },
+    "53061": {
+     "1": 7955,
+     "2": 9089,
+     "3": 10233,
+     "4": 11358,
+     "5": 12267,
+     "6": 13177,
+     "7": 14086,
+     "8": 14995
+    },
+    "53067": {
+     "1": 6127,
+     "2": 7003,
+     "3": 7880,
+     "4": 8752,
+     "5": 9455,
+     "6": 10344,
+     "7": 10856,
+     "8": 11555
+    },
+    "53073": {
+     "1": 5691,
+     "2": 6506,
+     "3": 7317,
+     "4": 8128,
+     "5": 9090,
+     "6": 10344,
+     "7": 10579,
+     "8": 10814
+    }
+   }
+  }
+ },
+ "geo_groups": {
+  "wa-pacific-power-yakima-walla-walla-dayton": {
+   "description": "The heat pump water heater rebate is available to Pacific Power available to customers who reside in Yakima County, Walla Walla County, or Dayton.",
+   "area": {
+    "counties": [
+     "Walla Walla County",
+     "Yakima County"
+    ],
+    "places": [
+     "City of Dayton"
+    ]
+   }
+  }
+ },
+ "counties": {
+  "Adams County": "53001",
+  "Asotin County": "53003",
+  "Benton County": "53005",
+  "Chelan County": "53007",
+  "Clallam County": "53009",
+  "Clark County": "53011",
+  "Columbia County": "53013",
+  "Cowlitz County": "53015",
+  "Douglas County": "53017",
+  "Ferry County": "53019",
+  "Franklin County": "53021",
+  "Garfield County": "53023",
+  "Grant County": "53025",
+  "Grays Harbor County": "53027",
+  "Island County": "53029",
+  "Jefferson County": "53031",
+  "King County": "53033",
+  "Kitsap County": "53035",
+  "Kittitas County": "53037",
+  "Klickitat County": "53039",
+  "Lewis County": "53041",
+  "Lincoln County": "53043",
+  "Mason County": "53045",
+  "Okanogan County": "53047",
+  "Pacific County": "53049",
+  "Pend Oreille County": "53051",
+  "Pierce County": "53053",
+  "San Juan County": "53055",
+  "Skagit County": "53057",
+  "Skamania County": "53059",
+  "Snohomish County": "53061",
+  "Spokane County": "53063",
+  "Stevens County": "53065",
+  "Thurston County": "53067",
+  "Wahkiakum County": "53069",
+  "Walla Walla County": "53071",
+  "Whatcom County": "53073",
+  "Whitman County": "53075",
+  "Yakima County": "53077"
+ },
+ "relationships": {
+  "exclusions": {
+   "WA-52": {
+    "ids": [
+     "WA-51"
+    ],
+    "description": "WA-52 shows Enhanced Incentives for Customers Residing in Highly Impacted Communities"
+   }
+  }
+ },
+ "rules": [
+{"id":"WA-1","in_force_from":"2025-01-01","in_force_until":null,"program":"wa_pugetSoundEnergy_energyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"Up to $1,000 rebate on a qualifying electric heat pump water heater.","source":{"cite":"Energy Efficiency Rebates","url":"https://www.pse.com/rebates/water-heating/heat-pump-water-heater-rebate"}},
+{"id":"WA-2","in_force_from":null,"in_force_until":null,"program":"wa_pugetSoundEnergy_energyEfficiencyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"$1,500 rebate when you replace your electric resistance heating system with a qualifying air-source heat pump.","source":{"cite":"Energy Efficiency Rebates","url":"https://www.pse.com/en/rebates/heating/electric-resistance-to-air-source-heat-pump-conversion-rebate"}},
+{"id":"WA-3","in_force_from":null,"in_force_until":null,"program":"wa_pugetSoundEnergy_efficiencyBoost","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2400,"maximum":2400},"text":"$2,400 rebate when you replace your electric resistance heating system with a qualifying air-source heat pump. For income-qualified customers.","source":{"cite":"Efficiency Boost","url":"https://www.pse.com/en/rebates/heating/electric-resistance-to-air-source-heat-pump-conversion-rebate"},"low_income":"wa-puget-sound-mmi-by-county"},
+{"id":"WA-6","in_force_from":null,"in_force_until":null,"program":"wa_pugetSoundEnergy_energyEfficiencyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a Level 2 EV charger.","source":{"cite":"Energy Efficiency Rebates","url":"https://www.pse.com/en/rebates/ev-home-charger"}},
+{"id":"WA-7","in_force_from":null,"in_force_until":null,"program":"wa_seattleCityLight_homeEnergySolutionRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":175},"text":"$175 rebate on a BPA Tier 3 efficiency heat pump dryer.","source":{"cite":"Home Energy Solution Rebates","url":"https://www.seattle.gov/city-light/residential-services/home-energy-solutions#washeranddryerrebates"}},
+{"id":"WA-8","in_force_from":null,"in_force_until":null,"program":"wa_seattleCityLight_homeEnergySolutionRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate","account_credit"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate on a qualifying heat pump water heater.","source":{"cite":"Home Energy Solution Rebates","url":"https://www.seattle.gov/city-light/residential-services/home-energy-solutions#heatpumpwaterheaters"}},
+{"id":"WA-9","in_force_from":null,"in_force_until":null,"program":"wa_seattleCityLight_homeEnergySolutionRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":300,"maximum":600},"text":"Up to $600 rebate on qualifying air-source heat pumps.","source":{"cite":"Home Energy Solution Rebates","url":"https://www.seattle.gov/city-light/residential-services/home-energy-solutions#heatpumps"}},
+{"id":"WA-10","in_force_from":null,"in_force_until":null,"program":"wa_snohomishPud_connectToSave","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":1800,"maximum":2500},"text":"Up to $2,500 rebate on a qualifying ducted heat pump system when replacing electric resistance heating.","source":{"cite":"Connect to Save","url":"https://www.snopud.com/save-energy/residential/rebates/heating/"}},
+{"id":"WA-11","in_force_from":null,"in_force_until":null,"program":"wa_snohomishPud_connectToSave","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on select Level 2 EV chargers.","source":{"cite":"Connect to Save","url":"https://marketplace.snopud.com/ev-chargers"}},
+{"id":"WA-12","in_force_from":null,"in_force_until":null,"program":"wa_snohomishPud_connectToSave","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate on an ENERGY STAR certified BPA Tier 3 heat pump clothes dryer.","source":{"cite":"Connect to Save","url":"https://www.snopud.com/save-energy/residential/rebates/washers-dryers/"}},
+{"id":"WA-14","in_force_from":null,"in_force_until":null,"program":"wa_snohomishPud_connectToSave","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate on an ENERGY STAR certified  heat pump water heater at select retailers.","source":{"cite":"Connect to Save","url":"https://www.snopud.com/save-energy/residential/rebates/heat-pump-water-heaters/"}},
+{"id":"WA-15","in_force_from":null,"in_force_until":null,"program":"wa_avistaUtilities_single-FamilyEnergyRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"$50 rebate on an ENERGY STAR certified dryer.","source":{"cite":"Single-Family Energy Rebates","url":"https://www.myavista.com/energy-savings/rebates-washington/single-family-energy-rebates-washington/energy-star-rated-front-load-washer-and-energy-star-rated-electric-dryer"}},
+{"id":"WA-16","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesHeatPumpProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":200,"maximum":1200},"text":"Up to $1,200 rebate for installation of qualifying ducted heat pumps.","source":{"cite":"Clark Public Utilities Heat Pump Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/heat-pump-program/"}},
+{"id":"WA-17","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesHeatPumpProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 rebate for the installation of qualifying ductless heat pump when replacing electric resistance heating.","source":{"cite":"Clark Public Utilities Heat Pump Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/ductless-heat-pump-program/"}},
+{"id":"WA-18","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesHeatPumpWaterHeaterProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate for qualifying heat pump water heater replacing electric storage water heaters in existing homes.","source":{"cite":"Clark Public Utilities Heat Pump Water Heater Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/heat-pump-water-heater-program/"}},
+{"id":"WA-19","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesHeatPumpWaterHeaterProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate for split system heat pump water heaters replacing electric storage water heaters in new and existing homes.","source":{"cite":"Clark Public Utilities Heat Pump Water Heater Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/heat-pump-water-heater-program/"}},
+{"id":"WA-20","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesElectricVehicleProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 rebate for the purchase and installation of a qualified ENERGY STAR certified, connected Level 2 EV charger. Limit two per household.","source":{"cite":"Clark Public Utilities Electric Vehicle Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/electric-vehicle-program/"}},
+{"id":"WA-21","in_force_from":null,"in_force_until":null,"program":"wa_tacomaPublicUtilities_residentialIncentives","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":1000,"maximum":2000},"text":"Up to $2,000 rebate on a ductless heat pump system replacing an existing forced air electric furnace.","source":{"cite":"Residential Incentives","url":"https://www.mytpu.org/ways-to-save/residential-incentives/heat-pump/#pattern_1"}},
+{"id":"WA-22","in_force_from":null,"in_force_until":null,"program":"wa_tacomaPublicUtilities_residentialIncentives","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"1,000 rebate on a ductless heat pump system replacing an existing heat pump or non-electric furnace.","source":{"cite":"Residential Incentives","url":"https://www.mytpu.org/ways-to-save/residential-incentives/heat-pump/#pattern_1"}},
+{"id":"WA-23","in_force_from":null,"in_force_until":null,"program":"wa_tacomaPublicUtilities_residentialIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on an electric hybrid water heater.","source":{"cite":"Residential Incentives","url":"https://www.mytpu.org/ways-to-save/residential-incentives/hybrid-water-heater/#pattern_1"}},
+{"id":"WA-24","in_force_from":null,"in_force_until":null,"program":"wa_tacomaPublicUtilities_residentialIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"$400 bill credit for the purchase and installation of a qualified ENERGY STAR certified Level 2 EV charger.","source":{"cite":"Residential Incentives","url":"https://www.mytpu.org/ways-to-save/residential-incentives/ev-charging/"}},
+{"id":"WA-25","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfBentonCounty_residentialRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on an ENERGY STAR certified clothes dryer.","source":{"cite":"Residential Rebates","url":"https://www.bentonpud.org/rebates-savings/rebates/residential-rebates"}},
+{"id":"WA-26","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfBentonCounty_residentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":700},"text":"Earn a $700 rebate on the purchase of a qualifying heat pump water heater.","source":{"cite":"Residential Rebates","url":"https://www.bentonpud.org/rebates-savings/rebates/residential-rebates"}},
+{"id":"WA-27","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfBentonCounty_residentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":1100},"text":"$1,100 rebate on the purchase of a qualifying split-system heat pump water heater.","source":{"cite":"Residential Rebates","url":"https://www.bentonpud.org/rebates-savings/rebates/residential-rebates"}},
+{"id":"WA-28","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfBentonCounty_residentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":20},"text":"$20 rebate on a Level 2 Electric Vehicle (EV) charger.","source":{"cite":"Residential Rebates","url":"https://www.bentonpud.org/rebates-savings/rebates/residential-rebates"}},
+{"id":"WA-29","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfBentonCounty_residentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":1200,"minimum":200,"maximum":1200},"text":"$200 to $1,200 rebate on qualifying heat pumps. Must be installed by an approved contractor.","source":{"cite":"Residential Rebates","url":"https://www.bentonpud.org/rebates-savings/rebates/residential-rebates"}},
+{"id":"WA-30","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfBentonCounty_residentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate on a qualifying ductless heat pump. Must be installed by an approved contractor.","source":{"cite":"Residential Rebates","url":"https://www.bentonpud.org/rebates-savings/rebates/residential-rebates"}},
+{"id":"WA-31","in_force_from":null,"in_force_until":null,"program":"wa_cowlitzPublicUtilityDistrict_residentialEfficiencyPrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":200,"maximum":1200},"text":"$200-$1,200 rebate on a qualifying air source heat pump. Pre-approval required.","source":{"cite":"Residential Efficiency Programs","url":"https://www.cowlitzpud.org/efficiency/residential-programs/residential-efficiency-programs/"}},
+{"id":"WA-32","in_force_from":null,"in_force_until":null,"program":"wa_cowlitzPublicUtilityDistrict_residentialEfficiencyPrograms","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate on a ductless heat pump upgrade from an electric zonal heat or an electric forced-air furnace system. Pre-approval required.","source":{"cite":"Residential Efficiency Programs","url":"https://www.cowlitzpud.org/efficiency/residential-programs/residential-efficiency-programs/"}},
+{"id":"WA-36","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfGraysHarborCounty_residentialPrograms","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate on a qualifying ductless heat pump. Pre-approval required.","source":{"cite":"Residential Programs","url":"https://www.ghpud.org/energy-efficiency/residential-programs/heating-cooling/"}},
+{"id":"WA-37","in_force_from":null,"in_force_until":null,"program":"wa_pudNo1OfGraysHarborCounty_residentialPrograms","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":1000,"maximum":1200},"text":"Up to $1,200 rebate on a qualifying air source heat pump replacing an existing electric forced-air furnace. Pre-approval required.","source":{"cite":"Residential Programs","url":"https://www.ghpud.org/energy-efficiency/residential-programs/heating-cooling/"}},
+{"id":"WA-38","in_force_from":null,"in_force_until":null,"program":"wa_inlandPowerAndLightCompany_residentialIncentivesRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":40},"text":"$40 rebate on an ENERGY STAR certified electric clothes dryer.","source":{"cite":"Residential Incentives Rebates","url":"https://www.inlandpower.com/energy-star-appliances"}},
+{"id":"WA-39","in_force_from":null,"in_force_until":null,"program":"wa_inlandPowerAndLightCompany_residentialIncentivesRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":1000,"maximum":1200},"text":"Up to $1,200 rebate on a qualifying air source heat pump conversion.","source":{"cite":"Residential Incentives Rebates","url":"https://www.inlandpower.com/heat-pumps"}},
+{"id":"WA-40","in_force_from":null,"in_force_until":null,"program":"wa_inlandPowerAndLightCompany_residentialIncentivesRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":920,"maximum":920},"text":"$920 rebate on a ductless heat pump replacing electric resistant heat.","source":{"cite":"Residential Incentives Rebates","url":"https://www.inlandpower.com/heat-pumps"}},
+{"id":"WA-41","in_force_from":null,"in_force_until":null,"program":"wa_inlandPowerAndLightCompany_residentialIncentivesRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate on hybrid water heaters replacing existing electric tanks. Limit one per home.","source":{"cite":"Residential Incentives Rebates","url":"https://www.inlandpower.com/hybrid-water-heaters"}},
+{"id":"WA-42","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesElectricVehicleProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for the purchase and installation of any non-connected Level 2 EV charger. Limit two per household.","source":{"cite":"Clark Public Utilities Electric Vehicle Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/electric-vehicle-program/"}},
+{"id":"WA-43","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesElectricVehicleProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for the purchase and installation of a mobile connector plugged into a 240V socket.","source":{"cite":"Clark Public Utilities Electric Vehicle Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/electric-vehicle-program/"}},
+{"id":"WA-44","in_force_from":null,"in_force_until":null,"program":"wa_clarkPublicUtilities_clarkPublicUtilitiesElectricVehicleProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.1,"minimum":1000,"maximum":2000},"text":"Up to a $2,000 rebate for the purchase of a used electric vehicle (EV).","source":{"cite":"Clark Public Utilities Electric Vehicle Program","url":"https://www.clarkpublicutilities.com/residential-customers/reduce-energy-waste-and-lower-your-bill/all-rebates-incentives-and-low-interest-loans/electric-vehicle-program/"},"low_income":"wa-clark-public-utilities-li-threshold"},
+{"id":"WA-45","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 instant discount on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Wattsmart Savings","url":"https://pacificpowerhpwh.com/"},"eligible_geo_group":"wa-pacific-power-yakima-walla-walla-dayton"},
+{"id":"WA-46","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":1600,"maximum":2000},"text":"Up to $2,000 rebate on a qualifying ductless heat pump system, depending on fuel switching.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/ductless-heat-pumps/"}},
+{"id":"WA-47","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":93},"text":"$93 rebate on efficient central air conditioning.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/central-air-conditioners/"}},
+{"id":"WA-48","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2750,"minimum":2000,"maximum":2750},"text":"Up to $2,750 when you convert to a qualifying energy-efficient electric heat pump.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/heat-pumps-wa/"}},
+{"id":"WA-49","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000,"minimum":2750,"maximum":3000},"text":"Up to $3,000 when you convert to a qualifying energy-efficient electric heat pump.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/heat-pumps-wa/"}},
+{"id":"WA-50","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for upgrading your existing heat pump to a higher efficiency model.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/heat-pumps-wa/"}},
+{"id":"WA-51","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"Up to $1,600 rebate for replacing electric resistance heat system with a ductless heat pump.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/heat-pumps-wa/"}},
+{"id":"WA-52","in_force_from":null,"in_force_until":null,"program":"wa_pacificPower_wattsmartSavings","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1800},"text":"Up to $1,800 rebate for replacing electric resistance heat system with a ductless heat pump.","source":{"cite":"Wattsmart Savings","url":"https://wattsmartsavings.net/washington-residential/find-savings-heating-and-cooling/heat-pumps-wa/"}},
+{"id":"WA-53","in_force_from":null,"in_force_until":null,"program":"wa_pugetSoundEnergy_efficiencyBoost","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000,"maximum":4000},"text":"$4,000 rebate when you replace your gas heating system with a qualifying air-source heat pump, for income-qualified customers.","source":{"cite":"Efficiency Boost","url":"https://www.pse.com/en/rebates/heating/iq-heatpump"},"low_income":"wa-puget-sound-mmi-by-county"}
+ ]
+}

@@ -1,0 +1,1554 @@
+#!/usr/bin/env python3
+"""energy: home energy upgrades for the owner.
+
+Incentives from a dated Rewiring America snapshot, federal credit status,
+heat-pump sizing from fuel bills (the method of Code for Boston's HEAT tool),
+bill, fuel-switch and payback math, optional solar estimates, contractor
+quote comparison and rebate deadlines. Information for the owner's review:
+the owner signs every contract and application.
+
+Network reads are optional and go through the Gate: Open-Meteo weather,
+ENERGY STAR product data and PVGIS are keyless; PVWatts and Rewiring
+America's API need a key the Gate adds as a header.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import csv
+import difflib
+import io
+import json
+import os
+import re
+import statistics
+import sys
+import urllib.parse
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import (Failure, Rules, Usage, count, deadline, emit, lint, now, open_store,  # noqa: E402
+                        parse_date, parser, read_document, run, today, unbacked, us_federal_holidays)
+from comis_net import get_json  # noqa: E402
+
+PROG = "energy"
+DATA = Path(__file__).resolve().parent.parent / "references" / "data"
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS quotes (
+  id INTEGER PRIMARY KEY, contractor TEXT NOT NULL, upgrade TEXT, price REAL NOT NULL,
+  incentives REAL NOT NULL DEFAULT 0, equipment TEXT, ahri TEXT, capacity_design REAL,
+  manual_j TEXT, permit TEXT, warranty_parts REAL, warranty_labor REAL, backup TEXT,
+  rebate_paperwork TEXT, notes TEXT, added TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rebates (
+  id INTEGER PRIMARY KEY, program TEXT NOT NULL, installed TEXT, due TEXT NOT NULL, url TEXT,
+  status TEXT NOT NULL DEFAULT 'open', submitted TEXT, notes TEXT, added TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS profile (key TEXT PRIMARY KEY, value TEXT NOT NULL, saved TEXT NOT NULL);
+"""
+CREDIT_RA = "Incentive data: Rewiring America (www.rewiringamerica.org), Apache License 2.0 snapshot."
+CREDIT_RA_LIVE = ("Incentive data from Rewiring America, www.rewiringamerica.org; terms of use: "
+                  "https://www.rewiringamerica.org/terms. Not stored.")
+RA_API = "https://api.rewiringamerica.org/api/v1/calculator"
+OPEN_METEO = "https://archive-api.open-meteo.com/v1/archive"
+ENERGY_STAR = "https://data.energystar.gov/resource/w7cv-9xjt.json"
+PVGIS = "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc"
+PVWATTS = "https://developer.nlr.gov/api/pvwatts/v8.json"
+FILINGS = ("single", "joint", "hoh", "married_filing_separately", "qualifying_widower_with_dependent_child")
+STATUS_ORDER = {"likely": 0, "check": 1, "paused": 2, "upcoming": 3, "no": 4, "ended": 5}
+
+
+# ── Data ─────────────────────────────────────────────────────────────────
+
+@contextlib.contextmanager
+def store():
+    """The skill's store, committed and closed after each command."""
+    db = open_store("home-energy", SCHEMA)
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
+
+
+_cache: dict = {}
+
+
+def load_json(name: str) -> dict:
+    if name not in _cache:
+        try:
+            _cache[name] = json.loads((DATA / name).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Failure("bad_data", f"Could not read {name}: {error}.") from None
+    return _cache[name]
+
+
+def constants() -> dict:
+    return load_json("constants.json")
+
+
+def state_code(value: str) -> str:
+    code = (value or "").strip().upper()
+    if not re.fullmatch(r"[A-Z]{2}", code):
+        raise Usage(f"--state takes a two-letter US state code such as MA, not {value!r}.")
+    if not (DATA / "incentives" / f"{code}.json").exists():
+        raise Failure("not_covered", f"{code} is not covered. This skill holds data for the 50 states and DC only; "
+                      "for anywhere else, use the local energy office's own pages.")
+    return code
+
+
+def state_rules(code: str) -> Rules:
+    key = f"incentives/{code}.json"
+    if key not in _cache:
+        _cache[key] = Rules(load_json(key), f"incentives/{code}")
+    return _cache[key]
+
+
+def norm_place(name: str) -> str:
+    text = re.sub(r"[^a-z ]", " ", (name or "").lower().replace("saint ", "st "))
+    text = re.sub(r"\b(county|parish|borough|census area|municipality|city and borough|and)\b", " ", text)
+    return " ".join(text.split())
+
+
+def match_name(wanted: str, names, label: str) -> str:
+    """The one name in names that wanted means, or a usage error naming close matches."""
+    names = list(names)
+    key = norm_place(wanted)
+    exact = [n for n in names if norm_place(n) == key]
+    if len(exact) == 1:
+        return exact[0]
+    if len(exact) > 1:  # "Baltimore" is both a county and a city
+        plain = [n for n in exact if "city" not in n.lower()]
+        if len(plain) == 1 and "city" not in wanted.lower():
+            return plain[0]
+        raise Usage(f"{wanted!r} matches {', '.join(exact)}; say which.")
+    close = difflib.get_close_matches(key, [norm_place(n) for n in names], n=4, cutoff=0.6)
+    hint = [n for n in names if norm_place(n) in close]
+    raise Usage(f"No {label} named {wanted!r}." + (f" Close: {', '.join(hint)}." if hint else ""))
+
+
+def money(value) -> str:
+    if value is None:
+        return ""
+    return f"${value:,.0f}" if abs(value) >= 100 else f"${value:,.2f}"
+
+
+def parse_items(text: str | None) -> list[str] | None:
+    if not text:
+        return None
+    labels, groups = constants()["items"], constants()["item_groups"]
+    out: list[str] = []
+    for part in [p.strip().lower().replace("-", "_") for p in text.split(",") if p.strip()]:
+        if part in groups:
+            out += groups[part]
+        elif part in labels:
+            out.append(part)
+        else:
+            raise Usage(f"Unknown item {part!r}. Run `energy items` for the list.")
+    return sorted(set(out))
+
+
+# ── Incentives ───────────────────────────────────────────────────────────
+
+def adjust_ami(base: float, size: int) -> float:
+    """Area median income is published for four people; Rewiring America's
+    calculator takes off 10% per person fewer and adds 8% per person more,
+    rounded to $50."""
+    if size < 4:
+        value = base * (1 - 0.1 * (4 - size))
+    elif size > 4:
+        value = base * (1 + 0.08 * (size - 4))
+    else:
+        value = base
+    return round(value / 50) * 50
+
+
+def income_test(limit: dict | None, key: str, args, code: str, data: dict) -> tuple[str, str]:
+    """('yes' | 'no' | 'unknown' | 'check', reason) for an income-limited incentive."""
+    if not limit:
+        return "check", f"income limit {key!r} is not in the data; ask the program"
+    kind, t = limit.get("type"), limit.get("thresholds", {})
+    income, size = args.income, args.household
+    if kind in ("hhsize", "county-hhsize"):
+        if income is None or size is None:
+            return "unknown", "income and household size"
+        table = t
+        if kind == "county-hhsize":
+            if not args.county:
+                return "unknown", "county"
+            fips = data["counties"].get(match_name(args.county, data["counties"], f"county in {code}"))
+            table = t.get(fips) or t.get("other")
+            if not table:
+                return "no", "no income limit published for this county"
+        cap = table.get(str(min(size, 8)))
+        if cap is None:
+            return "no", "no income limit for this household size"
+        return ("yes", f"income at or under {money(cap)}") if income <= cap else ("no", f"income over {money(cap)}")
+    if kind == "filing-status":
+        if income is None or not args.filing:
+            return "unknown", "income and tax filing status"
+        low, high = t.get(args.filing, [0, -1])
+        return ("yes", f"income {money(low)} to {money(high)}") if low <= income <= high else ("no", "income outside the band")
+    if kind == "ami-percentage":
+        pct = t.get("percentage")
+        if args.ami_percent is not None:
+            ok = args.ami_percent <= pct
+            return ("yes" if ok else "no"), f"limit {pct}% of area median income"
+        if income is None or size is None or args.ami is None:
+            return "unknown", "income, household size and area median income (--ami or --ami-percent)"
+        cap = adjust_ami(args.ami, size) * pct / 100
+        return ("yes", f"at or under {pct}% of area median income ({money(cap)})") if income <= cap \
+            else ("no", f"over {pct}% of area median income ({money(cap)})")
+    if kind == "fpl-percentage":
+        if income is None or size is None:
+            return "unknown", "income and household size"
+        tables = load_json("incentives/common.json")["poverty_levels"]["tables"]
+        table = tables.get(code, tables["other"])
+        level = table["levels_by_hhsize"][min(size, 8)] + max(0, size - 8) * table["per_additional"]
+        cap = level * t.get("percentage", 0) / 100
+        return ("yes", f"at or under {money(cap)}") if income <= cap else ("no", f"over {money(cap)}")
+    return "check", f"income rule of type {kind!r}; ask the program"
+
+
+def area_test(area: dict, name: str, args, local_id: str | None = None) -> tuple[str, str]:
+    """Whether the owner's place falls in an area: 'yes', 'no' or 'unknown'."""
+    if area.get("statewide"):
+        return "yes", ""
+    if local_id and local_id in (args.local or []):
+        return "yes", ""
+    known_no = []
+    if area.get("utilities"):
+        if args.utility:
+            if args.utility in area["utilities"]:
+                return "yes", ""
+            known_no.append("utility")
+    if area.get("gas_utilities"):
+        if args.gas_utility:
+            if args.gas_utility in area["gas_utilities"]:
+                return "yes", ""
+            known_no.append("gas utility")
+    if area.get("counties"):
+        if args.county:
+            if norm_place(args.county) in {norm_place(c) for c in area["counties"]}:
+                return "yes", ""
+            known_no.append("county")
+    needed = sum(bool(area.get(k)) for k in ("utilities", "gas_utilities", "counties"))
+    if area.get("places") and not (local_id and args.local):
+        return "unknown", f"only in parts of the state served by {name}"
+    if needed and len(known_no) == needed:
+        return "no", f"outside the area {name} serves"
+    return "unknown", f"only in the area {name} serves (utility, gas utility or county)"
+
+
+def amount_text(a: dict) -> str:
+    unit = {"ton": "per ton", "square_foot": "per sq ft", "kilowatt": "per kW", "watt": "per watt",
+            "btuh10k": "per 10,000 Btu/h", "kilowatt_hour": "per kWh", "cfm50": "per CFM50"}.get(a.get("unit"), "")
+    if a["type"] == "percent":
+        text = f"{a['number'] * 100:g}% of cost"
+    elif a["type"] == "dollars_per_unit":
+        text = f"{money(a['number'])} {unit}"
+    elif a.get("minimum") is not None and a["minimum"] < a["number"]:
+        text = f"{money(a['minimum'])} to {money(a['number'])}"
+    else:
+        text = money(a["number"])
+    if a.get("maximum") is not None and not (a["type"] == "dollar_amount" and a["maximum"] == a["number"]):
+        text += f", up to {money(a['maximum'])}"
+    if a.get("minimum") is not None and a["type"] != "dollar_amount":
+        text += f", at least {money(a['minimum'])}"
+    return text
+
+
+def amount_estimate(a: dict, cost: float | None, size: float | None) -> float | None:
+    if a["type"] == "dollar_amount":
+        value = a["number"]
+    elif a["type"] == "percent":
+        if cost is None:
+            return None
+        value = cost * a["number"]
+    else:
+        if size is None:
+            return None
+        value = size * a["number"]
+    if a.get("maximum") is not None:
+        value = min(value, a["maximum"])
+    if a.get("minimum") is not None and a["type"] != "dollar_amount":
+        value = max(value, a["minimum"])
+    if cost is not None:
+        value = min(value, cost)
+    return round(value, 2)
+
+
+def assess(rule: dict, data: dict, args, code: str, day: date) -> dict:
+    labels = constants()["items"]
+    program = data["programs"].get(rule["program"], {})
+    authority = data["authorities"].get(program.get("authority") or "", {})
+    no, unknown, notes = [], [], []
+    start, end = rule.get("in_force_from"), rule.get("in_force_until")
+    if args.owner:
+        if args.owner not in rule["owner_status"]:
+            no.append(f"for {' and '.join(s + 's' for s in rule['owner_status'])} only")
+    elif rule["owner_status"] != ["homeowner", "renter"] and sorted(rule["owner_status"]) != ["homeowner", "renter"]:
+        unknown.append(f"own or rent ({'/'.join(rule['owner_status'])} only)")
+    kind = program.get("authority_type")
+    auth_id = program.get("authority")
+    if kind == "utility":
+        if args.utility:
+            if args.utility != auth_id and args.utility not in authority.get("area", {}).get("utilities", []):
+                no.append(f"{authority.get('name', auth_id)} customers only")
+        else:
+            unknown.append(f"electric utility ({authority.get('name', auth_id)} customers)")
+    elif kind == "gas_utility":
+        if args.gas_utility:
+            if args.gas_utility == "none" or (args.gas_utility != auth_id and args.gas_utility not in
+                                              authority.get("area", {}).get("gas_utilities", [])):
+                no.append(f"{authority.get('name', auth_id)} gas customers only")
+        else:
+            unknown.append(f"gas utility ({authority.get('name', auth_id)} customers)")
+    elif kind in ("city", "county", "other") and authority:
+        verdict, why = area_test(authority.get("area", {}), authority.get("name", auth_id), args, auth_id)
+        if verdict == "no":
+            no.append(why or f"outside the area {authority.get('name', auth_id)} serves")
+        elif verdict == "unknown":
+            unknown.append(why)
+    group = rule.get("eligible_geo_group")
+    if group:
+        g = data["geo_groups"].get(group, {})
+        verdict, why = area_test(g.get("area", {}), g.get("description") or group, args)
+        if verdict == "no":
+            no.append(why)
+        elif verdict == "unknown":
+            unknown.append(f"limited area: {g.get('description') or group}")
+    if rule.get("low_income"):
+        verdict, why = income_test(data["income_limits"].get(rule["low_income"]), rule["low_income"], args, code, data)
+        if verdict == "no":
+            no.append(why)
+        elif verdict in ("unknown", "check"):
+            unknown.append(f"income limit: {why}" if verdict == "unknown" else why)
+        else:
+            notes.append(why)
+    if rule["payment_methods"] == ["tax_credit"]:
+        notes.append("paid as a tax credit, so it needs tax owed")
+    if end and day > parse_date(end):
+        status = "ended"
+    elif no:
+        status = "no"
+    elif start and day < parse_date(start):
+        status = "upcoming"
+        notes.insert(0, f"opens {start}")
+    elif rule.get("paused"):
+        status = "paused"
+    elif unknown:
+        status = "check"
+    else:
+        status = "likely"
+    return {
+        "id": rule["id"], "status": status, "program_id": rule["program"], "program": program.get("name", rule["program"]),
+        "by": authority.get("name", ""), "amount": amount_text(rule["amount"]),
+        "estimate": amount_estimate(rule["amount"], args.cost, args.size) if status in ("likely", "check") else None,
+        "pays_as": ", ".join(rule["payment_methods"]).replace("_", " "),
+        "for": ", ".join(labels.get(i, i) for i in rule["items"]), "ends": end or "",
+        "why": "; ".join(no or unknown), "notes": "; ".join(notes), "text": rule["text"],
+        "url": rule["source"].get("url", ""),
+    }
+
+
+def apply_relationships(rows: list[dict], data: dict) -> None:
+    by_id = {r["id"]: r for r in rows}
+    rel = data.get("relationships", {})
+    for winner, spec in rel.get("exclusions", {}).items():
+        ids = spec.get("ids", []) if isinstance(spec, dict) else spec
+        if by_id.get(winner, {}).get("status") == "likely":
+            for loser in ids:
+                if loser in by_id and by_id[loser]["status"] in ("likely", "check"):
+                    by_id[loser].update(status="no", why=f"replaced by {winner} when that applies")
+        else:
+            for loser in ids:
+                if loser in by_id:
+                    by_id[loser]["notes"] = "; ".join(filter(None, [by_id[loser]["notes"], f"not with {winner}"]))
+    for target, spec in rel.get("prerequisites", {}).items():
+        if target in by_id:
+            needed = re.findall(r"[A-Z]{2}-\d+", json.dumps(spec))
+            by_id[target]["notes"] = "; ".join(filter(None, [by_id[target]["notes"], f"requires {', '.join(needed)}"]))
+    for combo in rel.get("combinations", []):
+        for member in combo.get("ids", []):
+            if member in by_id:
+                by_id[member]["notes"] = "; ".join(filter(None, [by_id[member]["notes"],
+                                                    f"combined cap {money(combo.get('max_value'))} with {', '.join(i for i in combo['ids'] if i != member)}"]))
+
+
+BLOCKING = {"paused": "paused", "not_available": "not available", "fully_reserved": "fully reserved"}
+
+
+def apply_state_status(rows: list[dict], code: str, day: date) -> None:
+    """A state program's own page, read more recently than the snapshot, wins."""
+    programs = Rules(load_json("state-programs.json"), "state-programs")
+    if (programs.start and day < programs.start) or (programs.end and day > programs.end):
+        return
+    for entry in (r for r in programs.rules if r["state"] == code):
+        for row in rows:
+            if row["program_id"] not in entry.get("snapshot_programs", []):
+                continue
+            said = f"state page read {programs.checked}: {entry['status'].replace('_', ' ')}"
+            if entry["status"] in BLOCKING and row["status"] in ("likely", "check"):
+                row["status"], row["why"] = "paused", "; ".join(filter(None, [said, row["why"]]))
+                row["estimate"] = None
+            else:
+                row["notes"] = "; ".join(filter(None, [row["notes"], said]))
+
+
+def federal_lines(items: list[str] | None, day: date, code: str | None) -> list[dict]:
+    fed = Rules(load_json("federal.json"), "federal")
+    fed.require(day)
+    lines = []
+    for rule in fed.rules:
+        if items and not set(items) & set(rule["items"]):
+            continue
+        state = status_on(rule, day)
+        line = {"id": rule["id"], "name": rule["name"], "status": state,
+                "detail": rule["end_rule"] if state.startswith("ended") else rule["amount"]}
+        if rule["kind"] == "state_rebate_program":
+            line["detail"] = state_program_note(code, day) if code else rule["end_rule"]
+        lines.append(line)
+    return lines
+
+
+def status_on(rule: dict, day: date) -> str:
+    start, end = rule.get("in_force_from"), rule.get("in_force_until")
+    if start and day < parse_date(start):
+        return f"not yet ({start})"
+    if end and day > parse_date(end):
+        return f"ended {end}"
+    return "in force"
+
+
+def state_program_note(code: str, day: date) -> str:
+    programs = Rules(load_json("state-programs.json"), "state-programs")
+    if programs.start and day < programs.start or programs.end and day > programs.end:
+        return f"Status of {code}'s program is not known for {day}; check the state energy office."
+    found = [r for r in programs.rules if r["state"] == code]
+    if not found:
+        return (f"Status of {code}'s HOMES and HEEHR programs was not verified here; the state energy office "
+                "is the source. Any state program in the snapshot is listed above.")
+    return " ".join(f"{r['program']}: {r['detail']} (read {programs.checked})" for r in found)
+
+
+def cmd_incentives(args):
+    if args.live:
+        return incentives_live(args)
+    if not args.state:
+        raise Usage("Give --state, or --live with --zip.")
+    code = state_code(args.state)
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    rules = state_rules(code)
+    rules.require(day)
+    data = rules.data
+    for flag, value, kinds in (("--utility", args.utility, ("utility",)),
+                               ("--gas-utility", args.gas_utility, ("gas_utility",))):
+        if value and value != "none" and value not in data["authorities"]:
+            close = [k for k, v in data["authorities"].items() if v["type"] in kinds and
+                     (value.lower() in k or value.lower() in v["name"].lower())][:5]
+            raise Usage(f"{flag} {value!r} is not an authority id in {code}. "
+                        + (f"Did you mean: {', '.join(close)}? " if close else "")
+                        + f"Run `energy utilities --state {code}`.")
+    if args.county:
+        args.county = match_name(args.county, data["counties"], f"county in {code}")
+    for value in args.local or []:
+        if value not in data["authorities"]:
+            raise Usage(f"--local {value!r} is not an authority id in {code}. Run `energy utilities --state {code}`.")
+    items = parse_items(args.items)
+    rows = [assess(rule, data, args, code, day) for rule in data["rules"]
+            if not items or set(items) & set(rule["items"])]
+    apply_relationships(rows, data)
+    apply_state_status(rows, code, day)
+    counts = {s: sum(r["status"] == s for r in rows) for s in STATUS_ORDER}
+    shown = [r for r in rows if args.all or r["status"] in ("likely", "check", "paused", "upcoming")]
+    shown.sort(key=lambda r: (STATUS_ORDER[r["status"]], -(r["estimate"] or 0), r["id"]))
+    hidden = max(0, len(shown) - args.limit)
+    shown = shown[:args.limit]
+    snap = data["snapshot"]
+    age = (day - parse_date(snap["date"])).days
+    summary = (f"{counts['likely']} likely, {counts['check']} to check, {counts['paused']} paused"
+               + (f", {counts['upcoming']} opening later" if counts["upcoming"] else "")
+               + (f", {counts['no']} not for this household" if counts["no"] else "")
+               + f" in {code}" + (f" for {args.items}" if args.items else ""))
+    out = {"summary": summary, "date": day.isoformat(), "snapshot": f"{snap['date']} ({age} days old)"}
+    if shown:
+        cols = ["id", "status", "program", "amount", "estimate", "pays_as", "for", "ends", "why", "notes", "text", "url"]
+        out["incentives"] = [{c: r[c] for c in cols} for r in shown]
+    else:
+        out["incentives"] = []
+        out["empty"] = (f"No incentive in the {code} snapshot matches" + (f" {args.items}" if args.items else "")
+                        + ". That does not prove none exists: ask the utility and the state energy office.")
+    if hidden:
+        out["more"] = f"{hidden} more; narrow with --items, --utility, --owner or --county, or raise --limit."
+    out["federal"] = federal_lines(items, day, code)
+    out["confirm"] = ("Amounts and rules change weekly upstream. Confirm each one at its link, and get the "
+                      "program's written terms, before the owner buys or signs.")
+    out["credit"] = CREDIT_RA
+    hints = [f"energy utilities --state {code}"]
+    if not args.items:
+        hints.append(f"energy incentives --state {code} --items heat_pump --owner homeowner")
+    hints.append(f"energy federal --state {code}")
+    emit(args, out, hints[:3])
+
+
+def incentives_live(args):
+    if not args.zip or not re.fullmatch(r"\d{5}", args.zip):
+        raise Usage("--live needs --zip with a five-digit US ZIP code.")
+    if not args.owner or args.income is None or args.household is None:
+        raise Usage("--live needs --owner, --income and --household (Rewiring America's API requires them).")
+    params = [("zip", args.zip), ("owner_status", args.owner), ("household_income", str(int(args.income))),
+              ("household_size", str(min(args.household, 8)))]
+    if args.filing:
+        params.append(("tax_filing", args.filing))
+    if args.utility:
+        params.append(("utility", args.utility))
+    if args.gas_utility:
+        params.append(("gas_utility", args.gas_utility))
+    items = parse_items(args.items)
+    if items:
+        params.append(("items", ",".join(items)))
+    try:
+        data = get_json(f"{RA_API}?{urllib.parse.urlencode(params)}")
+    except Failure as error:
+        if error.code in ("blocked", "upstream", "not_found"):
+            raise Failure("needs_key", "Rewiring America's API did not answer with data. It needs a free key "
+                          "(rewiringamerica.org/api) that the Gate adds as an Authorization header for "
+                          "api.rewiringamerica.org. Use the bundled snapshot meanwhile: energy incentives --state <ST>.") from None
+        raise
+    labels = constants()["items"]
+    rows = []
+    for inc in data.get("incentives", []):
+        rows.append({"program": inc.get("program", ""), "by": inc.get("authority_name") or inc.get("authority", ""),
+                     "amount": amount_text(inc.get("amount", {"type": "dollar_amount", "number": 0})),
+                     "pays_as": ", ".join(inc.get("payment_methods", [])).replace("_", " "),
+                     "for": ", ".join(labels.get(i, i) for i in inc.get("items", [])),
+                     "ends": inc.get("end_date", ""), "paused": bool(inc.get("paused")),
+                     "text": (inc.get("short_description") or ""),
+                     "url": inc.get("program_url", "") or inc.get("more_info_url", "")})
+    tier = ("under 80% of area median income" if data.get("is_under_80_ami") else
+            "80% to 150% of area median income" if data.get("is_under_150_ami") else
+            "over 150% of area median income" if data.get("is_over_150_ami") else "unknown")
+    out = {"summary": f"{count(len(rows), 'incentive')} from Rewiring America's live calculator for ZIP {args.zip}",
+           "income_tier": tier, "incentives": rows}
+    if not rows:
+        out["empty"] = "The live calculator returned no incentives for these answers."
+    out["credit"] = CREDIT_RA_LIVE
+    code = (data.get("location") or {}).get("state") or "<ST>"
+    emit(args, out, [f"energy federal --state {code}", f"energy incentives --state {code} --owner {args.owner}"])
+
+
+def cmd_utilities(args):
+    code = state_code(args.state)
+    data = state_rules(code).data
+    rows = []
+    for key, auth in data["authorities"].items():
+        if args.find and args.find.lower() not in (key + " " + auth["name"]).lower():
+            continue
+        if args.type and auth["type"] != args.type:
+            continue
+        area = auth.get("area", {})
+        where = "statewide" if area.get("statewide") else "; ".join(
+            f"{k.replace('_', ' ')}: {', '.join(v[:6])}{'…' if len(v) > 6 else ''}"
+            for k, v in area.items() if isinstance(v, list))
+        rows.append({"id": key, "name": auth["name"], "type": auth["type"], "area": where})
+    rows.sort(key=lambda r: ({"utility": 0, "gas_utility": 1}.get(r["type"], 2), r["name"]))
+    out = {"summary": f"{count(len(rows), 'authority', 'authorities')} in the {code} snapshot"
+                      + (f" matching {args.find!r}" if args.find else ""), "authorities": rows}
+    if not rows:
+        out["empty"] = "None match. Try a shorter --find, or check the owner's bill for the utility's legal name."
+    out["use"] = ("Pass an electric utility's id as --utility, a gas utility's as --gas-utility (or none), and a "
+                  "city, county or program area that covers the home as --local.")
+    emit(args, out, [f"energy incentives --state {code} --utility <id> --owner homeowner"])
+
+
+def cmd_items(args):
+    c = constants()
+    rows = [{"item": k, "name": v} for k, v in c["items"].items()]
+    groups = [{"group": k, "items": ", ".join(v)} for k, v in c["item_groups"].items()]
+    emit(args, {"summary": f"{len(rows)} items and {len(groups)} groups", "items": rows, "groups": groups},
+         ["energy incentives --state <ST> --items heat_pump,insulation"])
+
+
+def cmd_federal(args):
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    fed = Rules(load_json("federal.json"), "federal")
+    fed.require(day)
+    rows = [{"id": r["id"], "name": r["name"], "status": status_on(r, day), "rule": r["end_rule"],
+             "amount": r["amount"], "source": f"{r['source']['cite']} {r['source']['url']}"} for r in fed.rules]
+    out = {"summary": f"federal home energy credits and rebate rules on {day}", "date": day.isoformat(),
+           "federal": rows,
+           "note": ("No federal tax credit applies to home energy upgrades installed in 2026. Upgrades placed in "
+                    "service in 2025 or earlier are claimed on that year's return; that is a question for the "
+                    "owner's tax preparer.")}
+    if args.state:
+        code = state_code(args.state)
+        programs = Rules(load_json("state-programs.json"), "state-programs")
+        try:
+            programs.require(day)
+            found = [r for r in programs.rules if r["state"] == code]
+        except Failure:
+            found = []
+        out["state_programs"] = [{"program": r["program"], "status": r["status"], "detail": r["detail"],
+                                  "read": programs.checked, "source": r["source"]["url"]} for r in found]
+        if not found:
+            out["state_note"] = state_program_note(code, day)
+        rules = state_rules(code)
+        snap = [{"id": r["id"], "program": r["source"]["cite"], "paused": bool(r.get("paused")),
+                 "ends": r.get("in_force_until") or ""}
+                for r in rules.rules if re.search(r"HEAR|HEEHR|HOMES|Home Electrification and Appliance|"
+                                                  r"Home Efficiency Rebate", r["source"]["cite"])]
+        out["snapshot_entries"] = snap
+        if not snap:
+            out["snapshot_note"] = f"The {code} snapshot lists no HOMES or HEEHR entries."
+    code = state_code(args.state) if args.state else "<ST>"
+    emit(args, out, [f"energy incentives --state {code} --items heat_pump --owner homeowner",
+                     f"energy design-temp --state {code} --county <county>"])
+
+
+# ── Design temperatures ──────────────────────────────────────────────────
+
+def design_temp(code: str, county: str) -> tuple[str, int, int]:
+    temps = load_json("design-temps.json")["states"].get(code)
+    if not temps:
+        raise Failure("not_covered", f"No design temperatures for {code}.")
+    name = match_name(county, temps, f"county in {code}")
+    heating, cooling = temps[name]
+    return name, heating, cooling
+
+
+def cmd_design_temp(args):
+    code = state_code(args.state)
+    name, heating, cooling = design_temp(code, args.county)
+    src = load_json("design-temps.json")["source"]
+    emit(args, {"state": code, "county": name, "heating_99_f": heating, "cooling_1_f": cooling,
+                "meaning": "99% heating: colder than this only about 1% of the hours of a typical year.",
+                "source": f"{src['cite']} {src['url']}"},
+         [f"energy heatload --bills <file> --fuel gas --state {code} --county \"{name}\" ..."])
+
+
+# ── Heat load from fuel bills (the HEAT method) ──────────────────────────
+
+def read_rows(path: str) -> list[dict]:
+    text = read_document(path)
+    reader = csv.DictReader(io.StringIO(text))
+    rows = []
+    for row in reader:
+        rows.append({re.sub(r"[^a-z0-9]", "", (k or "").lower()): (v or "").strip() for k, v in row.items()})
+    if not rows:
+        raise Failure("empty_file", f"{path} has no rows under a header line.")
+    return rows
+
+
+def pick(row: dict, names: tuple[str, ...]) -> str:
+    for name in names:
+        if row.get(name):
+            return row[name]
+    return ""
+
+
+def any_date(value: str, label: str) -> date:
+    value = value.strip().split(" ")[0].split("T")[0]
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    raise Usage(f"{label}: {value!r} is not a date like 2026-01-31 or 1/31/2026.")
+
+
+def number(value: str, label: str) -> float:
+    try:
+        return float(value.replace(",", "").replace("$", ""))
+    except ValueError:
+        raise Usage(f"{label}: {value!r} is not a number.") from None
+
+
+def load_bills(path: str, scale: float) -> list[dict]:
+    bills = []
+    for n, row in enumerate(read_rows(path), start=2):
+        start = pick(row, ("start", "startdate", "from", "periodstart", "periodstartdate"))
+        end = pick(row, ("end", "enddate", "to", "readdate", "periodend", "periodenddate"))
+        usage = pick(row, ("usage", "therms", "usagetherms", "gallons", "ccf"))
+        if not (start and end and usage):
+            raise Usage(f"{path} line {n}: needs start, end and usage columns.")
+        bill = {"start": any_date(start, f"line {n} start"), "end": any_date(end, f"line {n} end"),
+                "usage": number(usage, f"line {n} usage") * scale}
+        if bill["end"] < bill["start"]:
+            raise Usage(f"{path} line {n}: the end date is before the start date.")
+        if row.get("hdd"):
+            bill["hdd"] = number(row["hdd"], f"line {n} hdd")
+        flag = pick(row, ("include", "inclusionoverride", "override")).lower()
+        if flag in ("yes", "y", "true", "1", "no", "n", "false", "0"):
+            bill["include"] = flag in ("yes", "y", "true", "1")
+        bills.append(bill)
+    return sorted(bills, key=lambda b: b["start"])
+
+
+def load_temps(path: str) -> dict[date, float]:
+    temps = {}
+    for n, row in enumerate(read_rows(path), start=2):
+        day = pick(row, ("date", "day", "time"))
+        value = pick(row, ("temp", "tavg", "temperature", "avg", "mean", "temperature2mmean", "averagetemp"))
+        if not (day and value):
+            raise Usage(f"{path} line {n}: needs date and temp (daily average, degrees F) columns.")
+        temps[any_date(day, f"line {n} date")] = number(value, f"line {n} temp")
+    return temps
+
+
+def fetch_temps(lat: float, lon: float, start: date, end: date) -> dict[date, float]:
+    query = urllib.parse.urlencode({"latitude": f"{lat:.4f}", "longitude": f"{lon:.4f}", "start_date": start.isoformat(),
+                                    "end_date": end.isoformat(), "daily": "temperature_2m_mean",
+                                    "temperature_unit": "fahrenheit", "timezone": "auto"})
+    data = get_json(f"{OPEN_METEO}?{query}")
+    daily = data.get("daily") or {}
+    temps = {date.fromisoformat(d): t for d, t in zip(daily.get("time", []), daily.get("temperature_2m_mean", []))
+             if t is not None}
+    if not temps:
+        raise Failure("upstream", "Open-Meteo returned no temperatures for those dates.")
+    return temps
+
+
+def gas_class(end: date) -> tuple[str, bool]:
+    """HEAT's natural gas rule: the bill's end month decides winter, summer or
+    shoulder, and whether it counts by default."""
+    kind = {1: "winter", 2: "winter", 3: "winter", 4: "winter", 5: "shoulder", 6: "summer", 7: "summer",
+            8: "summer", 9: "summer", 10: "shoulder", 11: "winter", 12: "winter"}[end.month]
+    return kind, end.month in (1, 2, 3, 7, 8, 9, 12)
+
+
+def delivered_class(start: date, end: date) -> tuple[str, bool]:
+    """HEAT's oil and propane rule for a delivery period."""
+    if (4 < end.month < 11 or 3 < start.month < 10 or (start.month < 7 < end.month)
+            or (start.month < 7 and start.year < end.year)):
+        return "shoulder", False
+    return "winter", True
+
+
+def heat_load(bills: list[dict], temps: dict | None, fuel: str, efficiency: float, setpoint: float,
+              setback: float | None, setback_hours: float | None, design: float, occupants: int | None,
+              dhw_efficiency: float | None, hdd_base: float) -> dict:
+    c = constants()
+    hl = c["heat_load"]
+    btu = c["fuels"]["oil" if fuel == "oil" else "propane" if fuel == "propane" else "gas"]["btu"]
+    use_hdd = temps is None
+    for bill in bills:
+        if use_hdd:
+            if "hdd" not in bill:
+                raise Usage("Give --temps or --weather, or an hdd column in the bills file.")
+            bill["days"] = (bill["end"] - bill["start"]).days + 1
+        else:
+            span = [bill["start"] + timedelta(days=i) for i in range((bill["end"] - bill["start"]).days + 1)]
+            missing = [d for d in span if d not in temps]
+            if missing:
+                raise Failure("missing_temps", f"No temperature for {len(missing)} day(s) of the bill from "
+                              f"{bill['start']} to {bill['end']}, first {missing[0]}. Cover every day of every bill.")
+            bill["temps"] = [temps[d] for d in span]
+            bill["days"] = len(span)
+        kind, default = gas_class(bill["end"]) if fuel == "gas" else delivered_class(bill["start"], bill["end"])
+        included = default if "include" not in bill else (bill["include"] if kind != "shoulder" else False)
+        bill["kind"], bill["counted"] = kind, included
+    winter = [b for b in bills if b["kind"] == "winter" and b["counted"]]
+    summer = [b for b in bills if b["kind"] == "summer" and b["counted"]]
+    if len(winter) < 2:
+        raise Failure("too_few_bills", f"Only {len(winter)} winter bill(s) count; the method needs at least two, "
+                      "and a full winter or more is better.")
+    if fuel == "gas":
+        days = sum(b["days"] for b in summer)
+        base_use = sum(b["usage"] for b in summer) / days if days else 0.0
+    elif fuel == "oil" and occupants:
+        eff = dhw_efficiency or efficiency
+        base_use = (occupants * hl["hot_water_gallons_per_person_day"] * hl["water_lb_per_gallon"]
+                    * (hl["water_out_f"] - hl["water_in_f"]) / btu / (eff * (1 - hl["standby_loss"])))
+    else:
+        base_use = 0.0
+    for b in winter:
+        b["partial_ua"] = b["days"] * (b["usage"] / b["days"] - base_use) * btu * efficiency / 24
+
+    def fit(bp: float):
+        hdds = [b["hdd"] if use_hdd else sum(max(0.0, bp - t) for t in b["temps"]) for b in winter]
+        if any(h <= 0 for h in hdds):
+            return None
+        uas = [b["partial_ua"] / h for b, h in zip(winter, hdds)]
+        mean = statistics.mean(uas)
+        return mean, statistics.pstdev(uas) / mean, uas, hdds
+
+    bp = hdd_base if use_hdd else hl["initial_balance_point_f"]
+    best = fit(bp)
+    if best is None:
+        raise Failure("no_heating_degree_days", "A counted winter bill has no heating degree days at the starting "
+                      "balance point; check the dates and temperatures.")
+    if not use_hdd:  # HEAT's search: step 0.5 F up while the spread of UAs falls, else down.
+        step, directions = hl["balance_point_step_f"], [1, -1]
+        while directions:
+            trial_bp = bp + directions[0] * step
+            if trial_bp > setpoint:
+                break
+            trial = fit(trial_bp)
+            if trial is None or trial[1] >= best[1]:
+                directions.pop(0)
+            else:
+                bp, best = trial_bp, trial
+                if len(directions) == 2:
+                    directions.pop(-1)
+    ua, spread, uas, hdds = best
+    for b, u, h in zip(winter, uas, hdds):
+        b["ua"], b["hdd_used"] = u, h
+    hours = setback_hours or 0
+    indoor = ((24 - hours) * setpoint + hours * (setback if setback is not None else setpoint)) / 24
+    point = hl["design_set_point_f"]
+    return {"ua": ua, "spread": spread, "balance_point": bp, "indoor": indoor, "base_use": base_use,
+            "max_load": (point - design) * ua, "avg_load": (point - (indoor - bp) - design) * ua,
+            "winter": len(winter), "summer": len(summer), "bills": bills, "fitted": not use_hdd}
+
+
+def cmd_heatload(args):
+    if args.fuel == "electric":
+        raise Usage("The method reads gas, oil or propane bills. For an all-electric home, ask for a Manual J.")
+    scale = constants()["fuels"]["gas_ccf"]["btu"] / constants()["fuels"]["gas"]["btu"] if args.unit == "ccf" else 1.0
+    if args.unit == "ccf" and args.fuel != "gas":
+        raise Usage("--unit ccf applies to natural gas only.")
+    efficiency = args.efficiency / 100 if args.efficiency > 1.5 else args.efficiency
+    if not 0.3 <= efficiency <= 1.0:
+        raise Usage("--efficiency is the heating system's efficiency (AFUE), such as 0.8 or 95.")
+    if args.design_temp is not None:
+        design, where = args.design_temp, "given"
+    elif args.state and args.county:
+        name, design, _ = design_temp(state_code(args.state), args.county)
+        where = f"{name}, {args.state.upper()} (ENERGY STAR county table)"
+    else:
+        raise Usage("Give --design-temp, or --state and --county to look it up.")
+    bills = load_bills(args.bills, scale)
+    temps, weather = None, "hdd column in the bills"
+    if args.temps:
+        temps, weather = load_temps(args.temps), f"daily temperatures from {Path(args.temps).name}"
+    elif args.weather:
+        if args.lat is None or args.lon is None:
+            raise Usage("--weather needs --lat and --lon.")
+        temps = fetch_temps(args.lat, args.lon, bills[0]["start"], bills[-1]["end"])
+        weather = "Open-Meteo historical weather (ERA5 reanalysis), open-meteo.com, CC BY 4.0"
+    result = heat_load(bills, temps, args.fuel, efficiency, args.setpoint, args.setback, args.setback_hours,
+                       design, args.occupants, args.dhw_efficiency, args.hdd_base)
+    unit = "therms" if args.fuel == "gas" else "gallons"
+    rows = [{"start": b["start"].isoformat(), "end": b["end"].isoformat(), "days": b["days"],
+             "usage": round(b["usage"], 2), "season": b["kind"], "counted": b["counted"],
+             "ua": round(b["ua"], 1) if "ua" in b else None} for b in result["bills"]]
+    out = {
+        "summary": (f"maximum heat load {result['max_load']:,.0f} Btu/h at {design:g} F; heat loss rate "
+                    f"{result['ua']:,.0f} Btu/h per F"),
+        "max_heat_load_btuh": round(result["max_load"]),
+        "average_heat_load_btuh": round(result["avg_load"]),
+        "heat_loss_rate_btuh_per_f": round(result["ua"], 1),
+        "balance_point_f": result["balance_point"],
+        "balance_point": "fitted from daily temperatures" if result["fitted"] else
+                         f"fixed at the degree-day base ({args.hdd_base:g} F), not fitted",
+        "average_indoor_f": round(result["indoor"], 1),
+        "design_temp_f": design, "design_temp_from": where,
+        "spread_of_winter_bills": round(result["spread"], 4),
+        "non_heating_use_per_day": f"{result['base_use']:.3f} {unit}",
+        "winter_bills_counted": result["winter"], "weather": weather,
+        "bills": rows,
+        "method": ("Heat loss rate from winter fuel use and heating degree days, after taking out non-heating use, "
+                   "with the balance point chosen to make the winter bills most consistent (Code for Boston's HEAT "
+                   "method). Maximum load = (70 F - design temperature) x heat loss rate. An estimate from bills; "
+                   "a contractor's Manual J load calculation is the professional basis for sizing."),
+    }
+    if result["spread"] > 0.15:
+        out["caution"] = ("The winter bills disagree a lot (spread above 0.15). Check for estimated reads, a change "
+                          "to the home or its use, or a wrong efficiency, and treat the result as rough.")
+    if args.save:
+        with store() as db:
+            for key, value in (("max_load", result["max_load"]), ("ua", result["ua"]), ("design_temp", design)):
+                db.execute("INSERT OR REPLACE INTO profile VALUES (?, ?, ?)", (key, json.dumps(value), now()))
+        out["saved"] = "Saved as the home's heat load for energy heatpump and energy quote compare."
+    emit(args, out, [f"energy heatpump --load {round(result['max_load'])} --design-temp {design:g} --capacity 5:<btuh>,17:<btuh>,47:<btuh>",
+                     "energy pumps --model <outdoor unit model>"])
+
+
+# ── Heat pump capacity check ─────────────────────────────────────────────
+
+def parse_capacity(text: str) -> list[tuple[float, float]]:
+    points = []
+    for part in [p for p in re.split(r"[,\s]+", text or "") if p]:
+        temp, sep, cap = part.partition(":")
+        if not sep:
+            raise Usage(f"--capacity takes temp:btuh pairs such as 5:24000,17:30000,47:36000, not {part!r}.")
+        points.append((number(temp, "capacity temperature"), number(cap, "capacity")))
+    if not points:
+        raise Usage("Give --capacity, or --ahri to read the ratings from ENERGY STAR.")
+    return sorted(points)
+
+
+def capacity_at(points: list[tuple[float, float]], temp: float) -> tuple[float, str]:
+    if temp <= points[0][0]:
+        note = "" if temp == points[0][0] else f"below the coldest rated point ({points[0][0]:g} F); not extrapolated"
+        return points[0][1], note
+    if temp >= points[-1][0]:
+        return points[-1][1], ""
+    for (t1, c1), (t2, c2) in zip(points, points[1:]):
+        if t1 <= temp <= t2:
+            return c1 + (c2 - c1) * (temp - t1) / (t2 - t1), "interpolated"
+    return points[-1][1], ""
+
+
+def energy_star_model(ahri: str) -> dict:
+    query = urllib.parse.urlencode({"ahri_reference_number": ahri})
+    rows = get_json(f"{ENERGY_STAR}?{query}")
+    if not rows:
+        raise Failure("not_found", f"ENERGY STAR lists no certified heat pump with AHRI reference {ahri}.")
+    return rows[0]
+
+
+def cmd_heatpump(args):
+    c = constants()
+    design = args.design_temp
+    load = args.load
+    saved = {}
+    if load is None and args.ua is None:
+        with store() as db:
+            saved = {r["key"]: json.loads(r["value"]) for r in db.execute("SELECT key, value FROM profile")}
+        if "max_load" not in saved:
+            raise Usage("Give --load (Btu/h at the design temperature) or --ua, or run energy heatload --save first.")
+        if design is None or design == saved["design_temp"]:
+            load, design = saved["max_load"], saved["design_temp"]
+        else:  # the saved heat loss rate at another design temperature
+            load = saved["ua"] * (constants()["heat_load"]["design_set_point_f"] - design)
+    if design is None:
+        raise Usage("Give --design-temp.")
+    point = c["heat_load"]["design_set_point_f"]
+    if args.ua is not None:
+        load = args.ua * (point - design)
+    if load <= 0 or design >= point:
+        raise Usage("The load must be positive and the design temperature below 70 F.")
+    ua = load / (point - design)
+    model = {}
+    if args.ahri:
+        model = energy_star_model(args.ahri)
+        pts = []
+        for t, k in ((5, "heating_capacity_at_5_f_btu_h"), (17, "heating_capacity_at_17_f_btu_h"),
+                     (47, "heating_capacity_at_47_f_btu_h")):
+            if model.get(k):
+                pts.append((float(t), float(model[k])))
+        points = sorted(pts)
+        args.cop5 = args.cop5 or (float(model["cop_at_5_f"]) if model.get("cop_at_5_f") else None)
+        args.hspf2 = args.hspf2 or (float(model["hspf2_btu_wh"]) if model.get("hspf2_btu_wh") else None)
+        args.seer2 = args.seer2 or (float(model["seer2_btu_wh"]) if model.get("seer2_btu_wh") else None)
+    else:
+        points = parse_capacity(args.capacity)
+    if not points:
+        raise Failure("no_ratings", "No heating capacities to compare.")
+    cap, how = capacity_at(points, design)
+    coverage = cap / load * 100
+    crossover = None
+    t = point
+    while t >= points[0][0] - 1e-9:
+        if capacity_at(points, t)[0] < ua * (point - t):
+            crossover = t
+            break
+        t -= 0.5
+    out = {
+        "summary": (f"capacity at {design:g} F is {cap:,.0f} Btu/h, {coverage:.0f}% of the {load:,.0f} Btu/h load"),
+        "load_btuh": round(load), "design_temp_f": design, "capacity_at_design_btuh": round(cap),
+        "coverage_percent": round(coverage, 1),
+        "capacity_note": how or "rated point",
+        "meets_load_down_to_f": (f"{crossover + 0.5:g}" if crossover is not None and crossover < point else
+                                 f"below {points[0][0]:g} (coldest rated point)" if crossover is None else "never"),
+    }
+    if any(c1 > c2 for (_, c1), (_, c2) in zip(points, points[1:])):
+        out["mixed_ratings"] = ("Capacity rises as it gets colder in these figures, so they mix maximum and rated "
+                                "capacity (ENERGY STAR lists maximum at 5 F, rated at 17 F and 47 F). The crossover "
+                                "temperature is then too pessimistic; ask for maximum capacity at 17 F.")
+    if 47 in dict(points):
+        mild = ua * (point - 47)
+        out["capacity_vs_load_at_47f"] = round(dict(points)[47] / mild, 2) if mild > 0 else None
+    checks = []
+    cc = c["cold_climate"]
+    if args.cop5 is not None:
+        checks.append({"criterion": "COP at 5 F, at maximum capacity", "value": args.cop5,
+                       "needs": f">= {cc['cop_at_5f_min']}", "passes": args.cop5 >= cc["cop_at_5f_min"]})
+    p = dict(points)
+    if 5 in p and 47 in p:
+        ratio = p[5] / p[47]
+        checks.append({"criterion": "capacity at 5 F over rated capacity at 47 F", "value": round(ratio, 2),
+                       "needs": f">= {cc['capacity_5f_to_47f_min']}", "passes": ratio >= cc["capacity_5f_to_47f_min"]})
+    if args.hspf2 is not None:
+        if args.ducted is None:
+            low, high = cc["hspf2_min_ducted"], cc["hspf2_min_ductless"]
+            verdict = True if args.hspf2 >= high else False if args.hspf2 < low else "ducted only"
+            checks.append({"criterion": "HSPF2", "value": args.hspf2,
+                           "needs": f">= {low} ducted, >= {high} ductless", "passes": verdict})
+        else:
+            need = cc["hspf2_min_ducted"] if args.ducted else cc["hspf2_min_ductless"]
+            checks.append({"criterion": f"HSPF2 ({'ducted' if args.ducted else 'ductless'})", "value": args.hspf2,
+                           "needs": f">= {need}", "passes": args.hspf2 >= need})
+    if args.seer2 is not None:
+        checks.append({"criterion": "SEER2", "value": args.seer2, "needs": f">= {cc['seer2_min']}",
+                       "passes": args.seer2 >= cc["seer2_min"]})
+    if checks:
+        out["cold_climate_checks"] = checks
+        out["cold_climate_source"] = f"{cc['source']['cite']} {cc['source']['url']}"
+    if model:
+        out["model"] = {k: model.get(k, "") for k in ("outdoor_unit_brand_name", "model_number", "indoor_unit_model_number",
+                                                      "product_type", "ahri_reference_number", "cold_climate")}
+    out["read_this"] = ("ENERGY STAR's 5 F figure is maximum capacity; its 17 F and 47 F figures are rated capacity, "
+                        "which can be lower than maximum. Ask the contractor for the manufacturer's maximum capacity "
+                        "at the design temperature (NEEP's cold climate list has it) and for a Manual J. Coverage "
+                        "under 100% means backup heat or a larger system on the coldest days; a large capacity at "
+                        "47 F relative to the load there means more on-off cycling in mild weather, so ask about the "
+                        "unit's minimum capacity.")
+    emit(args, out, ["energy quote add --contractor <name> --price <n> --capacity-design <btuh>",
+                     "energy switch --from gas --usage <therms> --from-efficiency 0.9 --to electric --to-efficiency <cop>"])
+
+
+def cmd_pumps(args):
+    if not (args.model or args.brand):
+        raise Usage("Give --model or --brand.")
+    where = []
+    if args.model:
+        where.append(f"upper(model_number) like '%{re.sub(r'[^A-Za-z0-9-]', '', args.model).upper()}%'")
+    if args.brand:
+        where.append(f"upper(outdoor_unit_brand_name) like '%{re.sub(r'[^A-Za-z0-9 -]', '', args.brand).upper()}%'")
+    if args.cold_climate:
+        where.append("cold_climate = 'Yes'")
+    query = urllib.parse.urlencode({"$where": " AND ".join(where), "$limit": str(args.limit)})
+    rows = get_json(f"{ENERGY_STAR}?{query}")
+    out_rows = [{"brand": r.get("outdoor_unit_brand_name", ""), "outdoor": r.get("model_number", ""),
+                 "indoor": r.get("indoor_unit_model_number", ""), "type": r.get("product_type", ""),
+                 "cold_climate": r.get("cold_climate", ""), "hspf2": r.get("hspf2_btu_wh", ""),
+                 "seer2": r.get("seer2_btu_wh", ""), "cap_47f": r.get("heating_capacity_at_47_f_btu_h", ""),
+                 "cap_17f": r.get("heating_capacity_at_17_f_btu_h", ""), "cap_5f": r.get("heating_capacity_at_5_f_btu_h", ""),
+                 "cop_5f": r.get("cop_at_5_f", ""), "ahri": r.get("ahri_reference_number", "")} for r in rows]
+    out = {"summary": f"{count(len(out_rows), 'certified system')} from ENERGY STAR", "systems": out_rows}
+    if not out_rows:
+        out["empty"] = "No ENERGY STAR certified heat pump matches. Check the model number on the quote."
+    out["source"] = "ENERGY STAR certified air-source heat pumps, data.energystar.gov (US EPA)"
+    emit(args, out, ["energy heatpump --ahri <ref> --load <btuh> --design-temp <F>"])
+
+
+# ── Bills, prices and payback ────────────────────────────────────────────
+
+def electricity_price(code: str | None) -> tuple[float, str]:
+    prices = load_json("prices.json")
+    if not code:
+        raise Usage("Give the owner's electricity price (--to-price, in $/kWh) or --state for an average.")
+    entry = prices["states"].get(state_code(code))
+    return entry["latest"] / 100, (f"EIA average residential price for {code.upper()}, {prices['period']} "
+                                   f"({entry['latest']} cents/kWh); the owner's bill is better")
+
+
+def cmd_prices(args):
+    prices = load_json("prices.json")
+    if args.state:
+        code = state_code(args.state)
+        rows = [{"state": code, **prices["states"][code]}]
+    else:
+        rows = [{"state": k, **v} for k, v in prices["states"].items()]
+    emit(args, {"summary": f"residential electricity, cents per kWh, {prices['period']}", "prices": rows,
+                "us": prices["us"], "source": f"{prices['source']['cite']} {prices['source']['url']}",
+                "note": "Averages hide time-of-use and tiered rates; use the rate on the owner's bill when there is one."},
+         [f"energy switch --from gas --usage <therms> --from-efficiency 0.9 --from-price <n> --to electric "
+          f"--to-efficiency 3 --state {rows[0]['state'] if len(rows) == 1 else '<ST>'}"])
+
+
+def efficiency_value(fuel: str, value: float | None, hspf2: float | None, label: str) -> float:
+    if fuel == "electric":
+        if hspf2:
+            return hspf2 / 3.412
+        if value is None:
+            raise Usage(f"{label}: give a COP (1.0 for resistance heat) or --hspf2.")
+        return value
+    if value is None:
+        raise Usage(f"{label}: give the efficiency, such as 0.8 or 95 for 95% AFUE.")
+    return value / 100 if value > 1.5 else value
+
+
+def cmd_switch(args):
+    fuels = constants()["fuels"]
+    if args.from_fuel == args.to_fuel and args.from_fuel != "electric":
+        raise Usage("--from and --to are the same fuel; use energy payback with the expected savings instead.")
+    eff_from = efficiency_value(args.from_fuel, args.from_efficiency, args.from_hspf2, "--from-efficiency")
+    eff_to = efficiency_value(args.to_fuel, args.to_efficiency, args.to_hspf2, "--to-efficiency")
+    price_note = []
+    to_price = args.to_price
+    if to_price is None and args.to_fuel == "electric":
+        to_price, why = electricity_price(args.state)
+        price_note.append(f"new: {why}")
+    from_price = args.from_price
+    if from_price is None and args.from_fuel == "electric":
+        from_price, why = electricity_price(args.state)
+        price_note.append(f"old: {why}")
+    if from_price is None or to_price is None:
+        raise Usage("Give --from-price and --to-price in dollars per unit (therm, gallon or kWh) from the bills.")
+    heat = args.usage * fuels[args.from_fuel]["btu"] * eff_from
+    new_units = heat / (fuels[args.to_fuel]["btu"] * eff_to)
+    old_cost, new_cost = args.usage * from_price, new_units * to_price
+    plural = lambda fuel: fuels[fuel]["unit"] + ("s" if fuels[fuel]["unit"] in ("therm", "gallon") else "")
+    out = {
+        "summary": f"about {money(abs(old_cost - new_cost))} a year {'saved' if old_cost >= new_cost else 'more'}",
+        "heat_delivered_mmbtu": round(heat / 1e6, 2),
+        "old": {"fuel": args.from_fuel, "units": f"{args.usage:,.0f} {plural(args.from_fuel)}",
+                "efficiency": round(eff_from, 3), "price": from_price, "cost": round(old_cost, 2)},
+        "new": {"fuel": args.to_fuel, "units": f"{new_units:,.0f} {plural(args.to_fuel)}",
+                "efficiency": round(eff_to, 3), "price": to_price, "cost": round(new_cost, 2)},
+        "annual_savings": round(old_cost - new_cost, 2),
+        "assumes": ("The same heat delivered before and after; a seasonal efficiency (a COP from HSPF2 is HSPF2 / "
+                    "3.412); flat prices. Fixed monthly charges are left out: dropping gas service entirely also "
+                    "saves its customer charge."),
+        "source": f"{fuels['source']['cite']} {fuels['source']['url']}",
+    }
+    if price_note:
+        out["prices_from"] = "; ".join(price_note)
+    emit(args, out, [f"energy payback --cost <n> --incentives <n> --savings {round(old_cost - new_cost)}"])
+
+
+def payback(net: float, savings: float, years: int | None, rate: float) -> dict:
+    out = {"net_cost": round(net, 2), "annual_savings": round(savings, 2)}
+    if savings <= 0:
+        out["simple_payback_years"] = None
+        out["payback"] = "never: the upgrade does not save money at these numbers"
+    else:
+        out["simple_payback_years"] = round(net / savings, 1) if net > 0 else 0
+        out["payback"] = f"{out['simple_payback_years']} years" if net > 0 else "immediate: incentives cover the cost"
+    if years:
+        out["life_years"] = years
+        out["lifetime_net"] = round(savings * years - net, 2)
+        if rate:
+            pv = sum(savings / (1 + rate) ** t for t in range(1, years + 1))
+            out["discount_rate"] = rate
+            out["net_present_value"] = round(pv - net, 2)
+    return out
+
+
+def cmd_payback(args):
+    if args.cost < 0 or args.incentives < 0:
+        raise Usage("Cost and incentives must not be negative.")
+    rate = args.rate / 100 if args.rate and args.rate > 1 else (args.rate or 0)
+    result = payback(args.cost - args.incentives, args.savings, args.years, rate)
+    out = {"summary": f"net cost {money(result['net_cost'])}, payback {result['payback']}", **result,
+           "assumes": "Flat prices and steady savings; no maintenance, financing or replacement costs unless included."}
+    emit(args, out, ["energy switch ... to estimate the savings from fuel use"])
+
+
+# ── Solar ────────────────────────────────────────────────────────────────
+
+def cmd_solar(args):
+    if not (-90 <= args.lat <= 90 and -180 <= args.lon <= 180) or args.kw <= 0:
+        raise Usage("Give a real --lat, --lon and a positive --kw.")
+    if args.source == "pvwatts":
+        query = urllib.parse.urlencode({"system_capacity": args.kw, "module_type": 0, "losses": args.losses,
+                                        "array_type": 1, "tilt": args.tilt, "azimuth": args.azimuth,
+                                        "lat": args.lat, "lon": args.lon})
+        try:
+            data = get_json(f"{PVWATTS}?{query}")
+        except Failure as error:
+            if error.code in ("blocked", "upstream"):
+                raise Failure("needs_key", "PVWatts needs an NLR developer key, which the Gate adds as an X-Api-Key "
+                              "header for developer.nlr.gov. Use --source pvgis (no key) meanwhile.") from None
+            raise
+        if data.get("errors"):
+            raise Failure("upstream", f"PVWatts: {'; '.join(map(str, data['errors']))}")
+        o = data.get("outputs", {})
+        annual, monthly = o.get("ac_annual"), o.get("ac_monthly", [])
+        source = "PVWatts v8, National Laboratory of the Rockies (developer.nlr.gov), typical-year weather"
+    else:
+        query = urllib.parse.urlencode({"lat": args.lat, "lon": args.lon, "peakpower": args.kw, "loss": args.losses,
+                                        "angle": args.tilt, "aspect": args.azimuth - 180,
+                                        "mountingplace": "building" if args.mounting == "roof" else "free",
+                                        "outputformat": "json"})
+        data = get_json(f"{PVGIS}?{query}")
+        o = data.get("outputs", {})
+        annual = (o.get("totals", {}).get("fixed") or {}).get("E_y")
+        monthly = [m.get("E_m") for m in o.get("monthly", {}).get("fixed", [])]
+        source = "PVGIS 5.3, European Commission Joint Research Centre (re.jrc.ec.europa.eu)"
+    if not annual:
+        raise Failure("upstream", "The solar service returned no annual estimate.")
+    out = {"summary": f"about {annual:,.0f} kWh a year from {args.kw:g} kW", "annual_kwh": round(annual),
+           "monthly_kwh": [round(m) for m in monthly if m is not None],
+           "inputs": {"kw": args.kw, "tilt": args.tilt, "azimuth": args.azimuth, "losses_percent": args.losses},
+           "source": source}
+    price = args.price
+    if price is None and args.state:
+        price, why = electricity_price(args.state)
+        out["price_from"] = why
+    if price is not None:
+        value = annual * price
+        out["value_per_year"] = round(value, 2)
+        out["value_note"] = ("Values every kWh at the retail price. Exported power is often credited at less; ask the "
+                             "utility how net metering or export credit works for new systems.")
+        if args.cost is not None:
+            out.update({"payback": payback(args.cost - (args.incentives or 0), value, args.years, 0)})
+    emit(args, out, ["energy incentives --state <ST> --items solar", "energy federal"])
+
+
+# ── Quotes ───────────────────────────────────────────────────────────────
+
+YES = ("yes", "no", "unknown")
+
+
+def cmd_quote_add(args):
+    if args.price <= 0:
+        raise Usage("--price must be positive.")
+    with store() as db:
+        cur = db.execute(
+            "INSERT INTO quotes (contractor, upgrade, price, incentives, equipment, ahri, capacity_design, manual_j, "
+            "permit, warranty_parts, warranty_labor, backup, rebate_paperwork, notes, added) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (args.contractor, args.upgrade, args.price, args.incentives, args.equipment, args.ahri, args.capacity_design,
+             args.manual_j, args.permit, args.warranty_parts, args.warranty_labor, args.backup, args.rebate_paperwork,
+             args.notes, now()))
+        qid = cur.lastrowid
+    emit(args, {"added": qid, "contractor": args.contractor, "price": args.price},
+         ["energy quote compare", f"energy quote add --contractor <next> --price <n>"])
+
+
+def quote_questions(q) -> list[str]:
+    asks = []
+    if q["manual_j"] != "yes":
+        asks.append("Send the Manual J load calculation for this home (room by room), not a rule of thumb.")
+    if not q["ahri"]:
+        asks.append("What is the AHRI reference number of the matched indoor and outdoor units?")
+    if not q["capacity_design"]:
+        asks.append("What is the system's maximum heating capacity at our design temperature?")
+    if q["permit"] != "yes":
+        asks.append("Who pulls the permit and books the inspection, and is it in the price?")
+    if q["warranty_parts"] is None or q["warranty_labor"] is None:
+        asks.append("How many years of parts and of labor warranty, and is registration needed?")
+    if not q["backup"]:
+        asks.append("What heats the home below the heat pump's capacity, and how is the switch-over controlled?")
+    if q["rebate_paperwork"] != "yes":
+        asks.append("Which rebates does this price assume, and who files them by when?")
+    return asks
+
+
+def cmd_quote_list(args):
+    with store() as db:
+        rows = [dict(r) for r in db.execute("SELECT id, contractor, upgrade, price, incentives, equipment, ahri, "
+                                            "capacity_design, manual_j, permit FROM quotes ORDER BY id")]
+    out = {"summary": count(len(rows), "quote"), "quotes": rows}
+    if not rows:
+        out["empty"] = "No quotes yet. Add each written quote the owner receives."
+    emit(args, out, ["energy quote add --contractor <name> --price <n>", "energy quote compare"])
+
+
+def cmd_quote_compare(args):
+    with store() as db:
+        quotes = [dict(r) for r in db.execute("SELECT * FROM quotes ORDER BY id")]
+        saved = {r["key"]: json.loads(r["value"]) for r in db.execute("SELECT key, value FROM profile")}
+    if not quotes:
+        raise Failure("no_quotes", "No quotes to compare. Add them with energy quote add.")
+    load = args.load or saved.get("max_load")
+    rows, questions = [], []
+    for q in quotes:
+        net = q["price"] - (q["incentives"] or 0)
+        cap = q["capacity_design"]
+        row = {"id": q["id"], "contractor": q["contractor"], "price": q["price"], "net": round(net, 2),
+               "equipment": q["equipment"] or "", "ahri": q["ahri"] or "",
+               "net_per_10k_btuh": round(net / cap * 10000, 2) if cap else None,
+               "coverage_percent": round(cap / load * 100, 1) if cap and load else None}
+        asks = quote_questions(q)
+        row["open_questions"] = len(asks)
+        rows.append(row)
+        questions += [{"quote": q["id"], "ask": a} for a in asks]
+    rows.sort(key=lambda r: r["net"])
+    out = {"summary": f"{count(len(rows), 'quote')} compared" + (f" against a {load:,.0f} Btu/h load" if load else ""),
+           "quotes": rows, "questions": questions or [],
+           "read_this": ("The lowest price is not the best quote by itself. Compare at the same capacity at the design "
+                         "temperature, with a Manual J, matched equipment, permits and warranty covered. The owner "
+                         "decides and signs.")}
+    if not questions:
+        out["questions_empty"] = "Every quote answers the checklist."
+    emit(args, out, ["energy lint <draft to contractor> --sources <quote file>"])
+
+
+# ── Rebate deadlines ─────────────────────────────────────────────────────
+
+def cmd_rebate_add(args):
+    if args.due:
+        due = parse_date(args.due, "--due").isoformat()
+        installed = parse_date(args.installed, "--installed").isoformat() if args.installed else None
+    elif args.installed and args.within:
+        clock = deadline(parse_date(args.installed, "--installed"), args.within,
+                         "business_days" if args.business else "days")
+        due, installed = clock["due"], clock["start"]
+    else:
+        raise Usage("Give --due, or --installed with --within <days> from the program's written terms.")
+    with store() as db:
+        cur = db.execute("INSERT INTO rebates (program, installed, due, url, notes, added) VALUES (?, ?, ?, ?, ?, ?)",
+                         (args.program, installed, due, args.url, args.notes, now()))
+        rid = cur.lastrowid
+    emit(args, {"added": rid, "program": args.program, "due": due,
+                "note": "The owner submits the application. Check the program's terms for the exact clock and proof needed."},
+         ["energy rebate list", f"energy rebate done {rid} --on <date>"])
+
+
+def cmd_rebate_list(args):
+    day = today(args)
+    with store() as db:
+        rows = [dict(r) for r in db.execute("SELECT id, program, installed, due, status, submitted, url FROM rebates "
+                                            "ORDER BY status = 'submitted', due")]
+    for r in rows:
+        left = (parse_date(r["due"]) - day).days
+        r["days_left"] = left if r["status"] == "open" else None
+        r["flag"] = ("overdue" if left < 0 else "due within 14 days" if left <= 14 else "") if r["status"] == "open" else ""
+    out = {"summary": f"{count(sum(r['status'] == 'open' for r in rows), 'open rebate application')}", "rebates": rows}
+    if not rows:
+        out["empty"] = "No rebate applications tracked."
+    emit(args, out, ["energy rebate add --program <name> --installed <date> --within <days>"])
+
+
+def cmd_rebate_done(args):
+    on = parse_date(args.on, "--on").isoformat() if args.on else today(args).isoformat()
+    with store() as db:
+        cur = db.execute("UPDATE rebates SET status = 'submitted', submitted = ? WHERE id = ?", (on, args.id))
+        if not cur.rowcount:
+            raise Failure("not_found", f"No rebate {args.id}.")
+    emit(args, {"rebate": args.id, "status": "submitted", "on": on}, ["energy rebate list"])
+
+
+# ── Cancelling a contract signed at home ─────────────────────────────────
+
+def cooling_off_deadline(signed: date, days: int) -> date:
+    """The last day to cancel under 16 CFR 429: business days are every day
+    except Sundays and federal holidays, so Saturdays count."""
+    day, left = signed, days
+    while left:
+        day += timedelta(days=1)
+        if day.weekday() != 6 and day not in us_federal_holidays(day.year):
+            left -= 1
+    return day
+
+
+def cmd_cancel(args):
+    rules = Rules(load_json("consumer.json"), "consumer")
+    signed = parse_date(args.signed, "--signed")
+    rule = rules.get("ftc-cooling-off", signed)
+    last = cooling_off_deadline(signed, rule["cancel_business_days"])
+    day = today(args)
+    left = (last - day).days
+    out = {"summary": f"cancel before midnight on {last.strftime('%A')} {last.isoformat()} if the FTC rule applies",
+           "signed": signed.isoformat(), "cancel_by": last.isoformat(), "weekday": last.strftime("%A"),
+           "days_left": left if left >= 0 else None,
+           "status": "open" if left >= 0 else "passed under the federal rule; check state law and the contract",
+           "applies_when": rule["applies"], "rule": rule["rule"],
+           "source": f"{rule['source']['cite']} {rule['source']['url']}",
+           "next": ("To cancel, the owner signs and dates the Notice of Cancellation, or writes a letter or "
+                    "email, and sends it to the seller's address in the contract before the deadline, keeping proof "
+                    "of sending. State law may give longer. The owner decides and sends.")}
+    emit(args, out, ["energy lint <cancellation letter>", "energy quote list"])
+
+
+# ── Draft check ──────────────────────────────────────────────────────────
+
+def cmd_lint(args):
+    draft = read_document(args.draft)
+    errors, warnings = lint(draft, max_words=args.max_words)
+    out = {"errors": errors, "warnings": warnings}
+    if args.sources:
+        sources = "\n".join(read_document(s) for s in args.sources)
+        numbers, names = unbacked(draft, sources)
+        # The core keeps a sentence's closing period on a number ("$19,500."), so
+        # a number the sources do hold can be reported; check it again without.
+        flat = re.sub(r"[\s,]", "", sources.lower())
+        numbers = [n for n in numbers if re.sub(r"[\s,]", "", n.rstrip(".").lower()) not in flat]
+        out["unbacked_numbers"], out["unbacked_names"] = numbers, names
+    out["summary"] = ("ready for the owner to read" if not errors and not out.get("unbacked_numbers")
+                      else "fix before the owner sends")
+    emit(args, out, ["energy lint <draft> --sources <quote or bill>"])
+    return 1 if errors else 0
+
+
+# ── Parser ───────────────────────────────────────────────────────────────
+
+def build():
+    top, common, sub = parser(PROG, "Home energy upgrades: incentives, heat-pump sizing, bills, payback, solar, quotes.")
+
+    p = sub.add_parser("incentives", parents=[common], help="incentives for a household in a state")
+    p.add_argument("--state")
+    p.add_argument("--owner", choices=("homeowner", "renter"))
+    p.add_argument("--items", help="item codes or groups, comma-separated (energy items)")
+    p.add_argument("--income", type=float, help="household gross income, dollars a year")
+    p.add_argument("--household", type=int, help="people in the tax household")
+    p.add_argument("--ami", type=float, help="area median income for four people (HUD income limits)")
+    p.add_argument("--ami-percent", type=float, help="household income as a percent of area median income")
+    p.add_argument("--filing", choices=FILINGS)
+    p.add_argument("--utility", help="electric utility id (energy utilities)")
+    p.add_argument("--gas-utility", help="gas utility id, or none")
+    p.add_argument("--county")
+    p.add_argument("--local", action="append", help="city, county or program area id that covers the home")
+    p.add_argument("--cost", type=float, help="project cost, to estimate percent-of-cost incentives")
+    p.add_argument("--size", type=float, help="size in the incentive's unit (tons, kW, sq ft)")
+    p.add_argument("--on", help="date to check (default today)")
+    p.add_argument("--all", action="store_true", help="also list ended, upcoming and ruled-out incentives")
+    p.add_argument("--limit", type=int, default=40)
+    p.add_argument("--live", action="store_true", help="ask Rewiring America's API instead (needs a key in the Gate)")
+    p.add_argument("--zip")
+    p.set_defaults(run=cmd_incentives)
+
+    p = sub.add_parser("utilities", parents=[common], help="utilities and local authorities in a state")
+    p.add_argument("--state", required=True)
+    p.add_argument("--find")
+    p.add_argument("--type", choices=("utility", "gas_utility", "city", "county", "state", "other"))
+    p.set_defaults(run=cmd_utilities)
+
+    p = sub.add_parser("items", parents=[common], help="item codes and groups")
+    p.set_defaults(run=cmd_items)
+
+    p = sub.add_parser("federal", parents=[common], help="federal credits, HOMES and HEEHR rules, state program status")
+    p.add_argument("--state")
+    p.add_argument("--on")
+    p.set_defaults(run=cmd_federal)
+
+    p = sub.add_parser("design-temp", parents=[common], help="a county's heating and cooling design temperatures")
+    p.add_argument("--state", required=True)
+    p.add_argument("--county", required=True)
+    p.set_defaults(run=cmd_design_temp)
+
+    p = sub.add_parser("heatload", parents=[common], help="the home's heat loss and design load from fuel bills")
+    p.add_argument("--bills", required=True, help="CSV with start, end, usage (and optional hdd, include)")
+    p.add_argument("--fuel", required=True, choices=("gas", "oil", "propane", "electric"))
+    p.add_argument("--unit", choices=("therms", "ccf"), default="therms", help="gas bill unit")
+    p.add_argument("--efficiency", type=float, required=True, help="heating system efficiency (AFUE), 0.8 or 80")
+    p.add_argument("--setpoint", type=float, required=True, help="usual thermostat setting, F")
+    p.add_argument("--setback", type=float, help="setback temperature, F")
+    p.add_argument("--setback-hours", type=float, help="hours a day at the setback")
+    p.add_argument("--temps", help="CSV of daily average temperatures (date, temp in F)")
+    p.add_argument("--weather", action="store_true", help="read daily temperatures from Open-Meteo")
+    p.add_argument("--lat", type=float)
+    p.add_argument("--lon", type=float)
+    p.add_argument("--hdd-base", type=float, default=65.0, help="base of an hdd column in the bills")
+    p.add_argument("--design-temp", type=float)
+    p.add_argument("--state")
+    p.add_argument("--county")
+    p.add_argument("--occupants", type=int, help="people at home, for an oil-heated home's hot water")
+    p.add_argument("--dhw-efficiency", type=float, help="oil water heating efficiency, if not the boiler's")
+    p.add_argument("--save", action="store_true", help="keep the result for heatpump and quote compare")
+    p.set_defaults(run=cmd_heatload)
+
+    p = sub.add_parser("heatpump", parents=[common], help="does a heat pump cover the load at the design temperature")
+    p.add_argument("--load", type=float, help="Btu/h at the design temperature")
+    p.add_argument("--ua", type=float, help="heat loss rate, Btu/h per F")
+    p.add_argument("--design-temp", type=float)
+    p.add_argument("--capacity", help="temp:btuh pairs, such as 5:24000,17:30000,47:36000")
+    p.add_argument("--ahri", help="AHRI reference number: read the ratings from ENERGY STAR")
+    p.add_argument("--cop5", type=float)
+    p.add_argument("--hspf2", type=float)
+    p.add_argument("--seer2", type=float)
+    duct = p.add_mutually_exclusive_group()
+    duct.add_argument("--ducted", dest="ducted", action="store_true", default=None)
+    duct.add_argument("--ductless", dest="ducted", action="store_false")
+    p.set_defaults(run=cmd_heatpump, ducted=None)
+
+    p = sub.add_parser("pumps", parents=[common], help="find ENERGY STAR certified heat pumps")
+    p.add_argument("--model")
+    p.add_argument("--brand")
+    p.add_argument("--cold-climate", action="store_true")
+    p.add_argument("--limit", type=int, default=10)
+    p.set_defaults(run=cmd_pumps)
+
+    p = sub.add_parser("prices", parents=[common], help="average residential electricity prices")
+    p.add_argument("--state")
+    p.set_defaults(run=cmd_prices)
+
+    p = sub.add_parser("switch", parents=[common], help="annual cost before and after a fuel or equipment switch")
+    fuels = ("gas", "oil", "propane", "electric")
+    p.add_argument("--from", dest="from_fuel", required=True, choices=fuels)
+    p.add_argument("--usage", type=float, required=True, help="annual use of the old fuel for this end use")
+    p.add_argument("--from-efficiency", type=float)
+    p.add_argument("--from-hspf2", type=float)
+    p.add_argument("--from-price", type=float, help="dollars per therm, gallon or kWh")
+    p.add_argument("--to", dest="to_fuel", required=True, choices=fuels)
+    p.add_argument("--to-efficiency", type=float, help="COP for electric, AFUE for fuel")
+    p.add_argument("--to-hspf2", type=float)
+    p.add_argument("--to-price", type=float)
+    p.add_argument("--state", help="use EIA's average electricity price for this state")
+    p.set_defaults(run=cmd_switch)
+
+    p = sub.add_parser("payback", parents=[common], help="simple payback of an upgrade")
+    p.add_argument("--cost", type=float, required=True)
+    p.add_argument("--incentives", type=float, default=0.0)
+    p.add_argument("--savings", type=float, required=True, help="dollars saved a year")
+    p.add_argument("--years", type=int, help="expected life")
+    p.add_argument("--rate", type=float, help="discount rate, such as 0.04 or 4")
+    p.set_defaults(run=cmd_payback)
+
+    p = sub.add_parser("solar", parents=[common], help="estimate a solar system's yearly output")
+    p.add_argument("--lat", type=float, required=True)
+    p.add_argument("--lon", type=float, required=True)
+    p.add_argument("--kw", type=float, required=True)
+    p.add_argument("--tilt", type=float, default=20.0)
+    p.add_argument("--azimuth", type=float, default=180.0, help="degrees from north; 180 is south")
+    p.add_argument("--losses", type=float, default=14.0, help="system losses, percent")
+    p.add_argument("--mounting", choices=("roof", "ground"), default="roof")
+    p.add_argument("--source", choices=("pvgis", "pvwatts"), default="pvgis")
+    p.add_argument("--price", type=float, help="dollars per kWh")
+    p.add_argument("--state")
+    p.add_argument("--cost", type=float)
+    p.add_argument("--incentives", type=float)
+    p.add_argument("--years", type=int)
+    p.set_defaults(run=cmd_solar)
+
+    q = sub.add_parser("quote", parents=[common], help="contractor quotes")
+    qs = q.add_subparsers(dest="quote_command", required=True, parser_class=type(top))
+    p = qs.add_parser("add", parents=[common])
+    p.add_argument("--contractor", required=True)
+    p.add_argument("--price", type=float, required=True)
+    p.add_argument("--upgrade")
+    p.add_argument("--incentives", type=float, default=0.0)
+    p.add_argument("--equipment")
+    p.add_argument("--ahri")
+    p.add_argument("--capacity-design", type=float, help="maximum heating capacity at the design temperature, Btu/h")
+    p.add_argument("--manual-j", choices=YES, default="unknown")
+    p.add_argument("--permit", choices=YES, default="unknown")
+    p.add_argument("--warranty-parts", type=float)
+    p.add_argument("--warranty-labor", type=float)
+    p.add_argument("--backup")
+    p.add_argument("--rebate-paperwork", choices=YES, default="unknown")
+    p.add_argument("--notes")
+    p.set_defaults(run=cmd_quote_add)
+    p = qs.add_parser("list", parents=[common])
+    p.set_defaults(run=cmd_quote_list)
+    p = qs.add_parser("compare", parents=[common])
+    p.add_argument("--load", type=float)
+    p.set_defaults(run=cmd_quote_compare)
+
+    r = sub.add_parser("rebate", parents=[common], help="rebate application deadlines")
+    rs = r.add_subparsers(dest="rebate_command", required=True, parser_class=type(top))
+    p = rs.add_parser("add", parents=[common])
+    p.add_argument("--program", required=True)
+    p.add_argument("--installed")
+    p.add_argument("--within", type=int, help="days allowed after installation, from the program's terms")
+    p.add_argument("--business", action="store_true")
+    p.add_argument("--due")
+    p.add_argument("--url")
+    p.add_argument("--notes")
+    p.set_defaults(run=cmd_rebate_add)
+    p = rs.add_parser("list", parents=[common])
+    p.set_defaults(run=cmd_rebate_list)
+    p = rs.add_parser("done", parents=[common])
+    p.add_argument("id", type=int)
+    p.add_argument("--on")
+    p.set_defaults(run=cmd_rebate_done)
+
+    p = sub.add_parser("cancel", parents=[common], help="the federal deadline to cancel a contract signed at home")
+    p.add_argument("--signed", required=True, help="date the contract was signed")
+    p.set_defaults(run=cmd_cancel)
+
+    p = sub.add_parser("lint", parents=[common], help="check a draft to a contractor or program before the owner sends it")
+    p.add_argument("draft")
+    p.add_argument("--sources", nargs="*")
+    p.add_argument("--max-words", type=int)
+    p.set_defaults(run=cmd_lint)
+    # The core's runner records the usage of top-level commands only; record
+    # the nested ones too, so an error after parsing shows the right usage.
+    for nested in (qs, rs):
+        for child in nested.choices.values():
+            child.set_defaults(usage=child.format_usage())
+    return top
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

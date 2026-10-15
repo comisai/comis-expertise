@@ -1,0 +1,90 @@
+{
+ "about": "Federal home energy tax credits and the federal rules behind the state Home Energy Rebates (HOMES and HEEHR). Each entry names its law and the dates it applies. The tax credits ended under Public Law 119-21 (July 4, 2025); claims for earlier years go to the owner's tax preparer.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2022-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "fed-25c",
+   "name": "Energy efficient home improvement credit (26 U.S.C. 25C)",
+   "kind": "tax_credit",
+   "items": ["ducted_heat_pump", "ductless_heat_pump", "air_to_water_heat_pump", "other_heat_pump", "heat_pump_water_heater", "electric_panel", "energy_audit", "air_sealing", "attic_or_roof_insulation", "wall_insulation", "floor_insulation", "basement_insulation", "crawlspace_insulation", "other_insulation", "other_weatherization", "window_replacement", "door_replacement", "central_air_conditioner"],
+   "in_force_from": "2023-01-01",
+   "in_force_until": "2025-12-31",
+   "end_rule": "Not allowed for any property placed in service after December 31, 2025.",
+   "amount": "30% of cost; at most $1,200 a year in all, except heat pumps, heat pump water heaters and biomass stoves and boilers, which share a separate $2,000 a year; at most $600 for each other item of energy property (such as an electric panel), $600 for all windows and skylights, $250 per exterior door and $500 for all doors, and $150 for a home energy audit. Principal residence only.",
+   "source": {"cite": "26 U.S.C. 25C(a), (b) and (i), as amended by Pub. L. 119-21, sec. 70505", "url": "https://www.law.cornell.edu/uscode/text/26/25C"},
+   "also": {"cite": "IRS FS-2025-05 (Aug. 21, 2025), question 1", "url": "https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb"}
+  },
+  {
+   "id": "fed-25d",
+   "name": "Residential clean energy credit (26 U.S.C. 25D)",
+   "kind": "tax_credit",
+   "items": ["rooftop_solar_installation", "battery_storage_installation", "geothermal_heating_installation", "solar_water_heater"],
+   "in_force_from": "2022-01-01",
+   "in_force_until": "2025-12-31",
+   "end_rule": "Not allowed for any expenditures made after December 31, 2025. An expenditure counts as made when installation is completed, so a system paid for in 2025 but finished in 2026 does not qualify.",
+   "amount": "30% of cost for solar electric, solar water heating, geothermal heat pumps, small wind and battery storage.",
+   "source": {"cite": "26 U.S.C. 25D(g)(3) and (h), as amended by Pub. L. 119-21, sec. 70506", "url": "https://www.law.cornell.edu/uscode/text/26/25D"},
+   "also": {"cite": "IRS FS-2025-05 (Aug. 21, 2025), questions 1 and 7", "url": "https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb"}
+  },
+  {
+   "id": "fed-30c",
+   "name": "Alternative fuel vehicle refueling property credit, including home EV chargers (26 U.S.C. 30C)",
+   "kind": "tax_credit",
+   "items": ["electric_vehicle_charger"],
+   "in_force_from": "2023-01-01",
+   "in_force_until": "2026-06-30",
+   "end_rule": "Not allowed for any property placed in service after June 30, 2026.",
+   "amount": "Not restated here; the credit has ended for new installations. A charger placed in service by June 30, 2026 is a question for the owner's tax preparer.",
+   "source": {"cite": "IRS FS-2025-05 (Aug. 21, 2025), question 1", "url": "https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb"}
+  },
+  {
+   "id": "fed-30d",
+   "name": "New clean vehicle credit (26 U.S.C. 30D)",
+   "kind": "tax_credit",
+   "items": ["new_electric_vehicle", "new_plugin_hybrid_vehicle"],
+   "in_force_from": "2023-01-01",
+   "in_force_until": "2025-09-30",
+   "end_rule": "Not allowed for any vehicle acquired after September 30, 2025 (acquired means a written binding contract and a payment).",
+   "amount": "Not restated here; the credit has ended.",
+   "source": {"cite": "IRS FS-2025-05 (Aug. 21, 2025), questions 1 and 2", "url": "https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb"}
+  },
+  {
+   "id": "fed-25e",
+   "name": "Previously-owned clean vehicles credit (26 U.S.C. 25E)",
+   "kind": "tax_credit",
+   "items": ["used_electric_vehicle", "used_plugin_hybrid_vehicle"],
+   "in_force_from": "2023-01-01",
+   "in_force_until": "2025-09-30",
+   "end_rule": "Not allowed for any vehicle acquired after September 30, 2025.",
+   "amount": "Not restated here; the credit has ended.",
+   "source": {"cite": "IRS FS-2025-05 (Aug. 21, 2025), question 1", "url": "https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb"}
+  },
+  {
+   "id": "fed-heehr",
+   "name": "High-efficiency electric home rebates (HEEHR, also called HEAR), run by state energy offices (42 U.S.C. 18795a)",
+   "kind": "state_rebate_program",
+   "items": ["heat_pump_water_heater", "ducted_heat_pump", "ductless_heat_pump", "air_to_water_heat_pump", "other_heat_pump", "electric_stove", "heat_pump_clothes_dryer", "electric_panel", "air_sealing", "attic_or_roof_insulation", "wall_insulation", "floor_insulation", "basement_insulation", "crawlspace_insulation", "other_insulation", "other_weatherization", "electric_wiring"],
+   "in_force_from": "2022-08-16",
+   "in_force_until": "2031-09-30",
+   "end_rule": "Funds remain available through September 30, 2031. Rebates exist only where the state program has launched and is open.",
+   "amount": "Caps per household: $8,000 heat pump for space heating or cooling; $1,750 heat pump water heater; $840 electric stove, cooktop, range or oven; $840 heat pump clothes dryer; $4,000 electric load service center (panel); $1,600 insulation, air sealing and ventilation; $2,500 electric wiring; $14,000 in all. Income below 80% of area median income: up to 100% of project cost. Income from 80% to 150% of area median income: up to 50%. Above 150%: not eligible.",
+   "income_tiers": [{"below_ami_percent": 80, "share_of_cost": 1.0}, {"up_to_ami_percent": 150, "share_of_cost": 0.5}],
+   "caps": {"heat_pump": 8000, "heat_pump_water_heater": 1750, "electric_stove": 840, "heat_pump_clothes_dryer": 840, "electric_panel": 4000, "insulation_air_sealing_ventilation": 1600, "electric_wiring": 2500, "total": 14000},
+   "source": {"cite": "42 U.S.C. 18795a(a), (c)(3) and (c)(4)", "url": "https://www.law.cornell.edu/uscode/text/42/18795a"},
+   "also": {"cite": "U.S. Department of Energy, Home Energy Rebates Program (checked 2026-10-15): 'Home Energy Rebates are now available in select states'", "url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program"}
+  },
+  {
+   "id": "fed-homes",
+   "name": "Home efficiency rebates (HOMES), whole-home savings rebates run by state energy offices (42 U.S.C. 18795)",
+   "kind": "state_rebate_program",
+   "items": ["efficiency_rebates", "air_sealing", "attic_or_roof_insulation", "wall_insulation", "floor_insulation", "basement_insulation", "crawlspace_insulation", "other_insulation", "other_weatherization", "duct_sealing", "ducted_heat_pump", "ductless_heat_pump", "heat_pump_water_heater"],
+   "in_force_from": "2022-08-16",
+   "in_force_until": "2031-09-30",
+   "end_rule": "Retrofits begun on or after August 16, 2022 and completed by September 30, 2031. Rebates exist only where the state program has launched and is open.",
+   "amount": "Single-family, modeled savings of 20% to under 35%: the lesser of $2,000 and 50% of project cost; 35% or more: the lesser of $4,000 and 50%. Low- or moderate-income households: the lesser of $4,000 and 80%, or $8,000 and 80%. Measured savings of at least 15% are paid per kWh saved. States may raise amounts for low- or moderate-income households with DOE approval.",
+   "source": {"cite": "42 U.S.C. 18795(c)(1) to (c)(3)", "url": "https://www.law.cornell.edu/uscode/text/42/18795"},
+   "also": {"cite": "U.S. Department of Energy, Home Energy Rebates Program (checked 2026-10-15)", "url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program"}
+  }
+ ]
+}

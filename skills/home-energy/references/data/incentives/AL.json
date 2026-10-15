@@ -1,0 +1,601 @@
+{
+ "about": "Rewiring America incentive data for Alabama, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "al-alabama-power": {
+   "name": "Alabama Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-alabama-power"
+    ]
+   }
+  },
+  "al-albertville-municipal-utilities-board": {
+   "name": "Albertville Municipal Utilities Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-albertville-municipal-utilities-board"
+    ]
+   }
+  },
+  "al-arab-electric-cooperative": {
+   "name": "Arab Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-arab-electric-cooperative"
+    ]
+   }
+  },
+  "al-baldwin-county-electric-member-corp": {
+   "name": "Baldwin County Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-baldwin-county-electric-member-corp"
+    ]
+   }
+  },
+  "al-black-warrior-electric-member-corp": {
+   "name": "Black Warrior Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-black-warrior-electric-member-corp"
+    ]
+   }
+  },
+  "al-central-alabama-electric-cooperative": {
+   "name": "Central Alabama Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-central-alabama-electric-cooperative"
+    ]
+   }
+  },
+  "al-cherokee-electric-cooperative": {
+   "name": "Cherokee Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-cherokee-electric-cooperative"
+    ]
+   }
+  },
+  "al-city-of-alexander-city": {
+   "name": "City of Alexander City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-alexander-city"
+    ]
+   }
+  },
+  "al-city-of-andalusia": {
+   "name": "City of Andalusia",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-andalusia"
+    ]
+   }
+  },
+  "al-city-of-athens": {
+   "name": "City of Athens",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-athens"
+    ]
+   }
+  },
+  "al-city-of-bessemer-utilities": {
+   "name": "City of Bessemer Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-bessemer-utilities"
+    ]
+   }
+  },
+  "al-city-of-courtland": {
+   "name": "City of Courtland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-courtland"
+    ]
+   }
+  },
+  "al-city-of-dothan": {
+   "name": "City of Dothan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-dothan"
+    ]
+   }
+  },
+  "al-city-of-fairhope": {
+   "name": "City of Fairhope",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-fairhope"
+    ]
+   }
+  },
+  "al-city-of-florence": {
+   "name": "City of Florence",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-florence"
+    ]
+   }
+  },
+  "al-city-of-hartselle": {
+   "name": "City of Hartselle",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-hartselle"
+    ]
+   }
+  },
+  "al-city-of-huntsville": {
+   "name": "City of Huntsville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-huntsville"
+    ]
+   }
+  },
+  "al-city-of-muscle-shoals": {
+   "name": "City of Muscle Shoals",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-muscle-shoals"
+    ]
+   }
+  },
+  "al-city-of-opelika": {
+   "name": "City of Opelika",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-opelika"
+    ]
+   }
+  },
+  "al-city-of-russellville": {
+   "name": "City of Russellville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-russellville"
+    ]
+   }
+  },
+  "al-city-of-scottsboro": {
+   "name": "City of Scottsboro",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-scottsboro"
+    ]
+   }
+  },
+  "al-city-of-tarrant": {
+   "name": "City of Tarrant",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-tarrant"
+    ]
+   }
+  },
+  "al-city-of-troy": {
+   "name": "City of Troy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-troy"
+    ]
+   }
+  },
+  "al-city-of-tuscumbia": {
+   "name": "City of Tuscumbia",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-tuscumbia"
+    ]
+   }
+  },
+  "al-city-of-tuskegee": {
+   "name": "City of Tuskegee",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-city-of-tuskegee"
+    ]
+   }
+  },
+  "al-clarke-washington-emc": {
+   "name": "Clarke-Washington EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-clarke-washington-emc"
+    ]
+   }
+  },
+  "al-coosa-valley-electric-cooperative": {
+   "name": "Coosa Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-coosa-valley-electric-cooperative"
+    ]
+   }
+  },
+  "al-covington-electric-cooperative": {
+   "name": "Covington Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-covington-electric-cooperative"
+    ]
+   }
+  },
+  "al-cullman-electric-cooperative": {
+   "name": "Cullman Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-cullman-electric-cooperative"
+    ]
+   }
+  },
+  "al-cullman-power-board": {
+   "name": "Cullman Power Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-cullman-power-board"
+    ]
+   }
+  },
+  "al-decatur-utilities": {
+   "name": "Decatur Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-decatur-utilities"
+    ]
+   }
+  },
+  "al-diverse-power-incorporated": {
+   "name": "Diverse Power Incorporated",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-diverse-power-incorporated"
+    ]
+   }
+  },
+  "al-dixie-electric-cooperative": {
+   "name": "Dixie Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-dixie-electric-cooperative"
+    ]
+   }
+  },
+  "al-foley-board-of-utilities": {
+   "name": "Foley Board of Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-foley-board-of-utilities"
+    ]
+   }
+  },
+  "al-fort-payne-improvement-authority": {
+   "name": "Fort Payne Improvement Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-fort-payne-improvement-authority"
+    ]
+   }
+  },
+  "al-franklin-electric-cooperative": {
+   "name": "Franklin Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-franklin-electric-cooperative"
+    ]
+   }
+  },
+  "al-guntersville-electric-board": {
+   "name": "Guntersville Electric Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-guntersville-electric-board"
+    ]
+   }
+  },
+  "al-joe-wheeler-electric-member-corp": {
+   "name": "Joe Wheeler Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-joe-wheeler-electric-member-corp"
+    ]
+   }
+  },
+  "al-marshall-de-kalb-electric-cooperative": {
+   "name": "Marshall-De Kalb Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-marshall-de-kalb-electric-cooperative"
+    ]
+   }
+  },
+  "al-north-alabama-electric-cooperative": {
+   "name": "North Alabama Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-north-alabama-electric-cooperative"
+    ]
+   }
+  },
+  "al-pea-river-electric-cooperative": {
+   "name": "Pea River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-pea-river-electric-cooperative"
+    ]
+   }
+  },
+  "al-pioneer-electric-cooperative": {
+   "name": "Pioneer Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-pioneer-electric-cooperative"
+    ]
+   }
+  },
+  "al-quit-carbon-al": {
+   "name": "QuitCarbon-AL",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "al-sand-mountain-electric-cooperative": {
+   "name": "Sand Mountain Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-sand-mountain-electric-cooperative"
+    ]
+   }
+  },
+  "al-sheffield-utilities": {
+   "name": "Sheffield Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-sheffield-utilities"
+    ]
+   }
+  },
+  "al-singing-river-electric-power-association": {
+   "name": "Singing River Electric Power Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-singing-river-electric-power-association"
+    ]
+   }
+  },
+  "al-south-alabama-electric-cooperative": {
+   "name": "South Alabama Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-south-alabama-electric-cooperative"
+    ]
+   }
+  },
+  "al-southern-pine-electric-cooperative": {
+   "name": "Southern Pine Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-southern-pine-electric-cooperative"
+    ]
+   }
+  },
+  "al-sylacauga-utilities-board": {
+   "name": "Sylacauga Utilities Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-sylacauga-utilities-board"
+    ]
+   }
+  },
+  "al-tallapoosa-river-electric-cooperative": {
+   "name": "Tallapoosa River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-tallapoosa-river-electric-cooperative"
+    ]
+   }
+  },
+  "al-tombigbee-electric-cooperative": {
+   "name": "Tombigbee Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-tombigbee-electric-cooperative"
+    ]
+   }
+  },
+  "al-wiregrass-electric-cooperative": {
+   "name": "Wiregrass Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "al-wiregrass-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "al_alabamaPower_alabamaPowerResidentialRebates": {
+   "name": "Alabama Power Residential Rebates",
+   "url": "https://www.alabamapower.com/residential/save-money-and-energy/energy-saving-products/rebates-and-incentives.html",
+   "authority": "al-alabama-power",
+   "authority_type": "utility"
+  },
+  "al_baldwinCountyElectricMemberCorp_baldwinEMCMemberPrograms": {
+   "name": "Baldwin EMC Member Programs",
+   "url": "https://www.baldwinemc.com/member-benefits/member-programs/",
+   "authority": "al-baldwin-county-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "al_centralAlabamaElectricCooperative_centralAlabamaElectricEnergyEfficiencyRebates": {
+   "name": "Central Alabama Electric Energy Efficiency Rebates",
+   "url": "https://www.central.coop/rebates",
+   "authority": "al-central-alabama-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "al_centralAlabamaElectricCooperative_centralAlabamaElectricHeatPumpRebates": {
+   "name": "Central Alabama Electric Heat Pump Rebates",
+   "url": "https://caec.coop/member-benefits-services/heat-pumps/",
+   "authority": "al-central-alabama-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "al_quitcarbon-Al_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "al-quit-carbon-al",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Autauga County": "01001",
+  "Baldwin County": "01003",
+  "Barbour County": "01005",
+  "Bibb County": "01007",
+  "Blount County": "01009",
+  "Bullock County": "01011",
+  "Butler County": "01013",
+  "Calhoun County": "01015",
+  "Chambers County": "01017",
+  "Cherokee County": "01019",
+  "Chilton County": "01021",
+  "Choctaw County": "01023",
+  "Clarke County": "01025",
+  "Clay County": "01027",
+  "Cleburne County": "01029",
+  "Coffee County": "01031",
+  "Colbert County": "01033",
+  "Conecuh County": "01035",
+  "Coosa County": "01037",
+  "Covington County": "01039",
+  "Crenshaw County": "01041",
+  "Cullman County": "01043",
+  "Dale County": "01045",
+  "Dallas County": "01047",
+  "DeKalb County": "01049",
+  "Elmore County": "01051",
+  "Escambia County": "01053",
+  "Etowah County": "01055",
+  "Fayette County": "01057",
+  "Franklin County": "01059",
+  "Geneva County": "01061",
+  "Greene County": "01063",
+  "Hale County": "01065",
+  "Henry County": "01067",
+  "Houston County": "01069",
+  "Jackson County": "01071",
+  "Jefferson County": "01073",
+  "Lamar County": "01075",
+  "Lauderdale County": "01077",
+  "Lawrence County": "01079",
+  "Lee County": "01081",
+  "Limestone County": "01083",
+  "Lowndes County": "01085",
+  "Macon County": "01087",
+  "Madison County": "01089",
+  "Marengo County": "01091",
+  "Marion County": "01093",
+  "Marshall County": "01095",
+  "Mobile County": "01097",
+  "Monroe County": "01099",
+  "Montgomery County": "01101",
+  "Morgan County": "01103",
+  "Perry County": "01105",
+  "Pickens County": "01107",
+  "Pike County": "01109",
+  "Randolph County": "01111",
+  "Russell County": "01113",
+  "Shelby County": "01117",
+  "St. Clair County": "01115",
+  "Sumter County": "01119",
+  "Talladega County": "01121",
+  "Tallapoosa County": "01123",
+  "Tuscaloosa County": "01125",
+  "Walker County": "01127",
+  "Washington County": "01129",
+  "Wilcox County": "01131",
+  "Winston County": "01133"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"AL-1","in_force_from":null,"in_force_until":null,"program":"al_alabamaPower_alabamaPowerResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 for installation of a Level 2 home charger.","source":{"cite":"Alabama Power Residential Rebates","url":"https://www.alabamapower.com/residential/save-money-and-energy/energy-saving-products/rebates-and-incentives.html"}},
+{"id":"AL-3","in_force_from":null,"in_force_until":null,"program":"al_alabamaPower_alabamaPowerResidentialRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for electric water heater of your choice over 30 gallons.","source":{"cite":"Alabama Power Residential Rebates","url":"https://www.alabamapower.com/residential/save-money-and-energy/energy-saving-products/rebates-and-incentives.html"}},
+{"id":"AL-4","in_force_from":null,"in_force_until":null,"program":"al_alabamaPower_alabamaPowerResidentialRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for a hybrid electric water heater of your choice over 30 gallons.","source":{"cite":"Alabama Power Residential Rebates","url":"https://www.alabamapower.com/residential/save-money-and-energy/energy-saving-products/rebates-and-incentives.html"}},
+{"id":"AL-5","in_force_from":null,"in_force_until":null,"program":"al_alabamaPower_alabamaPowerResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate when you switch from a gas furnace to a high efficiency heat pump.","source":{"cite":"Alabama Power Residential Rebates","url":"https://www.alabamapower.com/residential/save-money-and-energy/energy-saving-products/rebates-and-incentives.html"}},
+{"id":"AL-6","in_force_from":null,"in_force_until":null,"program":"al_baldwinCountyElectricMemberCorp_baldwinEMCMemberPrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1750,"minimum":250,"maximum":1750},"text":"Up to $1,750 rebate on a qualifying air source heat pump.","source":{"cite":"Baldwin EMC Member Programs","url":"https://www.baldwinemc.com/member-benefits/member-programs/heat-pump-rebate/"}},
+{"id":"AL-7","in_force_from":null,"in_force_until":null,"program":"al_baldwinCountyElectricMemberCorp_baldwinEMCMemberPrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"Up to $1,000 rebate on an electric water heater.","source":{"cite":"Baldwin EMC Member Programs","url":"https://www.baldwinemc.com/member-benefits/member-programs/is-a-tankless-water-heater-right-for-you/"}},
+{"id":"AL-8","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton"},"text":"$350 per ton rebate on heat pumps replacing an electric furnace.","source":{"cite":"Central Alabama Electric Heat Pump Rebates","url":"https://caec.coop/member-benefits-services/heat-pumps/"}},
+{"id":"AL-9","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton"},"text":"$350 per ton rebate on heat pumps replacing an electric furnace.","source":{"cite":"Central Alabama Electric Heat Pump Rebates","url":"https://caec.coop/member-benefits-services/heat-pumps/"}},
+{"id":"AL-10","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricEnergyEfficiencyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on an ENERGY STAR certified level 2 electric vehicle charger.","source":{"cite":"Central Alabama Electric Energy Efficiency Rebates","url":"https://www.central.coop/rebates"}},
+{"id":"AL-11","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Central Alabama Electric Energy Efficiency Rebates","url":"https://www.central.coop/rebates"}},
+{"id":"AL-12","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricEnergyEfficiencyRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate on an ENERGY STAR certified electric stove.","source":{"cite":"Central Alabama Electric Energy Efficiency Rebates","url":"https://www.central.coop/rebates"}},
+{"id":"AL-13","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricEnergyEfficiencyRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate on a ductless mini-split heat pump.","source":{"cite":"Central Alabama Electric Energy Efficiency Rebates","url":"https://www.central.coop/rebates"}},
+{"id":"AL-14","in_force_from":null,"in_force_until":null,"program":"al_centralAlabamaElectricCooperative_centralAlabamaElectricEnergyEfficiencyRebates","items":["heat_pump_clothes_dryer"],"owner_status":["renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate on an ENERGY STAR certified electric clothes dryer.","source":{"cite":"Central Alabama Electric Energy Efficiency Rebates","url":"https://www.central.coop/rebates"}}
+ ]
+}

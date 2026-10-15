@@ -1,0 +1,1070 @@
+{
+ "about": "Rewiring America incentive data for North Carolina, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "nc-albemarle-electric-member-corp": {
+   "name": "Albemarle Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-albemarle-electric-member-corp"
+    ]
+   }
+  },
+  "nc-blue-ridge-electric-member-corp": {
+   "name": "Blue Ridge Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-blue-ridge-electric-member-corp"
+    ]
+   }
+  },
+  "nc-blue-ridge-mountain-emc": {
+   "name": "Blue Ridge Mountain EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-blue-ridge-mountain-emc"
+    ]
+   }
+  },
+  "nc-broad-river-electric-cooperative": {
+   "name": "Broad River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-broad-river-electric-cooperative"
+    ]
+   }
+  },
+  "nc-brunswick-electric-member-corp": {
+   "name": "Brunswick Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-brunswick-electric-member-corp"
+    ]
+   }
+  },
+  "nc-cape-hatteras-electric-member-corp": {
+   "name": "Cape Hatteras Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-cape-hatteras-electric-member-corp"
+    ]
+   }
+  },
+  "nc-carteret-craven-electric-cooperative": {
+   "name": "Carteret-Craven Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-carteret-craven-electric-cooperative"
+    ]
+   }
+  },
+  "nc-central-electric-membership-corp": {
+   "name": "Central Electric Membership Corp.",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-central-electric-membership-corp"
+    ]
+   }
+  },
+  "nc-city-of-albemarle": {
+   "name": "City of Albemarle",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-albemarle"
+    ]
+   }
+  },
+  "nc-city-of-concord": {
+   "name": "City of Concord",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-concord"
+    ]
+   }
+  },
+  "nc-city-of-elizabeth-city": {
+   "name": "City of Elizabeth City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-elizabeth-city"
+    ]
+   }
+  },
+  "nc-city-of-gastonia": {
+   "name": "City of Gastonia",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-gastonia"
+    ]
+   }
+  },
+  "nc-city-of-kings-mountain": {
+   "name": "City of Kings Mountain",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-kings-mountain"
+    ]
+   }
+  },
+  "nc-city-of-kinston": {
+   "name": "City of Kinston",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-kinston"
+    ]
+   }
+  },
+  "nc-city-of-laurinburg": {
+   "name": "City of Laurinburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-laurinburg"
+    ]
+   }
+  },
+  "nc-city-of-lexington": {
+   "name": "City of Lexington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-lexington"
+    ]
+   }
+  },
+  "nc-city-of-lumberton": {
+   "name": "City of Lumberton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-lumberton"
+    ]
+   }
+  },
+  "nc-city-of-monroe": {
+   "name": "City of Monroe",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-monroe"
+    ]
+   }
+  },
+  "nc-city-of-morganton": {
+   "name": "City of Morganton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-morganton"
+    ]
+   }
+  },
+  "nc-city-of-new-bern": {
+   "name": "City of New Bern",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-new-bern"
+    ]
+   }
+  },
+  "nc-city-of-newton": {
+   "name": "City of Newton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-newton"
+    ]
+   }
+  },
+  "nc-city-of-rocky-mount": {
+   "name": "City of Rocky Mount",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-rocky-mount"
+    ]
+   }
+  },
+  "nc-city-of-shelby": {
+   "name": "City of Shelby",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-shelby"
+    ]
+   }
+  },
+  "nc-city-of-statesville": {
+   "name": "City of Statesville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-statesville"
+    ]
+   }
+  },
+  "nc-city-of-washington": {
+   "name": "City of Washington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-washington"
+    ]
+   }
+  },
+  "nc-city-of-wilson": {
+   "name": "City of Wilson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-city-of-wilson"
+    ]
+   }
+  },
+  "nc-con-edison": {
+   "name": "Con Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-con-edison"
+    ]
+   }
+  },
+  "nc-dominion-energy": {
+   "name": "Dominion Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-dominion-energy"
+    ]
+   }
+  },
+  "nc-duke-energy-carolinas": {
+   "name": "Duke Energy Carolinas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-duke-energy-carolinas"
+    ]
+   }
+  },
+  "nc-duke-energy-progress": {
+   "name": "Duke Energy Progress",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-duke-energy-progress"
+    ]
+   }
+  },
+  "nc-edgecombe-martin-county-emc": {
+   "name": "Edgecombe-Martin County EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-edgecombe-martin-county-emc"
+    ]
+   }
+  },
+  "nc-energy-united-electric-member-corp": {
+   "name": "EnergyUnited Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-energy-united-electric-member-corp"
+    ]
+   }
+  },
+  "nc-fayetteville-pwc": {
+   "name": "Fayetteville PWC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-fayetteville-pwc"
+    ]
+   }
+  },
+  "nc-four-county-electric-member-corp": {
+   "name": "Four County Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-four-county-electric-member-corp"
+    ]
+   }
+  },
+  "nc-french-broad-electric-member-corp": {
+   "name": "French Broad Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-french-broad-electric-member-corp"
+    ]
+   }
+  },
+  "nc-greenville-utilities-commission": {
+   "name": "Greenville Utilities Commission",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-greenville-utilities-commission"
+    ]
+   }
+  },
+  "nc-halifax-electric-member-corp": {
+   "name": "Halifax Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-halifax-electric-member-corp"
+    ]
+   }
+  },
+  "nc-haywood-electric-member-corp": {
+   "name": "Haywood Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-haywood-electric-member-corp"
+    ]
+   }
+  },
+  "nc-jones-onslow-electric-membership-corp": {
+   "name": "Jones-Onslow Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-jones-onslow-electric-membership-corp"
+    ]
+   }
+  },
+  "nc-lumbee-river-electric-member-corp": {
+   "name": "Lumbee River Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-lumbee-river-electric-member-corp"
+    ]
+   }
+  },
+  "nc-mecklenburg-electric-cooperative": {
+   "name": "Mecklenburg Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-mecklenburg-electric-cooperative"
+    ]
+   }
+  },
+  "nc-mountain-electric-cooperative": {
+   "name": "Mountain Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-mountain-electric-cooperative"
+    ]
+   }
+  },
+  "nc-new-river-light-and-power": {
+   "name": "New River Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-new-river-light-and-power"
+    ]
+   }
+  },
+  "nc-north-carolina-department-of-environmental-quality": {
+   "name": "North Carolina Department of Environmental Quality",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nc-pee-dee-electric-member-corp": {
+   "name": "Pee Dee Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-pee-dee-electric-member-corp"
+    ]
+   }
+  },
+  "nc-piedmont-electric-member-corp": {
+   "name": "Piedmont Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-piedmont-electric-member-corp"
+    ]
+   }
+  },
+  "nc-pitt-and-greene-electric-member-corp": {
+   "name": "Pitt & Greene Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-pitt-and-greene-electric-member-corp"
+    ]
+   }
+  },
+  "nc-progress-energy-carolinas": {
+   "name": "Progress Energy Carolinas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-progress-energy-carolinas"
+    ]
+   }
+  },
+  "nc-quit-carbon-nc": {
+   "name": "QuitCarbon-NC",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nc-randolph-electric-member-corp": {
+   "name": "Randolph Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-randolph-electric-member-corp"
+    ]
+   }
+  },
+  "nc-roanoke-electric-member-corp": {
+   "name": "Roanoke Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-roanoke-electric-member-corp"
+    ]
+   }
+  },
+  "nc-rutherford-electric-member-corp": {
+   "name": "Rutherford Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-rutherford-electric-member-corp"
+    ]
+   }
+  },
+  "nc-sharpsburg-nc-town-of": {
+   "name": "Sharpsburg NC (Town of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-sharpsburg-nc-town-of"
+    ]
+   }
+  },
+  "nc-south-river-electric-member-corp": {
+   "name": "South River Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-south-river-electric-member-corp"
+    ]
+   }
+  },
+  "nc-surry-yadkin-electric-member-corp": {
+   "name": "Surry-Yadkin Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-surry-yadkin-electric-member-corp"
+    ]
+   }
+  },
+  "nc-tideland-electric-member-corp": {
+   "name": "Tideland Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-tideland-electric-member-corp"
+    ]
+   }
+  },
+  "nc-town-of-apex": {
+   "name": "Town of Apex",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-apex"
+    ]
+   }
+  },
+  "nc-town-of-clayton": {
+   "name": "Town of Clayton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-clayton"
+    ]
+   }
+  },
+  "nc-town-of-edenton": {
+   "name": "Town of Edenton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-edenton"
+    ]
+   }
+  },
+  "nc-town-of-forest-city": {
+   "name": "Town of Forest City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-forest-city"
+    ]
+   }
+  },
+  "nc-town-of-high-point": {
+   "name": "City of High Point",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-high-point"
+    ]
+   }
+  },
+  "nc-town-of-huntersville": {
+   "name": "Town of Huntersville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-huntersville"
+    ]
+   }
+  },
+  "nc-town-of-murphy": {
+   "name": "Town of Murphy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-murphy"
+    ]
+   }
+  },
+  "nc-town-of-pineville": {
+   "name": "Town of Pineville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-pineville"
+    ]
+   }
+  },
+  "nc-town-of-smithfield": {
+   "name": "Town of Smithfield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-smithfield"
+    ]
+   }
+  },
+  "nc-town-of-tarboro": {
+   "name": "Town of Tarboro",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-tarboro"
+    ]
+   }
+  },
+  "nc-town-of-wake-forest": {
+   "name": "Town of Wake Forest",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-town-of-wake-forest"
+    ]
+   }
+  },
+  "nc-tri-county-electric-member-corp": {
+   "name": "Tri-County Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-tri-county-electric-member-corp"
+    ]
+   }
+  },
+  "nc-tri-state-electric-member-corp": {
+   "name": "Tri-State Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-tri-state-electric-member-corp"
+    ]
+   }
+  },
+  "nc-union-electric-membership-corp": {
+   "name": "Union Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-union-electric-membership-corp"
+    ]
+   }
+  },
+  "nc-wake-electric-membership-corp": {
+   "name": "Wake Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nc-wake-electric-membership-corp"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "nc_brunswickElectricMemberCorp_bEMCRebates": {
+   "name": "BEMC Rebates",
+   "url": "https://www.bemc.org/brighter-future/",
+   "authority": "nc-brunswick-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_brunswickElectricMemberCorp_weatherizationLoans": {
+   "name": "Weatherization Loans",
+   "url": "https://www.bemc.org/weatherizationloans/",
+   "authority": "nc-brunswick-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_carteret-CravenElectricCooperative_cCECEnergyConservationAndEfficiencyRebates": {
+   "name": "CCEC Energy Conservation and Efficiency Rebates",
+   "url": "https://www.ccemc.com/rebates",
+   "authority": "nc-carteret-craven-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nc_cityOfConcord_concordResidentialRebateProgram": {
+   "name": "Concord Residential Rebate Program",
+   "url": "https://concordnc.gov/Departments/Electric-Systems/Electric-Heat-Pump-Rebate",
+   "authority": "nc-city-of-concord",
+   "authority_type": "utility"
+  },
+  "nc_cityOfNewBern_newBernEnergyRebateProgram": {
+   "name": "New Bern Energy Rebate Program",
+   "url": "https://www.newbernnc.gov/departments/utilities/electric/energy_rebate_program.php",
+   "authority": "nc-city-of-new-bern",
+   "authority_type": "utility"
+  },
+  "nc_cityOfStatesville_statesvilleElectricUtilityRebates": {
+   "name": "Statesville Electric Utility Rebates",
+   "url": "https://www.statesvillenc.net/electric-utility-rebates",
+   "authority": "nc-city-of-statesville",
+   "authority_type": "utility"
+  },
+  "nc_dominionEnergy_incomeAndAgeQualifyingEnergyEfficiencyProgram": {
+   "name": "Income and Age Qualifying Energy Efficiency Program",
+   "url": "https://www.dominionenergy.com/north-carolina-electric/save-energy/income-and-age-qualifying-home-improvements",
+   "authority": "nc-dominion-energy",
+   "authority_type": "utility"
+  },
+  "nc_dominionEnergy_waterEnergySavingProgram": {
+   "name": "Water Energy Saving Program",
+   "url": "https://www.domsavings.com/home-program/water-energy-rebate",
+   "authority": "nc-dominion-energy",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatPumpWaterHeaterRebates": {
+   "name": "Duke Energy Carolinas Smart Saver Heat Pump Water Heater Rebates",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/heat-pump-water-heater",
+   "authority": "nc-duke-energy-carolinas",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates": {
+   "name": "Duke Energy Carolinas Smart Saver Heating and Cooling Rebates",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/hvac-install",
+   "authority": "nc-duke-energy-carolinas",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverInsulationAndSealingRebates": {
+   "name": "Duke Energy Carolinas Smart Saver Insulation and Sealing Rebates",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal",
+   "authority": "nc-duke-energy-carolinas",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyProgress_dukeEnergyProgressSmartSaver": {
+   "name": "Duke Energy Progress Smart Saver",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal",
+   "authority": "nc-duke-energy-progress",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatPumpWaterHeaterRebates": {
+   "name": "Duke Energy Progress Smart Saver Heat Pump Water Heater Rebates",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/heat-pump-water-heater",
+   "authority": "nc-duke-energy-progress",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates": {
+   "name": "Duke Energy Progress Smart Saver Heating and Cooling Rebates",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/hvac-install",
+   "authority": "nc-duke-energy-progress",
+   "authority_type": "utility"
+  },
+  "nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverInsulationAndSealingRebates": {
+   "name": "Duke Energy Progress Smart Saver Insulation and Sealing Rebates",
+   "url": "https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal",
+   "authority": "nc-duke-energy-progress",
+   "authority_type": "utility"
+  },
+  "nc_energyunitedElectricMemberCorp_energyUnitedRebatesProgram": {
+   "name": "EnergyUnited Rebates Program",
+   "url": "https://www.energyunited.com/rebates/",
+   "authority": "nc-energy-united-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_fayettevillePwc_fayettevillePWCResidentialRebateProgram": {
+   "name": "Fayetteville PWC Residential Rebate Program",
+   "url": "https://www.faypwc.com/wp-content/uploads/2025/01/Programs_HVAC-App_12.4.2024.pdf",
+   "authority": "nc-fayetteville-pwc",
+   "authority_type": "utility"
+  },
+  "nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates": {
+   "name": "Four County EMC Residential Rebates",
+   "url": "https://www.fourcty.org/energy-efficiency/rebates/",
+   "authority": "nc-four-county-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_jones-OnslowElectricMembershipCorp_jOEMCResidentialRebates": {
+   "name": "JOEMC Residential Rebates",
+   "url": "https://joemc.com/energywise/rebates/",
+   "authority": "nc-jones-onslow-electric-membership-corp",
+   "authority_type": "utility"
+  },
+  "nc_lumbeeRiverElectricMemberCorp_lumbeeRiverHeatingAndCoolingRebateProgram": {
+   "name": "Lumbee River Heating and Cooling Rebate Program",
+   "url": "https://www.lumbeeriver.com/rebate-programs",
+   "authority": "nc-lumbee-river-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_lumbeeRiverElectricMemberCorp_lumbeeRiverWeatherizationRebateProgram": {
+   "name": "Lumbee River Weatherization Rebate Program",
+   "url": "https://www.lumbeeriver.com/sites/lumbeeriver/files/documents/2020-Weatherization-Rebate.pdf",
+   "authority": "nc-lumbee-river-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina": {
+   "name": "Energy Saver North Carolina",
+   "url": "https://energysavernc.org/",
+   "authority": "nc-north-carolina-department-of-environmental-quality",
+   "authority_type": "state"
+  },
+  "nc_piedmontElectricMemberCorp_pEMCRebates": {
+   "name": "PEMC Rebates",
+   "url": "https://pemc.coop/smart_energy/rebate-to-help-you-save/",
+   "authority": "nc-piedmont-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_quitcarbon-Nc_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "nc-quit-carbon-nc",
+   "authority_type": "other"
+  },
+  "nc_randolphElectricMemberCorp_rEVUPEVUtilityProgram": {
+   "name": "REVUP EV Utility Program",
+   "url": "https://www.randolphemc.com/revup",
+   "authority": "nc-randolph-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_randolphElectricMemberCorp_randolphEMCEnergySolutions": {
+   "name": "Randolph EMC Energy Solutions",
+   "url": "https://randolphemc.com/free-energy-analysis",
+   "authority": "nc-randolph-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency": {
+   "name": "South River Rebates & Efficiency",
+   "url": "https://sremc.com/rebates-efficiency-tips",
+   "authority": "nc-south-river-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_tidelandElectricMemberCorp_tidelandEMCRebateProgram": {
+   "name": "Tideland EMC Rebate Program",
+   "url": "https://www.tidelandemc.com/member-service/products-services/rebates",
+   "authority": "nc-tideland-electric-member-corp",
+   "authority_type": "utility"
+  },
+  "nc_townOfHighPoint_highPointApplianceRebates": {
+   "name": "High Point Appliance Rebates",
+   "url": "https://www.highpointnc.gov/531/Appliance-Rebates",
+   "authority": "nc-town-of-high-point",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "nc-hear-low": {
+   "type": "ami-percentage",
+   "source_url": "https://energysavernc.org/wp-content/uploads/2025/01/AMI-Limits-by-HH-Size-and-Income-Summary-NC-v.4-1.14.2025.pdf",
+   "description": "NC HEAR Program Low Income",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "nc-hear-medium": {
+   "type": "ami-percentage",
+   "source_url": "https://energysavernc.org/wp-content/uploads/2025/01/AMI-Limits-by-HH-Size-and-Income-Summary-NC-v.4-1.14.2025.pdf",
+   "description": "NC HEAR program medium",
+   "thresholds": {
+    "percentage": 150
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Alamance County": "37001",
+  "Alexander County": "37003",
+  "Alleghany County": "37005",
+  "Anson County": "37007",
+  "Ashe County": "37009",
+  "Avery County": "37011",
+  "Beaufort County": "37013",
+  "Bertie County": "37015",
+  "Bladen County": "37017",
+  "Brunswick County": "37019",
+  "Buncombe County": "37021",
+  "Burke County": "37023",
+  "Cabarrus County": "37025",
+  "Caldwell County": "37027",
+  "Camden County": "37029",
+  "Carteret County": "37031",
+  "Caswell County": "37033",
+  "Catawba County": "37035",
+  "Chatham County": "37037",
+  "Cherokee County": "37039",
+  "Chowan County": "37041",
+  "Clay County": "37043",
+  "Cleveland County": "37045",
+  "Columbus County": "37047",
+  "Craven County": "37049",
+  "Cumberland County": "37051",
+  "Currituck County": "37053",
+  "Dare County": "37055",
+  "Davidson County": "37057",
+  "Davie County": "37059",
+  "Duplin County": "37061",
+  "Durham County": "37063",
+  "Edgecombe County": "37065",
+  "Forsyth County": "37067",
+  "Franklin County": "37069",
+  "Gaston County": "37071",
+  "Gates County": "37073",
+  "Graham County": "37075",
+  "Granville County": "37077",
+  "Greene County": "37079",
+  "Guilford County": "37081",
+  "Halifax County": "37083",
+  "Harnett County": "37085",
+  "Haywood County": "37087",
+  "Henderson County": "37089",
+  "Hertford County": "37091",
+  "Hoke County": "37093",
+  "Hyde County": "37095",
+  "Iredell County": "37097",
+  "Jackson County": "37099",
+  "Johnston County": "37101",
+  "Jones County": "37103",
+  "Lee County": "37105",
+  "Lenoir County": "37107",
+  "Lincoln County": "37109",
+  "Macon County": "37113",
+  "Madison County": "37115",
+  "Martin County": "37117",
+  "McDowell County": "37111",
+  "Mecklenburg County": "37119",
+  "Mitchell County": "37121",
+  "Montgomery County": "37123",
+  "Moore County": "37125",
+  "Nash County": "37127",
+  "New Hanover County": "37129",
+  "Northampton County": "37131",
+  "Onslow County": "37133",
+  "Orange County": "37135",
+  "Pamlico County": "37137",
+  "Pasquotank County": "37139",
+  "Pender County": "37141",
+  "Perquimans County": "37143",
+  "Person County": "37145",
+  "Pitt County": "37147",
+  "Polk County": "37149",
+  "Randolph County": "37151",
+  "Richmond County": "37153",
+  "Robeson County": "37155",
+  "Rockingham County": "37157",
+  "Rowan County": "37159",
+  "Rutherford County": "37161",
+  "Sampson County": "37163",
+  "Scotland County": "37165",
+  "Stanly County": "37167",
+  "Stokes County": "37169",
+  "Surry County": "37171",
+  "Swain County": "37173",
+  "Transylvania County": "37175",
+  "Tyrrell County": "37177",
+  "Union County": "37179",
+  "Vance County": "37181",
+  "Wake County": "37183",
+  "Warren County": "37185",
+  "Washington County": "37187",
+  "Watauga County": "37189",
+  "Wayne County": "37191",
+  "Wilkes County": "37193",
+  "Wilson County": "37195",
+  "Yadkin County": "37197",
+  "Yancey County": "37199"
+ },
+ "relationships": {
+  "exclusions": {
+   "NC-2": {
+    "ids": [
+     "NC-10"
+    ],
+    "description": "If both moderate and low are displayed, just display low income one."
+   }
+  },
+  "prerequisites": {
+   "NC-1": {
+    "allOf": [
+     "NC-2"
+    ],
+    "description": "Free home energy assessment required"
+   },
+   "NC-3": {
+    "allOf": [
+     "NC-2"
+    ],
+    "description": "Free home assessment required "
+   }
+  }
+ },
+ "rules": [
+{"id":"NC-1","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":8000},"text":"Up to 100% project cost, up to $8,000 for an ENERGY STAR certified electric heat pump, for income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-2","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy assessment - prerequisite for other program rebates. For income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-3","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":2500},"text":"Up to 100% project cost, up to $2,500 for electrical wiring, for income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-4","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":4000},"text":"Up to 100% project cost, up to $4,000 for an electrical panel, for income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-5","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["air_sealing","other_insulation","other_weatherization","efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":1600},"text":"Up to 100% project cost, up to $1,600 for ENERGY STAR certified insulation, mechanical ventilation products and air sealing. Income qualified.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-6","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":1750},"text":"Up to 100% project cost, up to $1,750 for an ENERGY STAR certified electric heat pump water heater. For income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-7","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":840},"text":"Up to 100% project cost, up to $840 for an ENERGY STAR certified heat pump dryer or combo washer/dryer. For income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-8","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":840},"text":"Up to 100% project cost, up to $840 for an ENERGY STAR certified electric range or cooktop. For income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-9","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":16000},"text":"Up to 100% of project costs, up to $16,000 for whole home energy upgrades, for income-qualified residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-low"},
+{"id":"NC-10","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy assessment - prerequisite for other program rebates. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-11","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":8000},"text":"Up to 50% of project cost, up to $8,000 for an ENERGY STAR certified electric heat pump. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-12","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":2500},"text":"Up to 50% project cost, up to $2,500 for electrical wiring. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-13","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":4000},"text":"Up to 50% project cost, up to $4,000 for an electrical panel. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-14","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["air_sealing","other_insulation","other_weatherization","efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1600},"text":"Up to 50% project cost, up to $1,600 for insulation, mechanical ventilation products and air sealing, for moderate income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-15","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1750},"text":"Up to 50% project cost, up to $1,750 for an ENERGY STAR certified electric heat pump water heater. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-16","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":840},"text":"Up to 50% project cost, up to $840 for an ENERGY STAR certified heat pump dryer or combo washer/dryer. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-17","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":840},"text":"Up to 50% project cost, up to $840 for an ENERGY STAR certified electric range or cooktop. For moderate-income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-18","in_force_from":null,"in_force_until":null,"program":"nc_northCarolinaDepartmentOfEnvironmentalQuality_energySaverNorthCarolina","items":["efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":16000},"text":"Up to 50% of project cost, up to $16,000 for whole home energy upgrades. For moderate income residents.","source":{"cite":"Energy Saver North Carolina","url":"https://energysavernc.org/"},"low_income":"nc-hear-medium"},
+{"id":"NC-19","in_force_from":null,"in_force_until":null,"program":"nc_carteret-CravenElectricCooperative_cCECEnergyConservationAndEfficiencyRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for a smart thermostat, and $50 a year for enrolling in Connect to Save.","source":{"cite":"CCEC Energy Conservation and Efficiency Rebates","url":"https://www.ccemc.com/rebates"}},
+{"id":"NC-21","in_force_from":null,"in_force_until":null,"program":"nc_cityOfConcord_concordResidentialRebateProgram","items":["ducted_heat_pump","air_to_water_heat_pump","geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for installing a new qualifying heat pump, or replacing an existing HVAC system with a qualifying heat pump.","source":{"cite":"Concord Residential Rebate Program","url":"https://concordnc.gov/Departments/Electric-Systems/Electric-Heat-Pump-Rebate"}},
+{"id":"NC-22","in_force_from":null,"in_force_until":null,"program":"nc_townOfHighPoint_highPointApplianceRebates","items":["air_to_water_heat_pump","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":300,"maximum":400},"text":"Up to $400 rebate for a heat pump for existing homes or new construction.","source":{"cite":"High Point Appliance Rebates","url":"https://www.highpointnc.gov/531/Appliance-Rebates"}},
+{"id":"NC-23","in_force_from":null,"in_force_until":null,"program":"nc_townOfHighPoint_highPointApplianceRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a geothermal heat pump.","source":{"cite":"High Point Appliance Rebates","url":"https://www.highpointnc.gov/531/Appliance-Rebates"}},
+{"id":"NC-24","in_force_from":null,"in_force_until":null,"program":"nc_townOfHighPoint_highPointApplianceRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"Up to $150 rebate for an electric water heater.","source":{"cite":"High Point Appliance Rebates","url":"https://www.highpointnc.gov/531/Appliance-Rebates"}},
+{"id":"NC-25","in_force_from":null,"in_force_until":null,"program":"nc_cityOfNewBern_newBernEnergyRebateProgram","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for a high efficiency electric water heater.","source":{"cite":"New Bern Energy Rebate Program","url":"https://www.newbernnc.gov/departments/utilities/electric/energy_rebate_program.php"}},
+{"id":"NC-26","in_force_from":null,"in_force_until":null,"program":"nc_cityOfNewBern_newBernEnergyRebateProgram","items":["ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":100,"unit":"ton","maximum":400},"text":"$100/ton, up to $400 rebate for a central heat pump with heat strips.","source":{"cite":"New Bern Energy Rebate Program","url":"https://www.newbernnc.gov/departments/utilities/electric/energy_rebate_program.php"}},
+{"id":"NC-27","in_force_from":null,"in_force_until":null,"program":"nc_cityOfStatesville_statesvilleElectricUtilityRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":300,"maximum":400},"text":"Up to $400 rebate for an electric heat pump in an existing home or new construction.","source":{"cite":"Statesville Electric Utility Rebates","url":"https://www.statesvillenc.net/electric-utility-rebates"}},
+{"id":"NC-28","in_force_from":null,"in_force_until":null,"program":"nc_cityOfStatesville_statesvilleElectricUtilityRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a geothermal heat pump.","source":{"cite":"Statesville Electric Utility Rebates","url":"https://www.statesvillenc.net/electric-utility-rebates"}},
+{"id":"NC-29","in_force_from":null,"in_force_until":null,"program":"nc_cityOfStatesville_statesvilleElectricUtilityRebates","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for an electric water heater.","source":{"cite":"Statesville Electric Utility Rebates","url":"https://www.statesvillenc.net/electric-utility-rebates"}},
+{"id":"NC-30","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverInsulationAndSealingRebates","items":["attic_or_roof_insulation","air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for attic insulation and air sealing.","source":{"cite":"Duke Energy Carolinas Smart Saver Insulation and Sealing Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal"}},
+{"id":"NC-31","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverInsulationAndSealingRebates","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for duct sealing.","source":{"cite":"Duke Energy Carolinas Smart Saver Insulation and Sealing Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal"}},
+{"id":"NC-32","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"Up to $400 rebate for replacing a central air conditioner upon failure of previous unit, depending on efficiency rating.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-33","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":350,"maximum":700},"text":"Up to $700 rebate for replacing an air-source heat pump upon failure of previous unit, depending on efficiency rating.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-34","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"maximum":700},"text":"$700 rebate for replacement of mini-split heat pump ducted or multi-head unit upon failure, for whole-home conditioning.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-35","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"Up to $500 for the early replacement of existing equipment with a central air conditioner, amount dependent on efficiency rating.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-36","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900,"minimum":700,"maximum":900},"text":"Up to $900 for the early replacement of existing equipment with an air-source heat pump, amount dependent on efficiency rating.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-37","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 rebate for the early replacement of existing unit with a mini-split heat pump ducted or multi-head for whole-home conditioning.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-38","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":2000,"maximum":2500},"text":"Up to $2,500 for an air-source heat pump conversion to dual fuel.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-39","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 for an electric furnace/radiant heating conversion to air-source heat pump.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-40","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2400,"minimum":2100,"maximum":2400},"text":"Up to $2,400 for an air-source heat pump conversion to a cold climate heat pump (COP 2 or above).","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-41","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":2300,"maximum":2500},"text":"Up to $2,500 for an air-source heat pump conversion to a geothermal heat pump.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-42","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatingAndCoolingRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"$125 rebate for a smart thermostat. Must be purchased along with eligible HVAC equipment.","source":{"cite":"Duke Energy Carolinas Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-43","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyCarolinas_dukeEnergyCarolinasSmartSaverHeatPumpWaterHeaterRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"Duke Energy Carolinas Smart Saver Heat Pump Water Heater Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/heat-pump-water-heater"}},
+{"id":"NC-44","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverInsulationAndSealingRebates","items":["attic_or_roof_insulation","air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for attic insulation and air sealing.","source":{"cite":"Duke Energy Progress Smart Saver Insulation and Sealing Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal"}},
+{"id":"NC-45","in_force_from":"2025-01-01","in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverInsulationAndSealingRebates","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for duct sealing.","source":{"cite":"Duke Energy Progress Smart Saver Insulation and Sealing Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/insulate-and-seal"}},
+{"id":"NC-46","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"Up to $400 rebate for replacing a central air conditioner upon failure of previous unit, depending on efficiency rating.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-47","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":350,"maximum":700},"text":"Up to $700 rebate for replacing an air-source heat pump upon failure of previous unit, depending on efficiency rating.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-48","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"maximum":700},"text":"$700 rebate for replacement of mini-split heat pump ducted or multi-head unit upon failure, for whole-home conditioning.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-49","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"Up to $500 for the early replacement of existing equipment with a central air conditioner, amount dependent on efficiency rating.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-50","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900,"minimum":700,"maximum":900},"text":"Up to $900 for the early replacement of existing equipment with an air-source heat pump, amount dependent on efficiency rating.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-51","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 rebate for the early replacement of existing unit with a mini-split heat pump ducted or multi-head for whole-home conditioning.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-52","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":2000,"maximum":2500},"text":"Up to $2,500 for an air-source heat pump conversion to dual fuel.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-53","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 for an electric furnace/radiant heating conversion to air-source heat pump.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-54","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2400,"minimum":2100,"maximum":2400},"text":"Up to $2,400 for an air-source heat pump conversion to a cold climate heat pump (COP 2 or above).","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-55","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":2300,"maximum":2500},"text":"Up to $2,500 for an air-source heat pump conversion to geothermal heat pump.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-56","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatingAndCoolingRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"$125 rebate for a smart thermostat. Must be purchased along with eligible HVAC equipment.","source":{"cite":"Duke Energy Progress Smart Saver Heating and Cooling Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"NC-57","in_force_from":null,"in_force_until":null,"program":"nc_dukeEnergyProgress_dukeEnergyProgressSmartSaverHeatPumpWaterHeaterRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"Duke Energy Progress Smart Saver Heat Pump Water Heater Rebates","url":"https://www.duke-energy.com/home/products/smart-saver/heat-pump-water-heater"}},
+{"id":"NC-58","in_force_from":null,"in_force_until":null,"program":"nc_energyunitedElectricMemberCorp_energyUnitedRebatesProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":150,"maximum":300},"text":"Up to $300 rebate for a heat pump, amount dependent on efficiency rating.","source":{"cite":"EnergyUnited Rebates Program","url":"https://www.energyunited.com/rebates/"}},
+{"id":"NC-59","in_force_from":null,"in_force_until":null,"program":"nc_lumbeeRiverElectricMemberCorp_lumbeeRiverHeatingAndCoolingRebateProgram","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":15,"maximum":15},"text":"$15 rebate for a high efficiency central AC unit.","source":{"cite":"Lumbee River Heating and Cooling Rebate Program","url":"https://www.lumbeeriver.com/rebate-programs"}},
+{"id":"NC-60","in_force_from":null,"in_force_until":null,"program":"nc_lumbeeRiverElectricMemberCorp_lumbeeRiverHeatingAndCoolingRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":60},"text":"$60 rebate for a high efficiency heat pump.","source":{"cite":"Lumbee River Heating and Cooling Rebate Program","url":"https://www.lumbeeriver.com/rebate-programs"}},
+{"id":"NC-61","in_force_from":null,"in_force_until":null,"program":"nc_lumbeeRiverElectricMemberCorp_lumbeeRiverHeatingAndCoolingRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a geothermal heat pump.","source":{"cite":"Lumbee River Heating and Cooling Rebate Program","url":"https://www.lumbeeriver.com/rebate-programs"}},
+{"id":"NC-62","in_force_from":null,"in_force_until":null,"program":"nc_lumbeeRiverElectricMemberCorp_lumbeeRiverWeatherizationRebateProgram","items":["air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate available for air sealing.","source":{"cite":"Lumbee River Weatherization Rebate Program","url":"https://www.lumbeeriver.com/sites/lumbeeriver/files/documents/2020-Weatherization-Rebate.pdf"}},
+{"id":"NC-63","in_force_from":null,"in_force_until":null,"program":"nc_lumbeeRiverElectricMemberCorp_lumbeeRiverWeatherizationRebateProgram","items":["duct_sealing","duct_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for duct sealing or replacement.","source":{"cite":"Lumbee River Weatherization Rebate Program","url":"https://www.lumbeeriver.com/sites/lumbeeriver/files/documents/2020-Weatherization-Rebate.pdf"}},
+{"id":"NC-64","in_force_from":null,"in_force_until":null,"program":"nc_lumbeeRiverElectricMemberCorp_lumbeeRiverWeatherizationRebateProgram","items":["attic_or_roof_insulation","floor_insulation","crawlspace_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for insulation, including attic/ceiling and floor/crawl space insulation.","source":{"cite":"Lumbee River Weatherization Rebate Program","url":"https://www.lumbeeriver.com/sites/lumbeeriver/files/documents/2020-Weatherization-Rebate.pdf"}},
+{"id":"NC-65","in_force_from":null,"in_force_until":null,"program":"nc_piedmontElectricMemberCorp_pEMCRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for a smart thermostat upon entering in PEMC's Smart Thermostat Savings Program.","source":{"cite":"PEMC Rebates","url":"https://pemc.coop/smart_energy/rebate-to-help-you-save/"}},
+{"id":"NC-66","in_force_from":null,"in_force_until":null,"program":"nc_piedmontElectricMemberCorp_pEMCRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 for installing an electric heat pump.","source":{"cite":"PEMC Rebates","url":"https://pemc.coop/smart_energy/rebate-to-help-you-save/"}},
+{"id":"NC-67","in_force_from":null,"in_force_until":null,"program":"nc_piedmontElectricMemberCorp_pEMCRebates","items":["used_electric_vehicle","new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for purchasing or leasing a plug-in electric vehicle.","source":{"cite":"PEMC Rebates","url":"https://pemc.coop/smart_energy/rebate-to-help-you-save/"}},
+{"id":"NC-68","in_force_from":null,"in_force_until":null,"program":"nc_piedmontElectricMemberCorp_pEMCRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"PEMC Rebates","url":"https://pemc.coop/smart_energy/rebate-to-help-you-save/"}},
+{"id":"NC-69","in_force_from":null,"in_force_until":null,"program":"nc_piedmontElectricMemberCorp_pEMCRebates","items":["attic_or_roof_insulation","duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":200},"text":"$100 rebate for attic air insulation or duct sealing.","source":{"cite":"PEMC Rebates","url":"https://pemc.coop/smart_energy/rebate-to-help-you-save/"}},
+{"id":"NC-70","in_force_from":null,"in_force_until":null,"program":"nc_randolphElectricMemberCorp_randolphEMCEnergySolutions","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy audit for Randolph EMC members.","source":{"cite":"Randolph EMC Energy Solutions","url":"https://randolphemc.com/free-energy-analysis"}},
+{"id":"NC-71","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["air_sealing","duct_sealing","other_insulation","other_weatherization","smart_thermostat","efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate available for low-income weatherization, including air/duct sealing, insulation, HVAC tune-up/replacement, and programmable thermostat.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-72","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["solar_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for a solar water heating system.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-73","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for a heat pump water heater.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-74","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":100,"maximum":200},"text":"Up to $200 rebate for an air source or dual fuel heat pump.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-75","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a geothermal heat pump.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-76","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for a central AC unit in a manufactured home.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-77","in_force_from":null,"in_force_until":null,"program":"nc_southRiverElectricMemberCorp_southRiverRebatesAndEfficiency","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":2,"unit":"square_foot","maximum":200},"text":"$2 per square foot, up to $200 for energy efficient exterior windows.","source":{"cite":"South River Rebates & Efficiency","url":"https://sremc.com/rebates-efficiency-tips"}},
+{"id":"NC-78","in_force_from":null,"in_force_until":null,"program":"nc_tidelandElectricMemberCorp_tidelandEMCRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"minimum":75,"maximum":150},"text":"Up to $150 for air source heat pump installations.","source":{"cite":"Tideland EMC Rebate Program","url":"https://www.tidelandemc.com/member-service/products-services/rebates"}},
+{"id":"NC-79","in_force_from":null,"in_force_until":null,"program":"nc_tidelandElectricMemberCorp_tidelandEMCRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 for geothermal heat pump installations, qualifying dual fuel heat pump installations, and hyper-heating, whole house heat pump systems.","source":{"cite":"Tideland EMC Rebate Program","url":"https://www.tidelandemc.com/member-service/products-services/rebates"}},
+{"id":"NC-80","in_force_from":null,"in_force_until":null,"program":"nc_tidelandElectricMemberCorp_tidelandEMCRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a heat pump water heater installation.","source":{"cite":"Tideland EMC Rebate Program","url":"https://www.tidelandemc.com/member-service/products-services/rebates"}},
+{"id":"NC-81","in_force_from":null,"in_force_until":null,"program":"nc_jones-OnslowElectricMembershipCorp_jOEMCResidentialRebates","items":["geothermal_heating_installation","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for ENERGY STAR rated central AC units, air-to-air heat pumps, or geothermal heat pumps.","source":{"cite":"JOEMC Residential Rebates","url":"https://joemc.com/energywise/rebates/"}},
+{"id":"NC-82","in_force_from":null,"in_force_until":null,"program":"nc_jones-OnslowElectricMembershipCorp_jOEMCResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a heat pump water heater.","source":{"cite":"JOEMC Residential Rebates","url":"https://joemc.com/energywise/rebates/"}},
+{"id":"NC-83","in_force_from":null,"in_force_until":null,"program":"nc_jones-OnslowElectricMembershipCorp_jOEMCResidentialRebates","items":["non_heat_pump_water_heater","non_heat_pump_clothes_dryer","other","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR certified appliances including washers/dryers, refrigerators, and water heaters.","source":{"cite":"JOEMC Residential Rebates","url":"https://joemc.com/energywise/rebates/"}},
+{"id":"NC-84","in_force_from":null,"in_force_until":null,"program":"nc_jones-OnslowElectricMembershipCorp_jOEMCResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for installing a Level 2 electric vehicle charger.","source":{"cite":"JOEMC Residential Rebates","url":"https://joemc.com/energywise/rebates/"}},
+{"id":"NC-85","in_force_from":null,"in_force_until":null,"program":"nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer","other"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 bill credit for purchasing ENERGY STAR appliances, including clothes washers and dryers, dishwashers, freezers, and refrigerators.","source":{"cite":"Four County EMC Residential Rebates","url":"https://www.fourcty.org/energy-efficiency/rebates/"}},
+{"id":"NC-86","in_force_from":null,"in_force_until":null,"program":"nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates","items":["geothermal_heating_installation","ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollars_per_unit","number":100,"unit":"ton"},"text":"$100/ton rebate for installing a heat pump.","source":{"cite":"Four County EMC Residential Rebates","url":"https://www.fourcty.org/energy-efficiency/rebates/"}},
+{"id":"NC-87","in_force_from":null,"in_force_until":null,"program":"nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an ENERGY STAR heat pump water heater.","source":{"cite":"Four County EMC Residential Rebates","url":"https://www.fourcty.org/energy-efficiency/rebates/"}},
+{"id":"NC-88","in_force_from":null,"in_force_until":null,"program":"nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Up to $500 rebate to purchase and install an at-home EV charging station.","source":{"cite":"Four County EMC Residential Rebates","url":"https://www.fourcty.org/energy-efficiency/rebates/"}},
+{"id":"NC-89","in_force_from":null,"in_force_until":null,"program":"nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 bill credit for electric or batter-powered lawn equipment.","source":{"cite":"Four County EMC Residential Rebates","url":"https://www.fourcty.org/energy-efficiency/rebates/"}},
+{"id":"NC-90","in_force_from":null,"in_force_until":null,"program":"nc_fourCountyElectricMemberCorp_fourCountyEMCResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for a smart thermostat after enrolling in the Connect to Save program.","source":{"cite":"Four County EMC Residential Rebates","url":"https://www.fourcty.org/energy-efficiency/rebates/"}},
+{"id":"NC-91","in_force_from":null,"in_force_until":null,"program":"nc_fayettevillePwc_fayettevillePWCResidentialRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400,"minimum":250,"maximum":400},"text":"Up to $400 rebate on new HVAC equipment.","source":{"cite":"Fayetteville PWC Residential Rebate Program","url":"https://www.faypwc.com/wp-content/uploads/2025/01/Programs_HVAC-App_12.4.2024.pdf"}},
+{"id":"NC-92","in_force_from":null,"in_force_until":null,"program":"nc_fayettevillePwc_fayettevillePWCResidentialRebateProgram","items":["duct_replacement","duct_sealing"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"Up to $200 bill credit for the replacement of HVAC ductwork that is greater than 15 years old.","source":{"cite":"Fayetteville PWC Residential Rebate Program","url":"https://www.faypwc.com/ductwork-incentive-program/"}},
+{"id":"NC-93","in_force_from":null,"in_force_until":null,"program":"nc_fayettevillePwc_fayettevillePWCResidentialRebateProgram","items":["crawlspace_insulation","attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"Earn a bill credit of up to $250 by increasing the R-value of the insulation in both your attic and crawlspace.","source":{"cite":"Fayetteville PWC Residential Rebate Program","url":"https://www.faypwc.com/insulation-incentive-program/"}},
+{"id":"NC-94","in_force_from":"2022-01-01","in_force_until":null,"program":"nc_dominionEnergy_waterEnergySavingProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":250,"maximum":400},"text":"Up to $400 upfront rebate for installing an ENERGY STAR® certified heat pump water heater when replacing an electric water heater.","source":{"cite":"Water Energy Saving Program","url":"https://www.domsavings.com/home-program/water-energy-rebate"}},
+{"id":"NC-95","in_force_from":null,"in_force_until":null,"program":"nc_dominionEnergy_incomeAndAgeQualifyingEnergyEfficiencyProgram","items":["efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Receive no-cost energy efficient weatherization upgrades for qualified income and age levels by qualified service providers.","source":{"cite":"Income and Age Qualifying Energy Efficiency Program","url":"https://www.dominionenergy.com/north-carolina-electric/save-energy/income-and-age-qualifying-home-improvements"},"low_income":"nc-hear-low"},
+{"id":"NC-96","in_force_from":null,"in_force_until":null,"program":"nc_brunswickElectricMemberCorp_bEMCRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50,"minimum":50},"text":"Earn a $50 rebate and $4 per month for enrolling your Smart Thermostat in Connect to Save.","source":{"cite":"BEMC Rebates","url":"https://www.bemc.org/connect2save-mythermostat/"}},
+{"id":"NC-97","in_force_from":null,"in_force_until":null,"program":"nc_brunswickElectricMemberCorp_bEMCRebates","items":["electric_vehicle_charger","electric_wiring"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 bill credit for costs associated with the installation of in-home wiring for Level 2 EV charging.","source":{"cite":"BEMC Rebates","url":"https://www.bemc.org/electricvehicles/"}}
+ ]
+}

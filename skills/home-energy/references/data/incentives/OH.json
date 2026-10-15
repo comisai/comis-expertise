@@ -1,0 +1,1104 @@
+{
+ "about": "Rewiring America incentive data for Ohio, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "oh-adams-rural-electric-cooperative": {
+   "name": "Adams Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-adams-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-aep-ohio": {
+   "name": "AEP Ohio",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-aep-ohio"
+    ]
+   }
+  },
+  "oh-aes-ohio": {
+   "name": "AES Ohio",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-aes-ohio"
+    ]
+   }
+  },
+  "oh-bowling-green-oh-city-of": {
+   "name": "Bowling Green OH (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-bowling-green-oh-city-of"
+    ]
+   }
+  },
+  "oh-brewster-municipal-electric": {
+   "name": "Brewster Municipal Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-brewster-municipal-electric"
+    ]
+   }
+  },
+  "oh-buckeye-rural-electric-cooperative": {
+   "name": "Buckeye Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-buckeye-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-butler-rural-electric-cooperative": {
+   "name": "Butler Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-butler-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-carroll-electric-cooperative": {
+   "name": "Carroll Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-carroll-electric-cooperative"
+    ]
+   }
+  },
+  "oh-city-of-amherst": {
+   "name": "City of Amherst",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-amherst"
+    ]
+   }
+  },
+  "oh-city-of-bowling-green": {
+   "name": "City of Bowling Green",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-bowling-green"
+    ]
+   }
+  },
+  "oh-city-of-bryan": {
+   "name": "City of Bryan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-bryan"
+    ]
+   }
+  },
+  "oh-city-of-celina": {
+   "name": "City of Celina",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-celina"
+    ]
+   }
+  },
+  "oh-city-of-cleveland": {
+   "name": "City of Cleveland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-cleveland"
+    ]
+   }
+  },
+  "oh-city-of-columbiana": {
+   "name": "City of Columbiana",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-columbiana"
+    ]
+   }
+  },
+  "oh-city-of-columbus-department-of-public-utilities": {
+   "name": "City of Columbus Department of Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-columbus-department-of-public-utilities"
+    ]
+   }
+  },
+  "oh-city-of-cuyahoga-falls": {
+   "name": "City of Cuyahoga Falls",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-cuyahoga-falls"
+    ]
+   }
+  },
+  "oh-city-of-dover": {
+   "name": "City of Dover",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-dover"
+    ]
+   }
+  },
+  "oh-city-of-galion": {
+   "name": "City of Galion",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-galion"
+    ]
+   }
+  },
+  "oh-city-of-hamilton": {
+   "name": "City of Hamilton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-hamilton"
+    ]
+   }
+  },
+  "oh-city-of-hudson": {
+   "name": "City of Hudson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-hudson"
+    ]
+   }
+  },
+  "oh-city-of-jackson": {
+   "name": "City of Jackson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-jackson"
+    ]
+   }
+  },
+  "oh-city-of-lebanon": {
+   "name": "City of Lebanon",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-lebanon"
+    ]
+   }
+  },
+  "oh-city-of-niles": {
+   "name": "City of Niles",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-niles"
+    ]
+   }
+  },
+  "oh-city-of-orrville": {
+   "name": "City of Orrville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-orrville"
+    ]
+   }
+  },
+  "oh-city-of-painesville": {
+   "name": "City of Painesville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-painesville"
+    ]
+   }
+  },
+  "oh-city-of-piqua": {
+   "name": "City of Piqua",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-piqua"
+    ]
+   }
+  },
+  "oh-city-of-shelby": {
+   "name": "City of Shelby",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-shelby"
+    ]
+   }
+  },
+  "oh-city-of-st-marys": {
+   "name": "City of St Marys Municipal Electric System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-st-marys"
+    ]
+   }
+  },
+  "oh-city-of-tipp-city": {
+   "name": "City of Tipp City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-tipp-city"
+    ]
+   }
+  },
+  "oh-city-of-wadsworth": {
+   "name": "City of Wadsworth Electric and Communications",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-wadsworth"
+    ]
+   }
+  },
+  "oh-city-of-wapakoneta": {
+   "name": "Wapakoneta Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-wapakoneta"
+    ]
+   }
+  },
+  "oh-city-of-westerville": {
+   "name": "City of Westerville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-city-of-westerville"
+    ]
+   }
+  },
+  "oh-clyde-light-and-power": {
+   "name": "Clyde Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-clyde-light-and-power"
+    ]
+   }
+  },
+  "oh-columbus-oh-city-of": {
+   "name": "Columbus OH (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-columbus-oh-city-of"
+    ]
+   }
+  },
+  "oh-consolidated-electric-cooperative": {
+   "name": "Consolidated Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-consolidated-electric-cooperative"
+    ]
+   }
+  },
+  "oh-darke-rural-electric-cooperative": {
+   "name": "Darke Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-darke-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-duke-energy-ohio": {
+   "name": "Duke Energy Ohio",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-duke-energy-ohio"
+    ]
+   }
+  },
+  "oh-firelands-electric-cooperative": {
+   "name": "Firelands Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-firelands-electric-cooperative"
+    ]
+   }
+  },
+  "oh-frontier-power-company": {
+   "name": "Frontier Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-frontier-power-company"
+    ]
+   }
+  },
+  "oh-georgetown": {
+   "name": "Georgetown Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-georgetown"
+    ]
+   }
+  },
+  "oh-guernsey-muskingum-electric-cooperative": {
+   "name": "Guernsey-Muskingum Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-guernsey-muskingum-electric-cooperative"
+    ]
+   }
+  },
+  "oh-hamilton-dept-of-public-utilities": {
+   "name": "Hamilton Dept of Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-hamilton-dept-of-public-utilities"
+    ]
+   }
+  },
+  "oh-hancock-wood-electric-cooperative": {
+   "name": "Hancock-Wood Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-hancock-wood-electric-cooperative"
+    ]
+   }
+  },
+  "oh-holmes-wayne-electric-cooperative": {
+   "name": "Holmes-Wayne Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-holmes-wayne-electric-cooperative"
+    ]
+   }
+  },
+  "oh-jackson-center": {
+   "name": "Jackson Center Munipal Electric System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-jackson-center"
+    ]
+   }
+  },
+  "oh-lakeview-water-light": {
+   "name": "Lakeview Water and Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-lakeview-water-light"
+    ]
+   }
+  },
+  "oh-licking-rural-electric": {
+   "name": "The Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-licking-rural-electric"
+    ]
+   }
+  },
+  "oh-logan-county-cooperative-power-and-light": {
+   "name": "Logan County Cooperative Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-logan-county-cooperative-power-and-light"
+    ]
+   }
+  },
+  "oh-lorain-medina-rec": {
+   "name": "Lorain-Medina REC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-lorain-medina-rec"
+    ]
+   }
+  },
+  "oh-mid-ohio-energy-cooperative": {
+   "name": "Mid-Ohio Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-mid-ohio-energy-cooperative"
+    ]
+   }
+  },
+  "oh-midwest-electric": {
+   "name": "Midwest Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-midwest-electric"
+    ]
+   }
+  },
+  "oh-midwest-energy-cooperative": {
+   "name": "Midwest Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-midwest-energy-cooperative"
+    ]
+   }
+  },
+  "oh-napoleon-light-power": {
+   "name": "Napoleon Light and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-napoleon-light-power"
+    ]
+   }
+  },
+  "oh-north-central-electric-cooperative": {
+   "name": "North Central Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-north-central-electric-cooperative"
+    ]
+   }
+  },
+  "oh-north-western-electric-cooperative": {
+   "name": "North Western Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-north-western-electric-cooperative"
+    ]
+   }
+  },
+  "oh-oak-harbor": {
+   "name": "Oak Harbor Public Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-oak-harbor"
+    ]
+   }
+  },
+  "oh-oberlin-municipal-light-power": {
+   "name": "Oberlin Municipal Light and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-oberlin-municipal-light-power"
+    ]
+   }
+  },
+  "oh-ohio-edison": {
+   "name": "Ohio Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-ohio-edison"
+    ]
+   }
+  },
+  "oh-paulding-putman-electric-cooperative": {
+   "name": "Paulding-Putman Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-paulding-putman-electric-cooperative"
+    ]
+   }
+  },
+  "oh-pennsylvania-power": {
+   "name": "Pennsylvania Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-pennsylvania-power"
+    ]
+   }
+  },
+  "oh-pioneer-rural-electric-cooperative": {
+   "name": "Pioneer Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-pioneer-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-quit-carbon-oh": {
+   "name": "QuitCarbon-OH",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "oh-south-central-power": {
+   "name": "South Central Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-south-central-power"
+    ]
+   }
+  },
+  "oh-south-central-power-company": {
+   "name": "South Central Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-south-central-power-company"
+    ]
+   }
+  },
+  "oh-the-illuminating-company": {
+   "name": "The Illuminating Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-the-illuminating-company"
+    ]
+   }
+  },
+  "oh-toledo-edison": {
+   "name": "Toledo Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-toledo-edison"
+    ]
+   }
+  },
+  "oh-toledo-edison-co-the": {
+   "name": "Toledo Edison Co (The)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-toledo-edison-co-the"
+    ]
+   }
+  },
+  "oh-tri-county-rural-electric-cooperative": {
+   "name": "Tri County Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-tri-county-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-union-rural-electric-cooperative": {
+   "name": "Union Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-union-rural-electric-cooperative"
+    ]
+   }
+  },
+  "oh-village-of-edgerton": {
+   "name": "Village of Edgerton Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-village-of-edgerton"
+    ]
+   }
+  },
+  "oh-village-of-minster": {
+   "name": "Village of Minster Utilities Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-village-of-minster"
+    ]
+   }
+  },
+  "oh-village-of-versailles": {
+   "name": "Village of Versailles Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-village-of-versailles"
+    ]
+   }
+  },
+  "oh-village-of-wellington-utilities": {
+   "name": "Village of Wellington Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-village-of-wellington-utilities"
+    ]
+   }
+  },
+  "oh-village-of-yellow-springs": {
+   "name": "Village of Yellow Springs",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-village-of-yellow-springs"
+    ]
+   }
+  },
+  "oh-washington-electric-cooperative": {
+   "name": "Washington Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "oh-washington-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "oh_aepOhio_highEfficiencyForLow-IncomeProgramHELP": {
+   "name": "High Efficiency for Low-Income Program (HELP)",
+   "url": "https://www.aepohio.com/savings/home/energy/high-efficiency-low-income/",
+   "authority": "oh-aep-ohio",
+   "authority_type": "utility"
+  },
+  "oh_brewsterMunicipalElectric_efficiencySmartHomeEnergyRebates-BrewsterMunicipalElectric": {
+   "name": "Efficiency Smart Home Energy Rebates - Brewster Municipal Electric",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-brewster-municipal-electric",
+   "authority_type": "utility"
+  },
+  "oh_butlerRuralElectricCooperative_butlerRuralElectricHeatPumpRebates": {
+   "name": "Butler Rural Electric Heat Pump Rebates",
+   "url": "https://butlerrural.coop/heat-pump-rebates",
+   "authority": "oh-butler-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_butlerRuralElectricCooperative_butlerRuralElectricWaterHeaterRebates": {
+   "name": "Butler Rural Electric Water Heater Rebates",
+   "url": "https://butlerrural.coop/water-heater-rebates",
+   "authority": "oh-butler-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_carrollElectricCooperative_carrollElectricRebatesAndIncentives": {
+   "name": "Carroll Electric Rebates & Incentives",
+   "url": "https://cecpower.coop/rebates-incentive-programs",
+   "authority": "oh-carroll-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_cityOfBowlingGreen_efficiencySmartHomeEnergyRebates-BowlingGreenMunicipalUtilities": {
+   "name": "Efficiency Smart Home Energy Rebates - Bowling Green Municipal Utilities",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-city-of-bowling-green",
+   "authority_type": "utility"
+  },
+  "oh_cityOfColumbiana_efficiencySmartHomeEnergyRebates-CityOfColumbianaElectricDepartment": {
+   "name": "Efficiency Smart Home Energy Rebates - City of Columbiana Electric Department",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-city-of-columbiana",
+   "authority_type": "utility"
+  },
+  "oh_cityOfStMarysMunicipalElectricSystem_efficiencySmartHomeEnergyRebates-CityOfStMary'SMunicipalElectricSystem": {
+   "name": "Efficiency Smart Home Energy Rebates - City of St. Mary's Municipal Electric System",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-city-of-st-marys",
+   "authority_type": "utility"
+  },
+  "oh_cityOfWadsworthElectricAndCommunications_efficiencySmartHomeEnergyRebates-CityOfWadsworthElectricAndCommunications": {
+   "name": "Efficiency Smart Home Energy Rebates - City of Wadsworth Electric and Communications",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-city-of-wadsworth",
+   "authority_type": "utility"
+  },
+  "oh_consolidatedElectricCooperative_consolidatedCooperativeResidentialRebates": {
+   "name": "Consolidated Cooperative Residential Rebates",
+   "url": "https://www.consolidated.coop/electric/residential/rebates/",
+   "authority": "oh-consolidated-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_firelandsElectricCooperative_firelandsMemberPrograms": {
+   "name": "Firelands Member Programs",
+   "url": "https://firelandsec.com/member-programs",
+   "authority": "oh-firelands-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_frontierPowerCompany_frontierPowerRebates": {
+   "name": "Frontier Power Rebates",
+   "url": "https://frontier-power.com/rebate-programs-0",
+   "authority": "oh-frontier-power-company",
+   "authority_type": "utility"
+  },
+  "oh_georgetownPublicUtilities_efficiencySmartHomeEnergyRebates-GeorgetownPublicUtilities": {
+   "name": "Efficiency Smart Home Energy Rebates - Georgetown Public Utilities",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-georgetown",
+   "authority_type": "utility"
+  },
+  "oh_guernsey-MuskingumElectricCooperative_gMECRebates": {
+   "name": "GMEC Rebates",
+   "url": "https://www.gmenergy.com/water-heaters",
+   "authority": "oh-guernsey-muskingum-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_hancock-WoodElectricCooperative_hancock-WoodRebates": {
+   "name": "Hancock-Wood Rebates",
+   "url": "https://www.hwe.coop/rebates",
+   "authority": "oh-hancock-wood-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_jacksonCenterMunipalElectricSystem_efficiencySmartHomeEnergyRebates-JacksonCenterMunicipalElectricSystem": {
+   "name": "Efficiency Smart Home Energy Rebates - Jackson Center Municipal Electric System",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-jackson-center",
+   "authority_type": "utility"
+  },
+  "oh_lakeviewWaterAndLightCompany_efficiencySmartHomeEnergyRebates-LakeviewWaterAndLightCompany": {
+   "name": "Efficiency Smart Home Energy Rebates - Lakeview Water and Light Company",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-lakeview-water-light",
+   "authority_type": "utility"
+  },
+  "oh_lickingRuralElectric_theEnergyCooperativeRebatePrograms": {
+   "name": "The Energy Cooperative Rebate Programs",
+   "url": "https://myenergycoop.com/rebate-programs",
+   "authority": "oh-licking-rural-electric",
+   "authority_type": "utility"
+  },
+  "oh_lorain-MedinaRec_lMRERebatePrograms": {
+   "name": "LMRE Rebate Programs",
+   "url": "https://lmre.org/rebates-programs",
+   "authority": "oh-lorain-medina-rec",
+   "authority_type": "utility"
+  },
+  "oh_midwestElectric_midwestElectricRebatesAndIncentives": {
+   "name": "Midwest Electric Rebates and Incentives",
+   "url": "https://midwestrec.com/rebates",
+   "authority": "oh-midwest-electric",
+   "authority_type": "utility"
+  },
+  "oh_napoleonLightAndPower_efficiencySmartHomeEnergyRebates-NapoleonLightAndPower": {
+   "name": "Efficiency Smart Home Energy Rebates - Napoleon Light and Power",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-napoleon-light-power",
+   "authority_type": "utility"
+  },
+  "oh_northCentralElectricCooperative_nCERebatePrograms": {
+   "name": "NCE Rebate Programs",
+   "url": "https://www.ncelec.org/rebates-programs",
+   "authority": "oh-north-central-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_northWesternElectricCooperative_nWECRebates": {
+   "name": "NWEC Rebates",
+   "url": "https://nwec.com/rebates",
+   "authority": "oh-north-western-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_oakHarborPublicPower_efficiencySmartHomeEnergyRebates-OakHarborPublicPower": {
+   "name": "Efficiency Smart Home Energy Rebates - Oak Harbor Public Power",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-oak-harbor",
+   "authority_type": "utility"
+  },
+  "oh_oberlinMunicipalLightAndPower_efficiencySmartHomeEnergyRebates-OberlinMunicipalLightAndPower": {
+   "name": "Efficiency Smart Home Energy Rebates - Oberlin Municipal Light and Power",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-oberlin-municipal-light-power",
+   "authority_type": "utility"
+  },
+  "oh_paulding-PutmanElectricCooperative_pPECRebates": {
+   "name": "PPEC Rebates",
+   "url": "https://www.ppec.coop/rebate-programs",
+   "authority": "oh-paulding-putman-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_pioneerRuralElectricCooperative_pioneerRebatesAndIncentives": {
+   "name": "Pioneer Rebates and Incentives",
+   "url": "https://pioneerec.com/member-programs/rebates-incentives/",
+   "authority": "oh-pioneer-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_quitcarbon-Oh_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "oh-quit-carbon-oh",
+   "authority_type": "other"
+  },
+  "oh_triCountyRuralElectricCooperative_tRECRebates": {
+   "name": "TREC Rebates",
+   "url": "https://www.tricountyelectriccoop.coop/rebates",
+   "authority": "oh-tri-county-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_unionRuralElectricCooperative_uRERebates": {
+   "name": "URE Rebates",
+   "url": "https://ure.com/ways-to-save/rebate-programs-services/",
+   "authority": "oh-union-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "oh_villageOfEdgertonElectricDepartment_efficiencySmartHomeEnergyRebates-VillageOfEdgertonElectricDepartment": {
+   "name": "Efficiency Smart Home Energy Rebates - Village of Edgerton Electric Department",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-village-of-edgerton",
+   "authority_type": "utility"
+  },
+  "oh_villageOfMinsterUtilitiesDepartment_efficiencySmartHomeEnergyRebates-VillageOfMinsterUtilitiesDepartment": {
+   "name": "Efficiency Smart Home Energy Rebates - Village of Minster Utilities Department",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-village-of-minster",
+   "authority_type": "utility"
+  },
+  "oh_villageOfVersaillesUtilities_efficiencySmartHomeEnergyRebates-VillageOfVersaillesUtilities": {
+   "name": "Efficiency Smart Home Energy Rebates - Village of Versailles Utilities",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-village-of-versailles",
+   "authority_type": "utility"
+  },
+  "oh_villageOfWellingtonUtilities_efficiencySmartHomeEnergyRebates-VillageOfWellingtonUtilities": {
+   "name": "Efficiency Smart Home Energy Rebates - Village of Wellington Utilities",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-village-of-wellington-utilities",
+   "authority_type": "utility"
+  },
+  "oh_wapakonetaElectricDepartment_efficiencySmartHomeEnergyRebates-WapakonetaElectricDepartment": {
+   "name": "Efficiency Smart Home Energy Rebates - Wapakoneta Electric Department",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates",
+   "authority": "oh-city-of-wapakoneta",
+   "authority_type": "utility"
+  },
+  "oh_washingtonElectricCooperative_washingtonElectricRebates": {
+   "name": "Washington Electric Rebates",
+   "url": "https://www.weci.org/rebates-and-incentives",
+   "authority": "oh-washington-electric-cooperative",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "oh-300-fpl": {
+   "type": "fpl-percentage",
+   "source_url": "https://www.aepohio.com/savings/home/energy/high-efficiency-low-income/",
+   "description": "Ohio 300% of FPL",
+   "thresholds": {
+    "percentage": 300
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Adams County": "39001",
+  "Allen County": "39003",
+  "Ashland County": "39005",
+  "Ashtabula County": "39007",
+  "Athens County": "39009",
+  "Auglaize County": "39011",
+  "Belmont County": "39013",
+  "Brown County": "39015",
+  "Butler County": "39017",
+  "Carroll County": "39019",
+  "Champaign County": "39021",
+  "Clark County": "39023",
+  "Clermont County": "39025",
+  "Clinton County": "39027",
+  "Columbiana County": "39029",
+  "Coshocton County": "39031",
+  "Crawford County": "39033",
+  "Cuyahoga County": "39035",
+  "Darke County": "39037",
+  "Defiance County": "39039",
+  "Delaware County": "39041",
+  "Erie County": "39043",
+  "Fairfield County": "39045",
+  "Fayette County": "39047",
+  "Franklin County": "39049",
+  "Fulton County": "39051",
+  "Gallia County": "39053",
+  "Geauga County": "39055",
+  "Greene County": "39057",
+  "Guernsey County": "39059",
+  "Hamilton County": "39061",
+  "Hancock County": "39063",
+  "Hardin County": "39065",
+  "Harrison County": "39067",
+  "Henry County": "39069",
+  "Highland County": "39071",
+  "Hocking County": "39073",
+  "Holmes County": "39075",
+  "Huron County": "39077",
+  "Jackson County": "39079",
+  "Jefferson County": "39081",
+  "Knox County": "39083",
+  "Lake County": "39085",
+  "Lawrence County": "39087",
+  "Licking County": "39089",
+  "Logan County": "39091",
+  "Lorain County": "39093",
+  "Lucas County": "39095",
+  "Madison County": "39097",
+  "Mahoning County": "39099",
+  "Marion County": "39101",
+  "Medina County": "39103",
+  "Meigs County": "39105",
+  "Mercer County": "39107",
+  "Miami County": "39109",
+  "Monroe County": "39111",
+  "Montgomery County": "39113",
+  "Morgan County": "39115",
+  "Morrow County": "39117",
+  "Muskingum County": "39119",
+  "Noble County": "39121",
+  "Ottawa County": "39123",
+  "Paulding County": "39125",
+  "Perry County": "39127",
+  "Pickaway County": "39129",
+  "Pike County": "39131",
+  "Portage County": "39133",
+  "Preble County": "39135",
+  "Putnam County": "39137",
+  "Richland County": "39139",
+  "Ross County": "39141",
+  "Sandusky County": "39143",
+  "Scioto County": "39145",
+  "Seneca County": "39147",
+  "Shelby County": "39149",
+  "Stark County": "39151",
+  "Summit County": "39153",
+  "Trumbull County": "39155",
+  "Tuscarawas County": "39157",
+  "Union County": "39159",
+  "Van Wert County": "39161",
+  "Vinton County": "39163",
+  "Warren County": "39165",
+  "Washington County": "39167",
+  "Wayne County": "39169",
+  "Williams County": "39171",
+  "Wood County": "39173",
+  "Wyandot County": "39175"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"OH-1","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfBowlingGreen_efficiencySmartHomeEnergyRebates-BowlingGreenMunicipalUtilities","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Bowling Green Municipal Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-2","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_brewsterMunicipalElectric_efficiencySmartHomeEnergyRebates-BrewsterMunicipalElectric","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Brewster Municipal Electric","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-3","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfColumbiana_efficiencySmartHomeEnergyRebates-CityOfColumbianaElectricDepartment","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Columbiana Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-4","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_villageOfEdgertonElectricDepartment_efficiencySmartHomeEnergyRebates-VillageOfEdgertonElectricDepartment","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Edgerton Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-5","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_georgetownPublicUtilities_efficiencySmartHomeEnergyRebates-GeorgetownPublicUtilities","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Georgetown Public Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-6","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_jacksonCenterMunipalElectricSystem_efficiencySmartHomeEnergyRebates-JacksonCenterMunicipalElectricSystem","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Jackson Center Municipal Electric System","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-7","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_lakeviewWaterAndLightCompany_efficiencySmartHomeEnergyRebates-LakeviewWaterAndLightCompany","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Lakeview Water and Light Company","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-8","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_villageOfMinsterUtilitiesDepartment_efficiencySmartHomeEnergyRebates-VillageOfMinsterUtilitiesDepartment","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Minster Utilities Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-9","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_napoleonLightAndPower_efficiencySmartHomeEnergyRebates-NapoleonLightAndPower","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Napoleon Light and Power","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-10","in_force_from":"2024-08-01","in_force_until":"2026-12-31","program":"oh_oakHarborPublicPower_efficiencySmartHomeEnergyRebates-OakHarborPublicPower","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Oak Harbor Public Power","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-11","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_oberlinMunicipalLightAndPower_efficiencySmartHomeEnergyRebates-OberlinMunicipalLightAndPower","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Oberlin Municipal Light and Power","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-12","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfStMarysMunicipalElectricSystem_efficiencySmartHomeEnergyRebates-CityOfStMary'SMunicipalElectricSystem","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of St. Mary's Municipal Electric System","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-13","in_force_from":"2023-04-01","in_force_until":"2026-12-31","program":"oh_villageOfVersaillesUtilities_efficiencySmartHomeEnergyRebates-VillageOfVersaillesUtilities","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Versailles Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-14","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfWadsworthElectricAndCommunications_efficiencySmartHomeEnergyRebates-CityOfWadsworthElectricAndCommunications","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Wadsworth Electric and Communications","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-15","in_force_from":"2024-02-01","in_force_until":"2026-12-31","program":"oh_wapakonetaElectricDepartment_efficiencySmartHomeEnergyRebates-WapakonetaElectricDepartment","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Wapakoneta Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-16","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_villageOfWellingtonUtilities_efficiencySmartHomeEnergyRebates-VillageOfWellingtonUtilities","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebates for select electric clothes dryers.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Wellington Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-17","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfBowlingGreen_efficiencySmartHomeEnergyRebates-BowlingGreenMunicipalUtilities","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump","source":{"cite":"Efficiency Smart Home Energy Rebates - Bowling Green Municipal Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-18","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_brewsterMunicipalElectric_efficiencySmartHomeEnergyRebates-BrewsterMunicipalElectric","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Brewster Municipal Electric","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-19","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfColumbiana_efficiencySmartHomeEnergyRebates-CityOfColumbianaElectricDepartment","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Columbiana Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-20","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_villageOfEdgertonElectricDepartment_efficiencySmartHomeEnergyRebates-VillageOfEdgertonElectricDepartment","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Edgerton Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-21","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_georgetownPublicUtilities_efficiencySmartHomeEnergyRebates-GeorgetownPublicUtilities","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Georgetown Public Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-22","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_jacksonCenterMunipalElectricSystem_efficiencySmartHomeEnergyRebates-JacksonCenterMunicipalElectricSystem","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Jackson Center Municipal Electric System","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-23","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_lakeviewWaterAndLightCompany_efficiencySmartHomeEnergyRebates-LakeviewWaterAndLightCompany","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Lakeview Water and Light Company","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-24","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_villageOfMinsterUtilitiesDepartment_efficiencySmartHomeEnergyRebates-VillageOfMinsterUtilitiesDepartment","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Minster Utilities Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-25","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_napoleonLightAndPower_efficiencySmartHomeEnergyRebates-NapoleonLightAndPower","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Napoleon Light and Power","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-26","in_force_from":"2024-08-01","in_force_until":"2026-12-31","program":"oh_oakHarborPublicPower_efficiencySmartHomeEnergyRebates-OakHarborPublicPower","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Oak Harbor Public Power","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-27","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_oberlinMunicipalLightAndPower_efficiencySmartHomeEnergyRebates-OberlinMunicipalLightAndPower","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Oberlin Municipal Light and Power","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-28","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfStMarysMunicipalElectricSystem_efficiencySmartHomeEnergyRebates-CityOfStMary'SMunicipalElectricSystem","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of St. Mary's Municipal Electric System","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-29","in_force_from":"2023-04-01","in_force_until":"2026-12-31","program":"oh_villageOfVersaillesUtilities_efficiencySmartHomeEnergyRebates-VillageOfVersaillesUtilities","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Versailles Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-30","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_cityOfWadsworthElectricAndCommunications_efficiencySmartHomeEnergyRebates-CityOfWadsworthElectricAndCommunications","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Wadsworth Electric and Communications","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-31","in_force_from":"2024-02-01","in_force_until":"2026-12-31","program":"oh_wapakonetaElectricDepartment_efficiencySmartHomeEnergyRebates-WapakonetaElectricDepartment","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Wapakoneta Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-32","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"oh_villageOfWellingtonUtilities_efficiencySmartHomeEnergyRebates-VillageOfWellingtonUtilities","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Village of Wellington Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-33","in_force_from":null,"in_force_until":null,"program":"oh_butlerRuralElectricCooperative_butlerRuralElectricHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for an air source heat pump. Must use a qualified contractor.","source":{"cite":"Butler Rural Electric Heat Pump Rebates","url":"https://butlerrural.coop/heat-pump-rebates"}},
+{"id":"OH-34","in_force_from":null,"in_force_until":null,"program":"oh_butlerRuralElectricCooperative_butlerRuralElectricHeatPumpRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":600,"maximum":1200},"text":"Up to $1200 rebate for a ground source heat pump. Must use a qualified contractor.","source":{"cite":"Butler Rural Electric Heat Pump Rebates","url":"https://butlerrural.coop/heat-pump-rebates"}},
+{"id":"OH-35","in_force_from":null,"in_force_until":null,"program":"oh_butlerRuralElectricCooperative_butlerRuralElectricWaterHeaterRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","account_credit"],"amount":{"type":"dollar_amount","number":650,"minimum":350,"maximum":650},"text":"Up to $650 rebate for a water heater purchased through Butler Rural Electric Coop, depending on size of tank.","source":{"cite":"Butler Rural Electric Water Heater Rebates","url":"https://butlerrural.coop/water-heater-rebates"}},
+{"id":"OH-43","in_force_from":null,"in_force_until":null,"program":"oh_consolidatedElectricCooperative_consolidatedCooperativeResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Up to $400 account credit for a heat pump water heater.","source":{"cite":"Consolidated Cooperative Residential Rebates","url":"https://www.consolidated.coop/electric/residential/rebates/"}},
+{"id":"OH-44","in_force_from":null,"in_force_until":null,"program":"oh_consolidatedElectricCooperative_consolidatedCooperativeResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":600},"text":"$600 account credit for a ducted or ductless air source heat pump.","source":{"cite":"Consolidated Cooperative Residential Rebates","url":"https://www.consolidated.coop/electric/residential/rebates/"}},
+{"id":"OH-45","in_force_from":null,"in_force_until":null,"program":"oh_consolidatedElectricCooperative_consolidatedCooperativeResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":800},"text":"$800 account credit for a ground source heat pump.","source":{"cite":"Consolidated Cooperative Residential Rebates","url":"https://www.consolidated.coop/electric/residential/rebates/"}},
+{"id":"OH-46","in_force_from":null,"in_force_until":null,"program":"oh_consolidatedElectricCooperative_consolidatedCooperativeResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 account credit for installation of a level 2 electric vehicle charger.","source":{"cite":"Consolidated Cooperative Residential Rebates","url":"https://www.consolidated.coop/electric/residential/rebates/"}},
+{"id":"OH-47","in_force_from":null,"in_force_until":null,"program":"oh_aepOhio_highEfficiencyForLow-IncomeProgramHELP","items":["efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy assessment and low- or no-cost upgrades recommended by the assessment including HVAC, weatherization, and a water heater.","source":{"cite":"High Efficiency for Low-Income Program (HELP)","url":"https://www.aepohio.com/savings/home/energy/high-efficiency-low-income/"},"low_income":"oh-300-fpl"},
+{"id":"OH-52","in_force_from":null,"in_force_until":null,"program":"oh_frontierPowerCompany_frontierPowerRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for a heat pump water heater.","source":{"cite":"Frontier Power Rebates","url":"https://frontier-power.com/rebate-programs-0"}},
+{"id":"OH-53","in_force_from":null,"in_force_until":null,"program":"oh_guernsey-MuskingumElectricCooperative_gMECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a ground source heat pump.","source":{"cite":"GMEC Rebates","url":"https://www.gmenergy.com/water-heaters"}},
+{"id":"OH-54","in_force_from":null,"in_force_until":null,"program":"oh_guernsey-MuskingumElectricCooperative_gMECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an air source heat pump.","source":{"cite":"GMEC Rebates","url":"https://www.gmenergy.com/water-heaters"}},
+{"id":"OH-55","in_force_from":null,"in_force_until":null,"program":"oh_guernsey-MuskingumElectricCooperative_gMECRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Up to $250 rebate and wholesale pricing for an electric water heater when purchased through GMEC.","source":{"cite":"GMEC Rebates","url":"https://www.gmenergy.com/water-heaters"}},
+{"id":"OH-56","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_hancock-WoodElectricCooperative_hancock-WoodRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":300,"maximum":700},"text":"Up to $700 rebate for a ductless mini-split heat pump.","source":{"cite":"Hancock-Wood Rebates","url":"https://www.hwe.coop/rebates"}},
+{"id":"OH-57","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_hancock-WoodElectricCooperative_hancock-WoodRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"Hancock-Wood Rebates","url":"https://www.hwe.coop/rebates"}},
+{"id":"OH-58","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_hancock-WoodElectricCooperative_hancock-WoodRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900,"maximum":900},"text":"Up to $900 rebate for a ground source heat pump.","source":{"cite":"Hancock-Wood Rebates","url":"https://www.hwe.coop/rebates"}},
+{"id":"OH-59","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_hancock-WoodElectricCooperative_hancock-WoodRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"Up to $400 rebate for a heat pump water heater.","source":{"cite":"Hancock-Wood Rebates","url":"https://www.hwe.coop/rebates"}},
+{"id":"OH-60","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_hancock-WoodElectricCooperative_hancock-WoodRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for an air source heat pump.","source":{"cite":"Hancock-Wood Rebates","url":"https://www.hwe.coop/rebates"}},
+{"id":"OH-61","in_force_from":null,"in_force_until":null,"program":"oh_lickingRuralElectric_theEnergyCooperativeRebatePrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":400,"maximum":600},"text":"Up to $600 rebate for an air source heat pump.","source":{"cite":"The Energy Cooperative Rebate Programs","url":"https://myenergycoop.com/rebate-programs"}},
+{"id":"OH-62","in_force_from":null,"in_force_until":null,"program":"oh_lickingRuralElectric_theEnergyCooperativeRebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for a ground source heat pump.","source":{"cite":"The Energy Cooperative Rebate Programs","url":"https://myenergycoop.com/rebate-programs"}},
+{"id":"OH-63","in_force_from":null,"in_force_until":null,"program":"oh_lickingRuralElectric_theEnergyCooperativeRebatePrograms","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"The Energy Cooperative Rebate Programs","url":"https://myenergycoop.com/rebate-programs"}},
+{"id":"OH-64","in_force_from":null,"in_force_until":null,"program":"oh_lorain-MedinaRec_lMRERebatePrograms","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":75,"maximum":500},"text":"Up to $500 rebate for an electric water heater, depending on type.","source":{"cite":"LMRE Rebate Programs","url":"https://lmre.org/rebates-programs"}},
+{"id":"OH-65","in_force_from":null,"in_force_until":null,"program":"oh_lorain-MedinaRec_lMRERebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for a geothermal heat pump system.","source":{"cite":"LMRE Rebate Programs","url":"https://lmre.org/rebates-programs"}},
+{"id":"OH-66","in_force_from":null,"in_force_until":null,"program":"oh_lorain-MedinaRec_lMRERebatePrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for an air source heat pump system.","source":{"cite":"LMRE Rebate Programs","url":"https://lmre.org/rebates-programs"}},
+{"id":"OH-67","in_force_from":null,"in_force_until":null,"program":"oh_midwestElectric_midwestElectricRebatesAndIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":800},"text":"$800 bill credit for a geothermal heat pump system.","source":{"cite":"Midwest Electric Rebates and Incentives","url":"https://midwestrec.com/rebates"}},
+{"id":"OH-68","in_force_from":null,"in_force_until":null,"program":"oh_midwestElectric_midwestElectricRebatesAndIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":600,"minimum":300,"maximum":600},"text":"Up to $600 bill credit for an air source heat pump.","source":{"cite":"Midwest Electric Rebates and Incentives","url":"https://midwestrec.com/rebates"}},
+{"id":"OH-69","in_force_from":null,"in_force_until":null,"program":"oh_midwestElectric_midwestElectricRebatesAndIncentives","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"minimum":200,"maximum":500},"text":"Up to $500 bill credit for an electric water heater, depending on type.","source":{"cite":"Midwest Electric Rebates and Incentives","url":"https://midwestrec.com/rebates"}},
+{"id":"OH-70","in_force_from":null,"in_force_until":null,"program":"oh_midwestElectric_midwestElectricRebatesAndIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 bill credit for a level 2 electric vehicle charger.","source":{"cite":"Midwest Electric Rebates and Incentives","url":"https://midwestrec.com/rebates"}},
+{"id":"OH-71","in_force_from":null,"in_force_until":null,"program":"oh_northCentralElectricCooperative_nCERebatePrograms","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"minimum":200,"maximum":500},"text":"Up to $500 bill credit for an electric water heater, depending on type.","source":{"cite":"NCE Rebate Programs","url":"https://www.ncelec.org/rebates-programs"}},
+{"id":"OH-72","in_force_from":null,"in_force_until":null,"program":"oh_northCentralElectricCooperative_nCERebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for a ground source heat pump.","source":{"cite":"NCE Rebate Programs","url":"https://www.ncelec.org/rebates-programs"}},
+{"id":"OH-73","in_force_from":null,"in_force_until":null,"program":"oh_northCentralElectricCooperative_nCERebatePrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for an air source heat pump system.","source":{"cite":"NCE Rebate Programs","url":"https://www.ncelec.org/rebates-programs"}},
+{"id":"OH-74","in_force_from":null,"in_force_until":null,"program":"oh_northCentralElectricCooperative_nCERebatePrograms","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 rebate for installation of a level 2 electric vehicle charger.","source":{"cite":"NCE Rebate Programs","url":"https://www.ncelec.org/rebates-programs"}},
+{"id":"OH-75","in_force_from":null,"in_force_until":null,"program":"oh_northCentralElectricCooperative_nCERebatePrograms","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"Up to $800 rebate for insulation improvements.","source":{"cite":"NCE Rebate Programs","url":"https://www.ncelec.org/rebates-programs"}},
+{"id":"OH-76","in_force_from":null,"in_force_until":null,"program":"oh_northCentralElectricCooperative_nCERebatePrograms","items":["air_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"Up to $400 rebate for air sealing improvements.","source":{"cite":"NCE Rebate Programs","url":"https://www.ncelec.org/rebates-programs"}},
+{"id":"OH-77","in_force_from":null,"in_force_until":null,"program":"oh_northWesternElectricCooperative_nWECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for a ground source heat pump.","source":{"cite":"NWEC Rebates","url":"https://nwec.com/rebates"}},
+{"id":"OH-78","in_force_from":null,"in_force_until":null,"program":"oh_northWesternElectricCooperative_nWECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for an air source heat pump system.","source":{"cite":"NWEC Rebates","url":"https://nwec.com/rebates"}},
+{"id":"OH-80","in_force_from":null,"in_force_until":null,"program":"oh_paulding-PutmanElectricCooperative_pPECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":300,"minimum":200,"maximum":300},"text":"Up to $300 account credit for an air source heat pump.","source":{"cite":"PPEC Rebates","url":"https://www.ppec.coop/rebate-programs"}},
+{"id":"OH-81","in_force_from":null,"in_force_until":null,"program":"oh_paulding-PutmanElectricCooperative_pPECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":450},"text":"$450 account credit for a ground source heat pump.","source":{"cite":"PPEC Rebates","url":"https://www.ppec.coop/rebate-programs"}},
+{"id":"OH-82","in_force_from":null,"in_force_until":null,"program":"oh_paulding-PutmanElectricCooperative_pPECRebates","items":["attic_or_roof_insulation","basement_insulation","air_sealing"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.5,"maximum":600},"text":"50% of project cost up to $600 account credit for insulation and air sealing.","source":{"cite":"PPEC Rebates","url":"https://www.ppec.coop/rebate-programs"}},
+{"id":"OH-83","in_force_from":null,"in_force_until":null,"program":"oh_paulding-PutmanElectricCooperative_pPECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200},"text":"$200 bill credit for a level 2 electric vehicle charger.","source":{"cite":"PPEC Rebates","url":"https://www.ppec.coop/rebate-programs"}},
+{"id":"OH-84","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_pioneerRuralElectricCooperative_pioneerRebatesAndIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":1000,"minimum":800,"maximum":1400},"text":"Up to $1,000 bill credit for installation of a geothermal heat pump system.","source":{"cite":"Pioneer Rebates and Incentives","url":"https://pioneerec.com/member-programs/rebates-incentives/"}},
+{"id":"OH-85","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_pioneerRuralElectricCooperative_pioneerRebatesAndIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"minimum":200,"maximum":500},"text":"Up to $500 bill credit for installation of an air source heat pump.","source":{"cite":"Pioneer Rebates and Incentives","url":"https://pioneerec.com/member-programs/rebates-incentives/"}},
+{"id":"OH-86","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_pioneerRuralElectricCooperative_pioneerRebatesAndIncentives","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400,"minimum":75,"maximum":500},"text":"Up to $400 bill credit for installation of a heat pump water heater or electric water heater.","source":{"cite":"Pioneer Rebates and Incentives","url":"https://pioneerec.com/member-programs/rebates-incentives/"}},
+{"id":"OH-87","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_pioneerRuralElectricCooperative_pioneerRebatesAndIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 bill credit for a level 2 electric vehicle charger.","source":{"cite":"Pioneer Rebates and Incentives","url":"https://pioneerec.com/member-programs/rebates-incentives/"}},
+{"id":"OH-88","in_force_from":null,"in_force_until":null,"program":"oh_triCountyRuralElectricCooperative_tRECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an air source heat pump.","source":{"cite":"TREC Rebates","url":"https://www.tricountyelectriccoop.coop/rebates"}},
+{"id":"OH-89","in_force_from":null,"in_force_until":null,"program":"oh_triCountyRuralElectricCooperative_tRECRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for an electric water heater.","source":{"cite":"TREC Rebates","url":"https://www.tricountyelectriccoop.coop/rebates"}},
+{"id":"OH-90","in_force_from":null,"in_force_until":null,"program":"oh_triCountyRuralElectricCooperative_tRECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 for a ground source heat pump.","source":{"cite":"TREC Rebates","url":"https://www.tricountyelectriccoop.coop/rebates"}},
+{"id":"OH-95","in_force_from":null,"in_force_until":null,"program":"oh_washingtonElectricCooperative_washingtonElectricRebates","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for an electric water heater.","source":{"cite":"Washington Electric Rebates","url":"https://www.weci.org/rebates-and-incentives"}},
+{"id":"OH-96","in_force_from":null,"in_force_until":null,"program":"oh_washingtonElectricCooperative_washingtonElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for a geothermal heat pump system.","source":{"cite":"Washington Electric Rebates","url":"https://www.weci.org/rebates-and-incentives"}},
+{"id":"OH-97","in_force_from":null,"in_force_until":null,"program":"oh_butlerRuralElectricCooperative_butlerRuralElectricWaterHeaterRebates","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"Up to $650 rebate for an electric water heater.","source":{"cite":"Butler Rural Electric Water Heater Rebates","url":"https://butlerrural.coop/water-heater-rebates"}},
+{"id":"OH-98","in_force_from":null,"in_force_until":null,"program":"oh_butlerRuralElectricCooperative_butlerRuralElectricHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for an air source heat pump.","source":{"cite":"Butler Rural Electric Heat Pump Rebates","url":"https://butlerrural.coop/heat-pump-rebates"}},
+{"id":"OH-99","in_force_from":null,"in_force_until":null,"program":"oh_butlerRuralElectricCooperative_butlerRuralElectricHeatPumpRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"Up to $1,200 rebate for a ground source heat pump.  Member also qualify for reduced electricity cost.","source":{"cite":"Butler Rural Electric Heat Pump Rebates","url":"https://butlerrural.coop/geothermal-rebates"}},
+{"id":"OH-100","in_force_from":null,"in_force_until":null,"program":"oh_consolidatedElectricCooperative_consolidatedCooperativeResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"Up to $250 account credit for an electric water heater.","source":{"cite":"Consolidated Cooperative Residential Rebates","url":"https://www.consolidated.coop/electric/residential/rebates/"}},
+{"id":"OH-101","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_cityOfBowlingGreen_efficiencySmartHomeEnergyRebates-BowlingGreenMunicipalUtilities","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"Efficiency Smart Home Energy Rebates - Bowling Green Municipal Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-102","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_cityOfBowlingGreen_efficiencySmartHomeEnergyRebates-BowlingGreenMunicipalUtilities","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"minimum":350,"maximum":750},"text":"Up to $750 rebate for a cold climate heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Bowling Green Municipal Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-103","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_cityOfBowlingGreen_efficiencySmartHomeEnergyRebates-BowlingGreenMunicipalUtilities","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified smart thermostat, limit 2.","source":{"cite":"Efficiency Smart Home Energy Rebates - Bowling Green Municipal Utilities","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-104","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_brewsterMunicipalElectric_efficiencySmartHomeEnergyRebates-BrewsterMunicipalElectric","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"Efficiency Smart Home Energy Rebates - Brewster Municipal Electric","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-105","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_brewsterMunicipalElectric_efficiencySmartHomeEnergyRebates-BrewsterMunicipalElectric","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"minimum":350,"maximum":750},"text":"Up to $750 rebate for a cold climate heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Brewster Municipal Electric","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-106","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_brewsterMunicipalElectric_efficiencySmartHomeEnergyRebates-BrewsterMunicipalElectric","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified smart thermostat, limit 2.","source":{"cite":"Efficiency Smart Home Energy Rebates - Brewster Municipal Electric","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-107","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_cityOfColumbiana_efficiencySmartHomeEnergyRebates-CityOfColumbianaElectricDepartment","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Columbiana Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-108","in_force_from":null,"in_force_until":"2026-12-31","program":"oh_cityOfColumbiana_efficiencySmartHomeEnergyRebates-CityOfColumbianaElectricDepartment","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"minimum":350,"maximum":750},"text":"Up to $750 rebate for an ENERGY STAR certified cold climate air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Columbiana Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}},
+{"id":"OH-109","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"oh_cityOfColumbiana_efficiencySmartHomeEnergyRebates-CityOfColumbianaElectricDepartment","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR certified smart thermostat, limit 2.","source":{"cite":"Efficiency Smart Home Energy Rebates - City of Columbiana Electric Department","url":"https://www.efficiencysmart.org/home-energy-rebates"}}
+ ]
+}

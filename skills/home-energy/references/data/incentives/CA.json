@@ -1,0 +1,1287 @@
+{
+ "about": "Rewiring America incentive data for California, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "": {
+   "name": "QuitCarbon-CA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ca-alameda-municipal-power": {
+   "name": "Alameda Municipal Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-alameda-municipal-power"
+    ]
+   }
+  },
+  "ca-anaheim-public-utilities": {
+   "name": "Anaheim Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-anaheim-public-utilities"
+    ]
+   }
+  },
+  "ca-anza-electric-cooperative": {
+   "name": "Anza Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-anza-electric-cooperative"
+    ]
+   }
+  },
+  "ca-bay-area-regional-energy-network-bay-ren": {
+   "name": "Bay Area Regional Energy Network (BayREN)",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "ca-pacific-gas-and-electric",
+     "ca-san-diego-gas-and-electric",
+     "ca-southern-california-edison"
+    ]
+   }
+  },
+  "ca-bear-valley-electric-service": {
+   "name": "Bear Valley Electric Service",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-bear-valley-electric-service"
+    ]
+   }
+  },
+  "ca-burbank-water-and-power": {
+   "name": "Burbank Water and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-burbank-water-and-power"
+    ]
+   }
+  },
+  "ca-california-energy-commission": {
+   "name": "California Energy Commission",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ca-california-public-utilities-commission": {
+   "name": "California Public Utilities Commission",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ca-central-coast-community-energy": {
+   "name": "Central Coast Community Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-central-coast-community-energy"
+    ]
+   }
+  },
+  "ca-city-and-county-of-san-francisco": {
+   "name": "City & County of San Francisco",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-and-county-of-san-francisco"
+    ]
+   }
+  },
+  "ca-city-of-azusa": {
+   "name": "City of Azusa",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-azusa"
+    ]
+   }
+  },
+  "ca-city-of-banning": {
+   "name": "City of Banning",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-banning"
+    ]
+   }
+  },
+  "ca-city-of-colton": {
+   "name": "City of Colton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-colton"
+    ]
+   }
+  },
+  "ca-city-of-corona": {
+   "name": "City of Corona",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-corona"
+    ]
+   }
+  },
+  "ca-city-of-escondido": {
+   "name": "City of Escondido",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-escondido"
+    ]
+   }
+  },
+  "ca-city-of-healdsburg": {
+   "name": "City of Healdsburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-healdsburg"
+    ]
+   }
+  },
+  "ca-city-of-lompoc": {
+   "name": "City of Lompoc",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-lompoc"
+    ]
+   }
+  },
+  "ca-city-of-moreno-valley": {
+   "name": "City of Moreno Valley",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-moreno-valley"
+    ]
+   }
+  },
+  "ca-city-of-palo-alto-utilities": {
+   "name": "City of Palo Alto Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-palo-alto-utilities"
+    ]
+   }
+  },
+  "ca-city-of-redding": {
+   "name": "City of Redding",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-redding"
+    ]
+   }
+  },
+  "ca-city-of-shasta-lake": {
+   "name": "City of Shasta Lake",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-shasta-lake"
+    ]
+   }
+  },
+  "ca-city-of-ukiah": {
+   "name": "City of Ukiah",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-ukiah"
+    ]
+   }
+  },
+  "ca-city-of-vernon": {
+   "name": "City of Vernon",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-city-of-vernon"
+    ]
+   }
+  },
+  "ca-energy-smart-homes": {
+   "name": "Energy Smart Homes",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "ca-pacific-gas-and-electric",
+     "ca-san-diego-gas-and-electric",
+     "ca-southern-california-edison"
+    ]
+   }
+  },
+  "ca-glendale-water-and-power": {
+   "name": "Glendale Water and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-glendale-water-and-power"
+    ]
+   }
+  },
+  "ca-grid-alternatives": {
+   "name": "GRID Alternatives",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ca-imperial-irrigation-district": {
+   "name": "Imperial Irrigation District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-imperial-irrigation-district"
+    ]
+   }
+  },
+  "ca-lassen-municipal-utility-district": {
+   "name": "Lassen Municipal Utility District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-lassen-municipal-utility-district"
+    ]
+   }
+  },
+  "ca-liberty-utilities": {
+   "name": "Liberty Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-liberty-utilities"
+    ]
+   }
+  },
+  "ca-lodi-electric-utility": {
+   "name": "Lodi Electric Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-lodi-electric-utility"
+    ]
+   }
+  },
+  "ca-los-angeles-department-of-water-and-power": {
+   "name": "Los Angeles Department of Water and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-los-angeles-department-of-water-and-power"
+    ]
+   }
+  },
+  "ca-merced-irrigation-district": {
+   "name": "Merced Irrigation District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-merced-irrigation-district"
+    ]
+   }
+  },
+  "ca-modesto-irrigation-district": {
+   "name": "Modesto Irrigation District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-modesto-irrigation-district"
+    ]
+   }
+  },
+  "ca-pacific-gas-and-electric": {
+   "name": "Pacific Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-pacific-gas-and-electric"
+    ]
+   }
+  },
+  "ca-pacific-power": {
+   "name": "Pacific Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-pacific-power"
+    ]
+   }
+  },
+  "ca-pasadena-water-and-power": {
+   "name": "Pasadena Water and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-pasadena-water-and-power"
+    ]
+   }
+  },
+  "ca-peninsula-clean-energy": {
+   "name": "Peninsula Clean Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-peninsula-clean-energy"
+    ]
+   }
+  },
+  "ca-plumas-sierra-rural-electric-cooperative": {
+   "name": "Plumas-Sierra Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-plumas-sierra-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ca-rancho-cucamonga-ca-city-of": {
+   "name": "Rancho Cucamonga CA (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-rancho-cucamonga-ca-city-of"
+    ]
+   }
+  },
+  "ca-redwood-coast-energy-authority": {
+   "name": "Redwood Coast Energy Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-redwood-coast-energy-authority"
+    ]
+   }
+  },
+  "ca-rewiring-america": {
+   "name": "Rewiring America",
+   "type": "other",
+   "area": {
+    "counties": [
+     "San Mateo County",
+     "Santa Clara County"
+    ]
+   }
+  },
+  "ca-riverside-public-utilities": {
+   "name": "Riverside Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-riverside-public-utilities"
+    ]
+   }
+  },
+  "ca-roseville-electric": {
+   "name": "Roseville Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-roseville-electric"
+    ]
+   }
+  },
+  "ca-sacramento-municipal-utility-district": {
+   "name": "Sacramento Municipal Utility District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-sacramento-municipal-utility-district"
+    ]
+   }
+  },
+  "ca-san-diego-gas-and-electric": {
+   "name": "San Diego Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-san-diego-gas-and-electric"
+    ]
+   }
+  },
+  "ca-san-jose-clean-energy": {
+   "name": "San Jose Clean Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-san-jose-clean-energy"
+    ]
+   }
+  },
+  "ca-sierra-pacific-power": {
+   "name": "Sierra Pacific Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-sierra-pacific-power"
+    ]
+   }
+  },
+  "ca-silicon-valley-power": {
+   "name": "Silicon Valley Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-silicon-valley-power"
+    ]
+   }
+  },
+  "ca-southern-cal-gas": {
+   "name": "Southern Cal Gas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-southern-cal-gas"
+    ]
+   }
+  },
+  "ca-southern-california-edison": {
+   "name": "Southern California Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-southern-california-edison"
+    ]
+   }
+  },
+  "ca-surprise-valley-electric-corp": {
+   "name": "Surprise Valley Electric Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-surprise-valley-electric-corp"
+    ]
+   }
+  },
+  "ca-surprise-valley-electrification": {
+   "name": "Surprise Valley Electrification",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-surprise-valley-electrification"
+    ]
+   }
+  },
+  "ca-trinity-public-utilities-district": {
+   "name": "Trinity Public Utilities District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-trinity-public-utilities-district"
+    ]
+   }
+  },
+  "ca-truckee-donner-public-utility-district": {
+   "name": "Truckee Donner Public Utility District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-truckee-donner-public-utility-district"
+    ]
+   }
+  },
+  "ca-turlock-irrigation-district": {
+   "name": "Turlock Irrigation District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-turlock-irrigation-district"
+    ]
+   }
+  },
+  "ca-valley-electric-association": {
+   "name": "Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ca-valley-electric-association"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ca_CaliforniaEnergySmartHomes": {
+   "name": "California Energy-Smart Homes",
+   "url": "https://caenergysmarthomes.com/",
+   "authority": "ca-energy-smart-homes",
+   "authority_type": "other"
+  },
+  "ca_alamedaMunicipalPower_alamedaMPRebatesAndIncentives": {
+   "name": "Alameda MP Rebates and Incentives",
+   "url": "https://www.alamedamp.com/407/Rebates-and-Incentives",
+   "authority": "ca-alameda-municipal-power",
+   "authority_type": "utility"
+  },
+  "ca_anaheimPublicUtilities_anaheimEnergyRebates": {
+   "name": "Anaheim Energy Rebates",
+   "url": "https://anaheim.net/936/Energy-Rebates-Programs",
+   "authority": "ca-anaheim-public-utilities",
+   "authority_type": "utility"
+  },
+  "ca_bayAreaRegionalEnergyNetworkBayren_greenLabelingProgram": {
+   "name": "Green Labeling Program",
+   "url": "http://www.bayren.org/HES",
+   "authority": "ca-bay-area-regional-energy-network-bay-ren",
+   "authority_type": "other"
+  },
+  "ca_bayAreaRegionalEnergyNetworkBayren_rebates:SingleFamilyHomeowners": {
+   "name": "Rebates: Single Family Homeowners",
+   "url": "https://www.bayren.org/home-rebates",
+   "authority": "ca-bay-area-regional-energy-network-bay-ren",
+   "authority_type": "other"
+  },
+  "ca_bearValleyElectricService_bearValleyEnergySavingsAssistanceProgramESAP": {
+   "name": "Bear Valley Energy Savings Assistance Program (ESAP)",
+   "url": "https://www.bvesinc.com/customer-service/assistance-programs/energy-savings-assistance-program",
+   "authority": "ca-bear-valley-electric-service",
+   "authority_type": "utility"
+  },
+  "ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram": {
+   "name": "Burbank Residential Building Electrification Program",
+   "url": "https://burbankwaterandpower.com/images/administrative/downloads/Electrification_Rebate_Program_Form_v08-06-25.pdf",
+   "authority": "ca-burbank-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_burbankWaterAndPower_burbankResidentialRebates": {
+   "name": "Burbank Residential Rebates",
+   "url": "https://www.burbankwaterandpower.com/conservation/residential-programs-rebates/residential-rebates",
+   "authority": "ca-burbank-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_californiaPublicUtilitiesCommission_disadvantagedCommunities-Single-FamilySolarHomesDAC-SASH": {
+   "name": "Disadvantaged Communities - Single-family Solar Homes (DAC-SASH)",
+   "url": "https://gridalternatives.org/what-we-do/program-administration/dac-sash",
+   "authority": "ca-california-public-utilities-commission",
+   "authority_type": "state"
+  },
+  "ca_californiaPublicUtilitiesCommission_goldenStateRebatesProgram": {
+   "name": "Golden State Rebates Program",
+   "url": "https://goldenstaterebates.clearesult.com/heat-pump-water-heater-replacing-electric-water-heater",
+   "authority": "ca-california-public-utilities-commission",
+   "authority_type": "state"
+  },
+  "ca_centralCoastCommunityEnergy_centralCoastCommunityEnergyElectrifyYourHomeProgram": {
+   "name": "Central Coast Community Energy Electrify Your Home Program",
+   "url": "https://3cenergy.org/rebates/electrify-your-home/",
+   "authority": "ca-central-coast-community-energy",
+   "authority_type": "utility"
+  },
+  "ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates": {
+   "name": "Central Coast Electrify Your Ride Residential Rebates",
+   "url": "https://admin.brightaction.app/resource/electrify-your-ride",
+   "authority": "ca-central-coast-community-energy",
+   "authority_type": "utility"
+  },
+  "ca_centralCoastCommunityEnergy_single-FamilyConnectedHeatPumpWaterHeaterIncentive": {
+   "name": "Single-Family Connected Heat Pump Water Heater Incentive",
+   "url": "https://3cenergy.org/rebates/electrify-your-home/",
+   "authority": "ca-central-coast-community-energy",
+   "authority_type": "utility"
+  },
+  "ca_centralCoastCommunityEnergy_single-FamilyNon-ConnectedHeatPumpWaterHeaterElectricalUpgradeIncentive": {
+   "name": "Single-Family Non-Connected Heat Pump Water Heater Electrical Upgrade Incentive",
+   "url": "https://switchison.cleanenergyconnection.org/",
+   "authority": "ca-central-coast-community-energy",
+   "authority_type": "utility"
+  },
+  "ca_centralCoastCommunityEnergy_single-FamilyUnitarySplitSystemAndMini/Multi-SplitHeatPumpElectricalUpgrades": {
+   "name": "Single-Family Unitary Split System and Mini/Multi-Split Heat Pump Electrical Upgrades",
+   "url": "https://switchison.cleanenergyconnection.org/",
+   "authority": "ca-central-coast-community-energy",
+   "authority_type": "utility"
+  },
+  "ca_cityOfLompoc_lompocRebateAndConservationProgram": {
+   "name": "Lompoc Rebate and Conservation Program",
+   "url": "https://www.cityoflompoc.com/government/departments/utilities/conservation",
+   "authority": "ca-city-of-lompoc",
+   "authority_type": "utility"
+  },
+  "ca_cityOfPaloAltoUtilities_paloAltoSwitchToAnElectricWaterHeater": {
+   "name": "Palo Alto Switch to an Electric Water Heater",
+   "url": "https://www.cityofpaloalto.org/Departments/Utilities/Sustainability/Ways-to-Save",
+   "authority": "ca-city-of-palo-alto-utilities",
+   "authority_type": "utility"
+  },
+  "ca_cityOfRedding_cityOfReddingResidentialElectrificationRebates": {
+   "name": "City of Redding Residential Electrification Rebates",
+   "url": "https://www.cityofredding.gov/government/departments/redding_electric_utility/residential/residential_electrification_rebates.php",
+   "authority": "ca-city-of-redding",
+   "authority_type": "utility"
+  },
+  "ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram": {
+   "name": "Glendale Water and Power Home Energy and Water Saving Rebates Program",
+   "url": "https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program",
+   "authority": "ca-glendale-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_glendaleWaterAndPower_smartHomeRebateProgram": {
+   "name": "Smart Home Rebate Program",
+   "url": "https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program",
+   "authority": "ca-glendale-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_imperialIrrigationDistrict_2023ENERGYREWARDSPROGRAM": {
+   "name": "2023 ENERGY REWARDS PROGRAM",
+   "url": "https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates",
+   "authority": "ca-imperial-irrigation-district",
+   "authority_type": "utility"
+  },
+  "ca_imperialIrrigationDistrict_imperialIrrigationDistrictEnergyRewardsProgram": {
+   "name": "Imperial Irrigation District Energy Rewards Program",
+   "url": "https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates",
+   "authority": "ca-imperial-irrigation-district",
+   "authority_type": "utility"
+  },
+  "ca_lassenMunicipalUtilityDistrict_lMUDResidentialRebates": {
+   "name": "LMUD Residential Rebates",
+   "url": "https://www.lmud.org/customer-services/rebates-solar/residential-rebates/",
+   "authority": "ca-lassen-municipal-utility-district",
+   "authority_type": "utility"
+  },
+  "ca_libertyUtilities_energySavingsAssistanceProgramESAP": {
+   "name": "Energy Savings Assistance Program (ESAP)",
+   "url": "https://california.libertyutilities.com/portola/residential/smart-energy-use/electric/energy-savings-assistance-program.html",
+   "authority": "ca-liberty-utilities",
+   "authority_type": "utility"
+  },
+  "ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram": {
+   "name": "Liberty Utilities Residential Heat Pump Incentive Program",
+   "url": "https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html",
+   "authority": "ca-liberty-utilities",
+   "authority_type": "utility"
+  },
+  "ca_lodiElectricUtility_lodiElectricUtilityResidentialRebates": {
+   "name": "Lodi Electric Utility Residential Rebates",
+   "url": "https://www.lodi.gov/909/Residential-Rebates#:~:text=Appliance%2FProduct%20Rebate&text=Appliances%20and%20products%20must%20be,City%20of%20Lodi%20utility%20bill.",
+   "authority": "ca-lodi-electric-utility",
+   "authority_type": "utility"
+  },
+  "ca_losAngelesDepartmentOfWaterAndPower_lADWPConsumerRebateProgram": {
+   "name": "LADWP Consumer Rebate Program",
+   "url": "https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program",
+   "authority": "ca-los-angeles-department-of-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_losAngelesDepartmentOfWaterAndPower_lADWPResidentialRebatesAndPrograms": {
+   "name": "LADWP Residential Rebates and Programs",
+   "url": "https://www.ladwp.com/residential-services/programs-and-rebates-residential",
+   "authority": "ca-los-angeles-department-of-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_modestoIrrigationDistrict_mIDHomeRebates": {
+   "name": "MID Home Rebates",
+   "url": "https://www.mid.org/rebates/home/default.html",
+   "authority": "ca-modesto-irrigation-district",
+   "authority_type": "utility"
+  },
+  "ca_pacificGasAndElectric_pGandERebatesAndIncentives": {
+   "name": "PG&E Rebates and Incentives",
+   "url": "https://www.pge.com/en_US/residential/save-energy-money/savings-solutions-and-rebates/rebates-by-product/rebates-by-product.page",
+   "authority": "ca-pacific-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ca_pacificGasAndElectric_tEST-": {
+   "name": "TEST-",
+   "url": "https://pge-induction.myturn.com/library/?WT_mc_id=Vanity_inductionloaner",
+   "authority": "ca-pacific-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ca_pacificPower_wattsmartResidentialRebates": {
+   "name": "Wattsmart Residential Rebates",
+   "url": "https://wattsmartsavings.net/california-residential/",
+   "authority": "ca-pacific-power",
+   "authority_type": "utility"
+  },
+  "ca_pasadenaWaterAndPower_pasadenaResidentialElectricVehicleAndChargerIncentiveProgram": {
+   "name": "Pasadena Residential Electric Vehicle and Charger Incentive Program",
+   "url": "https://pwp.cityofpasadena.net/residentialevrebate/",
+   "authority": "ca-pasadena-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_pasadenaWaterAndPower_pasadenaResidentialPrograms": {
+   "name": "Pasadena Residential Programs",
+   "url": "https://pwp.cityofpasadena.net/savemoney/",
+   "authority": "ca-pasadena-water-and-power",
+   "authority_type": "utility"
+  },
+  "ca_plumas-SierraRuralElectricCooperative_pSRECResidentialRebates": {
+   "name": "PSREC Residential Rebates",
+   "url": "https://www.psrec.coop/energy/rebates/",
+   "authority": "ca-plumas-sierra-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ca_quitcarbon-Ca_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "",
+   "authority_type": "other"
+  },
+  "ca_redwoodCoastEnergyAuthority_redwoodCoastEnergyAuthorityRCEAEquipmentRebateProgramHPDryer": {
+   "name": "Redwood Coast Energy Authority (RCEA) Equipment Rebate Program HP dryer",
+   "url": "https://redwoodenergy.org/programs-rebates/",
+   "authority": "ca-redwood-coast-energy-authority",
+   "authority_type": "utility"
+  },
+  "ca_rewiringAmerica_santaClaraAndSanMateoCountyHeatPumpAccessProgram": {
+   "name": "Santa Clara and San Mateo County Heat Pump Access Program",
+   "url": "https://homes.rewiringamerica.org/bay-area",
+   "authority": "ca-rewiring-america",
+   "authority_type": "other"
+  },
+  "ca_riversidePublicUtilities_riversidePublicUtilitiesElectrifyRiverside": {
+   "name": "Riverside Public Utilities Electrify Riverside",
+   "url": "https://www.riversideca.gov/utilities/residents/rebates/electrify-riverside",
+   "authority": "ca-riverside-public-utilities",
+   "authority_type": "utility"
+  },
+  "ca_riversidePublicUtilities_riversideResidentialRebates": {
+   "name": "Riverside Residential Rebates",
+   "url": "https://riversideca.gov/utilities/residents/rebates/about",
+   "authority": "ca-riverside-public-utilities",
+   "authority_type": "utility"
+  },
+  "ca_rosevilleElectric_rosevilleElectricVehicleRebates": {
+   "name": "Roseville Electric Vehicle Rebates",
+   "url": "https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=19015746",
+   "authority": "ca-roseville-electric",
+   "authority_type": "utility"
+  },
+  "ca_rosevilleElectric_rosevilleResidentialRebates": {
+   "name": "Roseville Residential Rebates",
+   "url": "https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=19004006",
+   "authority": "ca-roseville-electric",
+   "authority_type": "utility"
+  },
+  "ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates": {
+   "name": "SMUD Residential Rebates",
+   "url": "https://www.smud.org/en/Rebates-and-Savings-Tips/Rebates-for-My-Home",
+   "authority": "ca-sacramento-municipal-utility-district",
+   "authority_type": "utility"
+  },
+  "ca_sanDiegoGasAndElectric_sDGandEElectricVehicleIncentives": {
+   "name": "SDG&E Electric Vehicle Incentives",
+   "url": "https://www.sdge.com/residential/electric-vehicles/ev-incentives#SDGE",
+   "authority": "ca-san-diego-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ca_sanJoseCleanEnergy_sanJoseCleanEnergyEcoHomeRebates": {
+   "name": "San Jose Clean Energy EcoHome Rebates",
+   "url": "https://sanjosecleanenergy.org/ecohome-rebate/#amounts",
+   "authority": "ca-san-jose-clean-energy",
+   "authority_type": "utility"
+  },
+  "ca_siliconValleyPower_siliconValleyPowerRebates": {
+   "name": "Silicon Valley Power Rebates",
+   "url": "https://www.siliconvalleypower.com/residents/rebates-6214",
+   "authority": "ca-silicon-valley-power",
+   "authority_type": "utility"
+  },
+  "ca_southernCaliforniaEdison_sCEResidentialRebates": {
+   "name": "SCE Residential Rebates",
+   "url": "https://www.sce.com/residential/rebates-savings/rebates",
+   "authority": "ca-southern-california-edison",
+   "authority_type": "utility"
+  },
+  "ca_southernCaliforniaEdison_southernCaliforniaEdisonEVRebates": {
+   "name": "Southern California Edison EV Rebates",
+   "url": "https://evrebates.sce.com/site/home",
+   "authority": "ca-southern-california-edison",
+   "authority_type": "utility"
+  },
+  "ca_southernCaliforniaEdison_southernCaliforniaEdisonEnergySavingsAssistanceProgram": {
+   "name": "Southern California Edison Energy Savings Assistance Program",
+   "url": "https://www.sce.com/save-money/income-qualified-programs/energy-savings-assistance-program",
+   "authority": "ca-southern-california-edison",
+   "authority_type": "utility"
+  },
+  "ca_truckeeDonnerPublicUtilityDistrict_tDPUDResidentialHomeUpgrades": {
+   "name": "TDPUD Residential Home Upgrades",
+   "url": "https://www.tdpud.org/departments/energy-and-water-conservation/residential-services-and-programs/residential-home-upgrades",
+   "authority": "ca-truckee-donner-public-utility-district",
+   "authority_type": "utility"
+  },
+  "ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates": {
+   "name": "Turlock Irrigation District Residential Rebates",
+   "url": "https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/",
+   "authority": "ca-turlock-irrigation-district",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "ca-burbank-water-and-power-lifeline-program": {
+   "type": "hhsize",
+   "source_url": "https://www.burbankwaterandpower.com/my-home/lifeline-program",
+   "description": "The Lifeline Program offers assistance to income-qualified households who also meet one of two conditions: A member of the household is at least 62 or a member of the household is permanently disabled.53",
+   "thresholds": {
+    "1": 4416,
+    "2": 5000,
+    "3": 5679,
+    "4": 6312,
+    "5": 6816,
+    "6": 7320,
+    "7": 7825,
+    "8": 8333
+   }
+  },
+  "ca-burbank-water-and-power-utility-service-subsidy-program": {
+   "type": "hhsize",
+   "source_url": "https://burbankwaterandpower.com/buss",
+   "description": "To qualify for the BUSS Program, residents must meet the Burbank Program, Activity, and Service Subsidy (PASS) income limits.",
+   "thresholds": {
+    "1": 6252,
+    "2": 6878,
+    "3": 7565,
+    "4": 8322,
+    "5": 9154,
+    "6": 10070,
+    "7": 11077,
+    "8": 12184
+   }
+  },
+  "ca-central-coast-li-threshold": {
+   "type": "hhsize",
+   "source_url": "https://3cenergy.org/rebates/electrify-your-home/",
+   "description": "<200% Federal Poverty Level for the 48 Contiguous States, 2024 (gross annual income)",
+   "thresholds": {
+    "1": 2608,
+    "2": 3525,
+    "3": 4441,
+    "4": 5358,
+    "5": 6275,
+    "6": 7191,
+    "7": 8108,
+    "8": 9025
+   }
+  },
+  "ca-central-coast-li-threshold-tier-1": {
+   "type": "hhsize",
+   "source_url": "https://3cenergy.org/rebates/electrify-your-ride-residential/",
+   "description": "400-201% Federal Poverty Level for the 48 Contiguous States, 2024 (gross annual income)",
+   "thresholds": {
+    "1": 5216,
+    "2": 7050,
+    "3": 8883,
+    "4": 10716,
+    "5": 12550,
+    "6": 14383,
+    "7": 16216,
+    "8": 0
+   }
+  },
+  "ca-heap": {
+   "type": "hhsize",
+   "source_url": "https://www.eldoradocounty.ca.gov/Services/Assistance-Programs/Housing-Energy-Assistance/Home-Energy-Assistance-Program",
+   "description": "2026 HEAP Income Guidelines.",
+   "thresholds": {
+    "1": 3331,
+    "2": 4356,
+    "3": 5382,
+    "4": 6407,
+    "5": 7432,
+    "6": 8457,
+    "7": 8649,
+    "8": 8841
+   }
+  },
+  "ca-ladwp-ez-save-program": {
+   "type": "hhsize",
+   "source_url": "https://www.ladwp.com/residential-services/assistance-programs/ez-save-program",
+   "description": "LADWP EZ-SAVE financial assistance program. ",
+   "thresholds": {
+    "1": 3525,
+    "2": 3525,
+    "3": 4441,
+    "4": 5358,
+    "5": 6275,
+    "6": 7191,
+    "7": 8108,
+    "8": 9025
+   }
+  },
+  "ca-liheap": {
+   "type": "hhsize",
+   "source_url": "https://www.csd.ca.gov/Pages/LIHEAP-Income-Eligibility.aspx",
+   "description": "Low Income Home Energy Assistance Program (LIHEAP)",
+   "thresholds": {
+    "1": 3170,
+    "2": 4145,
+    "3": 5120,
+    "4": 6096,
+    "5": 7071,
+    "6": 8047,
+    "7": 8129,
+    "8": 8412
+   }
+  },
+  "ca-redding-income-qualified-electric-vehicle-incentive-threshold": {
+   "type": "county-hhsize",
+   "source_url": "https://www.cityofredding.gov/government/departments/redding_electric_utility/residential/residential_electrification_rebates.php",
+   "description": "",
+   "thresholds": {
+    "06089": {
+     "1": 5938,
+     "2": 6787,
+     "3": 7633,
+     "4": 8483,
+     "5": 9163,
+     "6": 9842,
+     "7": 10521,
+     "8": 11200
+    }
+   }
+  },
+  "ca-riverside-public-utilities-SHARE-li-threshold": {
+   "type": "hhsize",
+   "source_url": "https://riversideca.gov/utilities/residents/assistance-programs/share-english",
+   "description": "Income qualification is based on 250% of the Federal poverty income guideline and the number of people in the household.",
+   "thresholds": {
+    "1": 3260,
+    "2": 4406,
+    "3": 5552,
+    "4": 6697,
+    "5": 7843,
+    "6": 8989,
+    "7": 10135,
+    "8": 11281
+   }
+  },
+  "ca-roseville-medical-electric-assistance-rate": {
+   "type": "hhsize",
+   "source_url": "https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=8892526",
+   "description": "Residents meeting certain income and medical device use criteria may be eligible for increased incentives.",
+   "thresholds": {
+    "1": 6004,
+    "2": 6862,
+    "3": 7720,
+    "4": 8575,
+    "5": 9262,
+    "6": 9950,
+    "7": 10633,
+    "8": 11320
+   }
+  },
+  "ca-roseville-utility-rate-assistance-threshold": {
+   "type": "hhsize",
+   "source_url": "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_7964838/File/Government/Departments/Roseville%20Electric%20Utility/Electric-1/Customer%20Care/CC_Application_Utility_Rate_Assistance_Program.pdf",
+   "description": "Income qualification is based on 200% of the Federal poverty income guideline and the number of people in the household.",
+   "thresholds": {
+    "1": 3525,
+    "2": 3525,
+    "3": 4441,
+    "4": 5358,
+    "5": 6275,
+    "6": 7191,
+    "7": 8108,
+    "8": 9025
+   }
+  },
+  "ca-silicon-valley-power-rate-assistance-program": {
+   "type": "hhsize",
+   "source_url": "https://www.siliconvalleypower.com/residents/payment-assistance",
+   "description": "Santa Clara residents whose combined gross household income is within the limits set forth in the table below qualify for the Rate Assistance Program and income-based incentives.",
+   "thresholds": {
+    "1": 9308,
+    "2": 10637,
+    "3": 11996,
+    "4": 13295,
+    "5": 14362,
+    "6": 15425,
+    "7": 16487,
+    "8": 17554
+   }
+  },
+  "ca-southern-california-edison-li-threshold": {
+   "type": "hhsize",
+   "source_url": "https://www.sce.com/save-money/income-qualified-programs/energy-savings-assistance-program",
+   "description": "",
+   "thresholds": {
+    "1": 3260,
+    "2": 4406,
+    "3": 5552,
+    "4": 6697,
+    "5": 7843,
+    "6": 8989,
+    "7": 10139,
+    "8": 11281
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Alameda County": "06001",
+  "Alpine County": "06003",
+  "Amador County": "06005",
+  "Butte County": "06007",
+  "Calaveras County": "06009",
+  "Colusa County": "06011",
+  "Contra Costa County": "06013",
+  "Del Norte County": "06015",
+  "El Dorado County": "06017",
+  "Fresno County": "06019",
+  "Glenn County": "06021",
+  "Humboldt County": "06023",
+  "Imperial County": "06025",
+  "Inyo County": "06027",
+  "Kern County": "06029",
+  "Kings County": "06031",
+  "Lake County": "06033",
+  "Lassen County": "06035",
+  "Los Angeles County": "06037",
+  "Madera County": "06039",
+  "Marin County": "06041",
+  "Mariposa County": "06043",
+  "Mendocino County": "06045",
+  "Merced County": "06047",
+  "Modoc County": "06049",
+  "Mono County": "06051",
+  "Monterey County": "06053",
+  "Napa County": "06055",
+  "Nevada County": "06057",
+  "Orange County": "06059",
+  "Placer County": "06061",
+  "Plumas County": "06063",
+  "Riverside County": "06065",
+  "Sacramento County": "06067",
+  "San Benito County": "06069",
+  "San Bernardino County": "06071",
+  "San Diego County": "06073",
+  "San Francisco County": "06075",
+  "San Joaquin County": "06077",
+  "San Luis Obispo County": "06079",
+  "San Mateo County": "06081",
+  "Santa Barbara County": "06083",
+  "Santa Clara County": "06085",
+  "Santa Cruz County": "06087",
+  "Shasta County": "06089",
+  "Sierra County": "06091",
+  "Siskiyou County": "06093",
+  "Solano County": "06095",
+  "Sonoma County": "06097",
+  "Stanislaus County": "06099",
+  "Sutter County": "06101",
+  "Tehama County": "06103",
+  "Trinity County": "06105",
+  "Tulare County": "06107",
+  "Tuolumne County": "06109",
+  "Ventura County": "06111",
+  "Yolo County": "06113",
+  "Yuba County": "06115"
+ },
+ "relationships": {
+  "exclusions": {
+   "CA-83": {
+    "ids": [
+     "CA-80"
+    ]
+   },
+   "CA-84": {
+    "ids": [
+     "CA-82"
+    ]
+   },
+   "CA-86": {
+    "ids": [
+     "CA-85",
+     "CA-87"
+    ]
+   },
+   "CA-87": {
+    "ids": [
+     "CA-85"
+    ]
+   },
+   "CA-89": {
+    "ids": [
+     "CA-88",
+     "CA-90"
+    ]
+   },
+   "CA-90": {
+    "ids": [
+     "CA-88"
+    ]
+   },
+   "CA-92": {
+    "ids": [
+     "CA-93"
+    ]
+   },
+   "CA-95": {
+    "ids": [
+     "CA-96"
+    ]
+   },
+   "CA-99": {
+    "ids": [
+     "CA-98",
+     "CA-100"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"CA-5","in_force_from":null,"in_force_until":null,"program":"ca_bayAreaRegionalEnergyNetworkBayren_greenLabelingProgram","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":200,"maximum":250},"text":"Save $200 – $250 on Home Energy Score Rebate","source":{"cite":"Green Labeling Program","url":"http://www.bayren.org/HES"}},
+{"id":"CA-9","in_force_from":null,"in_force_until":null,"program":"ca_californiaPublicUtilitiesCommission_goldenStateRebatesProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"Save $400 Per Water Heater – Instant Rebate on Heat Pump Water. Must be replacing an electric water heater","source":{"cite":"Golden State Rebates Program","url":"https://goldenstaterebates.clearesult.com/heat-pump-water-heater-replacing-electric-water-heater"},"paused":true},
+{"id":"CA-10","in_force_from":null,"in_force_until":null,"program":"ca_californiaPublicUtilitiesCommission_goldenStateRebatesProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"Save up to $700 Per Unit – Rebate On Heat Pump Water Heater replacing Gas Water Heater","source":{"cite":"Golden State Rebates Program","url":"https://goldenstaterebates.clearesult.com/heat-pump-water-heater-replacing-electric-water-heater"},"paused":true},
+{"id":"CA-11","in_force_from":null,"in_force_until":null,"program":"ca_pacificGasAndElectric_pGandERebatesAndIncentives","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free-Induction-Loaner-Program: Must be a PG&E customer","source":{"cite":"PG&E Rebates and Incentives","url":"https://www.pge.com/en_US/residential/save-energy-money/savings-solutions-and-rebates/rebates-by-product/rebates-by-product.page"}},
+{"id":"CA-13","in_force_from":null,"in_force_until":null,"program":"ca_southernCaliforniaEdison_southernCaliforniaEdisonEVRebates","items":["used_plugin_hybrid_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for the purchase or lease of an eligible pre-owned electric vehicle (EV).","source":{"cite":"Southern California Edison EV Rebates","url":"https://evrebates.sce.com/site/home"}},
+{"id":"CA-14","in_force_from":null,"in_force_until":null,"program":"ca_southernCaliforniaEdison_southernCaliforniaEdisonEVRebates","items":["used_plugin_hybrid_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"$4,000 rebate for income-qualified customers for the purchase or lease of an eligible pre-owned electric vehicle (EV).","source":{"cite":"Southern California Edison EV Rebates","url":"https://evrebates.sce.com/site/home"}},
+{"id":"CA-15","in_force_from":null,"in_force_until":null,"program":"ca_southernCaliforniaEdison_southernCaliforniaEdisonEnergySavingsAssistanceProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Qualified SCE customers may be eligible for a free electric heat pump water heater replacement.","source":{"cite":"Southern California Edison Energy Savings Assistance Program","url":"https://www.sce.com/save-money/income-qualified-programs/energy-savings-assistance-program"},"low_income":"ca-southern-california-edison-li-threshold"},
+{"id":"CA-16","in_force_from":null,"in_force_until":null,"program":"ca_southernCaliforniaEdison_southernCaliforniaEdisonEnergySavingsAssistanceProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Qualified SCE customers may be eligible for a smart thermostat.","source":{"cite":"Southern California Edison Energy Savings Assistance Program","url":"https://www.sce.com/save-money/income-qualified-programs/energy-savings-assistance-program"},"low_income":"ca-southern-california-edison-li-threshold"},
+{"id":"CA-17","in_force_from":null,"in_force_until":null,"program":"ca_southernCaliforniaEdison_southernCaliforniaEdisonEnergySavingsAssistanceProgram","items":["other_heat_pump","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Qualified SCE customers may be eligible for a free central heat pump replacement.","source":{"cite":"Southern California Edison Energy Savings Assistance Program","url":"https://www.sce.com/save-money/income-qualified-programs/energy-savings-assistance-program"},"low_income":"ca-southern-california-edison-li-threshold"},
+{"id":"CA-18","in_force_from":null,"in_force_until":null,"program":"ca_californiaPublicUtilitiesCommission_goldenStateRebatesProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":60},"text":"$60 rebate on a qualifying smart thermostat.","source":{"cite":"Golden State Rebates Program","url":"https://goldenstaterebates.clearesult.com/smart-thermostat-energy-star-certified"}},
+{"id":"CA-19","in_force_from":null,"in_force_until":null,"program":"ca_losAngelesDepartmentOfWaterAndPower_lADWPResidentialRebatesAndPrograms","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"Earn up to $1,000 for the purchase and installation of a qualified Level 2 electric vehicle (EV) charger.","source":{"cite":"LADWP Residential Rebates and Programs","url":"https://www.ladwp.com/residential-services/programs-and-rebates-residential/electric-vehicles/residential-ev-charger-rebate-program"}},
+{"id":"CA-20","in_force_from":null,"in_force_until":null,"program":"ca_losAngelesDepartmentOfWaterAndPower_lADWPResidentialRebatesAndPrograms","items":["used_plugin_hybrid_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate on a qualifying used electric vehicle (EV) purchase.","source":{"cite":"LADWP Residential Rebates and Programs","url":"https://www.ladwp.com/residential-services/programs-and-rebates-residential/electric-vehicles/used-electric-vehicle-rebate-program"}},
+{"id":"CA-21","in_force_from":null,"in_force_until":null,"program":"ca_losAngelesDepartmentOfWaterAndPower_lADWPResidentialRebatesAndPrograms","items":["used_plugin_hybrid_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"Up to $4,000 rebate on a qualifying used electric vehicle (EV) purchase for income-qualified customers.","source":{"cite":"LADWP Residential Rebates and Programs","url":"https://www.ladwp.com/residential-services/programs-and-rebates-residential/electric-vehicles/used-electric-vehicle-rebate-program"},"low_income":"ca-ladwp-ez-save-program"},
+{"id":"CA-22","in_force_from":null,"in_force_until":null,"program":"ca_losAngelesDepartmentOfWaterAndPower_lADWPConsumerRebateProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1250,"unit":"ton"},"text":"$1,000-$1,250 per ton rebate on qualifying ducted heat pump systems. Amount varies by system efficiency.","source":{"cite":"LADWP Consumer Rebate Program","url":"https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program"}},
+{"id":"CA-23","in_force_from":null,"in_force_until":null,"program":"ca_losAngelesDepartmentOfWaterAndPower_lADWPConsumerRebateProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2500,"unit":"ton"},"text":"$1,500-$2,500 per ton rebate on qualifying ductless heat pump systems. Amount varies by system efficiency.","source":{"cite":"LADWP Consumer Rebate Program","url":"https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program"}},
+{"id":"CA-24","in_force_from":null,"in_force_until":null,"program":"ca_losAngelesDepartmentOfWaterAndPower_lADWPConsumerRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2500,"unit":"ton"},"text":"Up to $2,500 per unit rebate on qualifying heat pump water heaters. Rebate amount varies by system capacity and efficiency.","source":{"cite":"LADWP Consumer Rebate Program","url":"https://www.ladwp.com/residential-services/assistance-programs/consumer-rebate-program"}},
+{"id":"CA-25","in_force_from":null,"in_force_until":null,"program":"ca_sanDiegoGasAndElectric_sDGandEElectricVehicleIncentives","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for the purchase or lease of a qualifying pre-owned electric vehicle (EV).","source":{"cite":"SDG&E Electric Vehicle Incentives","url":"https://www.sdge.com/residential/electric-vehicles/ev-incentives#SDGE"}},
+{"id":"CA-26","in_force_from":null,"in_force_until":null,"program":"ca_sanDiegoGasAndElectric_sDGandEElectricVehicleIncentives","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"$4,000 for the purchase or lease of a qualifying pre-owned electric vehicle (EV). Available to income-qualified customers through Rebate Plus.","source":{"cite":"SDG&E Electric Vehicle Incentives","url":"https://www.sdge.com/residential/electric-vehicles/ev-incentives#SDGE"}},
+{"id":"CA-27","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate on a qualifying Level 2 electric vehicle (EV) charger.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-28","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$450 - $700  per unit rebate on qualifying central heat pump system.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-29","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 per unit rebate on qualifying ductless mini split / heat pump.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-30","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 per unit rebate on ENERGY STAR certified smart thermostats. Limit 2 per household.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-31","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":35},"text":"$35 rebate on an ENERGY STAR certified electric clothes dryer.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-32","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on an ENERGY STAR certified induction cooktop/range.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-33","in_force_from":null,"in_force_until":null,"program":"ca_modestoIrrigationDistrict_mIDHomeRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"MID Home Rebates","url":"https://www.mid.org/saving-energy-money/rebates/residential-rebates/"}},
+{"id":"CA-34","in_force_from":null,"in_force_until":null,"program":"ca_imperialIrrigationDistrict_imperialIrrigationDistrictEnergyRewardsProgram","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate on qualifying ENERGY STAR-certified clothes dryer.","source":{"cite":"Imperial Irrigation District Energy Rewards Program","url":"https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates"}},
+{"id":"CA-35","in_force_from":null,"in_force_until":null,"program":"ca_imperialIrrigationDistrict_imperialIrrigationDistrictEnergyRewardsProgram","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200/unit rebate on qualifying ductless mini-split heat pumps system.","source":{"cite":"Imperial Irrigation District Energy Rewards Program","url":"https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates"}},
+{"id":"CA-36","in_force_from":null,"in_force_until":null,"program":"ca_imperialIrrigationDistrict_imperialIrrigationDistrictEnergyRewardsProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on qualifying ENERGY STAR-certified smart thermostat. Limit 2 per household.","source":{"cite":"Imperial Irrigation District Energy Rewards Program","url":"https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates"}},
+{"id":"CA-37","in_force_from":null,"in_force_until":null,"program":"ca_imperialIrrigationDistrict_imperialIrrigationDistrictEnergyRewardsProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate on new electric heat pump HVAC system replacing a gas furnace HVAC system.","source":{"cite":"Imperial Irrigation District Energy Rewards Program","url":"https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates"}},
+{"id":"CA-38","in_force_from":null,"in_force_until":null,"program":"ca_imperialIrrigationDistrict_imperialIrrigationDistrictEnergyRewardsProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"$125/ton - $300/ton rebates available for split or packaged HVAC systems. Rebate amount varies by equipment efficiency.","source":{"cite":"Imperial Irrigation District Energy Rewards Program","url":"https://www.iid.com/customer-service/save-energy-and-money/your-home/residential-rebates"}},
+{"id":"CA-39","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversideResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on an ENERGY STAR-certified electric heat pump water heater.","source":{"cite":"Riverside Residential Rebates","url":"https://www.riversideca.gov/utilities/residents/rebates/energy-rebates/energy-star"}},
+{"id":"CA-40","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversideResidentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on an ENERGY STAR-certified electric heat pump clothes dryer.","source":{"cite":"Riverside Residential Rebates","url":"https://www.riversideca.gov/utilities/residents/rebates/energy-rebates/energy-star"}},
+{"id":"CA-41","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversideResidentialRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on a high-efficiency electric water heater.","source":{"cite":"Riverside Residential Rebates","url":"https://www.riversideca.gov/utilities/residents/rebates/energy-rebates/energy-star"}},
+{"id":"CA-42","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversideResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton"},"text":"$750 per ton rebate on a qualifying electric heat pump.","source":{"cite":"Riverside Residential Rebates","url":"https://www.riversideca.gov/utilities/residents/rebates/energy-rebates/air-conditioning-incentives"}},
+{"id":"CA-43","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversideResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on a Wi-Fi enabled programmable smart thermostat.","source":{"cite":"Riverside Residential Rebates","url":"https://www.riversideca.gov/utilities/residents/rebates/energy-rebates/air-conditioning-incentives"}},
+{"id":"CA-44","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversidePublicUtilitiesElectrifyRiverside","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":1000},"text":"Up to $1,000 rebate for a qualifying used battery electric (BEV) or plug-in hybrid electric vehicle (EV).","source":{"cite":"Riverside Public Utilities Electrify Riverside","url":"https://www.riversideca.gov/utilities/residents/rebates/electrify-riverside"}},
+{"id":"CA-45","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversidePublicUtilitiesElectrifyRiverside","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":4000},"text":"Up to $4,000 rebate for a qualifying used battery electric (BEV) or plug-in hybrid electric vehicle (EV) for income-qualified customers.","source":{"cite":"Riverside Public Utilities Electrify Riverside","url":"https://www.riversideca.gov/utilities/residents/rebates/electrify-riverside"},"low_income":"ca-riverside-public-utilities-SHARE-li-threshold"},
+{"id":"CA-46","in_force_from":null,"in_force_until":null,"program":"ca_riversidePublicUtilities_riversidePublicUtilitiesElectrifyRiverside","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on a qualifying Level 2 electric vehicle (EV) charger.","source":{"cite":"Riverside Public Utilities Electrify Riverside","url":"https://www.riversideca.gov/utilities/residents/rebates/electrify-riverside"}},
+{"id":"CA-47","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on qualifying ENERGY STAR-certified clothes dryer.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab0"}},
+{"id":"CA-48","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on qualifying induction cooktop","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab0"}},
+{"id":"CA-49","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on qualifying ENERGY STAR-certified heat pump water heater.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab0"}},
+{"id":"CA-50","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on qualifying central heat pump.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab1"}},
+{"id":"CA-51","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on a qualifying smart thermostat.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab1"}},
+{"id":"CA-52","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton"},"text":"$350/ton rebate on qualifying heat pump.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab0"}},
+{"id":"CA-53","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on an induction cooktop when replacing gas.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab3"}},
+{"id":"CA-54","in_force_from":null,"in_force_until":null,"program":"ca_turlockIrrigationDistrict_turlockIrrigationDistrictResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate on G2E ENERGY STAR-certified heat pump water heater.","source":{"cite":"Turlock Irrigation District Residential Rebates","url":"https://www.tid.org/customer-service/rebates-and-savings/residential-rebates/#advgb-tabs-tab3"}},
+{"id":"CA-55","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400},"text":"Up to $400 rebate on an ENERGY STAR-certified heat pump clothes dryer replacing an existing natural gas dryer.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-56","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"Up to $4,000 rebate on an ENERGY STAR-certified heat pump water heater replacing existing natural gas water heater.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-57","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200},"text":"Up to $200 rebate on an ENERGY STAR-certified electric clothes dryer replacing an existing natural gas dryer.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-58","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":2500},"text":"$500 per ton rebate on an ENERGY STAR-certified heat pump/mini-split heat pump replacing an existing heat pump.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-59","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":5000},"text":"$1,000 per ton rebate when you replace an existing gas and electric HVAC system or gas furnace with a qualifying ENERGY STAR-certified heat pump.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-60","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an electric range replacing a natural gas range.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-61","in_force_from":null,"in_force_until":null,"program":"ca_glendaleWaterAndPower_glendaleWaterAndPowerHomeEnergyAndWaterSavingRebatesProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an electric range/oven combo replacing an existing natural gas range/oven combo.","source":{"cite":"Glendale Water and Power Home Energy and Water Saving Rebates Program","url":"https://www.glendaleca.gov/government/departments/glendale-water-and-power/residential-customers/residential-programs/smart-home-rebate-program"}},
+{"id":"CA-62","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleElectricVehicleRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on a qualifying Level 2 electric vehicle (EV) charger.","source":{"cite":"Roseville Electric Vehicle Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=19015746"}},
+{"id":"CA-63","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleElectricVehicleRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on a eligible Level 2 electric vehicle (EV) charger for customers enrolled in the Utility Rate Assistance Program.","source":{"cite":"Roseville Electric Vehicle Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=19015746"},"low_income":"ca-roseville-utility-rate-assistance-threshold"},
+{"id":"CA-64","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleElectricVehicleRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on a eligible Level 2 electric vehicle (EV) charger for customers enrolled in the Medical Electric Rate Assistance Program.","source":{"cite":"Roseville Electric Vehicle Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=19015746"},"low_income":"ca-roseville-medical-electric-assistance-rate"},
+{"id":"CA-65","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"Receive a $1,500 rebate when you replace an existing gas heating system with a two-stage, all-electric heat pump.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20457142"}},
+{"id":"CA-66","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"Receive a $2,500 rebate when you replace an existing gas heating system with a high-efficiency, variable-stage electric heat pump.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20457142"}},
+{"id":"CA-67","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Receive a $600 rebate when you upgrade an existing electric heating system to a two-stage electric heat pump.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20457142"}},
+{"id":"CA-68","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"Receive a $1,600 rebate when you upgrade an existing electric heating system to a high-efficiency, variable-stage electric heat pump.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20457142"}},
+{"id":"CA-69","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"Receive a $200 rebate when you purchase an ENERGY STAR-certified heat pump clothes dryer.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20458486"}},
+{"id":"CA-70","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"Receive a $2,500 rebate when you replace an existing gas water heater with a new heat pump water heater.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20458741"}},
+{"id":"CA-71","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"Receive a $1,000 rebate when you replace an existing electric water heater with a new heat pump water heater.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20458741"}},
+{"id":"CA-72","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on an ENERGY STAR-certified smart thermostat.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20458741"}},
+{"id":"CA-73","in_force_from":null,"in_force_until":null,"program":"ca_rosevilleElectric_rosevilleResidentialRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a a qualifying induction cooktop.","source":{"cite":"Roseville Residential Rebates","url":"https://www.roseville.ca.us/cms/One.aspx?portalId=7964922&pageId=20459098"}},
+{"id":"CA-74","in_force_from":null,"in_force_until":null,"program":"ca_pasadenaWaterAndPower_pasadenaResidentialPrograms","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on qualifying smart thermostat.","source":{"cite":"Pasadena Residential Programs","url":"https://pwp.cityofpasadena.net/savemoney/"}},
+{"id":"CA-75","in_force_from":null,"in_force_until":null,"program":"ca_pasadenaWaterAndPower_pasadenaResidentialPrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":170,"unit":"ton"},"text":"$170/ton rebate when you purchase and install a qualifying heat pump or mini-split heat pump.","source":{"cite":"Pasadena Residential Programs","url":"https://pwp.cityofpasadena.net/savemoney/"}},
+{"id":"CA-76","in_force_from":null,"in_force_until":null,"program":"ca_pasadenaWaterAndPower_pasadenaResidentialPrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":190,"unit":"ton"},"text":"$190/ton rebate when you purchase qualifying heat pump or mini-split heat pump in Pasadena.","source":{"cite":"Pasadena Residential Programs","url":"https://pwp.cityofpasadena.net/savemoney/"}},
+{"id":"CA-77","in_force_from":null,"in_force_until":null,"program":"ca_pasadenaWaterAndPower_pasadenaResidentialPrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":340,"unit":"ton"},"text":"$340/ton rebate when you purchase and install a qualifying heat pump or mini-split heat pump. Available for income-qualified customers.","source":{"cite":"Pasadena Residential Programs","url":"https://pwp.cityofpasadena.net/savemoney/"},"low_income":"ca-liheap"},
+{"id":"CA-78","in_force_from":null,"in_force_until":null,"program":"ca_pasadenaWaterAndPower_pasadenaResidentialPrograms","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":190,"unit":"ton"},"text":"$190/ton rebate when you purchase qualifying heat pump or mini-split heat pump in Pasadena. Available to income-qualified customers.","source":{"cite":"Pasadena Residential Programs","url":"https://pwp.cityofpasadena.net/savemoney/"},"low_income":"ca-liheap"},
+{"id":"CA-79","in_force_from":null,"in_force_until":null,"program":"ca_pasadenaWaterAndPower_pasadenaResidentialElectricVehicleAndChargerIncentiveProgram","items":["used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate when you purchase a used plug-in electric vehicle (EV). Limit 2 rebates per PWP residential electric account.","source":{"cite":"Pasadena Residential Electric Vehicle and Charger Incentive Program","url":"https://pwp.cityofpasadena.net/residentialevrebate/"}},
+{"id":"CA-80","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 for the purchase or lease of a qualifying pre-owned electric vehicle (EV) for income-qualified customers.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-82","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 for the purchase or lease of a qualifying pre-owned plug-in hybrid vehicle (EV) for income-qualified customers.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-83","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 for the purchase or lease of a qualifying pre-owned electric vehicle (EV) for income-qualified customers.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-liheap"},
+{"id":"CA-84","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"$2,000 for the purchase or lease of a qualifying pre-owned plug-in hybrid vehicle (EV) for income-qualified customers.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-liheap"},
+{"id":"CA-85","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate on an ENERGY STAR-certified electric range with induction cooktop replacing an existing natural gas appliance.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"}},
+{"id":"CA-86","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":850},"text":"$850 rebate on an ENERGY STAR-certified electric range with induction cooktop replacing an existing natural gas appliance.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-liheap"},
+{"id":"CA-87","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":850},"text":"$850 rebate on an ENERGY STAR-certified electric range with induction cooktop replacing an existing natural gas appliance.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-88","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate on an ENERGY STAR-certified induction cooktop replacing an existing natural gas appliance.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"}},
+{"id":"CA-89","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate on an ENERGY STAR-certified induction cooktop replacing an existing natural gas appliance.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-liheap"},
+{"id":"CA-90","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate on an ENERGY STAR-certified induction cooktop replacing an existing natural gas appliance.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-91","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for an ENERGY STAR-certified heat pump clothes dryer replacing a gas clothes dryer.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"}},
+{"id":"CA-92","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":300},"text":"Income-qualified customers can receive a rebate up to $300 for an ENERGY STAR-certified heat pump clothes dryer replacing a gas clothes dryer.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-liheap"},
+{"id":"CA-93","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":300},"text":"Income-qualified customers can receive a rebate up to $300 for an ENERGY STAR-certified heat pump clothes dryer replacing a gas clothes dryer.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-94","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for an ENERGY STAR-certified electric clothes dryer replacing a gas clothes dryer.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"}},
+{"id":"CA-95","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for an ENERGY STAR-certified electric clothes dryer replacing a gas clothes dryer for income-qualified customers.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-liheap"},
+{"id":"CA-96","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for an ENERGY STAR-certified electric clothes dryer replacing a gas clothes dryer for income-qualified customers.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-97","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an ENERGY STAR-certified smart thermostat.","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-98","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":3000,"unit":"ton","maximum":10000},"text":"$3,000 per ton rebate, up to $10,000 on qualifying heat pump replacing gas furnace (propane, or wood stove heater/furnace).","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates/residential-electrification-program-rules"}},
+{"id":"CA-99","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":3500,"unit":"ton","maximum":11000},"text":"$3,500 per ton rebate, up to $11,000 on qualifying heat pump replacing gas furnace (propane, or wood stove heater/furnace).","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates/residential-electrification-program-rules"},"low_income":"ca-heap"},
+{"id":"CA-100","in_force_from":null,"in_force_until":null,"program":"ca_siliconValleyPower_siliconValleyPowerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":3500,"unit":"ton","maximum":11000},"text":"$3,500 per ton rebate, up to $11,000 on qualifying heat pump replacing gas furnace (propane, or wood stove heater/furnace).","source":{"cite":"Silicon Valley Power Rebates","url":"https://www.siliconvalleypower.com/residents/rebates/residential-electrification-program-rules"},"low_income":"ca-silicon-valley-power-rate-assistance-program"},
+{"id":"CA-101","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"$1,500 rebate on ENERGY STAR-certified heat pump water heater.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://www.burbankwaterandpower.com/electrify#cooling"}},
+{"id":"CA-102","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":2500},"text":"$1,000/ton rebate up to $2,500 on a ductless mini-split or central heat pump HVAC system.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://www.burbankwaterandpower.com/electrify#cooling"}},
+{"id":"CA-103","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":5000},"text":"$1,000/ton rebate up to $5,000 on a ductless mini-split or central heat pump HVAC system for customers enrolled in the Lifeline Program.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://www.burbankwaterandpower.com/electrify#cooling"},"low_income":"ca-burbank-water-and-power-lifeline-program"},
+{"id":"CA-104","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":5000},"text":"$1,000/ton rebate up to $5,000 on ductless mini-split or central heat pump HVAC systems for customers enrolled in the Utility Service Subsidy Program.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://www.burbankwaterandpower.com/electrify#cooling"},"low_income":"ca-burbank-water-and-power-utility-service-subsidy-program"},
+{"id":"CA-105","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on a qualifying heat pump clothes dryer.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://burbankwaterandpower.com/images/administrative/downloads/Electrification_Rebate_Program_Form_v08-06-25.pdf"}},
+{"id":"CA-106","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a qualifying heat pump clothes dryer for customers enrolled in the Lifeline Program.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://burbankwaterandpower.com/images/administrative/downloads/Electrification_Rebate_Program_Form_v08-06-25.pdf"},"low_income":"ca-burbank-water-and-power-lifeline-program"},
+{"id":"CA-107","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a qualifying heat pump clothes dryer for customers enrolled in the Utility Service Subsidy Program.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://burbankwaterandpower.com/images/administrative/downloads/Electrification_Rebate_Program_Form_v08-06-25.pdf"},"low_income":"ca-burbank-water-and-power-utility-service-subsidy-program"},
+{"id":"CA-108","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialBuildingElectrificationProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on a qualifying induction cooktop.","source":{"cite":"Burbank Residential Building Electrification Program","url":"https://burbankwaterandpower.com/images/administrative/downloads/Electrification_Rebate_Program_Form_v08-06-25.pdf"}},
+{"id":"CA-109","in_force_from":null,"in_force_until":null,"program":"ca_burbankWaterAndPower_burbankResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"Up to $75 rebate on a qualifying smart thermostats. Limit two per customer.","source":{"cite":"Burbank Residential Rebates","url":"https://burbankwaterandpower.com/images/administrative/downloads/forms/Residential%20Rebate%20Application%20v09-08-2025.pdf"}},
+{"id":"CA-110","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900,"minimum":400,"maximum":900},"text":"Earn a rebate between $400-900 for a qualifying heat pump water heater. Rebate amount varied by system efficiency.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-111","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":60},"text":"$60 rebate on a qualifying smart thermostat with an HVAC heat pump upgrade.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-112","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":4000},"text":"$150 per ton rebate up to $4,000 on a qualifying \"Tier 1\" ductless mini split system.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-113","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":425,"unit":"ton","maximum":4000},"text":"$425 per ton rebate  up to $4,000 on qualifying \"Tier 1\" ductless mini split room units.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-114","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton","maximum":4000},"text":"$300 per ton rebate, up to $4,000, on qualifying \"Tier 1\" central heat pump systems.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-115","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton","maximum":4000},"text":"$400 per ton rebate up to $4,000 on a qualifying \"Tier 2\" ductless mini split system.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-116","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":675,"unit":"ton","maximum":4000},"text":"$675 per ton rebate  up to $4,000 on qualifying \"Tier 2\" ductless mini split room units.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-117","in_force_from":null,"in_force_until":null,"program":"ca_libertyUtilities_libertyUtilitiesResidentialHeatPumpIncentiveProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":800,"unit":"ton","maximum":4000},"text":"$800 per ton rebate, up to $4,000, on qualifying \"Tier 2\" central heat pump systems.","source":{"cite":"Liberty Utilities Residential Heat Pump Incentive Program","url":"https://california.libertyutilities.com/verdi/residential/smart-energy-use/electric/heat-pump-incentive-program.html"}},
+{"id":"CA-118","in_force_from":null,"in_force_until":null,"program":"ca_cityOfRedding_cityOfReddingResidentialElectrificationRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate on a qualifying ENERGY STAR-certified heat pump water heater.","source":{"cite":"City of Redding Residential Electrification Rebates","url":"https://www.cityofredding.gov/government/departments/redding_electric_utility/residential/residential_electrification_rebates.php"}},
+{"id":"CA-119","in_force_from":null,"in_force_until":null,"program":"ca_cityOfRedding_cityOfReddingResidentialElectrificationRebates","items":["new_electric_vehicle","used_electric_vehicle"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"dollar_amount","number":3000},"text":"Income-qualified customers may be eligible to receive a $3,000 voucher for a new or used electric vehicle (EV).","source":{"cite":"City of Redding Residential Electrification Rebates","url":"https://www.cityofredding.gov/government/departments/redding_electric_utility/residential/residential_electrification_rebates.php"},"low_income":"ca-redding-income-qualified-electric-vehicle-incentive-threshold"},
+{"id":"CA-120","in_force_from":null,"in_force_until":null,"program":"ca_anaheimPublicUtilities_anaheimEnergyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on a qualifying ENERGY STAR-certified heat pump water heater.","source":{"cite":"Anaheim Energy Rebates","url":"https://www.anaheim.net/5241/Appliance-Fixtures"}},
+{"id":"CA-121","in_force_from":null,"in_force_until":null,"program":"ca_anaheimPublicUtilities_anaheimEnergyRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on a qualifying ENERGY STAR-certified heat pump clothes dryer.","source":{"cite":"Anaheim Energy Rebates","url":"https://www.anaheim.net/5241/Appliance-Fixtures"}},
+{"id":"CA-122","in_force_from":null,"in_force_until":null,"program":"ca_anaheimPublicUtilities_anaheimEnergyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":300,"maximum":600},"text":"Up to $600 rebate for a qualifying Level 2 electric vehicle (EV) charger, if enrolled in time of use rates.","source":{"cite":"Anaheim Energy Rebates","url":"https://www.anaheim.net/593/Private-EV-Charger-Rebate"}},
+{"id":"CA-123","in_force_from":null,"in_force_until":null,"program":"ca_anaheimPublicUtilities_anaheimEnergyRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200 per ton rebate on qualifying ENERGY STAR-certified mini-split or central heat pump systems.","source":{"cite":"Anaheim Energy Rebates","url":"https://www.anaheim.net/2579/Heating-Cooling-Systems"}},
+{"id":"CA-124","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate on a qualifying used battery electric vehicle (EV).","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"}},
+{"id":"CA-125","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate on a qualifying new battery electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold-tier-1"},
+{"id":"CA-126","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3500},"text":"$3,500 rebate on a qualifying new battery electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold"},
+{"id":"CA-131","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate on a qualifying used plug-in hybrid electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold"},
+{"id":"CA-132","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate on a qualifying used plug-in hybrid electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold"},
+{"id":"CA-133","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate on a qualifying used battery electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold"},
+{"id":"CA-134","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate on a qualifying new plug-in hybrid electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold-tier-1"},
+{"id":"CA-135","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate on a qualifying new battery electric vehicle (EV).","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"}},
+{"id":"CA-136","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate on a qualifying new battery electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold-tier-1"},
+{"id":"CA-137","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on a qualifying used plug-in hybrid electric vehicle (EV) for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold-tier-1"},
+{"id":"CA-138","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"$2,000 rebate on a qualifying electric vehicle (EV) charger and installation costs.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"}},
+{"id":"CA-139","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate on a qualifying electric vehicle (EV) charger and installation costs for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold-tier-1"},
+{"id":"CA-140","in_force_from":null,"in_force_until":null,"program":"ca_centralCoastCommunityEnergy_centralCoastElectrifyYourRideResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000},"text":"$3,000 rebate on a qualifying electric vehicle (EV) charger and installation costs for income-qualified customers.","source":{"cite":"Central Coast Electrify Your Ride Residential Rebates","url":"https://3cenergy.org/rebates/electrify-your-ride-residential/"},"low_income":"ca-central-coast-li-threshold"},
+{"id":"CA-141","in_force_from":null,"in_force_until":null,"program":"ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":1500,"maximum":2500},"text":"Earn an up to $2,500 rebate on a qualifying heat pump system conversion from a gas system.","source":{"cite":"SMUD Residential Rebates","url":"https://www.smud.org/Rebates-and-Savings-Tips/Rebates-for-My-Home/Heating-and-Cooling-Rebates#HVAC"}},
+{"id":"CA-142","in_force_from":null,"in_force_until":null,"program":"ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100},"text":"Convert your electric cooktop/range to an induction cooktop/range and qualify for a $100 rebate.","source":{"cite":"SMUD Residential Rebates","url":"https://www.smud.org/Rebates-and-Savings-Tips/Rebates-for-My-Home/Home-Appliances-and-Electronics-Rebates"}},
+{"id":"CA-143","in_force_from":null,"in_force_until":null,"program":"ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":750},"text":"Convert your gas cooktop/range with an induction cooktop/range and qualify for a $750 rebate.","source":{"cite":"SMUD Residential Rebates","url":"https://www.smud.org/Rebates-and-Savings-Tips/Rebates-for-My-Home/Home-Appliances-and-Electronics-Rebates"}},
+{"id":"CA-144","in_force_from":null,"in_force_until":null,"program":"ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000,"minimum":500,"maximum":3000},"text":"Up to $3,000 rebate for upgrading to a qualifying heat pump water heaters, depending on the size of the heater.","source":{"cite":"SMUD Residential Rebates","url":"https://www.smud.org/Rebates-and-Savings-Tips/Rebates-for-My-Home/Home-Appliances-and-Electronics-Rebates"}},
+{"id":"CA-145","in_force_from":null,"in_force_until":null,"program":"ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate on qualifying Level 2 electric vehicle (EV) charger and installation costs.","source":{"cite":"SMUD Residential Rebates","url":"https://www.smud.org/Going-Green/Electric-Vehicles/Charge-at-Home-application-page"}},
+{"id":"CA-146","in_force_from":null,"in_force_until":null,"program":"ca_sacramentoMunicipalUtilityDistrict_sMUDResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 smart thermostat rebate.","source":{"cite":"SMUD Residential Rebates","url":"https://www.smud.org/Rebates-and-Savings-Tips/Rebates-for-My-Home"}},
+{"id":"CA-147","in_force_from":null,"in_force_until":null,"program":"ca_pacificGasAndElectric_pGandERebatesAndIncentives","items":["used_plugin_hybrid_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"$4,000 rebate for income-qualified customers for the purchase or lease of an eligible pre-owned electric vehicle (EV).","source":{"cite":"PG&E Rebates and Incentives","url":"https://evrebates.pge.com/"}},
+{"id":"CA-148","in_force_from":null,"in_force_until":null,"program":"ca_pacificGasAndElectric_pGandERebatesAndIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1},"text":"Rebate of 100% of costs of a qualifying electric vehicle (EV) charger for income-qualified customers.","source":{"cite":"PG&E Rebates and Incentives","url":"https://www.pge.com/en/clean-energy/electric-vehicles/getting-started-with-electric-vehicles/residential-charging-solutions-rebate.html#rebate-options"}},
+{"id":"CA-149","in_force_from":null,"in_force_until":null,"program":"ca_pacificGasAndElectric_pGandERebatesAndIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5},"text":"Rebate of 50% of costs of a qualifying electric vehicle (EV) charger.","source":{"cite":"PG&E Rebates and Incentives","url":"https://www.pge.com/en/clean-energy/electric-vehicles/getting-started-with-electric-vehicles/residential-charging-solutions-rebate.html#rebate-options"}},
+{"id":"CA-150","in_force_from":null,"in_force_until":null,"program":"ca_sanJoseCleanEnergy_sanJoseCleanEnergyEcoHomeRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"$2,000 rebate on qualifying heat pump water heaters replacing gas.","source":{"cite":"San Jose Clean Energy EcoHome Rebates","url":"https://sanjosecleanenergy.org/ecohome-rebate/#amounts"}},
+{"id":"CA-151","in_force_from":null,"in_force_until":null,"program":"ca_sanJoseCleanEnergy_sanJoseCleanEnergyEcoHomeRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate on qualifying heat pump HVAC system replacing gas.","source":{"cite":"San Jose Clean Energy EcoHome Rebates","url":"https://sanjosecleanenergy.org/ecohome-rebate/#amounts"}},
+{"id":"CA-152","in_force_from":null,"in_force_until":null,"program":"ca_quitcarbon-Ca_quitCarbonRebate","items":["air_sealing","air_to_water_heat_pump","attic_or_roof_insulation","battery_storage_installation","basement_insulation","crawlspace_insulation","duct_replacement","duct_sealing","ducted_heat_pump","ductless_heat_pump","electric_panel","electric_stove","electric_vehicle_charger","electric_wiring","floor_insulation","geothermal_heating_installation","heat_pump_water_heater","other_heat_pump","other_insulation","other_weatherization","rooftop_solar_installation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":100,"maximum":300},"text":"You can save up to $300 by working with QuitCarbon and a QuitCarbon-referred contractor or retailer on your home's clean energy upgrades.","source":{"cite":"QuitCarbon Rebate","url":"https://www.quitcarbon.com/blog/quitcarbonrebate"}}
+ ]
+}

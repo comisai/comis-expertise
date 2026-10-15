@@ -1,0 +1,510 @@
+{
+ "about": "Rewiring America incentive data for Virginia, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "va-a-and-n-electric-cooperative": {
+   "name": "A & N Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-a-and-n-electric-cooperative"
+    ]
+   }
+  },
+  "va-appalachian-power": {
+   "name": "Appalachian Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-appalachian-power"
+    ]
+   }
+  },
+  "va-barc-electric-cooperative": {
+   "name": "BARC Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-barc-electric-cooperative"
+    ]
+   }
+  },
+  "va-bvu-authority": {
+   "name": "BVU Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-bvu-authority"
+    ]
+   }
+  },
+  "va-central-virginia-electric-cooperative": {
+   "name": "Central Virginia Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-central-virginia-electric-cooperative"
+    ]
+   }
+  },
+  "va-city-of-manassas": {
+   "name": "City of Manassas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-city-of-manassas"
+    ]
+   }
+  },
+  "va-city-of-martinsville": {
+   "name": "City of Martinsville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-city-of-martinsville"
+    ]
+   }
+  },
+  "va-city-of-salem": {
+   "name": "City of Salem",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-city-of-salem"
+    ]
+   }
+  },
+  "va-community-electric-cooperative": {
+   "name": "Community Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-community-electric-cooperative"
+    ]
+   }
+  },
+  "va-craig-botetourt-electric-cooperative": {
+   "name": "Craig-Botetourt Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-craig-botetourt-electric-cooperative"
+    ]
+   }
+  },
+  "va-danville-utilities": {
+   "name": "Danville Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-danville-utilities"
+    ]
+   }
+  },
+  "va-dominion-energy": {
+   "name": "Dominion Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-dominion-energy"
+    ]
+   }
+  },
+  "va-franklin-municipal-power-and-light": {
+   "name": "Franklin Municipal Power and Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-franklin-municipal-power-and-light"
+    ]
+   }
+  },
+  "va-kentucky-utilities": {
+   "name": "Kentucky Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-kentucky-utilities"
+    ]
+   }
+  },
+  "va-mecklenburg-electric-cooperative": {
+   "name": "Mecklenburg Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-mecklenburg-electric-cooperative"
+    ]
+   }
+  },
+  "va-northern-neck-electric-cooperative": {
+   "name": "Northern Neck Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-northern-neck-electric-cooperative"
+    ]
+   }
+  },
+  "va-novec": {
+   "name": "NOVEC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-novec"
+    ]
+   }
+  },
+  "va-powell-valley-electric-cooperative": {
+   "name": "Powell Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-powell-valley-electric-cooperative"
+    ]
+   }
+  },
+  "va-prince-george-electric-cooperative": {
+   "name": "Prince George Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-prince-george-electric-cooperative"
+    ]
+   }
+  },
+  "va-quit-carbon-va": {
+   "name": "QuitCarbon-VA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "va-radford-electric-department": {
+   "name": "Radford Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-radford-electric-department"
+    ]
+   }
+  },
+  "va-rappahannock-electric-cooperative": {
+   "name": "Rappahannock Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-rappahannock-electric-cooperative"
+    ]
+   }
+  },
+  "va-rewiring-america": {
+   "name": "Rewiring America",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Albemarle County",
+     "Charlottesville city",
+     "Chesterfield County",
+     "Fluvanna County",
+     "Goochland County",
+     "Greene County",
+     "Hanover County",
+     "Henrico County",
+     "Louisa County",
+     "Nelson County",
+     "Orange County",
+     "Powhatan County",
+     "Richmond city",
+     "Waynesboro city"
+    ]
+   }
+  },
+  "va-shenandoah-valley-electric-cooperative": {
+   "name": "Shenandoah Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-shenandoah-valley-electric-cooperative"
+    ]
+   }
+  },
+  "va-southside-electric-cooperative": {
+   "name": "Southside Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-southside-electric-cooperative"
+    ]
+   }
+  },
+  "va-town-of-bedford": {
+   "name": "Town of Bedford",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-town-of-bedford"
+    ]
+   }
+  },
+  "va-town-of-culpeper": {
+   "name": "Town of Culpeper",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-town-of-culpeper"
+    ]
+   }
+  },
+  "va-town-of-front-royal": {
+   "name": "Town of Front Royal",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-town-of-front-royal"
+    ]
+   }
+  },
+  "va-virginia-tech-electric-service": {
+   "name": "Virginia Tech Electric Service",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "va-virginia-tech-electric-service"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "va_energyStarRebates": {
+   "name": "Energy Star Rebates",
+   "url": "https://www.dominionenergy.com/virginia/save-energy/energy-star-products",
+   "authority": "va-dominion-energy",
+   "authority_type": "utility"
+  },
+  "va_evChargerRewards": {
+   "name": "EV Charger Rewards",
+   "url": "https://www.dominionenergy.com/virginia/save-energy/ev-charger-rewards",
+   "authority": "va-dominion-energy",
+   "authority_type": "utility"
+  },
+  "va_incomeAndAgeQualifyingEnergyEfficiencyProgram": {
+   "name": "Income and Age Qualifying Energy Efficiency Program",
+   "url": "https://www.dominionenergy.com/virginia/save-energy/income-and-age-qualifying-home-improvements",
+   "authority": "va-dominion-energy",
+   "authority_type": "utility"
+  },
+  "va_quitcarbon-Va_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "va-quit-carbon-va",
+   "authority_type": "other"
+  },
+  "va_rewiringAmerica_rewiringAmericaHeatPumpDiscountProgram": {
+   "name": "Rewiring America Heat Pump Discount Program",
+   "url": "https://homes.rewiringamerica.org/va",
+   "authority": "va-rewiring-america",
+   "authority_type": "other"
+  },
+  "va_takeChargeVirginiaEfficientProductsProgram": {
+   "name": "Take Charge Virginia Efficient Products Program",
+   "url": "https://takechargeva.com/programs/for-your-home/efficient-products-program-appliances",
+   "authority": "va-appalachian-power",
+   "authority_type": "utility"
+  },
+  "va_takeChargeVirginiaHomePerformanceProgram": {
+   "name": "Take Charge Virginia Home Performance Program",
+   "url": "https://takechargeva.com/resources/docs/hp-2023.pdf",
+   "authority": "va-appalachian-power",
+   "authority_type": "utility"
+  },
+  "va_waterEnergySavingsProgram": {
+   "name": "Water Energy Savings Program",
+   "url": "https://cdn-dominionenergy-prd-001.azureedge.net/-/media/pdfs/virginia/save-energy/residential-water-energy--savings-program-measures.pdf",
+   "authority": "va-dominion-energy",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "va-default": {
+   "type": "hhsize",
+   "source_url": "https://www.dhcd.virginia.gov/sites/default/files/Docx/weatherization/income-limits.pdf",
+   "description": "in effect 7/2025, 60% AMI",
+   "thresholds": {
+    "1": 43420,
+    "2": 56780,
+    "3": 70140,
+    "4": 83500,
+    "5": 96860,
+    "6": 110220,
+    "7": 112725,
+    "8": 115230,
+    "9": 113368,
+    "10": 115780,
+    "11": 118192,
+    "12": 120604
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Accomack County": "51001",
+  "Albemarle County": "51003",
+  "Alexandria city": "51510",
+  "Alleghany County": "51005",
+  "Amelia County": "51007",
+  "Amherst County": "51009",
+  "Appomattox County": "51011",
+  "Arlington County": "51013",
+  "Augusta County": "51015",
+  "Bath County": "51017",
+  "Bedford County": "51019",
+  "Bland County": "51021",
+  "Botetourt County": "51023",
+  "Bristol city": "51520",
+  "Brunswick County": "51025",
+  "Buchanan County": "51027",
+  "Buckingham County": "51029",
+  "Buena Vista city": "51530",
+  "Campbell County": "51031",
+  "Caroline County": "51033",
+  "Carroll County": "51035",
+  "Charles City County": "51036",
+  "Charlotte County": "51037",
+  "Charlottesville city": "51540",
+  "Chesapeake city": "51550",
+  "Chesterfield County": "51041",
+  "Clarke County": "51043",
+  "Colonial Heights city": "51570",
+  "Covington city": "51580",
+  "Craig County": "51045",
+  "Culpeper County": "51047",
+  "Cumberland County": "51049",
+  "Danville city": "51590",
+  "Dickenson County": "51051",
+  "Dinwiddie County": "51053",
+  "Emporia city": "51595",
+  "Essex County": "51057",
+  "Fairfax County": "51059",
+  "Fairfax city": "51600",
+  "Falls Church city": "51610",
+  "Fauquier County": "51061",
+  "Floyd County": "51063",
+  "Fluvanna County": "51065",
+  "Franklin County": "51067",
+  "Franklin city": "51620",
+  "Frederick County": "51069",
+  "Fredericksburg city": "51630",
+  "Galax city": "51640",
+  "Giles County": "51071",
+  "Gloucester County": "51073",
+  "Goochland County": "51075",
+  "Grayson County": "51077",
+  "Greene County": "51079",
+  "Greensville County": "51081",
+  "Halifax County": "51083",
+  "Hampton city": "51650",
+  "Hanover County": "51085",
+  "Harrisonburg city": "51660",
+  "Henrico County": "51087",
+  "Henry County": "51089",
+  "Highland County": "51091",
+  "Hopewell city": "51670",
+  "Isle of Wight County": "51093",
+  "James City County": "51095",
+  "King George County": "51099",
+  "King William County": "51101",
+  "King and Queen County": "51097",
+  "Lancaster County": "51103",
+  "Lee County": "51105",
+  "Lexington city": "51678",
+  "Loudoun County": "51107",
+  "Louisa County": "51109",
+  "Lunenburg County": "51111",
+  "Lynchburg city": "51680",
+  "Madison County": "51113",
+  "Manassas Park city": "51685",
+  "Manassas city": "51683",
+  "Martinsville city": "51690",
+  "Mathews County": "51115",
+  "Mecklenburg County": "51117",
+  "Middlesex County": "51119",
+  "Montgomery County": "51121",
+  "Nelson County": "51125",
+  "New Kent County": "51127",
+  "Newport News city": "51700",
+  "Norfolk city": "51710",
+  "Northampton County": "51131",
+  "Northumberland County": "51133",
+  "Norton city": "51720",
+  "Nottoway County": "51135",
+  "Orange County": "51137",
+  "Page County": "51139",
+  "Patrick County": "51141",
+  "Petersburg city": "51730",
+  "Pittsylvania County": "51143",
+  "Poquoson city": "51735",
+  "Portsmouth city": "51740",
+  "Powhatan County": "51145",
+  "Prince Edward County": "51147",
+  "Prince George County": "51149",
+  "Prince William County": "51153",
+  "Pulaski County": "51155",
+  "Radford city": "51750",
+  "Rappahannock County": "51157",
+  "Richmond County": "51159",
+  "Richmond city": "51760",
+  "Roanoke County": "51161",
+  "Roanoke city": "51770",
+  "Rockbridge County": "51163",
+  "Rockingham County": "51165",
+  "Russell County": "51167",
+  "Salem city": "51775",
+  "Scott County": "51169",
+  "Shenandoah County": "51171",
+  "Smyth County": "51173",
+  "Southampton County": "51175",
+  "Spotsylvania County": "51177",
+  "Stafford County": "51179",
+  "Staunton city": "51790",
+  "Suffolk city": "51800",
+  "Surry County": "51181",
+  "Sussex County": "51183",
+  "Tazewell County": "51185",
+  "Virginia Beach city": "51810",
+  "Warren County": "51187",
+  "Washington County": "51191",
+  "Waynesboro city": "51820",
+  "Westmoreland County": "51193",
+  "Williamsburg city": "51830",
+  "Winchester city": "51840",
+  "Wise County": "51195",
+  "Wythe County": "51197",
+  "York County": "51199"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"VA-1","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"va_takeChargeVirginiaEfficientProductsProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 upfront rebate for an Energy Start certified electric ventless or vented clothes dryer from an approved retailer.","source":{"cite":"Take Charge Virginia Efficient Products Program","url":"https://takechargeva.com/programs/for-your-home/efficient-products-program-appliances"}},
+{"id":"VA-2","in_force_from":null,"in_force_until":null,"program":"va_takeChargeVirginiaHomePerformanceProgram","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.1,"unit":"square_foot","maximum":1500},"text":"Receive up to $100 rebate per 1,000 SF of attic insulation for no AC/heat pump installed by a qualified contractor for an electrically heated home.","source":{"cite":"Take Charge Virginia Home Performance Program","url":"https://takechargeva.com/resources/docs/hp-2023.pdf"}},
+{"id":"VA-3","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"va_takeChargeVirginiaEfficientProductsProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 upfront rebate for a level 2 ENERGY STAR certified electric vehicle charger from an approved retailer.","source":{"cite":"Take Charge Virginia Efficient Products Program","url":"https://takechargeva.com/programs/for-your-home/efficient-products-program-appliances"}},
+{"id":"VA-5","in_force_from":null,"in_force_until":null,"program":"va_takeChargeVirginiaHomePerformanceProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":267},"text":"$267 rebate for an air source or ground source heat pump replacing electric resistance heat/AC for electrically heated homes.","source":{"cite":"Take Charge Virginia Home Performance Program","url":"https://takechargeva.com/resources/docs/hp-2023.pdf"}},
+{"id":"VA-6","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"va_takeChargeVirginiaEfficientProductsProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 upfront rebate for a ductless mini-split heat pump displacement or replacement from an approved retailer.","source":{"cite":"Take Charge Virginia Efficient Products Program","url":"https://takechargeva.com/programs/for-your-home/efficient-products-program-appliances"}},
+{"id":"VA-7","in_force_from":null,"in_force_until":null,"program":"va_takeChargeVirginiaHomePerformanceProgram","items":["air_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"Up to $350 rebate for air sealing in electrically heated homes by a qualified contractor.","source":{"cite":"Take Charge Virginia Home Performance Program","url":"https://takechargeva.com/resources/docs/hp-2023.pdf"}},
+{"id":"VA-8","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"va_takeChargeVirginiaEfficientProductsProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":400},"text":"Up to $400 upfront rebate for an ENERGY STAR certified heat pump water heater (HPWH) from an approved retailer.","source":{"cite":"Take Charge Virginia Efficient Products Program","url":"https://takechargeva.com/programs/for-your-home/efficient-products-program-appliances"}},
+{"id":"VA-10","in_force_from":null,"in_force_until":null,"program":"va_takeChargeVirginiaHomePerformanceProgram","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.55,"unit":"square_foot","maximum":1500},"text":"$550 rebate per 1,000 SF of attic insulation for homes with AC/electric resistance heat installed by a qualified contractor.","source":{"cite":"Take Charge Virginia Home Performance Program","url":"https://takechargeva.com/resources/docs/hp-2023.pdf"}},
+{"id":"VA-13","in_force_from":null,"in_force_until":null,"program":"va_takeChargeVirginiaHomePerformanceProgram","items":["other_insulation","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","efficiency_rebates","floor_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1,"maximum":1500},"text":"Up to $1,500 in value of no cost direct install insulation by qualified contractors for electrically heated homes.","source":{"cite":"Take Charge Virginia Home Performance Program","url":"https://takechargeva.com/resources/docs/2025hpcustomerincentiveguide.pdf"}},
+{"id":"VA-14","in_force_from":null,"in_force_until":null,"program":"va_takeChargeVirginiaHomePerformanceProgram","items":["other_insulation","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","wall_insulation","other_weatherization","floor_insulation"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1,"maximum":700},"text":"Up to $700 in value of no cost direct install insulation by qualified contractors for heat pump heated homes.","source":{"cite":"Take Charge Virginia Home Performance Program","url":"https://takechargeva.com/resources/docs/2025hpcustomerincentiveguide.pdf"}},
+{"id":"VA-16","in_force_from":"2022-01-01","in_force_until":null,"program":"va_waterEnergySavingsProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Up to $400 upfront rebate for installing a heat pump water heater above 40 gallons in capacity.","source":{"cite":"Water Energy Savings Program","url":"https://www.domsavings.com/home-program/water-energy-rebate"}},
+{"id":"VA-18","in_force_from":null,"in_force_until":null,"program":"va_incomeAndAgeQualifyingEnergyEfficiencyProgram","items":["other_weatherization","efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Receive no cost energy efficient weatherization upgrades for qualified income and age levels by qualified service providers.","source":{"cite":"Income and Age Qualifying Energy Efficiency Program","url":"https://www.dominionenergy.com/virginia/save-energy/income-and-age-qualifying-home-improvements"},"low_income":"va-default"}
+ ]
+}

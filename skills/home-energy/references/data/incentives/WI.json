@@ -1,0 +1,1718 @@
+{
+ "about": "Rewiring America incentive data for Wisconsin, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "wi-adams-columbia-electric-cooperative": {
+   "name": "Adams-Columbia Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-adams-columbia-electric-cooperative"
+    ]
+   }
+  },
+  "wi-advocap": {
+   "name": "ADVOCAP",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Fond du Lac County",
+     "Green Lake County",
+     "Winnebago County"
+    ]
+   }
+  },
+  "wi-algoma-utilities": {
+   "name": "Algoma Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-algoma-utilities"
+    ]
+   }
+  },
+  "wi-ashland-county-housing-authority": {
+   "name": "Ashland County Housing Authority",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Ashland County",
+     "Bayfield County",
+     "Douglas County",
+     "Iron County",
+     "Oneida County",
+     "Vilas County"
+    ]
+   }
+  },
+  "wi-bangor-municipal-utility": {
+   "name": "Bangor Municipal Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-bangor-municipal-utility"
+    ]
+   }
+  },
+  "wi-barron-electric-cooperative": {
+   "name": "Barron Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-barron-electric-cooperative"
+    ]
+   }
+  },
+  "wi-bayfield-electric-cooperative": {
+   "name": "Bayfield Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-bayfield-electric-cooperative"
+    ]
+   }
+  },
+  "wi-black-river-falls-municipal-utilities": {
+   "name": "Black River Falls Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-black-river-falls-municipal-utilities"
+    ]
+   }
+  },
+  "wi-boscobel-utilities": {
+   "name": "Boscobel Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-boscobel-utilities"
+    ]
+   }
+  },
+  "wi-brodhead-water-and-light": {
+   "name": "Brodhead Water & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-brodhead-water-and-light"
+    ]
+   }
+  },
+  "wi-cap-services-inc": {
+   "name": "CAP Services, Inc",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Marquette County",
+     "Portage County",
+     "Waupaca County",
+     "Waushara County"
+    ]
+   }
+  },
+  "wi-cedarburg-light-and-water": {
+   "name": "Cedarburg Light & Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-cedarburg-light-and-water"
+    ]
+   }
+  },
+  "wi-central-wisconsin-electric-cooperative": {
+   "name": "Central Wisconsin Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-central-wisconsin-electric-cooperative"
+    ]
+   }
+  },
+  "wi-chippewa-valley-electric-cooperative": {
+   "name": "Chippewa Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-chippewa-valley-electric-cooperative"
+    ]
+   }
+  },
+  "wi-city-of-chippewa-falls": {
+   "name": "City of Chippewa Falls",
+   "type": "city",
+   "area": {
+    "places": [
+     "City of Chippewa Falls"
+    ]
+   }
+  },
+  "wi-city-of-eagle-river": {
+   "name": "City of Eagle River",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-city-of-eagle-river"
+    ]
+   }
+  },
+  "wi-city-utilities-richland-center": {
+   "name": "City Utilities Richland Center",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-city-utilities-richland-center"
+    ]
+   }
+  },
+  "wi-clark-electric-cooperative": {
+   "name": "Clark Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-clark-electric-cooperative"
+    ]
+   }
+  },
+  "wi-clintonville-utilities": {
+   "name": "Clintonville Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-clintonville-utilities"
+    ]
+   }
+  },
+  "wi-columbus-utilties": {
+   "name": "Columbus Utilties",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-columbus-utilties"
+    ]
+   }
+  },
+  "wi-community-action-inc": {
+   "name": "Community Action, Inc.",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Rock County",
+     "Walworth County"
+    ]
+   }
+  },
+  "wi-consolidated-water-power-company": {
+   "name": "Consolidated Water Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-consolidated-water-power-company"
+    ]
+   }
+  },
+  "wi-couleecap": {
+   "name": "Couleecap",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Crawford County",
+     "La Crosse County",
+     "Monroe County",
+     "Vernon County"
+    ]
+   }
+  },
+  "wi-cuba-city-light-and-water": {
+   "name": "Cuba City Light & Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-cuba-city-light-and-water"
+    ]
+   }
+  },
+  "wi-dahlberg-light-and-power-company": {
+   "name": "Dahlberg Light & Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-dahlberg-light-and-power-company"
+    ]
+   }
+  },
+  "wi-dunn-energy-cooperative": {
+   "name": "Dunn Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-dunn-energy-cooperative"
+    ]
+   }
+  },
+  "wi-east-central-energy": {
+   "name": "East Central Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-east-central-energy"
+    ]
+   }
+  },
+  "wi-eau-claire-energy-cooperative": {
+   "name": "Eau Claire Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-eau-claire-energy-cooperative"
+    ]
+   }
+  },
+  "wi-elkhorn-light-and-water": {
+   "name": "Elkhorn Light & Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-elkhorn-light-and-water"
+    ]
+   }
+  },
+  "wi-evansville-water-and-light": {
+   "name": "Evansville Water & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-evansville-water-and-light"
+    ]
+   }
+  },
+  "wi-florence-utilities": {
+   "name": "Florence Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-florence-utilities"
+    ]
+   }
+  },
+  "wi-focus-on-energy": {
+   "name": "Focus On Energy",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "wi-adams-columbia-electric-cooperative",
+     "wi-algoma-utilities",
+     "wi-bangor-municipal-utility",
+     "wi-black-river-falls-municipal-utilities",
+     "wi-boscobel-utilities",
+     "wi-brodhead-water-and-light",
+     "wi-cedarburg-light-and-water",
+     "wi-city-utilities-richland-center",
+     "wi-clark-electric-cooperative",
+     "wi-clintonville-utilities",
+     "wi-columbus-utilties",
+     "wi-consolidated-water-power-company",
+     "wi-cuba-city-light-and-water",
+     "wi-dahlberg-light-and-power-company",
+     "wi-eau-claire-energy-cooperative",
+     "wi-elkhorn-light-and-water",
+     "wi-evansville-water-and-light",
+     "wi-florence-utilities",
+     "wi-hustisford-utilities",
+     "wi-jefferson-utilities",
+     "wi-juneau-utilities",
+     "wi-kaukauna-utilities",
+     "wi-lake-mills-light-and-water",
+     "wi-lodi-utilities",
+     "wi-madison-gas-and-electric",
+     "wi-manitowoc-public-utilities",
+     "wi-marshfield-utilities",
+     "wi-medford-electric-utility",
+     "wi-menasha-utilities",
+     "wi-mount-horeb-utilities",
+     "wi-muscoda-utilities",
+     "wi-new-glarus-utilities",
+     "wi-new-holstein-utilities",
+     "wi-new-london-utilities",
+     "wi-new-richmond-utilities",
+     "wi-north-central-power-co",
+     "wi-northwestern-wisconsin-electric-company",
+     "wi-oakdale-electric-cooperative",
+     "wi-oconomowoc-utilities",
+     "wi-oconto-falls-municipal-utilities",
+     "wi-pierce-pepin-cooperative-services",
+     "wi-pioneer-power-and-light",
+     "wi-plymouth-utilities",
+     "wi-reedsburg-utility-comm",
+     "wi-rice-lake-utilities",
+     "wi-river-falls-municipal-utilities",
+     "wi-rock-energy-cooperative",
+     "wi-scenic-rivers-energy-cooperative",
+     "wi-shawano-municipal-utilities",
+     "wi-sheboygan-falls-utilities",
+     "wi-slinger-utilities",
+     "wi-stoughton-utilities",
+     "wi-sturgeon-bay-utilities",
+     "wi-sun-prairie-utilities",
+     "wi-superior-water-light-and-power",
+     "wi-taylor-electric-cooperative",
+     "wi-two-rivers-utilities",
+     "wi-vernon-electric-cooperative",
+     "wi-village-of-prairie-du-sac",
+     "wi-waterloo-utilities",
+     "wi-waunakee-utilities",
+     "wi-waupun-utilities",
+     "wi-we-energies",
+     "wi-westby-utilities",
+     "wi-westfield-milling-and-electric-light-company",
+     "wi-whitehall-electric-utility",
+     "wi-wisconsin-power-and-light",
+     "wi-wisconsin-public-service-corp",
+     "wi-wisconsin-rapids-w-w-and-l-comm",
+     "wi-xcel-energy"
+    ]
+   }
+  },
+  "wi-hartford-utilities": {
+   "name": "Hartford Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-hartford-utilities"
+    ]
+   }
+  },
+  "wi-hustisford-utilities": {
+   "name": "Hustisford Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-hustisford-utilities"
+    ]
+   }
+  },
+  "wi-jackson-electric-cooperative": {
+   "name": "Jackson Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-jackson-electric-cooperative"
+    ]
+   }
+  },
+  "wi-jefferson-utilities": {
+   "name": "Jefferson Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-jefferson-utilities"
+    ]
+   }
+  },
+  "wi-jump-river-electric-cooperative": {
+   "name": "Jump River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-jump-river-electric-cooperative"
+    ]
+   }
+  },
+  "wi-juneau-utilities": {
+   "name": "Juneau Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-juneau-utilities"
+    ]
+   }
+  },
+  "wi-kaukauna-utilities": {
+   "name": "Kaukauna Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-kaukauna-utilities"
+    ]
+   }
+  },
+  "wi-la-casa-de-esperanza": {
+   "name": "La Casa de Esperanza",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Jefferson County",
+     "Milwaukee County",
+     "Waukesha County"
+    ]
+   }
+  },
+  "wi-lake-mills-light-and-water": {
+   "name": "Lake Mills Light & Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-lake-mills-light-and-water"
+    ]
+   }
+  },
+  "wi-lodi-utilities": {
+   "name": "Lodi Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-lodi-utilities"
+    ]
+   }
+  },
+  "wi-madison-gas-and-electric": {
+   "name": "Madison Gas and Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-madison-gas-and-electric"
+    ]
+   }
+  },
+  "wi-manitowoc-public-utilities": {
+   "name": "Manitowoc Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-manitowoc-public-utilities"
+    ]
+   }
+  },
+  "wi-marshfield-utilities": {
+   "name": "Marshfield Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-marshfield-utilities"
+    ]
+   }
+  },
+  "wi-medford-electric-utility": {
+   "name": "Medford Electric Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-medford-electric-utility"
+    ]
+   }
+  },
+  "wi-menasha-utilities": {
+   "name": "Menasha Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-menasha-utilities"
+    ]
+   }
+  },
+  "wi-mount-horeb-utilities": {
+   "name": "Mount Horeb Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-mount-horeb-utilities"
+    ]
+   }
+  },
+  "wi-muscoda-utilities": {
+   "name": "Muscoda Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-muscoda-utilities"
+    ]
+   }
+  },
+  "wi-new-glarus-utilities": {
+   "name": "New Glarus Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-new-glarus-utilities"
+    ]
+   }
+  },
+  "wi-new-holstein-utilities": {
+   "name": "New Holstein Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-new-holstein-utilities"
+    ]
+   }
+  },
+  "wi-new-london-utilities": {
+   "name": "New London Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-new-london-utilities"
+    ]
+   }
+  },
+  "wi-new-richmond-utilities": {
+   "name": "New Richmond Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-new-richmond-utilities"
+    ]
+   }
+  },
+  "wi-newcap-inc": {
+   "name": "NEWCAP, Inc.",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Brown County",
+     "Florence County",
+     "Forest County",
+     "Marinette County",
+     "Menominee County",
+     "Oconto County",
+     "Shawano County"
+    ]
+   }
+  },
+  "wi-north-central-cap-inc": {
+   "name": "North Central CAP, Inc",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Langlade County",
+     "Lincoln County",
+     "Marathon County",
+     "Price County",
+     "Rusk County",
+     "Sawyer County",
+     "Taylor County",
+     "Wood County"
+    ]
+   }
+  },
+  "wi-north-central-power-co": {
+   "name": "North Central Power Co",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-north-central-power-co"
+    ]
+   }
+  },
+  "wi-northwestern-wisconsin-electric-company": {
+   "name": "Northwestern Wisconsin Electric Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-northwestern-wisconsin-electric-company"
+    ]
+   }
+  },
+  "wi-oakdale-electric-cooperative": {
+   "name": "Oakdale Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-oakdale-electric-cooperative"
+    ]
+   }
+  },
+  "wi-oconomowoc-utilities": {
+   "name": "Oconomowoc Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-oconomowoc-utilities"
+    ]
+   }
+  },
+  "wi-oconto-falls-municipal-utilities": {
+   "name": "Oconto Falls Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-oconto-falls-municipal-utilities"
+    ]
+   }
+  },
+  "wi-oconto-falls-water-and-light-comm": {
+   "name": "Oconto Falls Water & Light Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-oconto-falls-water-and-light-comm"
+    ]
+   }
+  },
+  "wi-outagamie-county-housing-authority": {
+   "name": "Outagamie County Housing Authority",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Calumet County",
+     "Outagamie County"
+    ]
+   }
+  },
+  "wi-partners-for-community-development": {
+   "name": "Partners for Community Development",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Door County",
+     "Kewaunee County",
+     "Manitowoc County",
+     "Milwaukee County",
+     "Ozaukee County",
+     "Sheboygan County"
+    ]
+   }
+  },
+  "wi-pierce-pepin-cooperative-services": {
+   "name": "Pierce Pepin Cooperative Services",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-pierce-pepin-cooperative-services"
+    ]
+   }
+  },
+  "wi-pioneer-power-and-light": {
+   "name": "Pioneer Power and Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-pioneer-power-and-light"
+    ]
+   }
+  },
+  "wi-plymouth-utilities": {
+   "name": "Plymouth Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-plymouth-utilities"
+    ]
+   }
+  },
+  "wi-polk-burnett-electric-cooperative": {
+   "name": "Polk-Burnett Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-polk-burnett-electric-cooperative"
+    ]
+   }
+  },
+  "wi-price-electric-cooperative": {
+   "name": "Price Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-price-electric-cooperative"
+    ]
+   }
+  },
+  "wi-project-home": {
+   "name": "Project Home",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Dane County",
+     "Green County"
+    ]
+   }
+  },
+  "wi-quit-carbon-wi": {
+   "name": "QuitCarbon-WI",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "wi-racine-kenosha-community-action-agency": {
+   "name": "Racine Kenosha Community Action Agency",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Kenosha County",
+     "Racine County"
+    ]
+   }
+  },
+  "wi-reedsburg-utility-comm": {
+   "name": "Reedsburg Utility Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-reedsburg-utility-comm"
+    ]
+   }
+  },
+  "wi-rice-lake-utilities": {
+   "name": "Rice Lake Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-rice-lake-utilities"
+    ]
+   }
+  },
+  "wi-river-falls-municipal-utilities": {
+   "name": "River Falls Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-river-falls-municipal-utilities"
+    ]
+   }
+  },
+  "wi-riverland-energy-cooperative": {
+   "name": "Riverland Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-riverland-energy-cooperative"
+    ]
+   }
+  },
+  "wi-rock-energy-cooperative": {
+   "name": "Rock Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-rock-energy-cooperative"
+    ]
+   }
+  },
+  "wi-scenic-rivers-energy-cooperative": {
+   "name": "Scenic Rivers Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-scenic-rivers-energy-cooperative"
+    ]
+   }
+  },
+  "wi-shawano-municipal-utilities": {
+   "name": "Shawano Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-shawano-municipal-utilities"
+    ]
+   }
+  },
+  "wi-sheboygan-falls-utilities": {
+   "name": "Sheboygan Falls Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-sheboygan-falls-utilities"
+    ]
+   }
+  },
+  "wi-slinger-utilities": {
+   "name": "Slinger Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-slinger-utilities"
+    ]
+   }
+  },
+  "wi-southwestern-wisconsin-cap": {
+   "name": "Southwestern Wisconsin CAP",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Grant County",
+     "Iowa County",
+     "Lafayette County",
+     "Richland County"
+    ]
+   }
+  },
+  "wi-st-croix-electric-cooperative": {
+   "name": "St Croix Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-st-croix-electric-cooperative"
+    ]
+   }
+  },
+  "wi-stoughton-utilities": {
+   "name": "Stoughton Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-stoughton-utilities"
+    ]
+   }
+  },
+  "wi-sturgeon-bay-utilities": {
+   "name": "Sturgeon Bay Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-sturgeon-bay-utilities"
+    ]
+   }
+  },
+  "wi-sun-prairie-utilities": {
+   "name": "Sun Prairie Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-sun-prairie-utilities"
+    ]
+   }
+  },
+  "wi-superior-water-light-and-power": {
+   "name": "Superior Water, Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-superior-water-light-and-power"
+    ]
+   }
+  },
+  "wi-taylor-electric-cooperative": {
+   "name": "Taylor Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-taylor-electric-cooperative"
+    ]
+   }
+  },
+  "wi-two-rivers-utilities": {
+   "name": "Two Rivers Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-two-rivers-utilities"
+    ]
+   }
+  },
+  "wi-vernon-electric-cooperative": {
+   "name": "Vernon Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-vernon-electric-cooperative"
+    ]
+   }
+  },
+  "wi-village-of-prairie-du-sac": {
+   "name": "Village of Prairie Du Sac",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-village-of-prairie-du-sac"
+    ]
+   }
+  },
+  "wi-washington-island-electric-cooperative": {
+   "name": "Washington Island Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-washington-island-electric-cooperative"
+    ]
+   }
+  },
+  "wi-waterloo-utilities": {
+   "name": "Waterloo Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-waterloo-utilities"
+    ]
+   }
+  },
+  "wi-waunakee-utilities": {
+   "name": "Waunakee Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-waunakee-utilities"
+    ]
+   }
+  },
+  "wi-waupun-utilities": {
+   "name": "Waupun Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-waupun-utilities"
+    ]
+   }
+  },
+  "wi-we-energies": {
+   "name": "We Energies",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-we-energies"
+    ]
+   }
+  },
+  "wi-west-cap": {
+   "name": "WestCAP",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Barron County",
+     "Burnett County",
+     "Chippewa County",
+     "Dunn County",
+     "Pepin County",
+     "Pierce County",
+     "Polk County",
+     "St. Croix County",
+     "Washburn County"
+    ]
+   }
+  },
+  "wi-westby-utilities": {
+   "name": "Westby Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-westby-utilities"
+    ]
+   }
+  },
+  "wi-western-dairyland": {
+   "name": "Western Dairyland ",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Buffalo County",
+     "Clark County",
+     "Eau Claire County",
+     "Jackson County",
+     "Trempealeau County"
+    ]
+   }
+  },
+  "wi-westfield-milling-and-electric-light-company": {
+   "name": "Westfield Milling and Electric Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-westfield-milling-and-electric-light-company"
+    ]
+   }
+  },
+  "wi-whitehall-electric-utility": {
+   "name": "Whitehall Electric Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-whitehall-electric-utility"
+    ]
+   }
+  },
+  "wi-wisconsin-electric-power": {
+   "name": "Wisconsin Electric Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-wisconsin-electric-power"
+    ]
+   }
+  },
+  "wi-wisconsin-power-and-light": {
+   "name": "Wisconsin Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-wisconsin-power-and-light"
+    ]
+   }
+  },
+  "wi-wisconsin-public-service-corp": {
+   "name": "Wisconsin Public Service Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-wisconsin-public-service-corp"
+    ]
+   }
+  },
+  "wi-wisconsin-rapids-w-w-and-l-comm": {
+   "name": "Wisconsin Rapids W W & L Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-wisconsin-rapids-w-w-and-l-comm"
+    ]
+   }
+  },
+  "wi-xcel-energy": {
+   "name": "Xcel Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wi-xcel-energy"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "wi_advocap_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.advocap.org/services/home-energy-conservation/",
+   "authority": "wi-advocap",
+   "authority_type": "other"
+  },
+  "wi_ashlandCountyHousingAuthority_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://ashlandcountyhousingauthority.org/weatherization/",
+   "authority": "wi-ashland-county-housing-authority",
+   "authority_type": "other"
+  },
+  "wi_barronElectricCooperative_energySavingsRebates:AuditRecommendedImprovements": {
+   "name": "Energy Savings Rebates: Audit Recommended Improvements",
+   "url": "https://www.barronelectric.com/2024-energy-rebates",
+   "authority": "wi-barron-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_barronElectricCooperative_energySavingsRebates:EVChargers": {
+   "name": "Energy Savings Rebates: EV Chargers",
+   "url": "https://www.barronelectric.com/2024-energy-rebates",
+   "authority": "wi-barron-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_barronElectricCooperative_energySavingsRebates:EnergyStarAppliances": {
+   "name": "Energy Savings Rebates: Energy Star Appliances",
+   "url": "https://www.barronelectric.com/2024-energy-rebates",
+   "authority": "wi-barron-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_barronElectricCooperative_energySavingsRebates:HVAC": {
+   "name": "Energy Savings Rebates: HVAC",
+   "url": "https://www.barronelectric.com/2024-energy-rebates",
+   "authority": "wi-barron-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_barronElectricCooperative_energySavingsRebates:WaterHeaters": {
+   "name": "Energy Savings Rebates: Water Heaters",
+   "url": "https://www.barronelectric.com/2024-energy-rebates",
+   "authority": "wi-barron-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_bayfieldElectricCooperative_applianceRebates": {
+   "name": "Appliance Rebates",
+   "url": "https://www.bayfieldelectric.com/rebates",
+   "authority": "wi-bayfield-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_bayfieldElectricCooperative_auditRecommendedImprovementRebates": {
+   "name": "Audit Recommended Improvement Rebates",
+   "url": "https://www.bayfieldelectric.com/rebates",
+   "authority": "wi-bayfield-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_bayfieldElectricCooperative_eVChargerRebates": {
+   "name": "EV Charger Rebates",
+   "url": "https://www.bayfieldelectric.com/rebates",
+   "authority": "wi-bayfield-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_bayfieldElectricCooperative_hVACRebates": {
+   "name": "HVAC Rebates",
+   "url": "https://www.bayfieldelectric.com/rebates",
+   "authority": "wi-bayfield-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_bayfieldElectricCooperative_waterHeaterRebates": {
+   "name": "Water Heater Rebates",
+   "url": "https://www.bayfieldelectric.com/rebates",
+   "authority": "wi-bayfield-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_capServices,Inc_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://capservices.org/our-services/housing-transportation/rehab/",
+   "authority": "wi-cap-services-inc",
+   "authority_type": "other"
+  },
+  "wi_chippewaValleyElectricCooperative_applianceIncentives": {
+   "name": "Appliance Incentives",
+   "url": "https://www.cvecoop.com/rebates.php",
+   "authority": "wi-chippewa-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_chippewaValleyElectricCooperative_auditRecommendedImprovementsIncentives": {
+   "name": "Audit Recommended Improvements Incentives",
+   "url": "https://www.cvecoop.com/rebates.php",
+   "authority": "wi-chippewa-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_chippewaValleyElectricCooperative_electricVehicleChargingStationIncentives": {
+   "name": "Electric Vehicle Charging Station Incentives",
+   "url": "https://www.cvecoop.com/rebates.php",
+   "authority": "wi-chippewa-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_chippewaValleyElectricCooperative_hVACIncentives": {
+   "name": "HVAC Incentives",
+   "url": "https://www.cvecoop.com/rebates.php",
+   "authority": "wi-chippewa-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_chippewaValleyElectricCooperative_waterHeaterIncentives": {
+   "name": "Water Heater Incentives",
+   "url": "https://www.cvecoop.com/rebates.php",
+   "authority": "wi-chippewa-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_cityOfChippewaFalls_beautify,UpliftAndImproveLocalDwellings-ChippewaFallsBUILD-CFProgram": {
+   "name": "Beautify, Uplift and Improve Local Dwellings - Chippewa Falls (BUILD-CF) Program",
+   "url": "https://www.chippewafalls-wi.gov/238/Build-Chippewa-Falls-Program",
+   "authority": "wi-city-of-chippewa-falls",
+   "authority_type": "city"
+  },
+  "wi_clarkElectricCooperative_auditRecommendedImprovementsIncentives": {
+   "name": "Audit Recommended Improvements Incentives",
+   "url": "https://www.cecoop.com/rebatesincentives",
+   "authority": "wi-clark-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_clarkElectricCooperative_clarkEVChargingStationIncentive": {
+   "name": "Clark EV Charging Station Incentive",
+   "url": "https://www.cecoop.com/rebatesincentives",
+   "authority": "wi-clark-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_clarkElectricCooperative_eNERGYSTARApplianceIncentives": {
+   "name": "ENERGY STAR Appliance Incentives",
+   "url": "https://www.cecoop.com/rebatesincentives",
+   "authority": "wi-clark-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_clarkElectricCooperative_hVACIncentives": {
+   "name": "HVAC Incentives",
+   "url": "https://www.cecoop.com/rebatesincentives",
+   "authority": "wi-clark-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_clarkElectricCooperative_waterHeaterIncentives": {
+   "name": "Water Heater Incentives",
+   "url": "https://www.cecoop.com/rebatesincentives",
+   "authority": "wi-clark-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_communityAction,Inc_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://community-action.org/housing/the-weatherization-program/",
+   "authority": "wi-community-action-inc",
+   "authority_type": "other"
+  },
+  "wi_couleecap_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.couleecap.org/home-weatherization.html",
+   "authority": "wi-couleecap",
+   "authority_type": "other"
+  },
+  "wi_dunnEnergyCooperative_electricVehicleIncentives": {
+   "name": "Electric Vehicle Incentives",
+   "url": "https://www.dunnenergy.com/electric-vehicles",
+   "authority": "wi-dunn-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_dunnEnergyCooperative_homeRebates": {
+   "name": "Home Rebates",
+   "url": "https://www.dunnenergy.com/home-rebates",
+   "authority": "wi-dunn-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_eastCentralEnergy_residentialRebates": {
+   "name": "Residential Rebates",
+   "url": "https://eastcentralenergy.com/2024-residential-rebates",
+   "authority": "wi-east-central-energy",
+   "authority_type": "utility"
+  },
+  "wi_focusOnEnergy_focusOnEnergyDIYInsulationAndAirSealingRebates": {
+   "name": "Focus on Energy DIY Insulation & Air Sealing Rebates",
+   "url": "https://focusonenergy.com/residential/diy",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_focusOnEnergyHeatingAndCoolingRebates": {
+   "name": "Focus on Energy Heating & Cooling Rebates",
+   "url": "https://focusonenergy.com/residential/heating-and-cooling",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_focusOnEnergyHomeEfficiencyRebates": {
+   "name": "Focus on Energy Home Efficiency Rebates",
+   "url": "https://focusonenergy.com/ira-homes",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates": {
+   "name": "Focus on Energy Insulation & Air Sealing Rebates",
+   "url": "https://focusonenergy.com/residential/insulation-and-air-sealing",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_focusOnEnergySmartThermostatRebates": {
+   "name": "Focus on Energy Smart Thermostat Rebates",
+   "url": "https://focusonenergy.com/residential/smart-thermostats",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_focusOnEnergySolarForHomesProgram": {
+   "name": "Focus on Energy Solar for Homes Program",
+   "url": "https://focusonenergy.com/residential/solar-for-homes",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_focusOnEnergyWaterHeatingRebates": {
+   "name": "Focus on Energy Water Heating Rebates",
+   "url": "https://focusonenergy.com/residential/water-heating",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_focusOnEnergy_wIHomeElectrificationAndApplianceRebatesHEAR": {
+   "name": "WI Home Electrification and Appliance Rebates (HEAR)",
+   "url": "https://focusonenergy.com/ira-hear",
+   "authority": "wi-focus-on-energy",
+   "authority_type": "other"
+  },
+  "wi_jacksonElectricCooperative_rebatesAndIncentives": {
+   "name": "Rebates and Incentives",
+   "url": "https://www.jackelec.com/rebates-and-incentives",
+   "authority": "wi-jackson-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_laCasaDeEsperanza_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.lacasadeesperanza.org/CommunityPrograms/HomeWeatherization",
+   "authority": "wi-la-casa-de-esperanza",
+   "authority_type": "other"
+  },
+  "wi_newcap,Inc_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.newcap.org/program_category/stability/",
+   "authority": "wi-newcap-inc",
+   "authority_type": "other"
+  },
+  "wi_northCentralCap,Inc_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "http://www.northcentralcap.org/weatherization/",
+   "authority": "wi-north-central-cap-inc",
+   "authority_type": "other"
+  },
+  "wi_outagamieCountyHousingAuthority_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.outagamiehousing.us/weatherization",
+   "authority": "wi-outagamie-county-housing-authority",
+   "authority_type": "other"
+  },
+  "wi_partnersForCommunityDevelopment_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://partners4cd.com/weatherization/#application",
+   "authority": "wi-partners-for-community-development",
+   "authority_type": "other"
+  },
+  "wi_piercePepinCooperativeServices_applianceRebates": {
+   "name": "Appliance Rebates",
+   "url": "https://www.piercepepin.coop/programs-rebates",
+   "authority": "wi-pierce-pepin-cooperative-services",
+   "authority_type": "utility"
+  },
+  "wi_piercePepinCooperativeServices_eVChargingStationRebates": {
+   "name": "EV Charging Station Rebates",
+   "url": "https://www.piercepepin.coop/programs-rebates",
+   "authority": "wi-pierce-pepin-cooperative-services",
+   "authority_type": "utility"
+  },
+  "wi_piercePepinCooperativeServices_electricWaterHeaterRebates": {
+   "name": "Electric Water Heater Rebates",
+   "url": "https://www.piercepepin.coop/programs-rebates",
+   "authority": "wi-pierce-pepin-cooperative-services",
+   "authority_type": "utility"
+  },
+  "wi_piercePepinCooperativeServices_energyEfficiencyImprovements": {
+   "name": "Energy Efficiency Improvements",
+   "url": "https://www.piercepepin.coop/programs-rebates",
+   "authority": "wi-pierce-pepin-cooperative-services",
+   "authority_type": "utility"
+  },
+  "wi_piercePepinCooperativeServices_hVAC-HeatPumps": {
+   "name": "HVAC-Heat Pumps",
+   "url": "https://www.piercepepin.coop/programs-rebates",
+   "authority": "wi-pierce-pepin-cooperative-services",
+   "authority_type": "utility"
+  },
+  "wi_polk-BurnettElectricCooperative_applianceRebates": {
+   "name": "Appliance Rebates",
+   "url": "https://www.polkburnett.com/rebates",
+   "authority": "wi-polk-burnett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_polk-BurnettElectricCooperative_eVChargerRebates": {
+   "name": "EV Charger Rebates",
+   "url": "https://www.polkburnett.com/rebates",
+   "authority": "wi-polk-burnett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_polk-BurnettElectricCooperative_hVACRebates": {
+   "name": "HVAC Rebates",
+   "url": "https://www.polkburnett.com/rebates",
+   "authority": "wi-polk-burnett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_polk-BurnettElectricCooperative_homeImprovementMeasureRebates": {
+   "name": "Home Improvement Measure Rebates",
+   "url": "https://www.polkburnett.com/rebates",
+   "authority": "wi-polk-burnett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_polk-BurnettElectricCooperative_renewableSolarRebates": {
+   "name": "Renewable Solar Rebates",
+   "url": "https://www.polkburnett.com/rebates",
+   "authority": "wi-polk-burnett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_polk-BurnettElectricCooperative_waterHeaterRebates": {
+   "name": "Water Heater Rebates",
+   "url": "https://www.polkburnett.com/rebates",
+   "authority": "wi-polk-burnett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_priceElectricCooperative_pECSmartSenseRebates:Appliances": {
+   "name": "PEC Smart Sense Rebates: Appliances",
+   "url": "https://priceelectric.coop/smart-sense-rebates",
+   "authority": "wi-price-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_priceElectricCooperative_pECSmartSenseRebates:EnergyAudit-RecommendedImprovements": {
+   "name": "PEC Smart Sense Rebates: Energy Audit-Recommended Improvements",
+   "url": "https://priceelectric.coop/smart-sense-rebates",
+   "authority": "wi-price-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_priceElectricCooperative_pECSmartSenseRebates:HVAC": {
+   "name": "PEC Smart Sense Rebates: HVAC",
+   "url": "https://priceelectric.coop/smart-sense-rebates",
+   "authority": "wi-price-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_priceElectricCooperative_pECSmartSenseRebates:Solar": {
+   "name": "PEC Smart Sense Rebates: Solar",
+   "url": "https://priceelectric.coop/smart-sense-rebates",
+   "authority": "wi-price-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_priceElectricCooperative_pECSmartSenseRebates:WaterHeaters": {
+   "name": "PEC Smart Sense Rebates: Water Heaters",
+   "url": "https://priceelectric.coop/smart-sense-rebates",
+   "authority": "wi-price-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_projectHome_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.projecthomewi.org/programs/weatherization/",
+   "authority": "wi-project-home",
+   "authority_type": "other"
+  },
+  "wi_quitcarbon-Wi_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "wi-quit-carbon-wi",
+   "authority_type": "other"
+  },
+  "wi_racineKenoshaCommunityActionAgency_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://rkcaa.org/housing/weatherization/",
+   "authority": "wi-racine-kenosha-community-action-agency",
+   "authority_type": "other"
+  },
+  "wi_riverlandEnergyCooperative_applianceRebates": {
+   "name": "Appliance Rebates",
+   "url": "https://www.riverlandenergy.com/rebates",
+   "authority": "wi-riverland-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_riverlandEnergyCooperative_eVChargingRebates": {
+   "name": "EV Charging Rebates",
+   "url": "https://www.riverlandenergy.com/rebates",
+   "authority": "wi-riverland-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_riverlandEnergyCooperative_hVACRebates": {
+   "name": "HVAC Rebates",
+   "url": "https://www.riverlandenergy.com/rebates",
+   "authority": "wi-riverland-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_riverlandEnergyCooperative_waterHeaterRebates": {
+   "name": "Water Heater Rebates",
+   "url": "https://www.riverlandenergy.com/rebates",
+   "authority": "wi-riverland-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "wi_southwesternWisconsinCap_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://swcap.org/programs-services/housing/weatherization/",
+   "authority": "wi-southwestern-wisconsin-cap",
+   "authority_type": "other"
+  },
+  "wi_westcap_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://westcap.org/services/weatherization-2/",
+   "authority": "wi-west-cap",
+   "authority_type": "other"
+  },
+  "wi_westernDairyland_wisconsinWeatherizationAssistanceProgram": {
+   "name": "Wisconsin Weatherization Assistance Program",
+   "url": "https://www.westerndairyland.org/weatherization.phtml",
+   "authority": "wi-western-dairyland",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {
+  "wi-focus-on-energy": {
+   "type": "ami-percentage",
+   "source_url": "https://focusonenergy.com/income-qualified",
+   "description": "80% AMI",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "wi-weatherization-low-income": {
+   "type": "hhsize",
+   "source_url": "https://energyandhousing.wi.gov/Pages/AgencyResources/energy-assistance.aspx",
+   "description": "WI 2024-2025 heating season weatherization thresholds, 60% of state median income.",
+   "thresholds": {
+    "1": 36733,
+    "2": 48035,
+    "3": 59338,
+    "4": 70641,
+    "5": 81943,
+    "6": 93246,
+    "7": 95365,
+    "8": 97484
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Adams County": "55001",
+  "Ashland County": "55003",
+  "Barron County": "55005",
+  "Bayfield County": "55007",
+  "Brown County": "55009",
+  "Buffalo County": "55011",
+  "Burnett County": "55013",
+  "Calumet County": "55015",
+  "Chippewa County": "55017",
+  "Clark County": "55019",
+  "Columbia County": "55021",
+  "Crawford County": "55023",
+  "Dane County": "55025",
+  "Dodge County": "55027",
+  "Door County": "55029",
+  "Douglas County": "55031",
+  "Dunn County": "55033",
+  "Eau Claire County": "55035",
+  "Florence County": "55037",
+  "Fond du Lac County": "55039",
+  "Forest County": "55041",
+  "Grant County": "55043",
+  "Green County": "55045",
+  "Green Lake County": "55047",
+  "Iowa County": "55049",
+  "Iron County": "55051",
+  "Jackson County": "55053",
+  "Jefferson County": "55055",
+  "Juneau County": "55057",
+  "Kenosha County": "55059",
+  "Kewaunee County": "55061",
+  "La Crosse County": "55063",
+  "Lafayette County": "55065",
+  "Langlade County": "55067",
+  "Lincoln County": "55069",
+  "Manitowoc County": "55071",
+  "Marathon County": "55073",
+  "Marinette County": "55075",
+  "Marquette County": "55077",
+  "Menominee County": "55078",
+  "Milwaukee County": "55079",
+  "Monroe County": "55081",
+  "Oconto County": "55083",
+  "Oneida County": "55085",
+  "Outagamie County": "55087",
+  "Ozaukee County": "55089",
+  "Pepin County": "55091",
+  "Pierce County": "55093",
+  "Polk County": "55095",
+  "Portage County": "55097",
+  "Price County": "55099",
+  "Racine County": "55101",
+  "Richland County": "55103",
+  "Rock County": "55105",
+  "Rusk County": "55107",
+  "Sauk County": "55111",
+  "Sawyer County": "55113",
+  "Shawano County": "55115",
+  "Sheboygan County": "55117",
+  "St. Croix County": "55109",
+  "Taylor County": "55119",
+  "Trempealeau County": "55121",
+  "Vernon County": "55123",
+  "Vilas County": "55125",
+  "Walworth County": "55127",
+  "Washburn County": "55129",
+  "Washington County": "55131",
+  "Waukesha County": "55133",
+  "Waupaca County": "55135",
+  "Waushara County": "55137",
+  "Winnebago County": "55139",
+  "Wood County": "55141"
+ },
+ "relationships": {
+  "exclusions": {
+   "WI-26": {
+    "ids": [
+     "WI-25"
+    ]
+   },
+   "WI-28": {
+    "ids": [
+     "WI-27"
+    ]
+   },
+   "WI-30": {
+    "ids": [
+     "WI-29"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"WI-18","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"wi_focusOnEnergy_focusOnEnergyDIYInsulationAndAirSealingRebates","items":["attic_or_roof_insulation","air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for DIY attic insulation and air sealing, must meet R42 insulation level.","source":{"cite":"Focus on Energy DIY Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/diy"}},
+{"id":"WI-19","in_force_from":null,"in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyWaterHeatingRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":300},"text":"Instant discounts starting at $300 for ENERGY STAR® certified electric heat pump water heaters.","source":{"cite":"Focus on Energy Water Heating Rebates","url":"https://focusonenergy.com/residential/water-heating"}},
+{"id":"WI-20","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"wi_focusOnEnergy_focusOnEnergySolarForHomesProgram","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"kilowatt","minimum":600,"maximum":2400},"text":"$600 per kw rebate for rooftop solar installations, up to $2,400 total.","source":{"cite":"Focus on Energy Solar for Homes Program","url":"https://focusonenergy.com/residential/solar-for-homes"}},
+{"id":"WI-21","in_force_from":"2024-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergySmartThermostatRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for qualified smart thermostats. Available as instant discounts in the online marketplace or as rebates.","source":{"cite":"Focus on Energy Smart Thermostat Rebates","url":"https://focusonenergy.com/residential/smart-thermostats"}},
+{"id":"WI-23","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"wi_focusOnEnergy_focusOnEnergyHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 upfront rebate for air source heat pumps replacing propane for income-qualified residents.","source":{"cite":"Focus on Energy Heating & Cooling Rebates","url":"https://focusonenergy.com/residential/heating-and-cooling"},"low_income":"wi-focus-on-energy"},
+{"id":"WI-25","in_force_from":"2026-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":850},"text":"Up to $850 rebate for ENERGY STAR® air sealing, assessment required.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"}},
+{"id":"WI-26","in_force_from":"2026-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1475},"text":"Up to $1,475 rebate for ENERGY STAR® Qualified Air Sealing, assessment required. For income-qualified customers.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"},"low_income":"wi-focus-on-energy"},
+{"id":"WI-27","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"Up to $650 rebate for attic insulation.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"}},
+{"id":"WI-28","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":850},"text":"Up to $850 rebate for attic insulation. For income-qualified customers.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"},"low_income":"wi-focus-on-energy"},
+{"id":"WI-29","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90},"text":"Up to $90 rebate for foundation insulation.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"}},
+{"id":"WI-30","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"Up to $150 rebate for foundation insulation. For income-qualified customers.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"},"low_income":"wi-focus-on-energy"},
+{"id":"WI-31","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":575},"text":"Up to $575 rebate for wall insulation.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"}},
+{"id":"WI-32","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90},"text":"Up to $90 rebate for duct sealing & insulation in a semi-conditioned space.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"}},
+{"id":"WI-34","in_force_from":null,"in_force_until":"2026-12-13","program":"wi_barronElectricCooperative_energySavingsRebates:EVChargers","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"percent","number":1},"text":"Free smart EV charger ($1,100 value) for members who purchase an EV and meet requirements.","source":{"cite":"Energy Savings Rebates: EV Chargers","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-35","in_force_from":null,"in_force_until":"2026-12-13","program":"wi_barronElectricCooperative_energySavingsRebates:EVChargers","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for alternative EV chargers compatible with load management equipment.","source":{"cite":"Energy Savings Rebates: EV Chargers","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-36","in_force_from":"2024-01-01","in_force_until":"2026-12-11","program":"wi_barronElectricCooperative_energySavingsRebates:HVAC","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.2},"text":"20% rebate for geothermal heat pumps, up to $400/ton.","source":{"cite":"Energy Savings Rebates: HVAC","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-37","in_force_from":"2024-01-01","in_force_until":"2026-12-11","program":"wi_barronElectricCooperative_energySavingsRebates:WaterHeaters","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"percent","number":0.2,"maximum":400},"text":"20% rebate for residential electric water heaters, up to $250 for 75-99 gallons and up to $400 for 100+ gallons. Must be load managed.","source":{"cite":"Energy Savings Rebates: Water Heaters","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-38","in_force_from":"2024-01-01","in_force_until":"2026-12-11","program":"wi_barronElectricCooperative_energySavingsRebates:WaterHeaters","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"percent","number":0.2,"maximum":500},"text":"20% rebate for heat pump water heaters with EF 2.00+, up to $500.","source":{"cite":"Energy Savings Rebates: Water Heaters","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-39","in_force_from":"2024-01-01","in_force_until":"2026-12-11","program":"wi_barronElectricCooperative_energySavingsRebates:HVAC","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"percent","number":0.2},"text":"20% rebate for air source & mini-split heat pumps, up to $200/ton. SEER2 14.3+, HSPF2 7.5+.","source":{"cite":"Energy Savings Rebates: HVAC","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-42","in_force_from":null,"in_force_until":"2026-12-11","program":"wi_barronElectricCooperative_energySavingsRebates:AuditRecommendedImprovements","items":["other_weatherization"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"percent","number":0.2,"maximum":500},"text":"20% of cost for energy efficiency improvements, up to $500.","source":{"cite":"Energy Savings Rebates: Audit Recommended Improvements","url":"https://www.barronelectric.com/index.php/2026-energy-rebates"}},
+{"id":"WI-53","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_electricVehicleChargingStationIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":500,"maximum":1000},"text":"Up to $1,000 incentive towards the purchase of a Smart EV charging station with integrated metering.","source":{"cite":"Electric Vehicle Charging Station Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-54","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_hVACIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton"},"text":"Up to $700/ton rebate for geothermal heat pumps.","source":{"cite":"HVAC Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-55","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_applianceIncentives","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® clothes dryers.","source":{"cite":"Appliance Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-56","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_waterHeaterIncentives","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":269,"minimum":63,"maximum":269},"text":"Up to $269/unit rebate for high efficiency water heaters. UEF must be .88 or greater, must be controlled by load control program .","source":{"cite":"Water Heater Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-57","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_waterHeaterIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500/unit rebate for integrated heat pump water heaters. UEF must be 2.00 or greater.","source":{"cite":"Water Heater Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-58","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_hVACIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"Up to $200/ton rebate for air source & mini-split heat pumps. SEER2 14.3+, HSPF2 7.5+ or SEER 15+, HSPF 8.8+.","source":{"cite":"HVAC Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-59","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_applianceIncentives","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 incentive for induction ranges.","source":{"cite":"Appliance Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-60","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_hVACIncentives","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 incentive for Honeywell or Emerson brand smart thermostats enrolled in Load Management Program.","source":{"cite":"HVAC Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-61","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_chippewaValleyElectricCooperative_auditRecommendedImprovementsIncentives","items":["other_weatherization","efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 for audit-recommended energy efficiency improvements.","source":{"cite":"Audit Recommended Improvements Incentives","url":"https://www.cvecoop.com/rebates.php"}},
+{"id":"WI-62","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_eNERGYSTARApplianceIncentives","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® clothes dryers.","source":{"cite":"ENERGY STAR Appliance Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-64","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_waterHeaterIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"Up to $350 rebate for an integrated heat pump water heaters, UEF .88, on load control.","source":{"cite":"Water Heater Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-65","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_eNERGYSTARApplianceIncentives","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for induction ranges.","source":{"cite":"ENERGY STAR Appliance Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-66","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_hVACIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"Up to $300/ton rebate for air source & mini-split heat pumps. SEER2 14.3+, HSPF2 7.5+ or SEER 15+, HSPF 8.8+.","source":{"cite":"HVAC Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-67","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_hVACIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton"},"text":"Up to $650/ton rebate for geothermal heat pumps.","source":{"cite":"HVAC Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-68","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_hVACIncentives","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 incentive for Honeywell or Emerson brand smart thermostats enrolled in Load Management Program.","source":{"cite":"HVAC Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-69","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_auditRecommendedImprovementsIncentives","items":["other_weatherization","efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate for audit-recommended energy efficiency improvements.","source":{"cite":"Audit Recommended Improvements Incentives","url":"https://www.cecoop.com/rebatesincentives"}},
+{"id":"WI-72","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_electricVehicleIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 incentive for new EV chargers.","source":{"cite":"Electric Vehicle Incentives","url":"https://www.dunnenergy.com/electric-vehicles"}},
+{"id":"WI-74","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_homeRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for geothermal heat pumps.","source":{"cite":"Home Rebates","url":"https://www.dunnenergy.com/home-rebates"}},
+{"id":"WI-75","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_homeRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for all in one washer/heat pump clothes dryers.","source":{"cite":"Home Rebates","url":"https://www.dunnenergy.com/home-rebates"}},
+{"id":"WI-76","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_homeRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":400,"minimum":150,"maximum":400},"text":"Up to $400 rebate for residential high efficiency water heaters. UEF of at least .88. Must be on load control.","source":{"cite":"Home Rebates","url":"https://www.dunnenergy.com/home-rebates"}},
+{"id":"WI-77","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_homeRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate for heat pump water heaters. Must have UEF of at least 2.20.","source":{"cite":"Home Rebates","url":"https://www.dunnenergy.com/home-rebates"}},
+{"id":"WI-78","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_homeRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for air source heat pumps/mini-splits. Must be 14.3+ SEER2 , HSPF2 7.5+ or SEER 15+, HSPF 8.8+.","source":{"cite":"Home Rebates","url":"https://www.dunnenergy.com/home-rebates"}},
+{"id":"WI-79","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_dunnEnergyCooperative_homeRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for geothermal heat pumps. AHRI Certificate must be provided.","source":{"cite":"Home Rebates","url":"https://www.dunnenergy.com/home-rebates"}},
+{"id":"WI-81","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500},"text":"$400 rebate for metered level 2 EV chargers.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/residential-rebates"}},
+{"id":"WI-82","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for ENERGY STAR® rated ground source heat pumps.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/2024-residential-rebates"}},
+{"id":"WI-83","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for ENERGY STAR® rated heat pump water heaters.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/2024-residential-rebates"}},
+{"id":"WI-84","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"Up to $1,000 rebate for air source heat pumps, must meet SEER2 and HSPF2.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/2024-residential-rebates"}},
+{"id":"WI-85","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® rated electric clothes dryers.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/2024-residential-rebates"}},
+{"id":"WI-86","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for pool air source heat pumps, must be tested to AHRI 1160.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/2024-residential-rebates"}},
+{"id":"WI-87","in_force_from":null,"in_force_until":null,"program":"wi_eastCentralEnergy_residentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for Wi-Fi smart thermostats.","source":{"cite":"Residential Rebates","url":"https://eastcentralenergy.com/2024-residential-rebates"}},
+{"id":"WI-90","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_jacksonElectricCooperative_rebatesAndIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"Up to $1,000 rebate for smart EV chargers with integrated metering.","source":{"cite":"Rebates and Incentives","url":"https://www.jackelec.com/rebates-and-incentives"}},
+{"id":"WI-91","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_jacksonElectricCooperative_rebatesAndIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton"},"text":"$600/ton rebate for air source heat pumps SEER 14+, HSPF 8.2+, or EER 11+.","source":{"cite":"Rebates and Incentives","url":"https://www.jackelec.com/rebates-and-incentives"}},
+{"id":"WI-92","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_jacksonElectricCooperative_rebatesAndIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton"},"text":"$600/ton rebate for geothermal heat pumps. New units not allowed on load management program .","source":{"cite":"Rebates and Incentives","url":"https://www.jackelec.com/rebates-and-incentives"}},
+{"id":"WI-94","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_jacksonElectricCooperative_rebatesAndIncentives","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"minimum":400,"maximum":500},"text":"Up to $500 rebate for water heaters with capacity of at least 75 gallons.","source":{"cite":"Rebates and Incentives","url":"https://www.jackelec.com/rebates-and-incentives"}},
+{"id":"WI-95","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_jacksonElectricCooperative_rebatesAndIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for integrated heat pump water heaters. UEF 2.00 or greater.","source":{"cite":"Rebates and Incentives","url":"https://www.jackelec.com/rebates-and-incentives"}},
+{"id":"WI-108","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_eVChargerRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for smart EV chargers with integrated metering.","source":{"cite":"EV Charger Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-109","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_hVACRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":450,"unit":"ton"},"text":"$450/ton rebate for geothermal heat pumps, may qualify for off-peak rates.","source":{"cite":"HVAC Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-110","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_applianceRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® clothes dryers.","source":{"cite":"Appliance Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-111","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_waterHeaterRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for integrated heat pump water heaters with UEF 2.20+.","source":{"cite":"Water Heater Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-112","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_hVACRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"$250/ton rebate for air source & mini-split heat pumps, SEER2 14.3+, HSPF2 7.5+.","source":{"cite":"HVAC Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-113","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_applianceRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for induction ranges.","source":{"cite":"Appliance Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-114","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_renewableSolarRebates","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"kilowatt","maximum":750},"text":"$250/kW solar PV rebate, capped at $750 per account.","source":{"cite":"Renewable Solar Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-115","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_polk-BurnettElectricCooperative_homeImprovementMeasureRebates","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","efficiency_rebates","floor_insulation","other_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.3,"maximum":1000},"text":"30% of cost for efficiency measures, up to $1,000.","source":{"cite":"Home Improvement Measure Rebates","url":"https://www.polkburnett.com/rebates"}},
+{"id":"WI-116","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:HVAC","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton"},"text":"Up to $600/ton for geothermal heat pumps.","source":{"cite":"PEC Smart Sense Rebates: HVAC","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-117","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:Appliances","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for ENERGY STAR® clothes dryers.","source":{"cite":"PEC Smart Sense Rebates: Appliances","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-118","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:WaterHeaters","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":150,"maximum":1000},"text":"Up to $1,000 rebate for water heaters, depending on capacity and efficiency. Must be load controlled.","source":{"cite":"PEC Smart Sense Rebates: Water Heaters","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-119","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:WaterHeaters","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for integrated heat pump water heaters. UEF must be at least 2.2.","source":{"cite":"PEC Smart Sense Rebates: Water Heaters","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-120","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:HVAC","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton for air source & mini-split heat pumps with SEER2 14.3+ or SEER 15+.","source":{"cite":"PEC Smart Sense Rebates: HVAC","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-121","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:Appliances","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for induction ranges.","source":{"cite":"PEC Smart Sense Rebates: Appliances","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-122","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:Solar","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 incentive for qualified Solar Electric (PV) System installations.","source":{"cite":"PEC Smart Sense Rebates: Solar","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-123","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:HVAC","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 incentive for WiFi enabled smart thermostats.","source":{"cite":"PEC Smart Sense Rebates: HVAC","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-124","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:EnergyAudit-RecommendedImprovements","items":["other_weatherization"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 for audit-recommended energy efficiency improvements.","source":{"cite":"PEC Smart Sense Rebates: Energy Audit-Recommended Improvements","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-125","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_eVChargingRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for EV chargers with load control.","source":{"cite":"EV Charging Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-127","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_hVACRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for geothermal heat pumps.","source":{"cite":"HVAC Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-128","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_applianceRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® clothes dryers.","source":{"cite":"Appliance Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-129","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_waterHeaterRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":250,"maximum":400},"text":"Up to $400 rebate for residential high efficiency water heaters, depending on capacity. UEF must be at least .88.","source":{"cite":"Water Heater Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-130","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_waterHeaterRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for integrated heat pump water heaters, UEF at least 2.00, controlled by Cooperative's load control program.","source":{"cite":"Water Heater Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-131","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_hVACRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200 rebate for air source & mini-split heat pumps. SEER2 14.3+, HSPF2 7.5+ or SEER 15+, HSPF 8.8+.","source":{"cite":"HVAC Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-132","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_applianceRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® induction ranges.","source":{"cite":"Appliance Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-138","in_force_from":null,"in_force_until":null,"program":"wi_projectHome_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.projecthomewi.org/programs/weatherization/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-139","in_force_from":null,"in_force_until":null,"program":"wi_partnersForCommunityDevelopment_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://partners4cd.com/weatherization/#application"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-140","in_force_from":null,"in_force_until":null,"program":"wi_newcap,Inc_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.newcap.org/program_category/stability/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-141","in_force_from":null,"in_force_until":null,"program":"wi_racineKenoshaCommunityActionAgency_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://rkcaa.org/housing/weatherization/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-142","in_force_from":null,"in_force_until":null,"program":"wi_laCasaDeEsperanza_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.lacasadeesperanza.org/CommunityPrograms/HomeWeatherization"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-143","in_force_from":null,"in_force_until":null,"program":"wi_advocap_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.advocap.org/services/home-energy-conservation/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-144","in_force_from":null,"in_force_until":null,"program":"wi_ashlandCountyHousingAuthority_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://ashlandcountyhousingauthority.org/weatherization/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-145","in_force_from":null,"in_force_until":null,"program":"wi_communityAction,Inc_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://community-action.org/housing/the-weatherization-program/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-146","in_force_from":null,"in_force_until":null,"program":"wi_capServices,Inc_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://capservices.org/our-services/housing-transportation/rehab/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-147","in_force_from":null,"in_force_until":null,"program":"wi_northCentralCap,Inc_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"http://www.northcentralcap.org/weatherization/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-148","in_force_from":null,"in_force_until":null,"program":"wi_outagamieCountyHousingAuthority_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.outagamiehousing.us/weatherization"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-149","in_force_from":null,"in_force_until":null,"program":"wi_southwesternWisconsinCap_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://swcap.org/programs-services/housing/weatherization/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-150","in_force_from":null,"in_force_until":null,"program":"wi_westcap_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://westcap.org/services/weatherization-2/"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-151","in_force_from":null,"in_force_until":null,"program":"wi_westernDairyland_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.westerndairyland.org/weatherization.phtml"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-152","in_force_from":null,"in_force_until":null,"program":"wi_couleecap_wisconsinWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","duct_sealing","efficiency_rebates","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization assistance for qualifying homeowners and renters, including air sealing, attic or wall insulation, and replacing appliances.","source":{"cite":"Wisconsin Weatherization Assistance Program","url":"https://www.couleecap.org/home-weatherization.html"},"low_income":"wi-weatherization-low-income"},
+{"id":"WI-153","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"Up to $700 upfront rebate for air source heat pumps, depending on efficiency level.","source":{"cite":"Focus on Energy Heating & Cooling Rebates","url":"https://focusonenergy.com/residential/heating-and-cooling"}},
+{"id":"WI-154","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyInsulationAndAirSealingRebates","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"Up to $1000 rebate for verified duct sealing & insulation in an unconditioned space.","source":{"cite":"Focus on Energy Insulation & Air Sealing Rebates","url":"https://focusonenergy.com/residential/insulation-and-air-sealing"}},
+{"id":"WI-155","in_force_from":"2025-01-01","in_force_until":null,"program":"wi_focusOnEnergy_focusOnEnergyHeatingAndCoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900},"text":"Up to $900 upfront rebate for air source heat pumps, depending on efficiency level. For income-qualified residents.","source":{"cite":"Focus on Energy Heating & Cooling Rebates","url":"https://focusonenergy.com/residential/heating-and-cooling"},"low_income":"wi-focus-on-energy"},
+{"id":"WI-156","in_force_from":null,"in_force_until":"2026-12-31","program":"wi_priceElectricCooperative_pECSmartSenseRebates:Appliances","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"$125 rebate for ENERGY STAR® all in one washer/dryers.","source":{"cite":"PEC Smart Sense Rebates: Appliances","url":"https://priceelectric.coop/rebates"}},
+{"id":"WI-157","in_force_from":null,"in_force_until":"2026-12-19","program":"wi_riverlandEnergyCooperative_applianceRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for ENERGY STAR® all-in-one washer/dryer combo.","source":{"cite":"Appliance Rebates","url":"https://www.riverlandenergy.com/rebates"}},
+{"id":"WI-158","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"wi_clarkElectricCooperative_clarkEVChargingStationIncentive","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"Up to $1,000 for a ZEF smart electric charging station with integrated metering. Not to exceed EV charger cost.","source":{"cite":"Clark EV Charging Station Incentive","url":"https://www.cecoop.com/sites/default/files/Clark%20Electric/Rebates/2026%20Incentive%20Form%20--%20EV%20Chargers.pdf"}},
+{"id":"WI-159","in_force_from":"2026-01-01","in_force_until":null,"program":"wi_cityOfChippewaFalls_beautify,UpliftAndImproveLocalDwellings-ChippewaFallsBUILD-CFProgram","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","door_replacement","floor_insulation","wall_insulation","window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"dollar_amount","number":15000,"maximum":15000},"text":"Up to $15,000 forgivable loan through the BUILD-CF Major Renovation program. No payments until sale of home. Loan can be forgiven starting in year 6.","source":{"cite":"Beautify, Uplift and Improve Local Dwellings - Chippewa Falls (BUILD-CF) Program","url":"https://www.chippewafalls-wi.gov/DocumentCenter/View/268/BUILD-CF-Program-PDF?bidId="}}
+ ]
+}

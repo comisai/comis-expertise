@@ -1,0 +1,62 @@
+{
+ "about": "Status of state Home Energy Rebate programs (HOMES and HEEHR, which states often call HEAR), read on each state program's own page. Only states whose page was read are listed; for any other state the status is unknown here and the state energy office is the source. Status changes often, so confirm on the state page before the owner buys.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-10-15", "until": "2026-12-31"},
+ "rules": [
+  {
+   "id": "CA-heehra",
+   "state": "CA",
+   "snapshot_programs": [],
+   "program": "California Home Electrification and Appliance Rebates (HEEHRA), Phase I single-family",
+   "status": "fully_reserved",
+   "detail": "As of February 24, 2026, HEEHRA rebates for single-family home retrofits are fully reserved statewide. Requests not yet approved are on a waitlist in case budget returns. No new income verification requests are being accepted. Multifamily HEEHRA rebates continue to be processed.",
+   "in_force_from": "2026-02-24",
+   "in_force_until": null,
+   "source": {"cite": "California Energy Commission, Inflation Reduction Act Residential Energy Rebate Programs (read 2026-10-15)", "url": "https://www.energy.ca.gov/programs-and-topics/programs/inflation-reduction-act-residential-energy-rebate-programs"}
+  },
+  {
+   "id": "GA-hear",
+   "state": "GA",
+   "snapshot_programs": ["ga-hear"],
+   "program": "Georgia Home Electrification and Appliance Rebates (HEAR)",
+   "status": "paused",
+   "detail": "Paused and not accepting new applications. It will reopen in October 2026 with limited measures for single-family applicants: rebates for electrical wiring and panel upgrades only, together with an eligible Home Efficiency Rebates (HER) project. HEAR will not reopen for the multifamily pathway.",
+   "in_force_from": "2026-10-15",
+   "in_force_until": null,
+   "source": {"cite": "Georgia's Home Energy Rebates, Home Electrification and Appliance Rebates page (read 2026-10-15)", "url": "https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"}
+  },
+  {
+   "id": "NM-hear",
+   "state": "NM",
+   "snapshot_programs": ["nm_ecam_homeElectrificationAndApplianceRebates"],
+   "program": "New Mexico Home Electrification and Appliance Rebates (HEAR)",
+   "status": "open_in_phases",
+   "detail": "Launched in phases; not all products are available yet. Income must be below 80% of the county's area median income, or the household takes part in specific state or federal benefit programs. The applicant must own and live in a single-family home, duplex, triplex, quadplex or townhome. At most $14,000 per address.",
+   "in_force_from": "2026-10-15",
+   "in_force_until": null,
+   "source": {"cite": "New Mexico Energy, Minerals and Natural Resources Department, HEAR program page (read 2026-10-15)", "url": "https://clean.energy.nm.gov/programs/hear/"}
+  },
+  {
+   "id": "OR-homes-hear",
+   "state": "OR",
+   "snapshot_programs": ["or_oregonDepartmentOfEnergy_homeEfficiencyRebateProgramHOMES", "or_oregonDepartmentOfEnergy_homeElectrificationAndApplianceRebateProgramHEAR"],
+   "program": "Oregon Home Efficiency Rebates (HOMES) and Home Electrification and Appliance Rebates (HEAR)",
+   "status": "not_available",
+   "detail": "No rebates are currently available. The state will set a launch date once the U.S. Department of Energy approves.",
+   "in_force_from": "2026-10-15",
+   "in_force_until": null,
+   "source": {"cite": "Oregon Department of Energy, Home Energy Rebates page (read 2026-10-15)", "url": "https://www.oregon.gov/energy/Incentives/Pages/home-energy-rebates.aspx"}
+  },
+  {
+   "id": "WI-hear",
+   "state": "WI",
+   "snapshot_programs": ["wi_focusOnEnergy_wIHomeElectrificationAndApplianceRebatesHEAR"],
+   "program": "Wisconsin Home Electrification and Appliance Rebates (HEAR), Focus on Energy",
+   "status": "open_with_limits",
+   "detail": "Since September 1, 2026, the program no longer accepts retail post-purchase or instant discount coupon requests for equipment that replaces fossil fuel appliances. Lowe's instant discount coupons received before that date may be used until their printed expiration date. A household may receive at most $14,000.",
+   "in_force_from": "2026-09-01",
+   "in_force_until": null,
+   "source": {"cite": "Focus on Energy, WI Home Electrification and Appliance Rebates page (read 2026-10-15)", "url": "https://focusonenergy.com/ira-hear"}
+  }
+ ]
+}
