@@ -1,0 +1,141 @@
+{
+  "about": "US air passenger refund and denied-boarding rules: 14 CFR Part 260 (refunds), Part 250 (oversales) and Part 254 (domestic baggage liability), read on eCFR as current on 2026-10-13, with DOT's notices in the Federal Register. The US has no cash compensation for delays or cancellations.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2024-10-28", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "us-territory",
+      "regime": "us",
+      "kind": "area",
+      "in_force_from": null,
+      "in_force_until": null,
+      "countries": ["US", "PR", "VI", "GU", "AS", "MP", "UM"],
+      "text": "The United States with its territories and possessions. Part 260 does not define a domestic itinerary; this skill treats one wholly within these places as domestic, as the statute's definition of interstate air transportation does.",
+      "source": {"cite": "49 U.S.C. 40102(a)(25)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title49/html/USCODE-2023-title49-subtitleVII-partA-subparti-chap401-sec40102.htm"}
+    },
+    {
+      "id": "us260-scope",
+      "regime": "us",
+      "kind": "scope",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "text": "Covers scheduled flights operated or marketed by a US or foreign airline to, from or within the United States. The rule took effect on 25 June 2024; airlines had until 28 October 2024 to comply with the refund provisions.",
+      "source": {"cite": "14 CFR 260.2 (covered carrier, covered flight) and 260.3; 89 FR 32760 (26 April 2024)", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260"}
+    },
+    {
+      "id": "us260-significant-change",
+      "regime": "us",
+      "kind": "significant_change",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "domestic_minutes": 180,
+      "international_minutes": 360,
+      "text": "A significant delay or change is one where the passenger now departs three hours or more earlier (domestic) or six hours or more (international), or arrives that much later; departs or arrives at a different airport; has more connections; is downgraded; or, for a passenger with a disability, has different connecting airports or loses needed accessibility features.",
+      "source": {"cite": "14 CFR 260.2 (significantly delayed or changed flight)", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.2"}
+    },
+    {
+      "id": "us260-fare-refund",
+      "regime": "us",
+      "kind": "refund",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "text": "For a cancelled or significantly delayed or changed flight, the airline that sold the ticket must give a full refund of the fare, taxes and fees if the passenger does not fly or accept rebooking, a voucher or other compensation. The refund is automatic when no alternative is offered, when the passenger rejects the offer, or when the passenger does not respond and the flight leaves. It goes back to the original form of payment, with no processing fee.",
+      "source": {"cite": "14 CFR 260.6(a) and 260.10", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.6"}
+    },
+    {
+      "id": "us260-prompt-refund",
+      "regime": "us",
+      "kind": "refund_timing",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "card_business_days": 7,
+      "other_calendar_days": 20,
+      "text": "A prompt refund is made within 7 business days of the date the refund became due for credit card purchases, and within 20 calendar days for cash, check, debit card or other payments. Business days exclude weekends and US federal holidays.",
+      "source": {"cite": "14 CFR 260.2 (prompt refund; business days)", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.2"}
+    },
+    {
+      "id": "us260-voucher",
+      "regime": "us",
+      "kind": "voucher",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "text": "An airline may offer a voucher or credit instead of a refund only with clear notice of the right to a full refund; the voucher must stay valid for at least five years, and the passenger must affirmatively agree to it.",
+      "source": {"cite": "14 CFR 260.6(c) and 260.7", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.6"}
+    },
+    {
+      "id": "us260-bag-fee",
+      "regime": "us",
+      "kind": "bag_fee",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "domestic_hours": 12,
+      "international_hours": 15,
+      "long_haul_hours": 30,
+      "text": "The checked-bag fee must be refunded for a lost bag or one delivered more than 12 hours after arrival (domestic), 15 hours (international, longest nonstop segment to or from the US 12 hours or less) or 30 hours (that segment over 12 hours), counted from when passengers could leave the aircraft. The passenger must file a Mishandled Baggage Report with the airline that operated the last segment.",
+      "source": {"cite": "14 CFR 260.2 (significantly delayed checked bag) and 260.5", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.5"}
+    },
+    {
+      "id": "us260-ancillary",
+      "regime": "us",
+      "kind": "ancillary",
+      "in_force_from": "2024-10-28",
+      "in_force_until": null,
+      "text": "Fees for paid extras that were not provided through no fault of the passenger (for example a seat assignment, Wi-Fi or lounge access) must be refunded promptly.",
+      "source": {"cite": "14 CFR 260.4", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.4"}
+    },
+    {
+      "id": "us260-renumbered-flights",
+      "regime": "us",
+      "kind": "enforcement_note",
+      "in_force_from": "2025-12-05",
+      "in_force_until": "2027-07-07",
+      "text": "DOT is not enforcing the cancellation refund for a flight that was only given a new flight number, when the passenger is rebooked on it and it has no significant change or delay. This discretion runs to 7 July 2027.",
+      "source": {"cite": "DOT notices of enforcement discretion, 90 FR 55999 (5 December 2025) and 91 FR 41556 (7 July 2026)", "url": "https://www.federalregister.gov/documents/2026/07/07/2026-13675/airline-refunds-and-other-consumer-protections"}
+    },
+    {
+      "id": "us250-denied-boarding-2021",
+      "regime": "us",
+      "kind": "denied_boarding",
+      "in_force_from": null,
+      "in_force_until": "2025-01-21",
+      "cap_low": 775,
+      "cap_high": 1550,
+      "text": "Involuntary denied boarding from an oversold flight: 200% of the one-way fare up to USD 775, or 400% up to USD 1,550, by how late the alternative arrives.",
+      "source": {"cite": "14 CFR 250.5 as amended at 86 FR 2534 (13 January 2021)", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250/section-250.5"}
+    },
+    {
+      "id": "us250-denied-boarding",
+      "regime": "us",
+      "kind": "denied_boarding",
+      "in_force_from": "2025-01-22",
+      "in_force_until": null,
+      "cap_low": 1075,
+      "cap_high": 2150,
+      "domestic_low_minutes": 60,
+      "domestic_high_minutes": 120,
+      "international_low_minutes": 60,
+      "international_high_minutes": 240,
+      "text": "Involuntary denied boarding from an oversold flight leaving a US airport (aircraft with 30 or more seats): nothing if the alternative arrives no more than one hour late; 200% of the one-way fare, up to USD 1,075, if it arrives more than one hour but less than two hours late (domestic) or four hours (international); 400%, up to USD 2,150, beyond that or with no alternative. Paid in cash or check unless the passenger accepts travel credit of equal value. DOT delayed enforcement of the new limits to 20 March 2025.",
+      "source": {"cite": "14 CFR 250.2 and 250.5; 89 FR 84815 (24 October 2024), effective 22 January 2025; 90 FR 9952 (20 February 2025)", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250/section-250.5"}
+    },
+    {
+      "id": "us254-bag-liability",
+      "regime": "us",
+      "kind": "bag_liability",
+      "in_force_from": "2025-01-22",
+      "in_force_until": null,
+      "amount": 4700,
+      "text": "On domestic flights, an airline may not limit its liability for lost, damaged or delayed baggage below USD 4,700 per passenger. Part 254 covers interstate and intrastate air transportation only.",
+      "source": {"cite": "14 CFR 254.2 and 254.4; 89 FR 84815 (24 October 2024)", "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-254/section-254.4"}
+    },
+    {
+      "id": "us-escalation",
+      "regime": "us",
+      "kind": "escalation",
+      "in_force_from": null,
+      "in_force_until": null,
+      "text": "If the airline does not refund, the passenger can file a complaint with DOT's Office of Aviation Consumer Protection.",
+      "source": {"cite": "DOT Office of Aviation Consumer Protection complaint form", "url": "https://www.transportation.gov/airconsumer/file-consumer-complaint"}
+    }
+  ]
+}
