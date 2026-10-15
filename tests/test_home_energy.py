@@ -682,7 +682,7 @@ class Tracking(EnergyTest):
         code, out = self.run_cli("lint", draft, "--sources", quote)
         self.assertEqual(code, 1)
         self.assertIn("unfilled placeholders", out["errors"])
-        self.assertEqual(out["unbacked_numbers"], ["$17,000."])
+        self.assertEqual(out["unbacked_numbers"], ["$17,000"])
         clean = self.write("c.txt", "Hello,\nCould you confirm the total of $19,500.\n")
         code, out = self.run_cli("lint", clean, "--sources", quote)
         self.assertEqual((code, out["unbacked_numbers"]), (0, []))

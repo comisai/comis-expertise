@@ -8,6 +8,7 @@ when a service needs one, goes in a header the Gate fills; never in the URL.
 
 from __future__ import annotations
 
+import gzip
 import json
 import urllib.error
 import urllib.parse
@@ -27,22 +28,35 @@ def get(url: str, timeout: float = 30.0, headers: dict | None = None,
     error naming the host, because retrying cannot change it."""
     if not url.startswith("https://"):
         raise Failure("insecure_url", "Only HTTPS addresses are read.")
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip",
+                                                   **(headers or {})})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            body = response.read(max_bytes)
-            charset = response.headers.get_content_charset() or "utf-8"
-            return response.status, response.headers.get_content_type(), body.decode(charset, "replace")
+            return response.status, response.headers.get_content_type(), _text(response, max_bytes)
     except urllib.error.HTTPError as error:
         refusal = error.headers.get("Comis-Refusal") if error.headers else None
         if refusal:
             host = urllib.parse.urlsplit(url).hostname
             raise Failure("refused", f"The Gate refused the read of {host} ({refusal}). "
                           "Ask the owner whether this agent may read that site.") from None
-        return error.code, "", ""
+        # The body often explains the status (an API's "no matches" is a 404).
+        kind = error.headers.get_content_type() if error.headers else ""
+        try:
+            body = _text(error, max_bytes) if error.fp else ""
+        except (OSError, EOFError):
+            body = ""
+        return error.code, kind, body
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         host = urllib.parse.urlsplit(url).hostname
         raise Failure("unreachable", f"Could not reach {host}: {getattr(error, 'reason', error)}.") from None
+
+
+def _text(response, max_bytes: int) -> str:
+    """The decoded body, gunzipped when the server compressed it."""
+    body = response.read(max_bytes)
+    if (response.headers.get("Content-Encoding") or "").lower() == "gzip":
+        body = gzip.decompress(body)
+    return body.decode(response.headers.get_content_charset() or "utf-8", "replace")
 
 
 def get_json(url: str, timeout: float = 30.0, headers: dict | None = None):
