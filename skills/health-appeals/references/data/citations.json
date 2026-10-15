@@ -551,28 +551,6 @@
    }
   },
   {
-   "id": "al-sb-63",
-   "name": "Alabama limits on AI in prior authorization (SB 63)",
-   "jurisdiction": "AL",
-   "in_force_from": "2026-10-01",
-   "topics": [
-    "automated-review",
-    "prior-authorization"
-   ],
-   "plans": [
-    "erisa",
-    "marketplace",
-    "government"
-   ],
-   "self_funded_erisa": false,
-   "summary": "A plan using AI for prior authorization must base medical-necessity decisions on the enrollee's own history and clinical circumstances, and a denial, delay or change must always be made by a licensed physician or other competent health care professional; insurers certify their AI use to the Department of Insurance each year.",
-   "ask": "confirmation that a licensed physician or professional made the decision on the enrollee's own record",
-   "source": {
-    "cite": "Ala. SB 63 (2026 Regular Session), enrolled act, effective 2026-10-01",
-    "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/SB63-enr.pdf"
-   }
-  },
-  {
    "id": "ga-sb-444",
    "name": "Georgia AI limits in utilization review (SB 444)",
    "jurisdiction": "GA",
@@ -591,28 +569,6 @@
    "source": {
     "cite": "Ga. Act 411 (2026), SB 444; O.C.G.A. 33-46-7.1",
     "url": "https://www.legis.ga.gov/legislation/72666"
-   }
-  },
-  {
-   "id": "ut-sb-319",
-   "name": "Utah preauthorization amendments (SB 319)",
-   "jurisdiction": "UT",
-   "in_force_from": "2027-01-01",
-   "topics": [
-    "automated-review",
-    "prior-authorization"
-   ],
-   "plans": [
-    "erisa",
-    "marketplace",
-    "government"
-   ],
-   "self_funded_erisa": false,
-   "summary": "The person making an adverse medical-necessity preauthorization decision must use independent medical judgment and not rely solely on recommendations from any other source, and insurers must disclose whether they use AI in preauthorization.",
-   "ask": "confirmation that the reviewer used independent medical judgment, and whether AI was used",
-   "source": {
-    "cite": "Utah SB 319 (2026 General Session), enrolled; Utah Code 31A-22-650",
-    "url": "https://le.utah.gov/Session/2026/bills/enrolled/SB0319.pdf"
    }
   }
  ]
