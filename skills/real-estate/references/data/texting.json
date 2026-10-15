@@ -1,0 +1,109 @@
+{
+ "about": "Pre-send rules for texts and calls to leads: consent, opt-out, the Do Not Call registry, quiet hours and state frequency limits. The federal quiet hours and the state limits are written for telephone solicitations; realty applies them to every text and call as a safe practice, because whether a given message is a solicitation is a legal question. Times are the recipient's local time; 'end' is the first minute not allowed.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "tcpa-quiet-hours",
+   "kind": "quiet-hours",
+   "states": ["*"],
+   "start": "08:00",
+   "end": "21:00",
+   "summary": "No telephone solicitation to a residential subscriber before 8 a.m. or after 9 p.m., local time at the called party's location. The rule reaches texts to wireless numbers.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "47 CFR 64.1200(c)(1), (e)", "url": "https://www.ecfr.gov/current/title-47/section-64.1200"}
+  },
+  {
+   "id": "fl-quiet-hours",
+   "kind": "quiet-hours",
+   "states": ["FL"],
+   "start": "08:00",
+   "end": "20:00",
+   "summary": "A commercial telephone solicitation call may not be made before 8 a.m. or after 8 p.m. in the called person's time zone. Section 501.604 keeps this limit for sellers otherwise exempt from the Florida Telemarketing Act.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "Fla. Stat. 501.616(6)(a), 501.604 (2025)", "url": "https://www.flsenate.gov/Laws/Statutes/2025/501.616"}
+  },
+  {
+   "id": "fl-frequency",
+   "kind": "frequency",
+   "states": ["FL"],
+   "max": 3,
+   "hours": 24,
+   "summary": "No more than three commercial telephone solicitation calls from any number to a person in 24 hours on the same subject, whatever number is used.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "Fla. Stat. 501.616(6)(b) (2025)", "url": "https://www.flsenate.gov/Laws/Statutes/2025/501.616"}
+  },
+  {
+   "id": "ok-quiet-hours",
+   "kind": "quiet-hours",
+   "states": ["OK"],
+   "start": "08:00",
+   "end": "20:00",
+   "summary": "A commercial telephone solicitation call may not be made before 8 a.m. or after 8 p.m. in the called person's time zone. Section 775C.5 lists exempt sellers. Checked against the enrolled bill; the compiled statute site was not reachable on the checked date.",
+   "in_force_from": "2022-11-01",
+   "in_force_until": null,
+   "source": {"cite": "15 O.S. 775C.4(A)(1), enacted by Okla. HB 3168 (2022), effective 2022-11-01", "url": "https://oklegislature.gov/cf_pdf/2021-22%20ENR/hB/HB3168%20ENR.PDF"}
+  },
+  {
+   "id": "ok-frequency",
+   "kind": "frequency",
+   "states": ["OK"],
+   "max": 3,
+   "hours": 24,
+   "summary": "No more than three commercial telephone solicitation calls from any number to a person in 24 hours on the same subject.",
+   "in_force_from": "2022-11-01",
+   "in_force_until": null,
+   "source": {"cite": "15 O.S. 775C.4(A)(2), enacted by Okla. HB 3168 (2022)", "url": "https://oklegislature.gov/cf_pdf/2021-22%20ENR/hB/HB3168%20ENR.PDF"}
+  },
+  {
+   "id": "wa-quiet-hours",
+   "kind": "quiet-hours",
+   "states": ["WA"],
+   "start": "08:00",
+   "end": "20:00",
+   "summary": "A telephone solicitor may not place calls received before 8 a.m. or after 8 p.m. at the recipient's local time. Each real estate agent who keeps a separate list counts as a company. Calls made in response to the called party's request or inquiry are not telephone solicitations.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "RCW 80.36.390(1)(b)(i), (2)(a), (8)", "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.36.390"}
+  },
+  {
+   "id": "tcpa-written-consent",
+   "kind": "consent",
+   "summary": "A call or text that includes an advertisement or is telemarketing, made with an automatic telephone dialing system or an artificial or prerecorded voice to a wireless number, needs the called party's prior express written consent: a signed agreement (electronic signatures count) that names the number and clearly discloses that the person authorizes such messages and need not agree as a condition of any purchase. realty asks for written consent before any marketing text, because whether a texting tool is an autodialer is a legal question.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "47 CFR 64.1200(a)(2), (f)(9)", "url": "https://www.ecfr.gov/current/title-47/section-64.1200"}
+  },
+  {
+   "id": "tcpa-revocation",
+   "kind": "revocation",
+   "words": ["stop", "quit", "end", "revoke", "opt out", "cancel", "unsubscribe"],
+   "honor_business_days": 10,
+   "summary": "A person may revoke consent by any reasonable means. A reply of stop, quit, end, revoke, opt out, cancel or unsubscribe is revocation per se, and other words count when a reasonable person would read them as a request to stop. Revocation must be honored within 10 business days, and the sender may not require one exclusive way to revoke. One confirmation text with no marketing is allowed, presumed fine when sent within five minutes.",
+   "in_force_from": "2025-04-11",
+   "in_force_until": null,
+   "source": {"cite": "47 CFR 64.1200(a)(10), (a)(12)", "url": "https://www.ecfr.gov/current/title-47/section-64.1200"}
+  },
+  {
+   "id": "tcpa-dnc",
+   "kind": "dnc",
+   "inquiry_months": 3,
+   "transaction_months": 18,
+   "summary": "No telephone solicitation to a number on the national Do Not Call registry. A call is not a telephone solicitation when made with the person's prior express invitation or permission, or under an established business relationship: the person's inquiry or application within the three months before the call, or a purchase or transaction within the 18 months before it. A company-specific do-not-call request ends the relationship.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "47 CFR 64.1200(c)(2), (f)(5), (f)(15)", "url": "https://www.ecfr.gov/current/title-47/section-64.1200"}
+  },
+  {
+   "id": "tcpa-company-dnc",
+   "kind": "company-dnc",
+   "summary": "A business that makes telemarketing calls must keep its own do-not-call list, record a request when it is made and honor it within a reasonable time, at most 10 business days.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "47 CFR 64.1200(d)(3)", "url": "https://www.ecfr.gov/current/title-47/section-64.1200"}
+  }
+ ]
+}
