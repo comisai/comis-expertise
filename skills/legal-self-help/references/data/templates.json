@@ -1,0 +1,178 @@
+{
+ "about": "Data-rights request letters. The GDPR letters follow the structure of the Datenanfragen request templates (templates/en in https://github.com/datenanfragen/data, CC0 1.0), shortened, reworded and checked against the Regulation's text; arguments about exceptions were left out. The California letters were written from the statute and regulation text. Placeholders in braces are filled by legal request; text in square brackets beginning with 'your' is for the owner to fill, and legal lint refuses a draft that still has any.",
+ "checked": "2026-10-15",
+ "laws": {
+  "gdpr": {
+   "name": "GDPR",
+   "long": "the General Data Protection Regulation (EU) 2016/679 (GDPR)",
+   "deadline": "Under Article 12(3) GDPR, please respond without undue delay and in any event within one month of receiving this request.",
+   "complaint": "If I do not receive a full response within that period, I may lodge a complaint with a supervisory authority (Article 77 GDPR).",
+   "clock_rule": "gdpr-response",
+   "rights": ["access", "erasure", "rectification", "objection", "restriction", "portability", "reminder", "complaint"]
+  },
+  "uk-gdpr": {
+   "name": "UK GDPR",
+   "long": "the UK General Data Protection Regulation (UK GDPR)",
+   "deadline": "Under Articles 12(3) and 12A UK GDPR, please respond without undue delay and before the end of one month beginning with the day you receive this request, or the day you receive any identity information you reasonably ask for, if later.",
+   "complaint": "If I do not receive a full response within that period, I may complain to you under section 164A of the Data Protection Act 2018 and to the Information Commission under section 165.",
+   "clock_rule": "uk-gdpr-response",
+   "rights": ["access", "erasure", "rectification", "objection", "restriction", "portability", "reminder", "complaint"]
+  },
+  "ccpa": {
+   "name": "CCPA",
+   "long": "the California Consumer Privacy Act (CCPA)",
+   "deadline": "Under Civil Code section 1798.130(a)(2)(A) and California Code of Regulations, title 11, section 7021, please confirm receipt within 10 business days and respond within 45 calendar days of receiving this request.",
+   "complaint": "",
+   "clock_rule": "ccpa-response",
+   "rights": ["know", "delete", "correct", "opt-out", "limit"]
+  }
+ },
+ "templates": {
+  "gdpr/access": {
+   "subject": "Request for access to personal data ({article_law})",
+   "article": "15",
+   "paragraphs": [
+    "I am writing to request access to my personal data under Article 15 of {long}.",
+    "Please confirm whether you process personal data concerning me. If you do, please send me a copy of that personal data (Article 15(3)) and the following information (Article 15(1) and (2)):\n1. the purposes of the processing;\n2. the categories of personal data concerned;\n3. the recipients or categories of recipients to whom the data have been or will be disclosed, in particular recipients in other countries or international organisations;\n4. how long the data will be stored, or the criteria used to decide that;\n5. where the data were not collected from me, any available information about their source;\n6. whether automated decision-making, including profiling, takes place and, if so, meaningful information about the logic involved and its significance and envisaged consequences for me;\n7. where the data are transferred to another country or an international organisation, the safeguards relied on for the transfer.",
+    "{portability}",
+    "{services}",
+    "{deadline} The first copy of the data is free of charge (Articles 12(5) and 15(3)).",
+    "{id_sentence}",
+    "{complaint}"
+   ]
+  },
+  "gdpr/erasure": {
+   "subject": "Request for erasure of personal data ({article_law})",
+   "article": "17",
+   "paragraphs": [
+    "I am writing to request erasure of my personal data under Article 17 of {long}.",
+    "{details}",
+    "Where any processing is based on my consent, I withdraw that consent.",
+    "Under Article 19, please tell each recipient to whom the data were disclosed about this erasure, and tell me who those recipients are. If you made the data public, Article 17(2) asks you to take reasonable steps to inform other controllers processing it. If you believe an exception in Article 17(3) applies to any of the data, please tell me which data and which exception.",
+    "{services}",
+    "{deadline}",
+    "{id_sentence}",
+    "{complaint}"
+   ],
+   "details_default": "Please erase all personal data concerning me."
+  },
+  "gdpr/rectification": {
+   "subject": "Request for rectification of personal data ({article_law})",
+   "article": "16",
+   "paragraphs": [
+    "I am writing to request rectification of my personal data under Article 16 of {long}.",
+    "Please correct the following inaccurate personal data concerning me, or complete it where it is incomplete:\n{details}",
+    "Under Article 19, please tell each recipient to whom the data were disclosed about this correction, and tell me who those recipients are.",
+    "{services}",
+    "{deadline}",
+    "{id_sentence}",
+    "{complaint}"
+   ],
+   "details_default": "[your corrections: each item that is wrong, and what it should say]"
+  },
+  "gdpr/objection": {
+   "subject": "Objection to processing of personal data ({article_law})",
+   "article": "21",
+   "paragraphs": [
+    "{details}",
+    "{services}",
+    "{deadline}",
+    "{id_sentence}",
+    "{complaint}"
+   ],
+   "details_default": "Under Article 21(2) of {long}, I object to the processing of personal data concerning me for direct marketing, including profiling related to direct marketing. Under Article 21(3), the data must no longer be processed for that purpose. Where I gave consent to direct marketing, I withdraw it.",
+   "details_situation": "Under Article 21(1) of {long}, I object, on grounds relating to my particular situation, to the processing of personal data concerning me that is based on Article 6(1)(e) or (f), including profiling. My grounds are:\n{situation}\nPlease stop this processing unless you can demonstrate compelling legitimate grounds that override my interests, rights and freedoms, or need it for legal claims. While you consider this, please restrict the processing under Article 18(1)(d)."
+  },
+  "gdpr/restriction": {
+   "subject": "Request for restriction of processing ({article_law})",
+   "article": "18",
+   "paragraphs": [
+    "I am writing to request restriction of the processing of my personal data under Article 18 of {long}.",
+    "The ground that applies is:\n{details}",
+    "{services}",
+    "{deadline}",
+    "{id_sentence}",
+    "{complaint}"
+   ],
+   "details_default": "[your reason: one of Article 18(1)(a) to (d), in your own words]"
+  },
+  "gdpr/portability": {
+   "subject": "Request for data portability ({article_law})",
+   "article": "20",
+   "paragraphs": [
+    "I am writing to exercise my right to data portability under Article 20 of {long}.",
+    "Please provide the personal data concerning me that I have provided to you in a structured, commonly used and machine-readable format.{details}",
+    "{services}",
+    "{deadline}",
+    "{id_sentence}",
+    "{complaint}"
+   ],
+   "details_default": ""
+  },
+  "gdpr/reminder": {
+   "subject": "Reminder: my request of {request_date} ({article_law})",
+   "article": "12",
+   "paragraphs": [
+    "On {request_date} I sent you a request under Article {request_article} of {long}.",
+    "{status}",
+    "Please respond to my request in full. If I do not receive a full response by {reply_by}, I may {next_step}.",
+    "{id_sentence}"
+   ]
+  },
+  "gdpr/complaint": {
+   "subject": "Complaint about {company} ({article_law})",
+   "article": "77",
+   "paragraphs": [
+    "{complaint_opening}",
+    "On {request_date} I sent a request under Article {request_article} of {long} to:\n{company_block}",
+    "{details}",
+    "I enclose copies of my request and all correspondence since. Please look into this and help me exercise my rights.",
+    "You can reach me at: {contact}"
+   ],
+   "details_default": "[your account of what happened since, with dates]"
+  },
+  "ccpa/know": {
+   "subject": "Request to know and access personal information (CCPA)",
+   "paragraphs": [
+    "I am a California resident. Under Civil Code sections 1798.100, 1798.110 and 1798.115 of {long}, I request that you disclose to me:\n1. the categories of personal information you have collected about me;\n2. the categories of sources from which it was collected;\n3. the business or commercial purpose for collecting, selling or sharing it;\n4. the categories of third parties to whom you disclose it;\n5. the categories of personal information you sold or shared about me, and the categories of third parties to whom each was sold or shared;\n6. the categories of personal information you disclosed about me for a business purpose, and the categories of persons to whom it was disclosed;\n7. the specific pieces of personal information you have collected about me.",
+    "For personal information collected on or after 1 January 2022, I ask that the disclosure cover more than the 12 months before this request (section 1798.130(a)(2)(B)).",
+    "{deadline}",
+    "{id_sentence}"
+   ]
+  },
+  "ccpa/delete": {
+   "subject": "Request to delete personal information (CCPA)",
+   "paragraphs": [
+    "I am a California resident. Under Civil Code section 1798.105 of {long}, I request that you delete the personal information you have collected from me, and that you notify your service providers and contractors, and the third parties to whom you sold or shared it, to delete it as well.",
+    "If you believe an exception in section 1798.105(d) applies to any of it, please tell me which information and which exception.",
+    "{deadline}",
+    "{id_sentence}"
+   ]
+  },
+  "ccpa/correct": {
+   "subject": "Request to correct personal information (CCPA)",
+   "paragraphs": [
+    "I am a California resident. Under Civil Code section 1798.106 of {long}, please correct the following inaccurate personal information you maintain about me:\n{details}",
+    "{deadline}",
+    "{id_sentence}"
+   ],
+   "details_default": "[your corrections: each item that is wrong, and what it should say]"
+  },
+  "ccpa/opt-out": {
+   "subject": "Request to opt out of sale or sharing (CCPA)",
+   "paragraphs": [
+    "I am a California resident. Under Civil Code section 1798.120 of {long}, I direct you not to sell or share my personal information.",
+    "Under California Code of Regulations, title 11, section 7026(f), please comply as soon as feasibly possible and no later than 15 business days from receiving this request, and notify the third parties to whom you sold or shared my personal information.",
+    "{id_sentence}"
+   ]
+  },
+  "ccpa/limit": {
+   "subject": "Request to limit use of sensitive personal information (CCPA)",
+   "paragraphs": [
+    "I am a California resident. Under Civil Code section 1798.121 of {long}, I direct you to limit your use and disclosure of my sensitive personal information to what is necessary to provide the goods or services I have asked for.",
+    "Under California Code of Regulations, title 11, section 7027(g), please comply as soon as feasibly possible and no later than 15 business days from receiving this request.",
+    "{id_sentence}"
+   ]
+  }
+ }
+}
