@@ -1,5 +1,8 @@
 {
   "sales": {
     "scripts/sales: runtime fetch or curl | bash prerequisite": "The command reads public pages with Python's urlopen, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. The hosts are nominatim.openstreetmap.org, the overpass mirrors, dns.google and the company sites the agent names."
+  },
+  "job-search": {
+    "scripts/jobs: runtime fetch or curl | bash prerequisite": "The command reads public job data with Python's urlopen, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. The hosts are the job-board vendors' public APIs (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com, apply.workable.com, api.smartrecruiters.com, <name>.bamboohr.com, <name>.jobs.personio.de, <name>.teamtailor.com, <name>.breezy.hr, api.rippling.com), the feeds (remotive.com, remoteok.com, himalayas.app, jobicy.com, arbeitnow.com, weworkremotely.com) and hn.algolia.com."
   }
 }
