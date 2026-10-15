@@ -1,0 +1,126 @@
+{
+  "about": "Laws on freelance contracts and late payment that the contract command applies. Each rule names its place: NYC (New York City), NY (New York State, which includes New York City), IL (Illinois) or UK (United Kingdom, business to business). Only rules read at an official source on the checked date are here; other states and countries are left out on purpose. Amounts are in the law's own currency.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2025-01-01", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "nyc-freelance-isnt-free",
+      "name": "New York City Freelance Isn't Free Act",
+      "places": ["NYC"],
+      "in_force_from": "2017-05-15",
+      "in_force_until": null,
+      "covers_note": "Contracts made on or after 15 May 2017. Applies to work done in New York City and may reach other work with ties to the city. Not covered: employees, unpaid work, sales representatives under New York Labor Law 191-a, attorneys giving legal services, licensed medical professionals, and work for a government.",
+      "threshold": {"amount": 800, "currency": "USD", "aggregate_days": 120},
+      "written_contract_required": true,
+      "contract_must_include": ["names_addresses", "itemized_services", "value", "rate_and_method", "payment_date"],
+      "default_payment_days_after_completion": 30,
+      "no_less_pay_for_timely_payment": true,
+      "remedies": [
+        "late or unpaid compensation: double damages, injunctive relief, attorneys' fees and costs",
+        "refusing a written contract with no other violation: USD 250",
+        "no written contract plus another violation: damages equal to the value of the contract",
+        "retaliation: damages equal to the value of the contract for each violation"
+      ],
+      "time_limits": "Complaint to the city within 2 years. In court: 2 years for a missing written contract, 6 years for nonpayment, underpayment or retaliation.",
+      "help": "NYC Department of Consumer and Worker Protection (DCWP): file online at nyc.gov/workers, call 311 and say Freelance Workers, or email freelancer@dcwp.nyc.gov. DCWP navigators explain the court process; DCWP does not give legal advice.",
+      "source": {
+        "cite": "N.Y.C. Admin. Code, Title 20, Chapter 10 (Freelance Workers); DCWP, Freelance Isn't Free Act: Frequently Asked Questions (updated 05/14/2018)",
+        "url": "https://www.nyc.gov/site/dca/workers/workersrights/freelancer-workers.page",
+        "faq": "https://www.nyc.gov/assets/dca/downloads/pdf/workers/FAQs-Freelance.pdf"
+      }
+    },
+    {
+      "id": "nys-freelance-isnt-free",
+      "name": "New York State Freelance Isn't Free Act",
+      "places": ["NY", "NYC"],
+      "in_force_from": "2024-08-28",
+      "in_force_until": null,
+      "covers_note": "A freelance worker is one person, or an organization of one person, hired as an independent contractor for USD 800 or more, alone or added to the same hiring party's contracts in the 120 days before. Not covered: sales representatives under New York Labor Law 191-a, attorneys in good standing, licensed medical professionals and construction contractors.",
+      "threshold": {"amount": 800, "currency": "USD", "aggregate_days": 120},
+      "written_contract_required": true,
+      "contract_must_include": ["names_addresses", "itemized_services", "value", "rate_and_method", "payment_date", "services_list_due"],
+      "default_payment_days_after_completion": 30,
+      "no_less_pay_for_timely_payment": true,
+      "hiring_party_keeps_contract_years": 6,
+      "remedies": [
+        "late or unpaid compensation (section 1411): damages, double damages, attorneys' fees and costs, injunctive relief",
+        "no written contract (section 1412): USD 250 statutory damages; a claim on this alone needs proof that a written contract was asked for before the work began",
+        "retaliation (section 1413) and other violations: statutory damages equal to the value of the contract",
+        "the Attorney General may seek civil penalties of up to USD 1,000, 2,000 and 3,000 for first, second and later violations"
+      ],
+      "time_limits": "In court: 2 years for a missing written contract (section 1412), 6 years for payment and retaliation claims (sections 1411 and 1413). A plaintiff serves the complaint on the Attorney General within 10 days of filing.",
+      "help": "New York State Attorney General (complaints); the Department of Labor posts a model Freelance Worker Agreement at dol.ny.gov/freelance-isnt-free-act.",
+      "source": {
+        "cite": "N.Y. General Business Law, Article 44-A, sections 1410 to 1415",
+        "url": "https://www.nysenate.gov/legislation/laws/GBS/A44-A",
+        "effective": "https://dol.ny.gov/freelance-isnt-free-act"
+      }
+    },
+    {
+      "id": "il-freelance-worker-protection",
+      "name": "Illinois Freelance Worker Protection Act",
+      "places": ["IL"],
+      "in_force_from": "2024-07-01",
+      "in_force_until": null,
+      "covers_note": "Independent contractors who provide products or services in Illinois, or work for a hiring entity in Illinois, when the work is worth USD 500 or more in a 120-day period. Applies to contracts taking effect after 1 July 2024.",
+      "threshold": {"amount": 500, "currency": "USD", "aggregate_days": 120},
+      "written_contract_required": true,
+      "contract_must_include": ["names_contact", "itemized_services", "rate_and_method", "payment_date", "service_dates"],
+      "default_payment_days_after_completion": 30,
+      "remedies": ["protection from retaliation for using rights under the Act; the Department of Labor takes complaints"],
+      "time_limits": "Not stated here; read the Act or ask the Illinois Department of Labor.",
+      "help": "Illinois Department of Labor: 312-793-1819, dol.freelance@illinois.gov; model contracts at labor.illinois.gov.",
+      "source": {
+        "cite": "820 ILCS 193 (Freelance Worker Protection Act); Illinois Department of Labor, Freelance Worker Protection Act page and fact sheet",
+        "url": "https://labor.illinois.gov/laws-rules/legal/freelance-worker-protection-act.html"
+      }
+    },
+    {
+      "id": "uk-late-payment-due-date",
+      "name": "UK late commercial payments: when a payment is late",
+      "places": ["UK"],
+      "in_force_from": null,
+      "in_force_until": null,
+      "covers_note": "Business to business only. A consumer client is not covered.",
+      "default_payment_days_after_later_of_invoice_or_delivery": 30,
+      "agreed_terms_note": "An agreed payment date must usually be within 60 days for business transactions (30 days for public authorities); a longer period must be fair to both businesses.",
+      "source": {
+        "cite": "GOV.UK, Late commercial payments: charging interest and debt recovery; Late Payment of Commercial Debts (Interest) Act 1998",
+        "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery"
+      }
+    },
+    {
+      "id": "uk-statutory-interest",
+      "name": "UK statutory interest on late commercial payments",
+      "places": ["UK"],
+      "in_force_from": null,
+      "in_force_until": null,
+      "covers_note": "Business to business. Not claimable when the contract sets a different interest rate.",
+      "rate_over_reference_percent": 8,
+      "reference_rate": "The Bank of England official dealing rate in force on 30 June (for interest that starts to run from 1 July to 31 December) or on 31 December (for interest that starts to run from 1 January to 30 June) before the day interest starts. The owner supplies that rate; the command does not know it.",
+      "method": "Simple interest: the debt times (8% plus the reference rate) divided by 365, for each day late. Add it on a new invoice.",
+      "source": {
+        "cite": "Late Payment of Commercial Debts (Rate of Interest) (No. 3) Order 2002 (SI 2002/1675), article 4 (England, Wales and Northern Ireland); GOV.UK guidance",
+        "url": "https://www.legislation.gov.uk/uksi/2002/1675/article/4",
+        "guidance": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery"
+      }
+    },
+    {
+      "id": "uk-fixed-recovery-sum",
+      "name": "UK fixed sum for the cost of recovering a late commercial payment",
+      "places": ["UK"],
+      "in_force_from": null,
+      "in_force_until": null,
+      "covers_note": "Business to business. Charged once for each late payment, on top of statutory interest; reasonable recovery costs above the fixed sum may also be claimed.",
+      "bands": [
+        {"below": 1000, "sum": 40, "currency": "GBP"},
+        {"below": 10000, "sum": 70, "currency": "GBP"},
+        {"below": null, "sum": 100, "currency": "GBP"}
+      ],
+      "source": {
+        "cite": "Late Payment of Commercial Debts (Interest) Act 1998, section 5A",
+        "url": "https://www.legislation.gov.uk/ukpga/1998/20/section/5A"
+      }
+    }
+  ]
+}
