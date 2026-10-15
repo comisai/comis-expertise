@@ -61,7 +61,8 @@ against this repository's last commit, changing only the Git transport.
 | `tools/comis-import.mjs` | A rehearsal of the real Comis import |
 | `tests/` | Unit tests, with network reads replaced by fakes |
 | `templates/skill/` | A starting point for a new skill |
-| `docs/` | The Harvey review and the plan for this repository |
+| `evals/` | Scenarios a model run with each skill must pass |
+| `docs/` | The Harvey review, the research behind the job-search skill, and the plan |
 
 The rules every skill follows are in [CONTRIBUTING.md](CONTRIBUTING.md).
 The skills use the [Agent Skills](https://agentskills.io) format, so other
