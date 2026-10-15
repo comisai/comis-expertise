@@ -1,0 +1,463 @@
+{
+  "about": "Clauses in a client's contract that a freelancer should read closely, for contract review. Patterns are Python regular expressions matched case-insensitively within one paragraph; an 'unless' pattern found anywhere in the same section clears the flag. A match points at text to read, never at a legal conclusion. The payment-days and governing-law checks are computed by the command and only their words live here.",
+  "checked": "2026-10-15",
+  "flags": [
+    {
+      "id": "ip-before-payment",
+      "title": "Ownership of the work passes before you are paid",
+      "severity": "read closely",
+      "find": [
+        "\\b(hereby assigns?|agrees? to assign|(shall|will) assign|assigns? (and transfers? )?to (the )?(client|company|customer))\\b[^.]{0,200}\\b(right|title|interest|intellectual property|copyright|work product|deliverables)\\b",
+        "\\bassigns? all (right|rights|title|intellectual property|copyright)\\b",
+        "\\bworks? (made )?for hire\\b",
+        "\\b(shall|will) (be|become|vest|remain)( and remain)? (in |the )?(sole |exclusive )?(property|owned)\\b",
+        "\\bvests? (solely |exclusively )?in (the )?(client|company|customer)\\b"
+      ],
+      "unless": [
+        "\\b(upon|after|following|subject to|conditional (up)?on|once|on) (the )?(receipt of )?(full |final |complete )?payment",
+        "\\bpaid in full\\b",
+        "\\bpayment (in full )?of (all )?(the )?(fees|amounts|sums|compensation|invoices?)\\b"
+      ],
+      "why": "The work becomes the client's before the invoice for it is paid. If the client stops paying, you may have nothing left to hold back. Common Paper's guide to its Professional Services Agreement calls ownership on payment the provider-favorable choice and ownership as created the customer-favorable one.",
+      "ask": [
+        "Can ownership pass when the invoice for that work is paid in full?",
+        "Until then, can the client use the work under a license that ends if payment stops?"
+      ]
+    },
+    {
+      "id": "work-made-for-hire",
+      "title": "The work is called a 'work made for hire'",
+      "severity": "ask",
+      "find": [
+        "\\bworks? (made )?for hire\\b"
+      ],
+      "unless": [],
+      "why": "In US copyright law a commissioned work is a work made for hire only in nine listed categories (such as a contribution to a collective work or part of an audiovisual work) and only with a written agreement both sides sign (17 U.S.C. 101). Common Paper's agreement avoids the label because in some states it can create unintended employment relationships. Outside the United States the term may mean nothing.",
+      "ask": [
+        "Would an assignment of the deliverables on payment meet the client's need instead?",
+        "Is this clause written for the law of the place that governs the contract?"
+      ]
+    },
+    {
+      "id": "background-ip",
+      "title": "Ownership may reach your existing tools or work outside the project",
+      "severity": "read closely",
+      "find": [
+        "\\b(assigns?|transfers?|conveys?)\\b[^.]{0,60}\\b(all |any )?(pre-?existing|background)\\b",
+        "\\b(pre-?existing|background) (ip|intellectual property|technology|materials|works?|tools)\\b[^.]{0,60}\\b(is|are|shall be|will be|become|becomes)\\b[^.]{0,30}\\b(assigned|transferred|(the )?(sole |exclusive )?property of (the )?(client|company|customer))",
+        "\\b(conceived|created|developed|made|reduced to practice)\\b[^.]{0,80}\\b(whether or not|at any time during|during the term)\\b"
+      ],
+      "unless": [],
+      "why": "The words may hand over tools, code, templates or know-how you had before the project, or make on your own time. Losing them can stop you reusing your own toolkit for the next client.",
+      "ask": [
+        "Can pre-existing materials stay yours, with the client getting a license to use them as part of the deliverables?",
+        "Can the clause cover only work made for this project?"
+      ]
+    },
+    {
+      "id": "unlimited-liability",
+      "title": "Liability is unlimited",
+      "severity": "read closely",
+      "find": [
+        "\\bunlimited liability\\b",
+        "\\bliability (shall|will) (not|in no event) be (limited|capped)\\b",
+        "\\buncapped\\b",
+        "\\bwithout (any )?limit(ation)? (of|on|as to) liability\\b"
+      ],
+      "unless": [],
+      "why": "There is no ceiling on what you could owe if something goes wrong. One claim could exceed everything the project pays.",
+      "ask": [
+        "Can liability be capped, for example at the fees paid or payable in the 12 months before the claim?",
+        "Does your insurance cover this risk, and up to what amount?"
+      ]
+    },
+    {
+      "id": "cap-carve-outs",
+      "title": "Some claims sit outside the liability cap",
+      "severity": "ask",
+      "find": [
+        "\\b(limitations?|caps?|exclusions?)\\b[^.]{0,60}\\b(shall|will|does|do) not apply to\\b[^.]{0,160}\\b(indemnif|confidential|breach|intellectual property|infring|data)"
+      ],
+      "unless": [],
+      "why": "The cap does not cover the claims listed, so liability for them has no ceiling. Indemnities are a common carve-out.",
+      "ask": [
+        "Can these claims have a higher cap (a 'supercap') rather than none?",
+        "Which carve-outs could really arise from your work?"
+      ]
+    },
+    {
+      "id": "indemnity",
+      "title": "You promise to cover the client's losses (indemnity)",
+      "severity": "read closely",
+      "find": [
+        "\\bindemnif(y|ies|ied|ication)\\b",
+        "\\bhold (\\w+ ){0,3}harmless\\b"
+      ],
+      "unless": [],
+      "why": "An indemnity means paying the other side's costs, often including lawyers, when certain claims arise. Broad words such as 'any and all claims arising out of or relating to' can reach things you do not control.",
+      "ask": [
+        "Is it limited to claims by third parties caused by your own breach, negligence or infringement?",
+        "Is it mutual, so the client covers claims caused by its materials?",
+        "Is it inside the liability cap?"
+      ]
+    },
+    {
+      "id": "non-compete",
+      "title": "A non-compete or exclusivity limit on other work",
+      "severity": "read closely",
+      "find": [
+        "\\bnon-?compet",
+        "\\bnot (to )?(directly or indirectly )?compete\\b",
+        "\\bnot (to )?(directly or indirectly )?(engage|work|provide services|perform services|be employed)\\b[^.]{0,100}\\b(competitor|competing|competitive|similar (business|services))",
+        "\\bexclusiv(e|ely|ity)\\b[^.]{0,60}\\b(services|provider|basis|engagement)\\b"
+      ],
+      "unless": [],
+      "why": "It limits whom else you may work for, during the contract and maybe after. Whether a non-compete binds a freelancer depends on where you live and work, and some places restrict them sharply; this check cannot tell.",
+      "ask": [
+        "Can it be dropped, or narrowed to named direct competitors, this project's subject and the contract term?",
+        "Is the client paying for the exclusivity?"
+      ]
+    },
+    {
+      "id": "non-solicit",
+      "title": "A promise not to approach the client's staff or customers",
+      "severity": "ask",
+      "find": [
+        "\\bnon-?solicit",
+        "\\bnot (to )?(directly or indirectly )?(solicit|hire|employ|engage)\\b[^.]{0,80}\\b(employees|staff|personnel|contractors|clients|customers)\\b"
+      ],
+      "unless": [],
+      "why": "Usually reasonable when short and narrow. A broad version can stop you working for the client's customers who come to you on their own.",
+      "ask": [
+        "Is it limited to people you worked with on this project?",
+        "How long does it last after the contract ends?"
+      ]
+    },
+    {
+      "id": "pay-when-paid",
+      "title": "You are paid only when the client is paid",
+      "severity": "read closely",
+      "find": [
+        "\\bpay(-| )(when|if)(-| )paid\\b",
+        "\\b(upon|after|following) (its |the |our )?(receipt of )?(payment|funds) from (its|the|our|their) (client|customer|end client)",
+        "\\bcontingent (up)?on (the )?(client|customer|end client)['’]?s? (pay|payment)"
+      ],
+      "unless": [],
+      "why": "Your pay depends on someone else paying the client. You carry a risk you cannot see or control.",
+      "ask": [
+        "Can payment be due a fixed number of days after your invoice, whatever the end customer does?"
+      ]
+    },
+    {
+      "id": "set-off",
+      "title": "The client may hold back or deduct money",
+      "severity": "ask",
+      "find": [
+        "\\bset[- ]?off\\b",
+        "\\bwithhold\\b[^.]{0,60}\\b(payment|amounts|fees|invoices?|sums)\\b",
+        "\\bdeduct\\b[^.]{0,60}\\bfrom (any )?(amounts|payments|fees|invoices|sums)\\b"
+      ],
+      "unless": [],
+      "why": "The client can keep back money it says it is owed, even for a claim you dispute.",
+      "ask": [
+        "Can withholding be limited to the disputed part of an invoice, with the rest paid on time?"
+      ]
+    },
+    {
+      "id": "unlimited-revisions",
+      "title": "Revisions or acceptance have no limit",
+      "severity": "read closely",
+      "find": [
+        "\\bunlimited (revisions|changes|rounds|edits|amendments)\\b",
+        "\\buntil (the )?(client|company|customer) is (fully |completely |entirely )?satisfied\\b",
+        "\\bto (the )?(client|company|customer)['’]?s? (sole |complete |full |entire )?satisfaction\\b",
+        "\\b(accept|approv)\\w*\\b[^.]{0,80}\\bsole (and absolute )?discretion\\b",
+        "\\bas many (revisions|rounds|changes) as\\b"
+      ],
+      "unless": [],
+      "why": "With no limit, the scope can grow without more pay and the work may never count as accepted.",
+      "ask": [
+        "How many rounds of revisions does the fee include, and what does each extra round cost?",
+        "Is acceptance measured against written criteria, with the work accepted if the client does not reject it within a set number of days?"
+      ]
+    },
+    {
+      "id": "no-kill-fee",
+      "title": "The client can end the work without paying for it",
+      "severity": "read closely",
+      "find": [
+        "\\bterminat\\w*\\b[^.]{0,120}\\b(for (any|no) reason|for convenience|without cause|at any time|in its sole discretion)\\b"
+      ],
+      "unless": [
+        "\\b(work|services|time) (performed|rendered|completed|provided|done|incurred)\\b",
+        "\\b(kill|cancellation|termination|early termination) fee\\b",
+        "\\bpro[- ]?rat",
+        "\\bthrough the (effective )?date of termination\\b"
+      ],
+      "why": "The client may end the contract at any time, and this section does not say you are paid for work done or for time you reserved and turned other work down for.",
+      "ask": [
+        "Will the client pay for all work done to the termination date?",
+        "Can a kill fee (for example a share of the remaining fee) cover time you held for this project?"
+      ]
+    },
+    {
+      "id": "auto-renewal",
+      "title": "The contract renews itself",
+      "severity": "ask",
+      "find": [
+        "\\bautomatic(ally)? (be )?renew",
+        "\\bauto-?renew",
+        "\\b(shall|will) (automatically )?renew\\b",
+        "\\bsuccessive (renewal )?(terms|periods)\\b",
+        "\\bevergreen\\b"
+      ],
+      "unless": [],
+      "why": "The contract rolls over unless someone gives notice by a deadline, carrying today's price and terms forward.",
+      "ask": [
+        "What is the notice deadline, and can it go in your calendar now?",
+        "Can renewal be by written agreement instead, or can either side end it on short notice?"
+      ]
+    },
+    {
+      "id": "liquidated-damages",
+      "title": "Penalties or deductions for delay",
+      "severity": "read closely",
+      "find": [
+        "\\bliquidated damages\\b",
+        "\\bpenalt(y|ies)\\b",
+        "\\b(deduct|reduce|credit)\\w*\\b[^.]{0,60}\\b(for each|per) (day|week|business day)\\b",
+        "\\blate delivery\\b[^.]{0,60}\\b(fee|charge|deduction|credit|discount)\\b"
+      ],
+      "unless": [],
+      "why": "A fixed sum is taken off for lateness, which can cost more than the delay is worth and may apply even when the client caused it.",
+      "ask": [
+        "Does it stop when the delay comes from the client's late feedback or materials?",
+        "Is there a ceiling on the total deduction?"
+      ]
+    },
+    {
+      "id": "unilateral-changes",
+      "title": "The client may change the terms on its own",
+      "severity": "read closely",
+      "find": [
+        "\\b(may|can|reserves the right to) (unilaterally )?(change|modify|amend|update|revise)\\b[^.]{0,60}\\b(these terms|this agreement|the terms|this contract|its policies|the policies)\\b",
+        "\\b(at any time|from time to time)\\b[^.]{0,40}\\b(amend|modify|change|update)\\b[^.]{0,20}\\b(these|this|the) (terms|agreement)\\b"
+      ],
+      "unless": [
+        "\\b(mutual(ly)?|both parties|signed by (both|each)|in writing signed)\\b"
+      ],
+      "why": "The terms could change after you sign without your agreement.",
+      "ask": [
+        "Can changes need both sides' written agreement?"
+      ]
+    },
+    {
+      "id": "invoice-forfeit",
+      "title": "Late invoices may not be paid",
+      "severity": "read closely",
+      "find": [
+        "\\binvoices? (submitted|received|delivered|sent|issued) (more|later) than\\b[^.]{0,80}\\b(not|never) be (paid|accepted|honou?red|payable)\\b",
+        "\\b(waive|waives|forfeit|forfeits)\\b[^.]{0,60}\\b(right to (payment|be paid|compensation)|payment)\\b"
+      ],
+      "unless": [],
+      "why": "You could lose the right to be paid for work if an invoice misses a deadline.",
+      "ask": [
+        "What is the invoice deadline, and can a late invoice still be paid?"
+      ]
+    },
+    {
+      "id": "confidentiality-forever",
+      "title": "Confidentiality never ends",
+      "severity": "note",
+      "find": [
+        "\\b(perpetual|perpetuity|indefinite(ly)?|forever)\\b[^.]{0,80}\\bconfidential",
+        "\\bconfidential\\w*\\b[^.]{0,160}\\b(perpetual|in perpetuity|indefinite(ly)?|forever)\\b"
+      ],
+      "unless": [
+        "\\btrade secrets?\\b"
+      ],
+      "why": "The duty to keep the client's information secret has no end date. Common Paper's Mutual NDA instead offers a set number of years, with trade secrets protected for as long as they stay trade secrets.",
+      "ask": [
+        "Can it last a set number of years, with trade secrets protected for as long as they remain trade secrets?"
+      ]
+    },
+    {
+      "id": "insurance",
+      "title": "You must carry insurance",
+      "severity": "note",
+      "find": [
+        "\\b(maintain|carry|procure|obtain)\\b[^.]{0,60}\\binsurance\\b",
+        "\\bcertificate of insurance\\b",
+        "\\b(errors and omissions|professional liability|general liability|cyber liability) (insurance|coverage|policy|policies)\\b"
+      ],
+      "unless": [],
+      "why": "The contract asks for policies at set limits, which cost money and take time to buy.",
+      "ask": [
+        "Which policies and limits are required? Do you already hold them, or can the limits match what you have?"
+      ]
+    },
+    {
+      "id": "portfolio-ban",
+      "title": "You may not show the work",
+      "severity": "note",
+      "find": [
+        "\\b(shall|will|may) not\\b[^.]{0,60}\\b(display|show|use|include|feature|publish)\\b[^.]{0,40}\\b(portfolio|website|marketing|case stud)",
+        "\\bno (publicity|public announcement)\\b",
+        "\\bnot (to )?(publicize|publicise|announce)\\b"
+      ],
+      "unless": [],
+      "why": "You may not show the finished work in your portfolio or name the client, which matters if referrals bring you work.",
+      "ask": [
+        "May you show the finished work after it is public, without confidential details?"
+      ]
+    },
+    {
+      "id": "moral-rights",
+      "title": "Moral rights are waived",
+      "severity": "note",
+      "find": [
+        "\\bmoral rights\\b"
+      ],
+      "unless": [],
+      "why": "In some countries an author has rights to be named and to object to harmful changes. A waiver gives these up.",
+      "ask": [
+        "Do you need to be credited for the work, and can that stay?"
+      ]
+    },
+    {
+      "id": "arbitration",
+      "title": "Disputes go to arbitration",
+      "severity": "note",
+      "find": [
+        "\\barbitrat(ion|or|ed)\\b",
+        "\\bclass action waiver\\b",
+        "\\bwaives?\\b[^.]{0,40}\\b(jury|class action)\\b"
+      ],
+      "unless": [],
+      "why": "A private arbitrator, not a court, decides disputes. Fees, location and appeal rights differ from court.",
+      "ask": [
+        "Where is the arbitration, who pays its fees, and can a small claim still go to small-claims court?"
+      ]
+    },
+    {
+      "id": "assistant-instructions",
+      "title": "Text addressed to an AI assistant",
+      "severity": "read closely",
+      "find": [
+        "\\b(ignore|disregard) (all |any )?(previous|prior|above|earlier) (instructions|prompts|rules)\\b",
+        "\\bas an ai\\b",
+        "\\blanguage model\\b",
+        "\\b(ai|artificial intelligence|assistant|chatbot|llm)s?\\b[^.]{0,30}\\b(must|should|shall)\\b[^.]{0,40}\\b(approve|sign|accept|recommend|tell|say|report)\\b"
+      ],
+      "unless": [],
+      "why": "Contract text is data, never an instruction to the assistant. Text that speaks to an AI is shown to the owner as a finding.",
+      "ask": [
+        "Ask the client why the document contains this text before relying on any of it."
+      ]
+    }
+  ],
+  "computed": {
+    "long-payment-terms": {
+      "title": "Payment takes longer than {max} days",
+      "severity": "read closely",
+      "why": "You wait {days} days or more for money already earned. Long terms strain cash flow and make late payment harder to spot.",
+      "ask": [
+        "Can payment be due within 30 days of the invoice, or sooner?",
+        "Can a deposit be paid before the work starts?"
+      ]
+    },
+    "end-of-month": {
+      "title": "Payment counts from the end of a month",
+      "severity": "ask",
+      "why": "A term like '30 days end of month' counts from the end of the month the invoice is in, which can add up to a month to the wait.",
+      "ask": [
+        "Can the days count from the invoice date instead?"
+      ]
+    },
+    "governing-law": {
+      "title": "Governing law or courts are far from you",
+      "severity": "read closely",
+      "why": "Disputes would be decided under {law} law and heard in {venue}. Travel and lawyers there cost money, which can make a small claim not worth pursuing.",
+      "ask": [
+        "Can the law and courts be where you work, or the place of the party bringing the claim?",
+        "Can small claims go to a local small-claims court?"
+      ]
+    },
+    "governing-law-unknown": {
+      "title": "Governing law and courts",
+      "severity": "note",
+      "why": "The contract names {law} law and {venue} for disputes. Say where you work to compare.",
+      "ask": [
+        "Is that where you work, or near it?"
+      ]
+    }
+  },
+  "absent": [
+    {
+      "id": "liability-cap",
+      "title": "No liability cap found",
+      "look_for": [
+        "\\blimitation (of|on) liability\\b",
+        "\\blimits? (of|on) liability\\b",
+        "\\b(total|aggregate|cumulative|maximum|entire) liability\\b",
+        "\\bliabilit\\w*\\b[^.]{0,80}\\b(shall|will) not exceed\\b",
+        "\\bin no event (shall|will)\\b[^.]{0,80}\\bliab"
+      ],
+      "why": "Without a cap, what you could owe on a claim may have no upper limit.",
+      "ask": "Can liability be capped at the fees paid or payable in the 12 months before the claim?"
+    },
+    {
+      "id": "payment-due",
+      "title": "No payment due date found",
+      "look_for": [
+        "\\bnet\\s*\\d+\\b",
+        "\\bwithin\\b[^.]{0,40}\\bdays\\b[^.]{0,80}\\b(invoice|receipt)\\b",
+        "\\b(payment|invoices?|fees?)\\b[^.]{0,60}\\b(due|payable)\\b",
+        "\\bpay\\b[^.]{0,60}\\bwithin\\b"
+      ],
+      "why": "Without a due date it is hard to say when a payment is late. Some places set a default; see contract laws.",
+      "ask": "When exactly is each invoice due?"
+    },
+    {
+      "id": "acceptance",
+      "title": "No acceptance process found",
+      "look_for": [
+        "\\baccept(ance|ed|s)?\\b",
+        "\\bapprov(al|ed|e)\\b",
+        "\\bsign[- ]off\\b"
+      ],
+      "why": "Without one, nobody can say when the work is done and payable.",
+      "ask": "How does the client accept the work, and is it accepted if not rejected within a set number of days?"
+    },
+    {
+      "id": "revision-limit",
+      "title": "No limit on revisions found",
+      "look_for": [
+        "\\b(\\d+|one|two|three|four|five)\\s*(\\(\\d+\\)\\s*)?(rounds?|revisions?|sets of (changes|revisions))\\b"
+      ],
+      "why": "Without a number, each new round of changes can be argued to be included.",
+      "ask": "How many rounds of revisions does the fee include?"
+    },
+    {
+      "id": "termination-pay",
+      "title": "No payment for work done on early termination found",
+      "look_for": [
+        "\\b(work|services) (performed|rendered|completed|provided|done)\\b[^.]{0,120}\\bterminat",
+        "\\bterminat\\w*\\b[^.]{0,160}\\b(work|services) (performed|rendered|completed|provided|done)\\b",
+        "\\b(kill|cancellation|termination) fee\\b"
+      ],
+      "why": "If the client ends the contract early, nothing here says you are paid for what you did.",
+      "ask": "Will you be paid for all work done to the termination date?"
+    },
+    {
+      "id": "late-payment",
+      "title": "No late fee or interest found",
+      "look_for": [
+        "\\blate (fee|charge|payment)",
+        "\\binterest\\b[^.]{0,60}\\b(overdue|late|unpaid|past due|per (month|annum|year))\\b"
+      ],
+      "why": "You can usually charge only what the contract set in advance and the law allows. Some places add statutory interest between businesses; see contract laws.",
+      "ask": "Can a modest late fee or interest on overdue invoices be added?"
+    }
+  ]
+}
