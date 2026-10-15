@@ -72,6 +72,12 @@ class StoreAndEmail(SalesTest):
         self.assertEqual(out["contact"]["email"], "j.smith@example.com")
         self.assertEqual(out["contact"]["status"], "guess")
 
+    def test_a_company_added_by_name_is_found_by_its_name(self):
+        self.run_cli("add", "Example Roofing", "--location", "Example City")
+        code, out = self.run_cli("note", "Example Roofing", "UNCLAIMED_LISTING", "true")
+        self.assertEqual((code, out["company"]), (0, "example roofing"))
+        self.assertEqual(len(self.run_cli("companies")[1]["companies"]), 1)
+
     def test_built_address_cannot_be_marked_verified(self):
         code, out = self.run_cli("contact", "add", "example.com", "John", "Smith", "--status", "verified")
         self.assertEqual(code, 2)

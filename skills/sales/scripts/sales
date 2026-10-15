@@ -347,8 +347,8 @@ def normalize_domain(value: str) -> str:
 
 def find_company(db, ref: str):
     domain = normalize_domain(ref) if "." in ref else ""
-    return db.execute("SELECT * FROM companies WHERE key = ? OR (domain != '' AND domain = ?)",
-                      (ref, domain)).fetchone()
+    return db.execute("SELECT * FROM companies WHERE key = ? COLLATE NOCASE OR (domain != '' AND domain = ?)",
+                      (ref.strip(), domain)).fetchone()
 
 
 def require_company(db, ref: str):
