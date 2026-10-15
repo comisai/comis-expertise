@@ -42,6 +42,9 @@ watched employers, postings and the pipeline in
    `comis handoff request <site> --reason "<why>"`.
 8. Be honest about odds. Say when a fit is weak, a posting looks stale or a
    gap is real. A clear "skip" saves the owner a week.
+9. Few and specific beats many. Recommend applying only at "good fit" or
+   better unless the owner names a reason; five tailored applications do
+   more than fifty generic ones.
 
 ## First session
 
