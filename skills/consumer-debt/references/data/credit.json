@@ -1,0 +1,259 @@
+{
+  "about": "Credit-report dispute rules under the Fair Credit Reporting Act (15 U.S.C. 1681 and following) and Regulation V (12 CFR part 1022) that the debt command uses. Statute text read in the United States Code, 2023 edition, at govinfo.gov; Regulation V read in the eCFR text in force on 2026-10-13. Summaries are this skill's own words. US government works, public domain.",
+  "checked": "2026-10-15",
+  "covers": {
+    "from": "2021-01-01",
+    "until": "2027-12-31"
+  },
+  "rules": [
+    {
+      "id": "fcra-reinvestigation",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "When a consumer disputes an item with a credit bureau, the bureau must reinvestigate free of charge and correct or delete the item before the end of the 30-day period that begins on the day the bureau receives the dispute. The day of receipt is day one, so the last day is 29 days after receipt.",
+      "quote": "before the end of the 30-day period beginning on the date on which the agency receives the notice of the dispute",
+      "days": 30,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(1)(A)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-extension",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "The 30 days may be extended by up to 15 days if the bureau receives relevant information from the consumer during the 30 days. The extension does not apply if, within the 30 days, the item is found inaccurate or incomplete or cannot be verified.",
+      "extra_days": 15,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(1)(B)-(C)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-free-report-dispute",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A dispute made after receiving the free annual report under 15 U.S.C. 1681j(a) must be completed not later than 45 days after the bureau receives it.",
+      "days": 45,
+      "source": {
+        "cite": "15 U.S.C. 1681j(a)(3)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681j.htm"
+      }
+    },
+    {
+      "id": "fcra-furnisher-notice",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "Within the 5-business-day period that begins when it receives the dispute, the bureau must notify the company that furnished the item and pass on all relevant information.",
+      "business_days": 5,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(2)(A)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-results",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "The bureau must send the written results not later than 5 business days after it completes the reinvestigation, with a revised report if the file changed, and notices of the right to a description of its procedure, to add a statement, and to have corrections sent to recent users of the report.",
+      "business_days": 5,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(6)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-frivolous",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A bureau may stop a reinvestigation it reasonably finds frivolous or irrelevant, for example for lack of information, but must say so within 5 business days, with its reasons and what information it needs.",
+      "business_days": 5,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(3)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-reinsertion",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A deleted item may come back only if the furnisher certifies it is complete and accurate, and the bureau must tell the consumer in writing within 5 business days of putting it back.",
+      "business_days": 5,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(5)(B)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-procedure-description",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "On request, the bureau must describe how it reinvestigated, including the furnisher's name, address and phone number if reasonably available, within 15 days.",
+      "days": 15,
+      "source": {
+        "cite": "15 U.S.C. 1681i(a)(7)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-statement",
+      "topic": "bureau",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "If the reinvestigation does not resolve the dispute, the consumer may file a brief statement. The bureau may limit it to 100 words if it helps the consumer write a clear summary. Later reports must note the dispute.",
+      "max_words": 100,
+      "source": {
+        "cite": "15 U.S.C. 1681i(b)-(c)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681i.htm"
+      }
+    },
+    {
+      "id": "fcra-direct-dispute",
+      "topic": "furnisher",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A consumer may dispute an item directly with the company that furnished it. The notice must go to the furnisher's address for disputes (on the report, or one it gave in writing, or else any business address), identify the account, say what is wrong and why, and include the supporting documents the furnisher reasonably needs. The furnisher must investigate and report results before the end of the same period a bureau would have. Disputes about identifying information, employers, inquiries, public records and fraud or active-duty alerts are excluded, and so are disputes prepared by a credit repair organization.",
+      "days": 30,
+      "source": {
+        "cite": "15 U.S.C. 1681s-2(a)(8); 12 CFR 1022.43",
+        "url": "https://www.ecfr.gov/current/title-12/part-1022/section-1022.43"
+      }
+    },
+    {
+      "id": "fcra-direct-frivolous",
+      "topic": "furnisher",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A furnisher that finds a direct dispute frivolous or irrelevant must say so within 5 business days of deciding, with its reasons and what it needs. A dispute with new supporting information is not a repeat.",
+      "business_days": 5,
+      "source": {
+        "cite": "12 CFR 1022.43(f)",
+        "url": "https://www.ecfr.gov/current/title-12/part-1022/section-1022.43"
+      }
+    },
+    {
+      "id": "fcra-reporting-period",
+      "topic": "reporting",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "Accounts placed for collection or charged off, and most other negative items, may not be reported once they are more than seven years old. For a delinquent account, the seven years start when the 180-day period that begins on the date the delinquency started runs out. Bankruptcies may stay ten years. The limits do not apply to reports for credit or life insurance of $150,000 or more, or a job paying $75,000 or more.",
+      "days_before_start": 180,
+      "years": 7,
+      "source": {
+        "cite": "15 U.S.C. 1681c(a), (b), (c)(1)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c.htm"
+      }
+    },
+    {
+      "id": "fcra-veteran-medical-debt",
+      "topic": "medical",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "The three nationwide bureaus must not report a veteran's medical debt for care less than one year old, or a veteran's medical debt that has been fully paid or settled, when they know it is a veteran's medical debt.",
+      "source": {
+        "cite": "15 U.S.C. 1681c(a)(7)-(8)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c.htm"
+      }
+    },
+    {
+      "id": "fcra-free-reports",
+      "topic": "reports",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "By law each nationwide bureau gives a free report once every 12 months through the central source, AnnualCreditReport.com (1-877-322-8228). The FTC says the three bureaus also let people check their reports there for free once a week.",
+      "source": {
+        "cite": "15 U.S.C. 1681j(a)(1); FTC, Free Credit Reports (June 2026)",
+        "url": "https://consumer.ftc.gov/articles/free-credit-reports"
+      }
+    },
+    {
+      "id": "fcra-suit-limit",
+      "topic": "escalation",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A lawsuit to enforce the FCRA must be brought by the earlier of 2 years after the consumer discovers the violation or 5 years after it happens. A consumer attorney decides how this applies.",
+      "source": {
+        "cite": "15 U.S.C. 1681p",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681p.htm"
+      }
+    },
+    {
+      "id": "croa-advance-fee",
+      "topic": "repair",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A credit repair organization may not charge or take any money for a service before the service is fully performed.",
+      "source": {
+        "cite": "15 U.S.C. 1679b(b)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapII-A-sec1679b.htm"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "bureau-medical-policy",
+      "summary": "Not law: the three nationwide bureaus' own policy. As the CFPB described it in January 2025, they no longer report medical collections that are under $500, less than a year old, or paid. A bureau can change its own policy.",
+      "source": {
+        "cite": "90 FR 3276 (14 January 2025), preamble",
+        "url": "https://www.federalregister.gov/documents/2025/01/14/2024-30824/prohibition-on-creditors-and-consumer-reporting-agencies-concerning-medical-information-regulation-v"
+      }
+    },
+    {
+      "id": "fcra-preemption-interpretive-rule",
+      "summary": "On 28 October 2025 the CFPB issued an interpretive rule saying the FCRA generally preempts state laws that touch broad areas of credit reporting. It replaces a 2022 rule that said the opposite. State laws limiting medical-debt reporting may therefore be contested; whether one applies is a question for a lawyer.",
+      "source": {
+        "cite": "90 FR 48710 (28 October 2025)",
+        "url": "https://www.federalregister.gov/documents/2025/10/28/2025-19671/fair-credit-reporting-act-preemption-of-state-laws"
+      }
+    },
+    {
+      "id": "bureau-dispute-pages",
+      "summary": "Where the CFPB points consumers to dispute with each bureau. For a letter, use the address printed on the owner's report or the bureau's mail-dispute page; the skill ships no mailing addresses because they change.",
+      "contacts": [
+        {
+          "bureau": "Equifax",
+          "online": "https://www.equifax.com/personal/credit-report-services/credit-dispute/",
+          "phone": "(866) 349-5191 or the number on the report"
+        },
+        {
+          "bureau": "Experian",
+          "online": "https://www.experian.com/disputes/main.html",
+          "phone": "(888) 397-3742 or the number on the report"
+        },
+        {
+          "bureau": "TransUnion",
+          "online": "https://dispute.transunion.com",
+          "mail": "https://www.transunion.com/credit-disputes/dispute-your-credit/mail-or-phone",
+          "phone": "(800) 916-8800"
+        }
+      ],
+      "source": {
+        "cite": "CFPB, How do I dispute an error on my credit report? (read 2026-10-15)",
+        "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/"
+      }
+    }
+  ],
+  "not_in_force": [
+    {
+      "id": "cfpb-medical-debt-rule",
+      "summary": "The CFPB's January 2025 rule banning medical debt from most credit reports never took effect: the US District Court for the Eastern District of Texas set it aside and vacated it on 11 July 2025 (Cornerstone Credit Union League v. CFPB, No. 4:25-cv-16, ECF 52). The rule text may still appear in the eCFR at 12 CFR 1022.38; do not cite it. Whether any appeal is pending was not checked.",
+      "source": {
+        "cite": "E.D. Tex. No. 4:25-cv-16, Memorandum Opinion and Order (11 July 2025); 90 FR 3276",
+        "url": "https://www.courtlistener.com/docket/69525059/cornerstone-credit-union-league-v-consumer-financial-protection-bureau/"
+      }
+    }
+  ],
+  "not_covered": [
+    "State credit-reporting laws, including state medical-debt reporting limits.",
+    "Specialty consumer reporting agencies (tenant, check, employment screening), beyond the general dispute right.",
+    "Identity theft blocks and extended fraud alerts in detail; send the owner to IdentityTheft.gov."
+  ]
+}

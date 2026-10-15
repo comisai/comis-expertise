@@ -1,0 +1,115 @@
+{
+  "about": "Debt-relief rules from the FTC Telemarketing Sales Rule (16 CFR part 310) and the FTC's consumer guidance that the debt command uses to flag offers. The rule text was read in the eCFR in force on 2026-10-13; 16 CFR 310.4 was last amended on 2024-05-16. The advance-fee ban in 310.4(a)(5) took effect on 27 October 2010 (75 FR 48458). Summaries are this skill's own words. US government works, public domain.",
+  "checked": "2026-10-15",
+  "covers": {
+    "from": "2024-05-16",
+    "until": "2027-12-31"
+  },
+  "rules": [
+    {
+      "id": "tsr-debt-relief-definition",
+      "topic": "relief",
+      "in_force_from": "2010-09-27",
+      "in_force_until": null,
+      "summary": "A debt relief service is any program said to renegotiate, settle or change the terms of a person's debts with unsecured creditors or debt collectors, including lowering the balance, interest rate or fees.",
+      "source": {
+        "cite": "16 CFR 310.2(o)",
+        "url": "https://www.ecfr.gov/current/title-16/part-310/section-310.2"
+      }
+    },
+    {
+      "id": "tsr-advance-fee-ban",
+      "topic": "relief",
+      "in_force_from": "2010-10-27",
+      "in_force_until": null,
+      "summary": "A seller or telemarketer of debt relief may not ask for or take any fee until (A) it has settled, reduced or changed the terms of at least one debt under an agreement the customer signed, and (B) the customer has made at least one payment under that agreement. Fees for one settled debt must be a proportional share of the total fee or a fixed percentage of the amount saved.",
+      "quote": "Requesting or receiving payment of any fee or consideration for any debt relief service until and unless",
+      "source": {
+        "cite": "16 CFR 310.4(a)(5)(i)",
+        "url": "https://www.ecfr.gov/current/title-16/part-310/section-310.4#p-310.4(a)(5)"
+      }
+    },
+    {
+      "id": "tsr-dedicated-account",
+      "topic": "relief",
+      "in_force_from": "2010-10-27",
+      "in_force_until": null,
+      "summary": "A company may ask the customer to save money in a dedicated account only if the account is at an insured financial institution, the customer owns the funds and any interest, the account administrator is independent of the company and pays or takes no referral fees, and the customer can quit at any time without penalty and get the money back within seven business days.",
+      "source": {
+        "cite": "16 CFR 310.4(a)(5)(ii)",
+        "url": "https://www.ecfr.gov/current/title-16/part-310/section-310.4#p-310.4(a)(5)(ii)"
+      }
+    },
+    {
+      "id": "tsr-required-disclosures",
+      "topic": "relief",
+      "in_force_from": "2010-09-27",
+      "in_force_until": null,
+      "summary": "Before the customer agrees, a debt relief seller must disclose how long the results take, how much money must be saved before it makes a settlement offer, that stopping payments to creditors will likely hurt credit and may lead to collection or lawsuits and more fees, and the customer's rights over any dedicated account.",
+      "source": {
+        "cite": "16 CFR 310.3(a)(1)(viii)",
+        "url": "https://www.ecfr.gov/current/title-16/part-310/section-310.3"
+      }
+    },
+    {
+      "id": "tsr-scope",
+      "topic": "relief",
+      "in_force_from": "2010-09-27",
+      "in_force_until": null,
+      "summary": "The rule covers selling debt relief by telephone, including calls the customer makes in response to an advertisement or direct mail for debt relief, which are not exempt. A service sold entirely online or in person may fall outside the rule; the FTC's warning signs still apply.",
+      "source": {
+        "cite": "16 CFR 310.2; 310.6(b)(5)-(6)",
+        "url": "https://www.ecfr.gov/current/title-16/part-310/section-310.6"
+      }
+    }
+  ],
+  "scam_signs": {
+    "about": "The FTC's signs of a debt relief scam, quoted from its consumer page (last updated December 2025).",
+    "source": {
+      "cite": "FTC, How To Get Out of Debt (December 2025)",
+      "url": "https://consumer.ftc.gov/articles/how-get-out-debt"
+    },
+    "signs": [
+      "Only scammers will try to collect fees from you before they settle any of your debts",
+      "Only scammers will guarantee to settle all your debts or get you fast loan forgiveness.",
+      "Only scammers will try to enroll you in their program without first reviewing your financial situation.",
+      "Only scammers will guarantee you results from a “government” debt relief program",
+      "Only scammers will tell you to stop communicating with your creditors",
+      "Only scammers will say they can stop all debt collection lawsuits."
+    ]
+  },
+  "general_scam_signs": {
+    "about": "The FTC's four signs of any scam, quoted from its consumer page (dated July 2023).",
+    "source": {
+      "cite": "FTC, How To Avoid a Scam (July 2023)",
+      "url": "https://consumer.ftc.gov/articles/how-avoid-scam"
+    },
+    "signs": [
+      "Scammers PRETEND to be from an organization you know.",
+      "Scammers say there's a PROBLEM or a PRIZE.",
+      "Scammers PRESSURE you to act immediately.",
+      "Scammers tell you to PAY in a specific way."
+    ],
+    "payment_methods": [
+      "cryptocurrency",
+      "wire transfer services such as MoneyGram or Western Union",
+      "payment apps",
+      "gift cards",
+      "checks that later turn out to be fake"
+    ]
+  },
+  "help": [
+    {
+      "name": "Nonprofit credit counseling (National Foundation for Credit Counseling member agencies)",
+      "url": "https://www.nfcc.org/"
+    },
+    {
+      "name": "Credit counseling agencies approved by the US Trustee Program (required before most bankruptcies)",
+      "url": "https://www.justice.gov/ust/list-credit-counseling-agencies-approved-pursuant-11-usc-111"
+    },
+    {
+      "name": "Report a scam to the FTC",
+      "url": "https://reportfraud.ftc.gov/"
+    }
+  ]
+}
