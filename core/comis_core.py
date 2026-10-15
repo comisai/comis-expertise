@@ -216,7 +216,8 @@ class Rules:
                        "in_force_until": date or null,
                        "source": {"cite": str, "url": str}, ...}]}
     Every rule names its source. A date outside "covers" is refused, and a
-    rule counts only while it is in force.
+    rule counts only while it is in force. A rule with "pending": true has no
+    confirmed start and is never in force.
     """
 
     def __init__(self, data: dict, name: str = "rules"):
@@ -256,6 +257,8 @@ class Rules:
         self.require(day)
         found = []
         for rule in self.rules:
+            if rule.get("pending"):
+                continue
             start, end = rule.get("in_force_from"), rule.get("in_force_until")
             if start and day < parse_date(start, f"{rule['id']} in_force_from"):
                 continue
@@ -264,6 +267,11 @@ class Rules:
             if all(_matches(rule.get(k), v) for k, v in match.items()):
                 found.append(rule)
         return found
+
+    def pending(self) -> list[dict]:
+        """Rules marked pending: adopted or proposed but with no confirmed
+        start, so never in force. Show them as coming, never apply them."""
+        return [rule for rule in self.rules if rule.get("pending")]
 
     def get(self, rule_id: str, day: date) -> dict:
         """One rule by id, refused when not in force on day."""
@@ -337,24 +345,34 @@ def us_federal_holidays(year: int, observed: bool = True) -> dict[date, str]:
     return {d: n for d, n in days.items() if d.year == year}
 
 
-def is_business_day(day: date) -> bool:
-    return day.weekday() < 5 and day not in us_federal_holidays(day.year)
+def dc_emancipation_day(year: int) -> date:
+    """DC Emancipation Day as observed (16 April; Friday the 15th when the
+    16th is a Saturday, Monday the 17th when it is a Sunday). IRS deadlines
+    roll past it under 26 U.S.C. 7503, which counts District of Columbia
+    legal holidays."""
+    day = date(year, 4, 16)
+    return _observed(day)
 
 
-def next_business_day(day: date) -> date:
-    while not is_business_day(day):
+def is_business_day(day: date, extra=()) -> bool:
+    """A weekday that is not a federal holiday or one of the extra dates."""
+    return day.weekday() < 5 and day not in us_federal_holidays(day.year) and day not in extra
+
+
+def next_business_day(day: date, extra=()) -> date:
+    while not is_business_day(day, extra):
         day += timedelta(days=1)
     return day
 
 
-def add_business_days(start: date, days: int) -> date:
+def add_business_days(start: date, days: int, extra=()) -> date:
     """The date `days` business days after start (start itself not counted)."""
     if days < 0:
         raise Usage("Business days must not be negative.")
     day = start
     while days:
         day += timedelta(days=1)
-        if is_business_day(day):
+        if is_business_day(day, extra):
             days -= 1
     return day
 
@@ -367,21 +385,22 @@ def add_months(start: date, months: int) -> date:
     return date(year, month, min(start.day, (following - timedelta(days=1)).day))
 
 
-def deadline(start: date, amount: int, unit: str = "days", roll: bool = False) -> dict:
+def deadline(start: date, amount: int, unit: str = "days", roll: bool = False, extra=()) -> dict:
     """A deadline `amount` days, business days or months after start.
 
     With roll, a deadline on a weekend or federal holiday moves to the next
     business day, as many statutes and agency rules provide; the rule being
-    applied decides whether to roll, so callers pass it explicitly."""
+    applied decides whether to roll, so callers pass it explicitly. Extra
+    dates (a state or DC holiday the rule counts) are skipped too."""
     if unit == "days":
         due = start + timedelta(days=amount)
     elif unit == "business_days":
-        due = add_business_days(start, amount)
+        due = add_business_days(start, amount, extra)
     elif unit == "months":
         due = add_months(start, amount)
     else:
         raise Usage(f"Unknown unit {unit!r}; use days, business_days or months.")
-    rolled = next_business_day(due) if roll else due
+    rolled = next_business_day(due, extra) if roll else due
     return {"start": start.isoformat(), "amount": amount, "unit": unit, "due": rolled.isoformat(),
             "weekday": rolled.strftime("%A"), "rolled_from": due.isoformat() if rolled != due else ""}
 
@@ -405,7 +424,9 @@ def read_document(path: str) -> str:
             except ImportError:
                 raise Failure("unsupported", "Reading PDF needs pypdf; give the text or a .docx instead.") from None
             return "\n".join(page.extract_text() or "" for page in PdfReader(str(file)).pages)
-        return file.read_text(encoding="utf-8")
+        # A message saved in another encoding still reads, with the odd
+        # character replaced, rather than failing as a usage error.
+        return file.read_text(encoding="utf-8", errors="replace")
     except (OSError, KeyError, zipfile.BadZipFile) as error:
         raise Failure("unreadable", f"Could not read {path}: {getattr(error, 'strerror', None) or error}.") from None
 
@@ -415,7 +436,9 @@ def read_document(path: str) -> str:
 _STOP = set("""a about after all also an and any are as at be been but by can could did do does for from had has
 have he her his how i if in into is it its may me more most my no not of on or our out over she should so some
 such than that the their them then there these they this those to too under up us very was we were what when
-where which while who why will with would you your dear hi hello regards best sincerely thanks thank""".split())
+where which while who why will with would you your dear hi hello regards best sincerely thanks thank
+january february march april may june july august september october november december jan feb mar apr jun
+jul aug sep sept oct nov dec monday tuesday wednesday thursday friday saturday sunday""".split())
 _NUMBERS = re.compile(r"[$€£₪]?\d[\d,.]*\s?(?:%|k|m|bn|x|\+)?(?![\w])", re.I)
 _CONNECTORS = {"of", "and", "&", "for", "de", "la"}
 
@@ -444,23 +467,43 @@ def unbacked(draft: str, sources: str) -> tuple[list[str], list[str]]:
     """Numbers and names in a draft that its sources never mention. Each
     is a claim to check before the owner sends anything."""
     source = re.sub(r"\s+", " ", sources.lower())
-    squash = lambda s: re.sub(r"[\s,]", "", s.lower())
-    flat = squash(sources)
-    numbers = sorted({n.strip() for n in _NUMBERS.findall(draft)
-                      if squash(n.strip().rstrip("+")) not in flat and not re.fullmatch(r"[12]", n.strip())})
+    known = {_number_key(n) for n in _NUMBERS.findall(sources)}
+    numbers = sorted({_number_text(n) for n in _NUMBERS.findall(draft)
+                      if _number_key(n) not in known and not re.fullmatch(r"[12]", _number_text(n))})
     names = sorted(n for n in proper_names(draft)
-                   if len(n) > 2 and n.lower() not in _STOP and n.lower() not in source)
+                   if len(n) > 2 and n.lower() not in _STOP
+                   and not all(w.lower() in _STOP for w in n.split()) and n.lower() not in source)
     return numbers, names
+
+
+def _number_text(token: str) -> str:
+    """A number as written, without a sentence's closing punctuation."""
+    return token.strip().rstrip(".,;:")
+
+
+def _number_key(token: str) -> str:
+    """A number as a whole token for comparison: no currency sign, spaces,
+    thousands separators or trailing punctuation, so $400,000. matches
+    400,000 but 40 does not match 40102."""
+    text = _number_text(token).lower().lstrip("$€£₪").replace(",", "").replace(" ", "").rstrip("+")
+    return text
 
 
 # The same separator both times, so a ZIP+4 code (30348-5139) is not a match.
 _SSN = re.compile(r"\b(?!000|666|9\d\d)\d{3}([- ]?)(?!00)\d{2}\1(?!0000)\d{4}\b")
 _CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
-_PLACEHOLDER = re.compile(r"\{\{\s*[\w ]+\s*\}\}|\[(?:your|company|name|client|date|amount|address|title)[^\]]*\]|\bXX+\b|TODO|TBD",
-                          re.I)
+_PLACEHOLDER = re.compile(r"\{\{\s*[\w ]+\s*\}\}|\[(?:your|the|insert|enter|recipient|company|name|client|date|amount"
+                          r"|address|title)\b[^\]]*\]", re.I)
+_MARKER = re.compile(r"\b(?:XX+|TODO|TBD)\b")
 CLICHES = ("i am passionate", "i'm passionate", "hope this finds you", "just following up", "just checking in",
-           "touch base", "circle back", "synerg", "game-changer", "game changer", "best-in-class", "world-class",
+           "touch base", "circle back", "synergy", "synergies", "game-changer", "game changer", "best-in-class",
+           "world-class",
            "act now", "limited time", "click here", "as an ai", "as a language model")
+
+
+def _phrase(phrase: str, lowered: str) -> bool:
+    """A phrase found as whole words, so "court" does not match "courtesy"."""
+    return re.search(rf"(?<!\w){re.escape(phrase.lower())}(?!\w)", lowered) is not None
 
 
 def _luhn(digits: str) -> bool:
@@ -480,7 +523,7 @@ def lint(text: str, max_words: int | None = None, max_chars: int | None = None,
     errors, warnings = [], []
     lowered = text.lower()
     words = len(text.split())
-    if _PLACEHOLDER.search(text):
+    if _PLACEHOLDER.search(text) or _MARKER.search(text):
         errors.append("unfilled placeholders")
     if _SSN.search(text):
         errors.append("what looks like a Social Security number; leave it out of drafts")
@@ -489,7 +532,7 @@ def lint(text: str, max_words: int | None = None, max_chars: int | None = None,
         if 13 <= len(digits) <= 19 and _luhn(digits):
             errors.append("what looks like a payment card number; leave it out of drafts")
             break
-    hits = [p for p in banned if p.lower() in lowered]
+    hits = [p for p in banned if _phrase(p, lowered)]
     if hits:
         errors.append(f"phrases that must not appear: {hits[:4]}")
     if max_words and words > max_words:
@@ -500,7 +543,7 @@ def lint(text: str, max_words: int | None = None, max_chars: int | None = None,
         warnings.append("em dash; use a comma or a period")
     if "!" in text:
         warnings.append("exclamation mark")
-    stock = [p for p in warn if p in lowered]
+    stock = [p for p in warn if _phrase(p, lowered)]
     if stock:
         warnings.append(f"stock phrases: {stock[:4]}")
     return errors, warnings

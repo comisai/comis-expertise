@@ -124,6 +124,55 @@ class Checks(unittest.TestCase):
         self.assertEqual(core.lint("Order 1234 5678 9012 3456 shipped.")[0], [])
 
 
+class CheckFixes(unittest.TestCase):
+    def test_numbers_match_whole_tokens_without_currency_or_trailing_periods(self):
+        numbers, _ = core.unbacked("The loan is $400,000. We paid $2,284.00. Section 40 applies.",
+                                   "loan amount 400,000; paid 2,284.00; see 40102.")
+        self.assertEqual(numbers, ["40"])
+
+    def test_month_and_weekday_names_are_not_names_to_check(self):
+        _, names = core.unbacked("We met on Monday, 12 March. The Acme team agreed in April.", "Acme 12")
+        self.assertEqual(names, [])
+
+    def test_placeholders_need_their_own_word_and_case(self):
+        self.assertEqual(core.lint("Todos los documentos llegaron.")[0], [])
+        self.assertTrue(core.lint("Send it TODO.")[0])
+        self.assertTrue(core.lint("Dear [the client's name],")[0])
+
+    def test_phrases_match_whole_words(self):
+        self.assertEqual(core.lint("Thanks for the courtesy.", banned=("court",))[0], [])
+        self.assertTrue(core.lint("We will see you in court.", banned=("court",))[0])
+
+    def test_text_that_is_not_utf8_is_read_with_replacements(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("wb", suffix=".txt", delete=False) as handle:
+            handle.write("caf\u00e9 r\u00e9sum\u00e9".encode("latin-1"))
+        try:
+            self.assertIn("caf", core.read_document(handle.name))
+        finally:
+            Path(handle.name).unlink()
+
+
+class PendingAndExtraHolidays(unittest.TestCase):
+    def test_a_pending_rule_is_never_in_force(self):
+        rules = core.Rules({"covers": {"from": "2026-01-01", "until": "2027-12-31"}, "rules": [
+            {"id": "reform", "pending": True, "source": {"cite": "Proposal"}},
+            {"id": "current", "source": {"cite": "Rule"}}]})
+        self.assertEqual([r["id"] for r in rules.in_force(date(2026, 6, 1))], ["current"])
+        self.assertEqual([r["id"] for r in rules.pending()], ["reform"])
+
+    def test_irs_deadlines_also_skip_dc_emancipation_day(self):
+        # 16 April 2022 fell on a Saturday and DC observed it on Friday the
+        # 15th, so returns were due Monday 18 April 2022; in 2023 the holiday
+        # was observed Monday 17 April and returns were due the 18th.
+        self.assertEqual(core.dc_emancipation_day(2022), date(2022, 4, 15))
+        self.assertEqual(core.dc_emancipation_day(2023), date(2023, 4, 17))
+        extra = {core.dc_emancipation_day(2022)}
+        self.assertEqual(core.next_business_day(date(2022, 4, 15), extra), date(2022, 4, 18))
+        self.assertEqual(core.deadline(date(2022, 1, 15), 90, roll=True, extra=extra)["due"], "2022-04-18")
+        self.assertEqual(core.add_business_days(date(2022, 4, 14), 1, extra), date(2022, 4, 18))
+
+
 class Runner(unittest.TestCase):
     def build(self):
         top, common, sub = core.parser("demo", "A demo command.")
