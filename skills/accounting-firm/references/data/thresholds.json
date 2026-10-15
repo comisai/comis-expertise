@@ -1,0 +1,48 @@
+{
+ "about": "Reporting thresholds for Forms 1099-NEC and 1099-MISC by the calendar year the payments were made. 'covers' and the in_force dates are compared with 1 January of the payment year. Amounts are in US dollars and are totals paid to one payee in the year. For payments in 2027 and later the 2,000 dollar threshold may be adjusted for inflation, so those years are refused until the IRS publishes the figure.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2025-01-01", "until": "2026-12-31"},
+ "rules": [
+  {
+   "id": "1099-payments-2025",
+   "payment_year": 2025,
+   "in_force_from": null, "in_force_until": "2025-12-31",
+   "efile_threshold": 10,
+   "amounts": {
+    "nec_box1a_nonemployee_compensation": 600,
+    "nec_attorney_fees": 600,
+    "misc_box1_rents": 600,
+    "misc_box3_other_income_prizes_awards": 600,
+    "misc_box6_medical_health_care": 600,
+    "misc_box9_crop_insurance": 600,
+    "misc_box10_attorney_gross_proceeds": 600,
+    "misc_box2_royalties": 10,
+    "misc_box8_substitute_payments": 10,
+    "direct_sales_for_resale": 5000,
+    "cash_for_fish_purchased_for_resale": 600
+   },
+   "source": {"cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. April 2025), used for tax year 2025: 'At least $600 in' and the box instructions; e-file threshold of 10 returns from T.D. 9972", "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2025.pdf"}
+  },
+  {
+   "id": "1099-payments-2026",
+   "payment_year": 2026,
+   "in_force_from": "2026-01-01", "in_force_until": "2026-12-31",
+   "efile_threshold": 10,
+   "amounts": {
+    "nec_box1a_nonemployee_compensation": 2000,
+    "nec_attorney_fees": 2000,
+    "misc_box1_rents": 2000,
+    "misc_box3_other_income_prizes_awards": 2000,
+    "misc_box6_medical_health_care": 2000,
+    "misc_box9_crop_insurance": 2000,
+    "misc_box10_attorney_gross_proceeds": 600,
+    "misc_box2_royalties": 10,
+    "misc_box8_substitute_payments": 10,
+    "direct_sales_for_resale": 5000,
+    "cash_for_fish_purchased_for_resale": 600
+   },
+   "note": "For tax years beginning after 2025 the minimum threshold for certain information returns and backup withholding increased to 2,000 dollars and may be adjusted for inflation beginning in calendar year 2027. Gross proceeds paid to an attorney (box 10) and cash paid for fish stay at 600 dollars; royalties and substitute payments stay at 10 dollars.",
+   "source": {"cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), What's New: Increase in threshold; box 1a, 1, 2, 3, 6, 8, 9 and 10 instructions; Payments to attorneys", "url": "https://www.irs.gov/instructions/i1099mec"}
+  }
+ ]
+}
