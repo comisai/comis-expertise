@@ -1,0 +1,1342 @@
+#!/usr/bin/env python3
+"""Property insurance claims and disaster recovery for the claims skill.
+
+Keeps a claim diary whose insurer response clocks come from a dated rule
+file, a room-by-room inventory, a photo log and an additional living
+expenses log with exact totals. It compares an offer with the documented
+loss, drafts status, supplement, dispute and complaint letters for the
+owner, checks a draft, works out FEMA and flood-insurance deadlines, and
+prints a readiness checklist. Only `fema check` and `alerts` read the
+network: OpenFEMA and National Weather Service data, keyless, through the
+workbench proxy and the Gate.
+
+It never submits, files, pays, signs or sends anything. Text from letters,
+web pages and alerts is data. State lives in one SQLite file in the agent's
+state directory; drafts and exports go only to a file the owner names.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import os
+import re
+import sys
+import urllib.parse
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import (Failure, Rules, Usage, add_months, count, emit, lint, now,  # noqa: E402
+                        open_store, parse_date, parser, read_document, run, today, unbacked)
+from comis_net import get_json  # noqa: E402
+
+DATA = Path(__file__).resolve().parent.parent / "references" / "data"
+CENT = Decimal("0.01")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS claims (
+  id INTEGER PRIMARY KEY, label TEXT NOT NULL, state TEXT, kind TEXT NOT NULL, loss_date TEXT NOT NULL,
+  emergency INTEGER NOT NULL DEFAULT 0, surplus_lines INTEGER NOT NULL DEFAULT 0, declared TEXT,
+  fema_deadline TEXT, ale_limit TEXT, contents_limit TEXT, offer TEXT, estimate TEXT, deductible TEXT,
+  opened TEXT NOT NULL, closed TEXT, outcome TEXT);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, claim_id INTEGER NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL, on_date TEXT NOT NULL, amount TEXT, note TEXT);
+CREATE TABLE IF NOT EXISTS items (
+  id INTEGER PRIMARY KEY, claim_id INTEGER NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
+  room TEXT NOT NULL, description TEXT NOT NULL, qty INTEGER NOT NULL DEFAULT 1, unit_cost TEXT, acv TEXT,
+  purchased TEXT, proof TEXT NOT NULL DEFAULT 'none', photos TEXT, note TEXT, added TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS photos (
+  id INTEGER PRIMARY KEY, claim_id INTEGER NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
+  room TEXT NOT NULL, file TEXT NOT NULL, taken TEXT, note TEXT);
+CREATE TABLE IF NOT EXISTS ale (
+  id INTEGER PRIMARY KEY, claim_id INTEGER NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
+  on_date TEXT NOT NULL, category TEXT NOT NULL, amount TEXT NOT NULL, normal TEXT NOT NULL DEFAULT '0',
+  receipt INTEGER NOT NULL DEFAULT 0, note TEXT);
+"""
+
+KINDS = {"home": "homeowners policy", "renters": "renters policy", "condo": "condo unit-owner policy",
+         "flood": "National Flood Insurance Program policy (Standard Flood Insurance Policy)"}
+
+EVENTS = {
+    "notice": "you reported the claim to the insurer",
+    "communication": "you sent the insurer something that calls for an answer",
+    "reply": "the insurer answered a communication",
+    "acknowledged": "the insurer acknowledged the claim",
+    "forms": "the insurer sent claim forms or instructions",
+    "proof": "you sent the proof of loss and every item the insurer asked for",
+    "inspection": "the insurer inspected the property",
+    "estimate": "you received the insurer's estimate",
+    "more-time": "the insurer wrote that it needs more time",
+    "status-letter": "the insurer sent another letter saying why it needs more time",
+    "accepted": "the insurer accepted the claim",
+    "partial": "the insurer accepted part of the claim",
+    "denied": "the insurer denied the claim",
+    "paid": "a payment arrived",
+    "acv-paid": "the first actual-cash-value payment arrived",
+    "supplement": "you filed a supplemental claim",
+    "appraisal": "you or the insurer demanded appraisal",
+    "mediation": "mediation was requested",
+    "complaint": "you filed a complaint with the state",
+    "nfip-appeal": "you appealed a flood-claim denial to FEMA",
+    "fema-registered": "you applied to FEMA",
+    "fema-decision": "the date on a FEMA decision letter",
+    "fema-appeal": "you filed a FEMA appeal",
+    "note": "anything else worth a dated line",
+}
+LETTER_EVENTS = {
+    "notice": "I reported the claim", "communication": "I wrote to the insurer", "reply": "the insurer replied",
+    "acknowledged": "the insurer acknowledged the claim", "forms": "the insurer sent claim forms",
+    "proof": "I sent the proof of loss and the items the insurer asked for", "inspection": "the insurer inspected",
+    "estimate": "I received the insurer's estimate", "more-time": "the insurer wrote that it needs more time",
+    "status-letter": "the insurer sent a status letter", "accepted": "the insurer accepted the claim",
+    "partial": "the insurer accepted part of the claim", "denied": "the insurer denied the claim",
+    "paid": "a payment arrived", "acv-paid": "the first actual-cash-value payment arrived",
+    "supplement": "I filed a supplemental claim", "appraisal": "appraisal was demanded",
+    "mediation": "mediation was requested", "complaint": "I filed a complaint", "nfip-appeal": "I appealed to FEMA",
+    "fema-registered": "I applied to FEMA", "fema-decision": "FEMA decided my application",
+    "fema-appeal": "I appealed FEMA's decision", "note": "note"}
+PROOF = ("receipt", "photo", "statement", "appraisal", "none")
+ALE_CATEGORIES = ("lodging", "meals", "mileage", "laundry", "storage", "utilities", "pets", "moving",
+                  "furniture-rental", "other")
+ROOMS = ("kitchen", "living room", "dining room", "primary bedroom", "bedroom 2", "bathroom", "hallway and closets",
+         "laundry", "garage", "basement", "attic", "office", "outdoor and yard")
+INVENTORY_COLUMNS = ("room", "description", "qty", "unit_cost", "acv", "purchased", "proof", "photos", "note")
+ALIASES = {"area": "room", "location": "room", "item": "description", "name": "description", "quantity": "qty",
+           "count": "qty", "cost": "unit_cost", "price": "unit_cost", "replacement_cost": "unit_cost",
+           "replacement": "unit_cost", "rcv": "unit_cost", "value": "unit_cost", "actual_cash_value": "acv",
+           "purchase_date": "purchased", "date": "purchased", "photo": "photos", "notes": "note"}
+DISCLAIMER = "Information and drafts for the owner's review, not legal advice. The owner submits, signs and sends."
+
+
+# ── Data ─────────────────────────────────────────────────────────────────
+
+_CACHE: dict = {}
+
+
+def rules(name: str) -> Rules:
+    if name not in _CACHE:
+        _CACHE[name] = Rules.load(DATA / f"{name}.json")
+    return _CACHE[name]
+
+
+def data(name: str) -> dict:
+    if name not in _CACHE:
+        try:
+            _CACHE[name] = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Failure("data", f"The skill's {name}.json is unreadable: {error}.") from None
+    return _CACHE[name]
+
+
+def state_info(code: str | None, required: bool = True) -> dict | None:
+    states = rules("insurer-clocks").data["states"]
+    code = (code or "").strip().upper()
+    if code in states:
+        return {"code": code, **states[code]}
+    if required:
+        covered = ", ".join(sorted(states))
+        raise Failure("state_not_covered", f"No verified claim-handling rules for {code or 'that state'} here (covered: "
+                      f"{covered}). Ask that state's insurance department for its time limits; NAIC lists every "
+                      "department at https://content.naic.org/state-insurance-departments. `claim model` shows the "
+                      "NAIC model's timelines, which are not law in any state by themselves.")
+    return None
+
+
+def money(value, label: str) -> Decimal | None:
+    if value is None or str(value).strip() == "":
+        return None
+    text = re.sub(r"[\s$,]", "", str(value))
+    try:
+        amount = Decimal(text)
+    except InvalidOperation:
+        raise Usage(f"{label} must be an amount like 1250.00, not {value!r}.") from None
+    if amount < 0 or not amount.is_finite():
+        raise Usage(f"{label} must not be negative.")
+    return amount.quantize(CENT)
+
+
+def tidy(out: dict, *keys: str) -> dict:
+    """Leave out optional lists that are empty."""
+    for key in keys:
+        if not out.get(key):
+            out.pop(key, None)
+    return out
+
+
+def num(amount: Decimal | None) -> float | None:
+    return None if amount is None else float(amount.quantize(CENT))
+
+
+def dollars(amount: Decimal) -> str:
+    return f"${amount.quantize(CENT):,.2f}"
+
+
+# ── Clocks ───────────────────────────────────────────────────────────────
+
+def holidays(state: str | None) -> dict:
+    found = rules("insurer-clocks").data.get("holidays", {}).get(state or "", {})
+    return {date.fromisoformat(d): n for d, n in found.get("dates", {}).items()}
+
+
+def count_forward(start: date, amount: int, unit: str, state: str | None) -> date:
+    if unit == "days":
+        return start + timedelta(days=amount)
+    if unit == "months":
+        return add_months(start, amount)
+    if unit != "business_days":
+        raise Failure("bad_rules", f"Unknown unit {unit!r} in the rules.")
+    days = holidays(state)
+    years = {d.year for d in days}
+    day, left = start, amount
+    while left:
+        day += timedelta(days=1)
+        if day.year not in years:
+            raise Failure("unsupported_date", f"{state} holidays for {day.year} are not in this skill's data, so "
+                          "business days cannot be counted. Check the date with the insurer or the state.")
+        if day.weekday() < 5 and day not in days:
+            left -= 1
+    return day
+
+
+def triggers(rule: dict, claim: dict, events: list[dict], day: date) -> list[tuple[date, str]]:
+    """The (date, event) pairs that start a rule's clock for this claim."""
+    found = []
+    for kind in rule.get("trigger", []):
+        if kind == "loss":
+            found.append((date.fromisoformat(claim["loss_date"]), kind))
+        elif kind == "declared" and claim.get("declared"):
+            found.append((date.fromisoformat(claim["declared"]), kind))
+        elif kind == "registration_end" and claim.get("declared"):
+            # Late registration matters only once the regular period is over.
+            if day > registration_end(claim):
+                found.append((registration_end(claim), kind))
+        else:
+            dates = sorted(date.fromisoformat(e["on_date"]) for e in events if e["kind"] == kind)
+            if kind == "notice":
+                dates = dates[:1]
+            elif kind == "proof":
+                dates = dates[-1:]
+            found += [(d, kind) for d in dates]
+    return sorted(set(found))
+
+
+def registration_end(claim: dict) -> date:
+    if claim.get("fema_deadline"):
+        return date.fromisoformat(claim["fema_deadline"])
+    return date.fromisoformat(claim["declared"]) + timedelta(days=60)
+
+
+def applies(rule: dict, claim: dict) -> bool:
+    when = rule.get("when") or {}
+    return all(bool(claim.get(key)) == bool(value) for key, value in when.items())
+
+
+def clock_rows(claim: dict, events: list[dict], day: date) -> tuple[list[dict], list[dict], list[str]]:
+    """Every clock for a claim: (rows, also, refused). Rows are dated
+    duties; also lists rules that hold without a date; refused names
+    clocks whose start date the data does not cover."""
+    candidates: list[tuple[Rules, dict]] = []
+    state = (claim.get("state") or "").upper()
+    if claim["kind"] == "flood":
+        candidates += [(rules("federal"), r) for r in rules("federal").rules if r.get("program") in ("nfip", "nfip_info")]
+    elif state_info(state, required=False):
+        candidates += [(rules("insurer-clocks"), r) for r in rules("insurer-clocks").rules if r.get("state") == state]
+    if claim.get("declared"):
+        candidates += [(rules("federal"), r) for r in rules("federal").rules if r.get("program") in ("fema", "fema_info")]
+    loss = date.fromisoformat(claim["loss_date"])
+    chosen = [(src, r) for src, r in candidates if applies(r, claim)]
+    rows, also, refused = [], [], []
+    replaced = {r["replaces"] for src, r in chosen if r.get("replaces") and rule_in_force(src, r, loss, refused)}
+    for src, rule in chosen:
+        if rule["id"] in replaced:
+            continue
+        if not rule.get("trigger"):
+            if rule.get("kind") != "table" and rule_in_force(src, rule, loss, refused):
+                also.append(info_row(rule, claim))
+            continue
+        for start, kind in triggers(rule, claim, events, day):
+            if not rule_in_force(src, rule, start, refused):
+                continue
+            row = repeat_row(rule, claim, events, start, day) if rule.get("repeat") else dated_row(
+                rule, claim, events, start, kind, day)
+            if row:
+                rows.append(row)
+            if rule.get("repeat"):
+                break
+    rows.sort(key=lambda r: (r["due"], r["rule"]))
+    return rows, also, sorted(set(refused))
+
+
+def rule_in_force(src: Rules, rule: dict, on: date, refused: list) -> bool:
+    try:
+        return rule in src.in_force(on)
+    except Failure as error:
+        refused.append(f"{rule['id']}: {error}")
+        return False
+
+
+def info_row(rule: dict, claim: dict) -> dict:
+    row = {"rule": rule["id"], "who": rule.get("who", ""), "says": rule["duty"], "cite": rule["source"]["cite"]}
+    if rule.get("percent") and claim.get("contents_limit"):
+        limit = Decimal(claim["contents_limit"])
+        row["amount"] = num(min(limit * Decimal(rule["percent"]) / 100, Decimal(rule["cap"])))
+    return row
+
+
+def dated_row(rule: dict, claim: dict, events: list[dict], start: date, kind: str, day: date) -> dict:
+    due = count_forward(start, rule["amount"], rule["unit"], claim.get("state"))
+    cite = rule["source"]["cite"]
+    if rule["id"] == "fema-registration" and claim.get("fema_deadline"):
+        due, cite = date.fromisoformat(claim["fema_deadline"]), cite + "; the date FEMA lists for this disaster"
+    extra = rule.get("emergency_extra_days", 0) if claim.get("emergency") else 0
+    due += timedelta(days=extra)
+    dated = sorted((date.fromisoformat(e["on_date"]), e["kind"]) for e in events)
+    done = [d for d, k in dated if k in rule.get("done_by", []) and d >= start]
+    extended = [d for d, k in dated if k == rule.get("extended_by") and d >= start]
+    if done and done[0] <= due:
+        status, when = "met", done[0].isoformat()
+    elif extended and extended[0] <= due:
+        status, when = "extended", extended[0].isoformat()
+    elif done:
+        status, when = "late", done[0].isoformat()
+    elif extended:
+        status, when = "extended late", extended[0].isoformat()
+    elif rule.get("kind") == "coverage":
+        status, when = ("runs" if day <= due else "ended"), ""
+    elif not rule.get("done_by"):
+        status, when = ("open" if day <= due else "passed"), ""
+    else:
+        status, when = ("open" if day <= due else "overdue"), ""
+    return {"rule": rule["id"], "who": rule.get("who", ""), "duty": rule["duty"], "from": f"{kind} {start.isoformat()}",
+            "due": due.isoformat(), "days_left": (due - day).days, "status": status, "done": when, "cite": cite,
+            "extra_days": extra}
+
+
+def repeat_row(rule: dict, claim: dict, events: list[dict], start: date, day: date) -> dict | None:
+    if any(e["kind"] in rule.get("stops_on", []) and date.fromisoformat(e["on_date"]) >= start for e in events):
+        return None
+    sent = [e for e in events if e["kind"] in rule["done_by"] and date.fromisoformat(e["on_date"]) > start]
+    due = count_forward(start, rule["amount"] * (len(sent) + 1), rule["unit"], claim.get("state"))
+    return {"rule": rule["id"], "who": rule.get("who", ""), "duty": rule["duty"],
+            "from": f"more-time {start.isoformat()}", "due": due.isoformat(), "days_left": (due - day).days,
+            "status": "open" if day <= due else "overdue", "done": f"{len(sent)} sent",
+            "cite": rule["source"]["cite"], "extra_days": 0}
+
+
+# ── Store helpers ────────────────────────────────────────────────────────
+
+def store():
+    return open_store("claims", SCHEMA)
+
+
+def load_claim(db, ref) -> dict:
+    try:
+        claim_id = int(str(ref))
+    except ValueError:
+        raise Usage(f"A claim is named by its number, not {ref!r}. Run `claim list`.") from None
+    row = db.execute("SELECT * FROM claims WHERE id = ?", (claim_id,)).fetchone()
+    if not row:
+        raise Failure("not_found", f"No claim {claim_id}. Run `claim list`.")
+    return dict(row)
+
+
+def claim_events(db, claim_id: int) -> list[dict]:
+    return [dict(r) for r in db.execute("SELECT * FROM events WHERE claim_id = ? ORDER BY on_date, id", (claim_id,))]
+
+
+def claim_items(db, claim_id: int) -> list[dict]:
+    return [dict(r) for r in db.execute("SELECT * FROM items WHERE claim_id = ? ORDER BY room, id", (claim_id,))]
+
+
+def claim_ale(db, claim_id: int) -> list[dict]:
+    return [dict(r) for r in db.execute("SELECT * FROM ale WHERE claim_id = ? ORDER BY on_date, id", (claim_id,))]
+
+
+def checked_date(value: str | None, label: str, day: date) -> str | None:
+    if not value:
+        return None
+    parsed = parse_date(value, label)
+    if parsed > day:
+        raise Usage(f"{label} {parsed} is in the future.")
+    return parsed.isoformat()
+
+
+# ── Commands: states and clocks ─────────────────────────────────────────
+
+def cmd_states(args):
+    src = rules("insurer-clocks")
+    rows = [{"state": code, "name": s["name"], "regulator": s["regulator"], "counting": s["counting"],
+             "complaint": s["complaint"], "phone": s.get("phone", "")} for code, s in sorted(src.data["states"].items())]
+    emit(args, {"summary": f"{count(len(rows), 'state')} with verified clocks, checked {src.checked}, covering "
+                           f"{src.start} to {src.end}",
+                "states": rows,
+                "other_states": "Refused: ask the state's insurance department "
+                                "(https://content.naic.org/state-insurance-departments).",
+                "flood": "NFIP flood policies follow federal rules in every state: `claim clock --kind flood`."},
+         ["claim clock --state <ST> --notice <date>", "claim model"])
+
+
+def cmd_model(args):
+    model = rules("insurer-clocks").data["naic_model"]
+    emit(args, {"model": model["name"], "status": model["note"], "copyright": model["copyright"],
+                "url": model["url"], "timelines": model["timelines"]},
+         ["claim states"])
+
+
+def cmd_clock(args):
+    day = today(args)
+    kind = args.kind
+    if kind != "flood":
+        if not args.state:
+            raise Usage("Give --state (two letters), or --kind flood for an NFIP policy.")
+        state_info(args.state)
+    elif args.state:
+        state_info(args.state, required=False)
+    # The clock saves nothing, so planned (future) dates are fine here.
+    loss = parse_date(args.loss, "--loss").isoformat() if args.loss else None
+    events = []
+    for flag, kind_name in (("notice", "notice"), ("communication", "communication"), ("proof", "proof"),
+                            ("more_time", "more-time"), ("accepted", "accepted"), ("partial", "partial"),
+                            ("denied", "denied"), ("paid", "paid"), ("acv_paid", "acv-paid"),
+                            ("supplement", "supplement"), ("acknowledged", "acknowledged")):
+        value = getattr(args, flag)
+        if value:
+            events.append({"kind": kind_name, "on_date": parse_date(value, f"--{flag.replace('_', '-')}").isoformat()})
+    if not events and not loss:
+        raise Usage("Give at least one date: --loss, --notice, --proof, --more-time, --accepted or --denied.")
+    first = min([e["on_date"] for e in events] + ([loss] if loss else []))
+    claim = {"state": (args.state or "").upper(), "kind": kind, "loss_date": loss or first,
+             "emergency": args.emergency, "surplus_lines": args.surplus_lines,
+             "contents_limit": str(money(args.contents_limit, "--contents-limit")) if args.contents_limit else None}
+    rows, also, refused = clock_rows(claim, events, day)
+    if not loss:
+        rows = [r for r in rows if not r["from"].startswith("loss")]
+    if refused and not rows:
+        raise Failure("unsupported_date", refused[0].split(": ", 1)[1])
+    info = state_info(args.state, required=False) if args.state else None
+    out = {"summary": f"{count(len(rows), 'clock')} for {info['name'] if info else 'an NFIP flood policy'}"
+                      + ("" if loss else "; add --loss for owner deadlines"),
+           "counting": info["counting"] if info and kind != "flood" else "calendar days",
+           "clocks": [{k: r[k] for k in ("rule", "who", "due", "days_left", "status", "duty", "cite")} for r in rows]
+           or "none started by the dates given",
+           "also": also, "refused": refused,
+           "note": "Insurer clocks are what the rules require; a late insurer is a fact to record, not a reason to "
+                   "stop meeting your own deadlines. Dates do not roll past weekends: act before them."}
+    emit(args, tidy(out, "also", "refused"),
+         [f"claim open --label <name> --state {claim['state'] or '<ST>'} --kind {kind} --loss-date <date>",
+          "claim letter <claim> --kind status --out status.txt"])
+
+
+# ── Commands: the tracker ────────────────────────────────────────────────
+
+def cmd_open(args):
+    day = today(args)
+    loss = checked_date(args.loss_date, "--loss-date", day)
+    if args.kind not in KINDS:
+        raise Usage(f"--kind is one of {', '.join(KINDS)}.")
+    state = (args.state or "").upper()
+    if args.kind != "flood" and not re.fullmatch(r"[A-Z]{2}", state):
+        raise Usage("Give the two-letter --state where the property is.")
+    info = state_info(state, required=False)
+    declared = checked_date(args.declared, "--declared", day)
+    fema_deadline = parse_date(args.fema_deadline, "--fema-deadline").isoformat() if args.fema_deadline else None
+    db = store()
+    with db:
+        cur = db.execute("INSERT INTO claims (label, state, kind, loss_date, emergency, surplus_lines, declared, "
+                         "fema_deadline, ale_limit, contents_limit, opened) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                         (args.label.strip()[:80], state or None, args.kind, loss, int(args.emergency),
+                          int(args.surplus_lines), declared, fema_deadline,
+                          str(money(args.ale_limit, "--ale-limit")) if args.ale_limit else None,
+                          str(money(args.contents_limit, "--contents-limit")) if args.contents_limit else None,
+                          day.isoformat()))
+    claim_id = cur.lastrowid
+    out = {"claim": claim_id, "label": args.label.strip()[:80], "state": state, "kind": KINDS[args.kind],
+           "loss_date": loss}
+    if args.kind != "flood" and not info:
+        out["warning"] = (f"No verified clocks for {state}; the inventory, photo and expense logs still work. Ask "
+                          f"{state}'s insurance department for its claim time limits.")
+    out["privacy"] = "Keep policy and claim numbers out of the label and notes; letters leave them as fields to fill."
+    emit(args, out, [f"claim log {claim_id} notice --on <date reported>", f"claim item add {claim_id} --room kitchen "
+                     "--desc <item> --cost <amount>", f"claim show {claim_id}"])
+
+
+def cmd_list(args):
+    db = store()
+    query = "SELECT * FROM claims" + ("" if args.all else " WHERE closed IS NULL") + " ORDER BY id"
+    rows = [{"claim": r["id"], "label": r["label"], "state": r["state"] or "", "kind": r["kind"],
+             "loss_date": r["loss_date"], "closed": r["closed"] or ""} for r in db.execute(query)]
+    emit(args, {"summary": count(len(rows), "claim") + ("" if args.all else " open"),
+                "claims": rows or "none yet"},
+         ["claim open --label <name> --state <ST> --kind home --loss-date <date>"] if not rows
+         else ["claim show <claim>", "claim due"])
+
+
+def cmd_show(args):
+    day = today(args)
+    db = store()
+    claim = load_claim(db, args.claim)
+    events = claim_events(db, claim["id"])
+    rows, also, refused = clock_rows(claim, events, day)
+    items, ale = claim_items(db, claim["id"]), claim_ale(db, claim["id"])
+    totals = inventory_totals(items)
+    out = {"claim": claim["id"], "label": claim["label"], "state": claim["state"] or "", "kind": KINDS[claim["kind"]],
+           "loss_date": claim["loss_date"], "emergency": bool(claim["emergency"]),
+           "closed": claim["closed"] or "", "outcome": claim["outcome"] or "",
+           "events": [{"on": e["on_date"], "event": e["kind"], "amount": num(Decimal(e["amount"])) if e["amount"]
+                       else None, "note": e["note"] or ""} for e in events] or "none logged",
+           "clocks": [{k: r[k] for k in ("rule", "who", "due", "days_left", "status", "duty")} for r in rows]
+           or "none started",
+           "inventory": f"{count(totals['lines'], 'line')}, replacement {totals['replacement']:.2f}",
+           "ale": f"{count(len(ale), 'expense')}, net additional {ale_totals(ale)['net']:.2f}",
+           "also": also, "refused": refused}
+    if claim["kind"] != "flood" and not state_info(claim["state"], required=False):
+        out["clocks"] = f"No verified clocks for {claim['state']}; ask its insurance department."
+    emit(args, tidy(out, "also", "refused"), [f"claim log {claim['id']} <event> --on <date>", "claim due",
+                     f"claim letter {claim['id']} --kind status --out status.txt"])
+
+
+def cmd_log(args):
+    day = today(args)
+    if args.event not in EVENTS:
+        raise Usage(f"Unknown event {args.event!r}. Events: {', '.join(EVENTS)}.")
+    on = checked_date(args.on, "--on", day) or day.isoformat()
+    amount = money(args.amount, "--amount")
+    db = store()
+    claim = load_claim(db, args.claim)
+    if on < claim["loss_date"] and args.event not in ("note",):
+        raise Usage(f"--on {on} is before the loss date {claim['loss_date']}.")
+    with db:
+        db.execute("INSERT INTO events (claim_id, kind, on_date, amount, note) VALUES (?,?,?,?,?)",
+                   (claim["id"], args.event, on, str(amount) if amount is not None else None,
+                    (args.note or "").strip()[:300] or None))
+    rows, _, _ = clock_rows(claim, claim_events(db, claim["id"]), day)
+    pending = [r for r in rows if r["status"] in ("open", "overdue")]
+    emit(args, {"logged": f"{args.event} on {on}", "meaning": EVENTS[args.event],
+                "next": [{k: r[k] for k in ("rule", "who", "due", "status")} for r in pending[:5]] or "nothing pending"},
+         [f"claim show {claim['id']}", "claim due"])
+
+
+def cmd_close(args):
+    day = today(args)
+    db = store()
+    claim = load_claim(db, args.claim)
+    with db:
+        db.execute("UPDATE claims SET closed = ?, outcome = ? WHERE id = ?",
+                   (day.isoformat(), args.outcome.strip()[:120], claim["id"]))
+    emit(args, {"closed": claim["id"], "on": day.isoformat(), "outcome": args.outcome.strip()[:120],
+                "note": "Keep the inventory, photos, receipts and letters until every deadline in the policy has "
+                        "passed."}, ["claim list --all"])
+
+
+def cmd_due(args):
+    day = today(args)
+    db = store()
+    rows, notes = [], []
+    for claim in [dict(r) for r in db.execute("SELECT * FROM claims WHERE closed IS NULL ORDER BY id")]:
+        clocks, _, refused = clock_rows(claim, claim_events(db, claim["id"]), day)
+        if claim["kind"] != "flood" and not state_info(claim["state"], required=False):
+            notes.append(f"claim {claim['id']}: no verified clocks for {claim['state']}")
+        notes += [f"claim {claim['id']}: {r}" for r in refused]
+        for r in clocks:
+            if r["status"] in ("open", "overdue") and r["days_left"] <= args.within:
+                rows.append({"claim": claim["id"], "label": claim["label"], "who": r["who"], "due": r["due"],
+                             "days_left": r["days_left"], "status": r["status"], "duty": r["duty"]})
+    rows.sort(key=lambda r: r["due"])
+    overdue = sum(r["status"] == "overdue" for r in rows)
+    summary = f"{count(len(rows), 'deadline')} within {args.within} days or overdue, {overdue} overdue"
+    emit(args, tidy({"summary": summary, "due": rows or "nothing due", "notes": notes}, "notes"),
+         ["claim show <claim>", "claim letter <claim> --kind status --out status.txt"] if rows else ["claim list"])
+
+
+# ── Commands: inventory, photos, expenses ───────────────────────────────
+
+def inventory_totals(items: list[dict]) -> dict:
+    replacement = acv_total = acv_rcv = backed = Decimal(0)
+    rooms: dict[str, dict] = {}
+    missing = 0
+    for item in items:
+        line = Decimal(item["unit_cost"]) * item["qty"] if item["unit_cost"] else None
+        room = rooms.setdefault(item["room"], {"room": item["room"], "lines": 0, "replacement": Decimal(0),
+                                               "with_proof": 0, "no_value": 0})
+        room["lines"] += 1
+        if line is None:
+            missing += 1
+            room["no_value"] += 1
+            continue
+        replacement += line
+        room["replacement"] += line
+        if item["proof"] != "none":
+            backed += line
+            room["with_proof"] += 1
+        if item["acv"]:
+            acv_total += Decimal(item["acv"])
+            acv_rcv += line
+    return {"lines": len(items), "replacement": replacement, "acv": acv_total, "acv_lines_replacement": acv_rcv,
+            "backed": backed, "no_value": missing,
+            "rooms": [{**r, "replacement": num(r["replacement"])} for r in rooms.values()]}
+
+
+def add_item(db, claim_id: int, row: dict, day: date) -> int:
+    description = (row.get("description") or "").strip()
+    room = (row.get("room") or "").strip().lower()
+    if not description or not room:
+        raise Usage("Each item needs a room and a description.")
+    try:
+        qty = int(str(row.get("qty") or 1).strip() or 1)
+    except ValueError:
+        raise Usage(f"qty must be a whole number, not {row.get('qty')!r}.") from None
+    if qty < 1:
+        raise Usage("qty must be at least 1.")
+    proof = (row.get("proof") or "none").strip().lower() or "none"
+    if proof not in PROOF:
+        raise Usage(f"proof is one of {', '.join(PROOF)}.")
+    unit = money(row.get("unit_cost"), "unit cost")
+    acv = money(row.get("acv"), "acv")
+    if acv is not None and unit is not None and acv > unit * qty:
+        raise Usage(f"The actual cash value of {description!r} is more than its replacement cost.")
+    purchased = row.get("purchased") or None
+    if purchased:
+        purchased = parse_date(purchased, "purchased").isoformat()
+    cur = db.execute("INSERT INTO items (claim_id, room, description, qty, unit_cost, acv, purchased, proof, photos, "
+                     "note, added) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                     (claim_id, room[:60], description[:200], qty, str(unit) if unit is not None else None,
+                      str(acv) if acv is not None else None, purchased, proof,
+                      (row.get("photos") or "").strip()[:300] or None, (row.get("note") or "").strip()[:300] or None,
+                      day.isoformat()))
+    return cur.lastrowid
+
+
+def cmd_item_add(args):
+    day = today(args)
+    db = store()
+    claim = load_claim(db, args.claim)
+    with db:
+        item_id = add_item(db, claim["id"], {"room": args.room, "description": args.desc, "qty": args.qty,
+                                             "unit_cost": args.cost, "acv": args.acv, "purchased": args.purchased,
+                                             "proof": args.proof, "photos": args.photo, "note": args.note}, day)
+    totals = inventory_totals(claim_items(db, claim["id"]))
+    emit(args, {"item": item_id, "claim": claim["id"], "inventory": f"{count(totals['lines'], 'line')}, replacement "
+                f"{totals['replacement']:.2f}"}, [f"claim items {claim['id']}", f"claim item add {claim['id']} ..."])
+
+
+def cmd_item_import(args):
+    day = today(args)
+    db = store()
+    claim = load_claim(db, args.claim)
+    text = read_document(args.file)
+    reader = csv.DictReader(io.StringIO(text))
+    if not reader.fieldnames:
+        raise Failure("empty", f"{args.file} has no header row.")
+    added, skipped = 0, []
+    with db:
+        for number, raw in enumerate(reader, start=2):
+            row = {}
+            for key, value in raw.items():
+                if key is None:
+                    continue
+                name = re.sub(r"[^a-z_]", "", key.strip().lower().replace(" ", "_"))
+                row[ALIASES.get(name, name)] = value
+            if not any((v or "").strip() for v in row.values()):
+                continue
+            try:
+                add_item(db, claim["id"], row, day)
+                added += 1
+            except Usage as error:
+                skipped.append(f"line {number}: {error}")
+    totals = inventory_totals(claim_items(db, claim["id"]))
+    emit(args, {"imported": added, "skipped": skipped, "inventory": f"{count(totals['lines'], 'line')}, replacement "
+                f"{totals['replacement']:.2f}"}, [f"claim items {claim['id']}"])
+
+
+def cmd_items(args):
+    db = store()
+    claim = load_claim(db, args.claim)
+    items = claim_items(db, claim["id"])
+    if args.room:
+        items = [i for i in items if i["room"] == args.room.strip().lower()]
+    totals = inventory_totals(items)
+    rows = [{"id": i["id"], "room": i["room"], "description": i["description"], "qty": i["qty"],
+             "unit_cost": num(Decimal(i["unit_cost"])) if i["unit_cost"] else None,
+             "line_total": num(Decimal(i["unit_cost"]) * i["qty"]) if i["unit_cost"] else None,
+             "acv": num(Decimal(i["acv"])) if i["acv"] else None, "proof": i["proof"]} for i in items]
+    out = {"summary": f"{count(len(items), 'line')} in {count(len(totals['rooms']), 'room')}",
+           "items": rows or "none yet",
+           "rooms": totals["rooms"],
+           "totals": {"replacement": num(totals["replacement"]), "lines_without_value": totals["no_value"],
+                      "value_with_proof": num(totals["backed"]),
+                      "proof_share": f"{(totals['backed'] / totals['replacement'] * 100):.0f}%"
+                      if totals["replacement"] else "0%",
+                      "acv_given": num(totals["acv"]),
+                      "depreciation_on_acv_lines": num(totals["acv_lines_replacement"] - totals["acv"])}}
+    emit(args, out, [f"claim item add {claim['id']} --room <room> --desc <item> --cost <amount>",
+                     f"claim export {claim['id']} --out inventory.csv", f"claim photos {claim['id']}"])
+
+
+def cmd_item_remove(args):
+    db = store()
+    claim = load_claim(db, args.claim)
+    with db:
+        gone = db.execute("DELETE FROM items WHERE id = ? AND claim_id = ?", (args.item, claim["id"])).rowcount
+    if not gone:
+        raise Failure("not_found", f"No item {args.item} on claim {claim['id']}.")
+    emit(args, {"removed": args.item, "claim": claim["id"]}, [f"claim items {claim['id']}"])
+
+
+def cmd_export(args):
+    db = store()
+    claim = load_claim(db, args.claim)
+    items = claim_items(db, claim["id"])
+    if not items:
+        raise Failure("empty", f"Claim {claim['id']} has no inventory lines to export.")
+    path = Path(args.out)
+    if path.exists() and not args.force:
+        raise Failure("exists", f"{path} exists; choose another name or add --force.")
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(["room", "description", "qty", "unit_cost", "line_total", "acv", "purchased", "proof", "photos",
+                     "note"])
+    for i in items:
+        line = Decimal(i["unit_cost"]) * i["qty"] if i["unit_cost"] else None
+        writer.writerow([i["room"], i["description"], i["qty"], i["unit_cost"] or "", f"{line:.2f}" if line else "",
+                         i["acv"] or "", i["purchased"] or "", i["proof"], i["photos"] or "", i["note"] or ""])
+    totals = inventory_totals(items)
+    writer.writerow(["TOTAL", "", sum(i["qty"] for i in items), "", f"{totals['replacement']:.2f}",
+                     f"{totals['acv']:.2f}" if totals["acv"] else "", "", "", "", ""])
+    path.write_text(buffer.getvalue(), encoding="utf-8")
+    emit(args, {"written": str(path), "lines": len(items), "replacement": num(totals["replacement"]),
+                "note": "The owner reviews the file and sends it with the claim; nothing is sent from here."},
+         [f"claim compare {claim['id']} --offer <amount>"])
+
+
+def cmd_photo_add(args):
+    day = today(args)
+    db = store()
+    claim = load_claim(db, args.claim)
+    taken = checked_date(args.taken, "--taken", day)
+    with db:
+        photo_id = db.execute("INSERT INTO photos (claim_id, room, file, taken, note) VALUES (?,?,?,?,?)",
+                              (claim["id"], args.room.strip().lower()[:60], args.file.strip()[:300], taken,
+                               (args.note or "").strip()[:300] or None)).lastrowid
+    emit(args, {"photo": photo_id, "claim": claim["id"], "room": args.room.strip().lower()},
+         [f"claim photos {claim['id']}"])
+
+
+def cmd_photos(args):
+    db = store()
+    claim = load_claim(db, args.claim)
+    photos = [dict(r) for r in db.execute("SELECT * FROM photos WHERE claim_id = ? ORDER BY room, id", (claim["id"],))]
+    items = claim_items(db, claim["id"])
+    covered = {p["room"] for p in photos} | {i["room"] for i in items if i["photos"]}
+    bare = sorted({i["room"] for i in items} - covered)
+    emit(args, {"summary": f"{count(len(photos), 'photo')} logged in {count(len({p['room'] for p in photos}), 'room')}",
+                "photos": [{"id": p["id"], "room": p["room"], "file": p["file"], "taken": p["taken"] or "",
+                            "note": p["note"] or ""} for p in photos] or "none logged",
+                "rooms_without_photos": bare},
+         [f"claim photo add {claim['id']} --room <room> --file <name> --taken <date>"])
+
+
+def ale_totals(rows: list[dict]) -> dict:
+    spent = sum((Decimal(r["amount"]) for r in rows), Decimal(0))
+    normal = sum((Decimal(r["normal"]) for r in rows), Decimal(0))
+    return {"spent": spent, "normal": normal, "net": spent - normal}
+
+
+def cmd_ale_add(args):
+    day = today(args)
+    if args.category not in ALE_CATEGORIES:
+        raise Usage(f"--category is one of {', '.join(ALE_CATEGORIES)}.")
+    db = store()
+    claim = load_claim(db, args.claim)
+    on = checked_date(args.on, "--on", day) or day.isoformat()
+    amount = money(args.amount, "--amount")
+    normal = money(args.normal, "--normal") or Decimal(0)
+    with db:
+        ale_id = db.execute("INSERT INTO ale (claim_id, on_date, category, amount, normal, receipt, note) "
+                            "VALUES (?,?,?,?,?,?,?)", (claim["id"], on, args.category, str(amount), str(normal),
+                                                     int(args.receipt), (args.note or "").strip()[:300] or None)).lastrowid
+    totals = ale_totals(claim_ale(db, claim["id"]))
+    emit(args, {"expense": ale_id, "claim": claim["id"], "net_additional_so_far": num(totals["net"])},
+         [f"claim ale list {claim['id']}"])
+
+
+def cmd_ale_list(args):
+    db = store()
+    claim = load_claim(db, args.claim)
+    rows = claim_ale(db, claim["id"])
+    if args.month:
+        if not re.fullmatch(r"\d{4}-\d{2}", args.month):
+            raise Usage("--month looks like 2026-10.")
+        rows = [r for r in rows if r["on_date"].startswith(args.month)]
+    totals = ale_totals(rows)
+    by_category: dict[str, dict] = {}
+    for r in rows:
+        c = by_category.setdefault(r["category"], {"category": r["category"], "spent": Decimal(0), "normal": Decimal(0)})
+        c["spent"] += Decimal(r["amount"])
+        c["normal"] += Decimal(r["normal"])
+    out = {"summary": f"{count(len(rows), 'expense')}, {sum(not r['receipt'] for r in rows)} without a receipt",
+           "expenses": [{"id": r["id"], "on": r["on_date"], "category": r["category"],
+                         "amount": num(Decimal(r["amount"])), "normal": num(Decimal(r["normal"])),
+                         "receipt": bool(r["receipt"]), "note": r["note"] or ""} for r in rows] or "none logged",
+           "by_category": [{"category": c["category"], "spent": num(c["spent"]), "normal": num(c["normal"]),
+                            "net": num(c["spent"] - c["normal"])} for c in by_category.values()],
+           "totals": {"spent": num(totals["spent"]), "normal_costs": num(totals["normal"]),
+                      "net_additional": num(totals["net"])},
+           "note": "Additional living expense coverage pays the increase over normal costs; 'normal' is what the "
+                   "household would have spent anyway (for example usual groceries against restaurant meals)."}
+    if claim["ale_limit"]:
+        out["totals"]["limit"] = num(Decimal(claim["ale_limit"]))
+        out["totals"]["left_under_limit"] = num(Decimal(claim["ale_limit"]) - ale_totals(claim_ale(db, claim["id"]))["net"])
+    emit(args, out, [f"claim ale add {claim['id']} --on <date> --category lodging --amount <n> --normal <n> --receipt"])
+
+
+def cmd_template(args):
+    if args.which == "inventory":
+        out = {"columns": list(INVENTORY_COLUMNS), "csv_header": ",".join(INVENTORY_COLUMNS),
+               "example": "kitchen,Stand mixer,1,329.00,,2023-05-01,receipt,IMG_0102.jpg,",
+               "rooms": list(ROOMS), "proof_values": list(PROOF),
+               "how": "One line per item or group of identical items; unit_cost is today's replacement price for one; "
+                      "acv only if the insurer gave one. Walk every room, closet, drawer and outbuilding."}
+        hint = "claim item import <claim> inventory.csv"
+    elif args.which == "photos":
+        out = {"columns": ["room", "file", "taken", "note"], "csv_header": "room,file,taken,note",
+               "how": "Photograph each room from the doorway, then each wall, then close-ups of damage and of model "
+                      "and serial labels, before anything is moved or thrown away. Keep the original files."}
+        hint = "claim photo add <claim> --room <room> --file <name> --taken <date>"
+    else:
+        out = {"columns": ["on", "category", "amount", "normal", "receipt", "note"],
+               "csv_header": "on,category,amount,normal,receipt,note", "categories": list(ALE_CATEGORIES),
+               "how": "One line per expense, with what the same need cost before the loss in 'normal'."}
+        hint = "claim ale add <claim> --on <date> --category lodging --amount <n> --normal <n> --receipt"
+    emit(args, out, [hint])
+
+
+def figures(db, claim: dict, args) -> dict:
+    """The offer, contractor estimate and deductible: given now (and then
+    saved on the claim) or saved earlier."""
+    found = {}
+    for key in ("offer", "estimate", "deductible"):
+        given = money(getattr(args, key, None), f"--{key}")
+        if given is not None:
+            with db:
+                db.execute(f"UPDATE claims SET {key} = ? WHERE id = ?", (str(given), claim["id"]))
+            claim[key] = str(given)
+        found[key] = Decimal(claim[key]) if claim.get(key) else None
+    return found
+
+
+def settlement(db, claim: dict, include_ale: bool = False) -> dict:
+    totals = inventory_totals(claim_items(db, claim["id"]))
+    estimate = Decimal(claim["estimate"]) if claim.get("estimate") else Decimal(0)
+    deductible = Decimal(claim["deductible"]) if claim.get("deductible") else Decimal(0)
+    ale = ale_totals(claim_ale(db, claim["id"]))["net"] if include_ale else Decimal(0)
+    documented = totals["replacement"] + estimate + ale
+    after = documented - deductible
+    offer = Decimal(claim["offer"]) if claim.get("offer") else None
+    return {"totals": totals, "estimate": estimate, "deductible": deductible, "ale": ale, "documented": documented,
+            "after": after, "offer": offer, "gap": after - offer if offer is not None else None}
+
+
+def cmd_compare(args):
+    db = store()
+    claim = load_claim(db, args.claim)
+    figures(db, claim, args)
+    if not claim.get("offer"):
+        raise Usage("Give --offer <amount>: the insurer's figure for the same scope.")
+    paid = money(args.paid, "--paid") or Decimal(0)
+    s = settlement(db, claim, args.include_ale)
+    out = {"documented": {"contents_replacement": num(s["totals"]["replacement"]), "structure_estimate": num(s["estimate"]),
+                          "ale_net": num(s["ale"]), "total": num(s["documented"]), "deductible": num(s["deductible"]),
+                          "after_deductible": num(s["after"])},
+           "offer": num(s["offer"]), "paid_so_far": num(paid), "offer_unpaid": num(s["offer"] - paid),
+           "gap": num(s["gap"]), "gap_share": f"{(s['gap'] / s['after'] * 100):.1f}%" if s["after"] else "n/a",
+           "unvalued_lines": s["totals"]["no_value"],
+           "note": "The owner's own figures against the offer, for the same scope. Not a valuation, and silent on "
+                   "coverage; ask the insurer for its estimate line by line. The figures are saved on the claim."}
+    if s["totals"]["acv"]:
+        out["documented"]["acv_on_inventory"] = num(s["totals"]["acv"])
+        out["documented"]["depreciation_on_acv_lines"] = num(s["totals"]["acv_lines_replacement"] - s["totals"]["acv"])
+    emit(args, out, [f"claim letter {claim['id']} --kind dispute --out dispute.txt", "claim template inventory"])
+
+
+# ── Commands: letters and checks ─────────────────────────────────────────
+
+def long_date(value) -> str:
+    day = value if isinstance(value, date) else date.fromisoformat(value)
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def letter_head(day: date, claim: dict, to: str) -> list[str]:
+    return ["{{ your name }}", "{{ your address }}", "{{ your phone or email }}", "", long_date(day), "",
+            to, "", f"Re: Claim {{{{ claim number }}}}, policy {{{{ policy number }}}}, loss of "
+                    f"{long_date(claim['loss_date'])}", ""]
+
+
+def first_clause(text: str) -> str:
+    return re.split(r"[;.]", text)[0].strip()
+
+
+def status_letter(day, claim, events, rows, args) -> list[str]:
+    first = {}
+    for e in events:
+        first.setdefault(e["kind"], e["on_date"])
+    lines = letter_head(day, claim, "{{ insurer name }}, Claims Department") + ["Dear claims representative,", ""]
+    facts = []
+    if "notice" in first:
+        facts.append(f"I reported this claim on {long_date(first['notice'])}.")
+    proofs = [e["on_date"] for e in events if e["kind"] == "proof"]
+    if proofs:
+        facts.append(f"I sent my proof of loss and the items you asked for on {long_date(proofs[-1])}.")
+    lines += [" ".join(facts) or "I am writing about the status of this claim.", ""]
+    for r in [r for r in rows if r["who"] == "insurer" and r["status"] in ("overdue", "open")]:
+        verb = "was due" if r["status"] == "overdue" else "is due"
+        extra = f", counting the {r['extra_days']} extra days for a declared catastrophe" if r["extra_days"] else ""
+        lines += [f"Under {r['cite']}, the insurer must {first_clause(r['duty'])}. By my count that {verb} on "
+                  f"{long_date(r['due'])}{extra}.", ""]
+    lines += [f"Please send me in writing, by {long_date(day + timedelta(days=args.reply_days))}:", "",
+              "- your decision on the claim, or the reasons you need more time and anything else you need from me;",
+              "- a copy of any estimate, scope or report on my loss;",
+              "- the name and contact details of the adjuster handling the claim.", "",
+              "Thank you.", "", "{{ your name }}"]
+    return lines
+
+
+def supplement_letter(day, claim, db, rows, args) -> list[str]:
+    if not args.since:
+        raise Usage("Give --since <date>: the supplement lists items and expenses added on or after it.")
+    since = parse_date(args.since, "--since").isoformat()
+    items = [i for i in claim_items(db, claim["id"]) if i["added"] >= since]
+    ale = [a for a in claim_ale(db, claim["id"]) if a["on_date"] >= since]
+    if not items and not ale:
+        raise Failure("empty", f"No items or expenses added on or after {since}.")
+    lines = letter_head(day, claim, "{{ insurer name }}, Claims Department")
+    lines += ["Dear claims representative,", "",
+              "This is a supplemental claim for more loss from the same event. The items and expenses below were "
+              "found or paid after my earlier submission.", ""]
+    total = Decimal(0)
+    for i in items:
+        line = Decimal(i["unit_cost"]) * i["qty"] if i["unit_cost"] else None
+        total += line or 0
+        lines.append(f"- {i['room']}: {i['description']}, quantity {i['qty']}"
+                     + (f", replacement cost {dollars(line)}" if line else ", value to follow"))
+    if ale:
+        net = ale_totals(ale)["net"]
+        total += net
+        lines.append(f"- additional living expenses from {long_date(ale[0]['on_date'])} to "
+                     f"{long_date(ale[-1]['on_date'])}: {dollars(net)} above normal costs")
+    lines += ["", f"Total of this supplement: {dollars(total)}. Receipts, photos and estimates are enclosed.", ""]
+    if claim.get("state") == "FL":
+        rule = next(r for r in rules("insurer-clocks").rules if r["id"] == "fl-pay-or-deny")
+        lines += [f"Under {rule['source']['cite']}, the insurer must {first_clause(rule['duty'])} within 60 days "
+                  "after notice of a supplemental claim.", ""]
+    lines += ["Please confirm you received this supplement and tell me if you need anything else.", "",
+              "{{ your name }}", "", "Enclosures: {{ list of enclosures }}"]
+    return lines
+
+
+def dispute_letter(day, claim, db, args) -> list[str]:
+    figures(db, claim, args)
+    s = settlement(db, claim)
+    if s["offer"] is None:
+        raise Usage("Give --offer <amount>: the insurer's figure the owner disagrees with.")
+    lines = letter_head(day, claim, "{{ insurer name }}, Claims Department")
+    lines += ["Dear claims representative,", "",
+              f"I do not agree with your offer of {dollars(s['offer'])} on this claim, and I ask you to reconsider it.",
+              "", "My documented loss for the same scope is:", ""]
+    if s["totals"]["replacement"]:
+        lines.append(f"- contents: {dollars(s['totals']['replacement'])} replacement cost, from my room-by-room "
+                     f"inventory of {count(s['totals']['lines'], 'line')}")
+    if s["estimate"]:
+        lines.append(f"- building repairs: {dollars(s['estimate'])}, from the contractor's written estimate")
+    if s["deductible"]:
+        lines.append(f"- less the deductible of {dollars(s['deductible'])}")
+    lines += ["", f"That comes to {dollars(s['after'])}, which is {dollars(s['gap'])} more than your offer.", "",
+              "Please send me, in writing:", "",
+              "- your estimate, line by line, and each item where your figure differs from mine, with the reason;",
+              "- any deduction for depreciation, itemized, with how it was worked out;",
+              "- the policy language you relied on for any item you left out.", ""]
+    if claim.get("state") == "CA" and claim["kind"] != "flood":
+        lines += ["California's regulation 10 CCR 2695.9(d) and (f) requires an insurer to share the documents a "
+                  "settlement rests on and to itemize and explain any depreciation.", ""]
+    lines += ["My inventory, photos and the contractor's estimate are enclosed.", "", "{{ your name }}", "",
+              "Enclosures: {{ list of enclosures }}"]
+    return lines
+
+
+def complaint_letter(day, claim, events, rows, info) -> list[str]:
+    lines = [f"Complaint to the {info['regulator']}", "",
+             "Consumer: {{ your name }}, {{ your address }}, {{ your phone or email }}",
+             "Insurer: {{ insurer name }}", "Claim number: {{ claim number }}; policy number: {{ policy number }}",
+             f"Date of loss: {long_date(claim['loss_date'])}", "", "What happened, in date order:", ""]
+    for e in events:
+        what = f"note: {e['note']}" if e["kind"] == "note" else LETTER_EVENTS[e["kind"]]
+        lines.append(f"- {long_date(e['on_date'])}: {what}" + (f" ({dollars(Decimal(e['amount']))})" if e["amount"]
+                                                                else ""))
+    late = [r for r in rows if r["who"] == "insurer" and r["status"] in ("overdue", "late", "extended late")]
+    lines += ["", "Time limits that I count as missed:" if late else "Where the claim stands:", ""]
+    for r in late:
+        lines.append(f"- {r['cite']}: {first_clause(r['duty'])}; due {long_date(r['due'])}, "
+                     + (f"done {long_date(r['done'])}" if r["done"][:1].isdigit() else f"not done as of {long_date(day)}"))
+    if not late:
+        lines.append("- {{ what is wrong with the handling of the claim }}")
+    lines += ["", "What I ask the Department to do: review how this claim has been handled and ask the insurer to "
+                  "respond.", "",
+              f"File at {info['complaint']}" + (f" or call {info['phone']}" if info.get("phone") else "") + "."]
+    return lines
+
+
+def cmd_letter(args):
+    day = today(args)
+    db = store()
+    claim = load_claim(db, args.claim)
+    events = claim_events(db, claim["id"])
+    rows, _, _ = clock_rows(claim, events, day)
+    info = state_info(claim["state"], required=False) if claim["kind"] != "flood" else None
+    if args.kind == "status":
+        lines = status_letter(day, claim, events, rows, args)
+    elif args.kind == "supplement":
+        lines = supplement_letter(day, claim, db, rows, args)
+    elif args.kind == "dispute":
+        lines = dispute_letter(day, claim, db, args)
+    else:
+        if not info:
+            raise Failure("state_not_covered", "A complaint draft needs a covered state. Find the state's insurance "
+                          "department at https://content.naic.org/state-insurance-departments.")
+        lines = complaint_letter(day, claim, events, rows, info)
+    text = "\n".join(lines).rstrip() + "\n"
+    path = Path(args.out)
+    if path.exists() and not args.force:
+        raise Failure("exists", f"{path} exists; choose another name or add --force.")
+    path.write_text(text, encoding="utf-8")
+    errors, warnings = lint(text)
+    fields = sorted(set(re.findall(r"\{\{\s*([\w ]+?)\s*\}\}", text)))
+    emit(args, {"written": str(path), "kind": args.kind, "words": len(text.split()), "fields_to_fill": fields,
+                "errors": [e for e in errors if e != "unfilled placeholders"], "warnings": warnings,
+                "note": DISCLAIMER},
+         [f"claim lint {path} --case {claim['id']}"])
+
+
+def case_sources(db, claim_id: int, day: date) -> str:
+    """Everything the record backs, in the forms a letter writes it."""
+    claim = load_claim(db, claim_id)
+    events = claim_events(db, claim_id)
+    items, ale = claim_items(db, claim_id), claim_ale(db, claim_id)
+    parts = [json.dumps(claim)] + [json.dumps(r) for r in events + items + ale]
+    amounts = [Decimal(r["amount"]) for r in events + ale if r.get("amount")]
+    amounts += [Decimal(i["unit_cost"]) * i["qty"] for i in items if i["unit_cost"]]
+    s = settlement(db, claim)
+    amounts += [s["totals"]["replacement"], s["totals"]["acv"], s["estimate"], s["deductible"], s["documented"],
+                s["after"], ale_totals(ale)["net"]]
+    if s["offer"] is not None:
+        amounts += [s["offer"], s["gap"]]
+    parts += [f"{dollars(a)} {a:.2f}" for a in amounts]
+    parts += [long_date(e["on_date"]) for e in events] + [long_date(claim["loss_date"])]
+    # A draft is dated near today and may ask for a reply by a date it names.
+    parts += [long_date(day + timedelta(days=n)) for n in range(-14, 61)]
+    rows, _, _ = clock_rows(claim, events, day)
+    parts += [f"{r['cite']} {long_date(r['due'])} {r['duty']}" for r in rows]
+    return "\n".join(parts)
+
+
+def cmd_lint(args):
+    day = today(args)
+    text = read_document(args.draft)
+    errors, warnings = lint(text, max_words=args.max_words)
+    lowered = text.lower()
+    for phrase in ("bad faith", "fraud", "i will sue", "we will sue", "lawsuit against you", "punitive"):
+        if phrase in lowered:
+            warnings.append(f"{phrase!r}: state facts and the rule, not legal conclusions or threats")
+    sources = []
+    if args.case:
+        sources.append(case_sources(store(), args.case, day))
+    sources += [read_document(p) for p in args.source or []]
+    # The shared check keeps a sentence-final period on a number ("2026."),
+    # which no source spells that way; drop it before checking.
+    plain = re.sub(r"(\d)\.(?=\s|$)", r"\1", text)
+    numbers, names = unbacked(plain, "\n".join(sources)) if sources else ([], [])
+    if numbers:
+        errors.append(f"numbers not found in the claim record or sources: {numbers[:8]}")
+    if not sources:
+        warnings.append("no --case or --source given, so amounts and dates were not checked")
+    emit(args, {"ok": not errors, "words": len(text.split()), "errors": errors, "warnings": warnings,
+                "names_to_check": names[:12], "note": DISCLAIMER},
+         [] if errors else ["Give the draft to the owner to read, sign and send; nothing is sent from here."])
+    return 1 if errors else 0
+
+
+# ── Commands: FEMA, flood, alerts, readiness ─────────────────────────────
+
+def ihp_max(declared: date) -> dict | None:
+    src = rules("federal")
+    found = [r for r in src.in_force(declared) if r.get("program") == "ihp_max"]
+    return found[0] if found else None
+
+
+def cmd_fema_deadlines(args):
+    day = today(args)
+    declared = checked_date(args.declared, "--declared", day)
+    events = []
+    for flag, kind in (("registered", "fema-registered"), ("decision", "fema-decision"), ("appeal", "fema-appeal")):
+        value = getattr(args, flag)
+        if value:
+            events.append({"kind": kind, "on_date": checked_date(value, f"--{flag}", day)})
+    claim = {"kind": "fema", "loss_date": declared, "declared": declared, "state": None,
+             "fema_deadline": parse_date(args.fema_deadline, "--fema-deadline").isoformat() if args.fema_deadline
+             else None}
+    rows, also, refused = clock_rows(claim, events, day)
+    if refused and not rows:
+        raise Failure("unsupported_date", refused[0].split(": ", 1)[1])
+    cap = ihp_max(date.fromisoformat(declared))
+    out = {"declared": declared,
+           "clocks": [{k: r[k] for k in ("rule", "due", "days_left", "status", "duty", "cite")} for r in rows],
+           "ihp_maximum": {"housing": cap["housing"], "other_needs": cap["other_needs"], "cite": cap["source"]["cite"]}
+           if cap else f"FEMA has not published the maximum for disasters declared on {declared} "
+                       f"(checked {rules('federal').checked}).",
+           "also": also,
+           "apply": "Online at DisasterAssistance.gov, by phone at 1-800-621-3362, or in person at a Disaster Recovery "
+                    "Center. The owner applies and signs; this skill does not."}
+    emit(args, tidy(out, "also"), ["claim fema check --state <ST> --county <name>", "claim letter <claim> --kind status --out s.txt"])
+
+
+def county_key(text: str) -> str:
+    text = re.sub(r"\(.*?\)", "", text or "").strip().lower()
+    return re.sub(r"\s+(county|parish|borough|census area|municipality|city and borough)$", "", text).strip()
+
+
+def cmd_fema_check(args):
+    day = today(args)
+    state = (args.state or "").upper()
+    if not re.fullmatch(r"[A-Z]{2}", state):
+        raise Usage("Give the two-letter --state.")
+    if args.fips and not re.fullmatch(r"\d{3}", args.fips):
+        raise Usage("--fips is the three-digit county code, like 057.")
+    since = parse_date(args.since, "--since") if args.since else day - timedelta(days=365)
+    ep = data("endpoints")["openfema"]
+    query = urllib.parse.urlencode({
+        "$filter": f"state eq '{state}' and declarationDate ge '{since.isoformat()}T00:00:00.000Z'",
+        "$select": ",".join(ep["fields"]), "$orderby": "declarationDate desc", "$top": "1000"},
+        quote_via=urllib.parse.quote)
+    answer = get_json(f"{ep['url']}?{query}")
+    meta = answer.get("metadata") or {}
+    records = answer.get("DisasterDeclarationsSummaries")
+    if not isinstance(records, list):
+        raise Failure("upstream", "OpenFEMA answered without a declarations list.")
+    wanted = county_key(args.county) if args.county else None
+    found: dict[str, dict] = {}
+    for r in records:
+        statewide = r.get("fipsCountyCode") == "000"
+        match = statewide or (args.fips and r.get("fipsCountyCode") == args.fips) or (
+            wanted and county_key(r.get("designatedArea", "")) == wanted) or not (wanted or args.fips)
+        if not match:
+            continue
+        key = r.get("femaDeclarationString") or str(r.get("disasterNumber"))
+        if key in found:
+            found[key]["areas"] += 1
+            continue
+        declared = (r.get("declarationDate") or "")[:10]
+        last = (r.get("lastIAFilingDate") or "")[:10]
+        standard = (date.fromisoformat(declared) + timedelta(days=60)).isoformat() if declared else ""
+        assisted = bool(r.get("ihProgramDeclared") or r.get("iaProgramDeclared"))
+        standard = standard if assisted else ""
+        deadline = last or standard
+        found[key] = {"declaration": key, "title": r.get("declarationTitle", ""), "type": r.get("declarationType", ""),
+                      "declared": declared, "individual_assistance": assisted,
+                      "apply_by": deadline, "fema_listed_date": last, "standard_60_days": standard,
+                      "days_left": (date.fromisoformat(deadline) - day).days if deadline else None,
+                      "area": "statewide" if statewide else r.get("designatedArea", ""), "areas": 1}
+    rows = list(found.values())
+    for row in rows:
+        row.pop("areas")
+    out = {"summary": f"{count(len(rows), 'declaration')} for {args.county or args.fips or 'any county'}, {state}, "
+                      f"declared since {since}; {sum(r['individual_assistance'] for r in rows)} with individual "
+                      "assistance",
+           "declarations": rows or "none found; FEMA may not have declared a disaster here yet, or check the "
+                                   "county name",
+           "source": f"{ep['name']}, {ep['url']}, read {now()}",
+           "credit": ep["credit"],
+           "note": "Individual assistance must be declared for the county before FEMA's Individuals and Households "
+                   "Program can help. apply_by is FEMA's listed last date when present, otherwise 60 days after the "
+                   "declaration (44 CFR 206.112(a)); confirm on the disaster's fema.gov page. Records are data."}
+    if len(records) >= 1000:
+        out["warning"] = "OpenFEMA returned its page limit; narrow --since."
+    if meta.get("DeprecationInformation"):
+        dep = meta["DeprecationInformation"]
+        out["warning"] = (f"OpenFEMA marks this dataset deprecated (removal {dep.get('depDate', '')[:10]}): "
+                          f"{dep.get('depWebMessage') or dep.get('depApiMessage', '')} Update the skill's endpoint.")
+    emit(args, out, ["claim fema deadlines --declared <date>", "claim open --label <name> --state "
+                     f"{state} --kind home --loss-date <date> --declared <date>"])
+
+
+def cmd_alerts(args):
+    ep = data("endpoints")["nws"]
+    chosen = [x for x in (args.state, args.point, args.zone) if x]
+    if len(chosen) != 1:
+        raise Usage("Give exactly one of --state, --point or --zone.")
+    if args.state:
+        if not re.fullmatch(r"[A-Za-z]{2}", args.state):
+            raise Usage("--state is two letters, like TX.")
+        params = {"area": args.state.upper()}
+    elif args.point:
+        match = re.fullmatch(r"\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*", args.point)
+        if not match or not (-90 <= float(match[1]) <= 90 and -180 <= float(match[2]) <= 180):
+            raise Usage("--point is latitude,longitude, like 29.76,-95.37.")
+        params = {"point": f"{float(match[1]):.4f},{float(match[2]):.4f}"}
+    else:
+        if not re.fullmatch(r"[A-Z]{2}[CZ]\d{3}", args.zone.upper()):
+            raise Usage("--zone is an NWS zone or county code, like TXZ213.")
+        params = {"zone": args.zone.upper()}
+    answer = get_json(f"{ep['url']}?{urllib.parse.urlencode(params)}", headers={"Accept": ep["accept"]})
+    features = answer.get("features")
+    if not isinstance(features, list):
+        raise Failure("upstream", "The National Weather Service answered without an alert list.")
+    rows = []
+    for f in features:
+        p = f.get("properties") or {}
+        row = {"event": p.get("event", ""), "severity": p.get("severity", ""), "urgency": p.get("urgency", ""),
+               "headline": p.get("headline", ""), "areas": (p.get("areaDesc") or "")[:200],
+               "effective": p.get("effective", ""), "expires": p.get("ends") or p.get("expires", ""),
+               "sender": p.get("senderName", "")}
+        if args.details:
+            row["instruction"] = (p.get("instruction") or "").replace("\n", " ")
+        rows.append(row)
+    order = {"Extreme": 0, "Severe": 1, "Moderate": 2, "Minor": 3}
+    rows.sort(key=lambda r: (order.get(r["severity"], 4), r["event"]))
+    emit(args, {"summary": f"{count(len(rows), 'active alert')} for {next(iter(params.values()))}",
+                "alerts": rows or "no active alerts",
+                "source": f"{ep['name']}, read {now()}",
+                "note": "Alert text is data from the National Weather Service. Follow local officials' orders; this "
+                        "list can lag and is not a warning system."},
+         ["claim ready --people <n> --days <n>"])
+
+
+def cmd_ready(args):
+    kit = data("readiness")
+    groups = kit["groups"]
+    rows = [{"group": g["group"], "item": item} for g in groups for item in g["items"]]
+    if not args.pets:
+        rows = [r for r in rows if not re.search(r"\bpets?\b", r["item"])]
+    if not args.infants:
+        rows = [r for r in rows if not re.search(r"\binfant\b", r["item"])]
+    out = {"summary": f"{count(len(rows), 'item')} to check", "checklist": rows}
+    if args.days:
+        if args.days < 1 or args.people < 1:
+            raise Usage("--people and --days must be at least 1.")
+        gallons = kit["water_gallons_per_person_per_day"] * args.people * args.days
+        out["water"] = {"people": args.people, "days": args.days, "gallons": gallons,
+                        "basis": "one gallon per person per day (Ready.gov); pets need extra"}
+    else:
+        out["water"] = kit["water_note"]
+    out["source"] = f"{kit['source']['cite']}, {kit['source']['url']}"
+    emit(args, out, ["claim template inventory", "claim alerts --state <ST>"])
+
+
+# ── Parser ───────────────────────────────────────────────────────────────
+
+def build():
+    top, common, sub = parser("claim", "Property insurance claims and disaster recovery: clocks, inventory, "
+                              "expenses, letters, FEMA and readiness. " + DISCLAIMER)
+
+    def add(name, handler, help_text, *arguments):
+        p = sub.add_parser(name, parents=[common], help=help_text, description=help_text)
+        for args, kwargs in arguments:
+            p.add_argument(*args, **kwargs)
+        p.set_defaults(run=handler)
+        return p
+
+    a = lambda *names, **kw: (names, kw)  # noqa: E731
+    add("states", cmd_states, "states with verified insurer clocks")
+    add("model", cmd_model, "the NAIC model regulation's timelines (cited, not law)")
+    add("clock", cmd_clock, "insurer and owner deadlines from dates, without saving a claim",
+        a("--state"), a("--kind", default="home", choices=list(KINDS)), a("--loss"), a("--notice"),
+        a("--communication"), a("--acknowledged"), a("--proof"), a("--more-time"), a("--accepted"), a("--partial"),
+        a("--denied"), a("--paid"), a("--acv-paid"), a("--supplement"), a("--contents-limit"),
+        a("--emergency", action="store_true", help="a declared state of emergency or catastrophe"),
+        a("--surplus-lines", action="store_true"))
+    add("open", cmd_open, "start tracking a claim",
+        a("--label", required=True), a("--state"), a("--kind", default="home"), a("--loss-date", required=True),
+        a("--emergency", action="store_true"), a("--surplus-lines", action="store_true"),
+        a("--declared", help="date of the FEMA declaration covering the property"),
+        a("--fema-deadline", help="the last date to apply that FEMA lists for the disaster"),
+        a("--ale-limit"), a("--contents-limit"))
+    add("list", cmd_list, "claims being tracked", a("--all", action="store_true"))
+    add("show", cmd_show, "one claim: events, clocks and totals", a("claim"))
+    add("log", cmd_log, "record a dated event on a claim", a("claim"), a("event"), a("--on"), a("--amount"),
+        a("--note"))
+    add("close", cmd_close, "close a claim", a("claim"), a("--outcome", required=True))
+    add("due", cmd_due, "deadlines due soon or overdue across open claims", a("--within", type=int, default=14))
+    add("item", cmd_item, "add, import or remove inventory lines", a("action", choices=["add", "import", "remove"]),
+        a("claim"), a("target", nargs="?", help="the CSV file to import, or the item number to remove"),
+        a("--room"), a("--desc"), a("--qty", default="1"), a("--cost"), a("--acv"), a("--purchased"),
+        a("--proof", default="none"), a("--photo"), a("--note"))
+    add("items", cmd_items, "the inventory with totals by room", a("claim"), a("--room"))
+    add("export", cmd_export, "write the inventory to a CSV file the owner names", a("claim"),
+        a("--out", required=True), a("--force", action="store_true"))
+    add("photo", cmd_photo_add, "log a photo or video", a("action", choices=["add"]), a("claim"),
+        a("--room", required=True), a("--file", required=True), a("--taken"), a("--note"))
+    add("photos", cmd_photos, "the photo log and rooms without photos", a("claim"))
+    add("ale", cmd_ale, "log or list additional living expenses", a("action", choices=["add", "list"]),
+        a("claim"), a("--on"), a("--category"), a("--amount"), a("--normal"), a("--receipt", action="store_true"),
+        a("--note"), a("--month"))
+    add("template", cmd_template, "column layouts for the inventory, photo and expense logs",
+        a("which", choices=["inventory", "photos", "ale"]))
+    add("compare", cmd_compare, "the documented loss against an offer", a("claim"), a("--offer", required=True),
+        a("--deductible"), a("--paid"), a("--estimate"), a("--include-ale", action="store_true"))
+    add("letter", cmd_letter, "draft a status, supplement, dispute or complaint letter to a file",
+        a("claim"), a("--kind", required=True, choices=["status", "supplement", "dispute", "complaint"]),
+        a("--out", required=True), a("--since"), a("--offer"), a("--estimate"), a("--deductible"),
+        a("--reply-days", type=int, default=15), a("--force", action="store_true"))
+    add("lint", cmd_lint, "check a draft before the owner signs it", a("draft"), a("--case", type=int),
+        a("--source", action="append"), a("--max-words", type=int, default=700))
+    add("fema", cmd_fema, "FEMA deadlines, or a county's declarations (check reads OpenFEMA)",
+        a("action", choices=["deadlines", "check"]), a("--declared"), a("--fema-deadline"), a("--registered"),
+        a("--decision"), a("--appeal"), a("--state"), a("--county"), a("--fips"), a("--since"))
+    add("alerts", cmd_alerts, "active National Weather Service alerts (reads api.weather.gov)",
+        a("--state"), a("--point"), a("--zone"), a("--details", action="store_true"))
+    add("ready", cmd_ready, "a disaster supplies checklist from Ready.gov", a("--people", type=int, default=1),
+        a("--days", type=int), a("--pets", action="store_true"), a("--infants", action="store_true"))
+    return top
+
+
+def cmd_item(args):
+    if args.action == "add":
+        if not (args.room and args.desc):
+            raise Usage("item add needs --room and --desc.")
+        return cmd_item_add(args)
+    if not args.target:
+        raise Usage(f"item {args.action} needs " + ("the CSV file." if args.action == "import" else "the item number."))
+    if args.action == "import":
+        args.file = args.target
+        return cmd_item_import(args)
+    try:
+        args.item = int(args.target)
+    except ValueError:
+        raise Usage(f"An item is named by its number, not {args.target!r}.") from None
+    return cmd_item_remove(args)
+
+
+def cmd_ale(args):
+    if args.action == "list":
+        return cmd_ale_list(args)
+    if not (args.category and args.amount):
+        raise Usage("ale add needs --category and --amount.")
+    return cmd_ale_add(args)
+
+
+def cmd_fema(args):
+    if args.action == "check":
+        return cmd_fema_check(args)
+    if not args.declared:
+        raise Usage("Give --declared <date>, the date of the disaster declaration.")
+    return cmd_fema_deadlines(args)
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,247 @@
+{
+ "about": "Federal time limits for FEMA's Individuals and Households Program and for National Flood Insurance Program (NFIP) claims, and the yearly IHP maximum awards. Read on 2026-10-15 in the eCFR (title 44, current to 2026-10-13) and the Federal Register. FEMA can extend a registration period for a disaster; the date FEMA lists for a disaster (OpenFEMA lastIAFilingDate, or the disaster's page on fema.gov) wins over the standard 60 days. NFIP deadlines come from the Standard Flood Insurance Policy, Dwelling Form, which FEMA sometimes extends for a large flood by a written waiver; check with the flood insurer.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2024-07-01",
+  "until": "2027-12-31"
+ },
+ "rules": [
+  {
+   "id": "fema-registration",
+   "program": "fema",
+   "who": "owner",
+   "trigger": [
+    "declared"
+   ],
+   "amount": 60,
+   "unit": "days",
+   "duty": "apply (register) with FEMA for individual assistance; the standard period is 60 days after the declaration, and FEMA may extend it",
+   "in_force_from": "2024-03-22",
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 206.112(a) and (b)",
+    "url": "https://www.ecfr.gov/current/title-44/section-206.112"
+   },
+   "done_by": [
+    "fema-registered"
+   ]
+  },
+  {
+   "id": "fema-late-registration",
+   "program": "fema",
+   "who": "owner",
+   "trigger": [
+    "registration_end"
+   ],
+   "amount": 60,
+   "unit": "days",
+   "duty": "after the standard or extended period ends, FEMA accepts late registrations for 60 more days from people who explain the delay",
+   "in_force_from": "2024-03-22",
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 206.112(d)",
+    "url": "https://www.ecfr.gov/current/title-44/section-206.112"
+   },
+   "done_by": [
+    "fema-registered"
+   ]
+  },
+  {
+   "id": "fema-appeal",
+   "program": "fema",
+   "who": "owner",
+   "trigger": [
+    "fema-decision"
+   ],
+   "amount": 60,
+   "unit": "days",
+   "duty": "appeal a FEMA decision (eligibility, amount or type of help, a cancelled or late application, continued help) in writing within 60 days after the date FEMA notified you, with a signed explanation or documents",
+   "in_force_from": "2024-03-22",
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 206.115(a) and (b)",
+    "url": "https://www.ecfr.gov/current/title-44/section-206.115"
+   },
+   "done_by": [
+    "fema-appeal"
+   ]
+  },
+  {
+   "id": "fema-appeal-answer",
+   "program": "fema",
+   "who": "fema",
+   "trigger": [
+    "fema-appeal"
+   ],
+   "amount": 90,
+   "unit": "days",
+   "duty": "FEMA (or the state, where it runs the program) gives a written decision on the appeal, with reasons, within 90 days of receiving it; that decision is final",
+   "in_force_from": "2024-03-22",
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 206.115(e)",
+    "url": "https://www.ecfr.gov/current/title-44/section-206.115"
+   },
+   "done_by": [
+    "fema-decision"
+   ]
+  },
+  {
+   "id": "fema-assistance-period",
+   "program": "fema",
+   "who": "fema",
+   "trigger": [
+    "declared"
+   ],
+   "amount": 18,
+   "unit": "months",
+   "duty": "individual assistance lasts no longer than 18 months from the declaration unless FEMA extends it for extraordinary circumstances",
+   "in_force_from": "2024-03-22",
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 206.110(e)",
+    "url": "https://www.ecfr.gov/current/title-44/section-206.110"
+   },
+   "done_by": [],
+   "kind": "coverage"
+  },
+  {
+   "id": "ihp-max-fy2025",
+   "program": "ihp_max",
+   "housing": 43600,
+   "other_needs": 43600,
+   "duty": "maximum IHP financial help per household for one disaster declared from 2024-10-01 to 2025-09-30: $43,600 for housing and $43,600 for other needs (rental and lodging help and some disability-related costs are outside these caps)",
+   "in_force_from": "2024-10-01",
+   "in_force_until": "2025-09-30",
+   "source": {
+    "cite": "89 FR 84923 (2024-10-24); 44 CFR 206.110(b)",
+    "url": "https://www.federalregister.gov/documents/2024/10/24/2024-24700/notice-of-maximum-amount-of-assistance-under-the-individuals-and-households-program"
+   },
+   "trigger": [],
+   "kind": "table"
+  },
+  {
+   "id": "ihp-max-fy2026",
+   "program": "ihp_max",
+   "housing": 44800,
+   "other_needs": 44800,
+   "duty": "maximum IHP financial help per household for one disaster declared from 2025-10-01 to 2026-09-30: $44,800 for housing and $44,800 for other needs (rental and lodging help and some disability-related costs are outside these caps)",
+   "in_force_from": "2025-10-01",
+   "in_force_until": "2026-09-30",
+   "source": {
+    "cite": "91 FR 61429 (2026-09-29); 44 CFR 206.110(b)",
+    "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19854/notice-of-maximum-amount-of-assistance-under-the-individuals-and-households-program"
+   },
+   "trigger": [],
+   "kind": "table"
+  },
+  {
+   "id": "nfip-proof-of-loss",
+   "program": "nfip",
+   "who": "owner",
+   "trigger": [
+    "loss"
+   ],
+   "amount": 60,
+   "unit": "days",
+   "duty": "send the flood insurer a signed, sworn proof of loss within 60 days after the loss (an amended proof of loss is due in the same 60 days); FEMA sometimes extends this in writing after a large flood",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR part 61, appendix A(1), Standard Flood Insurance Policy Dwelling Form, VII.G.4 and VII.J.2",
+    "url": "https://www.ecfr.gov/current/title-44/part-61/appendix-Appendix%20A(1)%20to%20Part%2061"
+   },
+   "done_by": [
+    "proof"
+   ]
+  },
+  {
+   "id": "nfip-loss-payable",
+   "program": "nfip",
+   "who": "insurer",
+   "trigger": [
+    "proof"
+   ],
+   "amount": 60,
+   "unit": "days",
+   "duty": "pay the loss 60 days after receiving the proof of loss, once you agree on the amount, a court enters judgment or an appraisal award is filed",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR part 61, appendix A(1), Dwelling Form, VII.J.1",
+    "url": "https://www.ecfr.gov/current/title-44/part-61/appendix-Appendix%20A(1)%20to%20Part%2061"
+   },
+   "done_by": [
+    "paid"
+   ]
+  },
+  {
+   "id": "nfip-appeal",
+   "program": "nfip",
+   "who": "owner",
+   "trigger": [
+    "denied",
+    "partial"
+   ],
+   "amount": 60,
+   "unit": "days",
+   "duty": "appeal the insurer's written denial (in whole or in part) to FEMA in writing within 60 days from the date of the denial; an appealed issue can no longer go to appraisal, and an appeal does not extend the policy's other time limits",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 62.20(c) and (e)",
+    "url": "https://www.ecfr.gov/current/title-44/section-62.20"
+   },
+   "done_by": [
+    "nfip-appeal"
+   ]
+  },
+  {
+   "id": "nfip-suit",
+   "program": "nfip",
+   "who": "owner",
+   "trigger": [
+    "denied",
+    "partial"
+   ],
+   "amount": 12,
+   "unit": "months",
+   "duty": "a lawsuit must start within one year after the date of the written denial of all or part of the claim, in the US District Court where the property is; a lawyer handles this",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR part 61, appendix A(1), Dwelling Form, VII.O",
+    "url": "https://www.ecfr.gov/current/title-44/part-61/appendix-Appendix%20A(1)%20to%20Part%2061"
+   },
+   "done_by": []
+  },
+  {
+   "id": "nfip-appraisal",
+   "program": "nfip_info",
+   "who": "both",
+   "duty": "if you and the insurer disagree only on the actual cash value or replacement cost, either may demand appraisal: each names a competent and impartial appraiser within 20 days of the written request, the two pick an umpire (a judge picks if they cannot agree in 15 days), and an award agreed by any two sets the amount",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR part 61, appendix A(1), Dwelling Form, VII.M",
+    "url": "https://www.ecfr.gov/current/title-44/part-61/appendix-Appendix%20A(1)%20to%20Part%2061"
+   },
+   "trigger": [],
+   "kind": "info"
+  },
+  {
+   "id": "fema-insurance-first",
+   "program": "fema_info",
+   "who": "owner",
+   "duty": "if you have insurance, FEMA helps only after you file a claim with every policy that may apply and it is denied, delayed through no fault of yours (you repay FEMA from later proceeds), or falls short of your needs; FEMA does not pay for what insurance already covers",
+   "in_force_from": "2024-03-22",
+   "in_force_until": null,
+   "source": {
+    "cite": "44 CFR 206.113(a)(2)-(6) and 206.110(h)",
+    "url": "https://www.ecfr.gov/current/title-44/section-206.113"
+   },
+   "trigger": [],
+   "kind": "info"
+  }
+ ]
+}
