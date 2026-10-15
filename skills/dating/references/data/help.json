@@ -1,0 +1,392 @@
+{
+ "about": "Help, reporting channels and laws the dating skill names, each read at its own official page on the checked date. 'country' is US, UK, EU or any. A contact can change: if a number fails, use the service's own site. Laws count only between in_force_from and in_force_until. The command refuses dates outside covers.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-01",
+  "until": "2027-06-30"
+ },
+ "rules": [
+  {
+   "id": "us-911",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "emergency",
+    "threat",
+    "minor"
+   ],
+   "name": "Emergency services",
+   "how": "call 911",
+   "for": "immediate danger to you or someone else",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "US DOJ Office on Violence Against Women, Sexual Assault (updated August 25, 2025)",
+    "url": "https://www.justice.gov/ovw/sexual-assault"
+   }
+  },
+  {
+   "id": "us-988",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "crisis",
+    "sextortion",
+    "images",
+    "threat"
+   ],
+   "name": "988 Suicide & Crisis Lifeline",
+   "how": "call or text 988, or chat at chat.988lifeline.org",
+   "for": "a mental health or suicidal crisis, or any emotional distress; free, confidential, 24/7",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "988 Lifeline, Get Help (read 2026-10-15)",
+    "url": "https://988lifeline.org/get-help/"
+   }
+  },
+  {
+   "id": "us-ndvh",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "abuse",
+    "threat"
+   ],
+   "name": "National Domestic Violence Hotline",
+   "how": "call 1-800-799-7233 (TTY 1-800-787-3224), text START to 88788, or chat at thehotline.org",
+   "for": "abuse, control or threats from a partner, an ex or a date; 24/7",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "The Hotline, home page (read 2026-10-15); US DOJ Office on Violence Against Women, Domestic Violence (updated January 22, 2025)",
+    "url": "https://www.thehotline.org/"
+   }
+  },
+  {
+   "id": "us-rainn",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "assault"
+   ],
+   "name": "RAINN National Sexual Assault Hotline",
+   "how": "call 800-656-4673 (800-656-HOPE), or chat at hotline.rainn.org/online",
+   "for": "sexual assault, before or after a date; advocates around the clock",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "US DOJ Office on Violence Against Women, Sexual Assault (updated August 25, 2025), which lists RAINN's hotline and chat",
+    "url": "https://www.justice.gov/ovw/sexual-assault"
+   }
+  },
+  {
+   "id": "us-ftc",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "scam"
+   ],
+   "name": "FTC fraud reports",
+   "how": "ReportFraud.ftc.gov",
+   "for": "any scam, even with no money lost",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "FTC, What To Know About Romance Scams (August 2022)",
+    "url": "https://consumer.ftc.gov/articles/what-know-about-romance-scams"
+   }
+  },
+  {
+   "id": "us-ic3",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "scam",
+    "sextortion"
+   ],
+   "name": "FBI Internet Crime Complaint Center (IC3)",
+   "how": "www.ic3.gov",
+   "for": "romance and investment scams and sextortion, above all with money lost",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "FBI IC3, I-031423-PSA (March 14, 2023) and I-090221-PSA (September 2, 2021)",
+    "url": "https://www.ic3.gov/PSA/2023/PSA230314"
+   }
+  },
+  {
+   "id": "us-ic3-ncii",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "images",
+    "sextortion"
+   ],
+   "name": "FBI form for stolen or leaked intimate images",
+   "how": "ncii.ic3.gov",
+   "for": "intimate images taken, stolen or posted without consent",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "FBI IC3, Sexual Exploitation Actors Stealing and Leaking Explicit Content, I-081026-PSA (August 10, 2026)",
+    "url": "https://www.ic3.gov/PSA/2026/PSA260810"
+   }
+  },
+  {
+   "id": "us-cybertipline",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "minor"
+   ],
+   "name": "NCMEC CyberTipline",
+   "how": "report.cybertip.org or 1-800-843-5678",
+   "for": "online sexual exploitation of anyone under 18, including sexual images of a minor",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "NCMEC, CyberTipline (read 2026-10-15)",
+    "url": "https://www.missingkids.org/gethelpnow/cybertipline"
+   }
+  },
+  {
+   "id": "take-it-down-ncmec",
+   "kind": "contact",
+   "country": "any",
+   "topics": [
+    "images",
+    "minor",
+    "sextortion"
+   ],
+   "name": "Take It Down (NCMEC)",
+   "how": "takeitdown.ncmec.org",
+   "for": "nude or sexual images taken before the person was 18; makes a hash on the device, nothing is uploaded, and participating platforms block copies",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "NCMEC, Take It Down (read 2026-10-15)",
+    "url": "https://takeitdown.ncmec.org/"
+   }
+  },
+  {
+   "id": "stopncii",
+   "kind": "contact",
+   "country": "any",
+   "topics": [
+    "images",
+    "sextortion"
+   ],
+   "name": "StopNCII.org",
+   "how": "stopncii.org",
+   "for": "intimate images of an adult (18 or older when taken); makes a hash on the device, shared with participating platforms; run by the Revenge Porn Helpline (SWGfL)",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "StopNCII.org, home page (read 2026-10-15)",
+    "url": "https://stopncii.org/"
+   }
+  },
+  {
+   "id": "ftc-take-it-down",
+   "kind": "contact",
+   "country": "US",
+   "topics": [
+    "images"
+   ],
+   "name": "FTC Take It Down Act reports",
+   "how": "takeitdown.ftc.gov",
+   "for": "a platform that did not remove an intimate image within 48 hours of a request, or had no working way to ask",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "FTC, TakeItDown.ftc.gov (read 2026-10-15)",
+    "url": "https://takeitdown.ftc.gov/"
+   }
+  },
+  {
+   "id": "app-report",
+   "kind": "contact",
+   "country": "any",
+   "topics": [
+    "scam",
+    "abuse",
+    "minor",
+    "images",
+    "sextortion",
+    "threat"
+   ],
+   "name": "The app's Block and Report",
+   "how": "in the match's profile or the chat",
+   "for": "fake profiles, money requests, underage users, harassment, threats and anything that crosses a line, even after unmatching",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "Tinder, Safety tips (read 2026-10-15); Bumble, Safety (read 2026-10-15)",
+    "url": "https://policies.tinder.com/safety/intl/en/"
+   }
+  },
+  {
+   "id": "law-take-it-down-crime",
+   "kind": "law",
+   "country": "US",
+   "topics": [
+    "images",
+    "sextortion"
+   ],
+   "name": "TAKE IT DOWN Act: publishing or threatening",
+   "how": "47 U.S.C. 223(h), added by Pub. L. 119-12, sec. 2",
+   "for": "Knowingly publishing an intimate image of an identifiable adult without consent, including an AI-made forgery, under the conditions the law sets, is a federal crime; so is threatening to, for intimidation, coercion, extortion or to cause distress. Consent to taking a picture, or sending it to one person, is not consent to publish it.",
+   "in_force_from": "2025-05-19",
+   "in_force_until": null,
+   "source": {
+    "cite": "Pub. L. 119-12, 139 Stat. 55, sec. 2, approved May 19, 2025",
+    "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ12/html/PLAW-119publ12.htm"
+   }
+  },
+  {
+   "id": "law-take-it-down-removal",
+   "kind": "law",
+   "country": "US",
+   "topics": [
+    "images"
+   ],
+   "name": "TAKE IT DOWN Act: 48-hour removal",
+   "how": "Pub. L. 119-12, sec. 3",
+   "for": "Covered platforms (public sites and apps built on user content) had to set up a notice-and-removal process by May 19, 2026. A valid request is in writing, signed, identifies the image and where it is, says in good faith that it was published without consent, and gives contact details. The platform must remove it, and known identical copies, within 48 hours. The FTC enforces this; email is not a covered platform.",
+   "in_force_from": "2026-05-19",
+   "in_force_until": null,
+   "source": {
+    "cite": "Pub. L. 119-12, 139 Stat. 59-61, sec. 3 (not later than 1 year after enactment on May 19, 2025)",
+    "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ12/html/PLAW-119publ12.htm"
+   }
+  },
+  {
+   "id": "uk-999",
+   "kind": "contact",
+   "country": "UK",
+   "topics": [
+    "emergency",
+    "threat",
+    "minor"
+   ],
+   "name": "Emergency services",
+   "how": "call 999; on a mobile, if you cannot speak, press 55 when prompted",
+   "for": "immediate danger to you or someone else",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "GOV.UK, Domestic abuse: how to get help (updated April 29, 2025)",
+    "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help"
+   }
+  },
+  {
+   "id": "uk-domestic-abuse",
+   "kind": "contact",
+   "country": "UK",
+   "topics": [
+    "abuse",
+    "threat"
+   ],
+   "name": "Domestic abuse helplines",
+   "how": "England: Refuge 0808 2000 247; Scotland: 0800 027 1234; Wales: Live Fear Free 0808 80 10 100; Northern Ireland: 0808 802 1414; men, UK-wide: Men's Advice Line 0808 801 0327",
+   "for": "abuse, control or threats from a partner, an ex or someone you live with; free and confidential",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "GOV.UK, Domestic abuse: how to get help (updated April 29, 2025)",
+    "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help"
+   }
+  },
+  {
+   "id": "uk-samaritans",
+   "kind": "contact",
+   "country": "UK",
+   "topics": [
+    "crisis",
+    "sextortion",
+    "images"
+   ],
+   "name": "Samaritans",
+   "how": "call 116 123",
+   "for": "someone to talk to in distress; for urgent mental health help, NHS 111",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "NHS, Where to get urgent help for mental health (reviewed April 26, 2023; read 2026-10-15)",
+    "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/"
+   }
+  },
+  {
+   "id": "uk-childline",
+   "kind": "contact",
+   "country": "UK",
+   "topics": [
+    "minor"
+   ],
+   "name": "Childline",
+   "how": "call 0800 1111",
+   "for": "anyone under 19",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "NHS, Where to get urgent help for mental health (reviewed April 26, 2023; read 2026-10-15)",
+    "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/"
+   }
+  },
+  {
+   "id": "uk-rph",
+   "kind": "contact",
+   "country": "UK",
+   "topics": [
+    "images",
+    "sextortion"
+   ],
+   "name": "Revenge Porn Helpline",
+   "how": "call 0345 6000 459 (Monday to Friday, 10:00 to 16:00)",
+   "for": "adults (18+) in the UK facing intimate image abuse or threats",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "Revenge Porn Helpline, home page (read 2026-10-15)",
+    "url": "https://revengepornhelpline.org.uk/"
+   }
+  },
+  {
+   "id": "uk-report-fraud",
+   "kind": "contact",
+   "country": "UK",
+   "topics": [
+    "scam"
+   ],
+   "name": "Report Fraud",
+   "how": "reportfraud.police.uk or 0300 123 2040; in Scotland, Police Scotland on 101; your bank on 159",
+   "for": "fraud and cyber crime, including romance fraud",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "UK Government, Stop! Think Fraud: Reporting fraud (read 2026-10-15)",
+    "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/"
+   }
+  },
+  {
+   "id": "eu-112",
+   "kind": "contact",
+   "country": "EU",
+   "topics": [
+    "emergency",
+    "threat",
+    "minor"
+   ],
+   "name": "European emergency number",
+   "how": "call 112",
+   "for": "any emergency, free of charge, everywhere in the EU",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {
+    "cite": "European Commission, 112: the EU's emergency phone number (read 2026-10-15)",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/112"
+   }
+  }
+ ]
+}
