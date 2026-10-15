@@ -1,0 +1,67 @@
+{
+ "about": "Methods and thresholds the money command uses that are not law: the transaction rule ranking and learning (after Actual Budget), rebalancing bands and new-money allocation (after lakshmi), the SEC fee-drag method, the financial-independence arithmetic (after beyond-rule-4) and one historical withdrawal result, labeled as such. Each names its source. Review this file before the end of its window.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2025-01-01", "until": "2030-12-31"},
+ "rules": [
+  {
+   "id": "rule-ranking",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "Rules run in three stages, pre then default then post. Within a stage they run from least to most specific, so a more specific rule runs later and wins a conflict. Specificity is the sum of each condition's operator score; when every condition is an exact operator (is, is-not, approx, one-of, not-one-of) the sum doubles. Ties run in the order the rules were added. Each rule runs once, on the transaction as earlier rules left it. Text matches ignore case.",
+   "op_scores": {"is": 10, "is-not": 10, "one-of": 9, "not-one-of": 9, "approx": 5, "between": 5, "gt": 1, "gte": 1, "lt": 1, "lte": 1, "contains": 0, "not-contains": 0, "matches": 0},
+   "exact_ops": ["is", "is-not", "approx", "one-of", "not-one-of"],
+   "approx_amount_fraction": 0.075,
+   "approx_date_days": 2,
+   "source": {"cite": "Actual Budget, packages/loot-core/src/server/rules/rule-utils.ts (OP_SCORES, computeScore, rankRules), condition.ts and shared/rules.ts (getApproxNumberThreshold), commit d5d6035a8f58, MIT; Actual docs, Rules", "url": "https://actualbudget.org/docs/budgeting/rules/"}
+  },
+  {
+   "id": "rule-learning",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "For each payee, look at its latest five transactions. If one category was chosen by the owner for at least three of them, suggest a default-stage rule that sets that category for the payee, or an update to the existing payee rule. Rename rules belong in the pre stage, so they run before category rules.",
+   "latest": 5,
+   "min_votes": 3,
+   "source": {"cite": "Actual Budget, packages/loot-core/src/server/transactions/transaction-rules.ts (getProbableCategory, updateCategoryRules), commit d5d6035a8f58, MIT", "url": "https://github.com/actualbudget/actual/blob/d5d6035a8f5867717a80635d270fbe64e370ea08/packages/loot-core/src/server/transactions/transaction-rules.ts"}
+  },
+  {
+   "id": "rebalance-bands",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "An asset class is outside its band when its share differs from its target by at least 5 percentage points, or by at least 25 percent of the target, whichever comes first (the 5/25 rule). The owner may set other bands.",
+   "abs_points": 5,
+   "rel_fraction": 0.25,
+   "source": {"cite": "lakshmi, lakshmi/analyze.py, BandRebalance (max_abs_percent=0.05, max_relative_percent=0.25), commit 34713c3a0b50, MIT", "url": "https://github.com/sarvjeets/lakshmi/blob/34713c3a0b5095501738120d9a2007239ab6c542/lakshmi/analyze.py"}
+  },
+  {
+   "id": "new-money-allocation",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "New money goes where it most reduces the squared relative error from target, sum over classes of (value / (target share x new total) - 1) squared, without selling anything. When the new money is enough, every class lands exactly on target. A withdrawal works the same way in reverse.",
+   "source": {"cite": "lakshmi, lakshmi/analyze.py, _Solver and Allocate (error function E), commit 34713c3a0b50, MIT; reimplemented for one fund per asset class", "url": "https://github.com/sarvjeets/lakshmi/blob/34713c3a0b5095501738120d9a2007239ab6c542/lakshmi/analyze.py"}
+  },
+  {
+   "id": "fee-drag",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "Each year the portfolio grows by the return, then the annual fee is taken as a percentage of the balance. The SEC's example: $100,000 growing 4 percent a year for 20 years is worth about $208,000 with a 0.25 percent fee, $198,000 with 0.50 percent and $179,000 with 1.00 percent.",
+   "example": {"amount": 100000, "return_pct": 4, "years": 20, "results": {"0.25": 208000, "0.50": 198000, "1.00": 179000}},
+   "source": {"cite": "SEC Office of Investor Education and Assistance, How Fees and Expenses Affect Your Investment Portfolio, Investor Bulletin, 23 July 2025 (public domain)", "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated"}
+  },
+  {
+   "id": "fi-arithmetic",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "The financial-independence target is annual spending (less other guaranteed income) divided by the withdrawal rate the owner chooses. The portfolio grows monthly at the owner's assumed real return plus the monthly saving. The coast target is the FI target discounted back to today at the same return.",
+   "source": {"cite": "beyond-rule-4, src/app/forecasting/models/forecast.model.ts and calculate-input.model.ts (FI number, coast FI), commit b68dda258779, MIT; arithmetic reimplemented", "url": "https://github.com/JackMorrissey/beyond-rule-4"}
+  },
+  {
+   "id": "bengen-1994",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "A historical result, not a forecast or a recommendation. Bengen tested a rebalanced portfolio of 50 percent common stocks and 50 percent intermediate-term Treasuries on US returns and inflation from 1926 (Ibbotson 1992 yearbook). A first-year withdrawal of 4 percent, raised each year for inflation, never ran out in under 33 years; 4.25 percent could run out in 28. This is where the '4 percent' rule of thumb comes from.",
+   "rate_pct": 4,
+   "shortest_years": 33,
+   "source": {"cite": "William P. Bengen, Determining Withdrawal Rates Using Historical Data, Journal of Financial Planning, October 1994 (reprinted March 2004 by the Financial Planning Association)", "url": "https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf"}
+  }
+ ]
+}
