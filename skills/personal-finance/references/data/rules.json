@@ -1,0 +1,114 @@
+{
+ "about": "US Social Security retirement and spousal benefit rules the money command applies. Federal law only. Checked at the eCFR, the US Code and the Federal Register; ssa.gov refused plain clients on the day of checking.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "ss-age-attained",
+   "topic": "age",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "You reach an age on the day before your birthday. Old-age benefits can start at 62; before full retirement age they start with the first month you are 62 for the whole month.",
+   "earliest_age": 62,
+   "source": {"cite": "20 CFR 404.102 (definition of age); 20 CFR 404.311(a); 20 CFR 404.409(c)", "url": "https://www.ecfr.gov/current/title-20/section-404.102"}
+  },
+  {
+   "id": "ss-full-retirement-age",
+   "topic": "fra",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "Full retirement age for old-age and spouse's benefits by date of birth.",
+   "table": [
+    {"born_from": "1943-01-02", "born_until": "1955-01-01", "years": 66, "months": 0},
+    {"born_from": "1955-01-02", "born_until": "1956-01-01", "years": 66, "months": 2},
+    {"born_from": "1956-01-02", "born_until": "1957-01-01", "years": 66, "months": 4},
+    {"born_from": "1957-01-02", "born_until": "1958-01-01", "years": 66, "months": 6},
+    {"born_from": "1958-01-02", "born_until": "1959-01-01", "years": 66, "months": 8},
+    {"born_from": "1959-01-02", "born_until": "1960-01-01", "years": 66, "months": 10},
+    {"born_from": "1960-01-02", "born_until": null, "years": 67, "months": 0}
+   ],
+   "source": {"cite": "20 CFR 404.409(a); 42 U.S.C. 416(l)", "url": "https://www.ecfr.gov/current/title-20/section-404.409"}
+  },
+  {
+   "id": "ss-early-reduction-own",
+   "topic": "reduction",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "An old-age benefit that starts before full retirement age is reduced by 5/9 of 1 percent of the primary insurance amount for each of the first 36 months and 5/12 of 1 percent for each month beyond 36. The reduction is rounded up to the next 10 cents.",
+   "first_36_per_month": [5, 900],
+   "beyond_36_per_month": [5, 1200],
+   "round_reduction": "up_to_dime",
+   "source": {"cite": "20 CFR 404.410(a); 42 U.S.C. 402(q)(1) and (q)(9)", "url": "https://www.ecfr.gov/current/title-20/section-404.410"}
+  },
+  {
+   "id": "ss-early-reduction-spouse",
+   "topic": "reduction",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "A wife's or husband's benefit that starts before full retirement age is reduced by 25/36 of 1 percent for each of the first 36 months and 5/12 of 1 percent for each month beyond 36, not counting months with an entitled child of the worker in care. The reduction is rounded up to the next 10 cents.",
+   "first_36_per_month": [25, 3600],
+   "beyond_36_per_month": [5, 1200],
+   "round_reduction": "up_to_dime",
+   "source": {"cite": "20 CFR 404.410(b); 42 U.S.C. 402(q)(1) and (q)(9)", "url": "https://www.ecfr.gov/current/title-20/section-404.410"}
+  },
+  {
+   "id": "ss-delayed-retirement-credit",
+   "topic": "drc",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "For people born after 1 January 1943, each month from full retirement age until the month of reaching 70 without receiving benefits adds 2/3 of 1 percent (8 percent a year). The increase is rounded down to the next 10 cents. Credits earned after entitlement count from the next January; credits in the year of reaching 70 count from the month of reaching 70.",
+   "born_from": "1943-01-02",
+   "per_month": [2, 300],
+   "last_month_age": 70,
+   "round_increase": "down_to_dime",
+   "source": {"cite": "20 CFR 404.313(a)-(c); 42 U.S.C. 402(w)(6)(D)", "url": "https://www.ecfr.gov/current/title-20/section-404.313"}
+  },
+  {
+   "id": "ss-rounding",
+   "topic": "rounding",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "After all other reductions, a monthly benefit that is not a multiple of $1 is rounded down to the next lower $1.",
+   "source": {"cite": "20 CFR 404.304(f)", "url": "https://www.ecfr.gov/current/title-20/section-404.304"}
+  },
+  {
+   "id": "ss-spouse-amount",
+   "topic": "spouse",
+   "in_force_from": null,
+   "in_force_until": null,
+   "summary": "A wife's or husband's benefit equals one-half of the worker's primary insurance amount. A spouse who also gets an old-age benefit receives only the excess over their own benefit: when their own benefit started before full retirement age, the excess is one-half of the worker's primary insurance amount minus their own primary insurance amount, reduced at the spouse rates; when it started later, the excess is measured against their own benefit with its credits. Delayed retirement credits never raise a spouse's benefit.",
+   "share": [1, 2],
+   "source": {"cite": "20 CFR 404.333; 42 U.S.C. 402(k)(3)(A) and 402(q)(3)(B); 20 CFR 404.313(e)(2)", "url": "https://www.ecfr.gov/current/title-20/section-404.333"}
+  },
+  {
+   "id": "ss-deemed-filing",
+   "topic": "spouse",
+   "in_force_from": "2015-11-02",
+   "in_force_until": null,
+   "summary": "For people who reach 62 after 2015 (born 2 January 1954 or later), filing for an old-age benefit is deemed a filing for a spouse's benefit in any month they are eligible for one, and the other way round, at any age.",
+   "born_from": "1954-01-02",
+   "source": {"cite": "42 U.S.C. 402(r), as amended by Pub. L. 114-74, sec. 831(a); applies to people who attain 62 after 2015 (sec. 831(a)(3))", "url": "https://www.law.cornell.edu/uscode/text/42/402"}
+  },
+  {
+   "id": "ss-fairness-act",
+   "topic": "wep_gpo",
+   "in_force_from": "2025-01-05",
+   "in_force_until": null,
+   "summary": "The Social Security Fairness Act repealed the Windfall Elimination Provision and the Government Pension Offset for benefits payable for months after December 2023. A pension from work not covered by Social Security no longer reduces a person's own or spouse's benefit under those provisions.",
+   "source": {"cite": "Social Security Fairness Act of 2023, Pub. L. 118-273, 138 Stat. 3232, approved 5 January 2025, sec. 2-4", "url": "https://www.govinfo.gov/content/pkg/PLAW-118publ273/html/PLAW-118publ273.htm"}
+  },
+  {
+   "id": "ss-earnings-test-2026",
+   "topic": "earnings_test",
+   "in_force_from": "2026-01-01",
+   "in_force_until": "2026-12-31",
+   "summary": "In 2026, a beneficiary under full retirement age loses $1 of benefits for every $2 earned above $24,480 a year ($2,040 a month). In the year of reaching full retirement age, $1 for every $3 above $65,160 ($5,430 a month), counting only earnings before the month of reaching it. Withheld months are added back by recomputing the reduction at full retirement age.",
+   "year": 2026,
+   "monthly_exempt_under_fra": 2040,
+   "monthly_exempt_fra_year": 5430,
+   "withhold_one_per_under_fra": 2,
+   "withhold_one_per_fra_year": 3,
+   "source": {"cite": "SSA, Cost-of-Living Increase and Other Determinations for 2026, 90 FR 49047 (3 November 2025); 20 CFR 404.412 and 404.435", "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/html/2025-19763.htm"}
+  }
+ ]
+}
