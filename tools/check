@@ -206,10 +206,19 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip().splitlines()[-2])
         return 2
     expected = json.loads((ROOT / "tools" / "findings.json").read_text(encoding="utf-8"))
+    cores = {name: (ROOT / "core" / name).read_bytes() for name in ("comis_core.py", "comis_net.py")}
     failed = False
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     for directory in skills:
         errors, findings, meta = check_skill(directory, builtins)
+        # A skill carries exact copies of the shared core; a drifted copy
+        # would ship old fixes, so it fails until tools/sync-core runs.
+        for name, content in cores.items():
+            copy = directory / "scripts" / name
+            if copy.exists() and copy.read_bytes() != content:
+                errors.append(f"scripts/{name} differs from core/{name}; run tools/sync-core")
+        if (directory / "scripts" / "comis_net.py").exists() and not (directory / "scripts" / "comis_core.py").exists():
+            errors.append("scripts/comis_net.py needs scripts/comis_core.py beside it")
         allowed = expected.get(directory.name, {})
         errors += [f"unexpected finding, which makes the owner type override: {f}" for f in findings if f not in allowed]
         errors += [f"tools/findings.json lists a finding that no longer occurs: {f}" for f in allowed if f not in findings]
