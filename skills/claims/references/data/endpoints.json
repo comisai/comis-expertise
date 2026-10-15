@@ -1,0 +1,21 @@
+{
+ "about": "The two public services the command can read, both keyless HTTPS GET through the workbench proxy and the Gate. Each was tested on 2026-10-15. A dataset that carries deprecation metadata is reported, not hidden.",
+ "checked": "2026-10-15",
+ "openfema": {
+  "name": "OpenFEMA Disaster Declarations Summaries, version 2",
+  "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+  "docs": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2",
+  "terms": "https://www.fema.gov/about/openfema/terms-conditions",
+  "credit": "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.",
+  "refresh": "about every 20 minutes",
+  "fields": ["femaDeclarationString", "disasterNumber", "declarationType", "declarationDate", "incidentType", "declarationTitle", "ihProgramDeclared", "iaProgramDeclared", "designatedArea", "fipsCountyCode", "incidentBeginDate", "incidentEndDate", "lastIAFilingDate"],
+  "note": "fipsCountyCode 000 means the whole state was designated. lastIAFilingDate is FEMA's last date to apply for individual assistance, filled only when it was approved. The data is raw from FEMA's systems and FEMA warns it may hold a small share of errors; the disaster's page on fema.gov and DisasterAssistance.gov are the authority."
+ },
+ "nws": {
+  "name": "National Weather Service API, active alerts",
+  "url": "https://api.weather.gov/alerts/active",
+  "docs": "https://www.weather.gov/documentation/services-web-api",
+  "accept": "application/geo+json",
+  "note": "Needs a User-Agent (the shared network module sends one); NWS says a key will replace it later. Alerts are open data, free to use for any purpose. Active alerts only; the endpoint covers alerts issued in the past seven days."
+ }
+}

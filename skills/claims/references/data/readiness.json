@@ -1,0 +1,58 @@
+{
+ "about": "A disaster supplies checklist written in this skill's own words from Ready.gov's Build a Kit page (a US government work), plus the papers that make an insurance claim or a FEMA application easier. Ready.gov page updated 2026-07-01, read 2026-10-15.",
+ "checked": "2026-10-15",
+ "source": {"cite": "Ready.gov, Build A Kit (updated 2026-07-01)", "url": "https://www.ready.gov/kit"},
+ "water_gallons_per_person_per_day": 1,
+ "water_note": "Ready.gov: one gallon of water per person per day for several days, for drinking and sanitation. It does not name a number of days; choose one with --days.",
+ "groups": [
+  {"group": "basic", "items": [
+   "water, one gallon per person per day, for drinking and sanitation",
+   "non-perishable food for several days",
+   "a battery or hand-crank radio, and a NOAA Weather Radio with tone alert",
+   "a flashlight",
+   "a first aid kit",
+   "extra batteries",
+   "a whistle to signal for help",
+   "a dust mask",
+   "plastic sheeting, scissors and duct tape to shelter in place",
+   "moist towelettes, garbage bags and plastic ties for sanitation",
+   "a wrench or pliers to turn off utilities",
+   "a manual can opener",
+   "local maps",
+   "a phone with chargers and a backup battery"
+  ]},
+  {"group": "add for your household", "items": [
+   "soap, hand sanitizer and disinfecting wipes",
+   "prescription medicines",
+   "non-prescription medicines such as pain relievers and antacids",
+   "glasses and contact lens solution",
+   "infant formula, bottles, diapers and wipes, if needed",
+   "pet food and extra water for pets",
+   "cash",
+   "a sleeping bag or warm blanket for each person",
+   "a change of clothes and sturdy shoes for each person",
+   "a fire extinguisher",
+   "matches in a waterproof container",
+   "feminine and personal hygiene items",
+   "paper cups, plates, towels and plastic utensils",
+   "paper and pencil",
+   "books, games or puzzles for children"
+  ]},
+  {"group": "papers for a claim", "items": [
+   "the declarations page and full copy of each insurance policy (home, renters, flood, car)",
+   "the insurer's claim phone number and the agent's contact details",
+   "identification and proof of address for everyone in the household",
+   "proof of ownership or a lease, and the mortgage servicer's contact details",
+   "bank details for direct deposit",
+   "a current home inventory with photos or a walk-through video, stored off-site or in the cloud",
+   "receipts or records for major purchases and recent home improvements"
+  ]},
+  {"group": "keep it ready", "items": [
+   "store kit items in airtight bags in one or two containers you can carry",
+   "keep canned food cool and dry, and boxed food in closed containers",
+   "replace expired items",
+   "review the kit every year as the household changes",
+   "keep smaller kits at work (enough to shelter for at least 24 hours) and in the car"
+  ]}
+ ]
+}
