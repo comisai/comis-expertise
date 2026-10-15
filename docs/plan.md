@@ -46,7 +46,7 @@ output; every import finding listed and explained.
 - `tools/check`, which mirrors Comis's importer and skill filter, and
   `tools/findings.json`.
 - `tools/comis-import.mjs`, which runs Comis's real importer on a commit.
-- The `sales` skill, converted from Harvey, with 17 unit tests.
+- The `sales` skill, converted from Harvey, with 18 unit tests.
 - The Harvey review.
 
 ### 2. Prove it on a real stack (next)

@@ -82,7 +82,7 @@ plan proposes a fix for each.
   the launcher's session check verified the sealed copy.
 - The command's TOON output decodes with `@toon-format/toon` 4.1.1, the
   version Comis pins, including values with commas, colons and quotes.
-- 24 unit tests, network faked.
+- 25 unit tests, network faked.
 - One live run on 2026-10-15 from a laptop, not a workbench:
   `sales mx`, `sales discover plumber --near "Boulder, Colorado"` and
   `sales profile` returned correct results; the MX answers matched `dig`.
