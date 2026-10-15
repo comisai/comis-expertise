@@ -33,6 +33,11 @@ class Holidays(unittest.TestCase):
         self.assertNotIn("2022-12-31", {d.isoformat() for d in core.us_federal_holidays(2022)})
         self.assertIn("2021-12-31", {d.isoformat() for d in core.us_federal_holidays(2021)})
 
+    def test_actual_dates_are_available_for_rules_that_count_them(self):
+        actual = {d.isoformat() for d in core.us_federal_holidays(2026, observed=False)}
+        self.assertIn("2026-07-04", actual)
+        self.assertNotIn("2026-07-03", actual)
+
     def test_years_outside_the_table_are_refused(self):
         with self.assertRaises(core.Failure):
             core.us_federal_holidays(2019)
@@ -111,6 +116,10 @@ class Checks(unittest.TestCase):
         errors, _ = core.lint("Results guaranteed.", banned=("guaranteed",), max_chars=10)
         self.assertEqual(len(errors), 2)
 
+    def test_a_zip_plus_four_is_not_a_social_security_number(self):
+        self.assertEqual(core.lint("Equifax, P.O. Box 105139, Atlanta, GA 30348-5139")[0], [])
+        self.assertTrue(core.lint("SSN 123 45 6789")[0])
+
     def test_a_number_that_fails_luhn_is_not_a_card(self):
         self.assertEqual(core.lint("Order 1234 5678 9012 3456 shipped.")[0], [])
 
@@ -148,6 +157,20 @@ class Runner(unittest.TestCase):
         self.assertIn("demo hello", json.loads(out)["usage"])
         self.assertIn("--times TIMES", json.loads(out)["usage"])
 
+    def test_nested_commands_print_their_own_usage(self):
+        top, common, sub = core.parser("demo", "A demo command.")
+        group = sub.add_parser("rule", parents=[common])
+        inner = group.add_subparsers(dest="action", required=True, parser_class=core.Parser)
+        add = inner.add_parser("add", parents=[common])
+        add.add_argument("--category", required=True)
+        add.set_defaults(run=lambda args: (_ for _ in ()).throw(core.Usage("bad category")))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = core.run(top, ["--json", "rule", "add", "--category", "x"])
+        self.assertEqual(code, 2)
+        self.assertIn("demo rule add", json.loads(out.getvalue())["usage"])
+        self.assertIn("--category CATEGORY", json.loads(out.getvalue())["usage"])
+
     def test_toon_quotes_ambiguous_values(self):
         text = core.toon({"rows": [{"a": "x,y", "b": "true"}], "empty": []})
         self.assertIn('rows[1]{a,b}:\n  "x,y","true"', text)
@@ -176,6 +199,48 @@ class Network(unittest.TestCase):
             net.urllib.request.urlopen = saved
         self.assertEqual(caught.exception.code, "refused")
         self.assertIn("example.com", str(caught.exception))
+
+    def test_error_bodies_are_kept_and_gzip_is_read(self):
+        import email.message
+        import gzip
+        import urllib.error
+        seen = {}
+
+        class Response(io.BytesIO):
+            status = 200
+
+            def __init__(self, body, encoding):
+                super().__init__(body)
+                self.headers = email.message.Message()
+                self.headers["Content-Type"] = "application/json; charset=utf-8"
+                if encoding:
+                    self.headers["Content-Encoding"] = encoding
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def answer(request, timeout):
+            seen["accept"] = request.get_header("Accept-encoding")
+            if request.full_url.endswith("/missing"):
+                headers = email.message.Message()
+                headers["Content-Type"] = "application/json"
+                raise urllib.error.HTTPError(request.full_url, 404, "Not Found", headers,
+                                             io.BytesIO(b'{"error": "No matches found"}'))
+            return Response(gzip.compress(b'{"ok": true}'), "gzip")
+
+        saved = net.urllib.request.urlopen
+        net.urllib.request.urlopen = answer
+        try:
+            self.assertEqual(net.get("https://example.com/data")[2], '{"ok": true}')
+            self.assertEqual(seen["accept"], "gzip")
+            status, kind, body = net.get("https://example.com/missing")
+        finally:
+            net.urllib.request.urlopen = saved
+        self.assertEqual((status, kind), (404, "application/json"))
+        self.assertIn("No matches", body)
 
 
 if __name__ == "__main__":
