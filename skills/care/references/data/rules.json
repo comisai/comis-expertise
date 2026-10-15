@@ -1,0 +1,247 @@
+{
+ "about": "Rules the care command applies, each checked at its primary source on the checked date. HIPAA rules shape who may ask a provider for health information and when the provider must answer; the FDA recall rule says what a recall class means; the FDA guidance rules mark where this skill must stop; the document entries say what each caregiving document is and where the official form comes from. A rule counts only while in force, and the command refuses dates outside covers.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-06", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "hipaa-access-timing",
+   "kind": "access",
+   "summary": "A covered provider or plan must act on a person's request for their own records no later than 30 days after it receives the request. It may extend once, by no more than 30 days, only if within the first 30 days it gives a written statement of the reasons and the date it will finish.",
+   "days": 30,
+   "extension_days": 30,
+   "roll": false,
+   "applies_to": "a request by the person, or by their personal representative acting as the person",
+   "note": "A state law may set a shorter time; the earlier date wins. A release to someone under the person's signed authorization is not a right-of-access request, and this clock does not cover it.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "history": "65 FR 82802 (2000), amended 78 FR 5701 (2013), 78 FR 34266 (2013), 79 FR 7316 (2014)",
+   "source": {"cite": "45 CFR 164.524(b)(2)", "url": "https://www.ecfr.gov/current/title-45/section-164.524"}
+  },
+  {
+   "id": "hipaa-personal-representative",
+   "kind": "authority",
+   "summary": "If, under the law that applies, a person has authority to make health care decisions for an adult, a covered provider or plan must treat that person as the adult's personal representative for the health information relevant to that role. Health care powers of attorney and guardianships come from state law.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "history": "65 FR 82802 (2000); paragraphs (g)(1)-(2) as shown on eCFR for 2026-10-06",
+   "source": {"cite": "45 CFR 164.502(g)(1)-(2)", "url": "https://www.ecfr.gov/current/title-45/section-164.502"}
+  },
+  {
+   "id": "hipaa-family-involvement",
+   "kind": "authority",
+   "summary": "A provider may share with a family member, relative, close friend or anyone the person names the information directly relevant to that person's involvement in care or payment. If the person is present and able, the provider needs their agreement, a chance to object that they do not use, or a reasonable inference that they do not object. If the person is absent or incapacitated, the provider uses professional judgment about the person's best interest.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "history": "65 FR 82802 (2000), amended 67 FR 53270 (2002), 78 FR 5699 (2013)",
+   "source": {"cite": "45 CFR 164.510(b)(1)-(3)", "url": "https://www.ecfr.gov/current/title-45/section-164.510"}
+  },
+  {
+   "id": "auth-information",
+   "kind": "authorization-element",
+   "element": "a specific description of the information to be used or disclosed",
+   "patterns": ["information to be (used|disclosed|released|shared)", "(describe|description of) (the )?(health )?(information|records)", "(records|information) (to be )?(released|disclosed)", "type(s)? of (health )?(information|records)", "specific (information|records)"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(i)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-discloser",
+   "kind": "authorization-element",
+   "element": "the name or specific identification of who may disclose the information",
+   "patterns": ["authori[sz]e\\b.{0,120}\\bto (use|disclose|release|share)", "(provider|person|organization|entity|practice|facility)\\b.{0,40}\\bto (disclose|release)", "\\bfrom:", "disclosing (party|provider|entity|facility)"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(ii)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-recipient",
+   "kind": "authorization-element",
+   "element": "the name or specific identification of who may receive the information",
+   "patterns": ["recipient", "to whom", "released to", "disclosed to", "\\bto:", "receiving (party|person|provider)", "(disclose|release|send|share)\\b.{0,80}\\bto\\b"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(iii)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-purpose",
+   "kind": "authorization-element",
+   "element": "a description of each purpose; \"at the request of the individual\" is enough when the person starts the request",
+   "patterns": ["purpose", "at the request of the individual"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(iv)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-expiration",
+   "kind": "authorization-element",
+   "element": "an expiration date or an expiration event",
+   "patterns": ["expir"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(v)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-signature",
+   "kind": "authorization-element",
+   "element": "the person's signature and the date",
+   "patterns": ["\\bsignature", "\\bsigned\\b"],
+   "also": ["\\bdate"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(vi)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-representative",
+   "kind": "authorization-element",
+   "element": "when a personal representative signs, a description of their authority to act for the person",
+   "when": ["personal representative", "legal representative", "guardian", "power of attorney", "health care proxy", "on behalf of"],
+   "patterns": ["authority to act", "description of (your |the )?(representative'?s? )?authority", "relationship to (the )?(patient|individual)", "basis (of|for) (your |the )?authority", "legal authority"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(1)(vi)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-revoke",
+   "kind": "authorization-element",
+   "element": "a statement of the right to revoke in writing, with the exceptions and how to revoke (or a reference to the notice of privacy practices)",
+   "patterns": ["revok", "revocation"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(2)(i)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-conditioning",
+   "kind": "authorization-element",
+   "element": "a statement on whether treatment, payment, enrollment or eligibility may be conditioned on signing",
+   "patterns": ["condition(ed|ing)?\\b.{0,80}\\b(treatment|payment|enrollment|eligibility)", "(treatment|payment|enrollment|eligibility)\\b.{0,100}\\b(condition|whether (i|you) sign)", "refus\\w* to sign"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(2)(ii)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-redisclosure",
+   "kind": "authorization-element",
+   "element": "a statement that the recipient may disclose the information again and it may no longer be protected",
+   "patterns": ["re-?disclos", "no longer (be )?protected"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)(2)(iii)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "auth-defects",
+   "kind": "authorization-defect",
+   "summary": "An authorization is not valid if its expiration date has passed or its expiration event is known to have happened, if an element is not filled out completely, if it is known to have been revoked, if it is improperly combined or conditioned, or if material information in it is known to be false.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "history": "67 FR 53268 (2002), amended 78 FR 5699 (2013)",
+   "source": {"cite": "45 CFR 164.508(b)(2)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "recall-class-i",
+   "kind": "recall-class",
+   "class": "Class I",
+   "meaning": "a reasonable probability that using or being exposed to the product will cause serious adverse health consequences or death",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "21 CFR 7.3(m)(1)", "url": "https://www.ecfr.gov/current/title-21/section-7.3"}
+  },
+  {
+   "id": "recall-class-ii",
+   "kind": "recall-class",
+   "class": "Class II",
+   "meaning": "use or exposure may cause temporary or medically reversible adverse health consequences, or the probability of serious consequences is remote",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "21 CFR 7.3(m)(2)", "url": "https://www.ecfr.gov/current/title-21/section-7.3"}
+  },
+  {
+   "id": "recall-class-iii",
+   "kind": "recall-class",
+   "class": "Class III",
+   "meaning": "use or exposure is not likely to cause adverse health consequences",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "21 CFR 7.3(m)(3)", "url": "https://www.ecfr.gov/current/title-21/section-7.3"}
+  },
+  {
+   "id": "fda-general-wellness-2026",
+   "kind": "boundary",
+   "summary": "Low-risk wellness software must not include claims, functionality or outputs that prompt or guide specific clinical action or medical management. It may display values, ranges, trends, baselines or longitudinal summaries.",
+   "in_force_from": "2026-01-06",
+   "in_force_until": null,
+   "source": {"cite": "FDA, General Wellness: Policy for Low Risk Devices, final guidance, January 2026 (docket FDA-2014-N-1039)", "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices"}
+  },
+  {
+   "id": "fda-cds-2026",
+   "kind": "boundary",
+   "summary": "FDA's digital health policies continue to apply to software functions that meet the definition of a device, including those intended for use by patients or caregivers. The non-device clinical decision support criteria are written for a health care professional user, so patient-facing recommendations about care stay out of scope.",
+   "in_force_from": "2026-01-06",
+   "in_force_until": null,
+   "source": {"cite": "FDA, Clinical Decision Support Software, final guidance, January 2026 (docket FDA-2017-D-6569)", "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software"}
+  },
+  {
+   "id": "fda-enforcement-discretion-examples",
+   "kind": "boundary",
+   "summary": "FDA lists, among software functions where it intends to exercise enforcement discretion, functions that keep track of medications and provide user-configured reminders, and functions that give patients and caregivers information about drug interactions and safety information as a report. This skill stays narrower: it quotes labels and routes interaction questions to the pharmacist.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "FDA, Examples of Software Functions for Which the FDA Will Exercise Enforcement Discretion (page current as of 2022-09-29)", "url": "https://www.fda.gov/medical-devices/device-software-functions-including-mobile-medical-applications/examples-software-functions-which-fda-will-exercise-enforcement-discretion"}
+  },
+  {
+   "id": "advance-directive",
+   "kind": "document",
+   "name": "Advance directive (living will)",
+   "what": "A legal document in which the person says ahead of time which treatments they want or refuse if they are dying or permanently unconscious, such as breathing machines, resuscitation, tube feeding, dialysis, and organ or tissue donation.",
+   "who": "The person makes it while able to. State law sets the form, the witnesses and any notarization.",
+   "where": "The state's own form: CaringInfo publishes free forms for each state (copyrighted; one copy for personal use, never copied into this skill), or the state health department, attorney general or an elder-law attorney or legal aid office. One state's directive does not always work in another state; make one for each state where the person spends significant time.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "MedlinePlus, Advance Directives (updated 2026-01-13); CaringInfo, Advance directives by state", "url": "https://medlineplus.gov/advancedirectives.html"},
+   "see_also": "https://www.caringinfo.org/planning/advance-directives/by-state/"
+  },
+  {
+   "id": "health-care-proxy",
+   "kind": "document",
+   "name": "Health care proxy (durable power of attorney for health care)",
+   "what": "Names a proxy the person trusts to make health decisions if the person cannot. Under HIPAA, someone with authority under state law to make health care decisions is treated as the person's personal representative.",
+   "who": "The person signs it while able to, under state law. Many state advance directive forms include it.",
+   "where": "The same state forms as the advance directive, or an elder-law attorney or legal aid office.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "MedlinePlus, Advance Directives (updated 2026-01-13); 45 CFR 164.502(g)(2)", "url": "https://medlineplus.gov/advancedirectives.html"}
+  },
+  {
+   "id": "hipaa-authorization",
+   "kind": "document",
+   "name": "HIPAA authorization",
+   "what": "A signed form that lets a provider or plan share the person's health information with someone named, for a stated purpose, until a stated date or event. Each provider or plan usually has its own form.",
+   "who": "The person, or their personal representative, signs it. Check one with care authcheck.",
+   "where": "Ask each provider's office or the plan for its form.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "45 CFR 164.508(c)", "url": "https://www.ecfr.gov/current/title-45/section-164.508"}
+  },
+  {
+   "id": "polst",
+   "kind": "document",
+   "name": "POLST (portable medical orders)",
+   "what": "Turns the wishes of a person with progressing serious illness or frailty into medical orders that tell medical teams how to treat them when they cannot speak for themselves. States use different names for it.",
+   "who": "Completed with the person's clinician, because it is a medical order. Ask the clinician whether it fits.",
+   "where": "The clinician's office; the state's POLST program.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "National POLST", "url": "https://polst.org/"}
+  },
+  {
+   "id": "financial-poa",
+   "kind": "document",
+   "name": "Durable power of attorney for finances",
+   "what": "Names someone to make decisions about money and property for the person: bills, benefits and accounts. It is separate from the health care proxy.",
+   "who": "The person signs it under state law. A lawyer or legal aid office can help; CFPB publishes free guides for people named in one.",
+   "where": "An elder-law attorney or legal aid office; CFPB's Managing Someone Else's Money guides.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "CFPB, Managing someone else's money", "url": "https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/"}
+  }
+ ]
+}
