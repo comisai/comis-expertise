@@ -134,9 +134,15 @@ def parser(prog: str, description: str):
 def run(top: Parser, argv: list[str] | None = None) -> int:
     """Parse, run the chosen command, and turn errors into the AXI shapes.
     A handler takes (args) and returns an exit code or None."""
-    sub = next(a for a in top._actions if isinstance(a, argparse._SubParsersAction))
-    for p in sub.choices.values():
-        p.set_defaults(usage=p.format_usage())
+    # Every command, nested ones included, records its own usage once all
+    # its arguments exist, for errors raised after parsing.
+    def record(parent: argparse.ArgumentParser) -> None:
+        for action in parent._actions:
+            if isinstance(action, argparse._SubParsersAction):
+                for child in action.choices.values():
+                    child.set_defaults(usage=child.format_usage())
+                    record(child)
+    record(top)
     raw = argv if argv is not None else sys.argv[1:]
     as_json = "--json" in raw
     args = None
@@ -302,27 +308,30 @@ def _observed(day: date) -> date:
     return day
 
 
-def us_federal_holidays(year: int) -> dict[date, str]:
-    """The observed US federal holidays of a year, for years this module
-    covers; other years are refused rather than guessed."""
+def us_federal_holidays(year: int, observed: bool = True) -> dict[date, str]:
+    """The US federal holidays of a year, for years this module covers;
+    other years are refused rather than guessed. By default the observed
+    dates; with observed=False the actual dates, for rules that count
+    those (a holiday on a weekend then stays on the weekend)."""
     if not HOLIDAY_YEARS[0] <= year <= HOLIDAY_YEARS[1]:
         raise Failure("unsupported_date", f"US federal holidays are known here only for "
                       f"{HOLIDAY_YEARS[0]}–{HOLIDAY_YEARS[1]}; {year} is outside that.")
+    shift = _observed if observed else (lambda day: day)
     days = {
-        _observed(date(year, 1, 1)): "New Year's Day",
+        shift(date(year, 1, 1)): "New Year's Day",
         _nth_weekday(year, 1, 0, 3): "Birthday of Martin Luther King, Jr.",
         _nth_weekday(year, 2, 0, 3): "Washington's Birthday",
         _last_weekday(year, 5, 0): "Memorial Day",
-        _observed(date(year, 6, 19)): "Juneteenth National Independence Day",
-        _observed(date(year, 7, 4)): "Independence Day",
+        shift(date(year, 6, 19)): "Juneteenth National Independence Day",
+        shift(date(year, 7, 4)): "Independence Day",
         _nth_weekday(year, 9, 0, 1): "Labor Day",
         _nth_weekday(year, 10, 0, 2): "Columbus Day",
-        _observed(date(year, 11, 11)): "Veterans Day",
+        shift(date(year, 11, 11)): "Veterans Day",
         _nth_weekday(year, 11, 3, 4): "Thanksgiving Day",
-        _observed(date(year, 12, 25)): "Christmas Day",
+        shift(date(year, 12, 25)): "Christmas Day",
     }
     # New Year's Day on a Saturday is observed on 31 December of the year before.
-    following = _observed(date(year + 1, 1, 1))
+    following = shift(date(year + 1, 1, 1))
     if following.year == year:
         days[following] = "New Year's Day"
     return {d: n for d, n in days.items() if d.year == year}
@@ -444,7 +453,8 @@ def unbacked(draft: str, sources: str) -> tuple[list[str], list[str]]:
     return numbers, names
 
 
-_SSN = re.compile(r"\b(?!000|666|9\d\d)\d{3}[- ]?(?!00)\d{2}[- ]?(?!0000)\d{4}\b")
+# The same separator both times, so a ZIP+4 code (30348-5139) is not a match.
+_SSN = re.compile(r"\b(?!000|666|9\d\d)\d{3}([- ]?)(?!00)\d{2}\1(?!0000)\d{4}\b")
 _CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 _PLACEHOLDER = re.compile(r"\{\{\s*[\w ]+\s*\}\}|\[(?:your|company|name|client|date|amount|address|title)[^\]]*\]|\bXX+\b|TODO|TBD",
                           re.I)
