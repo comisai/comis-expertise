@@ -1,0 +1,62 @@
+{
+ "about": "How the comps command screens the owner's comparable sales and decides go or no-go for a property-tax appeal. These are methods, not law: each county sets its own rules on evidence and deadlines. Adapted from three MIT-licensed tools (credited in NOTICE): chaoz23/king-county-property-tax-appeal (time window, size band, minimum three sales, low-end opinion, the go/no-go stop rules), mattjonesorg/cook-county-tax-appeal-comps (the assessor's own comparable criteria: half a mile, 10 percent size, 15 years of age; comps that sold below their implied assessment) and ccao-data/model-sales-val (sales under $10,000, family-name matches, company buyers and sellers, resales within a year, price outliers beyond two standard deviations). The covers window bounds the valuation date the owner gives.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2018-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "window",
+   "in_force_from": null, "in_force_until": null,
+   "max_days": 548, "preferred_days": 365,
+   "text": "Use sales within about 18 months of the valuation date; prefer those within 12 months and adjust older ones for market change.",
+   "source": {"cite": "chaoz23/king-county-property-tax-appeal, scripts/fetch_comps.py and SKILL.md stage 3 (MIT)", "url": "https://github.com/chaoz23/king-county-property-tax-appeal"}
+  },
+  {
+   "id": "size",
+   "in_force_from": null, "in_force_until": null,
+   "close": 0.10, "max": 0.20,
+   "text": "Living area within 10 percent is close (the Cook County assessor's default comparable search); up to 20 percent is usable with an adjustment; beyond that the sale is left out.",
+   "source": {"cite": "mattjonesorg/cook-county-tax-appeal-comps, comps.py SQFT_TOLERANCE; chaoz23/king-county-property-tax-appeal SKILL.md stage 3 (both MIT)", "url": "https://github.com/mattjonesorg/cook-county-tax-appeal-comps"}
+  },
+  {
+   "id": "age",
+   "in_force_from": null, "in_force_until": null,
+   "years": 15,
+   "text": "Year built within 15 years of the subject (the Cook County assessor's default comparable search).",
+   "source": {"cite": "mattjonesorg/cook-county-tax-appeal-comps, comps.py AGE_TOLERANCE_YEARS (MIT)", "url": "https://github.com/mattjonesorg/cook-county-tax-appeal-comps"}
+  },
+  {
+   "id": "radius",
+   "in_force_from": null, "in_force_until": null,
+   "miles": 0.5,
+   "text": "Within half a mile and the same neighborhood first (the Cook County assessor's default comparable search); widen only as needed, and say so.",
+   "source": {"cite": "mattjonesorg/cook-county-tax-appeal-comps, comps.py SEARCH_RADIUS_MILES (MIT)", "url": "https://github.com/mattjonesorg/cook-county-tax-appeal-comps"}
+  },
+  {
+   "id": "open-market",
+   "in_force_from": null, "in_force_until": null,
+   "min_price": 10000, "resale_days": 365, "outlier_sd": 2.0, "outlier_floor": 0.05,
+   "text": "Leave out sales that were not open-market (family, estate, foreclosure or bank sale, short sale, auction, court-ordered, government, quitclaim, partial interest, trade or gift, multi-parcel), sales under $10,000, and sales where buyer and seller share a family name. Flag a company, bank or trust as a party, and a resale within a year. With five or more sales, leave out a price per square foot more than two standard deviations from the mean of the other sales on the log scale. The assessor's model measures each sale against a large group; with the owner's handful of sales, each is measured against the others and the spread is taken as at least 0.05 (about 5 percent), so ordinary variation among close sales is not flagged. That adaptation is this skill's.",
+   "source": {"cite": "ccao-data/model-sales-val, README and src/model.py; chaoz23/king-county-property-tax-appeal, scripts/fetch_comps.py exclude codes (both MIT)", "url": "https://github.com/ccao-data/model-sales-val"}
+  },
+  {
+   "id": "minimum",
+   "in_force_from": null, "in_force_until": null,
+   "sales": 3,
+   "text": "Fewer than three usable open-market sales near the valuation date is no case.",
+   "source": {"cite": "chaoz23/king-county-property-tax-appeal, SKILL.md 'When NOT to proceed' (MIT)", "url": "https://github.com/chaoz23/king-county-property-tax-appeal"}
+  },
+  {
+   "id": "reconcile",
+   "in_force_from": null, "in_force_until": null,
+   "text": "Adjust each sale toward the subject (a better comp is adjusted down, a worse one up), never treat an unknown as zero, weight sales with smaller total adjustments more, and state the opinion of value at the well-supported low end: the average of the lower half of the adjusted prices, rounded to $1,000.",
+   "source": {"cite": "chaoz23/king-county-property-tax-appeal, scripts/adjust_and_value.py and references/adjustment-methodology.md (MIT)", "url": "https://github.com/chaoz23/king-county-property-tax-appeal"}
+  },
+  {
+   "id": "decision",
+   "in_force_from": null, "in_force_until": null,
+   "threshold_pct": 5,
+   "text": "Go when the central value from the sales is below the market value the assessment implies by at least the threshold (5 percent unless the owner sets another), with at least three usable sales. Borderline when it is below by less. No-go when the sales support the assessment or there are too few of them.",
+   "source": {"cite": "Skill default, built on the stop rules of chaoz23/king-county-property-tax-appeal (MIT)", "url": "https://github.com/chaoz23/king-county-property-tax-appeal"}
+  }
+ ]
+}

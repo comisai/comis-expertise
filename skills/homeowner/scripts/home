@@ -1,0 +1,1485 @@
+#!/usr/bin/env python3
+"""home: the money side of a US home, for the owner's review.
+
+Counts the Loan Estimate and Closing Disclosure dates and checks one
+against the other under TRID; builds an amortization schedule and the
+Homeowners Protection Act dates for private mortgage insurance; compares
+loan offers over the owner's holding period; benchmarks closing costs
+against HMDA loans in the owner's county; looks up conforming loan limits;
+and screens the owner's comparable sales for a property-tax appeal.
+
+Information, not legal or financial advice: the owner decides, signs and
+files. Every rule with legal or money effect comes from a dated file in
+references/data/, and dates outside a file's window are refused. Only
+`home bench` reads the network, with keyless GETs to the HMDA Data Browser.
+"""
+
+from __future__ import annotations
+
+import csv
+import functools
+import io
+import json
+import math
+import os
+import re
+import statistics
+import sys
+import urllib.parse
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import comis_net as net  # noqa: E402
+from comis_core import (Failure, Rules, Usage, add_business_days, add_months, count, deadline,  # noqa: E402
+                        emit, lint, now, open_store, parse_date, parser, read_document, run, state_dir,
+                        today, unbacked, us_federal_holidays)
+
+DATA = Path(__file__).resolve().parent.parent / "references" / "data"
+NAME = "homeowner"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS items (
+  id INTEGER PRIMARY KEY,
+  kind TEXT NOT NULL,
+  label TEXT NOT NULL,
+  due TEXT NOT NULL,
+  basis TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'open',
+  created TEXT NOT NULL,
+  closed TEXT
+);
+CREATE TABLE IF NOT EXISTS decisions (
+  id INTEGER PRIMARY KEY,
+  label TEXT NOT NULL,
+  made TEXT NOT NULL,
+  verdict TEXT NOT NULL,
+  data TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bench (
+  key TEXT PRIMARY KEY,
+  fetched TEXT NOT NULL,
+  total INTEGER NOT NULL,
+  rows TEXT NOT NULL
+);
+"""
+
+DISCLAIMER = "Information for your review, not legal or financial advice."
+
+
+# ── Shared helpers ──────────────────────────────────────────────────────
+
+@functools.lru_cache(maxsize=None)
+def rules(name: str) -> Rules:
+    return Rules.load(DATA / f"{name}.json")
+
+
+def number(text, label: str):
+    """A number from a document or flag: $, commas and spaces dropped,
+    (parentheses) negative, blank or NA as None."""
+    if text is None:
+        return None
+    value = str(text).strip()
+    if not value or value.lower() in ("na", "n/a", "-", "none", "exempt"):
+        return None
+    negative = value.startswith("(") and value.endswith(")")
+    value = re.sub(r"[,$\s()]", "", value).rstrip("%")
+    try:
+        result = float(value)
+    except ValueError:
+        raise Failure("bad_value", f"{label}: {text!r} is not a number.") from None
+    return -result if negative else result
+
+
+def money(value):
+    """Rounded to cents; whole amounts print without a fraction."""
+    if value is None:
+        return None
+    value = round(value + 0.0, 2)
+    return int(value) if value == int(value) else value
+
+
+def dollars(value) -> str:
+    return f"${value:,.0f}" if value is not None else "unknown"
+
+
+def cite(rule: dict) -> str:
+    return rule["source"]["cite"]
+
+
+def check_label(label: str) -> str:
+    label = " ".join(label.split())
+    if re.search(r"\d{6,}", label):
+        raise Usage("The label holds a long number; keep loan, account and parcel numbers out of the tracker.")
+    if not label:
+        raise Usage("Give a short label.")
+    return label[:80]
+
+
+def store():
+    return open_store(NAME, SCHEMA)
+
+
+def positive(value, label: str):
+    if value is None or value <= 0:
+        raise Usage(f"{label} must be a positive number.")
+    return value
+
+
+# ── Business days under TRID ────────────────────────────────────────────
+
+# The four fixed-date holidays the commentary names, and Juneteenth, which
+# 5 U.S.C. 6103(a) added in 2021: under the precise rule each counts on its
+# own date, and an observed weekday stays a business day (comment 2(a)(6)-2).
+FIXED_HOLIDAYS = {"New Year's Day": (1, 1), "Juneteenth National Independence Day": (6, 19),
+                  "Independence Day": (7, 4), "Veterans Day": (11, 11), "Christmas Day": (12, 25)}
+
+
+@functools.lru_cache(maxsize=None)
+def precise_holidays(year: int) -> frozenset:
+    floating = {day for day, name in us_federal_holidays(year).items() if name not in FIXED_HOLIDAYS}
+    return frozenset(floating | {date(year, m, d) for m, d in FIXED_HOLIDAYS.values()})
+
+
+def business_day(day: date, counting: str, saturdays: bool = False) -> bool:
+    if counting == "precise":
+        return day.weekday() != 6 and day not in precise_holidays(day.year)
+    if day.weekday() == 6 or (day.weekday() == 5 and not saturdays):
+        return False
+    return day not in us_federal_holidays(day.year)
+
+
+def shift(day: date, n: int, counting: str, saturdays: bool = False) -> date:
+    """n business days after day (or before it when n is negative), not
+    counting day itself."""
+    if counting == "general" and not saturdays and n >= 0:
+        return add_business_days(day, n)
+    step = 1 if n >= 0 else -1
+    for _ in range(abs(n)):
+        day += timedelta(days=step)
+        while not business_day(day, counting, saturdays):
+            day += timedelta(days=step)
+    return day
+
+
+def cmd_dates(args):
+    trid = rules("trid")
+    names = ("application", "le_sent", "cd_sent", "cd_received", "closing", "changed", "locked")
+    given = {k: parse_date(getattr(args, k), "--" + k.replace("_", "-")) for k in names if getattr(args, k)}
+    if not given:
+        raise Usage("Give at least one date: --application, --le-sent, --cd-sent, --cd-received, --closing, "
+                    "--changed or --locked.", args.usage)
+    sat = args.lender_saturdays
+    rows, checks = [], []
+
+    def add(event: str, day: date, rule_id: str, anchor: date):
+        rule = trid.get(rule_id, anchor)
+        rows.append({"event": event, "date": day.isoformat(), "weekday": day.strftime("%A"),
+                     "counting": rule.get("counting", ""), "cite": cite(rule)})
+        return day
+
+    if "application" in given:
+        a = given["application"]
+        le_due = add("Loan Estimate delivered or mailed by", shift(a, 3, "general", sat), "le-delivery", a)
+        if "le_sent" in given:
+            late = given["le_sent"] > le_due
+            checks.append({"check": "Loan Estimate sent on time", "result": "late" if late else "ok",
+                           "detail": f"sent {given['le_sent']}, due by {le_due}"})
+    if "le_sent" in given:
+        s = given["le_sent"]
+        if not args.in_person:
+            add("Loan Estimate counts as received", shift(s, 3, "precise"), "le-mailbox", s)
+        earliest = add("Earliest closing after the Loan Estimate", shift(s, 7, "precise"), "le-waiting", s)
+        add("Say you intend to proceed by (later, the lender may revise)", shift(s, 10, "general", sat),
+            "le-expiration", s)
+        if "closing" in given:
+            early = given["closing"] < earliest
+            checks.append({"check": "Seven-business-day wait after the Loan Estimate", "result": "too_early" if early else "ok",
+                           "detail": f"closing {given['closing']}, earliest {earliest}"})
+    received = given.get("cd_received")
+    if received is None and "cd_sent" in given:
+        s = given["cd_sent"]
+        received = s if args.in_person else add("Closing Disclosure counts as received", shift(s, 3, "precise"),
+                                                "cd-mailbox", s)
+    if received is not None:
+        earliest = add("Earliest closing after the Closing Disclosure", shift(received, 3, "precise"), "cd-receipt", received)
+        if "closing" in given:
+            early = given["closing"] < earliest
+            checks.append({"check": "Three-business-day wait after the Closing Disclosure",
+                           "result": "too_early" if early else "ok",
+                           "detail": f"received {received}, closing {given['closing']}, earliest {earliest}"})
+    if "closing" in given:
+        c = given["closing"]
+        last_receipt = add("Closing Disclosure must be received by", shift(c, -3, "precise"), "cd-receipt", c)
+        add("Closing Disclosure mailed or emailed by", shift(last_receipt, -3, "precise"), "cd-mailbox", c)
+        add("First Loan Estimate delivered or mailed by", shift(c, -7, "precise"), "le-waiting", c)
+        revised = add("Any revised Loan Estimate received by", shift(c, -4, "precise"), "revised-le-receipt", c)
+        add("Any revised Loan Estimate mailed or emailed by", shift(revised, -3, "precise"), "revised-le-receipt", c)
+        rule = trid.get("cure-refund", c)
+        due = c + timedelta(days=rule["days"])
+        rows.append({"event": "Lender refunds any tolerance overcharge by", "date": due.isoformat(),
+                     "weekday": due.strftime("%A"), "counting": "calendar", "cite": cite(rule)})
+    if "changed" in given:
+        x = given["changed"]
+        add("Revised estimate for the changed circumstance due by", shift(x, 3, "general", sat), "revised-le-timing", x)
+    if "locked" in given:
+        k = given["locked"]
+        add("Revised Loan Estimate with the locked rate due by", shift(k, 3, "general", sat), "rate-lock-le", k)
+    rows.sort(key=lambda r: r["date"])
+    notes = ["General business days assume the lender is open Monday to Friday except federal holidays"
+             + (" and Saturdays" if sat else "") + "; the precise rule counts Saturdays and skips Sundays and holidays.",
+             "A fixed-date holiday counts on its own date under the precise rule (Juneteenth included); "
+             "an observed Friday or Monday is still a business day."]
+    if any(c["result"] == "too_early" for c in checks):
+        notes.append(trid.get("waiver", min(given.values()))["text"])
+    hints = ["home le-cd <filled file> --closing <date>"]
+    if "closing" in given:
+        last = shift(given["closing"], -3, "precise")
+        hints.append(f"home track add --kind closing --label \"Closing Disclosure must arrive\" --due {last}")
+    summary = count(len(rows), "date") + (f"; {count(len(checks), 'check')}" if checks else "")
+    emit(args, {"summary": summary, "dates": rows, "checks": checks or [], "notes": notes,
+                "rules_checked": trid.checked}, hints)
+
+
+# ── Loan Estimate against Closing Disclosure ────────────────────────────
+
+TEMPLATE = """# Fill le and cd with the amounts the owner pays, from the Loan Estimate (page 2) and the final
+# Closing Disclosure (page 2, borrower-paid columns). Leave cd blank for a service that was not
+# performed. paid_to: lender, broker, affiliate, third_party or government. shopped (sections C and H):
+# list (a provider on the lender's list, or none chosen), own (a provider not on the list) or
+# not_required (a service the lender did not require). category overrides: zero, ten or unlimited.
+section,line,le,cd,paid_to,shopped,category
+A,Origination fee,,,lender,,
+A,Discount points,,,lender,,
+B,Appraisal fee,,,third_party,,
+B,Credit report fee,,,third_party,,
+B,Flood determination fee,,,third_party,,
+C,Title - Settlement agent fee,,,third_party,list,
+C,Title - Lender's title insurance,,,third_party,list,
+C,Survey fee,,,third_party,list,
+E,Recording fees,,,government,,
+E,Transfer taxes,,,government,,
+F,Homeowner's insurance premium,,,third_party,,
+F,Prepaid interest,,,lender,,
+F,Property taxes,,,government,,
+G,Initial escrow payment at closing,,,,,
+H,Owner's title insurance,,,third_party,not_required,
+J,Lender credits,,,lender,,
+terms,loan_amount,,,,,
+terms,interest_rate,,,,,
+terms,monthly_principal_interest,,,,,
+terms,apr,,,,,
+terms,loan_product,,,,,
+terms,prepayment_penalty,,,,,
+terms,balloon_payment,,,,,
+terms,cash_to_close,,,,,
+"""
+
+PAID_TO = {"", "lender", "broker", "affiliate", "third_party", "government"}
+SHOPPED = {"", "list", "own", "not_required"}
+TERM_NAMES = ("loan_amount", "interest_rate", "monthly_principal_interest", "apr", "loan_product",
+              "prepayment_penalty", "balloon_payment", "cash_to_close")
+YES = {"yes", "y", "true", "1"}
+NO = {"no", "n", "false", "0", "none"}
+
+
+def classify(section: str, line: str, paid_to: str, shopped: str, override: str):
+    """The tolerance bucket for one charge: zero, ten, unlimited, credit or
+    None when the file must say more. Returns (bucket, rule id, reason)."""
+    low = line.lower()
+    if override:
+        return override, f"tol-{override}" if override != "credit" else "tol-lender-credits", "category given in the file"
+    if section == "J" or "lender credit" in low:
+        return "credit", "tol-lender-credits", "lender credits"
+    if section == "A":
+        return "zero", "tol-zero", "origination charges go to the lender or broker"
+    if section == "B":
+        return "zero", "tol-zero", "a service the owner could not shop for"
+    if section in ("C", "H"):
+        if paid_to in ("lender", "broker", "affiliate"):
+            return "zero", "tol-zero", "paid to the lender, the broker or an affiliate"
+        if shopped == "not_required":
+            return "unlimited", "tol-unlimited", "a service the lender did not require"
+        if shopped == "own":
+            return "unlimited", "tol-unlimited", "the owner chose a provider not on the lender's list"
+        if section == "C" or shopped == "list":
+            return "ten", "tol-ten", "the owner could shop and used a listed provider or chose none"
+        return None, "", "say whether the lender required this service (shopped: list, own or not_required)"
+    if section == "E":
+        if "transfer" in low:
+            return "zero", "tol-zero", "transfer taxes"
+        if "record" in low:
+            return "ten", "tol-ten", "recording fees"
+        return None, "", "say whether this is a recording fee or a transfer tax (category column)"
+    if section == "F":
+        if "mortgage insurance" in low:
+            return None, "", "ask the lender which tolerance applies to prepaid mortgage insurance (category column)"
+        if "interest" in low or "tax" in low or re.search(r"homeowner|hazard|property insurance|flood|wind", low):
+            return "unlimited", "tol-unlimited", "prepaid interest, property insurance or property taxes"
+        return None, "", "name the prepaid item or give its category"
+    if section == "G":
+        return "unlimited", "tol-unlimited", "escrow deposits"
+    return None, "", "give a section A, B, C, E, F, G, H or J"
+
+
+def read_table(path: str) -> list[dict]:
+    text = read_document(path)
+    lines = [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    reader = csv.DictReader(io.StringIO("\n".join(lines)))
+    if not reader.fieldnames:
+        raise Failure("empty", f"{path} has no rows.")
+    reader.fieldnames = [f.strip().lower().replace(" ", "_") for f in reader.fieldnames]
+    return [{k: (v or "").strip() for k, v in row.items() if k} for row in reader]
+
+
+def yes_no(text: str):
+    low = text.strip().lower()
+    return True if low in YES else False if low in NO else None
+
+
+def cmd_lecd(args):
+    if args.template:
+        path = Path(args.out) if args.out else state_dir(NAME) / "le-cd.csv"
+        if path.exists() and not args.force:
+            raise Failure("exists", f"{path} already exists; fill it in, or add --force to start over.")
+        path.write_text(TEMPLATE, encoding="utf-8")
+        rows = sum(1 for line in TEMPLATE.splitlines() if line and not line.startswith("#")) - 1
+        emit(args, {"template": str(path), "rows": rows},
+             [f"home le-cd {path} --closing <date>"])
+        return
+    if not args.file:
+        raise Usage("Give the filled file, or --template to write one.", args.usage)
+    trid = rules("trid")
+    closing = parse_date(args.closing, "--closing") if args.closing else today(args)
+    for rule_id in ("tol-zero", "tol-ten", "tol-unlimited", "tol-lender-credits", "cure-refund", "apr-tolerance"):
+        trid.get(rule_id, closing)
+    limit = trid.get("tol-ten", closing)["limit"]
+    charges, terms, unclassified, questions, shoppable = [], {}, [], [], []
+    zero_excess = ten_le = ten_cd = credit_le = credit_cd = 0.0
+    for index, row in enumerate(read_table(args.file), start=2):
+        section = row.get("section", "").upper()
+        line = row.get("line", "")
+        if section == "TERMS":
+            if line not in TERM_NAMES:
+                raise Failure("bad_row", f"Row {index}: unknown term {line!r}; use one of {', '.join(TERM_NAMES)}.")
+            terms[line] = (row.get("le", ""), row.get("cd", ""))
+            continue
+        if not section and not line:
+            continue
+        paid_to, shopped = row.get("paid_to", "").lower(), row.get("shopped", "").lower()
+        override = row.get("category", "").lower()
+        if paid_to not in PAID_TO or shopped not in SHOPPED or override not in ("", "zero", "ten", "unlimited", "credit"):
+            raise Failure("bad_row", f"Row {index} ({line}): paid_to, shopped or category has a value "
+                          "the template does not list.")
+        le, cd = number(row.get("le"), f"row {index} le"), number(row.get("cd"), f"row {index} cd")
+        if le is None and cd is None:
+            continue
+        bucket, rule_id, reason = classify(section, line, paid_to, shopped, override)
+        change = (cd or 0) - (le or 0) if cd is not None else None
+        flag = ""
+        if bucket == "zero" and cd is not None and cd > (le or 0):
+            zero_excess += cd - (le or 0)
+            flag = "over the estimate" if le is not None else "not on the Loan Estimate"
+        elif bucket == "ten":
+            if cd is None:
+                flag = "not performed; left out of the estimate total"
+            else:
+                ten_le += le or 0
+                ten_cd += cd
+                flag = "not on the Loan Estimate; counts in the total" if le is None else ""
+        elif bucket == "credit":
+            credit_le += abs(le or 0)
+            credit_cd += abs(cd or 0)
+            change = (abs(cd or 0) - abs(le or 0))
+            flag = "credit went down" if abs(cd or 0) < abs(le or 0) else ""
+        elif bucket == "unlimited" and cd and not le:
+            flag = "not on the Loan Estimate; ask why"
+            questions.append(f"{line} was not on the Loan Estimate. A required item the lender knew about is "
+                             "judged at zero tolerance; ask what information it lacked.")
+        elif bucket is None:
+            unclassified.append(f"{section} {line}: {reason}")
+            flag = "needs a category"
+        if section == "C" and paid_to in ("", "third_party") and bucket == "ten" and cd is not None:
+            shoppable.append(line)
+        charges.append({"section": section, "line": line, "le": money(le), "cd": money(cd),
+                        "change": money(change), "tolerance": bucket or "unknown", "flag": flag})
+    ten_limit = round(ten_le * (1 + limit), 2)
+    ten_excess = max(0.0, round(ten_cd - ten_limit, 2))
+    shortfall = max(0.0, round(credit_le - credit_cd, 2))
+    refund = round(zero_excess + ten_excess + shortfall, 2)
+    term_rows = compare_terms(terms, trid, closing, args.irregular)
+    if shoppable:
+        questions.insert(0, f"Is any of these providers an affiliate of the lender: {', '.join(shoppable)}? "
+                            "A charge paid to an affiliate has zero tolerance.")
+    over = [c for c in charges if c["flag"] in ("over the estimate", "not on the Loan Estimate", "credit went down")]
+    if refund:
+        summary = (f"Possible overcharge {'of at least ' if unclassified else ''}{dollars(refund)}: "
+                   "the lender cures it by refund within 60 days of closing.")
+    else:
+        summary = "No charge is above its tolerance on these numbers."
+    if unclassified:
+        n = len(unclassified)
+        summary += f" {count(n, 'line')} {'needs' if n == 1 else 'need'} a category first."
+    data = {
+        "summary": summary,
+        "closing": closing.isoformat(),
+        "refund_by": (closing + timedelta(days=trid.get("cure-refund", closing)["days"])).isoformat(),
+        "zero_tolerance": {"lines_over": len([c for c in over if c["tolerance"] == "zero"]), "excess": money(zero_excess)},
+        "ten_percent": {"estimated": money(ten_le), "paid": money(ten_cd), "limit": money(ten_limit),
+                        "excess": money(ten_excess)},
+        "lender_credits": {"estimated": money(credit_le), "given": money(credit_cd), "shortfall": money(shortfall)},
+        "possible_refund": money(refund),
+        "charges": charges,
+        "terms": term_rows,
+        "unclassified": unclassified,
+        "questions": questions + [
+            "Did the lender issue a revised Loan Estimate? Ask for the reason; a valid changed circumstance, "
+            "a change you asked for or a rate lock resets the baseline for the charges it affected."],
+        "notes": [DISCLAIMER, "Compare the amounts you pay. Seller-paid and lender-paid amounts are not your charges."],
+    }
+    if not charges:
+        data["charges"] = []
+        data["summary"] = "No charges with amounts in the file; fill le and cd first."
+    hints = ["home dates --cd-received <date> --closing <date>", "home lint <your letter to the lender> --sources <this file>"]
+    emit(args, data, hints)
+
+
+def compare_terms(terms: dict, trid: Rules, day: date, irregular: bool) -> list[dict]:
+    rows = []
+    tolerance = trid.get("apr-tolerance", day)["irregular" if irregular else "regular"]
+    for name in TERM_NAMES:
+        if name not in terms:
+            continue
+        le, cd = terms[name]
+        if not le and not cd:
+            continue
+        flag = ""
+        if name in ("loan_product",):
+            if le and cd and le.strip().lower() != cd.strip().lower():
+                flag = "product changed: after a first Closing Disclosure this starts a new three-business-day wait"
+        elif name in ("prepayment_penalty", "balloon_payment"):
+            before, after = yes_no(le), yes_no(cd)
+            if before is False and after is True:
+                flag = ("prepayment penalty added: after a first Closing Disclosure this starts a new three-business-day wait"
+                        if name == "prepayment_penalty" else "balloon payment added: ask why")
+        else:
+            a, b = number(le, f"{name} le"), number(cd, f"{name} cd")
+            if a is not None and b is not None and abs(b - a) > 1e-9:
+                if name == "apr":
+                    move = b - a
+                    if move > tolerance + 1e-9:
+                        flag = (f"APR up {move:.3f} points, more than the {tolerance} tolerance: if this happened after a "
+                                "first Closing Disclosure, a new three-business-day wait applies")
+                    elif move < -tolerance - 1e-9:
+                        flag = "APR down beyond the tolerance: a drop from lower charges usually needs no new wait; ask"
+                    else:
+                        flag = "APR changed within the tolerance"
+                else:
+                    flag = "changed: ask the lender why and whether a revised Loan Estimate explained it"
+        show = lambda v: v if name in ("loan_product", "prepayment_penalty", "balloon_payment") else money(  # noqa: E731
+            number(v, name)) if v else None
+        rows.append({"term": name, "le": show(le), "cd": show(cd), "flag": flag})
+    return rows
+
+
+# ── Amortization and PMI ────────────────────────────────────────────────
+
+def monthly_payment(amount: float, rate: float, months: int) -> float:
+    r = rate / 1200
+    if r == 0:
+        return round(amount / months, 2)
+    return round(amount * r / (1 - (1 + r) ** -months), 2)
+
+
+def schedule(amount: float, rate: float, months: int, extra: float = 0.0, extra_from: int = 1):
+    """Monthly payment and rows (n, interest, principal, extra, balance),
+    rounded to cents each month as servicers do; the last payment clears
+    the balance."""
+    r = rate / 1200
+    pay = monthly_payment(amount, rate, months)
+    balance = round(amount, 2)
+    rows, n = [], 0
+    while balance > 0 and n < months:
+        n += 1
+        interest = round(balance * r, 2)
+        principal = round(pay - interest, 2)
+        if principal >= balance or n == months:
+            principal = balance
+        more = round(min(extra if n >= extra_from else 0.0, balance - principal), 2)
+        balance = round(balance - principal - more, 2)
+        rows.append((n, interest, principal, more, balance))
+    return pay, rows
+
+
+def term_args(args):
+    amount = positive(args.amount, "--amount")
+    months = args.months or (round(args.years * 12) if args.years else 0)
+    if not 1 <= months <= 480:
+        raise Usage("Give --years (or --months) for a term of 1 to 480 months.")
+    return amount, months
+
+
+def check_rate(rate) -> float:
+    if rate is None or rate < 0 or rate > 30:
+        raise Usage("A rate is the annual note rate in percent, such as 6.5.")
+    return rate
+
+
+def loan_args(args):
+    amount, months = term_args(args)
+    return amount, check_rate(args.rate), months
+
+
+def cmd_amortize(args):
+    amount, rate, months = loan_args(args)
+    first = parse_date(args.first_payment, "--first-payment") if args.first_payment else None
+    extra = args.extra or 0.0
+    if extra < 0:
+        raise Usage("--extra must not be negative.")
+    pay, base = schedule(amount, rate, months)
+    plan = schedule(amount, rate, months, extra, args.extra_from)[1] if extra else base
+    by_month = args.by == "month"
+    table = []
+    step = 1 if by_month else 12
+    for start in range(0, len(plan), step):
+        block = plan[start:start + step]
+        n_last = block[-1][0]
+        row = {"payments": f"{block[0][0]}-{n_last}" if not by_month else str(n_last),
+               "interest": money(sum(b[1] for b in block)), "principal": money(sum(b[2] for b in block)),
+               "extra": money(sum(b[3] for b in block)), "balance": money(block[-1][4])}
+        if first:
+            row["through"] = add_months(first, n_last - 1).isoformat()
+        table.append(row)
+    total_interest = sum(b[1] for b in base)
+    data = {
+        "summary": f"{dollars(amount)} at {rate}% for {months} months: ${pay:,.2f} a month before taxes and insurance.",
+        "monthly_payment": money(pay),
+        "total_interest": money(total_interest),
+        "payoff": add_months(first, len(base) - 1).isoformat() if first else f"payment {len(base)}",
+    }
+    if extra:
+        plan_interest = sum(b[1] for b in plan)
+        data["with_extra"] = {"extra_each_month": money(extra), "starting_payment": args.extra_from,
+                              "payments": len(plan), "months_saved": len(base) - len(plan),
+                              "interest_saved": money(total_interest - plan_interest),
+                              "payoff": add_months(first, len(plan) - 1).isoformat() if first else f"payment {len(plan)}"}
+    data["schedule"] = table
+    data["notes"] = ["Rounded to cents each month; the servicer's own schedule governs.",
+                     "Extra payments lower the balance sooner but do not move the automatic PMI termination date."]
+    emit(args, data, [f"home pmi --amount {amount:g} --rate {rate:g} --months {months} --price <p> --appraisal <a> "
+                      "--closing <date> --first-payment <date>"])
+
+
+def threshold_payment(rows, limit: float):
+    for n, _, _, _, balance in rows:
+        if balance <= limit + 1e-9:
+            return n
+    return None
+
+
+def cmd_pmi(args):
+    hpa = rules("hpa")
+    amount, rate, months = loan_args(args)
+    closing = parse_date(args.closing, "--closing")
+    first = parse_date(args.first_payment, "--first-payment")
+    day = today(args)
+    hpa.require(closing)
+    hpa.require(day)
+    if first <= closing:
+        raise Usage("--first-payment comes after --closing.")
+    if args.insurance == "lender":
+        rule = hpa.get("hpa-lender-paid", closing)
+        emit(args, {"summary": "Lender-paid mortgage insurance: the Act's cancellation and termination rights do not apply.",
+                    "rule": rule["text"], "cite": cite(rule)}, ["home compare --amount <n> --years <n> --offer ..."])
+        return
+    if args.insurance in ("fha", "va", "usda"):
+        rule = hpa.get("hpa-private-only", closing)
+        what = f"{args.insurance.upper()} insurance or guarantee"
+        emit(args, {"summary": f"{what} is not private mortgage insurance under the Act.",
+                    "rule": rule["text"], "cite": cite(rule),
+                    "next": "Ask the servicer for the program's own rule on when the premium ends."},
+             ["home amortize --amount <n> --rate <r> --years <n>"])
+        return
+    if args.refinance:
+        if not args.appraisal:
+            raise Usage("For a refinance, original value is the appraisal the lender relied on: give --appraisal.")
+        original, basis = args.appraisal, "the appraisal the lender relied on for the refinance"
+    else:
+        values = [v for v in (args.price, args.appraisal) if v]
+        if not values:
+            raise Usage("Give --price and --appraisal; original value is the lesser of the two.")
+        original = min(values)
+        basis = ("the lesser of price and appraisal" if len(values) == 2
+                 else "the only value given; original value is the lesser of price and appraisal, so check the other")
+    pay, scheduled = schedule(amount, rate, months)
+    due = lambda n: add_months(first, n - 1)  # noqa: E731
+    cancel = hpa.get("hpa-cancel-80", closing)
+    term = hpa.get("hpa-terminate-78", closing)
+    mid = hpa.get("hpa-midpoint", closing)
+    start = add_months(first, -1)
+    midpoint = add_months(start, months // 2) + timedelta(days=15 if months % 2 else 0)
+    final = add_months(date(midpoint.year, midpoint.month, 1), 1)
+    rows = []
+
+    def add(event, when, rule, note=""):
+        rows.append({"event": event, "date": when.isoformat() if when else "already reached",
+                     "note": note, "cite": cite(rule)})
+
+    ltv = amount / original
+    if args.high_risk:
+        rule = hpa.get("hpa-high-risk", closing)
+        if args.nonconforming:
+            n77 = threshold_payment(scheduled, rule["ratio"] * original)
+            add("PMI ends (high-risk loan above the conforming limit, 77 percent)", due(n77) if n77 else None, rule)
+        add("PMI ends at the latest (midpoint)", final, mid, "if current on payments")
+    else:
+        n80 = threshold_payment(scheduled, cancel["ratio"] * original) if ltv > cancel["ratio"] else 0
+        n78 = threshold_payment(scheduled, term["ratio"] * original) if ltv > term["ratio"] else 0
+        add("You may ask in writing to cancel (scheduled 80 percent)", due(n80) if n80 else None, cancel,
+            f"payment {n80}" if n80 else "")
+        if args.extra:
+            actual = schedule(amount, rate, months, args.extra, args.extra_from)[1]
+            n80a = threshold_payment(actual, cancel["ratio"] * original) if ltv > cancel["ratio"] else 0
+            if n80a and (not n80 or n80a < n80):
+                add("With your extra payments, 80 percent is reached (actual payments)", due(n80a), cancel,
+                    f"payment {n80a}; you may ask from this date")
+        add("PMI ends automatically (scheduled 78 percent)", due(n78) if n78 else None, term,
+            f"payment {n78}; if current on payments" if n78 else "")
+        add("PMI ends at the latest (midpoint)", final, mid, "if current on payments")
+        if n78:
+            stop = hpa.get("hpa-no-further-payments", closing)
+            refund = hpa.get("hpa-refund", closing)
+            add("No PMI payment due after", due(n78) + timedelta(days=stop["days"]), stop)
+            add("Unearned premiums returned by", due(n78) + timedelta(days=refund["days"]), refund)
+    current = None
+    if args.balance is not None:
+        current = round(args.balance / original * 100, 2)
+        if not args.high_risk and current <= cancel["ratio"] * 100:
+            rows.append({"event": "Your balance is at or below 80 percent now: you may ask to cancel",
+                         "date": day.isoformat(), "note": "actual payments path", "cite": cite(cancel)})
+    rows.sort(key=lambda r: "0" if r["date"] == "already reached" else r["date"])
+    conditions = [
+        "ask the servicer in writing",
+        "a good payment history: " + hpa.get("hpa-good-history", closing)["text"].split(": ", 1)[1],
+        "current on payments",
+        "evidence, if the holder asks, that the value has not fallen below original value",
+        "no second mortgage or other subordinate lien on the home",
+    ]
+    data = {
+        "summary": (f"Original value {dollars(original)} ({basis}); loan-to-value at closing {ltv * 100:.1f}%."),
+        "original_value": money(original),
+        "ltv_at_closing": round(ltv * 100, 2),
+        "ltv_now": current,
+        "monthly_payment": money(pay),
+        "dates": rows,
+        "request_conditions": conditions if not args.high_risk else [],
+        "notes": [DISCLAIMER,
+                  "Dates assume a fixed rate and the payment schedule set at closing; the servicer's schedule governs. "
+                  "A loan modification recalculates them.",
+                  "The midpoint is counted from one month before the first payment.",
+                  "Some loan investors allow removal based on a new appraisal; ask the servicer what it accepts."],
+    }
+    hints = ["home lint <PMI letter> --sources <loan papers>"]
+    if args.track:
+        added = []
+        with store() as db:
+            for row in rows:
+                if row["date"] != "already reached" and row["event"].startswith(("You may ask", "PMI ends automatically")):
+                    db.execute("INSERT INTO items (kind, label, due, basis, created) VALUES ('pmi', ?, ?, ?, ?)",
+                               (row["event"][:80], row["date"], row["cite"], now()))
+                    added.append(row["date"])
+        data["tracked"] = added
+        hints.append("home due --within 90")
+    emit(args, data, hints)
+
+
+# ── Loan offers ─────────────────────────────────────────────────────────
+
+OFFER_KEYS = {"name", "rate", "points", "fees", "credits", "apr", "mi", "mi_months"}
+
+
+def parse_offer(text: str) -> dict:
+    offer = {"points": 0.0, "fees": 0.0, "credits": 0.0, "apr": None, "mi": 0.0, "mi_months": None}
+    for part in text.split(","):
+        key, sep, value = part.partition("=")
+        key = key.strip().lower()
+        if not sep or key not in OFFER_KEYS:
+            raise Usage(f"Offer part {part.strip()!r}: use key=value with keys {', '.join(sorted(OFFER_KEYS))}.")
+        if key == "name":
+            offer[key] = value.strip()
+        else:
+            parsed = number(value, f"offer {key}")
+            offer[key] = parsed if parsed is not None or key in ("apr", "mi_months") else 0.0
+    if not offer.get("name") or offer.get("rate") is None:
+        raise Usage("Each offer needs name= and rate=.")
+    check_rate(offer["rate"])
+    return offer
+
+
+def apr_estimate(amount: float, rate: float, months: int, prepaid: float):
+    """APR by the actuarial method for equal monthly payments, treating the
+    prepaid charges as finance charges; no odd first period, no mortgage
+    insurance."""
+    pay = monthly_payment(amount, rate, months)
+    financed = amount - prepaid
+    if financed <= 0:
+        return None
+    value = lambda i: pay * months if i == 0 else pay * (1 - (1 + i) ** -months) / i  # noqa: E731
+    low, high = 0.0, 0.05
+    for _ in range(200):
+        middle = (low + high) / 2
+        if value(middle) > financed:
+            low = middle
+        else:
+            high = middle
+    return round(middle * 1200, 3)
+
+
+def offer_cost(offer: dict, amount: float, months: int, held: int):
+    upfront = amount * offer["points"] / 100 + offer["fees"] - offer["credits"]
+    _, rows = schedule(amount, offer["rate"], months)
+    held = min(held, len(rows))
+    interest = sum(r[1] for r in rows[:held])
+    mi_months = held if offer["mi_months"] is None else min(held, int(offer["mi_months"]))
+    balance = rows[held - 1][4] if held else amount
+    return upfront, interest, offer["mi"] * mi_months, balance
+
+
+def cmd_compare(args):
+    amount, months = term_args(args)
+    if not args.offer or len(args.offer) < 2:
+        raise Usage("Give at least two --offer \"name=...,rate=...,points=...,fees=...,credits=...\".", args.usage)
+    offers = [parse_offer(o) for o in args.offer]
+    tolerance = rules("trid").get("apr-tolerance", today(args))["regular"]
+    held = max(1, min(months, round(args.hold * 12)))
+    rows, notes = [], []
+    for o in offers:
+        upfront, interest, mi, balance = offer_cost(o, amount, months, held)
+        prepaid = amount * o["points"] / 100 + o["fees"] - o["credits"]
+        estimate = apr_estimate(amount, o["rate"], months, prepaid)
+        rows.append({"offer": o["name"], "rate": o["rate"], "apr_stated": o["apr"], "apr_estimate": estimate,
+                     "payment": money(monthly_payment(amount, o["rate"], months)), "upfront": money(upfront),
+                     "interest": money(interest), "mortgage_insurance": money(mi), "cost": money(upfront + interest + mi),
+                     "balance_left": money(balance)})
+        if o["apr"] is not None and estimate is not None and abs(o["apr"] - estimate) > tolerance:
+            notes.append(f"{o['name']}: the stated APR differs from this estimate by more than {tolerance} points. "
+                         "Ask the lender which fees and insurance it counts as finance charges.")
+    rows.sort(key=lambda r: r["cost"])
+    base = min(offers, key=lambda o: amount * o["points"] / 100 + o["fees"] - o["credits"])
+    breakeven = []
+    for o in offers:
+        if o is base:
+            continue
+        month = None
+        for m in range(1, months + 1):
+            a, b = offer_cost(o, amount, months, m), offer_cost(base, amount, months, m)
+            if sum(a[:3]) <= sum(b[:3]):
+                month = m
+                break
+        breakeven.append({"offer": o["name"], "against": base["name"],
+                          "pays_back_after": f"{month} months" if month else "never within the term"})
+    periods = sorted({3, 5, 7, 10, months // 12, round(args.hold)} - {0})
+    by_hold = []
+    for years in periods:
+        m = min(months, years * 12)
+        costs = sorted(((sum(offer_cost(o, amount, months, m)[:3]), o["name"]) for o in offers))
+        by_hold.append({"years": years, "cheapest": costs[0][1], "cost": money(costs[0][0]),
+                        "next_costs_more_by": money(costs[1][0] - costs[0][0])})
+    data = {
+        "summary": f"Over {args.hold:g} years, {rows[0]['offer']} costs least: {dollars(rows[0]['cost'])} in upfront "
+                   f"costs, interest and mortgage insurance.",
+        "amount": money(amount), "months": months, "held_months": held,
+        "offers": rows,
+        "breakeven": breakeven or [],
+        "by_holding_period": by_hold,
+        "notes": notes + [DISCLAIMER,
+                          "Cost counts upfront charges (points plus fees minus credits), interest and mortgage insurance "
+                          "while you hold the loan. Principal is not a cost; it is equity.",
+                          "APR spreads the charges over the full term; if you expect to sell or refinance sooner, "
+                          "compare the cost over your own holding period.",
+                          "The APR estimate treats every fee given as a finance charge and leaves out mortgage insurance."],
+    }
+    emit(args, data, [f"home bench --county <FIPS or name> --state <ST> --year {today(args).year - 1}",
+                      "home limits --county <FIPS or name> --state <ST>"])
+
+
+# ── Conforming loan limits ──────────────────────────────────────────────
+
+COUNTY_WORDS = r"\b(county|parish|borough|census area|municipality|city and borough|municipio)\b"
+
+
+def county_key(text: str) -> str:
+    text = re.sub(COUNTY_WORDS, "", text.lower().replace("saint ", "st. ").replace("st ", "st. "))
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def find_county(text: str, state: str | None, table: dict) -> str:
+    text = text.strip()
+    if re.fullmatch(r"\d{5}", text):
+        if text not in table:
+            raise Failure("unknown_county", f"No county with FIPS code {text} in FHFA's list.")
+        return text
+    if not state:
+        raise Usage("With a county name, give --state (two letters), or give the five-digit FIPS code.")
+    wanted = county_key(text)
+    matches = [fips for fips, row in table.items() if row[1] == state.upper() and county_key(row[0]) == wanted]
+    if not matches:
+        raise Failure("unknown_county", f"No county named {text!r} in {state.upper()} in FHFA's list; "
+                      "check the spelling or give the FIPS code.")
+    if len(matches) > 1:
+        names = ", ".join(f"{table[f][0]} ({f})" for f in matches)
+        raise Failure("ambiguous_county", f"{text!r} matches {names}; give the FIPS code.")
+    return matches[0]
+
+
+def limits_year(year: int):
+    data = rules("loan-limits")
+    rule = next((r for r in data.rules if r["year"] == year), None)
+    if rule is None:
+        years = ", ".join(str(r["year"]) for r in data.rules)
+        raise Failure("unsupported_year", f"Conforming limits are on file for {years} only (checked {data.checked}). "
+                      "FHFA announces each year's limits in late November.")
+    data.get(rule["id"], date(year, 6, 1))
+    return rule, data.data["counties"][str(year)]
+
+
+def cmd_limits(args):
+    year = args.year or today(args).year
+    rule, table = limits_year(year)
+    units = args.units
+    data = {"year": year, "units": units,
+            "baseline": rule["baseline"][units - 1], "ceiling": rule["ceiling"][units - 1],
+            "special_areas": " ".join(rule["special_areas"]),
+            "special_baseline_one_unit": rule["special_baseline_one_unit"],
+            "cite": cite(rule), "url": rule["source"]["url"]}
+    limit = None
+    if args.county:
+        fips = find_county(args.county, args.state, table)
+        row = table[fips]
+        limit = row[1 + units]
+        data["county"] = {"fips": fips, "name": row[0], "state": row[1], "limit": limit}
+    if args.amount is not None:
+        reference = limit if limit is not None else data["baseline"]
+        data["loan"] = {"amount": money(args.amount), "limit_used": reference,
+                        "conforming": args.amount <= reference,
+                        "over_by": money(max(0.0, args.amount - reference))}
+        if limit is None:
+            data["loan"]["note"] = "Compared with the baseline; give --county for the county's own limit."
+    where = f"{data['county']['name'].title()}, {data['county']['state']}" if limit else "most of the US"
+    data["summary"] = (f"{year} conforming limit for a {units}-unit home in {where}: "
+                       f"{dollars(limit if limit is not None else data['baseline'])}.")
+    data["notes"] = ["Loans above the limit cannot be bought by Fannie Mae or Freddie Mac (jumbo loans); "
+                     "FHA and VA limits differ."]
+    emit(args, data, ["home compare --amount <n> --years 30 --hold <years> --offer ... --offer ...",
+                      f"home bench --county <FIPS or name> --state <ST> --year {year - 1}"])
+
+
+# ── Closing-cost benchmark from HMDA ────────────────────────────────────
+
+KEEP = ("loan_type", "lien_status", "occupancy_type", "total_units", "open-end_line_of_credit", "reverse_mortgage",
+        "business_or_commercial_purpose", "loan_term", "loan_amount", "interest_rate", "total_loan_costs",
+        "origination_charges", "discount_points", "lender_credits")
+MEASURES = (("total_loan_costs", "Total loan costs (A+B+C)", "dollars"),
+            ("origination_charges", "Origination charges (A)", "dollars"),
+            ("discount_points", "Discount points, loans that paid them", "dollars"),
+            ("lender_credits", "Lender credits, loans that got them", "dollars"),
+            ("interest_rate", "Interest rate", "percent"),
+            ("cost_share", "Total loan costs as a share of the loan", "percent"))
+
+
+def hmda_rows(fips: str, year: int, purpose: str, codes: dict, api: dict, refresh: bool):
+    """The county's originated loans for the year and purpose, as trimmed
+    rows, from the store or from two keyless GETs."""
+    key = f"{fips}:{year}:{purpose}"
+    with store() as db:
+        cached = db.execute("SELECT fetched, total, rows FROM bench WHERE key = ?", (key,)).fetchone()
+        if cached and not refresh:
+            return [dict(zip(KEEP, r)) for r in json.loads(cached["rows"])], cached["total"], cached["fetched"]
+    query = urllib.parse.urlencode({"years": year, "counties": fips, "actions_taken": codes["action_taken_originated"],
+                                    "loan_purposes": codes["loan_purposes"][purpose]})
+    answer = net.get_json(f"{api['aggregations']}?{query}")
+    try:
+        total = int(sum(a.get("count", 0) for a in answer.get("aggregations", [])))
+    except (AttributeError, TypeError, ValueError):
+        raise Failure("upstream", "The HMDA API answered in an unexpected shape.") from None
+    if total > 200_000:
+        raise Failure("too_large", f"{total} loans is more than one read should carry; ask the owner to use the "
+                      "HMDA Data Browser website for this county.")
+    rows = []
+    if total:
+        status, _, text = net.get(f"{api['csv']}?{query}", timeout=180.0, max_bytes=total * 900 + 1_000_000)
+        if status != 200:
+            raise Failure("upstream", f"The HMDA CSV answered {status}.")
+        reader = csv.DictReader(io.StringIO(text))
+        if not reader.fieldnames or "total_loan_costs" not in reader.fieldnames:
+            raise Failure("upstream", "The HMDA CSV did not have the expected columns.")
+        rows = [{k: r.get(k, "") for k in KEEP} for r in reader]
+        if len(rows) != total:
+            raise Failure("incomplete", f"The HMDA CSV held {len(rows)} loans but the API counted {total}; "
+                          "the read was cut short. Try again later.")
+    fetched = now()
+    with store() as db:
+        db.execute("INSERT OR REPLACE INTO bench (key, fetched, total, rows) VALUES (?, ?, ?, ?)",
+                   (key, fetched, total, json.dumps([[r[k] for k in KEEP] for r in rows], separators=(",", ":"))))
+        # Keep the five most recent reads; older ones are read again when asked for.
+        db.execute("DELETE FROM bench WHERE key NOT IN (SELECT key FROM bench ORDER BY fetched DESC LIMIT 5)")
+    return rows, total, fetched
+
+
+def quartiles(values: list[float]):
+    if len(values) < 4:
+        return None, statistics.median(values) if values else None, None
+    q1, q2, q3 = statistics.quantiles(values, n=4, method="inclusive")
+    return q1, q2, q3
+
+
+def cmd_bench(args):
+    hmda = rules("hmda")
+    day = today(args)
+    api = hmda.get("hmda-api", day)
+    codes = hmda.get("hmda-codes", day)
+    years = hmda.data["years"]
+    if args.term != "any" and not args.term.isdigit():
+        raise Usage("--term is a number of months, such as 360, or any.")
+    if args.year not in years:
+        raise Failure("unsupported_year", f"HMDA data is published for {years[0]} to {years[-1]} (checked "
+                      f"{hmda.checked}); {args.year} is not available.")
+    table = rules("loan-limits").data["counties"][str(max(int(y) for y in rules("loan-limits").data["counties"]))]
+    fips = find_county(args.county, args.state, table)
+    rows, total, fetched = hmda_rows(fips, args.year, args.purpose, codes, api, args.refresh)
+    product = codes["loan_types"].get(args.product)
+    term = None if args.term == "any" else args.term
+
+    def keep(r):
+        return (r["lien_status"] == "1" and r["open-end_line_of_credit"] == "2" and r["reverse_mortgage"] == "2"
+                and r["business_or_commercial_purpose"] == "2" and r["total_units"] == "1"
+                and (args.any_occupancy or r["occupancy_type"] == "1")
+                and (product is None or r["loan_type"] == product)
+                and (term is None or r["loan_term"] == str(term)))
+
+    def num(r, k):
+        try:
+            v = float(r[k])
+        except (ValueError, KeyError):
+            return None
+        return v if math.isfinite(v) else None
+
+    chosen = [r for r in rows if keep(r)]
+    values = {}
+    for r in chosen:
+        for k in ("total_loan_costs", "origination_charges", "interest_rate"):
+            v = num(r, k)
+            if v is not None:
+                values.setdefault(k, []).append(v)
+        for k in ("discount_points", "lender_credits"):
+            v = num(r, k)
+            if v:
+                values.setdefault(k, []).append(v)
+        cost, loan = num(r, "total_loan_costs"), num(r, "loan_amount")
+        if cost is not None and loan:
+            values.setdefault("cost_share", []).append(cost / loan * 100)
+    stats = []
+    for key, label, unit in MEASURES:
+        v = values.get(key, [])
+        q1, q2, q3 = quartiles(v)
+        fmt = (lambda x: round(x, 3)) if unit == "percent" else money
+        stats.append({"measure": label, "loans": len(v), "p25": fmt(q1) if q1 is not None else None,
+                      "median": fmt(q2) if q2 is not None else None, "p75": fmt(q3) if q3 is not None else None})
+    yours = []
+    for flag, key, label in ((args.costs, "total_loan_costs", "your total loan costs"),
+                             (args.rate, "interest_rate", "your interest rate")):
+        v = values.get(key)
+        if flag is not None and v:
+            share = sum(1 for x in v if x <= flag) / len(v) * 100
+            yours.append({"item": label, "value": flag, "loans_at_or_below": f"{share:.0f}%"})
+    name = table[fips]
+    filters = (f"originated {args.purpose} loans, first lien, one unit"
+               + ("" if args.any_occupancy else ", principal residence")
+               + (f", {args.product}" if product else "") + (f", {term}-month term" if term else ""))
+    data = {
+        "summary": (f"{len(chosen)} of {total} {args.year} HMDA loans in {name[0].title()}, {name[1]} match: {filters}."
+                    if chosen else f"No {args.year} HMDA loans in {name[0].title()}, {name[1]} match: {filters}."),
+        "county": {"fips": fips, "name": name[0], "state": name[1]},
+        "year": args.year, "loans": len(chosen), "read": fetched,
+        "benchmark": stats if chosen else [],
+        "yours": yours,
+        "caveats": [
+            "A benchmark from reported loans, not a quote and not a fair-price test.",
+            "Total loan costs are the Closing Disclosure's sections A to C, borrower-paid. Compare with your "
+            "Loan Estimate's section D. Taxes, recording, prepaids and escrow are not included.",
+            "Costs depend on the loan amount, points bought, credit and the year's rates; points lower the rate.",
+            "HMDA rounds property values (and, in practice, loan amounts) to the nearest $10,000 midpoint, so the "
+            "share-of-loan figure is approximate.",
+            "Small lenders and some loans are not reported, and a county with few loans gives a noisy median.",
+        ],
+        "source": "FFIEC HMDA Data Browser, " + api["source"]["url"],
+    }
+    emit(args, data, [f"home bench --county {fips} --year {args.year} --purpose {args.purpose} --costs <your section D>",
+                      "home compare --amount <n> --years 30 --hold <years> --offer ... --offer ..."])
+
+
+# ── Property-tax appeal: comparable sales ───────────────────────────────
+
+OPEN_MARKET = {"", "arms-length", "arms length", "arm's-length", "arm's length", "open market", "market", "standard"}
+ENTITY = re.compile(r"\b(llc|l\.l\.c|inc|corp|company|co\.|bank|trust|trustee|estate|holdings?|investments?|"
+                    r"properties|realty|capital|ventures?|partners|lp|ltd|group|homes|builders?|development|"
+                    r"management|federal|national|mortgage|association|county|city of|secretary)\b", re.I)
+
+
+def last_name(party: str) -> str:
+    words = re.findall(r"[A-Za-z][A-Za-z'-]+", party)
+    return words[-1].lower() if words else ""
+
+
+def cmd_comps(args):
+    method = rules("appeal")
+    valuation = parse_date(args.valuation_date, "--valuation-date") if args.valuation_date else today(args)
+    method.require(valuation)
+    get = lambda rule_id: method.get(rule_id, valuation)  # noqa: E731
+    window, size, age = get("window"), get("size"), get("age")
+    radius = args.radius if args.radius is not None else get("radius")["miles"]
+    market_rule, minimum, decision_rule = get("open-market"), get("minimum"), get("decision")
+    assessed = positive(args.assessed, "--assessed")
+    sqft = positive(args.sqft, "--sqft")
+    ratio = args.ratio
+    if not 0 < ratio <= 1.5:
+        raise Usage("--ratio is the share of market value the county assesses at, such as 1 or 0.1.")
+    market = args.market or assessed / ratio
+    comps, screened = [], []
+    for index, row in enumerate(read_table(args.file), start=2):
+        label = row.get("label") or f"sale {index - 1}"
+        reasons, warnings = [], []
+        price = number(row.get("price"), f"{label} price")
+        area = number(row.get("sqft"), f"{label} sqft")
+        sold = parse_date(row["sale_date"], f"{label} sale_date") if row.get("sale_date") else None
+        if price is None or area is None or sold is None or area <= 0:
+            reasons.append("missing price, size or sale date")
+        sale_type = row.get("sale_type", "").lower()
+        if sale_type not in OPEN_MARKET:
+            reasons.append(f"not an open-market sale ({sale_type})")
+        if price is not None and price < market_rule["min_price"]:
+            reasons.append(f"price under {dollars(market_rule['min_price'])}")
+        buyer, seller = row.get("buyer", ""), row.get("seller", "")
+        if buyer and seller and last_name(buyer) and last_name(buyer) == last_name(seller) \
+                and not (ENTITY.search(buyer) or ENTITY.search(seller)):
+            reasons.append("buyer and seller share a family name")
+        if ENTITY.search(buyer) or ENTITY.search(seller):
+            warnings.append("a company, bank or trust was a party: confirm it was an open-market sale")
+        if sold and row.get("prior_sale_date"):
+            prior = parse_date(row["prior_sale_date"], f"{label} prior_sale_date")
+            if 0 <= (sold - prior).days <= market_rule["resale_days"]:
+                warnings.append("resold within a year: possible flip")
+        if sold:
+            gap = abs((valuation - sold).days)
+            if gap > window["max_days"]:
+                reasons.append("sold more than 18 months from the valuation date")
+            elif gap > window["preferred_days"]:
+                warnings.append("sold 12 to 18 months from the valuation date: adjust for market change")
+        if area:
+            diff = abs(area - sqft) / sqft
+            if diff > size["max"]:
+                reasons.append("size differs by more than 20 percent")
+            elif diff > size["close"]:
+                warnings.append("size differs by 10 to 20 percent: adjust for size")
+        built = number(row.get("year_built"), f"{label} year_built")
+        if built and args.year_built and abs(built - args.year_built) > age["years"]:
+            warnings.append(f"built more than {age['years']} years apart")
+        distance = number(row.get("distance_mi"), f"{label} distance_mi")
+        if distance is None:
+            warnings.append("distance unknown")
+        elif distance > radius:
+            warnings.append(f"farther than {radius:g} miles: say why it is still comparable")
+        item = {"label": label, "price": price, "sqft": area, "sold": sold, "built": built,
+                "beds": number(row.get("beds"), f"{label} beds"), "baths": number(row.get("baths"), f"{label} baths"),
+                "lot": number(row.get("lot_sqft"), f"{label} lot_sqft"),
+                "assessed": number(row.get("assessed"), f"{label} assessed"), "reasons": reasons, "warnings": warnings}
+        (screened if reasons else comps).append(item)
+    if len(comps) >= 5:
+        # Each sale against the others, so one outlier cannot hide by
+        # widening the spread it is measured with; the floor keeps near-identical
+        # sales from flagging ordinary variation.
+        logs = [math.log(c["price"] / c["sqft"]) for c in comps]
+        kept = []
+        for i, c in enumerate(comps):
+            others = logs[:i] + logs[i + 1:]
+            spread = max(statistics.pstdev(others), market_rule["outlier_floor"])
+            if abs(logs[i] - statistics.fmean(others)) / spread > market_rule["outlier_sd"]:
+                c["reasons"].append("price per square foot is far from the other sales")
+                screened.append(c)
+            else:
+                kept.append(c)
+        comps = kept
+    rates = {"time": args.time_pct, "sqft": args.per_sqft, "age": args.per_year, "beds": args.per_bed,
+             "baths": args.per_bath, "lot": args.per_lot_sqft}
+    missing = set()
+    for c in comps:
+        adjustments = {}
+        months = (valuation - c["sold"]).days / 30.44
+        if rates["time"] is not None:
+            adjustments["time"] = c["price"] * rates["time"] / 100 * months
+        elif abs(months) > 1:
+            missing.add("market change (--time-pct)")
+        # Adjust the sale toward the subject: a larger, newer or better-fitted
+        # sale comes down, a smaller or older one goes up.
+        pairs = (("sqft", sqft, c["sqft"]), ("age", args.year_built, c["built"]),
+                 ("beds", args.beds, c["beds"]), ("baths", args.baths, c["baths"]), ("lot", args.lot, c["lot"]))
+        for key, subject, comp in pairs:
+            if subject is None or comp is None or subject == comp:
+                continue
+            if rates[key] is None:
+                missing.add({"sqft": "size (--per-sqft)", "age": "age (--per-year)", "beds": "bedrooms (--per-bed)",
+                             "baths": "bathrooms (--per-bath)", "lot": "lot (--per-lot-sqft)"}[key])
+                continue
+            adjustments[key] = (subject - comp) * rates[key]
+        c["adjusted"] = c["price"] + sum(adjustments.values())
+        c["gross_pct"] = sum(abs(v) for v in adjustments.values()) / c["price"] * 100
+        time_only = c["price"] + adjustments.get("time", 0.0)
+        c["per_sqft"] = time_only / c["sqft"]
+    data = {"valuation_date": valuation.isoformat(), "assessed": money(assessed), "assessment_ratio": ratio,
+            "market_value_implied": money(market), "usable_sales": len(comps), "left_out": len(screened)}
+    verdict, reason = "no-go", ""
+    central = None
+    if len(comps) < minimum["sales"]:
+        reason = f"Fewer than {minimum['sales']} usable open-market sales: no case on this evidence."
+    else:
+        adjusted = sorted(c["adjusted"] for c in comps)
+        weights = [1 / (1 + c["gross_pct"] / 100) for c in comps]
+        weighted = sum(c["adjusted"] * w for c, w in zip(comps, weights)) / sum(weights)
+        lower = adjusted[:max(len(adjusted) // 2, 2)]
+        low_end = round(sum(lower) / len(lower) / 1000) * 1000
+        per_sqft_value = statistics.median(c["per_sqft"] for c in comps) * sqft
+        central = statistics.median(adjusted) if rates["sqft"] is not None else per_sqft_value
+        data.update({"median_adjusted_sale": money(statistics.median(adjusted)), "weighted_average": money(weighted),
+                     "per_sqft_value": money(per_sqft_value), "central_value": money(central),
+                     "low_end_opinion": money(low_end),
+                     "central_basis": "median adjusted sale" if rates["sqft"] is not None
+                     else "median price per square foot times the subject's size (no --per-sqft rate given)"})
+        over = market - central
+        pct = over / market * 100
+        data["over_assessment"] = {"dollars": money(over), "percent": round(pct, 1)}
+        if over <= 0:
+            reason = "The sales support the assessment: the central value is at or above the market value it implies."
+        elif pct < (decision_rule["threshold_pct"] if args.threshold is None else args.threshold):
+            verdict = "borderline"
+            reason = f"The central value is {pct:.1f}% below the implied market value: a thin margin."
+        else:
+            verdict = "go"
+            reason = f"The central value is {pct:.1f}% below the implied market value, on {len(comps)} sales."
+        if args.tax_rate is not None or args.mill_rate is not None:
+            rate = args.tax_rate / 100 if args.tax_rate is not None else args.mill_rate / 1000
+            data["tax_change_estimate"] = money(max(0.0, over) * ratio * rate)
+    data["verdict"] = verdict
+    data["reason"] = reason
+    data = {"summary": f"{verdict}: {reason} {count(len(comps), 'usable sale')}, {len(screened)} left out.", **data}
+    data["sales"] = [{"label": c["label"], "sold": c["sold"].isoformat(), "price": money(c["price"]),
+                      "adjusted": money(c["adjusted"]), "gross_adjustment_pct": round(c["gross_pct"], 1),
+                      "warnings": "; ".join(c["warnings"])} for c in comps]
+    data["left_out_sales"] = [{"label": c["label"], "why": "; ".join(c["reasons"])} for c in screened]
+    data["not_adjusted"] = sorted(missing)
+    equity = [c for c in comps if c["assessed"]]
+    if equity:
+        ratio_note = []
+        for c in equity:
+            if c["assessed"] / ratio > c["price"]:
+                ratio_note.append(c["label"])
+        data["uniformity"] = {
+            "your_assessed_per_sqft": round(assessed / sqft, 2),
+            "median_comp_assessed_per_sqft": round(statistics.median(c["assessed"] / c["sqft"] for c in equity), 2),
+            "assessed_above_their_sale_price": ", ".join(ratio_note)}
+    data["notes"] = [DISCLAIMER,
+                     "The board decides value from evidence such as sales, an appraisal, photos and repair bids, and "
+                     "record corrections. The size of the tax bill and hardship are not evidence of value.",
+                     "Tax change is an estimate before exemptions, caps and levy changes; pay the bill on time while an "
+                     "appeal is pending.",
+                     "The deadline is the county's: use the date on the notice (home deadline)."]
+    if args.save:
+        label = check_label(args.save)
+        with store() as db:
+            db.execute("INSERT INTO decisions (label, made, verdict, data) VALUES (?, ?, ?, ?)",
+                       (label, now(), verdict, json.dumps(data)))
+        data["saved"] = label
+    emit(args, data, ["home deadline --from <notice date> --days <days on the notice> --label \"<tax year> appeal\"",
+                      "home lint <appeal statement> --kind appeal --sources <comps file>"])
+
+
+# ── Deadlines and the tracker ───────────────────────────────────────────
+
+KINDS = ("closing", "pmi", "appeal", "other")
+
+
+def cmd_deadline(args):
+    start = parse_date(args.start, "--from")
+    if args.days <= 0:
+        raise Usage("--days must be positive.")
+    unit = "business_days" if args.business else "months" if args.months else "days"
+    result = deadline(start, args.days, unit, roll=args.roll)
+    due = date.fromisoformat(result["due"])
+    left = (due - today(args)).days
+    when = f"{left} days from today" if left >= 0 else f"passed {-left} days ago; ask the county about late filing"
+    data = {"summary": f"Due {result['due']} ({result['weekday']}), {when}.",
+            **result, "notes": ["Counted from the rule you gave; the date printed on the notice controls, and the "
+                                "county's own rules decide weekends and holidays."]}
+    if args.label:
+        label = check_label(args.label)
+        with store() as db:
+            cursor = db.execute("INSERT INTO items (kind, label, due, basis, created) VALUES (?, ?, ?, ?, ?)",
+                                (args.kind, label, result["due"], f"{args.days} {unit} from {start}", now()))
+            data["tracked"] = cursor.lastrowid
+    emit(args, data, ["home due --within 60"])
+
+
+def item_row(r) -> dict:
+    return {"id": r["id"], "kind": r["kind"], "label": r["label"], "due": r["due"], "status": r["status"]}
+
+
+def cmd_track_add(args):
+    label = check_label(args.label)
+    due = parse_date(args.due, "--due")
+    with store() as db:
+        cursor = db.execute("INSERT INTO items (kind, label, due, basis, created) VALUES (?, ?, ?, ?, ?)",
+                            (args.kind, label, due.isoformat(), args.basis or "", now()))
+    emit(args, {"added": cursor.lastrowid, "kind": args.kind, "label": label, "due": due.isoformat()},
+         ["home due", f"home track done {cursor.lastrowid}"])
+
+
+def cmd_track_list(args):
+    with store() as db:
+        query = "SELECT * FROM items" + ("" if args.all else " WHERE status = 'open'") + " ORDER BY due, id"
+        rows = [item_row(r) for r in db.execute(query)]
+    emit(args, {"summary": count(len(rows), "item") if rows else "No items tracked.", "items": rows},
+         ["home track add --kind appeal --label \"<short name>\" --due <date>"])
+
+
+def cmd_track_done(args):
+    with store() as db:
+        cursor = db.execute("UPDATE items SET status = 'done', closed = ? WHERE id = ? AND status = 'open'",
+                            (now(), args.id))
+        if not cursor.rowcount:
+            raise Failure("not_found", f"No open item {args.id}.")
+    emit(args, {"done": args.id}, ["home due"])
+
+
+def cmd_due(args):
+    day = today(args)
+    until = (day + timedelta(days=args.within)).isoformat()
+    with store() as db:
+        rows = db.execute("SELECT * FROM items WHERE status = 'open' AND due <= ? ORDER BY due, id", (until,)).fetchall()
+    items = []
+    for r in rows:
+        row = item_row(r)
+        left = (date.fromisoformat(r["due"]) - day).days
+        row["days_left"] = left
+        row["status"] = "late" if left < 0 else "due"
+        items.append(row)
+    late = sum(1 for i in items if i["status"] == "late")
+    summary = (f"{count(len(items), 'item')} due within {args.within} days" + (f", {late} late" if late else "")
+               if items else f"Nothing due within {args.within} days.")
+    emit(args, {"summary": summary, "items": items}, ["home track list --all"])
+
+
+# ── Draft checks and sources ────────────────────────────────────────────
+
+APPEAL_OFF_POINT = ("taxes went up", "tax increase", "can't afford", "cannot afford", "hardship",
+                    "neighbor's assessment", "neighbours' assessment", "unfair tax")
+
+
+def cmd_lint(args):
+    draft = read_document(args.draft)
+    sources = "\n".join(read_document(p) for p in (args.sources or []))
+    errors, warnings = lint(draft, banned=("guarantee", "guaranteed"))
+    if re.search(r"\[[A-Za-z][^\]\n]{0,60}\]", draft):
+        errors.append("unfilled [brackets] from the template")
+    numbers, names = unbacked(draft, sources) if sources else ([], [])
+    # unbacked() keeps a currency sign and a sentence-ending period in the
+    # number it looks for, so "$400,000." misses a source that says 400,000.
+    flat = re.sub(r"[\s,$]", "", sources.lower())
+    numbers = sorted({n.rstrip(".") for n in numbers
+                      if re.sub(r"[\s,$€£₪]", "", n.lower()).rstrip(".") not in flat})
+    if args.kind == "appeal":
+        off = [p for p in APPEAL_OFF_POINT if p in draft.lower()]
+        if off:
+            warnings.append(f"arguments boards usually do not weigh as evidence of value: {off}")
+    if re.search(r"\b(fraud|bad faith|criminal)\b", draft, re.I):
+        warnings.append("accusations: state the facts and the rule instead")
+    verdict = "fix first" if errors or numbers else "ready for the owner"
+    data = {"summary": f"{verdict}: {count(len(errors), 'error')}, {count(len(numbers), 'unbacked number')}, "
+                       f"{count(len(warnings), 'warning')}.",
+            "verdict": verdict,
+            "errors": errors, "warnings": warnings,
+            "unbacked_numbers": numbers, "unbacked_names": names,
+            "notes": ["Every number in a letter must come from the owner's papers.", "The owner signs and sends."]}
+    if not sources:
+        data["notes"].append("No --sources given, so numbers were not checked against the papers.")
+    emit(args, data, [f"home lint {args.draft} --sources <loan papers or comps file>"])
+
+
+def cmd_rules(args):
+    rows = []
+    for name in ("trid", "hpa", "loan-limits", "hmda", "appeal"):
+        r = rules(name)
+        rows.append({"file": f"{name}.json", "checked": r.checked,
+                     "covers": f"{r.start} to {r.end}", "rules": len(r.rules)})
+    data = {"summary": count(len(rows), "rule file"), "files": rows}
+    if args.file:
+        chosen = rules(args.file)
+        data["rules"] = [{"id": r["id"], "in_force_from": r.get("in_force_from"), "cite": cite(r),
+                          "url": r["source"].get("url", "")} for r in chosen.rules]
+    emit(args, data, ["home rules --file trid", "home rules --file hpa"])
+
+
+# ── Parser ──────────────────────────────────────────────────────────────
+
+def build():
+    top, common, sub = parser("home", "The money side of a US home: mortgage papers, PMI, offers, closing costs, "
+                                      "conforming limits and property-tax appeals.")
+
+    p = sub.add_parser("dates", parents=[common], help="TRID disclosure dates and waiting periods")
+    for flag in ("--application", "--le-sent", "--cd-sent", "--cd-received", "--closing", "--changed", "--locked"):
+        p.add_argument(flag)
+    p.add_argument("--in-person", action="store_true", help="the disclosure was handed over in person")
+    p.add_argument("--lender-saturdays", action="store_true", help="the lender is open for business on Saturdays")
+    p.set_defaults(run=cmd_dates)
+
+    p = sub.add_parser("le-cd", parents=[common], help="Loan Estimate against Closing Disclosure")
+    p.add_argument("file", nargs="?")
+    p.add_argument("--template", action="store_true", help="write a blank comparison file")
+    p.add_argument("--out")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--closing", help="closing (consummation) date")
+    p.add_argument("--irregular", action="store_true", help="an irregular transaction (1/4 point APR tolerance)")
+    p.set_defaults(run=cmd_lecd)
+
+    def loan(q):
+        q.add_argument("--amount", type=float, required=True)
+        q.add_argument("--rate", type=float, required=True, help="annual note rate in percent")
+        q.add_argument("--years", type=float)
+        q.add_argument("--months", type=int)
+
+    p = sub.add_parser("amortize", parents=[common], help="payment schedule and extra payments")
+    loan(p)
+    p.add_argument("--first-payment")
+    p.add_argument("--extra", type=float, default=0.0, help="extra principal each month")
+    p.add_argument("--extra-from", type=int, default=1, help="payment number the extra starts with")
+    p.add_argument("--by", choices=("year", "month"), default="year")
+    p.set_defaults(run=cmd_amortize)
+
+    p = sub.add_parser("pmi", parents=[common], help="Homeowners Protection Act dates for PMI")
+    loan(p)
+    p.add_argument("--closing", required=True)
+    p.add_argument("--first-payment", required=True)
+    p.add_argument("--price", type=float)
+    p.add_argument("--appraisal", type=float)
+    p.add_argument("--refinance", action="store_true")
+    p.add_argument("--insurance", choices=("borrower", "lender", "fha", "va", "usda"), default="borrower")
+    p.add_argument("--extra", type=float, default=0.0)
+    p.add_argument("--extra-from", type=int, default=1)
+    p.add_argument("--balance", type=float, help="current principal balance")
+    p.add_argument("--high-risk", action="store_true")
+    p.add_argument("--nonconforming", action="store_true", help="loan was above the conforming limit")
+    p.add_argument("--track", action="store_true", help="add the request and termination dates to the tracker")
+    p.set_defaults(run=cmd_pmi)
+
+    p = sub.add_parser("compare", parents=[common], help="loan offers over the holding period")
+    p.add_argument("--amount", type=float, required=True)
+    p.add_argument("--years", type=float)
+    p.add_argument("--months", type=int)
+    p.add_argument("--hold", type=float, required=True, help="years the owner expects to keep the loan")
+    p.add_argument("--offer", action="append",
+                   help="name=...,rate=...,points=...,fees=...,credits=...,apr=...,mi=...,mi_months=...")
+    p.set_defaults(run=cmd_compare)
+
+    p = sub.add_parser("limits", parents=[common], help="conforming loan limits by county")
+    p.add_argument("--year", type=int)
+    p.add_argument("--county")
+    p.add_argument("--state")
+    p.add_argument("--units", type=int, choices=(1, 2, 3, 4), default=1)
+    p.add_argument("--amount", type=float)
+    p.set_defaults(run=cmd_limits)
+
+    p = sub.add_parser("bench", parents=[common], help="HMDA closing-cost benchmark for a county (network)")
+    p.add_argument("--county", required=True, help="five-digit FIPS code or county name with --state")
+    p.add_argument("--state")
+    p.add_argument("--year", type=int, required=True)
+    p.add_argument("--purpose", choices=("purchase", "refinance", "cash-out"), default="purchase")
+    p.add_argument("--product", choices=("any", "conventional", "fha", "va", "usda"), default="any")
+    p.add_argument("--term", default="360", help="loan term in months, or any")
+    p.add_argument("--any-occupancy", action="store_true")
+    p.add_argument("--costs", type=float, help="your total loan costs (section D)")
+    p.add_argument("--rate", type=float, help="your interest rate")
+    p.add_argument("--refresh", action="store_true")
+    p.set_defaults(run=cmd_bench)
+
+    p = sub.add_parser("comps", parents=[common], help="property-tax appeal go or no-go from comparable sales")
+    p.add_argument("file")
+    p.add_argument("--assessed", type=float, required=True, help="assessed value on the notice")
+    p.add_argument("--ratio", type=float, default=1.0, help="assessment level as a share of market value")
+    p.add_argument("--market", type=float, help="market value printed on the notice, if any")
+    p.add_argument("--sqft", type=float, required=True)
+    p.add_argument("--year-built", type=float)
+    p.add_argument("--beds", type=float)
+    p.add_argument("--baths", type=float)
+    p.add_argument("--lot", type=float)
+    p.add_argument("--valuation-date")
+    p.add_argument("--radius", type=float, help="miles; half a mile unless given")
+    p.add_argument("--time-pct", type=float, help="market change per month, in percent")
+    p.add_argument("--per-sqft", type=float)
+    p.add_argument("--per-year", type=float)
+    p.add_argument("--per-bed", type=float)
+    p.add_argument("--per-bath", type=float)
+    p.add_argument("--per-lot-sqft", type=float)
+    p.add_argument("--threshold", type=float)
+    p.add_argument("--tax-rate", type=float, help="tax as a percent of assessed value")
+    p.add_argument("--mill-rate", type=float, help="tax per $1,000 of assessed value")
+    p.add_argument("--save", help="label to keep the decision under")
+    p.set_defaults(run=cmd_comps)
+
+    p = sub.add_parser("deadline", parents=[common], help="a deadline from the date and days on a notice")
+    p.add_argument("--from", dest="start", required=True)
+    p.add_argument("--days", type=int, required=True)
+    p.add_argument("--business", action="store_true")
+    p.add_argument("--months", action="store_true", help="count --days as months")
+    p.add_argument("--roll", action="store_true", help="move a weekend or holiday date to the next business day")
+    p.add_argument("--label")
+    p.add_argument("--kind", choices=KINDS, default="appeal")
+    p.set_defaults(run=cmd_deadline)
+
+    p = sub.add_parser("track", parents=[common], help="the tracker: add, list, done")
+    tsub = p.add_subparsers(dest="action", required=True, parser_class=type(top))
+    q = tsub.add_parser("add", parents=[common])
+    q.add_argument("--kind", choices=KINDS, required=True)
+    q.add_argument("--label", required=True)
+    q.add_argument("--due", required=True)
+    q.add_argument("--basis")
+    q.set_defaults(run=cmd_track_add)
+    q = tsub.add_parser("list", parents=[common])
+    q.add_argument("--all", action="store_true")
+    q.set_defaults(run=cmd_track_list)
+    q = tsub.add_parser("done", parents=[common])
+    q.add_argument("id", type=int)
+    q.set_defaults(run=cmd_track_done)
+    for q in tsub.choices.values():
+        q.set_defaults(usage=" ".join(q.format_usage().split()))
+
+    p = sub.add_parser("due", parents=[common], help="tracked dates coming due or late")
+    p.add_argument("--within", type=int, default=30)
+    p.set_defaults(run=cmd_due)
+
+    p = sub.add_parser("lint", parents=[common], help="check a letter before the owner signs")
+    p.add_argument("draft")
+    p.add_argument("--sources", nargs="*")
+    p.add_argument("--kind", choices=("letter", "appeal", "pmi"), default="letter")
+    p.set_defaults(run=cmd_lint)
+
+    p = sub.add_parser("rules", parents=[common], help="the dated rule files and their sources")
+    p.add_argument("--file", choices=("trid", "hpa", "loan-limits", "hmda", "appeal"))
+    p.set_defaults(run=cmd_rules)
+    return top
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
