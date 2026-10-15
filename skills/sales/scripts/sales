@@ -1,0 +1,974 @@
+#!/usr/bin/env python3
+"""Prospect research for the sales skill.
+
+Keeps companies, contacts and signals in one SQLite file in the agent's state
+directory. Reads only public pages and keyless services, through the
+workbench proxy like every other request: Nominatim and Overpass for
+OpenStreetMap, Google's public DNS resolver for mail hosts, and the company
+sites the agent names. It holds no credential and sends no message.
+
+Output is compact TOON with a short help footer; --json prints JSON instead.
+A usage error prints message, code and usage and exits 2; any other error
+exits 1.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+USER_AGENT = "comis-expertise-sales/0.1 (+https://github.com/comisai/comis-expertise)"
+MAX_BYTES = 2_000_000
+LONG_FIELD = 500
+# An opted-out contact stays opted out: no later update changes that, and no
+# export includes it.
+STATUSES = ("guess", "risky", "verified", "invalid", "opted_out")
+
+# The signals the store accepts. A signal is an observation, never a column,
+# so a new one needs no migration. The latest observation of a signal for a
+# company replaces earlier ones; one run can record several values.
+SIGNALS = {
+    "FOUND_VIA": ("text", "discover", "The search that found the business."),
+    "NO_WEBSITE": ("bool", "discover", "Listed with a phone or address but no website."),
+    "TECH_STACK": ("text", "profile", "A tool the site's code reveals; one value per tool."),
+    "NO_ONLINE_BOOKING": ("bool", "profile", "No booking or scheduling widget on the home page."),
+    "HAS_LIVE_CHAT": ("bool", "profile", "A chat widget on the home page."),
+    "RUNNING_GOOGLE_ADS": ("bool", "profile", "Google Ads conversion tags on the home page."),
+    "RUNNING_META_ADS": ("bool", "profile", "The Meta pixel on the home page."),
+    "NO_SCHEMA_MARKUP": ("bool", "profile", "No schema.org data, so weak local search presence."),
+    "SITE_EMAIL": ("text", "profile", "An address on the company's domain, published on its site."),
+    "CAREERS_PAGE": ("text", "profile", "A careers or jobs page; read it for open roles."),
+    "CONTACT_PAGE": ("text", "profile", "The site's contact page."),
+    "MAIL_PROVIDER": ("text", "profile mx", "Who hosts the domain's mail: google, microsoft, gateway, other or none."),
+    "EMAIL_PATTERN": ("text", "email learn", "How the company builds addresses, such as {f}.{l}."),
+    "HIRING_ROLE": ("text", "note", "An open role in the area you sell to."),
+    "REVIEW_RATING": ("num", "note", "Average public review rating."),
+    "REVIEW_COUNT": ("num", "note", "Number of public reviews."),
+    "UNCLAIMED_LISTING": ("bool", "note", "Nobody manages the business's map listing."),
+    "INCUMBENT_AGENCY": ("text", "note", "The agency or vendor credited on the site."),
+    "DECISION_MAKER_TITLE": ("text", "note", "The title of the person who decides."),
+}
+
+# Named address patterns, most common first. {f} first name, {l} last name,
+# {fi} first initial.
+PATTERNS = {
+    "{f}.{l}": lambda f, l: f"{f}.{l}",
+    "{f}": lambda f, l: f,
+    "{f}{l}": lambda f, l: f"{f}{l}",
+    "{fi}{l}": lambda f, l: f"{f[0]}{l}",
+    "{fi}.{l}": lambda f, l: f"{f[0]}.{l}",
+    "{f}_{l}": lambda f, l: f"{f}_{l}",
+    "{f}-{l}": lambda f, l: f"{f}-{l}",
+    "{l}.{f}": lambda f, l: f"{l}.{f}",
+    "{l}": lambda f, l: l,
+    "{l}{fi}": lambda f, l: f"{l}{f[0]}",
+}
+DEFAULT_PATTERN = "{f}.{l}"
+
+# Distinctive script hosts and generator tags only, so a match means the tool
+# is really there.
+FINGERPRINTS = {
+    "WordPress": [r"wp-content/", r"wp-includes/"],
+    "Shopify": [r"cdn\.shopify\.com", r"myshopify\.com"],
+    "Wix": [r"static\.parastorage\.com", r"static\.wixstatic\.com"],
+    "Squarespace": [r"static1\.squarespace\.com"],
+    "Webflow": [r"assets\.website-files\.com", r"data-wf-domain"],
+    "Framer": [r"framerusercontent\.com"],
+    "Drupal": [r'<meta name="generator" content="Drupal'],
+    "Next.js": [r"/_next/static/"],
+    "Google Analytics": [r"googletagmanager\.com/gtag", r"google-analytics\.com/analytics\.js"],
+    "Google Tag Manager": [r"googletagmanager\.com/gtm\.js"],
+    "Hotjar": [r"static\.hotjar\.com"],
+    "HubSpot": [r"js\.hs-scripts\.com", r"js\.hsforms\.net"],
+    "Marketo": [r"munchkin\.marketo\.net"],
+    "Mailchimp": [r"chimpstatic\.com", r"list-manage\.com/subscribe"],
+    "Klaviyo": [r"static\.klaviyo\.com"],
+    "Salesforce": [r"salesforce\.com/embeddedservice", r"\.my\.salesforce\.com"],
+    "Intercom": [r"widget\.intercom\.io", r"js\.intercomcdn\.com"],
+    "Drift": [r"js\.driftt\.com"],
+    "Zendesk": [r"static\.zdassets\.com"],
+    "Crisp": [r"client\.crisp\.chat"],
+    "Tidio": [r"code\.tidio\.co"],
+    "LiveChat": [r"cdn\.livechatinc\.com"],
+    "Tawk.to": [r"embed\.tawk\.to"],
+    "Calendly": [r"assets\.calendly\.com", r"calendly\.com/[\w-]+"],
+    "Acuity": [r"acuityscheduling\.com"],
+    "Square Appointments": [r"squareup\.com/appointments", r"book\.squareup\.com"],
+    "Housecall Pro": [r"housecallpro\.com"],
+    "Jobber": [r"getjobber\.com", r"clienthub\.getjobber\.com"],
+    "ServiceTitan": [r"servicetitan\.com"],
+    "Zocdoc": [r"zocdoc\.com"],
+    "OpenTable": [r"opentable\.com/widget", r"opentable\.com/restref"],
+    "Stripe": [r"js\.stripe\.com"],
+    "Typeform": [r"embed\.typeform\.com"],
+    "WooCommerce": [r"woocommerce"],
+    "Cloudflare": [r"/cdn-cgi/"],
+}
+BOOKING_TOOLS = {"Calendly", "Acuity", "Square Appointments", "Housecall Pro", "Jobber", "ServiceTitan", "Zocdoc", "OpenTable"}
+CHAT_TOOLS = {"Intercom", "Drift", "Zendesk", "Crisp", "Tidio", "LiveChat", "Tawk.to"}
+GOOGLE_ADS = re.compile(r"googleadservices\.com/pagead/conversion|['\"]AW-\d{6,}", re.I)
+META_PIXEL = re.compile(r"connect\.facebook\.net/[^\"']*fbevents\.js|fbq\(\s*['\"]init", re.I)
+SCHEMA = re.compile(r"application/ld\+json|itemtype=[\"']https?://schema\.org", re.I)
+
+# Directories, social networks and institutions are never the prospect.
+JUNK_DOMAINS = re.compile(
+    r"(^|\.)(yelp|yellowpages|bbb|angi|homeadvisor|thumbtack|houzz|nextdoor|facebook|"
+    r"instagram|twitter|x|linkedin|youtube|tiktok|pinterest|indeed|glassdoor|tripadvisor|"
+    r"trustpilot|wikipedia|google|bing|amazon|apple|microsoft)\.|\.(edu|gov|mil)$",
+    re.I,
+)
+
+# A friendly term maps to the OpenStreetMap tags that carry those businesses.
+# There is no catch-all: a term this source cannot answer says so, rather
+# than filling the store with every office in town.
+OSM_TAGS = {
+    "roof": ["craft=roofer"],
+    "plumb": ["craft=plumber"],
+    "hvac": ["craft=hvac"],
+    "electric": ["craft=electrician"],
+    "builder": ["craft=builder"],
+    "contractor": ["craft=builder", "office=construction_company"],
+    "landscap": ["craft=gardener"],
+    "dentist": ["amenity=dentist"],
+    "clinic": ["amenity=clinic"],
+    "vet": ["amenity=veterinary"],
+    "physio": ["healthcare=physiotherapist"],
+    "lawyer": ["office=lawyer"],
+    "attorney": ["office=lawyer"],
+    "accountant": ["office=accountant"],
+    "architect": ["office=architect"],
+    "insurance": ["office=insurance"],
+    "real estate": ["office=estate_agent"],
+    "salon": ["shop=hairdresser", "shop=beauty"],
+    "gym": ["leisure=fitness_centre"],
+    "restaurant": ["amenity=restaurant"],
+    "cafe": ["amenity=cafe"],
+    "hotel": ["tourism=hotel"],
+    "car repair": ["shop=car_repair"],
+    "florist": ["shop=florist"],
+    "bakery": ["shop=bakery"],
+}
+OVERPASS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+)
+NOMINATIM = "https://nominatim.openstreetmap.org/search"
+DNS = "https://dns.google/resolve"
+
+BANNED = (
+    "act now", "buy now", "click here", "click below", "limited time", "limited offer",
+    "exclusive deal", "special offer", "risk-free", "no obligation", "100% free",
+    "make money", "double your", "guaranteed results", "winner", "congratulations",
+    "hope this finds you well", "hope this email finds you", "picture this",
+    "what if i told you", "in today's fast-paced world", "game-changer", "game changer",
+    "cutting-edge solution", "revolutionize your", "unlock your", "supercharge your",
+    "as an ai", "i'm an ai", "as a language model",
+)
+TELLS = (
+    "i'd love to", "just wanted to", "reaching out because", "just following up",
+    "worth a quick", "quick question", "leverage", "seamless", "delve", "elevate",
+    "no pressure", "i know you're busy", "free", "guarantee", "discount", "urgent",
+)
+STEP_WORDS = {1: 75, 2: 75, 3: 40}
+EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
+MERGE_TAG = re.compile(r"\{\{\s*\w+\s*\}\}|\{\s*\w+\s*\}")
+URL = re.compile(r"https?://\S+", re.I)
+
+
+class Usage(Exception):
+    def __init__(self, message: str, usage: str = ""):
+        super().__init__(message)
+        self.usage = " ".join(usage.split())
+
+
+class Failure(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Usage(message, self.format_usage())
+
+
+# ── Output ───────────────────────────────────────────────────────────────
+
+NUMBER = re.compile(r"-?\d+(\.\d+)?([eE][+-]?\d+)?")
+CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+
+
+def scalar(value) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return str(value)
+    text = CONTROLS.sub("\ufffd", str(value))
+    if len(text) > LONG_FIELD:
+        text = f"{text[:LONG_FIELD]}… ({len(text)} characters; use --json)"
+    if (not text or text != text.strip() or text in ("true", "false", "null")
+            or NUMBER.fullmatch(text) or text.startswith("-")
+            or re.search(r'[,:"\\\[\]{}\n\r\t]', text)):
+        escaped = (text.replace("\\", "\\\\").replace('"', '\\"')
+                   .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
+        return f'"{escaped}"'
+    return text
+
+
+def toon(data: dict) -> str:
+    lines = []
+    for key, value in data.items():
+        if isinstance(value, list) and value and all(isinstance(row, dict) for row in value):
+            fields = list(value[0])
+            lines.append(f"{key}[{len(value)}]{{{','.join(fields)}}}:")
+            lines += ["  " + ",".join(scalar(row.get(field)) for field in fields) for row in value]
+        elif isinstance(value, list):
+            lines.append(f"{key}[{len(value)}]:" + (" " + ",".join(map(scalar, value)) if value else ""))
+        elif isinstance(value, dict):
+            lines.append(f"{key}:")
+            lines += [f"  {k}: {scalar(v)}" for k, v in value.items()]
+        else:
+            lines.append(f"{key}: {scalar(value)}")
+    return "\n".join(lines)
+
+
+def emit(args, data: dict, hints=()) -> None:
+    if getattr(args, "json", False):
+        print(json.dumps(data, ensure_ascii=False))
+        return
+    text = toon(data)
+    if hints:
+        text += f"\nhelp[{len(hints)}]:\n" + "\n".join(f"  {hint}" for hint in hints)
+    print(text)
+
+
+# ── Network ──────────────────────────────────────────────────────────────
+
+def get(url: str, timeout: float = 30.0) -> tuple[int, str]:
+    """One GET through the workbench proxy: the status and the decoded body.
+
+    A refusal from the Gate carries a Comis-Refusal header; it becomes an
+    error that names the host, because retrying cannot change it.
+    """
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read(MAX_BYTES)
+            return response.status, body.decode(response.headers.get_content_charset() or "utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        refusal = error.headers.get("Comis-Refusal") if error.headers else None
+        if refusal:
+            host = urllib.parse.urlsplit(url).hostname
+            raise Failure("refused", f"The Gate refused the read of {host} ({refusal}). "
+                          "Ask the owner whether this agent may read that site.") from None
+        return error.code, ""
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        host = urllib.parse.urlsplit(url).hostname
+        raise Failure("unreachable", f"Could not reach {host}: {getattr(error, 'reason', error)}.") from None
+
+
+def get_json(url: str) -> dict | list:
+    status, text = get(url)
+    if status != 200:
+        raise Failure("upstream", f"{urllib.parse.urlsplit(url).hostname} answered {status}.")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        raise Failure("upstream", f"{urllib.parse.urlsplit(url).hostname} returned invalid JSON.") from None
+
+
+# ── Store ────────────────────────────────────────────────────────────────
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS companies (
+  key TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT '', domain TEXT NOT NULL DEFAULT '',
+  website TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '',
+  location TEXT NOT NULL DEFAULT '', category TEXT NOT NULL DEFAULT '',
+  source TEXT NOT NULL DEFAULT '', added TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS companies_domain ON companies(domain);
+CREATE TABLE IF NOT EXISTS observations (
+  id INTEGER PRIMARY KEY, company TEXT NOT NULL REFERENCES companies(key),
+  code TEXT NOT NULL, value TEXT NOT NULL, source TEXT NOT NULL DEFAULT '',
+  observed TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS observations_company ON observations(company, code, observed);
+CREATE TABLE IF NOT EXISTS contacts (
+  company TEXT NOT NULL REFERENCES companies(key), first TEXT NOT NULL, last TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL CHECK (status IN ('guess', 'risky', 'verified', 'invalid', 'opted_out')),
+  source TEXT NOT NULL DEFAULT '', updated TEXT NOT NULL,
+  PRIMARY KEY (company, first, last));
+CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+"""
+
+
+def store() -> sqlite3.Connection:
+    base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local", "state")
+    path = Path(base) / "comis-sales" / "sales.db"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    db.executescript(SCHEMA_SQL)
+    return db
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+
+
+def count(n: int, noun: str) -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
+
+
+def normalize_domain(value: str) -> str:
+    raw = (value or "").strip().lower()
+    if not raw:
+        return ""
+    if "://" not in raw:
+        raw = "http://" + raw
+    host = (urllib.parse.urlsplit(raw).hostname or "").strip(".")
+    return host[4:] if host.startswith("www.") else host
+
+
+def find_company(db, ref: str):
+    domain = normalize_domain(ref) if "." in ref else ""
+    return db.execute("SELECT * FROM companies WHERE key = ? OR (domain != '' AND domain = ?)",
+                      (ref, domain)).fetchone()
+
+
+def require_company(db, ref: str):
+    row = find_company(db, ref)
+    if row:
+        return row
+    domain = normalize_domain(ref) if "." in ref else ""
+    if not domain:
+        raise Failure("not_found", f"No company {ref!r}. Run `sales companies` to list them.")
+    return upsert_company(db, key=domain, domain=domain, website=f"https://{domain}/", source="manual")
+
+
+def upsert_company(db, key: str, **fields):
+    """Insert a company or fill its empty fields. The key never changes."""
+    existing = find_company(db, fields.get("domain") or key) or find_company(db, key)
+    if existing:
+        updates = {k: v for k, v in fields.items() if v and not existing[k]}
+        if updates:
+            db.execute(f"UPDATE companies SET {', '.join(f'{k} = ?' for k in updates)} WHERE key = ?",
+                       (*updates.values(), existing["key"]))
+        return db.execute("SELECT * FROM companies WHERE key = ?", (existing["key"],)).fetchone()
+    columns = {"key": key, "added": now(), **{k: v or "" for k, v in fields.items()}}
+    db.execute(f"INSERT INTO companies ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})",
+               tuple(columns.values()))
+    return db.execute("SELECT * FROM companies WHERE key = ?", (key,)).fetchone()
+
+
+def observe(db, company: str, rows: list[tuple[str, str]], source: str, at: str) -> None:
+    for code, value in rows:
+        db.execute("INSERT INTO observations (company, code, value, source, observed) VALUES (?, ?, ?, ?, ?)",
+                   (company, code, value, source, at))
+
+
+def latest(db, company: str | None = None) -> dict[str, dict[str, list[sqlite3.Row]]]:
+    """The latest observations, by company and then signal."""
+    sql = ("SELECT o.* FROM observations o WHERE o.observed = (SELECT MAX(observed) FROM observations "
+           "WHERE company = o.company AND code = o.code)")
+    rows = db.execute(sql + (" AND o.company = ?" if company else "") + " ORDER BY o.code, o.value",
+                      (company,) if company else ()).fetchall()
+    result: dict[str, dict[str, list[sqlite3.Row]]] = {}
+    for row in rows:
+        result.setdefault(row["company"], {}).setdefault(row["code"], []).append(row)
+    return result
+
+
+def signal_value(code: str, value: str) -> str:
+    kind = SIGNALS[code][0]
+    if kind == "bool":
+        if value.lower() not in ("true", "false"):
+            raise Usage(f"{code} takes true or false.")
+        return value.lower()
+    if kind == "num":
+        try:
+            float(value)
+        except ValueError:
+            raise Usage(f"{code} takes a number.") from None
+    return value
+
+
+def parse_filters(specs: list[str]) -> list[tuple[str, str]]:
+    filters = []
+    for spec in specs:
+        code, _, value = spec.partition("=")
+        code = code.strip().upper()
+        if code not in SIGNALS:
+            raise Usage(f"Unknown signal {code!r}. Run `sales signals` to list them.")
+        filters.append((code, value.strip()))
+    return filters
+
+
+def matches(signals: dict[str, list[sqlite3.Row]], code: str, value: str) -> bool:
+    values = [row["value"].lower() for row in signals.get(code, [])]
+    if value:
+        return value.lower() in values
+    return any(v not in ("false", "0", "") for v in values)
+
+
+def cohort(db, require: list[str], exclude: list[str]) -> list[tuple[sqlite3.Row, dict]]:
+    wanted, unwanted = parse_filters(require), parse_filters(exclude)
+    observed = latest(db)
+    result = []
+    for company in db.execute("SELECT * FROM companies ORDER BY added, key"):
+        signals = observed.get(company["key"], {})
+        if all(matches(signals, c, v) for c, v in wanted) and not any(matches(signals, c, v) for c, v in unwanted):
+            result.append((company, signals))
+    return result
+
+
+# ── Email ────────────────────────────────────────────────────────────────
+
+def name_part(value: str) -> str:
+    return re.sub(r"[^a-z]", "", (value or "").lower())
+
+
+def build_email(pattern: str, first: str, last: str, domain: str) -> str:
+    first, last, domain = name_part(first), name_part(last), normalize_domain(domain)
+    if not (first and last and domain and pattern in PATTERNS):
+        return ""
+    return f"{PATTERNS[pattern](first, last)}@{domain}"
+
+
+def infer_pattern(address: str, first: str, last: str) -> str:
+    local = address.strip().lower().split("@", 1)[0]
+    first, last = name_part(first), name_part(last)
+    if first and last:
+        for pattern, build in PATTERNS.items():
+            if build(first, last) == local:
+                return pattern
+    return ""
+
+
+def known_pattern(db, domain: str) -> str:
+    company = find_company(db, domain)
+    if not company:
+        return ""
+    rows = latest(db, company["key"]).get(company["key"], {}).get("EMAIL_PATTERN", [])
+    return rows[0]["value"] if rows else ""
+
+
+def classify_mx(host: str) -> str:
+    if not host:
+        return "none"
+    h = host.lower()
+    if "google" in h or "aspmx.l" in h:
+        return "google"
+    if "outlook" in h or "microsoft" in h:
+        return "microsoft"
+    if any(g in h for g in ("pphosted", "mimecast", "barracuda", "proofpoint", "messagelabs", "iphmx")):
+        return "gateway"
+    return "other"
+
+
+MX_ADVICE = {
+    "google": "Google accepts mail for any address when it arrives, so only a verification service can confirm a mailbox. Keep guesses as guess.",
+    "microsoft": "Microsoft 365 accepts mail for any address when it arrives, so only a verification service can confirm a mailbox. Keep guesses as guess.",
+    "gateway": "A filtering gateway answers for the domain and hides which mailboxes exist. Keep guesses as guess.",
+    "other": "A smaller mail host. A verification service gives the only reliable answer; until then keep guesses as guess.",
+    "none": "The domain publishes no mail host. Treat its addresses as invalid unless a verification service confirms one.",
+}
+
+
+def mx_host(domain: str) -> str:
+    data = get_json(f"{DNS}?{urllib.parse.urlencode({'name': domain, 'type': 'MX'})}")
+    if not isinstance(data, dict) or data.get("Status") not in (0, 3):
+        raise Failure("upstream", f"The DNS lookup for {domain} failed.")
+    records = []
+    for answer in data.get("Answer") or []:
+        parts = str(answer.get("data", "")).split()
+        if answer.get("type") == 15 and len(parts) == 2 and parts[0].isdigit():
+            records.append((int(parts[0]), parts[1].rstrip(".")))
+    return min(records)[1] if records else ""
+
+
+# ── Commands ─────────────────────────────────────────────────────────────
+
+def cmd_signals(args, db):
+    rows = [{"code": code, "kind": kind, "by": by, "meaning": meaning}
+            for code, (kind, by, meaning) in SIGNALS.items()]
+    emit(args, {"summary": count(len(rows), "signal"), "signals": rows},
+         ["sales note <company> <SIGNAL> [value] --source <url>", "sales companies --require <SIGNAL>[=value]"])
+
+
+def cmd_discover(args, db):
+    term = args.term.strip().lower()
+    tags = next((tags for needle, tags in OSM_TAGS.items() if needle in term), None)
+    if not tags:
+        raise Failure("unsupported_term", f"OpenStreetMap has no category for {args.term!r}. It knows: "
+                      f"{', '.join(sorted(OSM_TAGS))}. Find others with comis search and add them with `sales add`.")
+    place = args.near.strip()
+    cached = db.execute("SELECT value FROM cache WHERE key = ?", (f"geo:{place.lower()}",)).fetchone()
+    if cached:
+        lat, lon = json.loads(cached["value"])
+    else:
+        # Nominatim allows single lookups, at most one a second, and no bulk
+        # use; each place is looked up once and kept.
+        found = get_json(f"{NOMINATIM}?{urllib.parse.urlencode({'q': place, 'format': 'jsonv2', 'limit': 1})}")
+        if not found:
+            raise Failure("unknown_place", f"Nominatim found no place called {place!r}.")
+        lat, lon = float(found[0]["lat"]), float(found[0]["lon"])
+        with db:
+            db.execute("INSERT OR REPLACE INTO cache (key, value) VALUES (?, ?)",
+                       (f"geo:{place.lower()}", json.dumps([lat, lon])))
+    radius = int(args.radius * 1000)
+    clauses = "".join(f"{kind}[{tag.split('=')[0]}={tag.split('=')[1]}](around:{radius},{lat},{lon});"
+                      for tag in tags for kind in ("node", "way"))
+    query = f"[out:json][timeout:40];({clauses});out center {args.limit};"
+    # Overpass is volunteer infrastructure and throttles under load. Try each
+    # mirror once, then fail: an empty answer would look like an empty market.
+    data = None
+    for index, endpoint in enumerate(OVERPASS):
+        if index:
+            time.sleep(5)
+        status, text = get(f"{endpoint}?{urllib.parse.urlencode({'data': query})}", timeout=60)
+        if status == 200:
+            try:
+                data = json.loads(text)
+            except json.JSONDecodeError:
+                raise Failure("upstream", "Overpass returned invalid JSON.") from None
+            break
+        if status not in (429, 502, 503, 504):
+            raise Failure("upstream", f"Overpass answered {status}.")
+    if data is None:
+        raise Failure("throttled", "Every Overpass mirror is busy. Wait a few minutes and run the search again.")
+    added = updated = skipped = 0
+    rows = []
+    at, source = now(), f"osm:{term}@{place}"
+    with db:
+        for element in data.get("elements") or []:
+            tags_ = element.get("tags") or {}
+            name = tags_.get("name", "").strip()
+            website = tags_.get("website") or tags_.get("contact:website") or ""
+            domain = normalize_domain(website)
+            if not name or (domain and JUNK_DOMAINS.search(domain)):
+                skipped += 1
+                continue
+            key = domain or f"osm:{element.get('type')}/{element.get('id')}"
+            link = f"https://www.openstreetmap.org/{element.get('type')}/{element.get('id')}"
+            before = find_company(db, key)
+            company = upsert_company(
+                db, key, name=name, domain=domain, website=website,
+                phone=tags_.get("phone") or tags_.get("contact:phone") or "",
+                location=", ".join(x for x in (tags_.get("addr:city"), tags_.get("addr:state")) if x) or place,
+                category=tags_.get("craft") or tags_.get("shop") or tags_.get("office") or tags_.get("amenity") or "",
+                source=link)
+            observe(db, company["key"], [("FOUND_VIA", source), ("NO_WEBSITE", "false" if domain else "true")],
+                    link, at)
+            added, updated = (added + 1, updated) if before is None else (added, updated + 1)
+            rows.append({"company": company["key"], "name": company["name"], "website": bool(domain)})
+    emit(args, {"summary": f"{added} new, {updated} updated, {skipped} skipped near {place}",
+                "companies": rows[:20] if not args.json else rows},
+         ["sales companies --require NO_WEBSITE", "sales profile <company>"] if rows else
+         ["Try a larger --radius or a nearby city."])
+
+
+def cmd_add(args, db):
+    domain = normalize_domain(args.website) if args.website else ""
+    key = domain or args.name.strip().lower()
+    with db:
+        company = upsert_company(db, key, name=args.name.strip(), domain=domain,
+                                 website=args.website or "", location=args.location or "",
+                                 source=args.source or "manual")
+    emit(args, {"company": dict(company)}, [f"sales profile {company['key']}"] if domain else [])
+
+
+def cmd_profile(args, db):
+    with db:
+        company = require_company(db, args.company)
+    domain = company["domain"] or normalize_domain(args.company)
+    if not domain:
+        raise Failure("no_website", f"{company['name'] or company['key']} has no website to read.")
+    url = company["website"] or f"https://{domain}/"
+    status, html = get(url)
+    if status >= 400 or not html:
+        raise Failure("unreachable", f"{url} answered {status}.")
+    tools = sorted(name for name, patterns in FINGERPRINTS.items()
+                   if any(re.search(p, html, re.I) for p in patterns))
+    found = [("TECH_STACK", tool) for tool in tools]
+    found += [("NO_ONLINE_BOOKING", str(not BOOKING_TOOLS & set(tools)).lower()),
+              ("HAS_LIVE_CHAT", str(bool(CHAT_TOOLS & set(tools))).lower()),
+              ("RUNNING_GOOGLE_ADS", str(bool(GOOGLE_ADS.search(html))).lower()),
+              ("RUNNING_META_ADS", str(bool(META_PIXEL.search(html))).lower()),
+              ("NO_SCHEMA_MARKUP", str(not SCHEMA.search(html)).lower())]
+    addresses = sorted({a.lower() for a in re.findall(r"[A-Za-z0-9._%+-]+@" + re.escape(domain) + r"\b", html, re.I)
+                        if not re.search(r"\.(png|jpe?g|gif|svg|webp)$", a, re.I)})
+    found += [("SITE_EMAIL", a) for a in addresses]
+    for code, words in (("CAREERS_PAGE", r"careers|jobs|join-us|join-our-team|work-with-us|employment"),
+                        ("CONTACT_PAGE", r"contact")):
+        link = re.search(r"href=[\"']([^\"'#]*(?:" + words + r")[^\"'#]*)[\"']", html, re.I)
+        if link:
+            found.append((code, urllib.parse.urljoin(url, link.group(1))))
+    mail = ""
+    try:
+        mail = classify_mx(mx_host(domain))
+        found.append(("MAIL_PROVIDER", mail))
+    except Failure:
+        pass
+    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    name = re.split(r"\s+[|–—-]\s+", re.sub(r"\s+", " ", title.group(1)).strip())[0] if title else ""
+    with db:
+        upsert_company(db, company["key"], name=name[:120])
+        observe(db, company["key"], found, url, now())
+    emit(args, {"company": company["key"], "read": url, "mail": mail or "unknown",
+                "signals": [{"code": c, "value": v} for c, v in found]},
+         [f"sales show {company['key']}", f"sales email guess <first> <last> {domain}"])
+
+
+def cmd_note(args, db):
+    code = args.signal.upper()
+    if code not in SIGNALS:
+        raise Usage(f"Unknown signal {code!r}. Run `sales signals` to list them.")
+    value = signal_value(code, args.value if args.value is not None else "true")
+    with db:
+        company = require_company(db, args.company)
+        observe(db, company["key"], [(code, value)], args.source or "", now())
+    emit(args, {"company": company["key"], "noted": {"code": code, "value": value}}, [f"sales show {company['key']}"])
+
+
+def cmd_companies(args, db):
+    rows = cohort(db, args.require, args.exclude)
+    shown = rows if args.json else rows[: args.limit]
+    emit(args, {"summary": f"{len(rows)} {'company' if len(rows) == 1 else 'companies'}"
+                + (f", showing {len(shown)}" if len(shown) < len(rows) else ""),
+                "companies": [{"company": c["key"], "name": c["name"], "location": c["location"],
+                               "signals": len(s)} for c, s in shown]},
+         ["sales show <company>", "sales export --require <SIGNAL>"] if rows else
+         ["sales discover <term> --near <place>", "sales add <name> --website <url>"])
+
+
+def cmd_show(args, db):
+    company = find_company(db, args.company)
+    if not company:
+        raise Failure("not_found", f"No company {args.company!r}. Run `sales companies` to list them.")
+    signals = latest(db, company["key"]).get(company["key"], {})
+    contacts = db.execute("SELECT * FROM contacts WHERE company = ? ORDER BY last, first", (company["key"],)).fetchall()
+    emit(args, {"company": {k: company[k] for k in company.keys() if company[k]},
+                "signals": [{"code": r["code"], "value": r["value"], "observed": r["observed"][:10]}
+                            for rows in signals.values() for r in rows],
+                "contacts": [{"name": f"{c['first']} {c['last']}", "title": c["title"], "email": c["email"],
+                              "status": c["status"]} for c in contacts]})
+
+
+def cmd_email(args, db):
+    if args.action == "guess":
+        if len(args.words) != 3:
+            raise Usage("email guess takes <first> <last> <domain>.")
+        first, last, domain = args.words
+        known = known_pattern(db, domain)
+        order = [known] + [p for p in PATTERNS if p != known] if known else list(PATTERNS)
+        rows = [{"pattern": p, "address": build_email(p, first, last, domain)} for p in order]
+        rows = [r for r in rows if r["address"]]
+        if not rows:
+            raise Usage("A first name, a last name and a domain are all needed.")
+        emit(args, {"summary": f"{count(len(rows), 'candidate')}; {'learned' if known else 'no learned'} pattern for "
+                               f"{normalize_domain(domain)}", "candidates": rows[: 1 if args.best else None]},
+             [f"sales contact add {normalize_domain(domain)} {first} {last}",
+              f"sales email learn <known-address> <first> <last>"])
+        return
+    if len(args.words) != 3:
+        raise Usage("email learn takes <known-address> <first> <last>.")
+    address, first, last = args.words
+    if not EMAIL.match(address):
+        raise Usage(f"{address!r} is not an email address.")
+    pattern = infer_pattern(address, first, last)
+    if not pattern:
+        raise Failure("no_pattern", f"{address} matches none of the known patterns for {first} {last}.")
+    domain = address.rsplit("@", 1)[1].lower()
+    with db:
+        company = require_company(db, domain)
+        observe(db, company["key"], [("EMAIL_PATTERN", pattern)], args.source or f"learned from {address}", now())
+    emit(args, {"company": company["key"], "pattern": pattern},
+         [f"sales email guess <first> <last> {domain}"])
+
+
+def cmd_mx(args, db):
+    domain = normalize_domain(args.domain)
+    host = mx_host(domain)
+    kind = classify_mx(host)
+    with db:
+        company = find_company(db, domain)
+        if company:
+            observe(db, company["key"], [("MAIL_PROVIDER", kind)], DNS, now())
+    emit(args, {"domain": domain, "mx": host or "none", "provider": kind, "advice": MX_ADVICE[kind]})
+
+
+def cmd_contact(args, db):
+    status = args.status
+    with db:
+        company = require_company(db, args.company)
+        email = (args.email or "").strip().lower()
+        if email and not EMAIL.match(email):
+            raise Usage(f"{email!r} is not an email address.")
+        if not email:
+            domain = company["domain"]
+            if not domain:
+                raise Failure("no_domain", "This company has no domain; pass --email.")
+            email = build_email(known_pattern(db, domain) or DEFAULT_PATTERN, args.first, args.last, domain)
+            if status in ("verified", "risky"):
+                raise Usage("A built address is a guess until a verification service confirms it; pass --email with --status.")
+        status = status or "guess"
+        db.execute(
+            "INSERT INTO contacts (company, first, last, title, email, status, source, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT (company, first, last) DO UPDATE SET title = CASE WHEN excluded.title = '' THEN title ELSE excluded.title END, "
+            "email = excluded.email, "
+            "status = CASE WHEN status = 'opted_out' THEN status ELSE excluded.status END, "
+            "source = CASE WHEN excluded.source = '' THEN source ELSE excluded.source END, updated = excluded.updated",
+            (company["key"], args.first.strip(), args.last.strip(), args.title or "", email, status, args.source or "", now()))
+        status = db.execute("SELECT status FROM contacts WHERE company = ? AND first = ? AND last = ?",
+                            (company["key"], args.first.strip(), args.last.strip())).fetchone()["status"]
+    emit(args, {"contact": {"company": company["key"], "name": f"{args.first} {args.last}", "email": email,
+                            "status": status}},
+         ["sales contacts", f"sales show {company['key']}"])
+
+
+def cmd_contacts(args, db):
+    sql, params = "SELECT * FROM contacts WHERE 1 = 1", []
+    if args.status:
+        sql += " AND status = ?"
+        params.append(args.status)
+    if args.company:
+        company = find_company(db, args.company)
+        sql += " AND company = ?"
+        params.append(company["key"] if company else args.company)
+    rows = db.execute(sql + " ORDER BY company, last, first", params).fetchall()
+    emit(args, {"summary": count(len(rows), "contact"),
+                "contacts": [{"name": f"{r['first']} {r['last']}", "email": r["email"], "status": r["status"],
+                              "company": r["company"]} for r in rows]},
+         ["sales export --status verified"] if rows else ["sales contact add <company> <first> <last>"])
+
+
+EXPORT_FIELDS = ("first_name", "last_name", "title", "email", "email_status", "company", "domain", "website", "location")
+
+
+def cmd_export(args, db):
+    statuses = [s.strip() for s in args.status.split(",") if s.strip()]
+    if not statuses or any(s not in STATUSES or s == "opted_out" for s in statuses):
+        raise Usage(f"--status takes a comma-separated list of {', '.join(STATUSES[:-1])}.")
+    keys = {c["key"]: c for c, _ in cohort(db, args.require, args.exclude)}
+    marks = ",".join("?" * len(statuses))
+    rows = [r for r in db.execute(f"SELECT * FROM contacts WHERE status IN ({marks}) ORDER BY company, last, first",
+                                  statuses) if r["company"] in keys]
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(EXPORT_FIELDS)
+    for r in rows:
+        c = keys[r["company"]]
+        writer.writerow([r["first"], r["last"], r["title"], r["email"], r["status"], c["name"], c["domain"],
+                         c["website"], c["location"]])
+    if not args.out:
+        sys.stdout.write(buffer.getvalue())
+        return
+    Path(args.out).write_text(buffer.getvalue(), encoding="utf-8")
+    emit(args, {"summary": f"{count(len(rows), 'contact')} written to {args.out}", "statuses": statuses})
+
+
+def lint(subject: str, body: str, to: str = "", status: str = "", allow_risky: bool = False,
+         step: int = 0, reply: bool = False) -> tuple[list[str], list[str]]:
+    """Checks a draft before the owner sees it. Errors block; warnings are style."""
+    errors, warnings = [], []
+    text = f"{subject} {body}"
+    lowered = text.lower()
+    if to and not EMAIL.match(to):
+        errors.append(f"invalid recipient {to!r}")
+    if status and not reply and status not in (("verified", "risky") if allow_risky else ("verified",)):
+        errors.append(f"recipient status {status!r} is not deliverable")
+    if not subject and not reply:
+        errors.append("empty subject")
+    if not body:
+        errors.append("empty body")
+    if len(subject) > 90:
+        errors.append(f"subject has {len(subject)} characters; the limit is 90")
+    words = len(body.split())
+    if words > 220:
+        errors.append(f"body has {words} words; the limit is 220")
+    if MERGE_TAG.search(text):
+        errors.append(f"unrendered merge tags: {sorted(set(MERGE_TAG.findall(text)))[:3]}")
+    hits = [p for p in BANNED if p in lowered]
+    if hits:
+        errors.append(f"spam or AI phrases: {hits[:3]}")
+    links = URL.findall(body)
+    if len(links) > 1:
+        errors.append(f"{len(links)} links; cold email allows one")
+    if re.search(r"<\s*(html|body|div|table|img|a|p|br)\b", body, re.I):
+        errors.append("HTML in the body; send plain text")
+    if not reply and re.match(r"\s*(re|fwd?)\s*:", subject, re.I):
+        errors.append("a Re: or Fwd: subject on a first email implies a thread that does not exist")
+    if "\u2014" in text:
+        warnings.append("em dash")
+    if "!" in text:
+        warnings.append("exclamation mark")
+    if re.match(r"\s*(i|we)\b", body, re.I):
+        warnings.append("starts with I or We; start with them")
+    if body.count("?") > 1:
+        warnings.append(f"{body.count('?')} questions; ask one")
+    caps = re.findall(r"\b[A-Z]{4,}\b", text)
+    if caps:
+        warnings.append(f"all-caps words: {caps[:3]}")
+    if step in STEP_WORDS and words > STEP_WORDS[step]:
+        warnings.append(f"email {step} has {words} words; aim under {STEP_WORDS[step]}")
+    if step == 1 and links:
+        warnings.append("a link in the first email")
+    tells = [t for t in TELLS if re.search(rf"\b{re.escape(t)}\b", lowered)]
+    if tells:
+        warnings.append(f"weak or salesy words: {tells[:4]}")
+    if subject and not reply and (subject != subject.lower() or len(subject.split()) > 5):
+        warnings.append("subject should be lowercase and at most five words")
+    return errors, warnings
+
+
+def cmd_lint(args, db):
+    try:
+        text = sys.stdin.read() if args.draft == "-" else Path(args.draft).read_text(encoding="utf-8")
+    except OSError as error:
+        raise Failure("unreadable", f"Could not read {args.draft}: {error.strerror}.") from None
+    subject, body = "", text.strip()
+    first, _, rest = text.lstrip().partition("\n")
+    if first.lower().startswith("subject:"):
+        subject, body = first.split(":", 1)[1].strip(), rest.strip()
+    errors, warnings = lint(subject, body, (args.to or "").strip().lower(), args.status or "",
+                            args.allow_risky, args.step or 0, args.reply)
+    emit(args, {"ok": not errors, "words": len(body.split()), "errors": errors, "warnings": warnings},
+         [] if errors or warnings else ["Show the draft to the owner; nothing is sent from here."])
+    return 1 if errors else 0
+
+
+def build_parser() -> Parser:
+    common = Parser(add_help=False)
+    # Suppressed so a subcommand's own default cannot undo a --json given
+    # before the subcommand.
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="print JSON instead of TOON")
+    parser = Parser(prog="sales", description="Prospect research for the sales skill.", parents=[common])
+    sub = parser.add_subparsers(dest="command", required=True, parser_class=Parser)
+
+    sub.add_parser("signals", parents=[common], help="list the signals the store accepts").set_defaults(run=cmd_signals)
+
+    p = sub.add_parser("discover", parents=[common], help="find businesses on OpenStreetMap")
+    p.add_argument("term")
+    p.add_argument("--near", required=True, help="a city or address")
+    p.add_argument("--radius", type=float, default=25, help="kilometres, default 25")
+    p.add_argument("--limit", type=int, default=100, help="most businesses to read, default 100")
+    p.set_defaults(usage=p.format_usage(), run=cmd_discover)
+
+    p = sub.add_parser("add", parents=[common], help="add a company found another way")
+    p.add_argument("name")
+    p.add_argument("--website")
+    p.add_argument("--location")
+    p.add_argument("--source", help="where it was found")
+    p.set_defaults(usage=p.format_usage(), run=cmd_add)
+
+    p = sub.add_parser("profile", parents=[common], help="read a company's home page for signals")
+    p.add_argument("company")
+    p.set_defaults(usage=p.format_usage(), run=cmd_profile)
+
+    p = sub.add_parser("note", parents=[common], help="record a signal you observed")
+    p.add_argument("company")
+    p.add_argument("signal")
+    p.add_argument("value", nargs="?")
+    p.add_argument("--source", help="the URL that shows it")
+    p.set_defaults(usage=p.format_usage(), run=cmd_note)
+
+    p = sub.add_parser("companies", parents=[common], help="list companies matching signals")
+    p.add_argument("--require", action="append", default=[], metavar="SIGNAL[=value]")
+    p.add_argument("--exclude", action="append", default=[], metavar="SIGNAL[=value]")
+    p.add_argument("--limit", type=int, default=20)
+    p.set_defaults(usage=p.format_usage(), run=cmd_companies)
+
+    p = sub.add_parser("show", parents=[common], help="one company with its signals and contacts")
+    p.add_argument("company")
+    p.set_defaults(usage=p.format_usage(), run=cmd_show)
+
+    p = sub.add_parser("email", parents=[common], help="guess addresses or learn a company's pattern")
+    p.add_argument("action", choices=("guess", "learn"))
+    p.add_argument("words", nargs="*", metavar="arg")
+    p.add_argument("--best", action="store_true", help="guess: print only the most likely address")
+    p.add_argument("--source", help="learn: where the known address was published")
+    p.set_defaults(usage=p.format_usage(), run=cmd_email)
+
+    p = sub.add_parser("mx", parents=[common], help="who hosts a domain's mail")
+    p.add_argument("domain")
+    p.set_defaults(usage=p.format_usage(), run=cmd_mx)
+
+    p = sub.add_parser("contact", parents=[common], help="add or update a contact")
+    p.add_argument("action", choices=("add",))
+    p.add_argument("company")
+    p.add_argument("first")
+    p.add_argument("last")
+    p.add_argument("--title")
+    p.add_argument("--email")
+    p.add_argument("--status", choices=STATUSES)
+    p.add_argument("--source", help="where the person and title were published")
+    p.set_defaults(usage=p.format_usage(), run=cmd_contact)
+
+    p = sub.add_parser("contacts", parents=[common], help="list contacts")
+    p.add_argument("--status", choices=STATUSES)
+    p.add_argument("--company")
+    p.set_defaults(usage=p.format_usage(), run=cmd_contacts)
+
+    p = sub.add_parser("export", parents=[common], help="contacts as CSV for the owner's sending tool")
+    p.add_argument("--status", default="verified", help="comma-separated statuses, default verified")
+    p.add_argument("--require", action="append", default=[], metavar="SIGNAL[=value]")
+    p.add_argument("--exclude", action="append", default=[], metavar="SIGNAL[=value]")
+    p.add_argument("--out", help="write the CSV to this file instead of printing it")
+    p.set_defaults(usage=p.format_usage(), run=cmd_export)
+
+    p = sub.add_parser("lint", parents=[common], help="check a draft before the owner sees it")
+    p.add_argument("draft", help="a file whose first line is 'Subject: ...', or - for standard input")
+    p.add_argument("--to", help="the recipient's address")
+    p.add_argument("--status", choices=STATUSES, help="the recipient's address status")
+    p.add_argument("--allow-risky", action="store_true", help="accept a risky (catch-all) address")
+    p.add_argument("--step", type=int, choices=(1, 2, 3), help="the email's place in the sequence")
+    p.add_argument("--reply", action="store_true", help="a reply in an existing thread")
+    p.set_defaults(usage=p.format_usage(), run=cmd_lint)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    as_json = "--json" in (argv if argv is not None else sys.argv[1:])
+    args = None
+    try:
+        args = parser.parse_args(argv)
+        args.json = getattr(args, "json", False)
+        db = store()
+        try:
+            return args.run(args, db) or 0
+        finally:
+            db.close()
+    except Usage as error:
+        usage = error.usage or " ".join((getattr(args, "usage", None) or parser.format_usage()).split())
+        data = {"message": str(error), "code": "usage", "usage": usage}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except Failure as error:
+        data = {"message": str(error), "code": error.code}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+    except sqlite3.Error as error:
+        data = {"message": f"The sales store failed: {error}.", "code": "store"}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

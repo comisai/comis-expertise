@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Checks every skill in skills/ against the rules Comis applies when the
+owner imports it and when a session selects it.
+
+The rules copy Comis's importer (packages/cli/src/skills.ts) and skill
+filter (images/workbench/skill-filter.mjs). A copy can drift, so a change
+there needs the same change here; tests/test_check.py pins the cases.
+
+Hard errors are what Comis refuses or silently hides. Findings are what the
+importer shows the owner, who must then type `override` instead of
+`approve`. Every finding must be listed in tools/findings.json with the
+reason the owner reads in the README, and every listed finding must still
+occur, so the README never promises a review that differs from the real one.
+
+Usage: tools/check [--comis <path to a Comis checkout>]
+With --comis, a skill whose name a shipped Comis skill already uses fails.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ROLES = {"main", "reader", "chief-of-staff"}
+REQUIRES = {"bins", "anyBins", "env", "services", "config"}
+MAX_ENTRIES, MAX_DEPTH, MAX_BYTES, MAX_SKILL_MD = 512, 16, 8 * 1024 * 1024, 64 * 1024
+# A pinned copy lives at /vault/skills/<64 hex>/SKILL.md, which Pi lists as
+# the skill's location.
+LOCATION = len("/vault/skills/") + 64 + len("/SKILL.md")
+
+# The importer's patterns, unchanged.
+CONTROLS = re.compile(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f-\x9f]")
+FETCH = re.compile(
+    r"(?:\|\s*(?:ba|z|da)?sh\b|\bbase64\s+-[dD]\b|\b(?:curl|wget|iex|iwr|uvx|bunx|npx|urlopen|urlretrieve)\b"
+    r"|\b(?:pnpm\s+dlx|(?:npm|pip|pip3|pipx|uv|go|cargo)\s+(?:install|add)|git\s+(?:clone|pull|fetch))\b"
+    r"|\b(?:fetch|requests\.(?:get|post|request)|https?\.(?:get|request))\s*\("
+    r"|require\(['\"](?:node:)?https?['\"]\)\.(?:get|request)\s*\()",
+    re.I,
+)
+# Unicode's Default_Ignorable_Code_Point property, which Python's re lacks.
+IGNORABLE = (
+    (0x00AD, 0x00AD), (0x034F, 0x034F), (0x061C, 0x061C), (0x115F, 0x1160), (0x17B4, 0x17B5),
+    (0x180B, 0x180F), (0x200B, 0x200F), (0x202A, 0x202E), (0x2060, 0x206F), (0x3164, 0x3164),
+    (0xFE00, 0xFE0F), (0xFEFF, 0xFEFF), (0xFFA0, 0xFFA0), (0xFFF0, 0xFFF8), (0x1BCA0, 0x1BCA3),
+    (0x1D173, 0x1D17A), (0xE0000, 0xE0FFF),
+)
+
+
+def hidden(text: str) -> bool:
+    for char in text:
+        code = ord(char)
+        if unicodedata.category(char) in ("Cf", "Co") or code in (0x2028, 0x2029):
+            return True
+        if any(low <= code <= high for low, high in IGNORABLE):
+            return True
+    return False
+
+
+def front_matter(text: str) -> dict | None:
+    """The small YAML subset skills use: scalars and one level of mapping."""
+    match = re.match(r"^---\r?\n(.*?)\r?\n---(?:\r?\n|$)", text, re.S)
+    if not match:
+        return None
+    data: dict = {}
+    current = None
+    for line in match.group(1).splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        indented = line.startswith((" ", "\t"))
+        key, sep, value = line.strip().partition(":")
+        if not sep:
+            return None
+        value = value.strip()
+        # YAML refuses a plain value holding ": " and drops a " #" comment.
+        if value[:1] not in ("'", '"') and (": " in value or " #" in value):
+            return None
+        if value[:1] in ("'", '"'):
+            if len(value) < 2 or value[-1] != value[0]:
+                return None
+            value = value[1:-1]
+        if indented:
+            if current is None or not isinstance(data[current], dict):
+                return None
+            data[current][key.strip()] = value
+        else:
+            current = key.strip()
+            if current in data:
+                return None
+            data[current] = value if value else {}
+    return data
+
+
+def tree(directory: Path) -> list[Path]:
+    """The paths a commit of this folder would hold: the importer reads the
+    commit, so files Git ignores never reach the owner."""
+    try:
+        listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "."],
+                                cwd=directory, capture_output=True, check=True).stdout.decode().split("\0")
+    except (OSError, subprocess.CalledProcessError):
+        return sorted([directory, *directory.rglob("*")])
+    files = {directory / name for name in listed if name and (directory / name).exists()}
+    folders = {parent for path in files for parent in path.parents if directory in parent.parents or parent == directory}
+    return sorted(files | folders)
+
+
+def check_skill(directory: Path, builtins: set[str]) -> tuple[list[str], list[str], dict]:
+    errors, findings = [], []
+    entries = total = 0
+    for path in tree(directory):
+        relative = path.relative_to(directory).as_posix()
+        entries += 1
+        info = path.lstat()
+        if entries > MAX_ENTRIES or len(Path(relative).parts) > MAX_DEPTH:
+            errors.append("exceeds 512 entries or 16 levels")
+            break
+        if stat.S_ISDIR(info.st_mode):
+            continue
+        if not (stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)):
+            errors.append(f"{relative}: unsupported file type")
+            continue
+        data = os.readlink(path).encode() if stat.S_ISLNK(info.st_mode) else path.read_bytes()
+        total += len(data)
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            findings.append(f"{relative}: binary")
+            text = data.decode("utf-8", "replace")
+        if stat.S_ISLNK(info.st_mode):
+            target = (path.parent / text).resolve()
+            if text.startswith("/") or directory.resolve() not in target.parents:
+                findings.append(f"{relative}: escaping symlink")
+        if hidden(relative + text):
+            findings.append(f"{relative}: hidden Unicode")
+        if CONTROLS.search(relative + text):
+            findings.append(f"{relative}: binary or controls")
+        if FETCH.search(text):
+            findings.append(f"{relative}: runtime fetch or curl | bash prerequisite")
+    if total > MAX_BYTES:
+        errors.append("exceeds 8 MiB")
+
+    meta: dict = {}
+    skill = directory / "SKILL.md"
+    if not skill.is_file() or skill.is_symlink():
+        return errors + ["no regular SKILL.md"], findings, meta
+    raw = skill.read_bytes()
+    if len(raw) > MAX_SKILL_MD:
+        errors.append("SKILL.md exceeds 64 KiB")
+    data = front_matter(raw.decode("utf-8", "replace"))
+    if data is None:
+        return errors + ["SKILL.md front matter is missing or not parseable"], findings, meta
+    name, description = data.get("name"), data.get("description")
+    if not isinstance(name, str) or len(name) > 64 or not NAME.match(name):
+        errors.append("name must be lowercase letters, digits and single hyphens, at most 64 characters")
+    if name != directory.name:
+        errors.append(f"name {name!r} differs from its folder {directory.name!r}")
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        errors.append("description must be 1 to 1,024 characters")
+    if name in builtins:
+        errors.append(f"a shipped Comis skill is already named {name!r}")
+
+    metadata = data.get("metadata", {})
+    if not isinstance(metadata, dict):
+        errors.append("metadata must be a mapping")
+        metadata = {}
+    for key, value in metadata.items():
+        if key != "comis" and not key.startswith("comis."):
+            continue
+        # The filter hides a skill with any other comis key, a nested map or
+        # a value that is not a space-separated string.
+        if key not in ("comis.roles", "comis.pack") and not key.startswith("comis.requires."):
+            errors.append(f"{key} hides the skill; Comis knows comis.roles, comis.pack and comis.requires.*")
+            continue
+        if not isinstance(value, str) or not value.split():
+            errors.append(f"{key} must be a nonempty space-separated string")
+            continue
+        if key == "comis.roles" and not set(value.split()) <= ROLES:
+            errors.append(f"comis.roles may name only {', '.join(sorted(ROLES))}")
+        if key.startswith("comis.requires.") and key.removeprefix("comis.requires.") not in REQUIRES:
+            errors.append(f"{key} is an unknown requirement and hides the skill")
+    meta["roles"] = metadata.get("comis.roles", "main reader")
+    escape = lambda s: re.sub(r"[&<>\"']", lambda m: {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"}[m.group()], s)
+    meta["list_characters"] = 97 + len(escape(str(name))) + len(escape(str(description))) + LOCATION
+    meta["bytes"] = total
+    meta["entries"] = entries
+    return errors, findings, meta
+
+
+def main(argv: list[str]) -> int:
+    builtins: set[str] = set()
+    if argv[:1] == ["--comis"] and len(argv) == 2:
+        for path in Path(argv[1], "skills").glob("*/SKILL.md"):
+            data = front_matter(path.read_text(encoding="utf-8")) or {}
+            builtins.add(data.get("name") or path.parent.name)
+        if not builtins:
+            print(f"No shipped skills under {argv[1]}/skills.")
+            return 2
+    elif argv:
+        print(__doc__.strip().splitlines()[-2])
+        return 2
+    expected = json.loads((ROOT / "tools" / "findings.json").read_text(encoding="utf-8"))
+    failed = False
+    skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+    for directory in skills:
+        errors, findings, meta = check_skill(directory, builtins)
+        allowed = expected.get(directory.name, {})
+        errors += [f"unexpected finding, which makes the owner type override: {f}" for f in findings if f not in allowed]
+        errors += [f"tools/findings.json lists a finding that no longer occurs: {f}" for f in allowed if f not in findings]
+        status = "fail" if errors else "ok"
+        print(f"{directory.name}: {status}; {meta.get('entries', 0)} entries, {meta.get('bytes', 0)} bytes, "
+              f"roles {meta.get('roles', '?')}, about {meta.get('list_characters', 0)} skill-list characters")
+        for finding in findings:
+            print(f"  finding: {finding}")
+        for error in errors:
+            print(f"  error: {error}")
+        failed = failed or bool(errors)
+    for name in expected:
+        if not (ROOT / "skills" / name).is_dir():
+            print(f"tools/findings.json names a skill that does not exist: {name}")
+            failed = True
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

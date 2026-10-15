@@ -1,0 +1,5 @@
+{
+  "sales": {
+    "scripts/sales: runtime fetch or curl | bash prerequisite": "The command reads public pages with Python's urlopen, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. The hosts are nominatim.openstreetmap.org, the overpass mirrors, dns.google and the company sites the agent names."
+  }
+}
