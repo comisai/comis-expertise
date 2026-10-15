@@ -1,0 +1,295 @@
+{
+ "about": "What to do after a death in the United States: steps, who to contact, survivor benefits and federal clocks. Each rule names the official page or regulation it comes from; every page was read on the checked date. The dates in 'covers' are dates of death. State law (probate, small estates, will filing) is not here: see states.json and the state court. Information, not legal or tax advice.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2025-01-01", "until": "2027-12-31"},
+ "phases": {
+  "first-days": "the first days",
+  "first-weeks": "the first weeks",
+  "first-months": "the first months",
+  "later": "later, as the estate is settled"
+ },
+ "conditions": {
+  "all": "everyone",
+  "got-benefits": "the person was getting Social Security or SSI payments",
+  "spouse": "a surviving spouse",
+  "child": "a surviving child under 18, or a disabled adult child",
+  "veteran": "the person was a veteran",
+  "military-retiree": "the person was a military retiree",
+  "federal-retiree": "the person was a federal retiree or employee",
+  "employer-coverage": "family members had health coverage through the person's job",
+  "employed": "the person was working",
+  "card-debt": "the person had credit cards",
+  "state-benefits": "the person got state benefits (SNAP, TANF, Medicaid, rental help)",
+  "large-estate": "the estate may be worth more than the federal estate tax filing threshold"
+ },
+ "rules": [
+  {
+   "id": "us-funeral-director",
+   "kind": "step", "phase": "first-days", "order": 10, "applies": ["all"],
+   "title": "Give the funeral director the Social Security number",
+   "contact": "funeral director",
+   "detail": "The funeral director should report the death to Social Security for you. Social Security handles death reports for both Social Security and Medicare, and Social Security will notify Medicare.",
+   "source": {"cite": "USAGov, Report the death of a Social Security or Medicare beneficiary (last updated 2026-08-31)", "url": "https://www.usa.gov/social-security-report-a-death"}
+  },
+  {
+   "id": "us-death-certificates",
+   "kind": "step", "phase": "first-days", "order": 20, "applies": ["all"],
+   "title": "Order certified copies of the death certificate",
+   "contact": "vital records office of the state where the death occurred",
+   "detail": "Banks, card companies, Social Security, life insurers and pension plans usually need a certified copy; a subscription may take a photocopy. Ask each organization which it needs. Only certain family members may order copies at first. For a death abroad, the US embassy or consulate issues a Consular Report of Death Abroad, with up to 20 free certified copies at the time of death.",
+   "source": {"cite": "USAGov, How to get a certified copy of a death certificate (last updated 2025-11-17)", "url": "https://www.usa.gov/death-certificate"}
+  },
+  {
+   "id": "us-ssa-report",
+   "kind": "step", "phase": "first-days", "order": 30, "applies": ["all"],
+   "title": "Make sure Social Security knows",
+   "contact": "Social Security, 1-800-772-1213 (TTY 1-800-325-0778), or the local office",
+   "detail": "If the funeral director does not report the death, report it yourself as soon as possible. Social Security takes death reports only by phone or in person, not by email or online. You can start without the death certificate but will need it later. Ask about survivor benefits on the same call.",
+   "source": {"cite": "USAGov, Report the death of a Social Security or Medicare beneficiary (last updated 2026-08-31); SSA POMS GN 02602.050 Reports of Death", "url": "https://www.usa.gov/social-security-report-a-death"}
+  },
+  {
+   "id": "us-ssa-return-payment",
+   "kind": "step", "phase": "first-days", "order": 40, "applies": ["got-benefits"],
+   "title": "Return the Social Security payment for the month of death",
+   "contact": "the person's bank; Social Security for a paper check",
+   "detail": "Social Security cannot pay benefits for the month a person dies. If the person died in July, the payment that arrives in August (which is July's payment) must go back, and any later ones. For direct deposit, tell the bank as soon as possible and ask it to return them. Social Security says not to cash a check for the month of death.",
+   "source": {"cite": "USAGov, Report the death of a Social Security or Medicare beneficiary (last updated 2026-08-31); SSA POMS GN 02602.050F", "url": "https://secure.ssa.gov/poms.nsf/lnx/0202602050"}
+  },
+  {
+   "id": "us-secure-devices",
+   "kind": "step", "phase": "first-days", "order": 50, "applies": ["all"],
+   "title": "Keep the phone charged and the number active; do not reset devices",
+   "contact": "the family",
+   "detail": "The phone often receives the sign-in codes for every other account; if the plan lapses the number can be reassigned. Gather laptops, tablets and drives in one place. Do not factory reset anything or reset passwords. Do not sign in to the person's accounts as them: use each company's own process for a deceased user.",
+   "source": {"cite": "Digital Estate Inventory skill, Reactive mode, Track A (CC BY 4.0); Facebook Help Center, Reporting a deceased person", "url": "https://github.com/digital-estate-inventory/digital-estate-inventory"}
+  },
+  {
+   "id": "us-credit-bureau",
+   "kind": "step", "phase": "first-weeks", "order": 60, "applies": ["all"],
+   "title": "Ask one credit bureau to add a deceased notice",
+   "mail_to": "Equifax Information Services LLC\nP.O. Box 105139\nAtlanta, GA 30348-5139",
+   "contact": "Equifax, Experian or TransUnion (one is enough)",
+   "detail": "A deceased notice on the credit report may help prevent identity theft. When one nationwide bureau adds it, that bureau notifies the other two. Equifax asks the spouse or a legally authorized representative to mail a copy of the death certificate with the person's legal name, Social Security number, date of birth and date of death, plus the sender's name, mailing address and a copy of their ID. Someone who is not the spouse also sends court papers showing they may act. Equifax's address is Equifax Information Services LLC, P.O. Box 105139, Atlanta, GA 30348-5139.",
+   "source": {"cite": "Equifax, After a relative's death, do I need to contact each nationwide credit bureau?", "url": "https://www.equifax.com/personal/help/article-list/-/h/a/relative-death-contact-credit-bureaus/"}
+  },
+  {
+   "id": "us-banks",
+   "kind": "step", "phase": "first-weeks", "order": 70, "applies": ["all"],
+   "title": "Tell the banks and other financial companies",
+   "contact": "each bank, broker and lender",
+   "detail": "Report the death to banks, credit card companies and other financial organizations. Before an account is closed, check which bills it pays (mortgage, insurance, utilities) and move the ones the household needs. FDIC deposit insurance on an account stays as it was for six months after an owner's death unless the account is restructured.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31); 12 CFR 330.3(j); Digital Estate Inventory skill, First 48 Hours checklist (CC BY 4.0)", "url": "https://www.ecfr.gov/current/title-12/section-330.3"}
+  },
+  {
+   "id": "us-card-estate",
+   "kind": "step", "phase": "first-weeks", "order": 80, "applies": ["card-debt"],
+   "title": "Ask each card issuer for the balance in writing",
+   "contact": "each credit card issuer",
+   "detail": "When the administrator of the estate asks, a card issuer must give the balance on a deceased person's account in a timely way; within 30 days counts as timely. After that request the issuer may not add fees or raise the interest rate, and must waive trailing interest if the balance is paid in full within 30 days. This does not apply while a joint accountholder remains on the account. Draft it with `estate letter card`.",
+   "source": {"cite": "12 CFR 1026.11(c), Timely settlement of estate debts", "url": "https://www.ecfr.gov/current/title-12/section-1026.11"}
+  },
+  {
+   "id": "us-debts",
+   "kind": "step", "phase": "first-weeks", "order": 90, "applies": ["all"],
+   "title": "Do not pay the person's debts from your own money until you know who owes them",
+   "contact": "the executor or administrator; a lawyer if unsure",
+   "detail": "Debts do not go away at death; they are paid from the estate. Family members usually do not have to pay a relative's debts from their own money, unless they cosigned, are a spouse in a community property state or a state that makes spouses pay some debts such as certain healthcare costs, or were responsible for the estate and did not follow the state's probate law. Collectors may discuss the debt only with the spouse, a minor child's parent, a guardian, the executor or administrator, a lawyer, or a confirmed successor in interest to real estate.",
+   "source": {"cite": "FTC Consumer Advice, Debts and Deceased Relatives (February 2023)", "url": "https://consumer.ftc.gov/articles/debts-and-deceased-relatives"}
+  },
+  {
+   "id": "us-employer",
+   "kind": "step", "phase": "first-weeks", "order": 100, "applies": ["employed"],
+   "title": "Contact the employer about final pay and benefits",
+   "contact": "the employer's HR or benefits office",
+   "detail": "Ask about final pay, group life insurance, the retirement plan and its beneficiaries, and health coverage for the family. Personal files on a work laptop or phone go back with the device, so ask to retrieve them first.",
+   "source": {"cite": "Digital Estate Inventory skill, First 48 Hours checklist and Session 1 (CC BY 4.0)", "url": "https://github.com/digital-estate-inventory/digital-estate-inventory"}
+  },
+  {
+   "id": "us-cobra",
+   "kind": "deadline", "phase": "first-weeks", "order": 110, "applies": ["employer-coverage"],
+   "title": "Watch for the COBRA election notice and answer it in time",
+   "contact": "the health plan administrator",
+   "detail": "A death is a COBRA qualifying event. The employer must tell the plan administrator within 30 days of the loss of coverage, and the administrator must send the family an election notice within 14 days after that. The election period lasts at least 60 days after the later of the loss of coverage or the notice. Plans of employers that normally had fewer than 20 employees in the year before are small-employer plans outside these federal rules; a state law may apply instead. The date printed on the notice wins if it is later.",
+   "clock": {"from": "notice", "amount": 60, "unit": "days", "roll": false, "means": "deadline", "minimum": true, "label": "COBRA election window ends no earlier than"},
+   "source": {"cite": "26 CFR 54.4980B-6, Q&A-1; 26 CFR 54.4980B-2, Q&A-5; 29 CFR 2590.606-2 and 2590.606-4", "url": "https://www.ecfr.gov/current/title-26/section-54.4980B-6"}
+  },
+  {
+   "id": "us-insurers",
+   "kind": "step", "phase": "first-weeks", "order": 120, "applies": ["all"],
+   "title": "Ask each insurer for claim forms",
+   "contact": "life insurers, the employer's group life plan, annuity companies",
+   "detail": "Claiming life insurance or a pension needs a certified copy of the death certificate. Ask each insurer for its claim form and list of documents.",
+   "source": {"cite": "USAGov, How to get a certified copy of a death certificate (last updated 2025-11-17)", "url": "https://www.usa.gov/death-certificate"}
+  },
+  {
+   "id": "us-mail",
+   "kind": "step", "phase": "first-weeks", "order": 130, "applies": ["all"],
+   "title": "Arrange the person's mail",
+   "contact": "the Post Office; DMAchoice.org",
+   "detail": "Someone who shared the address may open and manage the person's mail, or forward single pieces. To forward all mail to a different address, the appointed executor or administrator goes to a Post Office in person with proof of appointment; a death certificate alone is not enough. Registering the name on the Data & Marketing Association's Deceased Do Not Contact list should cut advertising mail within 3 months.",
+   "source": {"cite": "USPS, How to Stop or Forward Mail for the Deceased", "url": "https://www.usps.com/manage/mail-for-deceased.htm"}
+  },
+  {
+   "id": "us-va-notify",
+   "kind": "step", "phase": "first-weeks", "order": 140, "applies": ["veteran"],
+   "title": "Tell the VA",
+   "contact": "Department of Veterans Affairs",
+   "detail": "The VA must be told so it stops compensation, pension, education and health benefits. Ask at the same time about burial benefits, survivor benefits and veterans life insurance.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.usa.gov/report-a-death"}
+  },
+  {
+   "id": "us-dfas",
+   "kind": "step", "phase": "first-weeks", "order": 150, "applies": ["military-retiree"],
+   "title": "Report a military retiree's death to DFAS",
+   "contact": "Defense Finance and Accounting Service",
+   "detail": "DFAS stops the monthly retired pay and sends Survivor Benefit Plan forms if the person was enrolled.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.dfas.mil/RetiredMilitary/survivors/Retiree-Death/"}
+  },
+  {
+   "id": "us-opm",
+   "kind": "step", "phase": "first-weeks", "order": 160, "applies": ["federal-retiree"],
+   "title": "Report a federal retiree's or employee's death to OPM",
+   "contact": "Office of Personnel Management, online report or 1-888-767-6738",
+   "detail": "Family members, caregivers or friends can report an annuitant's death online. OPM usually answers within 3 to 5 business days and helps process any annuity due to survivors.",
+   "source": {"cite": "OPM, Report an annuitant death; USAGov, Agencies to notify when someone dies", "url": "https://www.opm.gov/support/retirement/how-to/report-an-annuitant-death/"}
+  },
+  {
+   "id": "us-state-benefits",
+   "kind": "step", "phase": "first-weeks", "order": 170, "applies": ["state-benefits"],
+   "title": "Tell the state social services office",
+   "contact": "state social services office",
+   "detail": "Cancel payments such as SNAP, TANF, rental assistance and Medicaid.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.usa.gov/report-a-death"}
+  },
+  {
+   "id": "us-probate",
+   "kind": "step", "phase": "first-weeks", "order": 180, "applies": ["all"],
+   "title": "Find the will and the probate court",
+   "contact": "the probate (or surrogate's) court of the county where the person lived; a probate lawyer",
+   "detail": "Probate is state law. The court decides who may act for the estate, and many states have a simpler process for small estates. Look for the original will. Run `estate state <ST>` for any court facts bundled here, and read the state court's own self-help pages before adding a state deadline to the tracker.",
+   "source": {"cite": "California Courts Self Help Guide, Guide to property after someone dies; New York Courts, When Someone Dies", "url": "https://selfhelp.courts.ca.gov/probate"}
+  },
+  {
+   "id": "us-dmv",
+   "kind": "step", "phase": "first-months", "order": 190, "applies": ["all"],
+   "title": "Contact the motor vehicles office",
+   "contact": "state motor vehicles office",
+   "detail": "Cancel the person's license or ID, and transfer the title of any vehicle they owned.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.usa.gov/report-a-death"}
+  },
+  {
+   "id": "us-passport-voter",
+   "kind": "step", "phase": "first-months", "order": 200, "applies": ["all"],
+   "title": "Cancel the passport and the voter registration",
+   "contact": "Department of State; the local election office",
+   "detail": "Returning the passport for cancellation helps prevent identity theft; the State Department can send the cancelled passport back. Cancelling the voter registration helps prevent voter fraud.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.usa.gov/report-a-death"}
+  },
+  {
+   "id": "us-utilities-subscriptions",
+   "kind": "step", "phase": "first-months", "order": 210, "applies": ["all"],
+   "title": "Contact utilities, memberships and subscriptions",
+   "contact": "each company",
+   "detail": "Keep essential services (power, water, internet, phone, insurance, home security) running until the household decides; cancel the rest. Card statements show most recurring charges. Run `estate close` for deletion pages and `estate letter notify` for a letter.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31); Digital Estate Inventory skill, Session 9 (CC BY 4.0)", "url": "https://www.usa.gov/report-a-death"}
+  },
+  {
+   "id": "us-digital-accounts",
+   "kind": "step", "phase": "first-months", "order": 220, "applies": ["all"],
+   "title": "Save photos and files, then memorialize or close online accounts",
+   "contact": "each platform's deceased-user process",
+   "detail": "Download what the family wants to keep before closing anything; some companies delete data once an account closes. Check for a legacy contact first. Use each company's own request process; companies do not hand over passwords. Run `estate platforms` and `estate close`.",
+   "source": {"cite": "Google, Submit a request regarding a deceased user's account; Digital Estate Inventory skill, Reactive mode (CC BY 4.0)", "url": "https://support.google.com/accounts/troubleshooter/6357590?hl=en"}
+  },
+  {
+   "id": "us-final-1040",
+   "kind": "deadline", "phase": "first-months", "order": 230, "applies": ["all"],
+   "title": "File the person's final federal income tax return",
+   "contact": "IRS; a tax preparer, CPA or enrolled agent",
+   "detail": "File the final Form 1040 the same way as if the person were alive, reporting income up to the date of death. It is due when the person's return would have been due: for a calendar-year taxpayer, 15 April after the year of death, or the next day that is not a Saturday, Sunday or legal holiday. A surviving spouse may file a joint return. To claim a refund, attach Form 1310 unless an exception applies. Earlier unfiled years may also need returns.",
+   "due_by_year": {"2025": "2026-04-15", "2026": "2027-04-15"},
+   "due_basis": "15 April after the year of death (Pub. 559). 15 April 2026 and 15 April 2027 are weekdays and not legal holidays in the District of Columbia (Pub. 509 lists 16 April as Emancipation Day).",
+   "source": {"cite": "IRS, File the final income tax returns of a deceased person (reviewed 2026-08-14); IRS Publication 559 (2025)", "url": "https://www.irs.gov/individuals/file-the-final-income-tax-returns-of-a-deceased-person"}
+  },
+  {
+   "id": "us-form-56",
+   "kind": "step", "phase": "first-months", "order": 240, "applies": ["all"],
+   "title": "Executor: tell the IRS with Form 56",
+   "contact": "IRS",
+   "detail": "A person appointed to act for the estate files Form 56 to tell the IRS of the fiduciary relationship, as soon as the needed information (including the estate's EIN) is available, and files another when the role ends.",
+   "source": {"cite": "IRS Publication 559 (2025), Form 56", "url": "https://www.irs.gov/publications/p559"}
+  },
+  {
+   "id": "us-form-1041",
+   "kind": "step", "phase": "later", "order": 250, "applies": ["all"],
+   "title": "Check whether the estate must file Form 1041",
+   "contact": "IRS; a tax preparer, CPA or enrolled agent",
+   "detail": "Every domestic estate with gross income of $600 or more in a tax year must file Form 1041, and any estate with a nonresident alien beneficiary must file. For an estate on the calendar year, the return is due by 15 April of the next year (moved to the next business day when that is a weekend or legal holiday).",
+   "amount": 600,
+   "source": {"cite": "IRS Publication 559 (2025), Income Tax Return of an Estate, Form 1041", "url": "https://www.irs.gov/publications/p559"}
+  },
+  {
+   "id": "us-form-706",
+   "kind": "deadline", "phase": "later", "order": 260, "applies": ["large-estate"],
+   "title": "Federal estate tax return (Form 706)",
+   "contact": "an estate lawyer or CPA",
+   "detail": "A return is required when the gross estate, plus adjusted taxable gifts and specific gift tax exemption, exceeds the filing threshold for the year of death. It is due 9 months after the death, on the same numbered day (the last day of the month if there is none), moved to the next day that is not a Saturday, Sunday or legal holiday. Form 4768 filed by the due date gives an automatic 6-month extension to file. A surviving spouse can receive the unused exemption only through a timely filed return, even when no tax is due.",
+   "threshold_by_year": {"2025": 13990000, "2026": 15000000},
+   "clock": {"from": "death", "amount": 9, "unit": "months", "roll": true, "means": "deadline", "irs": true, "label": "Form 706 due"},
+   "source": {"cite": "IRS, Estate tax (reviewed 2025-12-22); 26 CFR 20.6075-1 and 20.6081-1", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax"}
+  },
+  {
+   "id": "us-ssa-survivors",
+   "kind": "benefit", "phase": "first-days", "order": 300, "applies": ["spouse", "child"],
+   "title": "Ask Social Security about survivor benefits",
+   "contact": "Social Security, 1-800-772-1213",
+   "detail": "Spouses and minor children may be eligible for monthly survivor benefits. Ask when you report the death; Social Security's survivors page explains eligibility, amounts and how to apply.",
+   "link": "https://www.ssa.gov/benefits/survivors/",
+   "source": {"cite": "USAGov, Report the death of a Social Security or Medicare beneficiary (last updated 2026-08-31)", "url": "https://www.usa.gov/social-security-report-a-death"}
+  },
+  {
+   "id": "us-ssa-lump-sum",
+   "kind": "benefit", "phase": "first-weeks", "order": 310, "applies": ["spouse", "child"],
+   "title": "Apply for the Social Security lump-sum death payment",
+   "contact": "Social Security, 1-800-772-1213",
+   "detail": "A one-time payment of $255 goes to a surviving spouse who lived with the person, or else to a spouse or child eligible for benefits on the person's record for the month of death. The person must have been insured. If an application is needed, it must be filed within 2 years after the death; Social Security may extend this for good cause. A spouse already getting spouse's benefits on the record need not apply.",
+   "amount": 255,
+   "clock": {"from": "death", "amount": 24, "unit": "months", "roll": false, "means": "deadline", "label": "lump-sum application due"},
+   "source": {"cite": "SSA POMS RS 00210.001 (effective 2023-09-15); 20 CFR 404.392", "url": "https://secure.ssa.gov/poms.nsf/lnx/0300210001"}
+  },
+  {
+   "id": "us-va-burial",
+   "kind": "benefit", "phase": "first-weeks", "order": 320, "applies": ["veteran"],
+   "title": "Claim VA burial allowances",
+   "contact": "VA, online or VA Form 21P-530EZ",
+   "detail": "The person paying burial and funeral costs may get a burial allowance, a plot or interment allowance and transportation costs, if no one else reimburses them and the veteran qualifies. There is no time limit when the death was service connected. When it was not, the burial allowance claim is due within 2 years after the burial, except for a death under VA care; plot, interment and transportation claims have no limit. A surviving spouse listed on the veteran's VA profile is paid a set amount without a claim. The VA page lists the current amounts.",
+   "clock": {"from": "burial", "amount": 24, "unit": "months", "roll": false, "means": "deadline", "label": "non-service-connected burial allowance claim due"},
+   "source": {"cite": "VA, Veterans burial allowance and transportation benefits (last updated 2026-10-07); 38 CFR 3.1703", "url": "https://www.va.gov/burials-memorials/veterans-burial-allowance/"}
+  },
+  {
+   "id": "us-va-survivors",
+   "kind": "benefit", "phase": "first-weeks", "order": 330, "applies": ["veteran"],
+   "title": "Check VA survivor compensation and pension",
+   "contact": "VA",
+   "detail": "Dependency and Indemnity Compensation is a tax-free payment for the surviving spouse, child or parent of a service member who died in the line of duty or a veteran who died from a service-related condition. A Survivors Pension pays monthly to qualified surviving spouses and unmarried dependent children of wartime veterans who meet income and net worth limits.",
+   "link": "https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/",
+   "source": {"cite": "VA, Dependency and Indemnity Compensation (last updated 2026-09-25); VA Survivors Pension (last updated 2026-09-23)", "url": "https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/"}
+  },
+  {
+   "id": "us-federal-survivor-annuity",
+   "kind": "benefit", "phase": "first-weeks", "order": 340, "applies": ["federal-retiree"],
+   "title": "Ask OPM about a survivor annuity",
+   "contact": "OPM",
+   "detail": "OPM will help process any annuity due to survivors of a federal retiree or employee.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.opm.gov/support/retirement/how-to/report-an-annuitant-death/"}
+  },
+  {
+   "id": "us-military-sbp",
+   "kind": "benefit", "phase": "first-weeks", "order": 350, "applies": ["military-retiree"],
+   "title": "Claim the Survivor Benefit Plan if the retiree was enrolled",
+   "contact": "DFAS",
+   "detail": "DFAS sends Survivor Benefit Plan forms when a retiree who was enrolled dies.",
+   "source": {"cite": "USAGov, Agencies to notify when someone dies (last updated 2026-08-31)", "url": "https://www.dfas.mil/RetiredMilitary/survivors/Retiree-Death/"}
+  }
+ ]
+}

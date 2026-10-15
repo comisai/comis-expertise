@@ -1,0 +1,1302 @@
+#!/usr/bin/env python3
+"""estate: help after a death, and help the owner plan their own digital estate.
+
+After a death it gives a dated, sourced checklist (US or UK), survivor
+benefits, platform deceased-user processes, account deletion pages, letter
+drafts and a task tracker. For the owner's own plan it keeps an inventory of
+accounts, people, documents and wishes, and writes an executor brief.
+
+The inventory records where credentials are kept, never the credentials:
+every text field is checked and anything that looks like a password, PIN,
+recovery phrase, code or full account number is refused.
+
+It reads no network. Rules ship in ../references/data/ with their sources
+and the dates they cover; dates outside that span are refused. State lives
+in ${XDG_STATE_HOME:-$HOME/.local/state}/comis-estate/estate.db.
+Information and drafts for the owner's review, not legal or tax advice.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import urlparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import (  # noqa: E402
+    Failure, Rules, Usage, add_months, count, emit, lint, next_business_day, now, open_store,
+    parse_date, parser, read_document, run, today, unbacked, us_federal_holidays,
+)
+
+DATA = Path(__file__).resolve().parent.parent / "references" / "data"
+COUNTRIES = ("us", "uk")
+PHASES = ("first-days", "first-weeks", "first-months", "later")
+ANCHORS = ("death", "burial", "funeral", "notice", "reference", "confirmation")
+STALE_DAYS = 180
+NOT_ADVICE = "Information and drafts for the owner's review, not legal or tax advice."
+
+CATEGORIES = {
+    "keys": "password manager, primary email, phone number, devices",
+    "money": "banks, investments, crypto, loans, payment apps",
+    "insurance": "insurance, benefits, pensions",
+    "property": "home, vehicles, safe deposit box",
+    "digital-property": "domains, websites, code, business accounts",
+    "media": "photos, videos, documents, backups",
+    "devices": "computers, phones, smart home",
+    "social": "social media and messaging",
+    "subscriptions": "streaming, software, memberships",
+    "other": "anything else",
+}
+WISHES = ("close", "memorialize", "keep", "transfer", "download-then-close", "executor-decides")
+LEGACY = ("set", "not-set", "not-offered", "unknown")
+ROLES = ("executor", "backup-executor", "legacy-contact", "tech-helper", "attorney", "accountant",
+         "financial-advisor", "insurance-agent", "guardian", "other")
+DOC_KINDS = ("will", "trust", "power-of-attorney", "healthcare-directive", "insurance-policy", "deed-or-title",
+             "beneficiary-forms", "tax-records", "certificates", "password-manager-emergency-kit",
+             "legacy-contact-access-key", "other")
+LETTERS = ("notify", "card", "bureau", "insurer", "employer", "platform")
+REQUESTS = ("close", "cancel", "transfer", "information", "memorialize")
+SENDER_ROLES = ("executor", "administrator", "spouse", "partner", "next-of-kin", "family")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS cases (
+  id INTEGER PRIMARY KEY, label TEXT NOT NULL, country TEXT NOT NULL, death_date TEXT NOT NULL,
+  state TEXT, conditions TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open', created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY, case_id INTEGER NOT NULL REFERENCES cases(id) ON DELETE CASCADE,
+  title TEXT NOT NULL, due TEXT, due_kind TEXT NOT NULL DEFAULT 'none', rule_id TEXT,
+  origin TEXT NOT NULL, source_cite TEXT, source_url TEXT, status TEXT NOT NULL DEFAULT 'open',
+  done_on TEXT, note TEXT, created TEXT NOT NULL, UNIQUE(case_id, rule_id));
+CREATE TABLE IF NOT EXISTS accounts (
+  id INTEGER PRIMARY KEY, service TEXT NOT NULL, category TEXT NOT NULL, url TEXT,
+  credentials_at TEXT NOT NULL, second_factor TEXT, legacy TEXT NOT NULL DEFAULT 'unknown',
+  wish TEXT, essential INTEGER NOT NULL DEFAULT 0, note TEXT, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS people (
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, role TEXT NOT NULL, contact TEXT,
+  knows INTEGER NOT NULL DEFAULT 0, note TEXT, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS docs (
+  id INTEGER PRIMARY KEY, kind TEXT NOT NULL, location TEXT NOT NULL, note TEXT, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS wishes (
+  id INTEGER PRIMARY KEY, topic TEXT NOT NULL, text TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+"""
+
+
+# ── Data ─────────────────────────────────────────────────────────────────
+
+_cache: dict = {}
+
+
+def rules(name: str) -> Rules:
+    if name not in _cache:
+        _cache[name] = Rules.load(DATA / f"{name}.json")
+    return _cache[name]
+
+
+def accounts_data() -> dict:
+    if "accounts" not in _cache:
+        try:
+            data = json.loads((DATA / "accounts.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Failure("bad_data", f"Could not read accounts.json: {error}.") from None
+        index: dict[str, list[int]] = {}
+        for number, site in enumerate(data["sites"]):
+            for domain in site.get("domains", []):
+                index.setdefault(domain, []).append(number)
+        data["index"] = index
+        _cache["accounts"] = data
+    return _cache["accounts"]
+
+
+def store():
+    return open_store("estate", SCHEMA)
+
+
+# ── Secrets ──────────────────────────────────────────────────────────────
+
+_LABEL = re.compile(r"(?i)\b(pass(?:word|wd|code|phrase)?|pwd|pin|seed(?:\s+phrase)?|recovery\s+(?:phrase|code|key)|"
+                    r"backup\s+codes?|private\s+key|secret(?:\s+key)?|security\s+answer|access\s+key|otp)\s*[:=]\s*(\S+)")
+_LOCATION_WORDS = ("in", "at", "on", "kept", "stored", "with", "see", "the", "my", "our", "inside", "under", "held")
+_PIN = re.compile(r"(?i)\b(?:pin|passcode|pass\s+code|access\s+code|door\s+code|alarm\s+code|combination)\s*(?:is\s+)?\d{4,8}\b")
+_LONG_DIGITS = re.compile(r"(?<![\d+])\d{8,}(?!\d)")
+# A US ZIP+4 code (30348-5139) matches the core lint's Social Security pattern, whose separators are
+# optional; mask it before linting.
+_ZIP4 = re.compile(r"\b\d{5}-\d{4}\b")
+_DIGIT_GROUP = re.compile(r"\b\d{4}[ -]\d{4}\b")
+_WORD = re.compile(r"^[a-z]{3,8}$")
+_STOP = {"the", "and", "this", "that", "with", "from", "for", "are", "was", "you", "your", "they", "them", "into",
+         "please", "not", "but", "our", "her", "his", "their", "then", "when", "after", "before", "keep", "close"}
+
+
+def _classes(token: str) -> int:
+    return sum((any(c.islower() for c in token), any(c.isupper() for c in token),
+                any(c.isdigit() for c in token), any(not c.isalnum() for c in token)))
+
+
+def _random_looking(token: str) -> bool:
+    token = token.strip(".,;:()[]{}'\"<>")
+    if len(token) < 8 or "://" in token or re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", token) \
+            or re.fullmatch(r"[~.]?/?[\w.-]+(/[\w.-]+)+/?", token):
+        return False
+    if re.fullmatch(r"[\w-]+(\.[\w-]+)+", token) and not re.search(r"\d.*[A-Z]|[A-Z].*\d", token):
+        return False
+    if len(token) >= 20 and re.fullmatch(r"[A-Za-z0-9+/=_-]+", token) and re.search(r"\d", token) \
+            and re.search(r"[A-Za-z]", token):
+        return True
+    kinds = [("l" if c.islower() else "u" if c.isupper() else "d" if c.isdigit() else "s") for c in token]
+    switches = sum(1 for a, b in zip(kinds, kinds[1:]) if a != b)
+    has_symbol_inside = any(k == "s" for k in kinds[1:-1])
+    if has_symbol_inside and _classes(token) == 4:
+        return True
+    return _classes(token) >= 3 and "d" in kinds and switches / len(token) >= 0.6
+
+
+def secret_like(text: str, field: str = "") -> str:
+    """Why a value looks like a credential or a full number, or ''."""
+    if not text:
+        return ""
+    for match in _LABEL.finditer(text):
+        if match.group(2).lower().strip(".,;") not in _LOCATION_WORDS:
+            return "a password, PIN or code written out"
+    if _PIN.search(text):
+        return "a PIN or code"
+    if any(_random_looking(token) for token in text.split()):
+        return "a password or key"
+    words = text.split()
+    run_: list[str] = []
+    for word in words + [""]:
+        word = word.strip(",.;:")
+        if _WORD.match(word):
+            run_.append(word)
+            continue
+        if len(run_) >= 12 and sum(1 for w in run_ if w in _STOP) <= 1:
+            return "a recovery phrase"
+        run_ = []
+    errors, _ = lint(_ZIP4.sub("ZIP", text))
+    if any("Social Security" in e for e in errors):
+        return "a Social Security number"
+    if any("payment card" in e for e in errors):
+        return "a payment card number"
+    if field != "contact":
+        if len(_DIGIT_GROUP.findall(text)) >= 2:
+            return "backup codes"
+        if _LONG_DIGITS.search(text):
+            return "a full account number"
+    return ""
+
+
+def guard(**fields) -> None:
+    """Refuse any field that looks like a secret, without repeating it."""
+    labels = {"credentials_at": "location of the sign-in details", "second_factor": "second-step description",
+              "sender_address": "sender address", "sender_contact": "sender contact", "source_cite": "source"}
+    for name, value in fields.items():
+        reason = secret_like(value or "", "contact" if name.endswith("contact") else name)
+        if reason:
+            label = labels.get(name, name.replace("_", " "))
+            raise Failure("looks_like_secret", (
+                f"The {label} looks like {reason}. This skill records where credentials are kept "
+                f"(for example '1Password, Family vault' or 'notebook in the home safe'), never the credentials "
+                f"or full numbers themselves. Nothing was saved; give the location instead."))
+
+
+# ── Dates ────────────────────────────────────────────────────────────────
+
+def _emancipation_day(year: int) -> date:
+    """District of Columbia Emancipation Day (16 April), observed on the
+    Friday before a Saturday and the Monday after a Sunday."""
+    day = date(year, 4, 16)
+    return day - timedelta(days=1) if day.weekday() == 5 else day + timedelta(days=1) if day.weekday() == 6 else day
+
+
+def irs_next_day(day: date) -> date:
+    """The next day that is not a Saturday, Sunday or District of Columbia
+    legal holiday (IRS Publication 509): federal holidays plus Emancipation Day."""
+    while day.weekday() >= 5 or day in us_federal_holidays(day.year) or day == _emancipation_day(day.year):
+        day += timedelta(days=1)
+    return day
+
+
+def compute(clock: dict, anchors: dict, scotland: bool = False) -> dict:
+    """A rule clock applied to its anchor date, or what is missing."""
+    source = clock["from"]
+    start = anchors.get(source)
+    out = {"label": clock.get("label", ""), "means": clock.get("means", "deadline"), "from": source}
+    if start is None:
+        out.update(due="", needs=f"--{source}-date")
+        return out
+    amount = clock.get("scotland", clock["amount"]) if scotland else clock["amount"]
+    unit = clock["unit"]
+    if unit == "days":
+        due = start + timedelta(days=amount)
+    elif unit == "months":
+        due = add_months(start, amount)
+    elif unit == "end_of_month":
+        first = add_months(date(start.year, start.month, 1), amount)
+        due = add_months(first, 1) - timedelta(days=1)
+    else:
+        raise Failure("bad_rules", f"Unknown clock unit {unit!r}.")
+    plain = due
+    if clock.get("roll"):
+        due = irs_next_day(due) if clock.get("irs") else next_business_day(due)
+    out.update(start=start.isoformat(), due=due.isoformat(), rolled_from=plain.isoformat() if due != plain else "")
+    if clock.get("minimum"):
+        out["minimum"] = True
+    if clock.get("irs") and due.year != 2026 and date(due.year, 4, 14) <= plain <= date(due.year, 4, 19):
+        out["check"] = "Check IRS Publication 509 for this year's legal holidays."
+    return out
+
+
+def rule_due(rule: dict, anchors: dict, scotland: bool = False) -> dict:
+    """The date a rule gives, if any: a clock or a table by year of death."""
+    if rule.get("clock"):
+        return compute(rule["clock"], anchors, scotland)
+    table = rule.get("due_by_year")
+    if table:
+        death = anchors["death"]
+        due = table.get(str(death.year), "")
+        out = {"label": "due", "means": "deadline", "from": "death", "due": due}
+        if not due:
+            out["needs"] = f"not in the data for deaths in {death.year}; see the source"
+        return out
+    return {}
+
+
+def anchors_from(args) -> dict:
+    found = {}
+    for name in ANCHORS:
+        value = getattr(args, f"{name}_date", None)
+        if value:
+            found[name] = parse_date(value, f"--{name}-date")
+    return found
+
+
+def long_date(day: date, country: str) -> str:
+    return f"{day.day} {day:%B %Y}" if country == "uk" else f"{day:%B} {day.day}, {day.year}"
+
+
+# ── After a death ────────────────────────────────────────────────────────
+
+def chosen(args, data: Rules) -> set[str]:
+    known = set(data.data.get("conditions", {}))
+    picked = set(getattr(args, "with_", None) or [])
+    unknown = sorted(picked - known)
+    if unknown:
+        raise Usage(f"Unknown condition {unknown[0]!r}; choose from: {', '.join(sorted(known - {'all'}))}.")
+    return picked | {"all"}
+
+
+def applicable(data: Rules, death: date, conditions: set[str], kinds: tuple[str, ...], everything=False):
+    found = [r for r in data.in_force(death) if r.get("kind") in kinds
+             and (everything or set(r.get("applies", ["all"])) & conditions)]
+    return sorted(found, key=lambda r: (PHASES.index(r.get("phase", "later")), r.get("order", 0)))
+
+
+def cmd_steps(args, kinds=("step", "deadline")):
+    country = args.country
+    data = rules(country)
+    death = parse_date(args.death_date, "--death-date")
+    data.require(death)
+    conditions = chosen(args, data)
+    anchors = {"death": death, **anchors_from(args)}
+    items = applicable(data, death, conditions, kinds, args.everything)
+    if args.phase:
+        items = [r for r in items if r.get("phase") == args.phase]
+    rows = []
+    for rule in items:
+        due = rule_due(rule, anchors, getattr(args, "scotland", False))
+        row = {"id": rule["id"], "phase": rule.get("phase", ""), "title": rule["title"],
+               "contact": rule.get("contact", ""), "due": due.get("due", ""),
+               "due_needs": due.get("needs", "")}
+        if "benefit" in kinds:
+            row["detail"] = rule.get("detail", "")
+            row["link"] = rule.get("link") or rule["source"].get("url", "")
+        row["source"] = rule["source"]["cite"]
+        rows.append(row)
+    noun = "benefit" if "benefit" in kinds else "step"
+    used = {c for r in data.rules if r.get("kind") in kinds for c in r.get("applies", [])}
+    ask = sorted(used - conditions)
+    out = {"summary": f"{count(len(rows), noun)} for a death on {death} ({country.upper()}); "
+                      f"{count(sum(1 for r in rows if r['due']), 'dated item')}",
+           "checked": data.checked, noun + "s": rows,
+           "also_ask_about": ask if not args.everything else [],
+           "note": NOT_ADVICE + (" State procedure: run estate state <ST>." if country == "us" else
+                                 " GOV.UK steps under the Open Government Licence v3.0.")}
+    first = rows[0]["id"] if rows else f"{country}-"
+    hints = [f"estate step {first} --death-date {death}",
+             f"estate track new --label \"<name>\" --country {country} --death-date {death}"]
+    if "benefit" not in kinds:
+        hints.append(f"estate benefits --country {country} --death-date {death}")
+    emit(args, out, hints)
+
+
+def cmd_benefits(args):
+    cmd_steps(args, kinds=("benefit",))
+
+
+def find_rule(rule_id: str) -> tuple[str, Rules, dict]:
+    for name in ("us", "uk", "states"):
+        data = rules(name)
+        for rule in data.rules:
+            if rule["id"] == rule_id:
+                return name, data, rule
+    raise Failure("unknown_rule", f"No rule {rule_id!r}. Run estate steps to see rule ids.")
+
+
+def cmd_step(args):
+    name, data, rule = find_rule(args.id)
+    anchors = anchors_from(args)
+    out = {"id": rule["id"], "title": rule["title"]}
+    if "death" in anchors:
+        rule = data.get(rule["id"], anchors["death"])
+        due = rule_due(rule, anchors, args.scotland)
+        if due:
+            out["clock"] = due
+        if rule.get("second_clock"):
+            out["second_clock"] = compute(rule["second_clock"], anchors)
+        year = str(anchors["death"].year)
+        if rule.get("threshold_by_year"):
+            threshold = rule["threshold_by_year"].get(year)
+            out["threshold"] = f"${threshold:,}" if threshold else f"not in the data for deaths in {year}"
+    elif rule.get("clock") or rule.get("due_by_year"):
+        out["clock"] = {"needs": "--death-date, and the clock's own date where it counts from another event"}
+    for key in ("kind", "phase", "contact", "detail", "link", "amount", "limit", "due_basis", "applies"):
+        if rule.get(key) not in (None, "", []):
+            out[key] = rule[key]
+    out["source"] = rule["source"]
+    out["checked"] = data.checked
+    out["note"] = NOT_ADVICE
+    emit(args, out, [f"estate track new --label \"<name>\" --country {name if name in COUNTRIES else 'us'} "
+                     f"--death-date <YYYY-MM-DD>"])
+
+
+def cmd_state(args):
+    data = rules("states")
+    code = args.state.upper()
+    if not re.fullmatch(r"[A-Z]{2}", code):
+        raise Usage("Give a two-letter state code, like CA.")
+    day = parse_date(args.death_date, "--death-date") if args.death_date else today(args)
+    found = data.in_force(day, state=code)
+    rows = []
+    for rule in found:
+        row = {"id": rule["id"], "title": rule["title"], "limit": f"${rule['limit']:,}" if rule.get("limit") else "",
+               "earliest": compute(rule["clock"], {"death": day})["due"] if rule.get("clock") and args.death_date else "",
+               "detail": rule["detail"]}
+        row["source"] = rule["source"]["url"]
+        rows.append(row)
+    if rows:
+        summary = f"{count(len(rows), 'court fact')} for {code}, read at the state court's site on {data.checked}"
+    else:
+        summary = (f"No court facts are bundled for {code}. Find the probate court through the {code} judiciary's "
+                   f"official website, and read its self-help pages before adding any deadline")
+    emit(args, {"summary": summary, "state": code, "facts": rows,
+                "note": "Probate is state law. A lawyer licensed in the state is the right next step for "
+                        "anything beyond these facts. " + NOT_ADVICE},
+         [f"estate track add <case> --task \"<task>\" --due <YYYY-MM-DD> --source-url <court page>"])
+
+
+def cmd_platforms(args):
+    data = rules("platforms")
+    data.require(today(args))
+    if args.name:
+        rule = match_platform(args.name)
+        if not rule:
+            raise Failure("not_found", f"No platform pointer for {args.name!r}; run estate close {args.name} "
+                                       f"for a deletion page, or estate platforms for the list.")
+        emit(args, {"id": rule["id"], "name": rule["name"], "plan": rule["plan"], "plan_url": rule["plan_url"],
+                    "after": rule["after"], "after_url": rule["after_url"], "checked": data.checked,
+                    "note": "Use the company's own process. Never sign in as the person who died."},
+             [f"estate letter platform --to \"{rule['name']}\" --deceased \"<name>\" --death-date <YYYY-MM-DD> "
+              f"--out <file>"])
+        return
+    rows = [{"id": r["id"], "name": r["name"], "plan_ahead": "yes" if r.get("plan_url") else "no",
+             "after_url": r["after_url"]} for r in data.rules]
+    emit(args, {"summary": f"{count(len(rows), 'platform')} checked {data.checked}", "platforms": rows},
+         ["estate platforms google", "estate close <domain or sender>"])
+
+
+def domain_of(item: str) -> str:
+    item = item.strip().strip("<>\"',;").lower()
+    if "://" in item:
+        item = urlparse(item).netloc
+    if "@" in item:
+        item = item.rsplit("@", 1)[1]
+    item = item.split("/")[0].split(":")[0].strip(".")
+    return item[4:] if item.startswith("www.") else item
+
+
+def _suffixes(domain: str):
+    parts = domain.split(".")
+    for start in range(len(parts) - 1):
+        yield ".".join(parts[start:])
+
+
+def match_platform(item: str) -> dict | None:
+    data = rules("platforms")
+    key = item.strip().lower()
+    for rule in data.rules:
+        if key in (rule["id"], rule["name"].lower()) or rule["name"].lower().startswith(key + " "):
+            return rule
+    domain = domain_of(item)
+    for suffix in _suffixes(domain):
+        for rule in data.rules:
+            if suffix in rule.get("domains", []):
+                return rule
+    return None
+
+
+def match_accounts(item: str) -> list[dict]:
+    data = accounts_data()
+    sites = data["sites"]
+    if "." in item or "@" in item:
+        domain = domain_of(item)
+        for suffix in _suffixes(domain):
+            if suffix in data["index"]:
+                return [sites[i] for i in data["index"][suffix]]
+        return []
+    key = item.strip().lower()
+    exact = [s for s in sites if s["name"].lower() == key]
+    return exact or [s for s in sites if s["name"].lower().startswith(key)][:5]
+
+
+def read_list(path: str) -> list[str]:
+    text = read_document(path)
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    header = lines[0].lower() if lines else ""
+    if re.search(r"\b(password|passwd|totp|otp|secret)\b", header) or any(secret_like(line) for line in lines[:200]):
+        raise Failure("password_export", (
+            f"{path} looks like it holds passwords or codes. This skill never reads credentials. Give a list of "
+            f"service names, websites or sender addresses only, one per line."))
+    items = []
+    for line in lines:
+        cell = re.split(r"[,\t;]", line)[0].strip()
+        if cell and cell.lower() not in ("name", "domain", "website", "url", "sender", "from"):
+            items.append(cell)
+    return items
+
+
+def cmd_close(args):
+    items = list(args.items or [])
+    if args.file:
+        items += read_list(args.file)
+    if not items:
+        raise Usage("Give at least one service name, website or sender address, or --file.")
+    guard(**{f"item {n + 1}": item for n, item in enumerate(items)})
+    data = accounts_data()
+    matched, unmatched, seen = [], [], set()
+    for item in items:
+        sites = match_accounts(item)
+        platform = match_platform(item) if ("." in item or "@" in item or len(item) > 2) else None
+        if not sites and not platform:
+            unmatched.append(item)
+            continue
+        for site in sites or [None]:
+            key = (site or {}).get("name") or (platform or {}).get("id")
+            if key in seen:
+                continue
+            seen.add(key)
+            matched.append({
+                "query": item,
+                "name": site["name"] if site else platform["name"],
+                "deceased_process": platform["after_url"] if platform else "",
+                "deletion_page": site["url"] if site else "",
+                "difficulty": site.get("difficulty", "") if site else "",
+                "email": site.get("email", "") if site else "",
+                "notes": (site.get("notes", "") if site else "")[:300],
+            })
+    snapshot = parse_date(data.get("snapshot", "2026-10-15"), "accounts snapshot")
+    out = {"summary": f"{count(len(matched), 'match', 'matches')} for {count(len(items), 'item')}; "
+                      f"{len(unmatched)} not found",
+           "matches": matched, "not_found": unmatched,
+           "note": ("Deletion pages are for an account holder deleting their own account. After a death, use the "
+                    "company's deceased-user process where one is listed, download what the family wants first, "
+                    "and never sign in as the person. Deletion links from jdm (MIT), snapshot "
+                    f"{data.get('snapshot')}, commit {data['source']['commit'][:12]}.")}
+    if (today(args) - snapshot).days > STALE_DAYS:
+        out["warning"] = f"The deletion links are more than {STALE_DAYS} days old; check each page before relying on it."
+    emit(args, out, ["estate platforms <name>",
+                     "estate letter notify --to \"<company>\" --deceased \"<name>\" --death-date <YYYY-MM-DD> "
+                     "--request close --out <file>"])
+
+
+# ── Letters ──────────────────────────────────────────────────────────────
+
+def _fill(value: str | None, label: str, missing: list[str]) -> str:
+    if value:
+        return value
+    missing.append(label)
+    return "{{" + label + "}}"
+
+
+def compose(args) -> tuple[str, list[str], list[str]]:
+    country = args.country
+    missing: list[str] = []
+    death = parse_date(args.death_date, "--death-date")
+    rules(country).require(death)
+    letter_day = parse_date(args.date, "--date") if args.date else today(args)
+    deceased = _fill(args.deceased, "name of the person who died", missing)
+    sender = _fill(args.sender, "your name", missing)
+    address = _fill(args.sender_address, "your mailing address", missing)
+    role = args.role or "family"
+    role_phrase = {"executor": f"the executor of the estate of {deceased}",
+                   "administrator": f"the administrator of the estate of {deceased}",
+                   "spouse": "their surviving spouse", "partner": "their surviving partner",
+                   "next-of-kin": "their next of kin", "family": "a member of their family"}[role]
+    account_line = f", account ending {args.account_last4}" if args.account_last4 else ""
+    notes: list[str] = []
+    kind = args.kind
+    to = args.to
+    paragraphs: list[str] = []
+    enclosures = ["a copy of the death certificate"]
+    if role in ("executor", "administrator"):
+        enclosures.append("a copy of the court document appointing me")
+
+    if kind == "bureau":
+        if country != "us":
+            raise Usage("The bureau letter is for US credit bureaus; use notify for the UK.")
+        rule = rules("us").get("us-credit-bureau", death)
+        to = to or rule.get("mail_to", "Equifax Information Services LLC\nP.O. Box 105139\nAtlanta, GA 30348-5139")
+        birth = _fill(args.birth_date, "date of birth", missing)
+        paragraphs.append(f"Please add a deceased notice to the credit file of {deceased} and send me confirmation "
+                          f"at the address below.")
+        paragraphs.append(f"Legal name: {deceased}\nDate of birth: {birth}\nDate of death: "
+                          f"{long_date(death, country)}\nSocial Security number: added by hand on the signed copy")
+        paragraphs.insert(0, f"I am writing to tell you that {deceased} died on {long_date(death, country)}. "
+                             f"I am {role_phrase}.")
+        enclosures = ["a copy of the death certificate", "a copy of my government-issued ID"]
+        if role != "spouse":
+            enclosures.append("court documents showing I am authorized to act for the estate")
+        notes.append("Equifax asks for the spouse or a legally authorized representative; one bureau tells the other two.")
+        notes.append("Write the Social Security number by hand on the printed letter. Never type it into a draft.")
+    elif kind == "card":
+        if country != "us":
+            raise Usage("The card letter uses a US rule; use notify for the UK.")
+        rule = rules("us").get("us-card-estate", death)
+        paragraphs.append(f"I am writing to tell you that {deceased} died on {long_date(death, country)}. "
+                          f"I am {role_phrase}.")
+        paragraphs.append("Please send me the balance on the account in writing. Under 12 CFR 1026.11(c), after "
+                          "receiving this request you may not charge fees on the account or raise its interest rate, "
+                          "and you must waive further interest if the balance you state is paid in full within 30 "
+                          "days of your statement.")
+        paragraphs.append("Please also stop all charges on any cards issued on the account, and send no new cards "
+                          "or offers in this name.")
+        if role not in ("executor", "administrator"):
+            notes.append("The rule protects requests from the administrator of the estate; the sender is not "
+                         "named as executor or administrator, so the issuer may ask who is.")
+        notes.append(f"Source: {rule['source']['cite']}. It does not apply while a joint accountholder remains.")
+    elif kind == "insurer":
+        policy = f" (policy ending {args.account_last4})" if args.account_last4 else ""
+        paragraphs.append(f"I am writing to tell you that {deceased} died on {long_date(death, country)}. "
+                          f"I am {role_phrase}.")
+        paragraphs.append(f"Please send me the claim forms and a list of the documents you need for any policy on "
+                          f"the life of {deceased}{policy}, and tell me who is named as beneficiary if you can "
+                          f"share that with me.")
+    elif kind == "employer":
+        paragraphs.append(f"I am writing to tell you that {deceased}, who worked for you, died on "
+                          f"{long_date(death, country)}. I am {role_phrase}.")
+        ask = ("Please tell me about final pay, any group life insurance, retirement or pension plan balances and "
+               "their beneficiaries, and health coverage for the family")
+        ask += ", including the COBRA election notice if it applies." if country == "us" else "."
+        paragraphs.append(ask)
+        paragraphs.append("If personal files or photos are on a work computer or phone, please tell me how the "
+                          "family can get copies before the device is wiped.")
+    else:
+        request = args.request or ("memorialize" if kind == "platform" else "close")
+        paragraphs.append(f"I am writing to tell you that {deceased} died on {long_date(death, country)}. "
+                          f"I am {role_phrase}.")
+        if kind == "platform" and args.profile:
+            paragraphs.append(f"The account is at {args.profile}.")
+        paragraphs.append({
+            "close": "Please close the account and confirm in writing when it is closed, with any final balance "
+                     "or refund due.",
+            "cancel": f"Please cancel the service and any recurring charges from {long_date(death, country)}, and "
+                      f"tell me if any amount charged after that date will be refunded.",
+            "transfer": "Please tell me what you need to transfer the account or service to a new account holder.",
+            "information": f"Please tell me which accounts or policies {deceased} held with you and what you need "
+                           f"from me to settle them.",
+            "memorialize": "Please memorialize the account, or tell me how to make this request. Please do not "
+                           "send me the password; I am not asking for access to the account.",
+        }[request])
+    to_block = _fill(to, "company name and address", missing)
+    body = [long_date(letter_day, country), to_block, f"Re: {deceased}, deceased{account_line}", *paragraphs]
+    if args.enclose:
+        enclosures += [e for e in args.enclose]
+    body.append("I enclose " + (", ".join(enclosures[:-1]) + " and " + enclosures[-1] if len(enclosures) > 1
+                                else enclosures[0]) + ".")
+    contact = f" or {args.sender_contact}" if args.sender_contact else ""
+    body.append(f"Please reply to me at the address below{contact}.")
+    body.append("Sincerely,")
+    body.append(f"{sender}\n{address}")
+    guard(account=args.account_last4, profile=args.profile, sender_contact=args.sender_contact, to=to,
+          sender_address=args.sender_address, deceased=args.deceased, sender=args.sender)
+    return "\n\n".join(body) + "\n", missing, notes
+
+
+def check_letter(text: str, sources: str = "", contact: str = "") -> dict:
+    errors, warnings = lint(_ZIP4.sub("ZIP", text))
+    plain = text.replace("{{", "").replace("}}", "")
+    if contact:
+        plain = plain.replace(contact, "")
+    reason = secret_like(plain)
+    if reason and reason not in ("a Social Security number", "a payment card number"):
+        errors.append(f"what looks like {reason}; leave it out of drafts")
+    out = {"errors": errors, "warnings": warnings}
+    if sources:
+        numbers, names = unbacked(text, sources)
+        out["unbacked_numbers"], out["unbacked_names"] = numbers, names
+    return out
+
+
+def cmd_letter(args):
+    if args.account_last4 and not re.fullmatch(r"\d{4}", args.account_last4):
+        raise Usage("--account-last4 takes the last four digits only, like 1234.")
+    text, missing, notes = compose(args)
+    checks = check_letter(text, contact=args.sender_contact or "")
+    path = Path(args.out)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    except OSError as error:
+        raise Failure("unwritable", f"Could not write {args.out}: {error.strerror or error}.") from None
+    ready = not checks["errors"] and not missing
+    flags = {"your name": "--sender", "your mailing address": "--sender-address", "date of birth": "--birth-date",
+             "name of the person who died": "--deceased", "company name and address": "--to"}
+    rerun = " ".join(f'{flags[m]} "<{m}>"' for m in missing)
+    emit(args, {"written": str(path), "kind": args.kind, "ready": ready, "missing": missing,
+                "errors": checks["errors"], "warnings": checks["warnings"], "notes": notes,
+                "next": "The owner reads, signs and sends the letter; this skill sends nothing."},
+         [f"estate lint {path}"] if ready or not missing else
+         [f"estate letter {args.kind} --out {path} --death-date {args.death_date} {rerun} (with the other flags as before)"])
+
+
+def cmd_lint(args):
+    text = read_document(args.file)
+    sources = "\n".join(read_document(s) for s in (args.sources or []))
+    checks = check_letter(text, sources)
+    if args.max_words and len(text.split()) > args.max_words:
+        checks["errors"].append(f"{len(text.split())} words; the limit is {args.max_words}")
+    passed = not checks["errors"] and not checks.get("unbacked_numbers")
+    emit(args, {"file": args.file, "passed": passed, **checks,
+                "note": "Every number or name the sources do not back is a claim to check before the owner sends."},
+         [] if passed else [f"estate lint {args.file} --sources <file>"])
+
+
+# ── The owner's plan ─────────────────────────────────────────────────────
+
+def _choice(value: str, allowed, label: str) -> str:
+    if value not in allowed:
+        raise Usage(f"{label} must be one of: {', '.join(allowed)}.")
+    return value
+
+
+def cmd_plan_add(args):
+    _choice(args.category, list(CATEGORIES), "--category")
+    _choice(args.legacy, LEGACY, "--legacy")
+    if args.wish:
+        _choice(args.wish, WISHES, "--wish")
+    guard(service=args.service, credentials_at=args.credentials_at, url=args.url,
+          second_factor=args.second_factor, note=args.note)
+    stamp = now()
+    db = store()
+    with db:
+        cursor = db.execute(
+            "INSERT INTO accounts (service, category, url, credentials_at, second_factor, legacy, wish, essential,"
+            " note, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (args.service, args.category, args.url, args.credentials_at, args.second_factor, args.legacy,
+             args.wish, int(args.essential), args.note, stamp, stamp))
+    out = {"added": cursor.lastrowid, "service": args.service, "category": args.category,
+           "credentials_at": args.credentials_at}
+    platform = match_platform(args.url or args.service)
+    if platform and platform.get("plan_url") and args.legacy in ("not-set", "unknown"):
+        out["tip"] = f"{platform['name']}: {platform['plan']}"
+        out["tip_url"] = platform["plan_url"]
+    emit(args, out, ["estate plan list", "estate plan gaps"])
+
+
+def cmd_plan_set(args):
+    changes = {}
+    if args.wish:
+        changes["wish"] = _choice(args.wish, WISHES, "--wish")
+    if args.legacy:
+        changes["legacy"] = _choice(args.legacy, LEGACY, "--legacy")
+    if args.credentials_at:
+        changes["credentials_at"] = args.credentials_at
+    if args.second_factor:
+        changes["second_factor"] = args.second_factor
+    if args.note:
+        changes["note"] = args.note
+    if args.essential:
+        changes["essential"] = int(args.essential == "yes")
+    if not changes:
+        raise Usage("Give at least one of --wish, --legacy, --credentials-at, --second-factor, --essential, --note.")
+    guard(credentials_at=args.credentials_at, second_factor=args.second_factor, note=args.note)
+    with store() as db:
+        assignments = ", ".join(f"{column} = ?" for column in changes)
+        changed = db.execute(f"UPDATE accounts SET {assignments}, updated = ? WHERE id = ?",
+                             (*changes.values(), now(), args.id)).rowcount
+    if not changed:
+        raise Failure("not_found", f"No account {args.id}.")
+    emit(args, {"updated": args.id, "changed": sorted(changes)}, ["estate plan gaps"])
+
+
+def cmd_plan_person(args):
+    _choice(args.role, ROLES, "--role")
+    guard(name=args.name, contact=args.contact, note=args.note)
+    with store() as db:
+        cursor = db.execute("INSERT INTO people (name, role, contact, knows, note, created) VALUES (?,?,?,?,?,?)",
+                            (args.name, args.role, args.contact, int(args.knows == "yes"), args.note, now()))
+    out = {"added": cursor.lastrowid, "name": args.name, "role": args.role, "knows": args.knows}
+    if args.knows != "yes":
+        out["tip"] = f"Tell {args.name} they have this role and where the brief is kept; a plan nobody knows about does not work."
+    emit(args, out, ["estate plan list --what people", "estate plan gaps"])
+
+
+def cmd_plan_doc(args):
+    _choice(args.kind, DOC_KINDS, "--kind")
+    guard(location=args.location, note=args.note)
+    with store() as db:
+        cursor = db.execute("INSERT INTO docs (kind, location, note, created) VALUES (?,?,?,?)",
+                            (args.kind, args.location, args.note, now()))
+    emit(args, {"added": cursor.lastrowid, "kind": args.kind, "location": args.location,
+                "note": "The map records where originals are, not what they say."},
+         ["estate plan list --what docs", "estate plan gaps"])
+
+
+def cmd_plan_wish(args):
+    guard(topic=args.topic, text=args.text)
+    with store() as db:
+        cursor = db.execute("INSERT INTO wishes (topic, text, created) VALUES (?,?,?)", (args.topic, args.text, now()))
+    emit(args, {"added": cursor.lastrowid, "topic": args.topic,
+                "note": "A wish guides the family; a will or other legal document is what binds. Ask a lawyer to "
+                        "put wishes that matter into those documents."},
+         ["estate plan list --what wishes", "estate plan gaps"])
+
+
+def _rows(db, table: str, order: str = "id") -> list[dict]:
+    return [dict(row) for row in db.execute(f"SELECT * FROM {table} ORDER BY {order}").fetchall()]
+
+
+def cmd_plan_list(args):
+    db = store()
+    what = args.what
+    out: dict = {}
+    if what in ("accounts", "all"):
+        accounts = [a for a in _rows(db, "accounts", "category, service")
+                    if not args.category or a["category"] == args.category]
+        out["accounts"] = [{"id": a["id"], "service": a["service"], "category": a["category"],
+                            "credentials_at": a["credentials_at"], "legacy": a["legacy"], "wish": a["wish"] or "",
+                            "essential": bool(a["essential"])} for a in accounts]
+    if what in ("people", "all"):
+        out["people"] = [{"id": p["id"], "name": p["name"], "role": p["role"], "contact": p["contact"] or "",
+                          "knows": bool(p["knows"])} for p in _rows(db, "people")]
+    if what in ("docs", "all"):
+        out["docs"] = [{"id": d["id"], "kind": d["kind"], "location": d["location"]} for d in _rows(db, "docs")]
+    if what in ("wishes", "all"):
+        out["wishes"] = [{"id": w["id"], "topic": w["topic"], "text": w["text"]} for w in _rows(db, "wishes")]
+    nouns = {"accounts": ("account", "accounts"), "people": ("person", "people"),
+             "docs": ("document", "documents"), "wishes": ("wish", "wishes")}
+    parts = [count(len(v), *nouns[k]) for k, v in out.items()]
+    emit(args, {"summary": ", ".join(parts), **out},
+         ["estate plan add --service <name> --category keys --credentials-at \"<where it is kept>\"",
+          "estate plan gaps"])
+
+
+def cmd_plan_remove(args):
+    table = {"account": "accounts", "person": "people", "doc": "docs", "wish": "wishes"}[args.what]
+    with store() as db:
+        gone = db.execute(f"DELETE FROM {table} WHERE id = ?", (args.id,)).rowcount
+    if not gone:
+        raise Failure("not_found", f"No {args.what} {args.id}.")
+    emit(args, {"removed": args.id, "what": args.what}, ["estate plan list"])
+
+
+def plan_gaps(db, day: date) -> list[dict]:
+    gaps = []
+    accounts = _rows(db, "accounts")
+    people = _rows(db, "people")
+    docs = _rows(db, "docs")
+    if not any(a["category"] == "keys" for a in accounts):
+        gaps.append({"area": "keys", "item": "no password manager, primary email or phone recorded",
+                     "fix": "start with the keys to everything: where the password manager's emergency kit is, "
+                            "the primary email, the phone number"})
+    for a in accounts:
+        if not a["wish"]:
+            gaps.append({"area": "accounts", "item": f"{a['service']}: no wish recorded",
+                         "fix": f"estate plan set {a['id']} --wish <{'|'.join(WISHES)}>"})
+        platform = match_platform(a["url"] or a["service"])
+        if platform and platform.get("plan_url") and a["legacy"] in ("not-set", "unknown"):
+            gaps.append({"area": "legacy", "item": f"{a['service']}: legacy setting not confirmed",
+                         "fix": f"set it up at {platform['plan_url']}, then estate plan set {a['id']} --legacy set"})
+    if accounts and not any(a["essential"] for a in accounts):
+        gaps.append({"area": "accounts", "item": "nothing marked as must keep being paid",
+                     "fix": "mark the phone, internet, insurance and utilities with --essential"})
+    roles = {p["role"] for p in people}
+    if "executor" not in roles:
+        gaps.append({"area": "people", "item": "no executor named in the plan",
+                     "fix": "name the person your will names (a lawyer prepares the will itself)"})
+    for p in people:
+        if not p["knows"]:
+            gaps.append({"area": "people", "item": f"{p['name']} ({p['role']}) does not know yet",
+                         "fix": "tell them their role and where the brief is kept"})
+    kinds = {d["kind"] for d in docs}
+    for kind in ("will", "power-of-attorney", "healthcare-directive"):
+        if kind not in kinds:
+            gaps.append({"area": "documents", "item": f"no location recorded for a {kind.replace('-', ' ')}",
+                         "fix": "record where the original is, or note that none exists and ask a lawyer"})
+    if "password-manager-emergency-kit" not in kinds:
+        gaps.append({"area": "documents", "item": "no location recorded for the password manager's emergency kit",
+                     "fix": "record where it is kept, and test that the executor can use it"})
+    reviewed = db.execute("SELECT value FROM meta WHERE key = 'reviewed'").fetchone()
+    if not reviewed or (day - parse_date(reviewed["value"])).days > 365:
+        gaps.append({"area": "review", "item": "not reviewed in the last year",
+                     "fix": "review the plan, then run estate plan reviewed"})
+    return gaps
+
+
+def cmd_plan_gaps(args):
+    gaps = plan_gaps(store(), today(args))
+    emit(args, {"summary": f"{count(len(gaps), 'gap')} in the plan", "gaps": gaps},
+         ["estate plan brief --out <file.md>"] if not gaps else
+         ["estate plan list", "estate plan brief --out <file.md>"])
+
+
+def cmd_plan_reviewed(args):
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    with store() as db:
+        db.execute("INSERT INTO meta (key, value) VALUES ('reviewed', ?) "
+                   "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (day.isoformat(),))
+    emit(args, {"reviewed": day.isoformat()}, ["estate plan gaps"])
+
+
+def _md(text) -> str:
+    return str(text or "").replace("|", "/").replace("\n", " ")
+
+
+def brief_text(db, owner: str, day: date) -> str:
+    accounts = _rows(db, "accounts", "category, service")
+    people = _rows(db, "people")
+    docs = _rows(db, "docs")
+    wishes = _rows(db, "wishes")
+    reviewed = db.execute("SELECT value FROM meta WHERE key = 'reviewed'").fetchone()
+    lines = [f"# Executor brief{' for ' + owner if owner else ''}", "",
+             f"Written {day.isoformat()}. Last reviewed: {reviewed['value'] if reviewed else 'not yet'}.", "",
+             "This brief says who to call and where things are. It holds no passwords, PINs or recovery codes: "
+             "those stay where the tables say. It is not a will and gives no legal authority.", "",
+             "## 1. Who to call first", ""]
+    if people:
+        lines += ["| Name | Role | Contact | Knows about this plan |", "| --- | --- | --- | --- |"]
+        lines += [f"| {_md(p['name'])} | {_md(p['role'])} | {_md(p['contact'])} | {'yes' if p['knows'] else 'no'} |"
+                  for p in people]
+    else:
+        lines.append("No one recorded yet.")
+    keys = [a for a in accounts if a["category"] == "keys"]
+    lines += ["", "## 2. Getting in: the keys to everything", "",
+              "Start here. Each line says where the sign-in details are kept, not what they are.", ""]
+    lines += [f"- {_md(a['service'])}: kept at {_md(a['credentials_at'])}"
+              + (f"; second step: {_md(a['second_factor'])}" if a["second_factor"] else "") for a in keys] \
+        or ["- Not recorded yet."]
+    essential = [a for a in accounts if a["essential"]]
+    lines += ["", "## 3. Keep these paid", ""]
+    lines += [f"- {_md(a['service'])}" + (f" ({_md(a['note'])})" if a["note"] else "") for a in essential] \
+        or ["- Not recorded yet."]
+    lines += ["", "## 4. Documents and where the originals are", ""]
+    if docs:
+        lines += ["| Document | Where |", "| --- | --- |"]
+        lines += [f"| {_md(d['kind'].replace('-', ' '))} | {_md(d['location'])} |" for d in docs]
+    else:
+        lines.append("Not recorded yet.")
+    lines += ["", "## 5. Accounts without passwords", ""]
+    if accounts:
+        lines += ["| Account | Kind | Sign-in details kept at | Legacy contact | What to do |",
+                  "| --- | --- | --- | --- | --- |"]
+        lines += [f"| {_md(a['service'])} | {_md(a['category'])} | {_md(a['credentials_at'])} | "
+                  f"{_md(a['legacy'])} | {_md((a['wish'] or 'you decide').replace('-', ' '))} |" for a in accounts]
+    else:
+        lines.append("Not recorded yet.")
+    lines += ["", "## 6. Wishes", ""]
+    lines += [f"- {_md(w['topic'])}: {_md(w['text'])}" for w in wishes] or ["- None recorded."]
+    lines += ["", "## 7. What can wait", "",
+              "Social media, loyalty programs, subscriptions and closing accounts can wait until the urgent steps "
+              "are done. Download photos and files before closing anything.", "",
+              "## 8. Before you act on an account", "",
+              "- Use each company's own process for a deceased user, or the legacy contact feature. Do not sign in "
+              "as me: platform terms and the law may forbid it, and it can lock the account.",
+              "- Keep the phone line and the password manager subscription paid; they unlock everything else.",
+              "- A lawyer can explain your authority as executor before you act.", ""]
+    return "\n".join(lines)
+
+
+def cmd_plan_brief(args):
+    db = store()
+    day = today(args)
+    text = brief_text(db, args.owner or "", day)
+    reason = secret_like(text)
+    if reason:
+        raise Failure("looks_like_secret", f"The brief would contain what looks like {reason}; fix the plan first.")
+    path = Path(args.out)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    except OSError as error:
+        raise Failure("unwritable", f"Could not write {args.out}: {error.strerror or error}.") from None
+    gaps = plan_gaps(db, day)
+    emit(args, {"written": str(path), "sections": 8, "gaps": len(gaps),
+                "note": "Store the brief where the executor can reach it without the password manager; tell them "
+                        "where it is."},
+         ["estate plan gaps"] if gaps else ["estate plan reviewed"])
+
+
+# ── Tracker ──────────────────────────────────────────────────────────────
+
+def _case(db, case_id: int):
+    case = db.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone()
+    if not case:
+        raise Failure("not_found", f"No case {case_id}; run estate track list.")
+    return case
+
+
+def cmd_track_new(args):
+    country = args.country
+    data = rules(country)
+    death = parse_date(args.death_date, "--death-date")
+    data.require(death)
+    conditions = sorted(chosen(args, data) - {"all"})
+    guard(label=args.label)
+    state = args.state.upper() if args.state else None
+    if state and country != "us":
+        raise Usage("--state is for US cases.")
+    with store() as db:
+        cursor = db.execute("INSERT INTO cases (label, country, death_date, state, conditions, created) "
+                            "VALUES (?,?,?,?,?,?)",
+                            (args.label, country, death.isoformat(), state, " ".join(conditions), now()))
+    case_id = cursor.lastrowid
+    emit(args, {"case": case_id, "label": args.label, "country": country, "death_date": death.isoformat(),
+                "conditions": conditions},
+         [f"estate track seed {case_id}", f"estate track list {case_id}"])
+
+
+def cmd_track_seed(args):
+    db = store()
+    case = _case(db, args.case)
+    country = case["country"]
+    data = rules(country)
+    death = parse_date(case["death_date"])
+    conditions = set(case["conditions"].split()) | {"all"}
+    anchors = {"death": death}
+    added = 0
+    with db:
+        for rule in applicable(data, death, conditions, ("step", "deadline", "benefit")):
+            due = rule_due(rule, anchors)
+            cursor = db.execute(
+                "INSERT OR IGNORE INTO tasks (case_id, title, due, due_kind, rule_id, origin, source_cite, source_url,"
+                " note, created) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (case["id"], rule["title"], due.get("due") or None,
+                 due.get("means", "none") if due.get("due") else "none", rule["id"], "checklist",
+                 rule["source"]["cite"], rule["source"]["url"],
+                 f"date needs {due['needs']}" if due.get("needs") else None, now()))
+            added += cursor.rowcount
+        if case["state"]:
+            for rule in rules("states").in_force(death, state=case["state"]):
+                if not rule.get("clock"):
+                    continue
+                due = compute(rule["clock"], anchors)
+                cursor = db.execute(
+                    "INSERT OR IGNORE INTO tasks (case_id, title, due, due_kind, rule_id, origin, source_cite,"
+                    " source_url, created) VALUES (?,?,?,?,?,?,?,?,?)",
+                    (case["id"], rule["title"], due["due"], due["means"], rule["id"], "checklist",
+                     rule["source"]["cite"], rule["source"]["url"], now()))
+                added += cursor.rowcount
+    total = db.execute("SELECT COUNT(*) FROM tasks WHERE case_id = ?", (case["id"],)).fetchone()[0]
+    emit(args, {"case": case["id"], "added": added, "tasks": total,
+                "note": "Checklist tasks carry their source. Add state deadlines only after reading them on the "
+                        "state court's own site."},
+         [f"estate track list {case['id']}", "estate track due"])
+
+
+def cmd_track_event(args):
+    """Date the tasks whose clock counts from an event other than the death."""
+    db = store()
+    case = _case(db, args.case)
+    anchors = {"death": parse_date(case["death_date"]), **anchors_from(args)}
+    if len(anchors) == 1:
+        raise Usage("Give an event date: --burial-date, --funeral-date, --notice-date, --reference-date or "
+                    "--confirmation-date.")
+    data = rules(case["country"])
+    known = {r["id"]: r for r in data.rules}
+    updated = []
+    with db:
+        for task in db.execute("SELECT * FROM tasks WHERE case_id = ? AND status = 'open' AND rule_id IS NOT NULL",
+                               (case["id"],)).fetchall():
+            rule = known.get(task["rule_id"])
+            clock = (rule or {}).get("clock")
+            if not clock or clock["from"] == "death" or clock["from"] not in anchors:
+                continue
+            due = compute(clock, anchors, args.scotland)
+            db.execute("UPDATE tasks SET due = ?, due_kind = ?, note = NULL WHERE id = ?",
+                       (due["due"], due["means"], task["id"]))
+            updated.append({"task": task["id"], "title": task["title"], "due": due["due"]})
+    emit(args, {"summary": f"{count(len(updated), 'task')} dated", "updated": updated},
+         [f"estate track list {case['id']}", "estate track due"])
+
+
+def cmd_track_add(args):
+    db = store()
+    case = _case(db, args.case)
+    due = parse_date(args.due, "--due").isoformat() if args.due else None
+    if args.source_url and not args.source_url.startswith("https://"):
+        raise Usage("--source-url must be an https:// address of the official page.")
+    guard(task=args.task, source_cite=args.source_cite)
+    with db:
+        cursor = db.execute(
+            "INSERT INTO tasks (case_id, title, due, due_kind, origin, source_cite, source_url, created) "
+            "VALUES (?,?,?,?,?,?,?,?)",
+            (case["id"], args.task, due, args.kind if due else "none", "owner", args.source_cite, args.source_url,
+             now()))
+    out = {"task": cursor.lastrowid, "case": case["id"], "title": args.task, "due": due or "",
+           "kind": args.kind if due else "none", "source": args.source_url or "owner-entered"}
+    if due and args.kind == "deadline" and not args.source_url:
+        out["warning"] = ("This deadline has no source. If it comes from a court or agency, read it on the official "
+                          "site and add --source-url; otherwise treat it as a target.")
+    emit(args, out, [f"estate track list {case['id']}", "estate track due"])
+
+
+def _set_status(args, status: str):
+    db = store()
+    day = parse_date(args.on, "--on") if getattr(args, "on", None) else today(args)
+    with db:
+        changed = db.execute("UPDATE tasks SET status = ?, done_on = ?, note = COALESCE(?, note) WHERE id = ?",
+                             (status, day.isoformat(), getattr(args, "note", None), args.task)).rowcount
+    if not changed:
+        raise Failure("not_found", f"No task {args.task}.")
+    task = db.execute("SELECT case_id FROM tasks WHERE id = ?", (args.task,)).fetchone()
+    emit(args, {"task": args.task, "status": status, "on": day.isoformat()},
+         [f"estate track list {task['case_id']}", "estate track due"])
+
+
+def cmd_track_done(args):
+    _set_status(args, "done")
+
+
+def cmd_track_skip(args):
+    guard(note=args.note)
+    _set_status(args, "skipped")
+
+
+def _task_row(task, day: date) -> dict:
+    days = (parse_date(task["due"]) - day).days if task["due"] else None
+    return {"id": task["id"], "title": task["title"], "due": task["due"] or "", "kind": task["due_kind"],
+            "days": days, "status": task["status"], "source": task["source_url"] or task["origin"]}
+
+
+def cmd_track_list(args):
+    db = store()
+    day = today(args)
+    if args.case is None:
+        cases = db.execute(
+            "SELECT c.*, (SELECT COUNT(*) FROM tasks t WHERE t.case_id = c.id AND t.status = 'open') AS open_tasks "
+            "FROM cases c ORDER BY c.id").fetchall()
+        rows = [{"id": c["id"], "label": c["label"], "country": c["country"], "death_date": c["death_date"],
+                 "status": c["status"], "open_tasks": c["open_tasks"]} for c in cases]
+        emit(args, {"summary": count(len(rows), "case"), "cases": rows},
+             ["estate track list <case>", "estate track due"] if rows else
+             ["estate track new --label \"<name>\" --country us --death-date <YYYY-MM-DD>"])
+        return
+    case = _case(db, args.case)
+    where = "" if args.all else " AND status = 'open'"
+    tasks = db.execute(f"SELECT * FROM tasks WHERE case_id = ?{where} ORDER BY due IS NULL, due, id",
+                       (case["id"],)).fetchall()
+    rows = [_task_row(t, day) for t in tasks]
+    emit(args, {"summary": f"{count(len(rows), 'open task' if not args.all else 'task')} for {case['label']}",
+                "case": case["id"], "tasks": rows},
+         [f"estate track done <task>", f"estate track add {case['id']} --task \"<task>\" --due <YYYY-MM-DD>"])
+
+
+def cmd_track_due(args):
+    db = store()
+    day = today(args)
+    horizon = day + timedelta(days=args.within)
+    tasks = db.execute(
+        "SELECT t.*, c.label FROM tasks t JOIN cases c ON c.id = t.case_id WHERE c.status = 'open' "
+        "AND t.status = 'open' AND t.due IS NOT NULL AND t.due <= ? ORDER BY t.due",
+        (horizon.isoformat(),)).fetchall()
+    rows = []
+    for task in tasks:
+        row = _task_row(task, day)
+        if task["due_kind"] == "earliest" and row["days"] is not None and row["days"] < 0:
+            continue
+        rows.append({"case": task["case_id"], "label": task["label"], **row})
+    late = sum(1 for r in rows if r["days"] is not None and r["days"] < 0 and r["kind"] != "earliest")
+    emit(args, {"summary": f"{count(len(rows), 'task')} due within {args.within} days"
+                           + (f", {late} past due" if late else ""), "due": rows},
+         ["estate track done <task>", "estate track list <case>"] if rows else ["estate track list"])
+
+
+def cmd_track_close(args):
+    with store() as db:
+        changed = db.execute("UPDATE cases SET status = 'closed' WHERE id = ?", (args.case,)).rowcount
+    if not changed:
+        raise Failure("not_found", f"No case {args.case}.")
+    emit(args, {"case": args.case, "status": "closed"}, ["estate track list"])
+
+
+# ── Commands ─────────────────────────────────────────────────────────────
+
+def _death_args(p, required=True):
+    p.add_argument("--death-date", required=required, help="the date of death, YYYY-MM-DD")
+    for name in ANCHORS[1:]:
+        p.add_argument(f"--{name}-date", help=f"the {name} date, for clocks that count from it")
+
+
+def build():
+    top, common, sub = parser("estate", "After a death, and the owner's own digital estate plan.")
+
+    def command(name, handler, help_text, where=sub):
+        p = where.add_parser(name, parents=[common], help=help_text)
+        p.set_defaults(run=handler, usage=p.format_usage())
+        return p
+
+    for name, handler, text in (("steps", cmd_steps, "the dated, sourced checklist after a death"),
+                                ("benefits", cmd_benefits, "survivor and burial benefits with their time limits")):
+        p = command(name, handler, text)
+        p.add_argument("--country", required=True, choices=COUNTRIES)
+        _death_args(p)
+        p.add_argument("--with", dest="with_", nargs="*", default=[], metavar="CONDITION",
+                       help="conditions that add steps, like veteran spouse got-benefits")
+        p.add_argument("--phase", choices=PHASES)
+        p.add_argument("--everything", action="store_true", help="show every rule, whatever the conditions")
+        p.add_argument("--scotland", action="store_true", help="UK: the death was registered in Scotland")
+
+    p = command("step", cmd_step, "one rule in full, with its clock")
+    p.add_argument("id")
+    _death_args(p, required=False)
+    p.add_argument("--scotland", action="store_true")
+
+    p = command("state", cmd_state, "court facts bundled for a US state, if any")
+    p.add_argument("state")
+    p.add_argument("--death-date")
+
+    p = command("platforms", cmd_platforms, "legacy-contact and deceased-user processes at large platforms")
+    p.add_argument("name", nargs="?")
+
+    p = command("close", cmd_close, "deletion pages and deceased-user processes for accounts")
+    p.add_argument("items", nargs="*", help="service names, websites or sender addresses")
+    p.add_argument("--file", help="a list of names, websites or senders, one per line")
+
+    p = command("letter", cmd_letter, "draft a notification letter for the owner to sign and send")
+    p.add_argument("kind", choices=LETTERS)
+    p.add_argument("--out", required=True, help="where to write the draft")
+    p.add_argument("--country", choices=COUNTRIES, default="us")
+    p.add_argument("--deceased", help="the name of the person who died")
+    p.add_argument("--death-date", required=True)
+    p.add_argument("--to", help="the company's name and address")
+    p.add_argument("--sender", help="the owner's name")
+    p.add_argument("--role", choices=SENDER_ROLES)
+    p.add_argument("--sender-address")
+    p.add_argument("--sender-contact", help="an email address or phone number for replies")
+    p.add_argument("--account-last4", help="the last four digits of the account or policy, never the full number")
+    p.add_argument("--request", choices=REQUESTS)
+    p.add_argument("--profile", help="platform letters: the public profile address")
+    p.add_argument("--birth-date", help="bureau letters: the date of birth")
+    p.add_argument("--date", help="the letter's date; default today")
+    p.add_argument("--enclose", nargs="*", help="more enclosures to list")
+
+    p = command("lint", cmd_lint, "check a letter before the owner signs it")
+    p.add_argument("file")
+    p.add_argument("--sources", nargs="*", help="files the letter's facts come from")
+    p.add_argument("--max-words", type=int)
+
+    plan = sub.add_parser("plan", parents=[common], help="the owner's own digital estate inventory")
+    plan_sub = plan.add_subparsers(dest="action", required=True, parser_class=type(top))
+    p = command("add", cmd_plan_add, "add an account: where its sign-in details are kept, and the wish", plan_sub)
+    p.add_argument("--service", required=True)
+    p.add_argument("--category", required=True, help=", ".join(CATEGORIES))
+    p.add_argument("--credentials-at", required=True, help="where the sign-in details are kept, never the details")
+    p.add_argument("--url")
+    p.add_argument("--second-factor", help="how the second step works, for example 'authenticator app on phone'")
+    p.add_argument("--legacy", default="unknown", help=", ".join(LEGACY))
+    p.add_argument("--wish", help=", ".join(WISHES))
+    p.add_argument("--essential", action="store_true", help="must keep being paid")
+    p.add_argument("--note")
+    p = command("set", cmd_plan_set, "change an account's wish, legacy setting or location", plan_sub)
+    p.add_argument("id", type=int)
+    p.add_argument("--wish")
+    p.add_argument("--legacy")
+    p.add_argument("--credentials-at")
+    p.add_argument("--second-factor")
+    p.add_argument("--essential", choices=("yes", "no"))
+    p.add_argument("--note")
+    p = command("person", cmd_plan_person, "add a person and their role", plan_sub)
+    p.add_argument("--name", required=True)
+    p.add_argument("--role", required=True, help=", ".join(ROLES))
+    p.add_argument("--contact")
+    p.add_argument("--knows", choices=("yes", "no"), default="no", help="whether they know about the role")
+    p.add_argument("--note")
+    p = command("doc", cmd_plan_doc, "record where an original document is", plan_sub)
+    p.add_argument("--kind", required=True, help=", ".join(DOC_KINDS))
+    p.add_argument("--location", required=True)
+    p.add_argument("--note")
+    p = command("wish", cmd_plan_wish, "record a wish", plan_sub)
+    p.add_argument("--topic", required=True, help="for example funeral, obituary, pets, photos, ai-likeness")
+    p.add_argument("--text", required=True)
+    p = command("list", cmd_plan_list, "list the plan", plan_sub)
+    p.add_argument("--what", choices=("all", "accounts", "people", "docs", "wishes"), default="all")
+    p.add_argument("--category")
+    p = command("remove", cmd_plan_remove, "remove an entry", plan_sub)
+    p.add_argument("what", choices=("account", "person", "doc", "wish"))
+    p.add_argument("id", type=int)
+    command("gaps", cmd_plan_gaps, "what the plan still lacks", plan_sub)
+    p = command("brief", cmd_plan_brief, "write the executor brief", plan_sub)
+    p.add_argument("--out", required=True)
+    p.add_argument("--owner", help="the owner's name for the title")
+    p = command("reviewed", cmd_plan_reviewed, "record that the plan was reviewed", plan_sub)
+    p.add_argument("--on")
+
+    track = sub.add_parser("track", parents=[common], help="the task tracker after a death")
+    track_sub = track.add_subparsers(dest="action", required=True, parser_class=type(top))
+    p = command("new", cmd_track_new, "open a case", track_sub)
+    p.add_argument("--label", required=True)
+    p.add_argument("--country", required=True, choices=COUNTRIES)
+    p.add_argument("--death-date", required=True)
+    p.add_argument("--state", help="US state code")
+    p.add_argument("--with", dest="with_", nargs="*", default=[], metavar="CONDITION")
+    p = command("seed", cmd_track_seed, "add the checklist to a case", track_sub)
+    p.add_argument("case", type=int)
+    p = command("event", cmd_track_event, "date tasks that count from a burial, funeral, notice or reference",
+                track_sub)
+    p.add_argument("case", type=int)
+    for name in ANCHORS[1:]:
+        p.add_argument(f"--{name}-date")
+    p.add_argument("--scotland", action="store_true")
+    p = command("add", cmd_track_add, "add a task, with a deadline the owner enters", track_sub)
+    p.add_argument("case", type=int)
+    p.add_argument("--task", required=True)
+    p.add_argument("--due")
+    p.add_argument("--kind", choices=("deadline", "earliest", "target"), default="deadline")
+    p.add_argument("--source-url", help="the official page the deadline comes from")
+    p.add_argument("--source-cite")
+    p = command("done", cmd_track_done, "mark a task done", track_sub)
+    p.add_argument("task", type=int)
+    p.add_argument("--on")
+    p = command("skip", cmd_track_skip, "mark a task as not needed", track_sub)
+    p.add_argument("task", type=int)
+    p.add_argument("--note")
+    p = command("list", cmd_track_list, "cases, or one case's tasks", track_sub)
+    p.add_argument("case", type=int, nargs="?")
+    p.add_argument("--all", action="store_true", help="include done and skipped tasks")
+    p = command("due", cmd_track_due, "tasks due soon or past due", track_sub)
+    p.add_argument("--within", type=int, default=14)
+    p = command("close", cmd_track_close, "close a case", track_sub)
+    p.add_argument("case", type=int)
+    return top
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
