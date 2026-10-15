@@ -97,19 +97,46 @@ Built, in the order the research ranked them: `health-appeals`,
 tests, a Comis import rehearsal and evaluation scenarios in `evals/` that
 have not been run yet.
 
-Next, in order: personal-finance rules and Social Security claiming (Actual's
-rules engine and Open Social Security, both MIT), legal self-help and
-data-rights requests (docassemble interviews, Anthropic's claude-for-legal,
-datenanfragen), systematic literature review (K-Dense, paper-search-pro,
-MetaScreener), and employer-side recruiting (Warp's Molly with a
-fair-screening reference). Immigration, insurance shopping, car buying and
-eldercare have nothing portable and would be written from primary sources.
+Next, the planned four stay first where other skills depend on them:
+personal finance and Social Security (Actual, Open Social Security), and
+legal self-help and data rights (docassemble, claude-for-legal,
+datenanfragen), which the debt, estate, claims and homeowner skills hand
+escalations to.
 
-Two helpers recur in every skill that drafts outward messages or documents:
-a fact check against the owner's own sources (`jobs facts`, `grants check`,
-`appeal lint`) and an outbound lint (`sales lint`, `biz lint`). Each skill
-keeps its own copy, as the contract asks; promote them to a shared tool only
-if keeping the copies in step becomes a burden.
+The second research round
+([research/more-expertise-to-port.md](research/more-expertise-to-port.md))
+found that most remaining expertise is public rules and data rather than
+code. It ranks ten skills to build next, in this order:
+
+| Order | Skill | Core sources | Import |
+| --- | --- | --- | --- |
+| 1 | `consumer-debt`: collection letters, credit-report disputes, payoff plans; student loans as a dated module | Regulation F, FCRA, CFPB letter templates (public domain) | `approve` for the offline core |
+| 2 | `care`: care brief, medication desk with quoted labels, finding care | RxNav, DailyMed, openFDA, NPPES, CMS, ClinicalTrials.gov (keyless); an MIT care-brief skill | `override` |
+| 3 | `digital-safety`: scam checks, breach checks, account and subscription cleanup | jdm, Phishing.Database, 2FA Directory (MIT); NIST SP 800-63B-4 | `approve` with bundled lists |
+| 4 | `travel`: entry rules, advisories, flight-delay rights | State Department data, 14 CFR 260 (public domain); FCDO (OGL) | `override` |
+| 5 | `home-energy`: incentives and heat-pump sizing | Rewiring America data (Apache-2.0); HEAT (MIT); ENERGY STAR | `override` |
+| 6 | `freelance-contracts`: contract and statement-of-work kit | Common Paper (CC BY 4.0) | `approve` |
+| 7 | `estate`: after a death, and one's own digital estate | digital-estate-inventory (MIT, CC BY 4.0); GOV.UK steps (OGL) | `approve` |
+| 8 | `claims`: home insurance claims and disaster recovery | NAIC model rule clocks (cite only); OpenFEMA, NWS (public domain) | `override` |
+| 9 | `homeowner`: mortgage papers and property-tax appeals | TRID, HMDA (public domain); CFPB amortization (CC0); MIT comps tools | `override` |
+| 10 | `college-aid`: the federal aid formula, net price | 2027-28 SAI guide (public domain, with a test vector) | `approve` for the formula |
+
+Folded into existing or planned skills instead of standing alone:
+retirement and investing basics into personal finance, accessibility and
+cookie checks into `small-business`, preventive care into `care`, pet travel
+into `travel`, and plain-language rules as data for every skill's letter
+lint. Later: vehicle checks, a study coach (py-fsrs, MIT), special-education
+rights, naturalization timing, civic contact, early childhood and nutrition.
+Systematic literature review and employer-side recruiting serve fewer owners
+than the first three above.
+
+Three helpers recur: a fact check against the owner's own sources (`jobs
+facts`, `grants check`, `appeal lint`), an outbound lint (`sales lint`, `biz
+lint`), and a deadline clock over a dated rule file (`appeal deadline`,
+`benefits due`). Each skill keeps its own copy, as the contract asks. Four of
+the next ten compute statutory clocks and all ten draft outward, so that is
+the point to promote one tested clock, one dated rule store with refusal,
+and one lint, reviewed once and pinned with the rest.
 
 ### Data that expires
 
@@ -141,4 +168,8 @@ refresh repeats the same checks against the official documents.
    (SAM.gov, Adzuna and two email verifiers need it).
 3. Whether to add tax year 2023 (still open for amended returns) to
    `tax-credits`, and when to add 2026.
-4. Which discipline comes next from the list above.
+4. Whether to add one header-key service for api.data.gov to the Gate's
+   token services: one key would open College Scorecard, FoodData Central,
+   the national laboratory's solar and utility-rate APIs, EIA, Congress.gov
+   and FOIA.gov.
+5. Which of the ten above to build first.
