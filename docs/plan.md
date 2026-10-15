@@ -58,6 +58,10 @@ output; every import finding listed and explained.
   `legal-self-help`, `care`, `digital-safety`, `personal-finance`, `travel`,
   `home-energy`, `freelance-contracts`, `estate`, `claims`, `homeowner` and
   `real-estate`.
+- `dating`: a consent-first dating assistant that works only with what a
+  match chose to share, with scam checks and date-safety plans. A version
+  that profiles strangers from their public posts was rejected: no consent,
+  stalking risk, and the platforms' terms forbid the scraping it needs.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
@@ -136,6 +140,7 @@ Skills with dated figures refuse dates outside them. Each skill's
 | `care` | endpoint list to 2027-10-31 | yearly: terms, limits and one call per endpoint |
 | `health-appeals` | notices dated 2026-01-01 to 2027-12-31 | each year (Medicare thresholds, new state laws) |
 | `travel`, `claims`, `estate`, `trades-office`, `real-estate`, `freelance-contracts` | to 2027-12-31 | yearly re-reading of the cited texts |
+| `dating` | help contacts and scam signs 2026-10-01 to 2027-06-30 | twice a year: reread each help page and the FTC and IC3 sources |
 
 ### 5. Releases
 
