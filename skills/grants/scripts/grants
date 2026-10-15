@@ -1,0 +1,1420 @@
+#!/usr/bin/env python3
+"""Grants and public funding for the grants skill.
+
+Keeps opportunities, go/no-go decisions, deadlines, the pursuit pipeline and
+the owner's evidence ledger in one SQLite file in the agent's state
+directory. Reads only public data, through the workbench proxy like every
+other request: the Grants.gov daily database extract, NSF's funding feeds
+and award search, and ProPublica's Nonprofit Explorer for foundation
+research. It never signs in, never reads SAM.gov, holds no credential and
+submits nothing.
+
+Output is compact TOON with a short help footer; --json prints JSON instead.
+A usage error prints message, code and usage and exits 2; any other error
+exits 1.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import sqlite3
+import sys
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+USER_AGENT = "comis-expertise-grants/0.1 (+https://github.com/comisai/comis-expertise)"
+MAX_BYTES = 8_000_000
+# The daily extract was 78.3 MB on 2026-10-14; the Gate passes bodies up to 256 MB.
+EXTRACT_BYTES = 200_000_000
+LONG_FIELD = 500
+
+# The pursuit. A record moves forward only; the last four are endings.
+# Submission is always the owner's act, so the state says so.
+STATES = ("found", "reviewing", "go", "drafting", "submitted-by-owner", "awarded", "declined", "no-go", "missed")
+ENDINGS = ("awarded", "declined", "no-go", "missed")
+BEFORE_SUBMISSION = ("found", "reviewing", "go", "drafting")
+
+# Grants.gov asks organizations to "allow up to 10 business days for SAM
+# registration to become active", and weeks or months when information is
+# missing (https://www.grants.gov/applicants/applicant-registration, read
+# 2026-10-15).
+SAM_BUSINESS_DAYS = 10
+# This skill's own planning defaults, not a funder's rule: finish two
+# working days before the deadline, and judge fit at 60 (go) and 40 (discuss).
+SUBMIT_BUFFER = 2
+FIT_GO, FIT_DISCUSS = 60, 40
+
+# Grants.gov's coded values, from https://www.grants.gov/help/xml-extract/
+# (read 2026-10-15).
+ELIGIBILITY = {
+    "99": "unrestricted (subject to the eligibility note)",
+    "00": "state governments", "01": "county governments", "02": "city or township governments",
+    "04": "special district governments", "05": "independent school districts",
+    "06": "public and state controlled institutions of higher education",
+    "07": "Native American tribal governments (federally recognized)",
+    "08": "public housing authorities/Indian housing authorities",
+    "11": "Native American tribal organizations (other than federally recognized tribal governments)",
+    "12": "nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+    "13": "nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+    "20": "private institutions of higher education", "21": "individuals",
+    "22": "for-profit organizations other than small businesses", "23": "small businesses",
+    "25": "others (see the eligibility note)",
+}
+INSTRUMENTS = {"G": "grant", "CA": "cooperative agreement", "O": "other", "PC": "procurement contract"}
+CATEGORIES = {
+    "ACA": "Affordable Care Act", "AG": "agriculture", "AR": "arts", "BC": "business and commerce",
+    "CD": "community development", "CP": "consumer protection", "DPR": "disaster prevention and relief",
+    "ED": "education", "ELT": "employment, labor and training", "EN": "energy", "ENV": "environment",
+    "FN": "food and nutrition", "HL": "health", "HO": "housing", "HU": "humanities",
+    "ISS": "income security and social services", "IS": "information and statistics",
+    "LJL": "law, justice and legal services", "NR": "natural resources", "RA": "Recovery Act",
+    "RD": "regional development", "RT": "recreation and tourism",
+    "ST": "science, technology and other research and development", "T": "transportation", "O": "other",
+}
+# The owner's entity type, named in plain words, and its Grants.gov code.
+ENTITIES = {
+    "state": "00", "county": "01", "city": "02", "special-district": "04", "school-district": "05",
+    "public-university": "06", "tribe": "07", "housing-authority": "08", "tribal-org": "11",
+    "nonprofit": "12", "nonprofit-other": "13", "private-university": "20", "individual": "21",
+    "for-profit": "22", "small-business": "23",
+}
+# The IRS Exempt Organizations Business Master File's foundation codes
+# (https://www.irs.gov/pub/irs-soi/eo-info.pdf, read 2026-10-15).
+FOUNDATION_CODES = {
+    0: "not a 501(c)(3) organization", 2: "private operating foundation exempt from excise tax on investment income",
+    3: "private operating foundation", 4: "private non-operating foundation", 9: "suspense",
+    10: "church", 11: "school", 12: "hospital or medical research organization",
+    13: "organization operating for a government-owned college or university", 14: "governmental unit",
+    15: "public charity supported by government or the general public (170(b)(1)(A)(vi))",
+    16: "public charity supported by contributions, fees and gross receipts (509(a)(2))",
+    17: "supporting organization (509(a)(3))", 18: "organization testing for public safety (509(a)(4))",
+    21: "supporting organization, Type I", 22: "supporting organization, Type II",
+    23: "supporting organization, Type III functionally integrated",
+    24: "supporting organization, Type III not functionally integrated",
+}
+FORMS = {0: "990", 1: "990-EZ", 2: "990-PF"}
+
+GRANTS_GOV_PAGE = "https://www.grants.gov/xml-extract"
+EXTRACT_FILE = re.compile(r"https://([\w.-]+)/(?:[\w.-]+/)*GrantsDBExtract(\d{8})v2\.zip")
+EXTRACT_HOSTS = ("prod-grants-gov-chatbot.s3.amazonaws.com",)
+NSF_NEW = "https://www.nsf.gov/rss/rss_www_funding_pgm_annc_inf.xml"
+NSF_DUE = "https://www.nsf.gov/rss/rss_www_funding_upcoming.xml"
+NSF_AWARDS = "https://api.nsf.gov/services/v1/awards.json"
+PROPUBLICA = "https://projects.propublica.org/nonprofits/api/v2"
+
+FEEDS = {
+    "grants-gov": ("Grants.gov daily database extract", timedelta(hours=20),
+                   "US federal data from Grants.gov. Confirm every detail on the opportunity page and its notice."),
+    "nsf": ("NSF program announcements", timedelta(hours=1),
+            "From nsf.gov. Read the solicitation for eligibility and due dates."),
+    "nsf-due": ("NSF due dates in the next 30 days", timedelta(hours=1),
+                "From nsf.gov. Confirm the time and time zone in the solicitation."),
+}
+
+
+class Usage(Exception):
+    def __init__(self, message: str, usage: str = ""):
+        super().__init__(message)
+        self.usage = " ".join(usage.split())
+
+
+class Failure(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Usage(message, self.format_usage())
+
+
+# ── Output ───────────────────────────────────────────────────────────────
+
+NUMBER = re.compile(r"-?\d+(\.\d+)?([eE][+-]?\d+)?")
+CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+
+
+def scalar(value) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return str(value)
+    text = CONTROLS.sub("\ufffd", str(value))
+    if len(text) > LONG_FIELD:
+        text = f"{text[:LONG_FIELD]}… ({len(text)} characters; use --json)"
+    if (not text or text != text.strip() or text in ("true", "false", "null")
+            or NUMBER.fullmatch(text) or text.startswith("-")
+            or re.search(r'[,:"\\\[\]{}\n\r\t]', text)):
+        escaped = (text.replace("\\", "\\\\").replace('"', '\\"')
+                   .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
+        return f'"{escaped}"'
+    return text
+
+
+def toon(data: dict) -> str:
+    lines = []
+    for key, value in data.items():
+        if isinstance(value, list) and value and all(isinstance(row, dict) for row in value):
+            fields = list(value[0])
+            lines.append(f"{key}[{len(value)}]{{{','.join(fields)}}}:")
+            lines += ["  " + ",".join(scalar(row.get(field)) for field in fields) for row in value]
+        elif isinstance(value, list):
+            lines.append(f"{key}[{len(value)}]:" + (" " + ",".join(map(scalar, value)) if value else ""))
+        elif isinstance(value, dict):
+            lines.append(f"{key}:")
+            lines += [f"  {k}: {scalar(v)}" for k, v in value.items()]
+        else:
+            lines.append(f"{key}: {scalar(value)}")
+    return "\n".join(lines)
+
+
+def emit(args, data: dict, hints=()) -> None:
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False))
+        return
+    text = toon(data)
+    if hints:
+        text += f"\nhelp[{len(hints)}]:\n" + "\n".join(f"  {hint}" for hint in hints)
+    print(text)
+
+
+def count(n: int, noun: str, plural: str = "") -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {plural or noun + 's'}"
+
+
+# ── Network ──────────────────────────────────────────────────────────────
+
+def refused(error: urllib.error.HTTPError, url: str) -> Failure | None:
+    refusal = error.headers.get("Comis-Refusal") if error.headers else None
+    if not refusal:
+        return None
+    host = urllib.parse.urlsplit(url).hostname
+    return Failure("refused", f"The Gate refused the read of {host} ({refusal}). "
+                   "Ask the owner whether this agent may read that site.")
+
+
+def get(url: str, timeout: float = 30.0, headers: dict | None = None) -> tuple[int, str, str]:
+    """One GET through the workbench proxy: status, content type and body.
+
+    A refusal from the Gate carries a Comis-Refusal header; it becomes an
+    error that names the host, because retrying cannot change it.
+    """
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read(MAX_BYTES)
+            charset = response.headers.get_content_charset() or "utf-8"
+            return response.status, response.headers.get_content_type(), body.decode(charset, "replace")
+    except urllib.error.HTTPError as error:
+        if failure := refused(error, url):
+            raise failure from None
+        return error.code, "", ""
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        host = urllib.parse.urlsplit(url).hostname
+        raise Failure("unreachable", f"Could not reach {host}: {getattr(error, 'reason', error)}.") from None
+
+
+def download(url: str, path: Path, limit: int = EXTRACT_BYTES, timeout: float = 120.0) -> int:
+    """One large GET streamed to a file, with the same refusal handling."""
+    host = urllib.parse.urlsplit(url).hostname
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response, open(path, "wb") as out:
+            size = 0
+            while chunk := response.read(1 << 20):
+                size += len(chunk)
+                if size > limit:
+                    raise Failure("too_large", f"{host} sent more than {limit // 1_000_000} MB; stopped.")
+                out.write(chunk)
+            return size
+    except urllib.error.HTTPError as error:
+        if failure := refused(error, url):
+            raise failure from None
+        raise Failure("upstream", f"{host} answered {error.code}.") from None
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        raise Failure("unreachable", f"Could not reach {host}: {getattr(error, 'reason', error)}.") from None
+
+
+def get_json(url: str):
+    status, kind, text = get(url)
+    host = urllib.parse.urlsplit(url).hostname
+    if status == 404:
+        raise Failure("not_found", f"{host} has nothing at that address.")
+    if status != 200:
+        raise Failure("upstream", f"{host} answered {status}.")
+    if "json" not in kind and not text.lstrip().startswith(("{", "[")):
+        raise Failure("upstream", f"{host} returned a web page, not data.")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        raise Failure("upstream", f"{host} returned invalid JSON.") from None
+
+
+BARE_AMPERSAND = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);)")
+
+
+def get_xml(url: str) -> ET.Element:
+    status, _, text = get(url)
+    host = urllib.parse.urlsplit(url).hostname
+    if status != 200:
+        raise Failure("not_found" if status == 404 else "upstream", f"{host} answered {status}.")
+    if re.match(r"\s*<!doctype html|\s*<html", text, re.I):
+        raise Failure("feed_down", f"{host} returned a web page instead of its feed.")
+    try:
+        # Some feeds write a bare "&" in titles; escape it rather than fail.
+        return ET.fromstring(BARE_AMPERSAND.sub("&amp;", text).encode("utf-8"))
+    except ET.ParseError:
+        raise Failure("upstream", f"{host} returned invalid XML.") from None
+
+
+# ── Text ─────────────────────────────────────────────────────────────────
+
+def plain(markup: str) -> str:
+    """Readable text from HTML: block tags become line breaks."""
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", markup or "")
+    text = re.sub(r"(?i)<\s*(br|/p|/div|/li|/h\d|/tr)\s*/?>", "\n", text)
+    text = re.sub(r"(?i)<\s*li\b[^>]*>", "\n- ", text)
+    text = html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
+    lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def slug(value: str, limit: int) -> str:
+    ascii_text = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")[:limit].strip("-")
+
+
+def manual_id(funder: str, title: str, number: str) -> str:
+    """The same opportunity added twice gets the same id."""
+    norm = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s or "").casefold()).strip()
+    digest = hashlib.sha256(f"{norm(funder)}|{norm(title)}|{norm(number)}".encode()).hexdigest()[:6]
+    return f"{slug(funder, 20) or 'funder'}-{slug(title, 32) or 'opportunity'}-{digest}"
+
+
+def read_document(path: str) -> str:
+    """Text from a .txt, .md, .docx or .pdf file."""
+    file = Path(path)
+    try:
+        if file.suffix.lower() == ".docx":
+            with zipfile.ZipFile(file) as archive:
+                document = archive.read("word/document.xml").decode("utf-8", "replace")
+            document = re.sub(r"</w:p>", "\n", document)
+            document = re.sub(r"<w:tab/>", "\t", document)
+            return html.unescape(re.sub(r"(?s)<[^>]+>", "", document))
+        if file.suffix.lower() == ".pdf":
+            try:
+                from pypdf import PdfReader  # the workbench's documents environment has it
+            except ImportError:
+                raise Failure("unsupported", "Reading PDF needs pypdf; give the text or a .docx instead.") from None
+            return "\n".join(page.extract_text() or "" for page in PdfReader(str(file)).pages)
+        return file.read_text(encoding="utf-8")
+    except (OSError, KeyError, zipfile.BadZipFile) as error:
+        raise Failure("unreadable", f"Could not read {path}: {getattr(error, 'strerror', None) or error}.") from None
+
+
+def mmddyyyy(value: str) -> str:
+    value = (value or "").strip()
+    try:
+        return datetime.strptime(value, "%m%d%Y").date().isoformat() if len(value) == 8 else ""
+    except ValueError:
+        return ""
+
+
+def amount(value) -> int | None:
+    digits = re.sub(r"[^\d.]", "", str(value or ""))
+    try:
+        number = int(float(digits)) if digits else 0
+    except ValueError:
+        return None
+    return number or None
+
+
+def us_date(value: str) -> str:
+    try:
+        return datetime.strptime((value or "").strip(), "%m/%d/%Y").date().isoformat()
+    except ValueError:
+        return ""
+
+
+def working_days(start: date, end: date) -> int:
+    """Weekdays after start, up to and including end. Public holidays are
+    not taken out, so the real number can be smaller."""
+    return sum(1 for i in range(1, (end - start).days + 1) if (start + timedelta(days=i)).weekday() < 5)
+
+
+# ── Opportunities ────────────────────────────────────────────────────────
+
+FIELDS = ("id", "source", "number", "title", "funder", "agency", "url", "status", "posted", "deadline",
+          "deadline_note", "award_floor", "award_ceiling", "total_funding", "expected_awards", "cost_sharing",
+          "eligibility", "eligibility_note", "aln", "categories", "instrument", "description")
+AMOUNTS = ("award_floor", "award_ceiling", "total_funding", "expected_awards")
+
+
+def opportunity(**values) -> dict:
+    row = {field: None if field in AMOUNTS else "" for field in FIELDS}
+    row["status"] = "posted"
+    row.update({k: v for k, v in values.items() if k in FIELDS and v not in (None, "")})
+    row["title"] = re.sub(r"\s+", " ", row["title"] or "").strip()
+    row["funder"] = re.sub(r"\s+", " ", row["funder"] or "").strip()
+    return row
+
+
+def extract_url() -> str:
+    """The newest daily extract listed on Grants.gov's XML Extract page."""
+    status, _, text = get(GRANTS_GOV_PAGE)
+    if status != 200:
+        raise Failure("upstream", f"www.grants.gov answered {status}.")
+    files = sorted((m.group(2), m.group(0)) for m in EXTRACT_FILE.finditer(text)
+                   if m.group(1) in EXTRACT_HOSTS or m.group(1).endswith(".grants.gov"))
+    if not files:
+        raise Failure("upstream", "Grants.gov's XML Extract page lists no extract file on a known host. "
+                      "Ask the owner to search simpler.grants.gov and paste the notices they want.")
+    return files[-1][1]
+
+
+def read_extract(path: Path, day: date) -> list[dict]:
+    """Open and forecasted opportunities from a Grants.gov extract.
+
+    An opportunity is open when its close date is today or later, or, with no
+    close date, when its archive date is. A posted synopsis replaces a
+    forecast of the same opportunity."""
+    found: dict[str, dict] = {}
+    today_text = day.isoformat()
+    try:
+        with zipfile.ZipFile(path) as archive:
+            names = [n for n in archive.namelist() if n.lower().endswith(".xml")]
+            if not names:
+                raise Failure("upstream", "The Grants.gov extract holds no XML file.")
+            with archive.open(names[0]) as stream:
+                for _, element in ET.iterparse(stream):
+                    tag = element.tag.rsplit("}", 1)[-1]
+                    if not (tag.startswith("Opportunity") and tag.endswith("_1_0")):
+                        continue
+                    fields: dict[str, list[str]] = {}
+                    for child in element:
+                        fields.setdefault(child.tag.rsplit("}", 1)[-1], []).append((child.text or "").strip())
+                    element.clear()
+                    forecast = tag.startswith("OpportunityForecast")
+                    one = lambda key: (fields.get(key) or [""])[0]
+                    deadline = mmddyyyy(one("EstimatedSynopsisCloseDate" if forecast else "CloseDate"))
+                    archived = mmddyyyy(one("ArchiveDate"))
+                    if not (deadline >= today_text if deadline else archived and archived >= today_text):
+                        continue
+                    number = one("OpportunityID")
+                    key = f"gg-{number}"
+                    if forecast and key in found and found[key]["status"] == "posted":
+                        continue
+                    found[key] = opportunity(
+                        id=key, source="grants-gov", number=one("OpportunityNumber"),
+                        title=html.unescape(one("OpportunityTitle")), funder=one("AgencyName") or one("AgencyCode"),
+                        agency=one("AgencyCode"), url=f"https://www.grants.gov/search-results-detail/{number}",
+                        status="forecasted" if forecast else "posted", posted=mmddyyyy(one("PostDate")),
+                        deadline=deadline,
+                        deadline_note=plain(html.unescape(one("EstimatedSynopsisCloseDateExplanation" if forecast
+                                                              else "CloseDateExplanation"))),
+                        award_floor=amount(one("AwardFloor")), award_ceiling=amount(one("AwardCeiling")),
+                        total_funding=amount(one("EstimatedTotalProgramFunding")),
+                        expected_awards=amount(one("ExpectedNumberOfAwards")),
+                        cost_sharing=one("CostSharingOrMatchingRequirement").lower(),
+                        eligibility=",".join(fields.get("EligibleApplicants", [])),
+                        eligibility_note=plain(html.unescape(one("AdditionalInformationOnEligibility"))),
+                        aln=",".join(fields.get("CFDANumbers", [])),
+                        categories=",".join(fields.get("CategoryOfFundingActivity", [])),
+                        instrument=",".join(fields.get("FundingInstrumentType", [])),
+                        description=plain(html.unescape(one("Description")))[:20000])
+    except (zipfile.BadZipFile, ET.ParseError) as error:
+        raise Failure("upstream", f"The Grants.gov extract could not be read: {error}.") from None
+    return list(found.values())
+
+
+def nsf_id(link: str) -> str:
+    parts = [p for p in urllib.parse.urlsplit(link).path.split("/") if p and p != "solicitation"]
+    return f"nsf-{slug(parts[-1], 40)}" if parts else ""
+
+
+NSF_DATE = re.compile(r"([A-Z][A-Za-z ()/-]*?(?:Date|Window)):\s*([A-Z][a-z]+ \d{1,2}, \d{4})")
+
+
+def read_nsf(url: str, source: str, day: date) -> list[dict]:
+    rows = []
+    for item in get_xml(url).iter("item"):
+        link = (item.findtext("link") or "").strip()
+        text = plain(item.findtext("description") or "")
+        deadline, label = "", ""
+        for found_label, found_date in NSF_DATE.findall(text):
+            parsed = datetime.strptime(found_date, "%B %d, %Y").date()
+            if parsed >= day:
+                deadline, label = parsed.isoformat(), found_label.strip()
+                break
+        number = re.search(r"Document Number:\s*(NSF \d{2}-\d+)", text)
+        guidelines = re.search(r"Program Guidelines:\s*([A-Z]{2,3} \d{2}-\d+)", text)
+        rows.append(opportunity(id=nsf_id(link), source=source, title=item.findtext("title") or "",
+                                funder="U.S. National Science Foundation", agency="NSF", url=link,
+                                number=(number or guidelines).group(1) if (number or guidelines) else "",
+                                deadline=deadline, deadline_note=label, description=text))
+    return [row for row in rows if row["id"]]
+
+
+def read_source(source: str, day: date) -> list[dict]:
+    if source == "grants-gov":
+        url = extract_url()
+        part = state_dir() / "extract.zip.part"
+        try:
+            download(url, part)
+            return read_extract(part, day)
+        finally:
+            part.unlink(missing_ok=True)
+    if source == "nsf":
+        return read_nsf(NSF_NEW, source, day)
+    if source == "nsf-due":
+        return read_nsf(NSF_DUE, source, day)
+    raise Usage(f"Unknown source {source!r}. Known: {', '.join(FEEDS)}.")
+
+
+# ── Store ────────────────────────────────────────────────────────────────
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS opportunities (
+  id TEXT PRIMARY KEY, source TEXT NOT NULL, number TEXT NOT NULL DEFAULT '', title TEXT NOT NULL,
+  funder TEXT NOT NULL, agency TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'posted', posted TEXT NOT NULL DEFAULT '', deadline TEXT NOT NULL DEFAULT '',
+  deadline_note TEXT NOT NULL DEFAULT '', award_floor INTEGER, award_ceiling INTEGER, total_funding INTEGER,
+  expected_awards INTEGER, cost_sharing TEXT NOT NULL DEFAULT '', eligibility TEXT NOT NULL DEFAULT '',
+  eligibility_note TEXT NOT NULL DEFAULT '', aln TEXT NOT NULL DEFAULT '', categories TEXT NOT NULL DEFAULT '',
+  instrument TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
+  first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, gone TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS pursuits (
+  id TEXT PRIMARY KEY REFERENCES opportunities(id),
+  state TEXT NOT NULL CHECK (state IN ('found','reviewing','go','drafting','submitted-by-owner','awarded',
+                                       'declined','no-go','missed')),
+  verdict TEXT NOT NULL DEFAULT '', decision TEXT NOT NULL DEFAULT '{}', updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, opportunity TEXT NOT NULL REFERENCES opportunities(id), kind TEXT NOT NULL,
+  from_state TEXT NOT NULL DEFAULT '', to_state TEXT NOT NULL DEFAULT '',
+  occurred TEXT NOT NULL, recorded TEXT NOT NULL, note TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS milestones (
+  id INTEGER PRIMARY KEY, opportunity TEXT NOT NULL REFERENCES opportunities(id), label TEXT NOT NULL,
+  due TEXT NOT NULL, done TEXT NOT NULL DEFAULT '', recorded TEXT NOT NULL, UNIQUE (opportunity, label));
+CREATE TABLE IF NOT EXISTS evidence (
+  id TEXT PRIMARY KEY, path TEXT NOT NULL UNIQUE, label TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL DEFAULT 'other',
+  sha256 TEXT NOT NULL, size INTEGER NOT NULL, added TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
+"""
+
+
+def state_dir() -> Path:
+    base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local", "state")
+    path = Path(base) / "comis-grants"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def store() -> sqlite3.Connection:
+    db = sqlite3.connect(state_dir() / "grants.db", timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    db.executescript(SCHEMA_SQL)
+    return db
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def today(args) -> date:
+    return date.fromisoformat(args.today) if getattr(args, "today", None) else date.today()
+
+
+def setting(db, name: str, default):
+    row = db.execute("SELECT value FROM settings WHERE name = ?", (name,)).fetchone()
+    return json.loads(row["value"]) if row else default
+
+
+def save_setting(db, name: str, value) -> None:
+    db.execute("INSERT OR REPLACE INTO settings (name, value) VALUES (?, ?)", (name, json.dumps(value)))
+
+
+def save_opportunities(db, rows: list[dict]) -> list[dict]:
+    """Store opportunities; return the ones never seen before."""
+    stamp, new = now(), []
+    for row in rows:
+        if not row["title"] or not row["funder"]:
+            continue
+        if db.execute("SELECT 1 FROM opportunities WHERE id = ?", (row["id"],)).fetchone():
+            changes = {f: row[f] for f in FIELDS[1:] if row[f] not in (None, "")}
+            db.execute(f"UPDATE opportunities SET {', '.join(f'{f} = ?' for f in changes)}, last_seen = ?, gone = '' "
+                       "WHERE id = ?", (*changes.values(), stamp, row["id"]))
+            continue
+        db.execute(f"INSERT INTO opportunities ({', '.join(FIELDS)}, first_seen, last_seen) "
+                   f"VALUES ({', '.join('?' * (len(FIELDS) + 2))})", (*(row[f] for f in FIELDS), stamp, stamp))
+        new.append(row)
+    return new
+
+
+def words(phrase: str) -> list[str]:
+    return [w for w in re.split(r"\W+", phrase.lower()) if w]
+
+
+def agency_matches(wanted: str, row) -> bool:
+    code = (row["agency"] or "").upper()
+    return (code == wanted.upper() or code.startswith(wanted.upper() + "-")
+            or wanted.lower() in (row["funder"] or "").lower())
+
+
+def eligible_for(row, entity: str) -> bool | None:
+    """True, False, or None when the opportunity names no applicant types."""
+    if not row["eligibility"]:
+        return None
+    codes = set(row["eligibility"].split(","))
+    return bool(codes & {ENTITIES[entity], "99", "25"})
+
+
+def matches_targets(db, row, search: str = "", agency: str = "") -> bool:
+    targets = setting(db, "targets", {})
+    tokens = set(re.split(r"\W+", f"{row['title']} {row['description']} {row['eligibility_note']}".lower()))
+    title = set(re.split(r"\W+", row["title"].lower()))
+    has = lambda phrase, within: all(w in within for w in words(phrase))
+    if targets.get("keywords") and not any(has(p, tokens) for p in targets["keywords"]):
+        return False
+    if search and not has(search, tokens):
+        return False
+    if any(has(p, title) for p in targets.get("exclude", [])):
+        return False
+    if targets.get("agencies") and not any(agency_matches(a, row) for a in targets["agencies"]):
+        return False
+    if agency and not agency_matches(agency, row):
+        return False
+    if targets.get("entity") and eligible_for(row, targets["entity"]) is False:
+        return False
+    if targets.get("min_award") and row["award_ceiling"] and row["award_ceiling"] < targets["min_award"]:
+        return False
+    if targets.get("max_award") and row["award_floor"] and row["award_floor"] > targets["max_award"]:
+        return False
+    return True
+
+
+def find_opportunity(db, ref: str):
+    row = db.execute("SELECT * FROM opportunities WHERE id = ?", (ref,)).fetchone()
+    if row:
+        return row
+    rows = db.execute("SELECT * FROM opportunities WHERE id LIKE ? OR number = ? COLLATE NOCASE OR url = ?",
+                      (f"{ref}%", ref, ref)).fetchall()
+    if len(rows) == 1:
+        return rows[0]
+    if len(rows) > 1:
+        raise Failure("ambiguous", f"{len(rows)} opportunities match {ref!r}; give more of the id.")
+    raise Failure("not_found", f"No opportunity {ref!r}. Run `grants pipeline` or `grants new` to see ids.")
+
+
+def pursuit(db, key: str):
+    return db.execute("SELECT * FROM pursuits WHERE id = ?", (key,)).fetchone()
+
+
+def ensure_pursuit(db, key: str):
+    if not pursuit(db, key):
+        db.execute("INSERT INTO pursuits (id, state, updated) VALUES (?, 'found', ?)", (key, now()))
+    return pursuit(db, key)
+
+
+def move(db, key: str, current: str, target: str, on: str, note: str) -> None:
+    db.execute("UPDATE pursuits SET state = ?, updated = ? WHERE id = ?", (target, now(), key))
+    db.execute("INSERT INTO events (opportunity, kind, from_state, to_state, occurred, recorded, note) "
+               "VALUES (?, 'status', ?, ?, ?, ?, ?)", (key, current, target, on, now(), note))
+
+
+def transition_ok(current: str, target: str) -> bool:
+    if current in ENDINGS or current == target:
+        return False
+    if target in ("no-go", "missed"):
+        return current in BEFORE_SUBMISSION
+    if target in ("awarded", "declined"):
+        return current == "submitted-by-owner"
+    return STATES.index(target) > STATES.index(current)
+
+
+def days_left(row, day: date) -> int | None:
+    return (date.fromisoformat(row["deadline"]) - day).days if row["deadline"] else None
+
+
+def brief(row, day: date) -> dict:
+    return {"id": row["id"], "deadline": row["deadline"] or "none stated", "days": days_left(row, day),
+            "funder": row["funder"], "title": row["title"], "ceiling": row["award_ceiling"]}
+
+
+# ── Claims ───────────────────────────────────────────────────────────────
+
+NUMBERS = re.compile(r"[$€£]?\d[\d,.]*\s?(?:%|k|m|bn|x|\+)?(?![\w])", re.I)
+CONNECTORS = {"of", "and", "&", "for", "de", "la"}
+STOP = set("""a an and the our we this that these those it its in on of for to with by at from as is are was were
+be been project program programme proposal application applicant goal goals objective objectives outcome outcomes
+section part year years month months budget evaluation methods need statement summary narrative appendix table
+figure january february march april may june july august september october november december monday tuesday
+wednesday thursday friday saturday sunday""".split())
+GAPS = re.compile(r"\[(?:NEEDS|TODO|TBD|INSERT|CONFIRM)\b[^\]]*\]|\{\{[^}]*\}\}|\bTBD\b|\bX{2,}\b", re.I)
+# A draft never says the owner's application is submitted, approved or signed,
+# and never certifies: those are the owner's acts.
+AUTHORITY = re.compile(
+    r"\b(?:this|the|our)\s+(?:application|proposal|submission|request|budget|package)\s+(?:has|have|was|is)\s+"
+    r"(?:already\s+)?(?:been\s+)?(?:submitted|approved|authori[sz]ed|signed|certified|endorsed|accepted)\b"
+    r"|\b(?:we|i)\s+(?:hereby\s+)?(?:certify|attest)\b", re.I)
+
+
+def proper_names(text: str) -> set[str]:
+    """Runs of capitalized words that do not start a sentence: partners,
+    funders, programs, places and named results."""
+    names = set()
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
+        tokens = re.findall(r"[A-Za-z][\w&.+#-]*[\w+#]|[A-Za-z]", sentence)
+        run: list[str] = []
+        for index, token in enumerate(tokens + [""]):
+            capital = token[:1].isupper() and token != "I" and index > 0
+            if capital or (run and token.lower() in CONNECTORS):
+                run.append(token)
+                continue
+            while run and run[-1].lower() in CONNECTORS:
+                run.pop()
+            if run:
+                names.add(" ".join(run))
+            run = []
+    return names
+
+
+def figures(text: str) -> str:
+    """Text with currency signs and thousands separators gone, so "$250,000"
+    and "USD 250000" compare equal."""
+    text = re.sub(r"[$€£]", "", text.lower())
+    text = re.sub(r"(?<=\d)[,\s](?=\d{3}\b)", "", text)
+    return re.sub(r"(?<=\d)\s+(?=%)", "", re.sub(r"\s+", " ", text))
+
+
+def unbacked(draft: str, sources: str) -> tuple[list[str], list[str]]:
+    """Numbers and names in a draft that its evidence never mentions."""
+    flat = figures(sources)
+    numbers = set()
+    for token in NUMBERS.findall(draft):
+        token = token.strip().rstrip(".,")
+        core = figures(token).replace(" ", "").rstrip("+")
+        if not core or re.fullmatch(r"[12]", core):
+            continue
+        if not re.search(rf"(?<![\d.]){re.escape(core)}(?!\d)", flat):
+            numbers.add(token)
+    plain_words = lambda text: " " + re.sub(r"[^\w&]+", " ", text.lower()).strip() + " "
+    source = plain_words(sources)
+    # "Millbrook Library and Oakdale College" is two names; check each.
+    parts = {part for name in proper_names(draft) for part in re.split(r"\s+(?:and|&)\s+", name)}
+    names = sorted(n for n in parts if len(n) > 2 and n.lower() not in STOP and plain_words(n) not in source)
+    return sorted(numbers), names
+
+
+def sentences_with(pattern: re.Pattern, text: str) -> list[str]:
+    return [re.sub(r"\s+", " ", s).strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if pattern.search(s)]
+
+
+def file_hash(path: Path) -> tuple[str, int]:
+    data = path.read_bytes()
+    return hashlib.sha256(data).hexdigest(), len(data)
+
+
+# ── Commands ─────────────────────────────────────────────────────────────
+
+def cmd_targets(args, db):
+    targets = setting(db, "targets", {})
+    changed = False
+    for field in ("keywords", "exclude", "agencies"):
+        value = getattr(args, field)
+        if value is not None:
+            targets[field] = [v.strip() for v in value.split(",") if v.strip()]
+            changed = True
+    if args.entity is not None:
+        if args.entity == "any":
+            targets.pop("entity", None)
+        elif args.entity not in ENTITIES:
+            raise Usage(f"--entity takes one of: {', '.join(ENTITIES)}, or any.")
+        else:
+            targets["entity"] = args.entity
+        changed = True
+    for field in ("min_award", "max_award"):
+        value = getattr(args, field)
+        if value is not None:
+            targets[field] = value if value > 0 else None
+            changed = True
+    if changed:
+        with db:
+            save_setting(db, "targets", targets)
+    entity = targets.get("entity")
+    emit(args, {"entity": f"{entity} ({ELIGIBILITY[ENTITIES[entity]]})" if entity else "any",
+                "keywords": targets.get("keywords", []), "exclude": targets.get("exclude", []),
+                "agencies": targets.get("agencies", []), "min_award": targets.get("min_award"),
+                "max_award": targets.get("max_award")},
+         ["grants feed grants-gov", "grants new"])
+
+
+def cmd_feed(args, db):
+    if args.source not in FEEDS:
+        raise Usage(f"Unknown source {args.source!r}. Known: {', '.join(FEEDS)}.")
+    name, interval, credit = FEEDS[args.source]
+    last = setting(db, f"feed:{args.source}", "")
+    if last and datetime.now(timezone.utc) - datetime.fromisoformat(last) < interval and not args.force:
+        if args.check:
+            return 0
+        raise Failure("too_soon", f"{name} was read at {last[:16]}Z and changes about daily; use what is stored "
+                      "(`grants new`), or add --force.")
+    day = today(args)
+    try:
+        rows = read_source(args.source, day)
+    except Failure as error:
+        if args.check:
+            print(f"failed {args.source}: {error}")
+            return 1
+        raise
+    with db:
+        save_setting(db, f"feed:{args.source}", now())
+        new = save_opportunities(db, rows)
+        if args.source == "grants-gov":
+            # The extract is complete, so a stored opportunity missing from it
+            # has closed or been withdrawn.
+            current, stamp = {r["id"] for r in rows}, now()
+            for row in db.execute("SELECT id FROM opportunities WHERE source = 'grants-gov' AND gone = ''").fetchall():
+                if row["id"] not in current:
+                    db.execute("UPDATE opportunities SET gone = ? WHERE id = ?", (stamp, row["id"]))
+    wanted = sorted((r for r in new if matches_targets(db, r, args.search or "", args.agency or "")),
+                    key=lambda r: (not r["deadline"], r["deadline"], r["title"]))
+    if args.check:
+        # A scheduled check prints only what is new, so an unchanged week
+        # costs no model call; a failed read still says so.
+        for row in wanted[:50]:
+            print(f"new {row['id']} due {row['deadline'] or 'none stated'} {row['funder']}: {row['title']}")
+        if len(wanted) > 50:
+            print(f"and {len(wanted) - 50} more: run grants new")
+        return 0
+    emit(args, {"summary": f"{count(len(rows), 'open opportunity', 'open opportunities')} read, {len(new)} new, "
+                           f"{len(wanted)} matching your targets",
+                "credit": credit, "opportunities": [brief(r, day) for r in wanted[:30]]},
+         ["grants show <id>", "grants decide <id> ..."] if wanted else ["grants targets", "grants new"])
+
+
+SOURCES_BY_HOST = (("sam.gov", "sam.gov"), ("ec.europa.eu", "eu-portal"), ("europa.eu", "eu-portal"),
+                   ("simpler.grants.gov", "simpler.grants.gov"))
+
+
+def cmd_add(args, db):
+    detail = re.search(r"grants\.gov/search-results-detail/(\d+)", args.url)
+    note = ""
+    if detail and not args.title:
+        row = db.execute("SELECT * FROM opportunities WHERE id = ?", (f"gg-{detail.group(1)}",)).fetchone()
+        if not row:
+            raise Failure("not_stored", "That Grants.gov opportunity is not stored. Run `grants feed grants-gov`, or "
+                          "give --title, --funder and --deadline with --text holding the notice.")
+        key = row["id"]
+    else:
+        if not (args.title and args.funder and args.deadline):
+            raise Usage("For an opportunity found elsewhere, give --title, --funder and --deadline "
+                        "(YYYY-MM-DD, or rolling), and --text with a file holding the notice.")
+        rolling = args.deadline.lower() in ("rolling", "none")
+        deadline = "" if rolling else date.fromisoformat(args.deadline).isoformat()
+        text = read_document(args.text) if args.text else ""
+        host = (urllib.parse.urlsplit(args.url if "://" in args.url else "https://" + args.url).hostname or "").lower()
+        source = next((label for domain, label in SOURCES_BY_HOST if host == domain or host.endswith("." + domain)),
+                      "manual")
+        if source in ("sam.gov", "eu-portal"):
+            note = "This command does not read that portal; the notice text is what the owner gave."
+        row = opportunity(id=manual_id(args.funder, args.title, args.number or ""), source=source,
+                          number=args.number or "", title=args.title, funder=args.funder, url=args.url,
+                          status="manual", deadline=deadline, deadline_note="rolling" if rolling else "",
+                          award_ceiling=args.amount, description=plain(text) if "<" in text else text)
+        key = row["id"]
+        with db:
+            save_opportunities(db, [row])
+    with db:
+        ensure_pursuit(db, key)
+    stored = find_opportunity(db, key)
+    data = {"id": key, "funder": stored["funder"], "title": stored["title"],
+            "deadline": stored["deadline"] or "none stated", "state": pursuit(db, key)["state"]}
+    if note:
+        data["note"] = note
+    emit(args, data, [f"grants show {key}", f"grants decide {key} --eligible ... --musts <met>/<total>"])
+
+
+def cmd_new(args, db):
+    day = today(args)
+    rows = db.execute("SELECT o.* FROM opportunities o LEFT JOIN pursuits p ON p.id = o.id "
+                      "WHERE p.id IS NULL AND o.gone = '' AND (o.deadline = '' OR o.deadline >= ?) "
+                      "ORDER BY o.deadline = '', o.deadline, o.title", (day.isoformat(),)).fetchall()
+    rows = [r for r in rows if matches_targets(db, r, args.search or "", args.agency or "")]
+    shown = rows if args.json else rows[: args.limit]
+    emit(args, {"summary": count(len(rows), "unreviewed opportunity", "unreviewed opportunities")
+                + (f", showing {len(shown)}" if len(shown) < len(rows) else ""),
+                "opportunities": [brief(r, day) for r in shown]},
+         ["grants show <id>", "grants decide <id> ..."] if rows else ["grants feed grants-gov", "grants targets"])
+
+
+def cmd_show(args, db):
+    row = find_opportunity(db, args.id)
+    day = today(args)
+    record = pursuit(db, row["id"])
+    left = days_left(row, day)
+    entity = setting(db, "targets", {}).get("entity")
+    codes = [c for c in row["eligibility"].split(",") if c]
+    decision = json.loads(record["decision"]) if record else {}
+    events = db.execute("SELECT * FROM events WHERE opportunity = ? ORDER BY occurred, id", (row["id"],)).fetchall()
+    milestones = db.execute("SELECT * FROM milestones WHERE opportunity = ? ORDER BY due", (row["id"],)).fetchall()
+    data = {
+        "opportunity": {
+            "id": row["id"], "funder": row["funder"], "title": row["title"], "number": row["number"] or "none",
+            "status": row["status"], "url": row["url"], "source": row["source"], "posted": row["posted"] or "unknown",
+            "deadline": row["deadline"] or "none stated", "deadline_note": row["deadline_note"],
+            "days_left": left, "working_days_left": working_days(day, date.fromisoformat(row["deadline"]))
+            if row["deadline"] else None,
+            "award_floor": row["award_floor"], "award_ceiling": row["award_ceiling"],
+            "total_funding": row["total_funding"], "expected_awards": row["expected_awards"],
+            "cost_sharing": row["cost_sharing"] or "not stated",
+            "instrument": ", ".join(INSTRUMENTS.get(c, c) for c in row["instrument"].split(",") if c) or "not stated",
+            "categories": ", ".join(CATEGORIES.get(c, c) for c in row["categories"].split(",") if c) or "not stated",
+            "aln": row["aln"] or "none", "open": not row["gone"]},
+        "eligible_applicants": [ELIGIBILITY.get(c, c) for c in codes] or ["not stated; read the notice"],
+        "pursuit": {"state": record["state"] if record else "not started", "verdict": record["verdict"] if record else "",
+                    "flags": ", ".join(decision.get("flags", []))},
+        "milestones": [{"label": m["label"], "due": m["due"], "done": m["done"] or "no"} for m in milestones],
+        "events": [{"date": e["occurred"], "change": f"{e['from_state']}>{e['to_state']}" if e["to_state"] else e["kind"],
+                    "note": e["note"]} for e in events],
+    }
+    if entity and codes:
+        data["your_entity"] = {"type": entity, "listed": eligible_for(row, entity),
+                               "read_note": bool({"25", "99"} & set(codes))}
+    hints = [f"grants show {row['id']} --full", f"grants decide {row['id']} --eligible ... --musts <met>/<total>"]
+    if args.full:
+        body = {"eligibility_note": row["eligibility_note"] or "(none)",
+                "description": row["description"] or "(no text stored; read the notice)"}
+        if args.json:
+            data.update(body)
+        else:
+            emit(args, data)
+            for field, text in body.items():
+                print(f"{field}: |")
+                print("\n".join(f"  {line}" for line in text.splitlines()))
+            return
+    emit(args, data, hints)
+
+
+def cmd_decide(args, db):
+    row = find_opportunity(db, args.id)
+    day = today(args)
+    record = pursuit(db, row["id"])
+    if record and record["state"] not in BEFORE_SUBMISSION:
+        raise Failure("decided", f"{row['id']} is {record['state']}; a decision comes before submission and states "
+                      "move forward only. If the call returns next cycle, add the new notice with `grants add`.")
+    match = re.fullmatch(r"(\d+)/(\d+)", args.musts)
+    if not match or int(match.group(1)) > int(match.group(2)):
+        raise Usage("--musts takes <met>/<total>, such as 5/6, with met no more than total.")
+    met, total = int(match.group(1)), int(match.group(2))
+    if met < total and len(args.unmet or []) < 1:
+        raise Usage("Name each unmet mandatory requirement with --unmet \"<requirement>\".")
+    if args.fit is not None and not 0 <= args.fit <= 100:
+        raise Usage("--fit takes 0 to 100.")
+    deadline = date.fromisoformat(row["deadline"]) if row["deadline"] else None
+    left = (deadline - day).days if deadline else None
+    workdays = working_days(day, deadline) if deadline else None
+    short = workdays is not None and workdays < SAM_BUSINESS_DAYS
+    lead = f"SAM.gov registration can take up to {SAM_BUSINESS_DAYS} business days"
+    reasons, flags, verdict, state = [], [], "", ""
+    if deadline and left < 0:
+        verdict, state = f"no-go: the deadline passed on {row['deadline']}", "missed"
+    elif args.eligible == "fail":
+        verdict = "no-go: fails eligibility" + (f" ({args.note})" if args.note else "")
+    elif args.registration == "fail" and short:
+        verdict = (f"no-go: registration is not active and only {count(workdays, 'working day')} remain; {lead}. "
+                   "Register now for the next cycle")
+    elif met < total:
+        verdict = f"no-go: {total - met} of {total} mandatory requirements unmet: {'; '.join(args.unmet)}"
+    if not verdict and args.effort and workdays is not None:
+        usable = workdays - SUBMIT_BUFFER
+        if usable <= 0:
+            verdict = f"no-go: no working days left to finish {SUBMIT_BUFFER} days before the deadline"
+        elif args.capacity:
+            weeks_needed, weeks_left = args.effort / args.capacity, usable / 5
+            if weeks_needed > weeks_left:
+                verdict = (f"no-go: needs {weeks_needed:.1f} weeks at {args.capacity:g} hours a week; "
+                           f"{weeks_left:.1f} working weeks remain before the submit-early date")
+        elif args.effort / usable > 8:
+            verdict = f"no-go: needs {args.effort / usable:.1f} hours every working day until the submit-early date"
+    if not verdict and args.fit is not None and args.fit < FIT_DISCUSS:
+        verdict = f"no-go: weak fit ({args.fit})"
+    actions = []
+    if args.eligible == "unverified":
+        flags.append("eligibility unverified")
+        actions.append("confirm eligibility in the notice")
+    if args.registration == "unverified":
+        flags.append("registration unverified")
+        actions.append(f"confirm registration today; if it is not active, this is a no-go "
+                       f"({count(workdays, 'working day')} remain; {lead})" if short else "confirm registration")
+    elif args.registration == "fail":
+        flags.append("registration not active")
+        actions.append(f"start registration today ({lead})")
+    if not verdict:
+        if args.fit is not None and args.fit < FIT_GO:
+            verdict = f"discuss: moderate fit ({args.fit}); ask the owner whether to pursue"
+        elif actions:
+            verdict = f"hold: {'; '.join(actions)}; then decide again"
+        else:
+            verdict, state = "go", "go"
+    if verdict.startswith("no-go") and not state:
+        state = "no-go"
+    if args.effort and row["award_ceiling"]:
+        reasons.append(f"award ceiling per hour of effort: {round(row['award_ceiling'] / args.effort)}")
+    if row["cost_sharing"] == "yes":
+        reasons.append("cost sharing or match required: confirm the owner has it")
+    decision = {"eligible": args.eligible, "registration": args.registration, "musts": f"{met}/{total}",
+                "unmet": args.unmet or [], "fit": args.fit, "effort": args.effort, "capacity": args.capacity,
+                "days_left": left, "working_days": workdays, "flags": flags, "notes": reasons, "note": args.note or ""}
+    with db:
+        record = ensure_pursuit(db, row["id"])
+        current = record["state"]
+        target = state or ("reviewing" if current == "found" else current)
+        if target != current and transition_ok(current, target):
+            move(db, row["id"], current, target, day.isoformat(), verdict)
+        else:
+            target = current
+        db.execute("UPDATE pursuits SET verdict = ?, decision = ?, updated = ? WHERE id = ?",
+                   (verdict, json.dumps(decision), now(), row["id"]))
+    hints = ([f"grants status {row['id']} drafting", f"grants date {row['id']} \"<milestone>\" --on <date>"]
+             if verdict == "go" else ["grants new"] if target in ENDINGS else [f"grants show {row['id']} --full"])
+    emit(args, {"id": row["id"], "verdict": verdict, "state": target, "flags": flags, "notes": reasons,
+                "days_left": left, "working_days": workdays}, hints)
+
+
+def cmd_status(args, db):
+    if args.state not in STATES:
+        raise Usage(f"State must be one of {', '.join(STATES)}.")
+    row = find_opportunity(db, args.id)
+    on = args.on or today(args).isoformat()
+    date.fromisoformat(on)
+    with db:
+        record = ensure_pursuit(db, row["id"])
+        if not transition_ok(record["state"], args.state):
+            raise Failure("bad_transition", f"{row['id']} is {record['state']}; it cannot move to {args.state}. "
+                          "States move forward only; awarded and declined follow submitted-by-owner.")
+        move(db, row["id"], record["state"], args.state, on, args.note or "")
+    hints = {"awarded": [f"grants date {row['id']} \"<report>\" --on <date>", "grants due"],
+             "submitted-by-owner": ["grants due", "grants pipeline"]}.get(args.state, ["grants due", "grants pipeline"])
+    emit(args, {"id": row["id"], "state": args.state, "on": on}, hints)
+
+
+def cmd_date(args, db):
+    row = find_opportunity(db, args.id)
+    day = today(args)
+    with db:
+        ensure_pursuit(db, row["id"])
+        if args.done:
+            done = db.execute("UPDATE milestones SET done = ? WHERE opportunity = ? AND label = ? COLLATE NOCASE",
+                              (day.isoformat(), row["id"], args.label)).rowcount
+            if not done:
+                raise Failure("not_found", f"{row['id']} has no milestone {args.label!r}.")
+        else:
+            if not args.on:
+                raise Usage("Give --on YYYY-MM-DD, or --done to mark the milestone finished.")
+            on = date.fromisoformat(args.on).isoformat()
+            db.execute("INSERT INTO milestones (opportunity, label, due, recorded) VALUES (?, ?, ?, ?) "
+                       "ON CONFLICT (opportunity, label) DO UPDATE SET due = excluded.due, done = ''",
+                       (row["id"], args.label, on, now()))
+    milestones = db.execute("SELECT * FROM milestones WHERE opportunity = ? ORDER BY due", (row["id"],)).fetchall()
+    emit(args, {"id": row["id"], "milestones": [{"label": m["label"], "due": m["due"], "done": m["done"] or "no"}
+                                                for m in milestones]}, ["grants due"])
+
+
+def due_items(db, day: date, horizon: int) -> list[dict]:
+    items = []
+    for row in db.execute("SELECT o.*, p.state, p.decision FROM pursuits p JOIN opportunities o ON o.id = p.id "
+                          f"WHERE p.state IN ({', '.join('?' * len(BEFORE_SUBMISSION))})",
+                          BEFORE_SUBMISSION).fetchall():
+        if not row["deadline"]:
+            continue
+        left = days_left(row, day)
+        item = {"id": row["id"], "funder": row["funder"], "state": row["state"], "date": row["deadline"]}
+        decision = json.loads(row["decision"] or "{}")
+        if left < 0:
+            items.append({**item, "days": left, "action": "deadline passed: mark missed, or submitted-by-owner if sent"})
+            continue
+        if left > horizon:
+            continue
+        if row["state"] in ("found", "reviewing"):
+            action = "decide go or no-go"
+        elif decision.get("registration") != "pass" and working_days(day, date.fromisoformat(row["deadline"])) \
+                < SAM_BUSINESS_DAYS + SUBMIT_BUFFER:
+            action = f"confirm SAM.gov and Grants.gov registration now (up to {SAM_BUSINESS_DAYS} business days)"
+        else:
+            action = "submission deadline: the owner submits early"
+        items.append({**item, "days": left, "action": action})
+    for m in db.execute("SELECT m.*, o.funder, p.state FROM milestones m JOIN opportunities o ON o.id = m.opportunity "
+                        "JOIN pursuits p ON p.id = m.opportunity WHERE m.done = '' "
+                        "AND p.state NOT IN ('no-go', 'missed', 'declined')").fetchall():
+        left = (date.fromisoformat(m["due"]) - day).days
+        if left <= horizon:
+            items.append({"id": m["opportunity"], "funder": m["funder"], "state": m["state"], "date": m["due"],
+                          "days": left, "action": ("overdue: " if left < 0 else "") + m["label"]})
+    return sorted(items, key=lambda i: (i["days"], i["id"]))
+
+
+def cmd_due(args, db):
+    items = due_items(db, today(args), args.days)
+    emit(args, {"summary": f"{count(len(items), 'item')} due within {args.days} days or overdue", "due": items},
+         ["grants show <id>", "grants date <id> \"<milestone>\" --done"] if items else ["grants pipeline"])
+
+
+def cmd_pipeline(args, db):
+    day = today(args)
+    counts = {r["state"]: r["n"] for r in db.execute("SELECT state, COUNT(*) AS n FROM pursuits GROUP BY state")}
+    active = db.execute("SELECT o.*, p.state, p.verdict FROM pursuits p JOIN opportunities o ON o.id = p.id "
+                        "WHERE p.state NOT IN ('no-go', 'missed', 'declined') "
+                        "ORDER BY o.deadline = '', o.deadline, o.title").fetchall()
+    emit(args, {"summary": f"{sum(counts.get(s, 0) for s in BEFORE_SUBMISSION)} in progress, "
+                           f"{counts.get('submitted-by-owner', 0)} submitted by the owner, {counts.get('awarded', 0)} "
+                           f"awarded, {counts.get('no-go', 0)} no-go",
+                "states": [{"state": s, "count": counts[s]} for s in STATES if counts.get(s)],
+                "pursuits": [{"id": r["id"], "state": r["state"], "deadline": r["deadline"] or "none stated",
+                              "days": days_left(r, day), "funder": r["funder"], "verdict": r["verdict"]}
+                             for r in (active if args.json else active[: args.limit])]},
+         ["grants due", "grants export --out grants.csv"])
+
+
+EXPORT_FIELDS = ("id", "funder", "title", "number", "deadline", "state", "verdict", "award_ceiling", "url", "updated")
+
+
+def cmd_export(args, db):
+    rows = db.execute("SELECT o.*, p.state, p.verdict, p.updated FROM pursuits p JOIN opportunities o ON o.id = p.id "
+                      "ORDER BY o.deadline = '', o.deadline").fetchall()
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(EXPORT_FIELDS)
+    for r in rows:
+        writer.writerow([r[f] if f in r.keys() and r[f] is not None else "" for f in EXPORT_FIELDS])
+    if not args.out:
+        sys.stdout.write(buffer.getvalue())
+        return
+    Path(args.out).write_text(buffer.getvalue(), encoding="utf-8")
+    emit(args, {"summary": f"{count(len(rows), 'pursuit')} written to {args.out}"})
+
+
+PROPUBLICA_CREDIT = ("Data from ProPublica Nonprofit Explorer (IRS filings). Cite ProPublica if the owner publishes "
+                     "it; do not republish the raw data.")
+
+
+def cmd_funder(args, db):
+    query = args.query.strip()
+    digits = re.sub(r"\D", "", query)
+    if re.fullmatch(r"\d{2}-?\d{7}", query):
+        try:
+            data = get_json(f"{PROPUBLICA}/organizations/{int(digits)}.json")
+        except Failure as error:
+            if error.code == "not_found":
+                raise Failure("not_found", f"Nonprofit Explorer has no organization with EIN {query}.") from None
+            raise
+        org = data.get("organization") or {}
+        filings = []
+        for f in (data.get("filings_with_data") or [])[: args.limit]:
+            private = f.get("formtype") == 2
+            filings.append({"year": f.get("tax_prd_yr"), "form": FORMS.get(f.get("formtype"), "?"),
+                            "revenue": f.get("totrevenue"), "expenses": f.get("totfuncexpns"),
+                            "assets": f.get("totassetsend"),
+                            # 990-PF Part I line 25, column (a): contributions, gifts, grants paid.
+                            "grants_paid": f.get("contrpdpbks") if private else None,
+                            "pdf": f.get("pdf_url") or ""})
+        scans = sorted(data.get("filings_without_data") or [], key=lambda f: -(f.get("tax_prd") or 0))
+        pdf_only = [{"year": f.get("tax_prd_yr"), "form": f.get("formtype_str") or FORMS.get(f.get("formtype"), "?"),
+                     "pdf": f.get("pdf_url") or ""} for f in scans[:3]]
+        code = org.get("foundation_code")
+        ein = f"{int(digits):09d}"
+        emit(args, {"funder": {"name": org.get("name"), "ein": f"{ein[:2]}-{ein[2:]}",
+                               "place": ", ".join(filter(None, [org.get("city"), org.get("state")])),
+                               "type": FOUNDATION_CODES.get(code, f"code {code}"), "ntee": org.get("ntee_code") or "",
+                               "ruling_year": (org.get("ruling_date") or "")[:4],
+                               "assets": org.get("asset_amount"), "income": org.get("income_amount"),
+                               "as_of": org.get("tax_period") or ""},
+                    "filings": filings, "pdf_only": pdf_only, "credit": PROPUBLICA_CREDIT,
+                    "note": "Open the latest 990-PF and read its Supplementary Information part (Part XIV on the 2025 "
+                            "form): whether it accepts unsolicited requests, how to apply, deadlines, and who it paid."},
+             [f"grants add <url> --title ... --funder \"{org.get('name')}\" --deadline <date>"])
+        return
+    params = {"q": query}
+    if args.state:
+        params["state[id]"] = args.state.upper()
+    data = get_json(f"{PROPUBLICA}/search.json?{urllib.parse.urlencode(params)}")
+    orgs = data.get("organizations") or []
+    emit(args, {"summary": f"{count(data.get('total_results') or 0, 'organization')} found, showing {len(orgs[:10])}",
+                "organizations": [{"ein": o.get("strein"), "name": o.get("name"), "city": o.get("city"),
+                                   "state": o.get("state"), "ntee": o.get("ntee_code") or ""} for o in orgs[:10]],
+                "credit": PROPUBLICA_CREDIT},
+         ["grants funder <ein>"] if orgs else ["grants funder \"<other name>\" --state <XX>"])
+
+
+def cmd_awards(args, db):
+    params = {"keyword": args.words, "rpp": str(max(1, min(args.limit, 25)))}
+    if args.state:
+        params["awardeeStateCode"] = args.state.upper()
+    if args.since:
+        params["dateStart"] = f"01/01/{args.since}"
+    data = (get_json(f"{NSF_AWARDS}?{urllib.parse.urlencode(params)}").get("response") or {})
+    awards = data.get("award") or []
+    total = (data.get("metadata") or {}).get("totalCount", len(awards))
+    emit(args, {"summary": f"{count(total, 'NSF award')} found, showing {len(awards)}",
+                "awards": [{"id": a.get("id"), "date": us_date(a.get("date")), "awardee": a.get("awardeeName"),
+                            "state": a.get("awardeeStateCode"),
+                            "amount": amount(a.get("estimatedTotalAmt") or a.get("fundsObligatedAmt")),
+                            "program": a.get("fundProgramName") or "", "pi": a.get("pdPIName") or "",
+                            "title": a.get("title"),
+                            "url": f"https://www.nsf.gov/awardsearch/show-award/?AWD_ID={a.get('id')}"}
+                           for a in awards],
+                "note": "Past awards show what a program funds and at what size. They are not the owner's evidence."},
+         ["grants feed nsf-due", "grants awards \"<other words>\" --since <year>"])
+
+
+EVIDENCE_KINDS = ("profile", "past-application", "report", "budget", "letter", "data", "other")
+
+
+def cmd_evidence(args, db):
+    if args.action == "add":
+        if not args.files:
+            raise Usage("Name one or more files: grants evidence add <file>... --kind <kind>.")
+        added = []
+        with db:
+            for name in args.files:
+                path = Path(name).expanduser().resolve()
+                read_document(str(path))
+                digest, size = file_hash(path)
+                row = db.execute("SELECT id FROM evidence WHERE path = ?", (str(path),)).fetchone()
+                if row:
+                    db.execute("UPDATE evidence SET sha256 = ?, size = ?, added = ?, label = COALESCE(NULLIF(?, ''), label), "
+                               "kind = COALESCE(?, kind) WHERE id = ?",
+                               (digest, size, now(), args.label or "", args.kind, row["id"]))
+                    key = row["id"]
+                else:
+                    numbers = [int(r["id"][1:]) for r in db.execute("SELECT id FROM evidence")]
+                    key = f"E{max(numbers, default=0) + 1}"
+                    db.execute("INSERT INTO evidence (id, path, label, kind, sha256, size, added) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                               (key, str(path), args.label or path.name, args.kind or "other", digest, size, now()))
+                added.append(key)
+        args.action = "list"
+        args.added = added
+    if args.action == "remove":
+        with db:
+            gone = sum(db.execute("DELETE FROM evidence WHERE id = ?", (key,)).rowcount for key in args.files)
+        if not gone:
+            raise Failure("not_found", f"No evidence {', '.join(args.files)}.")
+    rows = []
+    for r in db.execute("SELECT * FROM evidence ORDER BY CAST(SUBSTR(id, 2) AS INTEGER)").fetchall():
+        path = Path(r["path"])
+        status = "missing" if not path.is_file() else "ok" if file_hash(path)[0] == r["sha256"] else "changed"
+        rows.append({"id": r["id"], "label": r["label"], "kind": r["kind"], "status": status,
+                     "registered": r["added"][:10], "path": r["path"]})
+    data = {"summary": count(len(rows), "evidence file"), "evidence": rows}
+    if getattr(args, "added", None):
+        data["added"] = args.added
+    emit(args, data, ["grants check <draft> --opportunity <id>"] if rows else ["grants evidence add <file> --kind profile"])
+
+
+def cmd_check(args, db):
+    draft = read_document(args.draft)
+    sources, used, stale = [], [], []
+    if args.evidence:
+        for name in args.evidence:
+            sources.append(read_document(name))
+            used.append(name)
+    else:
+        rows = db.execute("SELECT * FROM evidence ORDER BY id").fetchall()
+        if not rows:
+            raise Failure("no_evidence", "No evidence is registered. Register the owner's approved sources with "
+                          "`grants evidence add <file> --kind <kind>`, or pass --evidence <file>.")
+        for r in rows:
+            path = Path(r["path"])
+            if not path.is_file():
+                raise Failure("evidence_missing", f"Evidence {r['id']} ({r['path']}) is gone. Restore it or run "
+                              f"`grants evidence remove {r['id']}`.")
+            if file_hash(path)[0] != r["sha256"]:
+                stale.append(r["id"])
+            sources.append(read_document(str(path)))
+            used.append(r["id"])
+    if args.opportunity:
+        row = find_opportunity(db, args.opportunity)
+        sources.append("\n".join(str(row[f] or "") for f in ("funder", "title", "number", "agency", "deadline",
+                                                             "award_floor", "award_ceiling", "total_funding",
+                                                             "eligibility_note", "description")))
+    numbers, names = unbacked(GAPS.sub(" ", draft), "\n".join(sources))
+    gaps = sorted(set(GAPS.findall(draft)))
+    authority = sentences_with(AUTHORITY, draft)
+    text = draft.strip()
+    limits = []
+    if args.max_words and len(text.split()) > args.max_words:
+        limits.append(f"{len(text.split())} words; the limit is {args.max_words}")
+    if args.max_chars and len(text) > args.max_chars:
+        limits.append(f"{len(text)} characters; the limit is {args.max_chars}")
+    ok = not (numbers or gaps or authority or limits)
+    data = {"ok": ok, "numbers": numbers, "names": names, "gaps": gaps, "authority": authority, "limits": limits,
+            "words": len(text.split()), "characters": len(text), "sources": used, "stale_evidence": stale,
+            "note": "Each number listed is unbacked by the evidence: remove it or get its source from the owner. "
+                    "Each name is a partner, funder or result to confirm. Gaps and authority sentences must go "
+                    "before the owner reviews the final draft."}
+    emit(args, data, [] if not ok else ["Give the owner the draft; the owner submits."])
+    return 0 if ok else 1
+
+
+def build_parser() -> Parser:
+    common = Parser(add_help=False)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="print JSON instead of TOON")
+    # A fixed date for tests and replays; suppressed like --json.
+    common.add_argument("--today", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
+    parser = Parser(prog="grants", description="Grants and public funding for the grants skill.", parents=[common])
+    sub = parser.add_subparsers(dest="command", required=True, parser_class=Parser)
+    commands = []
+
+    def command(name, run, help_text):
+        p = sub.add_parser(name, parents=[common], help=help_text)
+        p.set_defaults(run=run)
+        commands.append(p)
+        return p
+
+    p = command("targets", cmd_targets, "show or set what the search looks for")
+    p.add_argument("--entity", help=f"the owner's applicant type: {', '.join(ENTITIES)}, or any")
+    p.add_argument("--keywords", help="comma-separated phrases, such as 'adult literacy,workforce'")
+    p.add_argument("--exclude", help="comma-separated title phrases to leave out")
+    p.add_argument("--agencies", help="comma-separated agency codes or names, such as 'ED,NSF,HHS-ACF'")
+    p.add_argument("--min-award", type=int, help="skip awards whose ceiling is below this; 0 clears")
+    p.add_argument("--max-award", type=int, help="skip awards whose floor is above this; 0 clears")
+
+    p = command("feed", cmd_feed, "read a public funding source and show new matching opportunities")
+    p.add_argument("source", nargs="?", default="grants-gov", help=", ".join(FEEDS))
+    p.add_argument("--search", help="words that must all appear")
+    p.add_argument("--agency", help="an agency code or name")
+    p.add_argument("--check", action="store_true", help="print only new matches, one per line, for a schedule")
+    p.add_argument("--force", action="store_true", help="read again before the source changes")
+
+    p = command("add", cmd_add, "add an opportunity found elsewhere, or one stored from Grants.gov")
+    p.add_argument("url")
+    p.add_argument("--title")
+    p.add_argument("--funder")
+    p.add_argument("--deadline", help="YYYY-MM-DD, or rolling")
+    p.add_argument("--number", help="the funder's opportunity number")
+    p.add_argument("--amount", type=int, help="the largest award, in the notice's currency")
+    p.add_argument("--text", help="a file holding the notice text")
+
+    p = command("new", cmd_new, "open opportunities not yet reviewed, soonest deadline first")
+    p.add_argument("--search")
+    p.add_argument("--agency")
+    p.add_argument("--limit", type=int, default=20)
+
+    p = command("show", cmd_show, "one opportunity with its eligibility, decision and dates")
+    p.add_argument("id")
+    p.add_argument("--full", action="store_true", help="include the notice text")
+
+    p = command("decide", cmd_decide, "record a go/no-go check; computes the verdict")
+    p.add_argument("id")
+    p.add_argument("--eligible", choices=("pass", "fail", "unverified"), default="unverified",
+                   help="entity type, set-aside, size standard, geography, prior award")
+    p.add_argument("--registration", choices=("pass", "fail", "unverified"), default="unverified",
+                   help="pass: SAM.gov, UEI and the submission portal are active; fail: not active; "
+                        "unverified: not checked")
+    p.add_argument("--musts", required=True, help="mandatory (shall/must) requirements met, as <met>/<total>")
+    p.add_argument("--unmet", action="append", help="an unmet mandatory requirement; repeat for each")
+    p.add_argument("--fit", type=int, help="0 to 100, from references/go-no-go.md")
+    p.add_argument("--effort", type=float, help="hours to prepare the application, honestly counted")
+    p.add_argument("--capacity", type=float, help="hours a week the owner's team can give it")
+    p.add_argument("--note")
+
+    p = command("status", cmd_status, "move a pursuit to a new state")
+    p.add_argument("id")
+    p.add_argument("state", help=", ".join(STATES))
+    p.add_argument("--on", help="the date it happened, YYYY-MM-DD; default today")
+    p.add_argument("--note")
+
+    p = command("date", cmd_date, "add, move or finish a dated milestone")
+    p.add_argument("id")
+    p.add_argument("label", help="such as 'questions due', 'letter of intent' or 'year 1 report'")
+    p.add_argument("--on", help="YYYY-MM-DD")
+    p.add_argument("--done", action="store_true")
+
+    p = command("due", cmd_due, "deadlines and milestones coming up or overdue")
+    p.add_argument("--days", type=int, default=30)
+
+    p = command("pipeline", cmd_pipeline, "counts by state and the active pursuits")
+    p.add_argument("--limit", type=int, default=20)
+
+    p = command("export", cmd_export, "the pursuits as CSV")
+    p.add_argument("--out", help="write the CSV to this file instead of printing it")
+
+    p = command("funder", cmd_funder, "a foundation's IRS filings from ProPublica Nonprofit Explorer")
+    p.add_argument("query", help="a name, or an EIN such as 12-3456789")
+    p.add_argument("--state", help="two-letter state, for a name search")
+    p.add_argument("--limit", type=int, default=5, help="filings to show")
+
+    p = command("awards", cmd_awards, "past NSF awards, to see what a program funds")
+    p.add_argument("words")
+    p.add_argument("--state", help="the awardee's two-letter state")
+    p.add_argument("--since", type=int, help="awards from this year on")
+    p.add_argument("--limit", type=int, default=10)
+
+    p = command("evidence", cmd_evidence, "register, list or remove the owner's approved source files")
+    p.add_argument("action", choices=("add", "list", "remove"))
+    p.add_argument("files", nargs="*", help="files to add, or evidence ids to remove")
+    p.add_argument("--kind", choices=EVIDENCE_KINDS, help="default other")
+    p.add_argument("--label")
+
+    p = command("check", cmd_check, "find claims in a draft that the evidence does not back")
+    p.add_argument("draft")
+    p.add_argument("--evidence", action="append", help="an evidence file; default: every registered one")
+    p.add_argument("--opportunity", help="an opportunity id whose notice may also be quoted")
+    p.add_argument("--max-words", type=int)
+    p.add_argument("--max-chars", type=int)
+    # Usage lines are taken once every argument is known.
+    for p in commands:
+        p.set_defaults(usage=p.format_usage())
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    as_json = "--json" in (argv if argv is not None else sys.argv[1:])
+    args = None
+    try:
+        args = parser.parse_args(argv)
+        args.json = getattr(args, "json", False)
+        db = store()
+        try:
+            return args.run(args, db) or 0
+        finally:
+            db.close()
+    except Usage as error:
+        usage = error.usage or " ".join((getattr(args, "usage", None) or parser.format_usage()).split())
+        data = {"message": str(error), "code": "usage", "usage": usage}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except ValueError as error:
+        data = {"message": f"Bad value: {error}.", "code": "usage",
+                "usage": " ".join((getattr(args, "usage", None) or parser.format_usage()).split())}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except Failure as error:
+        data = {"message": str(error), "code": error.code}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+    except sqlite3.Error as error:
+        data = {"message": f"The grants store failed: {error}.", "code": "store"}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

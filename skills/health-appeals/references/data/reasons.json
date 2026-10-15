@@ -1,0 +1,143 @@
+{
+ "about": "What each kind of denial means and what to gather for the appeal. Adapted and reworded from Fight Health Insurance's static/denial_language.json (Apache-2.0, commit 246a256c8862); coding, eligibility, duplicate and other-coverage entries are new. Guidance for the owner's review, not legal or medical advice.",
+ "reasons": {
+  "medical_necessity": {
+   "label": "not medically necessary",
+   "means": "The plan says the care does not meet its criteria, though the treating clinician ordered it.",
+   "first_move": "Ask the treating clinician to request a peer-to-peer review with the plan's reviewer; it can settle a denial before a formal appeal.",
+   "gather": [
+    "a letter of medical necessity from the treating clinician, tied to the plan's own criteria",
+    "the plan's medical policy or the criteria it applied",
+    "treatments already tried, with dates and why they failed or were unsuitable",
+    "clinical guidelines from a medical society that support the care",
+    "what delay would do to the owner's health, in the clinician's words"
+   ]
+  },
+  "experimental": {
+   "label": "experimental or investigational",
+   "means": "The plan says the care is unproven, even when it is approved or recommended.",
+   "first_move": "Ask the clinician for a peer-to-peer review, and ask the plan for the policy that labels the care experimental.",
+   "gather": [
+    "proof of FDA approval for this use, when there is one",
+    "medical society guidelines that recommend the care",
+    "peer-reviewed studies the clinician relies on, cited by title",
+    "a clinician letter explaining why this is accepted care for this condition",
+    "the plan's policy and its date, to show where it is out of date"
+   ]
+  },
+  "out_of_network": {
+   "label": "out of network",
+   "means": "The clinician or facility is not in the plan's network, so the plan paid less or nothing.",
+   "first_move": "Check whether the No Surprises Act applies: emergency care, an out-of-network clinician at an in-network facility, or an air ambulance.",
+   "gather": [
+    "whether the care was an emergency, and where it happened",
+    "whether the facility was in network on the date of service",
+    "a record of searching for an in-network specialist (names, dates, wait times)",
+    "any approval, referral or network exception the plan gave",
+    "whether treatment was already under way when the network changed"
+   ]
+  },
+  "coding": {
+   "label": "a coding or billing error",
+   "means": "The plan rejected the codes on the claim: a mismatch between diagnosis and procedure, a modifier, or a bundling rule.",
+   "first_move": "Ask the provider's billing office to check the codes and send a corrected claim; this often needs no appeal at all.",
+   "gather": [
+    "the explanation of benefits with its denial or remark codes",
+    "the itemized bill with CPT or HCPCS codes",
+    "the provider's confirmation that a corrected claim was sent, and its date",
+    "the medical record for the visit, to compare with the codes"
+   ]
+  },
+  "prior_authorization": {
+   "label": "no prior authorization",
+   "means": "The plan says approval was needed before the care and was not given.",
+   "first_move": "Ask the ordering clinician whether they asked for approval; getting it is usually the in-network provider's job. If care is urgent, ask for an expedited decision.",
+   "gather": [
+    "any authorization request the provider sent, with its date and reference",
+    "whether the care was an emergency or urgent",
+    "whether the plan changed its rules during ongoing treatment",
+    "the clinician's documentation of medical necessity, for a retroactive review"
+   ]
+  },
+  "not_covered": {
+   "label": "not covered by the plan",
+   "means": "The plan says the service is excluded, over a limit, or outside the benefits.",
+   "first_move": "Read the exclusion in the plan document; many denials quote a rule that does not fit the facts.",
+   "gather": [
+    "the plan document section the denial cites (summary plan description, evidence of coverage or certificate)",
+    "facts showing the care fits a covered benefit instead, such as reconstructive rather than cosmetic",
+    "for a visit or day limit, whether a mental health limit is stricter than the medical one (parity)",
+    "for preventive care, whether the service is a recommended preventive service"
+   ]
+  },
+  "drug_formulary": {
+   "label": "a drug formulary or step-therapy rule",
+   "means": "The drug is not on the plan's list, needs a cheaper drug tried first, or is over a quantity limit.",
+   "first_move": "Ask the prescriber to file a formulary or step-therapy exception request, expedited when health is at risk.",
+   "gather": [
+    "drugs already tried, with dates and why each failed or caused harm",
+    "allergies, interactions or reasons the listed drugs are unsafe",
+    "whether the owner was already stable on this drug",
+    "the prescriber's statement of medical necessity"
+   ]
+  },
+  "level_of_care": {
+   "label": "the wrong level or setting of care",
+   "means": "The plan says the care could happen in a less intensive setting, or should end (for example an inpatient or skilled nursing stay).",
+   "first_move": "If services are ending soon, ask about a fast appeal now; Medicare and many plans have short deadlines for these.",
+   "gather": [
+    "the clinician's notes on why this setting is needed",
+    "therapy or nursing notes showing progress or risk of decline",
+    "the discharge plan and why it is unsafe, if it is"
+   ]
+  },
+  "missing_information": {
+   "label": "missing information",
+   "means": "The plan says it lacked records or details to decide.",
+   "first_move": "Ask the plan in writing exactly what is missing, then have the provider send it with a delivery record.",
+   "gather": [
+    "the plan's written list of what it needs",
+    "the medical records, test results and clinician letter",
+    "proof of what was sent and when"
+   ]
+  },
+  "eligibility": {
+   "label": "not eligible or not covered on that date",
+   "means": "The plan says the owner was not enrolled or coverage had ended.",
+   "first_move": "Check the enrollment dates, premium payments and any other coverage before appealing.",
+   "gather": [
+    "the insurance card and enrollment confirmation",
+    "premium payment records for the month of service",
+    "any notice of cancellation the owner received"
+   ]
+  },
+  "timely_filing": {
+   "label": "filed too late",
+   "means": "The claim reached the plan after its filing limit.",
+   "first_move": "Ask the provider whether the late filing was theirs; an in-network provider usually cannot bill the owner for its own late claim.",
+   "gather": [
+    "the dates of service and of each claim submission",
+    "any delay caused by the plan or by another insurer",
+    "the provider's contract terms, if the plan will share them"
+   ]
+  },
+  "duplicate": {
+   "label": "a duplicate claim",
+   "means": "The plan thinks it already processed this claim.",
+   "first_move": "Ask the plan which earlier claim it matched, and ask the provider whether the services were truly separate.",
+   "gather": [
+    "both explanations of benefits",
+    "the itemized bill showing each service and its date"
+   ]
+  },
+  "other_coverage": {
+   "label": "other coverage or a third party pays first",
+   "means": "The plan says another insurer or a liable party should pay first.",
+   "first_move": "Answer the plan's coordination-of-benefits questions; claims often stall only for this.",
+   "gather": [
+    "the other plan's card and its decision on the claim",
+    "for an accident, the claim details the plan asks for"
+   ]
+  }
+ }
+}

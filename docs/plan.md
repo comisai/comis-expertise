@@ -40,7 +40,7 @@ output; every import finding listed and explained.
 
 ## Phases
 
-### 1. Foundation (done in the first commit)
+### 1. Built so far
 
 - Repository layout, contract, template and licence.
 - `tools/check`, which mirrors Comis's importer and skill filter, and
@@ -48,6 +48,8 @@ output; every import finding listed and explained.
 - `tools/comis-import.mjs`, which runs Comis's real importer on a commit.
 - The `sales` skill, converted from Harvey, with 18 unit tests.
 - The Harvey review.
+- The `health-appeals`, `small-business`, `tax-credits`, `benefits` and
+  `grants` skills, the five the research ranked next.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
@@ -57,9 +59,9 @@ output; every import finding listed and explained.
 
 1. Publish the repository. The owner chooses its name, organization and
    visibility; it must be HTTPS-reachable for `comis skills add`.
-2. Import `sales` and `job-search` on a running Comis stack, on an agent
-   with an open-web profile, and run each command once through the real
-   Gate. Record the Gate's ledger lines for the reads.
+2. Import every skill on a running Comis stack (the web-reading ones on an
+   agent with an open-web profile) and run each command once through the
+   real Gate. Record the Gate's ledger lines for the reads.
 3. Add `evals/sales.json` beside `evals/job-search.json`: ten briefs (find
    ten dentists in a city, draft a first email from a profile, classify six
    replies including an opt-out and a legal threat) with pass criteria. Run
@@ -88,35 +90,39 @@ Comis's rules require. None is needed for the repository to be useful.
 
 Choose by three tests: the value is mostly knowledge; the data is public or
 comes through a connector Comis already has; the skill needs no new
-authority. The research ranks these next, by stakes and portability:
+authority.
 
-1. **`health-appeals`**: insurance denial appeals and medical-bill audits,
-   from Fight Health Insurance (mostly Apache-2.0) and fairbill (MIT): state
-   regulator data, appeal deadlines by plan type, dated legal citations and
-   an itemized-bill checklist. Few people appeal; the knowledge is already
-   structured. Personal health data stays with the owner.
-2. **`small-business`**: invoice chasing, review replies, support triage and
-   local SEO, from Anthropic's knowledge-work-plugins (Apache-2.0),
-   marketingskills (MIT) and claude-seo (MIT). Already in SKILL.md form;
-   the work is mapping their connector placeholders to Comis's.
-3. **`tax-credits`**: a US credit and return check from the IRS Direct File
-   rules and Tax-Calculator parameters (public domain), refusing tax years
-   it has no data for.
-4. **`benefits`**: an eligibility screener from MyFriendBen (MPL-2.0) and
-   the Atlanta Fed's rules manual, with official application links.
-5. **`grants`**: a grants and tenders finder with a go/no-go check and a
-   claim-and-evidence ledger, from Anthropic's grant writer and Microsoft's
-   proposal-response skill (MIT).
+Built, in the order the research ranked them: `health-appeals`,
+`small-business`, `tax-credits`, `benefits` and `grants`. Each has unit
+tests, a Comis import rehearsal and evaluation scenarios in `evals/` that
+have not been run yet.
 
-After those: personal-finance rules and Social Security claiming, legal
-self-help and data-rights requests, systematic literature review, and
-employer-side recruiting. Immigration, insurance shopping, car buying and
+Next, in order: personal-finance rules and Social Security claiming (Actual's
+rules engine and Open Social Security, both MIT), legal self-help and
+data-rights requests (docassemble interviews, Anthropic's claude-for-legal,
+datenanfragen), systematic literature review (K-Dense, paper-search-pro,
+MetaScreener), and employer-side recruiting (Warp's Molly with a
+fair-screening reference). Immigration, insurance shopping, car buying and
 eldercare have nothing portable and would be written from primary sources.
 
-Two helpers recur in every skill that drafts outward messages: a fact check
-against the owner's own sources (`jobs facts`) and an outbound lint
-(`sales lint`). Each skill keeps its own copy for now; promote them to a
-shared tool only when a third skill needs them.
+Two helpers recur in every skill that drafts outward messages or documents:
+a fact check against the owner's own sources (`jobs facts`, `grants check`,
+`appeal lint`) and an outbound lint (`sales lint`, `biz lint`). Each skill
+keeps its own copy, as the contract asks; promote them to a shared tool only
+if keeping the copies in step becomes a burden.
+
+### Data that expires
+
+Three skills carry dated figures and refuse dates outside them:
+
+| Skill | Covers | Refresh |
+| --- | --- | --- |
+| `benefits` | screens dated 2026-10-01 to 2026-12-31 | each January (poverty guidelines) and October (SNAP, SSI) |
+| `tax-credits` | tax years 2024 and 2025 | each year once the IRS publishes the year's figures and forms |
+| `health-appeals` | notices dated 2026-01-01 to 2027-12-31 | each year (Medicare thresholds, new state laws) |
+
+Each skill's `references/sources.md` or data file names its sources; a
+refresh repeats the same checks against the official documents.
 
 ### 5. Releases
 
@@ -129,10 +135,10 @@ shared tool only when a third skill needs them.
 
 ## Decisions for the owner
 
-1. Repository name, organization and visibility (the draft uses
-   `comisai/comis-expertise`, which the `sales` command's User-Agent names).
-2. Whether to send the Phase 3 proposals to Comis now or after Phase 2.
-3. Which discipline follows `job-search`.
-4. Whether to allow the narrow POST reads above for Workday, Grants.gov and
+1. Whether to send the Phase 3 proposals to Comis now or after Phase 2.
+2. Whether to allow the narrow POST reads above for Workday, Grants.gov and
    TED, and whether the Gate should ever inject keys into query strings
    (SAM.gov, Adzuna and two email verifiers need it).
+3. Whether to add tax year 2023 (still open for amended returns) to
+   `tax-credits`, and when to add 2026.
+4. Which discipline comes next from the list above.

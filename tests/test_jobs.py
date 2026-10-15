@@ -294,6 +294,13 @@ class Applications(JobsTest):
         row = db.execute("SELECT * FROM postings WHERE location = 'b'").fetchone()
         self.assertEqual(self.jobs.reposts(db, row), 1)
 
+    def test_errors_inside_a_command_print_its_full_usage(self):
+        key = self.add()
+        code, out = self.run_cli("status", key, "nowhere")
+        self.assertEqual(code, 2)
+        self.assertIn("key state", out["usage"])
+        self.assertIn("--on ON", out["usage"])
+
     def test_export_and_program_exit_codes(self):
         key = self.add()
         self.run_cli("status", key, "applied")

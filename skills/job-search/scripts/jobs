@@ -1135,7 +1135,7 @@ def build_parser() -> Parser:
 
     def command(name, run, help_text):
         p = sub.add_parser(name, parents=[common], help=help_text)
-        p.set_defaults(run=run, usage=p.format_usage())
+        p.set_defaults(run=run)
         return p
 
     p = command("targets", cmd_targets, "show or set the titles and places the search wants")
@@ -1222,6 +1222,9 @@ def build_parser() -> Parser:
 
     p = command("export", cmd_export, "the applications as CSV")
     p.add_argument("--out", help="write the CSV to this file instead of printing it")
+    # Usage is captured once every argument exists, for errors raised after parsing.
+    for p in sub.choices.values():
+        p.set_defaults(usage=p.format_usage())
     return parser
 
 

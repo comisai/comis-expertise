@@ -1,0 +1,1093 @@
+#!/usr/bin/env python3
+"""US benefits screener for the benefits skill.
+
+Tells the owner which federal and state programs a household likely
+qualifies for, the rule that decided each one, what is still unknown, what
+to gather and where to apply. It is a screen, not a decision: only the
+agency decides. Everything it knows comes from the data files in
+references/data, each number with its source and the dates it covers; it
+refuses dates outside them. It makes no network request, never applies for
+anything and never stores screen inputs. `track` keeps only a program name,
+an event, a date and the owner's note, in the agent's state directory.
+
+Output is compact TOON with a short help footer; --json prints JSON instead.
+A usage error prints message, code and usage and exits 2; any other error
+exits 1.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import sqlite3
+import sys
+from datetime import date, datetime, timedelta, timezone
+from fractions import Fraction
+from pathlib import Path
+
+LONG_FIELD = 500
+DATA = Path(__file__).resolve().parent.parent / "references" / "data"
+
+STATUSES = ("likely", "possibly", "check-state", "unlikely")
+# The order programs appear in within a status: the ones worth most to a
+# typical household first.
+ORDER = ("snap", "medicaid", "medicaid-children", "medicaid-pregnancy", "medicaid-disability", "aca", "wic",
+         "school-meals", "ssi", "liheap", "lifeline", "head-start", "tanf")
+GETS = ("snap", "medicaid", "chip", "ssi", "tanf", "wic", "housing", "veterans-pension", "fdpir")
+NAMES = {"snap": "SNAP", "medicaid": "Medicaid", "chip": "CHIP", "ssi": "SSI", "tanf": "TANF", "wic": "WIC",
+         "housing": "federal housing help", "veterans-pension": "a veterans pension", "fdpir": "FDPIR"}
+EVENTS = ("applied", "interview", "approved", "denied", "reduced", "appealed", "renewal", "closed")
+AREAS = {"48": "48 states and DC", "ak": "Alaska", "hi": "Hawaii"}
+MAX_HOUSEHOLD = 16
+APPLY = {
+    "medicaid": "https://www.healthcare.gov/medicaid-chip/ or your state Medicaid agency",
+    "wic": "https://www.fna.usda.gov/wic/apply",
+    "school-meals": "your child's school or school district office",
+    "head-start": "https://www.headstart.gov/how-apply",
+    "lifeline": "https://www.lifelinesupport.org/how-to-apply/",
+    "liheap": "https://liheapch.acf.gov/search-tool or 1-866-674-6327",
+    "ssi": "https://www.ssa.gov/apply or 1-800-772-1213",
+    "aca": "https://www.healthcare.gov/ (state marketplaces: https://www.healthcare.gov/marketplace-in-your-state/)",
+}
+LIFELINE_STATE = {"OR": "https://www.oregon.gov/puc/pages/oregon-lifeline.aspx", "TX": "https://www.texaslifeline.org/"}
+
+
+class Usage(Exception):
+    def __init__(self, message: str, usage: str = ""):
+        super().__init__(message)
+        self.usage = " ".join(usage.split())
+
+
+class Failure(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Usage(message, self.format_usage())
+
+
+# ── Output ───────────────────────────────────────────────────────────────
+
+NUMBER = re.compile(r"-?\d+(\.\d+)?([eE][+-]?\d+)?")
+CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
+
+
+def scalar(value) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (int, float)):
+        return str(value)
+    text = CONTROLS.sub("\ufffd", str(value))
+    if len(text) > LONG_FIELD:
+        text = f"{text[:LONG_FIELD]}… ({len(text)} characters; use --json)"
+    if (not text or text != text.strip() or text in ("true", "false", "null")
+            or NUMBER.fullmatch(text) or text.startswith("-")
+            or re.search(r'[,:"\\\[\]{}\n\r\t]', text)):
+        escaped = (text.replace("\\", "\\\\").replace('"', '\\"')
+                   .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
+        return f'"{escaped}"'
+    return text
+
+
+def toon(data: dict) -> str:
+    lines = []
+    for key, value in data.items():
+        if isinstance(value, list) and value and all(isinstance(row, dict) for row in value):
+            fields = list(value[0])
+            lines.append(f"{key}[{len(value)}]{{{','.join(fields)}}}:")
+            lines += ["  " + ",".join(scalar(row.get(field)) for field in fields) for row in value]
+        elif isinstance(value, list):
+            lines.append(f"{key}[{len(value)}]:" + (" " + ",".join(map(scalar, value)) if value else ""))
+        elif isinstance(value, dict):
+            lines.append(f"{key}:")
+            lines += [f"  {k}: {scalar(v)}" for k, v in value.items()]
+        else:
+            lines.append(f"{key}: {scalar(value)}")
+    return "\n".join(lines)
+
+
+def emit(args, data: dict, hints=()) -> None:
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False))
+        return
+    text = toon(data)
+    if hints:
+        text += f"\nhelp[{len(hints)}]:\n" + "\n".join(f"  {hint}" for hint in hints)
+    print(text)
+
+
+def count(n: int, noun: str, plural: str = "") -> str:
+    return f"{n} {noun}" if n == 1 else f"{n} {plural or noun + 's'}"
+
+
+def names(keys) -> str:
+    return " or ".join(NAMES[k] for k in sorted(keys))
+
+
+def usd(value) -> str:
+    value = Fraction(value)
+    if value.denominator == 1:
+        return f"${int(value):,}"
+    return f"${float(value):,.2f}"
+
+
+def plain_number(value):
+    """A JSON-friendly number: an int when whole, else two decimals."""
+    value = Fraction(value)
+    return int(value) if value.denominator == 1 else round(float(value), 2)
+
+
+def pct_text(value: Fraction) -> str:
+    return f"{float(value):.1f}%"
+
+
+def ceil(value) -> int:
+    return math.ceil(Fraction(value))
+
+
+def whole(value) -> int:
+    """Round half up, for display."""
+    return math.floor(Fraction(value) + Fraction(1, 2))
+
+
+# ── Data ─────────────────────────────────────────────────────────────────
+
+_CACHE: dict = {}
+
+
+def data() -> tuple[dict, dict]:
+    if not _CACHE:
+        try:
+            _CACHE["rules"] = json.loads((DATA / "rules.json").read_text(encoding="utf-8"))
+            _CACHE["states"] = json.loads((DATA / "states.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Failure("data", f"The shipped data in references/data could not be read: {error}.") from None
+    return _CACHE["rules"], _CACHE["states"]
+
+
+def size_value(table: dict, n: int):
+    sizes = table["sizes"]
+    return sizes[n - 1] if n <= len(sizes) else sizes[-1] + table["extra"] * (n - len(sizes))
+
+
+def covers(dataset: dict, day: date) -> bool:
+    span = dataset["covers"]
+    return date.fromisoformat(span["from"]) <= day <= date.fromisoformat(span["through"])
+
+
+def groups() -> dict:
+    """Every dated table group the screen uses, by name."""
+    rules, _ = data()
+    return {"poverty guidelines": rules["fpl"], "SNAP": rules["snap"], "WIC": rules["wic"],
+            "school meals": rules["school_meals"], "Lifeline": rules["lifeline"], "SSI": rules["ssi"],
+            "premium tax credit": {k: v for k, v in rules["aca"].items() if isinstance(v, dict)},
+            "Medicaid expansion status": {"current": rules["medicaid"]}}
+
+
+def span_of(group: dict) -> tuple[date, date]:
+    spans = [(date.fromisoformat(d["covers"]["from"]), date.fromisoformat(d["covers"]["through"])) for d in group.values()]
+    return min(s[0] for s in spans), max(s[1] for s in spans)
+
+
+def window() -> tuple[date, date]:
+    spans = [span_of(g) for g in groups().values()]
+    return max(s[0] for s in spans), min(s[1] for s in spans)
+
+
+def check_day(day: date) -> None:
+    start, end = window()
+    missing = [name for name, group in groups().items() if not any(covers(d, day) for d in group.values())]
+    if missing or not start <= day <= end:
+        raise Failure("out_of_range", f"The shipped data covers {start} to {end}; {day} is outside it ({', '.join(missing) or 'window'}), "
+                      "so the command will not guess. Screen a date inside the window, or refresh the data from the "
+                      "sources in references/sources.md.")
+
+
+def dataset(group: dict, day: date, label: str) -> dict:
+    for d in group.values():
+        if isinstance(d, dict) and "covers" in d and covers(d, day):
+            return d
+    start, end = span_of({k: v for k, v in group.items() if isinstance(v, dict) and "covers" in v})
+    raise Failure("out_of_range", f"The shipped {label} data covers {start} to {end}; {day} is outside it.")
+
+
+def fpl_table(year: str) -> dict:
+    rules, _ = data()
+    if year not in rules["fpl"]:
+        raise Failure("out_of_range", f"No poverty guidelines are shipped for {year}; the data holds "
+                      f"{', '.join(sorted(rules['fpl']))}. The command will not guess another year.")
+    return rules["fpl"][year]
+
+
+def fpl_amount(year: str, area: str, n: int) -> int:
+    return size_value(fpl_table(year)[area], n)
+
+
+def state_info(code: str) -> tuple[str, dict]:
+    _, states = data()
+    code = code.strip().upper()
+    if code in states["not_covered"]:
+        raise Failure("not_covered", f"The data covers the 50 states and DC. {states['not_covered'][code]} runs different "
+                      "programs and limits; ask its agencies directly.")
+    if code not in states["states"]:
+        raise Usage(f"Unknown state code {code!r}; use a two-letter code such as CO or DC.")
+    return code, states["states"][code]
+
+
+# ── Parsing helpers ──────────────────────────────────────────────────────
+
+def money_arg(text: str) -> Fraction:
+    try:
+        value = Fraction(str(text).replace(",", "").replace("$", "").strip())
+    except (ValueError, ZeroDivisionError):
+        raise argparse.ArgumentTypeError(f"not an amount: {text!r}") from None
+    if value < 0:
+        raise argparse.ArgumentTypeError(f"amounts cannot be negative: {text!r}")
+    return value
+
+
+def day_arg(text: str) -> date:
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a date (use YYYY-MM-DD): {text!r}") from None
+
+
+def today(args) -> date:
+    return date.fromisoformat(args.today) if getattr(args, "today", None) else date.today()
+
+
+def list_arg(text: str, allowed=None) -> list[str]:
+    items = [item.strip().lower() for item in text.split(",") if item.strip()]
+    if allowed:
+        unknown = [item for item in items if item not in allowed]
+        if unknown:
+            raise Usage(f"Unknown value {', '.join(unknown)}; use any of {', '.join(allowed)}.")
+    return items
+
+
+# ── The screen ───────────────────────────────────────────────────────────
+
+class Household:
+    def __init__(self, args):
+        self.day = args.on or today(args)
+        check_day(self.day)
+        self.code, self.state = state_info(args.state)
+        self.area = self.state["area"]
+        self.n = args.household
+        if not 1 <= self.n <= MAX_HOUSEHOLD:
+            raise Usage(f"--household must be 1 to {MAX_HOUSEHOLD}; ask the agency about larger households.")
+        self.income = args.monthly_income
+        self.earned = args.earned if args.earned is not None else Fraction(0)
+        if self.earned > self.income:
+            raise Usage("--earned is part of --monthly-income, so it cannot be larger.")
+        self.unearned = self.income - self.earned
+        self.ages = None
+        if args.ages:
+            try:
+                self.ages = [int(a) for a in args.ages.split(",") if a.strip()]
+            except ValueError:
+                raise Usage("--ages takes whole numbers separated by commas, such as 34,33,6,2.") from None
+            if len(self.ages) != self.n or any(not 0 <= a <= 120 for a in self.ages):
+                raise Usage(f"--ages must list one age (0 to 120) for each of the {self.n} people in the household.")
+        self.assets = args.assets
+        self.pregnant, self.disabled, self.homeless = args.pregnant, args.disabled, args.homeless
+        self.gets = set(list_arg(args.gets, GETS)) if args.gets else set()
+        self.shelter, self.dependent_care = args.shelter, args.dependent_care or Fraction(0)
+        self.child_support, self.medical = args.child_support or Fraction(0), args.medical or Fraction(0)
+        self.fpl_year = next(y for y, t in sorted(data()[0]["fpl"].items()) if covers(t, self.day))
+        self.fpl = fpl_amount(self.fpl_year, self.area, self.n)
+        self.annual = self.income * 12
+        self.pct = self.annual * 100 / self.fpl
+
+    def has(self, test) -> bool | None:
+        return None if self.ages is None else any(test(a) for a in self.ages)
+
+    @property
+    def elderly_or_disabled(self) -> bool:
+        return self.disabled or bool(self.has(lambda a: a >= 60))
+
+    def pct_for(self, n: int) -> Fraction:
+        return self.annual * 100 / fpl_amount(self.fpl_year, self.area, n)
+
+    def monthly_at(self, pct, n=None) -> int:
+        return ceil(Fraction(fpl_amount(self.fpl_year, self.area, n or self.n)) * Fraction(pct) / 100 / 12)
+
+
+def row(program, status, rule, numbers, unknown, apply) -> dict:
+    return {"program": program, "status": status, "rule": rule, "numbers": numbers,
+            "unknown": "; ".join(u for u in unknown if u) or "nothing the screen can see", "apply": apply}
+
+
+def snap(h: Household) -> dict:
+    rules, _ = data()
+    d = dataset(rules["snap"], h.day, "SNAP")
+    if h.n > d["max_household"]:
+        return row("snap", "check-state", "Households this large use the agency's own tables.", "", [], h.state["snap"]["apply"])
+    ed = h.elderly_or_disabled
+    area = h.area
+    gross_limit = size_value(d["gross"][area], h.n)
+    net_limit = size_value(d["net"][area], h.n)
+    standard = d["standard_deduction"][area][min(h.n, 6) - 1]
+    adjusted = h.income - h.earned * d["earned_income_deduction_pct"] / 100 - standard - h.dependent_care - h.child_support
+    if ed:
+        adjusted -= max(Fraction(0), h.medical - d["medical_threshold"])
+    adjusted = max(Fraction(0), adjusted)
+    shelter_note = ""
+    if h.shelter is not None:
+        excess = max(Fraction(0), h.shelter - adjusted / 2)
+        if not ed:
+            excess = min(excess, Fraction(d["shelter_cap"][area]))
+        net = adjusted - excess
+        shelter_note = f"shelter deduction {usd(excess)}"
+    elif h.homeless:
+        net = adjusted - Fraction(str(d["homeless_shelter_deduction"]))
+        shelter_note = f"homeless shelter deduction {usd(Fraction(str(d['homeless_shelter_deduction'])))}"
+    else:
+        net = adjusted
+    net = max(Fraction(0), net)
+    max_benefit = size_value(d["max_allotment"][area], h.n)
+    benefit = max_benefit - ceil(net * 3 / 10)
+    minimum = d["min_benefit"][area]
+    asset_limit = d["assets"]["elderly_disabled" if ed else "other"]
+
+    bbce = None
+    for rule in h.state["bbce"]:
+        applies = {"all": True, "elderly_disabled": ed, "not_elderly_disabled": not ed,
+                   "dependent_care": h.dependent_care > 0, "earned_income": h.earned > 0}[rule["who"]]
+        if applies and (bbce is None or rule["gross_pct"] > bbce["gross_pct"]):
+            bbce = rule
+    categorical = "tanf" in h.gets or ("ssi" in h.gets and h.n == 1)
+    unknown = ["each member's immigration status",
+               "college students 18 to 49 need an exemption",
+               "adults 18 to 64 without a child under 14 may be held to 3 months in 3 years unless they work 80 hours a month"]
+    numbers = [f"gross {usd(h.income)} a month vs {usd(gross_limit)} (130%)",
+               f"net about {usd(whole(net))} vs {usd(net_limit)} (100%)"]
+    if shelter_note:
+        numbers.append(shelter_note)
+    if h.ages is None and not h.disabled:
+        unknown.append("ages (a member 60 or older skips the gross test)")
+    if area == "ak":
+        unknown.append("the benefit uses Alaska's urban allotment; rural areas get more")
+    apply = h.state["snap"]["apply"] or h.state["snap"]["website"]
+    if h.state["snap"].get("phone"):
+        apply += f" (phone {h.state['snap']['phone']})"
+    apply += f" [{h.state['snap']['program']}]"
+
+    if categorical or (bbce and h.pct <= bbce["gross_pct"]):
+        if categorical:
+            rule = ("A household on TANF, or one person on SSI, is categorically eligible, so the income and asset tests do not "
+                    "apply.")
+            asset_ok = True
+        else:
+            limit = bbce["asset_limit"]
+            rule = (f"{h.state['name']} uses broad-based categorical eligibility: gross income up to {bbce['gross_pct']}% of the "
+                    f"poverty guideline ({pct_text(h.pct)} here), " + ("with no asset test." if limit is None else
+                                                                      f"with an asset limit of {usd(limit)}."))
+            if bbce.get("asset_note"):
+                rule += " " + bbce["asset_note"]
+            asset_ok = True if limit is None else (None if h.assets is None else h.assets <= limit)
+            if asset_ok is None:
+                unknown.insert(0, f"countable assets (limit {usd(limit)})")
+        if asset_ok is False:
+            return row("snap", "unlikely", rule + f" Assets {usd(h.assets)} are over the limit.", "; ".join(numbers), unknown, apply)
+        if benefit <= 0:
+            if h.n <= 2:
+                numbers.append(f"minimum benefit {usd(minimum)}")
+                return row("snap", "possibly", rule + " The benefit formula gives $0, but eligible one- and two-person households get "
+                           "the minimum; the agency decides.", "; ".join(numbers), unknown, apply)
+            if h.shelter is None:
+                unknown.insert(0, "shelter costs (they could raise the benefit above $0)")
+                return row("snap", "possibly", rule + " The benefit formula gives $0 without shelter costs.", "; ".join(numbers), unknown, apply)
+            return row("snap", "unlikely", rule + " But the benefit formula gives $0 for this income.", "; ".join(numbers), unknown, apply)
+        numbers.append(f"estimated benefit {usd(max(benefit, minimum) if h.n <= 2 else benefit)} a month (maximum {usd(max_benefit)})")
+        return row("snap", "possibly" if asset_ok is None else "likely", rule, "; ".join(numbers), unknown, apply)
+
+    if bbce:
+        numbers.insert(0, f"{pct_text(h.pct)} of the guideline, over the state's {bbce['gross_pct']}% categorical limit")
+    if not ed and h.income > gross_limit:
+        return row("snap", "unlikely", "Gross income is over 130% of the poverty guideline, and no one is 60 or older or disabled.",
+                   "; ".join(numbers), unknown, apply)
+    if net > net_limit:
+        if h.shelter is None and not h.homeless:
+            unknown.insert(0, "shelter costs (the shelter deduction could bring net income under the limit)")
+            return row("snap", "possibly", "Net income before any shelter deduction is over 100% of the guideline.",
+                       "; ".join(numbers), unknown, apply)
+        return row("snap", "unlikely", "Net income after deductions is over 100% of the poverty guideline.",
+                   "; ".join(numbers), unknown, apply)
+    rule = ("Gross income is under 130% and net income under 100% of the poverty guideline." if not ed else
+            "A member is 60 or older or disabled, so only the net test applies, and net income is under 100%.")
+    if benefit <= 0 and h.n > 2:
+        return row("snap", "unlikely", rule + " But the benefit formula gives $0.", "; ".join(numbers), unknown, apply)
+    numbers.append(f"estimated benefit {usd(max(benefit, minimum) if h.n <= 2 else benefit)} a month (maximum {usd(max_benefit)})")
+    if h.assets is None:
+        unknown.insert(0, f"countable assets (limit {usd(asset_limit)})")
+        return row("snap", "possibly", rule + " The asset test still applies.", "; ".join(numbers), unknown, apply)
+    if h.assets > asset_limit:
+        return row("snap", "unlikely", rule + f" But assets {usd(h.assets)} are over the {usd(asset_limit)} limit.",
+                   "; ".join(numbers), unknown, apply)
+    return row("snap", "likely", rule, "; ".join(numbers), unknown, apply)
+
+
+MAGI = "Medicaid counts modified adjusted gross income, which leaves out SSI, child support received and pre-tax deductions"
+
+
+def medicaid(h: Household) -> list:
+    rules, _ = data()
+    m = rules["medicaid"]
+    limit = m["adult_pct"] + m["disregard_pct"]
+    out = []
+    expansion = h.state["medicaid_expansion"]
+    note = (" " + h.state["medicaid_note"]) if h.state.get("medicaid_note") else ""
+    numbers = f"{pct_text(h.pct)} of the {h.fpl_year} guideline; {limit}% is about {usd(h.monthly_at(limit))} a month for {h.n}"
+    adults = h.has(lambda a: 19 <= a <= 64)
+    if adults is not False:
+        unknown = [MAGI, "each member's immigration status"]
+        if h.ages is None:
+            unknown.append("ages (the screen assumed adults 19 to 64)")
+        if expansion:
+            unknown.append("from 2027-01-01 most expansion adults must show 80 hours a month of work, school or service, or an exemption")
+            if h.pct <= limit:
+                out.append(row("medicaid", "likely", f"{h.state['name']} expanded Medicaid; adults 19 to 64 qualify at or under {limit}% "
+                               "of the poverty guideline." + note, numbers, unknown, APPLY["medicaid"]))
+            else:
+                out.append(row("medicaid", "unlikely", f"Income is over the {limit}% expansion limit; see the premium tax credit." + note,
+                               numbers, unknown, APPLY["medicaid"]))
+        elif h.state.get("medicaid_waiver_pct") and h.pct <= h.state["medicaid_waiver_pct"]:
+            out.append(row("medicaid", "check-state", f"{h.state['name']} has not expanded Medicaid but covers some adults under a "
+                           "waiver with extra conditions." + note, numbers, unknown, APPLY["medicaid"]))
+        elif h.has(lambda a: a < 19) and h.pct <= 100:
+            out.append(row("medicaid", "check-state", f"{h.state['name']} has not expanded Medicaid; parents qualify only under the "
+                           "state's own, usually low, limit." + note, numbers, unknown, APPLY["medicaid"]))
+        else:
+            out.append(row("medicaid", "unlikely", f"{h.state['name']} has not expanded Medicaid, so adults 19 to 64 generally qualify "
+                           "only if pregnant, disabled, or a parent under a low state limit." + note, numbers, unknown,
+                           APPLY["medicaid"]))
+    if h.ages is None:
+        out.append(("needs", "medicaid-children", "--ages (children under 19 qualify at higher incomes than adults)"))
+    elif h.has(lambda a: a < 19):
+        if h.pct <= limit:
+            out.append(row("medicaid-children", "likely", f"Every state covers children under 19 at or under {limit}% of the "
+                           "poverty guideline.", numbers, [MAGI], APPLY["medicaid"]))
+        else:
+            out.append(row("medicaid-children", "check-state", "Over the federal minimum; every state covers children higher "
+                           "through Medicaid or CHIP, up to a limit it sets.", numbers, [MAGI, "your state's CHIP limit"],
+                           "https://www.insurekidsnow.gov/ or " + APPLY["medicaid"]))
+    if h.pregnant:
+        pct = h.pct_for(h.n + 1)
+        nums = f"{pct_text(pct)} of the guideline for {h.n + 1} (the pregnancy counts); {limit}% is about {usd(h.monthly_at(limit, h.n + 1))} a month"
+        if pct <= limit:
+            out.append(row("medicaid-pregnancy", "likely", f"Every state covers pregnancy at or under {limit}% of the poverty guideline.",
+                           nums, [MAGI], APPLY["medicaid"]))
+        else:
+            out.append(row("medicaid-pregnancy", "check-state", "Over the federal minimum; most states cover pregnancy at higher "
+                           "incomes, up to a limit they set.", nums, [MAGI, "your state's pregnancy limit"], APPLY["medicaid"]))
+    if h.disabled or h.has(lambda a: a >= 65):
+        if "ssi" in h.gets:
+            out.append(row("medicaid-disability", "likely", "In most states people who get SSI get Medicaid with it.",
+                           "receives SSI", ["whether your state uses its own rules for SSI recipients"], APPLY["medicaid"]))
+        else:
+            out.append(row("medicaid-disability", "check-state", "Medicaid for people 65 or older or disabled, and the Medicare "
+                           "Savings Programs, use state income and asset rules.", numbers, ["your state's limits", "assets"],
+                           APPLY["medicaid"]))
+    return out
+
+
+def aca(h: Household) -> dict | None:
+    rules, _ = data()
+    a = rules["aca"].get(str(h.day.year))
+    if not a:
+        raise Failure("out_of_range", f"No premium tax credit table is shipped for {h.day.year}.")
+    limit = rules["medicaid"]["adult_pct"] + rules["medicaid"]["disregard_pct"]
+
+    def figures(params) -> tuple[Fraction, str]:
+        fpl = fpl_amount(params["fpl_year"], h.area, h.n)
+        pct = h.annual * 100 / fpl
+        text = f"{pct_text(pct)} of the {params['fpl_year']} guideline ({usd(fpl)} for {h.n})"
+        if params["min_pct"] <= pct <= params["max_pct"]:
+            share = applicable_pct(params["table"], pct)
+            text += f"; expected share {share:.2f}% of income, about {usd(whole(h.annual * Fraction(str(share)) / 100 / 12))} a month for the benchmark silver plan"
+        return pct, text
+
+    pct, numbers = figures(a)
+    nxt = rules["aca"].get(str(h.day.year + 1))
+    if nxt and h.day.month >= 11:
+        numbers += f"; for {h.day.year + 1} coverage: " + figures(nxt)[1]
+    unknown = ["income estimate for the whole year (modified adjusted gross income)",
+               f"whether anyone is offered job-based coverage costing the worker under {a['required_contribution_pct']}% of income",
+               "anyone with Medicare or other coverage, which blocks the credit for that person",
+               "immigration status (from 2027 only some lawfully present immigrants qualify)"]
+    rule_cap = "There is no credit above 400% since the extra credits ended after 2025."
+    if pct < a["min_pct"]:
+        if h.state["medicaid_expansion"]:
+            return row("aca", "unlikely", "Under 100% of the guideline; adults here get Medicaid instead.", numbers, unknown, APPLY["aca"])
+        return row("aca", "unlikely", f"Under 100% of the guideline there is no credit, and {h.state['name']} has not expanded "
+                   "Medicaid, so adults can fall in the coverage gap.", numbers, unknown, APPLY["aca"])
+    if h.state["medicaid_expansion"] and h.pct <= limit:
+        return row("aca", "unlikely", f"Adults at or under {limit}% get Medicaid here, and Medicaid eligibility blocks the credit.",
+                   numbers, unknown, APPLY["aca"])
+    if pct > a["max_pct"]:
+        return row("aca", "unlikely", rule_cap, numbers, unknown, APPLY["aca"])
+    return row("aca", "likely", "Income is between 100% and 400% of the guideline, the range that gets the credit for a "
+               "marketplace plan.", numbers, unknown, APPLY["aca"])
+
+
+def applicable_pct(table, pct: Fraction) -> float:
+    for low, high, start, end in table:
+        if low <= pct < high or (high == 400 and pct == 400):
+            if start == end:
+                return start
+            value = Fraction(str(start)) + (Fraction(str(end)) - Fraction(str(start))) * (pct - low) / (high - low)
+            return whole(value * 100) / 100
+    raise ValueError("income outside the applicable percentage table")
+
+
+def wic(h: Household):
+    rules, _ = data()
+    d = dataset(rules["wic"], h.day, "WIC")
+    if not h.pregnant:
+        young = h.has(lambda a: a < 5)
+        if young is None:
+            return ("needs", "wic", "--ages (WIC serves pregnancy, babies and children under 5) or --pregnant")
+        if not young:
+            return ("na", "wic", "no pregnant member or child under 5 (people up to 6 months after a pregnancy, or breastfeeding, also qualify)")
+    n = h.n + (d["pregnancy_adds"] if h.pregnant else 0)
+    if n <= len(d["monthly"][h.area]["sizes"]):
+        limit = d["monthly"][h.area]["sizes"][n - 1]
+    else:
+        limit = ceil(Fraction(size_value(d["annual"][h.area], n)) / 12)
+    numbers = f"{usd(h.income)} a month vs {usd(limit)} (185% for {n}{', counting the pregnancy' if h.pregnant else ''})"
+    unknown = ["the nutrition check at the WIC office"]
+    adjunct = sorted(h.gets & set(d["adjunctive"]))
+    if adjunct:
+        return row("wic", "likely", f"Getting {names(adjunct)} already meets the income test.", numbers,
+                   unknown, APPLY["wic"])
+    if h.income <= limit:
+        return row("wic", "likely", "Income is at or under 185% of the poverty guideline.", numbers, unknown, APPLY["wic"])
+    return row("wic", "unlikely", "Income is over 185% of the poverty guideline, and no one gets SNAP, Medicaid or TANF.",
+               numbers, unknown, APPLY["wic"])
+
+
+def school_meals(h: Household):
+    rules, _ = data()
+    d = dataset(rules["school_meals"], h.day, "school meals")
+    kids = h.has(lambda a: 5 <= a <= 18)
+    if kids is None:
+        return ("needs", "school-meals", "--ages (school meals serve children in school)")
+    if not kids:
+        return ("na", "school-meals", "no child of school age")
+    fpl = Fraction(fpl_amount(d["fpl_year"], h.area, h.n))
+    free = ceil(ceil(fpl * d["free_pct"] / 100) / Fraction(12))
+    reduced = ceil(ceil(fpl * d["reduced_pct"] / 100) / Fraction(12))
+    numbers = f"{usd(h.income)} a month; free up to {usd(free)}, reduced price up to {usd(reduced)}"
+    unknown = ["whether the school already serves free meals to every student"]
+    categorical = sorted(h.gets & set(d["categorical"]))
+    if categorical or h.homeless:
+        why = f"getting {names(categorical)}" if categorical else "being homeless"
+        return row("school-meals", "likely", f"Children qualify for free meals by {why}, with no income check.", numbers, unknown,
+                   APPLY["school-meals"])
+    if h.income <= free:
+        return row("school-meals", "likely", "Income is at or under 130% of the guideline: free meals.", numbers, unknown,
+                   APPLY["school-meals"])
+    if h.income <= reduced:
+        return row("school-meals", "likely", "Income is at or under 185% of the guideline: reduced-price meals.", numbers,
+                   unknown, APPLY["school-meals"])
+    return row("school-meals", "unlikely", "Income is over 185% of the guideline.", numbers, unknown, APPLY["school-meals"])
+
+
+def head_start(h: Household):
+    rules, _ = data()
+    hs = rules["head_start"]
+    young = h.has(lambda a: a < 5)
+    if not h.pregnant:
+        if young is None:
+            return ("needs", "head-start", "--ages (Head Start serves pregnancy and children under school age) or --pregnant")
+        if not young:
+            return ("na", "head-start", "no pregnant member or child under 5")
+    numbers = f"{pct_text(h.pct)} of the guideline ({usd(h.annual)} a year vs {usd(h.fpl)})"
+    unknown = ["whether the local program has open places"]
+    categorical = sorted(h.gets & set(hs["categorical"]))
+    if categorical or h.homeless:
+        why = f"getting {names(categorical)}" if categorical else "being homeless"
+        return row("head-start", "likely", f"Eligible by {why}, whatever the income.", numbers, unknown, APPLY["head-start"])
+    if h.pct <= hs["income_pct"]:
+        return row("head-start", "likely", "Income is at or under the poverty guideline.", numbers, unknown, APPLY["head-start"])
+    if h.pct < hs["extra_pct"]:
+        return row("head-start", "possibly", "Income is under 130% of the guideline; programs may fill some places from this group "
+                   "after serving families under 100%.", numbers, unknown, APPLY["head-start"])
+    return row("head-start", "unlikely", "Income is over 130% of the guideline; only a few places go to families above it, "
+               "with priority for children with disabilities.", numbers, unknown + ["housing costs over 30% of income can lower counted income"],
+               APPLY["head-start"])
+
+
+def lifeline(h: Household):
+    rules, _ = data()
+    d = dataset(rules["lifeline"], h.day, "Lifeline")
+    limit = size_value(d["annual"][h.area], h.n)
+    numbers = f"{usd(h.annual)} a year vs {usd(limit)} (135% for {h.n}); discount ${d['monthly_discount']} a month"
+    apply = LIFELINE_STATE.get(h.code, APPLY["lifeline"])
+    programs = sorted(h.gets & set(d["programs"]))
+    if programs:
+        return row("lifeline", "likely", f"Getting {names(programs)} qualifies on its own.", numbers,
+                   ["whether someone in the household already has Lifeline (one per household)"], apply)
+    if h.annual <= limit:
+        return row("lifeline", "likely", "Income is at or under 135% of the poverty guideline.", numbers,
+                   ["whether someone in the household already has Lifeline (one per household)"], apply)
+    return row("lifeline", "unlikely", "Income is over 135% of the guideline, and no one gets SNAP, Medicaid, SSI, housing help "
+               "or a veterans pension.", numbers, [], apply)
+
+
+def liheap(h: Household):
+    rules, _ = data()
+    li = rules["liheap"]
+    numbers = (f"{pct_text(h.pct)} of the guideline; 110% is {usd(h.monthly_at(li['floor_pct']))} and 150% is "
+               f"{usd(h.monthly_at(li['ceiling_pct']))} a month")
+    unknown = ["your state's limit and whether funds remain this season"]
+    if h.pct < li["floor_pct"]:
+        return row("liheap", "likely", "Under 110% of the guideline, no state may refuse for income alone; benefits depend on "
+                   "funds, so apply early.", numbers, unknown, APPLY["liheap"])
+    categorical = sorted(h.gets & set(li["categorical"]))
+    if categorical:
+        return row("liheap", "possibly", f"Federal law lets states serve households on {names(categorical)}; check whether "
+                   "yours does.", numbers, unknown, APPLY["liheap"])
+    if h.pct <= li["ceiling_pct"]:
+        return row("liheap", "check-state", "Between 110% and 150% of the guideline; each state sets its own limit in this range "
+                   "or higher.", numbers, unknown, APPLY["liheap"])
+    return row("liheap", "check-state", "Over 150% of the guideline; eligible only if your state uses 60% of state median income, "
+               "which is higher in many states.", numbers, unknown, APPLY["liheap"])
+
+
+def ssi(h: Household):
+    rules, _ = data()
+    d = dataset(rules["ssi"], h.day, "SSI")
+    if "ssi" in h.gets:
+        return ("na", "ssi", "already receives SSI")
+    aged = h.has(lambda a: a >= d["age"])
+    if not h.disabled:
+        if aged is None:
+            return ("needs", "ssi", "--ages or --disabled (SSI is for people 65 or older, blind or disabled)")
+        if not aged:
+            return ("na", "ssi", "no one is 65 or older, blind or disabled")
+    general = Fraction(d["general_exclusion"])
+    unearned = max(Fraction(0), h.unearned - general)
+    leftover = max(Fraction(0), general - h.unearned)
+    earned = max(Fraction(0), h.earned - leftover - d["earned_exclusion"]) / 2
+    countable = unearned + earned
+    rate = d["federal_benefit_rate"]["individual"]
+    limit = d["resources"]["individual"]
+    numbers = f"countable income about {usd(whole(countable))} a month vs the {usd(rate)} federal rate; payment about {usd(max(0, whole(rate - countable)))}"
+    unknown = []
+    if h.n > 1:
+        unknown.append("the screen counted all household income as the applicant's; SSA counts only part of a spouse's or parent's income")
+    if countable >= rate:
+        return row("ssi", "unlikely", "Countable income is at or over the federal benefit rate; a state supplement can raise the limit "
+                   "in some states.", numbers, unknown, APPLY["ssi"])
+    rule = "Countable income, after the $20 and $65-plus-half exclusions, is under the federal benefit rate."
+    if h.assets is None:
+        unknown.insert(0, f"resources (limit {usd(limit)} for one person, {usd(d['resources']['couple'])} for a couple)")
+    elif h.assets > limit:
+        return row("ssi", "unlikely", rule + f" But resources {usd(h.assets)} are over {usd(limit)}.", numbers, unknown, APPLY["ssi"])
+    if not aged:
+        unknown.insert(0, "whether SSA finds the disability meets its definition")
+    status = "likely" if aged and h.assets is not None else "possibly"
+    return row("ssi", status, rule, numbers, unknown, APPLY["ssi"])
+
+
+def tanf(h: Household):
+    kids = h.has(lambda a: a < 18)
+    if not h.pregnant:
+        if kids is None:
+            return ("needs", "tanf", "--ages (TANF serves families with children)")
+        if not kids:
+            return ("na", "tanf", "no child under 18 (TANF serves families with children, and pregnancy in many states)")
+    t = h.state["tanf"]
+    return row("tanf", "check-state", f"{h.state['name']} sets its own TANF income limit, asset test and benefit "
+               f"({t['program']}).", f"{pct_text(h.pct)} of the guideline", ["your state's limits"], t["url"])
+
+
+def cmd_screen(args, db):
+    h = Household(args)
+    results = [snap(h), *medicaid(h), aca(h), wic(h), school_meals(h), ssi(h), liheap(h), lifeline(h), head_start(h), tanf(h)]
+    programs = [r for r in results if isinstance(r, dict)]
+    not_applicable = [{"program": r[1], "reason": r[2]} for r in results if isinstance(r, tuple) and r[0] == "na"]
+    not_screened = [{"program": r[1], "needs": r[2]} for r in results if isinstance(r, tuple) and r[0] == "needs"]
+    programs.sort(key=lambda r: (STATUSES.index(r["status"]), ORDER.index(r["program"])))
+    tally = ", ".join(f"{sum(1 for r in programs if r['status'] == s)} {s}" for s in STATUSES)
+    rules, _ = data()
+    data_out = {
+        "summary": f"{tally} for {count(h.n, 'person', 'people')} in {h.state['name']} on {h.day}. A screen, not a decision: "
+                   "the agency decides.",
+        "household": {"state": h.code, "area": AREAS[h.area], "people": h.n, "monthly_income": plain_number(h.income),
+                      "earned": plain_number(h.earned), "annual_income": plain_number(h.annual),
+                      "poverty_guideline": f"{usd(h.fpl)} a year ({h.fpl_year} guideline for {h.n})",
+                      "percent_of_guideline": pct_text(h.pct)},
+        "programs": programs,
+    }
+    if not_screened:
+        data_out["not_screened"] = not_screened
+    if not_applicable:
+        data_out["not_applicable"] = not_applicable
+    data_out["also"] = [rules["also"]["tax-credits"]]
+    start, end = window()
+    data_out["data"] = f"Tables cover {start} to {end}; sources in references/sources.md."
+    top = programs[0]["program"]
+    emit(args, data_out, [f"benefits explain {top} --state {h.code}", f"benefits checklist {top}",
+                          f"benefits track {top} applied --on <date>"])
+
+
+# ── Explain, poverty guidelines, checklist ───────────────────────────────
+
+def limits_table(program: str, area: str, day: date) -> tuple[list, list]:
+    """Rows of thresholds for household sizes 1 to 8, and the sources used."""
+    rules, _ = data()
+    sizes = range(1, 9)
+    if program == "snap":
+        d = dataset(rules["snap"], day, "SNAP")
+        return ([{"people": n, "gross_monthly": size_value(d["gross"][area], n), "net_monthly": size_value(d["net"][area], n),
+                  "max_benefit": size_value(d["max_allotment"][area], n),
+                  "standard_deduction": d["standard_deduction"][area][min(n, 6) - 1]} for n in sizes],
+                [(d["name"], d["source"], d["effective"])])
+    if program == "wic":
+        d = dataset(rules["wic"], day, "WIC")
+        return ([{"people": n, "annual_185pct": size_value(d["annual"][area], n), "monthly_185pct": d["monthly"][area]["sizes"][n - 1]}
+                 for n in sizes], [(d["name"], d["source"], d["effective"])])
+    if program == "lifeline":
+        d = dataset(rules["lifeline"], day, "Lifeline")
+        return ([{"people": n, "annual_135pct": size_value(d["annual"][area], n)} for n in sizes],
+                [(d["name"], d["source"], d["effective"])])
+    if program == "ssi":
+        d = dataset(rules["ssi"], day, "SSI")
+        return ([{"for": "one person", "monthly_rate": d["federal_benefit_rate"]["individual"], "resources": d["resources"]["individual"]},
+                 {"for": "a couple", "monthly_rate": d["federal_benefit_rate"]["couple"], "resources": d["resources"]["couple"]}],
+                [(d["name"], d["source"], d["effective"]), ("Resource limits", d["resources"]["source"], d["resources"]["rule"])])
+    if program == "aca":
+        params = rules["aca"].get(str(day.year))
+        if not params:
+            raise Failure("out_of_range", f"No premium tax credit table is shipped for {day.year}.")
+        return ([{"income_pct_from": low, "to": high, "share_from": start, "share_to": end} for low, high, start, end in params["table"]],
+                [(params["name"], params["source"], params["effective"]), ("Poverty guideline year", fpl_table(params["fpl_year"])["source"],
+                                                                           params["fpl_rule"])])
+    year = next((y for y, t in sorted(rules["fpl"].items()) if covers(t, day)), None)
+    if year is None:
+        raise Failure("out_of_range", f"No poverty guidelines are shipped for {day}.")
+    fpl = fpl_table(year)
+    source = [(fpl["name"], fpl["source"], fpl["effective"])]
+    if program == "school-meals":
+        d = dataset(rules["school_meals"], day, "school meals")
+        rows = []
+        for n in sizes:
+            base = Fraction(fpl_amount(d["fpl_year"], area, n))
+            rows.append({"people": n, "free_monthly": ceil(ceil(base * d["free_pct"] / 100) / Fraction(12)),
+                         "reduced_monthly": ceil(ceil(base * d["reduced_pct"] / 100) / Fraction(12))})
+        return rows, [(d["name"], d["source"], d["effective"])] + source
+    pct = {"medicaid": 138, "medicaid-children": 138, "medicaid-pregnancy": 138, "head-start": 100, "liheap": 150}.get(program)
+    if pct is None:
+        return [], source
+    if program.startswith("medicaid"):
+        dataset({"current": rules["medicaid"]}, day, "Medicaid")
+    return ([{"people": n, "annual_guideline": fpl_amount(year, area, n), f"monthly_{pct}pct": ceil(Fraction(fpl_amount(year, area, n)) * pct / 100 / 12)}
+             for n in sizes], source)
+
+
+def program_key(name: str) -> str:
+    rules, _ = data()
+    key = name.strip().lower()
+    if key not in rules["programs"]:
+        raise Usage(f"Unknown program {name!r}; use one of {', '.join(rules['programs'])}.")
+    return key
+
+
+def cmd_explain(args, db):
+    rules, _ = data()
+    if not args.program:
+        rows = [{"program": k, "name": v["name"]} for k, v in rules["programs"].items()]
+        emit(args, {"summary": f"{count(len(rows), 'program')} the screen knows", "programs": rows},
+             ["benefits explain snap --state <st>", "benefits screen --state <st> --household <n> --monthly-income <n>"])
+        return
+    key = program_key(args.program)
+    p = rules["programs"][key]
+    day = args.on or today(args)
+    area, state = "48", None
+    if args.state:
+        code, state = state_info(args.state)
+        area = state["area"]
+    limits, used = limits_table(key, area, day)
+    out = {field: p[field] for field in ("name", "what", "who", "income", "other", "noncitizens", "apply", "after", "appeal")
+           if field in p}
+    out = {"program": key, **out}
+    if limits:
+        out["limits_for"] = f"{AREAS[area]} on {day}"
+        out["limits"] = limits
+    if state:
+        info = {"state": state["name"], "medicaid_expansion": state["medicaid_expansion"]}
+        if key == "snap":
+            info.update({"program": state["snap"]["program"], "apply": state["snap"]["apply"] or state["snap"]["website"],
+                         "phone": state["snap"]["phone"]})
+            info["categorical_eligibility"] = ("; ".join(f"{r['who'].replace('_', ' ')} households up to {r['gross_pct']}% gross, "
+                                                         + ("no asset test" if r["asset_limit"] is None else f"assets up to {usd(r['asset_limit'])}")
+                                                         for r in state["bbce"]) or "not used; federal limits apply")
+        if key == "tanf":
+            info.update({"program": state["tanf"]["program"], "apply": state["tanf"]["url"]})
+        if state.get("medicaid_note") and key.startswith("medicaid"):
+            info["note"] = state["medicaid_note"]
+        out["state"] = info
+    out["sources"] = ([{"what": s["what"], "url": s["url"]} for s in p["sources"]] +
+                      [{"what": f"{name} ({effective})", "url": url} for name, url, effective in used])
+    emit(args, out, [f"benefits checklist {key}", f"benefits screen --state {args.state or '<st>'} --household <n> --monthly-income <n>"])
+
+
+def cmd_fpl(args, db):
+    rules, states = data()
+    if not 1 <= args.household <= MAX_HOUSEHOLD:
+        raise Usage(f"--household must be 1 to {MAX_HOUSEHOLD}.")
+    if args.year:
+        year = str(args.year)
+    else:
+        day = today(args)
+        year = next((y for y, t in sorted(rules["fpl"].items()) if covers(t, day)), None)
+        if year is None:
+            raise Failure("out_of_range", f"No poverty guidelines shipped for {day}; the data holds {', '.join(sorted(rules['fpl']))}. "
+                          "Pass --year to see one of those.")
+    table = fpl_table(year)
+    areas = list(AREAS)
+    if args.state:
+        areas = [state_info(args.state)[1]["area"]]
+    if args.percent is not None and not 0 < args.percent <= 1000:
+        raise Usage("--percent must be more than 0 and at most 1000.")
+    rows = []
+    for area in areas:
+        amount = size_value(table[area], args.household)
+        r = {"area": AREAS[area], "annual": amount, "monthly": plain_number(Fraction(amount) / 12)}
+        if args.percent is not None:
+            at = Fraction(amount) * args.percent / 100
+            r.update({"percent": plain_number(args.percent), "annual_at_percent": plain_number(at),
+                      "monthly_at_percent": plain_number(at / 12)})
+        rows.append(r)
+    first = rows[0]
+    summary = f"{year} poverty guideline for {count(args.household, 'person', 'people')}: {usd(first['annual'])} a year in the {first['area']}"
+    if args.percent is not None:
+        summary += f"; {plain_number(args.percent)}% is {usd(Fraction(first['annual']) * args.percent / 100)}"
+    out = {"summary": summary, "guidelines": rows, "effective": table["effective"], "citation": table["citation"],
+           "source": table["source"]}
+    if args.percent is not None:
+        out["note"] = "Exact percentages; each program rounds in its own way (most round up to the next dollar)."
+    emit(args, out, [f"benefits fpl --household {args.household} --percent 138",
+                     f"benefits screen --state <st> --household {args.household} --monthly-income <n>"])
+
+
+def cmd_checklist(args, db):
+    rules, _ = data()
+    key = program_key(args.program)
+    p = rules["programs"][key]
+    pairs = (rules["common_documents"] if p["common_documents"] else []) + p["checklist"]
+    items = [{"item": a, "why": b} for a, b in pairs]
+    emit(args, {"summary": f"{count(len(items), 'item')} to gather for {p['name']}. Apply without waiting for every paper; "
+                           "the agency tells you what it still needs.",
+                "documents": items, "apply": p["apply"]},
+         [f"benefits explain {key}", f"benefits track {key} applied --on <date>"])
+
+
+# ── Tracking applications ────────────────────────────────────────────────
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, program TEXT NOT NULL, event TEXT NOT NULL,
+  occurred TEXT NOT NULL, recorded TEXT NOT NULL, note TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS events_program ON events(program, occurred);
+"""
+
+
+def store() -> sqlite3.Connection:
+    base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local", "state")
+    path = Path(base) / "comis-benefits" / "benefits.db"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=10)
+    db.row_factory = sqlite3.Row
+    db.executescript(SCHEMA_SQL)
+    return db
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def next_step(program: str, event: str, on: date) -> tuple[date | None, str, str]:
+    """The next date that matters after an event, with the rule behind it."""
+    group = "medicaid" if program.startswith("medicaid") else program
+    if event == "applied":
+        if group == "snap":
+            return (on + timedelta(days=30), "the state must decide by this date; a household with almost no money can ask for "
+                    "expedited service (7 days)", "7 CFR 273.2(g)(1) and 273.2(i)(3)")
+        if group == "medicaid":
+            days = 90 if program == "medicaid-disability" else 45
+            return (on + timedelta(days=days), f"the state must decide within {days} days (90 when disability is the basis)",
+                    "42 CFR 435.912(c)(3)")
+        return None, "no federal decision deadline; ask the agency when to expect an answer", ""
+    if event == "interview":
+        return None, "send every paper the worker asks for by the date on the request, or ask for more time", ""
+    if event == "approved":
+        return None, f"write down the renewal date on the notice and record it: benefits track {program} renewal --on <date>", ""
+    if event in ("denied", "reduced"):
+        keep = " To keep benefits during the appeal, ask before the change date on the notice." if event == "reduced" else ""
+        if group == "snap":
+            return on + timedelta(days=90), "ask for a fair hearing by this date." + keep, "7 CFR 273.15(g) and (k)"
+        if group == "medicaid":
+            return (on + timedelta(days=90), "ask for a fair hearing by this date at the latest; your state may allow fewer days, so check the notice." + keep,
+                    "42 CFR 431.221(d) and 431.230")
+        if group == "aca":
+            return on + timedelta(days=90), "appeal the marketplace decision by this date.", "45 CFR 155.520(b)"
+        if group == "ssi":
+            if event == "reduced":
+                return (on + timedelta(days=15), "appeal by this date to keep payments; the last day to ask for reconsideration is "
+                        f"{on + timedelta(days=65)}.", "20 CFR 416.1336(b), 416.1409 and 416.1401")
+            return (on + timedelta(days=65), "ask for reconsideration (60 days from receipt, which SSA assumes is 5 days after the "
+                    "notice date).", "20 CFR 416.1409 and 416.1401")
+        if group == "wic":
+            return on + timedelta(days=60), "ask for a fair hearing; the state may allow longer.", "7 CFR 246.9(e)"
+        return None, "read the notice for the hearing deadline and how to ask", ""
+    if event == "appealed":
+        return None, f"watch for the hearing date and gather papers: benefits checklist {program}", ""
+    if event == "renewal":
+        return on, "renew by this date or benefits stop", ""
+    return None, "closed", ""
+
+
+def cmd_track(args, db):
+    key = program_key(args.program)
+    if args.event not in EVENTS:
+        raise Usage(f"Unknown event {args.event!r}; use one of {', '.join(EVENTS)}.")
+    on = args.on or today(args)
+    note = (args.note or "").strip()
+    if len(note) > 300:
+        raise Usage("Keep --note under 300 characters; never put ID or account numbers in it.")
+    db.execute("INSERT INTO events (program, event, occurred, recorded, note) VALUES (?, ?, ?, ?, ?)",
+               (key, args.event, on.isoformat(), now(), note))
+    db.commit()
+    by, step, rule = next_step(key, args.event, on)
+    emit(args, {"summary": f"Recorded {key} {args.event} on {on}.", "program": key, "event": args.event, "on": on.isoformat(),
+                "next": step, "by": by.isoformat() if by else None, "rule": rule or None},
+         ["benefits due", f"benefits checklist {key}"])
+
+
+def cmd_due(args, db):
+    rows = db.execute("SELECT e.program, e.event, e.occurred, e.note FROM events e WHERE e.id = (SELECT id FROM events "
+                      "WHERE program = e.program ORDER BY occurred DESC, id DESC LIMIT 1) ORDER BY e.program").fetchall()
+    day = today(args)
+    items = []
+    for r in rows:
+        if r["event"] == "closed":
+            continue
+        by, step, rule = next_step(r["program"], r["event"], date.fromisoformat(r["occurred"]))
+        items.append({"program": r["program"], "event": r["event"], "on": r["occurred"],
+                      "by": by.isoformat() if by else None, "overdue": bool(by and by < day), "next": step, "rule": rule or None})
+    items.sort(key=lambda i: (i["by"] is None, i["by"] or ""))
+    overdue = sum(1 for i in items if i["overdue"])
+    if not items:
+        emit(args, {"summary": "No applications tracked. After the owner applies, record it.", "due": []},
+             ["benefits track <program> applied --on <date>"])
+        return
+    emit(args, {"summary": f"{count(len(items), 'tracked program')}, {count(overdue, 'date')} already passed", "due": items},
+         [f"benefits track {items[0]['program']} <event> --on <date>", f"benefits checklist {items[0]['program']}"])
+
+
+# ── Command line ─────────────────────────────────────────────────────────
+
+def build_parser() -> Parser:
+    common = Parser(add_help=False)
+    common.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="print JSON instead of TOON")
+    # A fixed date for tests and replays; suppressed like --json.
+    common.add_argument("--today", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
+    parser = Parser(prog="benefits", description="US benefits screener for the benefits skill.", parents=[common])
+    sub = parser.add_subparsers(dest="command", required=True, parser_class=Parser)
+
+    def command(name, run, help_text, needs_store=False):
+        p = sub.add_parser(name, parents=[common], help=help_text)
+        p.set_defaults(run=run, needs_store=needs_store)
+        return p
+
+    p = command("screen", cmd_screen, "rank the programs a household likely qualifies for")
+    p.add_argument("--state", required=True, help="two-letter state code, such as CO or DC")
+    p.add_argument("--household", type=int, required=True, help="number of people")
+    p.add_argument("--monthly-income", type=money_arg, required=True, help="total monthly income before taxes, everyone")
+    p.add_argument("--earned", type=money_arg, help="the part of that income from work")
+    p.add_argument("--ages", help="every member's age, comma-separated, such as 34,33,6,2")
+    p.add_argument("--assets", type=money_arg, help="cash and bank balances, excluding the home and retirement accounts")
+    p.add_argument("--pregnant", action="store_true", help="someone in the household is pregnant")
+    p.add_argument("--disabled", action="store_true", help="someone in the household is blind or disabled")
+    p.add_argument("--homeless", action="store_true", help="the household has no fixed home")
+    p.add_argument("--gets", help=f"programs someone already gets: {', '.join(GETS)}")
+    p.add_argument("--shelter", type=money_arg, help="monthly rent or mortgage plus utilities the household pays")
+    p.add_argument("--dependent-care", type=money_arg, help="monthly child or adult care paid so someone can work or study")
+    p.add_argument("--child-support", type=money_arg, help="monthly child support the household pays")
+    p.add_argument("--medical", type=money_arg, help="monthly out-of-pocket medical costs of members 60 or older or disabled")
+    p.add_argument("--on", type=day_arg, help="screen as of this date, YYYY-MM-DD; default today")
+
+    p = command("explain", cmd_explain, "one program's rules in plain English, with limits and sources")
+    p.add_argument("program", nargs="?", help="a program key; leave out to list them")
+    p.add_argument("--state", help="show the state's links and its area's limits")
+    p.add_argument("--on", type=day_arg, help="limits as of this date; default today")
+
+    p = command("fpl", cmd_fpl, "the HHS poverty guideline for a household size")
+    p.add_argument("--household", type=int, required=True)
+    p.add_argument("--year", type=int, help="guideline year; default the one in effect today")
+    p.add_argument("--percent", type=money_arg, help="also show this percentage of the guideline, such as 138")
+    p.add_argument("--state", help="show only the table for this state (Alaska and Hawaii have their own)")
+
+    p = command("checklist", cmd_checklist, "documents to gather for a program")
+    p.add_argument("program")
+
+    p = command("track", cmd_track, "record an application event the owner reports", needs_store=True)
+    p.add_argument("program")
+    p.add_argument("event", help=", ".join(EVENTS))
+    p.add_argument("--on", type=day_arg, help="the date on the notice or of the event; default today")
+    p.add_argument("--note", help="a short note; never ID or account numbers")
+
+    command("due", cmd_due, "next dates for every tracked application", needs_store=True)
+    # Each command's usage line, computed once all its arguments exist.
+    for p in sub.choices.values():
+        p.set_defaults(usage=p.format_usage())
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    as_json = "--json" in (argv if argv is not None else sys.argv[1:])
+    args = None
+    try:
+        args = parser.parse_args(argv)
+        args.json = getattr(args, "json", False)
+        db = store() if args.needs_store else None
+        try:
+            return args.run(args, db) or 0
+        finally:
+            if db is not None:
+                db.close()
+    except Usage as error:
+        usage = error.usage or " ".join((getattr(args, "usage", None) or parser.format_usage()).split())
+        data = {"message": str(error), "code": "usage", "usage": usage}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except ValueError as error:
+        data = {"message": f"Bad value: {error}.", "code": "usage",
+                "usage": " ".join((getattr(args, "usage", None) or parser.format_usage()).split())}
+        print(json.dumps(data) if as_json else toon(data))
+        return 2
+    except Failure as error:
+        data = {"message": str(error), "code": error.code}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+    except sqlite3.Error as error:
+        data = {"message": f"The benefits store failed: {error}.", "code": "store"}
+        print(json.dumps(data) if as_json else toon(data))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
