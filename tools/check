@@ -217,6 +217,9 @@ def main(argv: list[str]) -> int:
             copy = directory / "scripts" / name
             if copy.exists() and copy.read_bytes() != content:
                 errors.append(f"scripts/{name} differs from core/{name}; run tools/sync-core")
+        # Comis imports one skill folder at a time, so a skill carries its own licence and notices.
+        if not (directory / "LICENSE.md").is_file():
+            errors.append("no LICENSE.md; add the skill to tools/notices.json and run tools/build-notices")
         if (directory / "scripts" / "comis_net.py").exists() and not (directory / "scripts" / "comis_core.py").exists():
             errors.append("scripts/comis_net.py needs scripts/comis_core.py beside it")
         allowed = expected.get(directory.name, {})
@@ -230,6 +233,11 @@ def main(argv: list[str]) -> int:
         for error in errors:
             print(f"  error: {error}")
         failed = failed or bool(errors)
+    stale = subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
+                           capture_output=True, text=True)
+    if stale.returncode:
+        print(stale.stdout.rstrip())
+        failed = True
     for name in expected:
         if not (ROOT / "skills" / name).is_dir():
             print(f"tools/findings.json names a skill that does not exist: {name}")

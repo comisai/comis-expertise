@@ -1,0 +1,311 @@
+{
+  "about": "Third-party material in each skill. tools/build-notices writes each skill's LICENSE.md and the root NOTICE from this file; tools/check fails when they differ.",
+  "repository": "Copyright (c) 2026 Comis contributors",
+  "skills": {
+    "sales": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 Ethan Rogers"
+        ],
+        "text": "Adapts knowledge, rules, signal names and detection patterns from Harvey (https://github.com/ethanplusai/harvey), version 0.3.0."
+      }
+    ],
+    "job-search": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 Mads Lorentzen"
+        ],
+        "text": "Adapts the fit-evaluation gates, scoring weights and thresholds, form-field rules and writing rules of ai-job-search (https://github.com/MadsLorentzen/ai-job-search), commit a011214d60f9."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 Santiago Fernández de Valderrama"
+        ],
+        "text": "Adapts the posting-legitimacy signals, evidence confidence tiers, follow-up timing, application states, never/always rules and job-board endpoint list of career-ops (https://github.com/career-ops-hq/career-ops), commit 7e3eabbb2f2b. \"career-ops\" is the trademark of its project; this skill is not affiliated with it and does not use its name."
+      }
+    ],
+    "health-appeals": [
+      {
+        "license": "Apache-2.0",
+        "copyright": [],
+        "text": "Adapts material from Fight Health Insurance (https://github.com/fighthealthinsurance/fighthealthinsurance), commit 246a256c8862: the plan-type split and dated, plan-filtered regulatory citations (mcp_server.py, regulatory_citations.py), the state regulator and consumer help data (static/state_help.json), the denial-reason guidance (static/denial_language.json), the denial-type patterns (fixtures/initial.yaml) and the algorithmic-review terms, vendors, weights and request wording (denials/algorithmic_review_detector.py). These files were changed: the code was rewritten in a standalone command, the state data was reshaped by tools/build-health-appeals-data.py, the text was reworded, and every deadline and law was rechecked against its primary source. The upstream repository has no NOTICE file."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 FairBill contributors"
+        ],
+        "text": "Adapts the medical-bill checklist and the structure of the request letters of fairbill (https://github.com/nathan8823/fairbill), commit f9b242274561."
+      }
+    ],
+    "small-business": [
+      {
+        "license": "Apache-2.0",
+        "copyright": [],
+        "text": "Adapts the payer classes, reminder tones and rules, review report and reply rules, support triage taxonomy and priorities, audit order, voice profile and the shared rules on untrusted content, personal data, mailbox scope and absent values of Anthropic's knowledge-work-plugins (https://github.com/anthropics/knowledge-work-plugins), commit e6b505348c39, files under small-business/ and customer-support/. The adapted files were changed: rewritten and shortened, connectors replaced by exports and Comis skills, categories rewritten for a small business, examples rewritten, and a reminder sequence, legal sources and the biz command added. The upstream repository has no NOTICE file."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2025 Corey Haines"
+        ],
+        "text": "Adapts the local search profile, citation and structured data guidance and the neutral review request of marketingskills (https://github.com/coreyhaines31/marketingskills), commit 55ff469422c3."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 agricidaniel"
+        ],
+        "text": "Follows the page checks of claude-seo (https://github.com/AgriciDaniel/claude-seo), commit 4b99de2f7de7 (scripts/parse_html.py and skills/seo-local/SKILL.md), rewritten for the Python standard library."
+      }
+    ],
+    "tax-credits": [
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "Uses the eligibility facts and the EIC Table method of IRS Direct File (https://github.com/IRS-Public/direct-file), commit e365f9f43446, restated in plain English, and parameter values from PSL Tax-Calculator (https://github.com/PSLmodels/Tax-Calculator), commit 7e2ce3d45292, extracted by tools/build-tax-credits-data.py and checked against IRS publications. Both are in the public domain in the US and dedicated worldwide under CC0 1.0 Universal. IRS forms, instructions and publications are works of the United States government. Neither the IRS nor the Tax-Calculator project endorses this skill."
+      }
+    ],
+    "benefits": [
+      {
+        "license": "ideas",
+        "copyright": [],
+        "text": "Its choice of programs was informed by MyFriendBen benefits-api (https://github.com/MyFriendBen/benefits-api, MPL-2.0, commit a4567230a621). It contains no code or text from that project. Its thresholds come from US government publications (public domain) and KFF's Medicaid expansion tracker (facts, cited)."
+      }
+    ],
+    "grants": [
+      {
+        "license": "Apache-2.0",
+        "copyright": [],
+        "text": "Adapts the go/no-go checks, organization profile, compliance-matrix and drafting rules, and post-award obligations of the grant-rfp-writer skill in Anthropic's knowledge-work-plugins (https://github.com/anthropics/knowledge-work-plugins), commit e6b505348c39. The adapted files (references/profile.md, references/go-no-go.md, references/writing.md, references/deadlines.md) were changed: rewritten, reorganized and extended for this skill. The upstream repository has no NOTICE file."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) Microsoft Corporation. All rights reserved."
+        ],
+        "text": "Adapts the claim-and-evidence model of the proposal-response skill in Microsoft's hve-core (https://github.com/microsoft/hve-core), commit 82b45073adde."
+      }
+    ],
+    "accounting-firm": [
+      {
+        "license": "Apache-2.0",
+        "copyright": [],
+        "text": "Adapts the month-end close checklist, matching tolerances, duplicate and missing-receipt rules and close gotchas of the close-management and reconciliation skills (finance/) and the month-end-prep skill (small-business/) in Anthropic's knowledge-work-plugins (https://github.com/anthropics/knowledge-work-plugins), commit e6b505348c39. The adapted material (references/data/close.json, references/month-end-close.md and the close command) was changed: shortened for a small bookkeeping client, connectors replaced by CSV exports, steps regrouped into business days after month end, and a bank-reconciliation summary added. The upstream repository has no NOTICE file. Its WISP template, notice explanations and consent statements adapt IRS Publication 5708, the IRS notice pages and Rev. Proc. 2013-14, works of the United States government."
+      }
+    ],
+    "consumer-debt": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 Open Accountant"
+        ],
+        "text": "Follows the payoff method of openaccountant/skills (https://github.com/openaccountant/skills), file personal/debt-payoff/SKILL.md, commit f5abe381f24b: monthly interest as the balance times APR over 12, and a paid-off debt's payment rolling to the next. Rewritten; no text copied."
+      },
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "Its letter templates are the Consumer Financial Protection Bureau's public sample letters, works of the United States government, with blanks turned into fields, options into flags and one missing word restored. Its rules come from the eCFR, the United States Code, the Federal Register, HHS and FTC pages, each cited in references/data/. Neither the CFPB nor the FTC endorses this skill."
+      }
+    ],
+    "creator-office": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2025 Corey Haines"
+        ],
+        "text": "Adapts the brand-side deal guidance of the influencer-marketing skill (usage rights, exclusivity, revision rounds, compensation models, rate cards) and the writing rules of the social skill of marketingskills (https://github.com/coreyhaines31/marketingskills), commit 55ff469422c3, turned around for the creator's side and rewritten."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 agricidaniel"
+        ],
+        "text": "Follows the first-hand experience and third-party content guidance of claude-seo (https://github.com/AgriciDaniel/claude-seo), commit 4b99de2f7de7, rewritten for sponsored blog posts."
+      },
+      {
+        "license": "Apache-2.0",
+        "copyright": [],
+        "text": "Adapts, through the small-business skill, the one-reminder-per-payer rule and the reminder contents of the invoice-chase skill in Anthropic's knowledge-work-plugins (https://github.com/anthropics/knowledge-work-plugins), commit e6b505348c39, small-business/skills/invoice-chase/. The adapted text was changed: rewritten for brand deals and agencies, with payer classes replaced by a step-based ladder. The upstream repository has no NOTICE file."
+      }
+    ],
+    "trades-office": [
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "Adapts no third-party code or text. Its rules restate US federal regulations and agency guidance (eCFR, Federal Register, FCC, FTC, EPA, CPSC, Ready.gov), which are works of the United States government, and facts from state statutes and manufacturers' warranty pages in its own words."
+      }
+    ],
+    "care": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 Peter Yang"
+        ],
+        "text": "Adapts the care-brief structure, the protection rules and the trial site-matching approach of fuck-cancer (https://github.com/petergyang/fuck-cancer), commit 3c5a9903bd7e. This skill is not affiliated with that project and does not use its name."
+      },
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "It reads public data from the National Library of Medicine (RxNav, DailyMed), openFDA, CMS (NPPES, Provider Data Catalog) and ClinicalTrials.gov. This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product. openFDA results are unvalidated."
+      }
+    ],
+    "digital-safety": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2018-2025 Mitchell Krog - github.com/mitchellkrogza",
+          "Copyright (c) 2018-2025 Nissar Chababy - github.com/funilrys",
+          "Copyright (c) 2018-2025 Phishing.Database Contributors - github.com/Phishing-Database"
+        ],
+        "text": "Ships a filtered snapshot of Phishing.Database (https://github.com/Phishing-Database/Phishing.Database), commit 12a20bf8dd2b: active hosts that use a commonly imitated brand's name."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2021 2factorauth (https://github.com/2factorauth) and Contributors.",
+          "Copyright (c) 2014-2020 Josh Davis"
+        ],
+        "text": "Ships selected fields of the 2FA Directory (https://github.com/2factorauth/twofactorauth), commit ac35c31b3332."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2013-2020 Robb Lewis, The JDM Contrib Team, & various contributors"
+        ],
+        "text": "Ships selected fields of jdm (https://github.com/jdm-contrib/jdm), commit 6566eb9523cf."
+      },
+      {
+        "license": "CC-BY-4.0",
+        "copyright": [
+          "(c) Alicia Sykes 2020"
+        ],
+        "text": "Its checklist is adapted from the Personal Security Checklist by Alicia Sykes (https://github.com/Lissy93/personal-security-checklist), commit cc27041690e2, licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: ids added; the password length raised from 12+ to 15 characters per NIST SP 800-63B-4; the periodic password change item rewritten per NIST SP 800-63B-4; one item left out; small-team items added."
+      }
+    ],
+    "personal-finance": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright James Long (Actual Budget)",
+          "Copyright (c) 2021 Sarvjeet Singh (lakshmi)",
+          "Copyright (c) 2018 Jack Morrissey (beyond-rule-4)",
+          "Copyright (c) 2018-2023 Michael Piper (Open Social Security)"
+        ],
+        "text": "Reimplements, in new code, the transaction rule stages, specificity scores and category learning of Actual Budget (https://github.com/actualbudget/actual, commit d5d6035a8f58); the 5/25 rebalancing bands and new-money method of lakshmi (https://github.com/sarvjeets/lakshmi, commit 34713c3a0b50); the financial-independence and coast arithmetic of beyond-rule-4 (https://github.com/JackMorrissey/beyond-rule-4, commit b68dda258779); and the Social Security claiming method of Open Social Security (https://github.com/MikePiper/open-social-security, commit a551ac731ffd). No code was copied. Its rules and data come from public-domain US sources (20 CFR part 404, 42 U.S.C. 402, Pub. L. 118-273, 90 FR 49047, the SEC's investor bulletin on fees and BLS CPI-U)."
+      }
+    ],
+    "travel": [
+      {
+        "license": "Unlicense",
+        "copyright": [],
+        "text": "Uses OurAirports data (https://github.com/davidmegginson/ourairports-data), commit 81d442d8361677cc3134bb18120409b1898c18ba: airport codes, names, cities, countries and coordinates, released to the public domain under The Unlicense. Neither OurAirports nor any government or regulator endorses this skill."
+      },
+      {
+        "license": "OGL-3.0",
+        "copyright": [],
+        "text": "Contains public sector information licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/): FCDO travel advice page slugs and UK261 and Limitation Act 1980 provisions restated in plain English."
+      },
+      {
+        "license": "OGL-Canada-2.0",
+        "copyright": [],
+        "text": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada): page slugs from Country Travel Advice and Advisories."
+      },
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "US State Department consular data, 14 CFR Parts 250, 254 and 260 and the cited Federal Register documents are works of the United States government; EU legislation and Court of Justice case law are restated with citations."
+      }
+    ],
+    "home-energy": [
+      {
+        "license": "Apache-2.0",
+        "copyright": [],
+        "text": "Adapts Rewiring America's incentive data (https://github.com/rewiringamerica/api.rewiringamerica.org), commit 9a606e504431: per-state incentives, programs, authorities and incentive relationships, low-income thresholds, geo groups, federal poverty levels and geography names. These files were changed: reshaped into dated rule files by tools/build-home-energy-data.py, Spanish text and incentives that ended before the snapshot dropped, and geography ids resolved to names. The energy command also follows the eligibility rules in the repository's src/lib, rewritten in Python. The upstream repository has no NOTICE file."
+      },
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2023 Code for Boston"
+        ],
+        "text": "Adapts the heat-load method of Code for Boston's home-energy-analysis-tool (https://github.com/codeforboston/home-energy-analysis-tool), commit 0e700f0d8356: the rules engine and its constants, rewritten in standard-library Python, and three of its example cases used in tests."
+      }
+    ],
+    "freelance-contracts": [
+      {
+        "license": "CC-BY-4.0",
+        "copyright": [
+          "Common Paper, Inc."
+        ],
+        "text": "Includes the Standard Terms of Common Paper's Professional Services Agreement (Version 1.1, https://github.com/CommonPaper/PSA, commit 3fb650a72d22), Mutual Non-Disclosure Agreement (Version 1.0, https://github.com/CommonPaper/Mutual-NDA, commit 2a3068b6c0ab) and Data Processing Agreement (Version 1.1, https://github.com/CommonPaper/DPA, commit 9f1c40d3fb0b), and cover pages adapted from Common Paper's, by Common Paper, Inc., used under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/). Changes: markup removed, clause numbers written out, one invisible character removed, the Mutual NDA's section 2 set to the posted Version 1.0 wording, and the cover pages rearranged and extended."
+      },
+      {
+        "license": "ideas",
+        "copyright": [
+          "Copyright (c) 2017 Zayin Krige",
+          "Copyright (c) 2025 Alireza Rezvani"
+        ],
+        "text": "Takes ideas, not text, from zkrige/freelancer_contract (https://github.com/zkrige/freelancer_contract, commit 8f88c5862d93, MIT) and alirezarezvani/claude-skills' contract-and-proposal-writer (https://github.com/alirezarezvani/claude-skills, commit 19392f7a0826, MIT)."
+      }
+    ],
+    "estate": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2013-2020 Robb Lewis, The JDM Contrib Team, & various contributors"
+        ],
+        "text": "references/data/accounts.json is adapted from jdm (https://github.com/jdm-contrib/jdm), _data/sites.json at commit 6566eb9523cf: English fields only; translations and email bodies dropped."
+      },
+      {
+        "license": "CC-BY-4.0",
+        "copyright": [
+          "Dean H. Saxe and contributors"
+        ],
+        "text": "references/plan.md, executor-brief.md and the device and account checklist steps are adapted from \"Digital Estate Inventory skill, by Dean H. Saxe and contributors, https://github.com/digital-estate-inventory/digital-estate-inventory, licensed under CC BY 4.0\" (https://creativecommons.org/licenses/by/4.0/), commit c554c9277bfc: condensed and reworded, with credentials replaced by where they are kept."
+      },
+      {
+        "license": "CC0-1.0",
+        "copyright": [],
+        "text": "The accounts-without-passwords table and the wishes list in references/plan.md take ideas from RalphHightower/EOL-RalphHightower (CC0 1.0), commit e10312be698d."
+      },
+      {
+        "license": "OGL-3.0",
+        "copyright": [],
+        "text": "references/data/uk.json and after-a-death-uk.md contain public sector information licensed under the Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)."
+      }
+    ],
+    "claims": [
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "Adapts no third-party code or text. Its rules come from US federal and state statutes and regulations and from US government works (eCFR, Federal Register, FEMA, Ready.gov, National Weather Service). It cites and summarizes the NAIC Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902, copyright 1997 National Association of Insurance Commissioners) without reproducing its text. This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA."
+      }
+    ],
+    "homeowner": [
+      {
+        "license": "MIT",
+        "copyright": [
+          "Copyright (c) 2026 Daniel Strader",
+          "Copyright (c) 2026 Matt Jones",
+          "Copyright (c) 2022 Mansueto Institute for Urban Innovation"
+        ],
+        "text": "Adapts its property-tax appeal method (go/no-go stop rules, sale window and size band, adjusting each sale toward the subject, gross-adjustment weights, the low-end opinion and evidence advice) from king-county-property-tax-appeal (https://github.com/chaoz23/king-county-property-tax-appeal), commit b075afe794cd; the assessor's default comparable criteria and the \"assessed above its own sale price\" flag from cook-county-tax-appeal-comps (https://github.com/mattjonesorg/cook-county-tax-appeal-comps), commit 37cbc704cd5d; and the non-arm's-length sale heuristics from model-sales-val (https://github.com/ccao-data/model-sales-val), commit 2a69391ab4ca, changed to measure each sale against the others with a 5% floor on the spread. All are rewritten in Python."
+      },
+      {
+        "license": "CC0-1.0",
+        "copyright": [],
+        "text": "Its amortization approach follows cfpb/amortize (https://github.com/cfpb/amortize), commit e48d0d4b7a6e, dedicated to the public domain under CC0 1.0 Universal."
+      }
+    ],
+    "real-estate": [
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "Adapts no third-party code or text. Its rules restate US government works (the United States Code, the Code of Federal Regulations, Federal Register notices, FBI IC3 publications and a 1995 HUD memorandum), state statutes, and facts from the National Association of REALTORS' public pages, in its own words."
+      }
+    ]
+  }
+}
