@@ -81,3 +81,184 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+The health-appeals skill (skills/health-appeals) adapts material from Fight
+Health Insurance (https://github.com/fighthealthinsurance/fighthealthinsurance),
+commit 246a256c8862, used under the Apache License, Version 2.0: the plan-type
+split and dated, plan-filtered regulatory citations (mcp_server.py,
+regulatory_citations.py), the state regulator and consumer help data
+(static/state_help.json), the denial-reason guidance (static/denial_language.json),
+the denial-type patterns (fixtures/initial.yaml) and the algorithmic-review
+terms, vendors, weights and request wording (denials/algorithmic_review_detector.py).
+These files were changed: the code was rewritten in a standalone command, the
+state data was reshaped by tools/build-health-appeals-data.py, the text was
+reworded, and every deadline and law was rechecked against its primary source.
+The project states that the majority of its code is under the Apache License
+2.0; the files used here carry no other licence. A copy of the Apache License 2.0 is in LICENSES/Apache-2.0.txt. The
+upstream repository has no NOTICE file.
+
+
+The health-appeals skill also adapts the medical-bill checklist and the
+structure of the request letters of fairbill
+(https://github.com/nathan8823/fairbill), commit f9b242274561, used under the
+MIT License:
+
+MIT License
+
+Copyright (c) 2026 FairBill contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+The small-business skill (skills/small-business) adapts the payer classes,
+reminder tones and rules, review report and reply rules, support triage
+taxonomy and priorities, audit order, voice profile and the shared rules on
+untrusted content, personal data, mailbox scope and absent values of
+Anthropic's knowledge-work-plugins
+(https://github.com/anthropics/knowledge-work-plugins), commit e6b505348c39,
+files under small-business/ and customer-support/, used under the Apache
+License, Version 2.0. The adapted files were changed: rewritten and
+shortened, connectors replaced by exports and Comis skills, categories
+rewritten for a small business, examples rewritten, and a reminder sequence,
+legal sources and the biz command added. A copy of the Apache License 2.0 is in LICENSES/Apache-2.0.txt. The
+upstream repository has no NOTICE file.
+
+
+The small-business skill also adapts the local search profile, citation and
+structured data guidance and the neutral review request of marketingskills
+(https://github.com/coreyhaines31/marketingskills), commit 55ff469422c3,
+used under the MIT License:
+
+MIT License
+
+Copyright (c) 2025 Corey Haines
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+The small-business skill also follows the page checks of claude-seo
+(https://github.com/AgriciDaniel/claude-seo), commit 4b99de2f7de7
+(scripts/parse_html.py and skills/seo-local/SKILL.md), rewritten for the
+Python standard library, used under the MIT License:
+
+MIT License
+
+Copyright (c) 2026 agricidaniel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+The grants skill (skills/grants) adapts the go/no-go checks, organization
+profile, compliance-matrix and drafting rules, and post-award obligations of
+the grant-rfp-writer skill in Anthropic's knowledge-work-plugins
+(https://github.com/anthropics/knowledge-work-plugins), commit e6b505348c39,
+used under the Apache License, Version 2.0. The adapted files
+(references/profile.md, references/go-no-go.md, references/writing.md,
+references/deadlines.md) were changed: rewritten, reorganized and extended
+for this skill. A copy of the Apache License 2.0 is in LICENSES/Apache-2.0.txt. The
+upstream repository has no NOTICE file.
+
+
+The grants skill also adapts the claim-and-evidence model of the
+proposal-response skill in Microsoft's hve-core
+(https://github.com/microsoft/hve-core), commit 82b45073adde, used under the
+MIT License:
+
+MIT License
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+The tax-credits skill (skills/tax-credits) uses public-domain sources:
+
+- IRS Direct File (https://github.com/IRS-Public/direct-file), commit
+  e365f9f43446010af36cccf7edecc52953c00fe9: the eligibility facts and the
+  EIC Table method in its fact dictionaries, restated in plain English. A
+  work of the United States government, in the public domain in the US and
+  dedicated worldwide under CC0 1.0 Universal.
+- PSL Tax-Calculator (https://github.com/PSLmodels/Tax-Calculator), commit
+  7e2ce3d45292e1030cf6c235f4572dd4a22f52cf: parameter values from
+  taxcalc/policy_current_law.json, extracted by
+  tools/build-tax-credits-data.py and checked against IRS publications. In
+  the public domain in the US and dedicated worldwide under CC0 1.0
+  Universal.
+- IRS revenue procedures, notices, forms, instructions and publications,
+  works of the United States government; each figure cites its document in
+  skills/tax-credits/references/data/params-<year>.json.
+
+Neither the IRS nor the Tax-Calculator project endorses this skill.
+
+
+The benefits skill's (skills/benefits) choice of programs was informed by
+MyFriendBen benefits-api (https://github.com/MyFriendBen/benefits-api,
+MPL-2.0, commit a4567230a621d068ce917cf0ef99f614f81850eb). It contains no code
+or text from that project. Its thresholds come from US government
+publications (public domain) and KFF's Medicaid expansion tracker (facts,
+cited).
