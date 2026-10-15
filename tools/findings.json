@@ -1,6 +1,21 @@
 {
+  "care": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The shared network module reads public health data with Python's urlopen, through the workbench proxy and the Gate. It downloads no code, runs nothing it reads and sends no key. The hosts are rxnav.nlm.nih.gov, api.fda.gov, dailymed.nlm.nih.gov, npiregistry.cms.hhs.gov, data.cms.gov and clinicaltrials.gov. No search carries a person's name or identifiers."
+  },
+  "claims": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The shared network module reads public disaster data with Python's urlopen, through the workbench proxy and the Gate, only for claim fema check and claim alerts. It downloads no code and runs nothing it reads. The hosts are www.fema.gov (OpenFEMA) and api.weather.gov (National Weather Service), keyless, HTTPS GET only."
+  },
+  "digital-safety": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The shared network module reads with Python's urlopen, through the workbench proxy and the Gate. Only safety pwned uses it: one HTTPS GET to api.pwnedpasswords.com carrying the first five characters of a SHA-1 hash, never a password. It downloads no code and runs nothing it reads. Every other command reads only shipped data and the owner's own files."
+  },
   "grants": {
     "scripts/grants: runtime fetch or curl | bash prerequisite": "The command reads public funding data with Python's urlopen, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. The hosts are www.grants.gov and prod-grants-gov-chatbot.s3.amazonaws.com (the daily Grants.gov database extract), www.nsf.gov, api.nsf.gov and projects.propublica.org. It never reads SAM.gov."
+  },
+  "home-energy": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The optional network reads go through the shared module, which uses Python's urlopen for HTTPS GET only, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. Hosts: archive-api.open-meteo.com, data.energystar.gov, re.jrc.ec.europa.eu, and, only with a key the Gate adds as a header, developer.nlr.gov and api.rewiringamerica.org. Every other command reads only the skill's own data and the owner's files."
+  },
+  "homeowner": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The shared network module reads with Python's urlopen, through the workbench proxy and the Gate. Only home bench uses it: two keyless GETs to the HMDA Data Browser (ffiec.cfpb.gov, which redirects to files.ffiec.cfpb.gov). It downloads no code and runs nothing it reads. Every other command reads only the skill's own data and the owner's files."
   },
   "job-search": {
     "scripts/jobs: runtime fetch or curl | bash prerequisite": "The command reads public job data with Python's urlopen, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. The hosts are the job-board vendors' public APIs (boards-api.greenhouse.io, api.lever.co, api.ashbyhq.com, apply.workable.com, api.smartrecruiters.com, <name>.bamboohr.com, <name>.jobs.personio.de, <name>.teamtailor.com, <name>.breezy.hr, api.rippling.com), the feeds (remotive.com, remoteok.com, himalayas.app, jobicy.com, arbeitnow.com, weworkremotely.com) and hn.algolia.com."
@@ -10,5 +25,11 @@
   },
   "small-business": {
     "scripts/biz: runtime fetch or curl | bash prerequisite": "The biz seo command reads one public web page the agent names with Python's urlopen, through the workbench proxy and the Gate, to check its local search basics. It downloads no code and runs nothing it reads. Every other command reads only the owner's own files."
+  },
+  "trades-office": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The shared network module reads with Python's urlopen, through the workbench proxy and the Gate. Only trades recalls uses it: one keyless HTTPS GET of CPSC's public recall service at www.saferproducts.gov. It downloads no code and runs nothing it reads. Every other command reads only the owner's own files."
+  },
+  "travel": {
+    "scripts/comis_net.py: runtime fetch or curl | bash prerequisite": "The shared network module reads public travel advice with Python's urlopen, through the workbench proxy and the Gate. It downloads no code and runs nothing it reads. The hosts are cadataapi.state.gov (US State Department), www.gov.uk (UK FCDO travel advice) and data.international.gc.ca (Canada's travel advice feed), all keyless GETs."
   }
 }
