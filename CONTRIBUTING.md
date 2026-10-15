@@ -70,6 +70,9 @@ program can check.
     values such as `example.com` and `user_a`.
 13. No claim without a check. A skill's status in the README says which
     checks ran: unit tests, the Comis import rehearsal, a model evaluation.
-14. Adapted content keeps its licence and is credited in `NOTICE`.
+14. Adapted content keeps its licence and is credited in
+    `tools/notices.json`. `tools/build-notices` writes each skill's
+    `LICENSE.md` and the root `NOTICE` from it; Comis imports one skill folder
+    at a time, so the notices must travel inside the folder.
 15. Plain English and short sentences. Use Comis's words: owner, chief of
     staff, worker, task, Gate, vault.
