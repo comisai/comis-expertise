@@ -1,0 +1,50 @@
+{
+ "about": "Federal timing for the Closing Disclosure on most consumer mortgages (Regulation Z, the TILA-RESPA integrated disclosure rule). The lender, not the agent, owes these; realty shows the dates so the agent can ask the lender in time. Contract deadlines are not here: they come from the contract the owner enters, because state forms differ.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "trid-cd-timing",
+   "kind": "cd-timing",
+   "days": 3,
+   "summary": "The creditor must ensure the consumer receives the Closing Disclosure no later than three business days before consummation (timeshares excepted).",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "12 CFR 1026.19(f)(1)(ii)(A)", "url": "https://www.ecfr.gov/current/title-12/section-1026.19"}
+  },
+  {
+   "id": "trid-cd-receipt",
+   "kind": "cd-receipt",
+   "days": 3,
+   "summary": "A Closing Disclosure not given in person is considered received three business days after it is delivered or placed in the mail. The official comment's example: for a Thursday consummation, mailing on the Thursday before is in time.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "12 CFR 1026.19(f)(1)(iii); Supplement I, comment 19(f)(1)(ii)-2", "url": "https://www.ecfr.gov/current/title-12/part-1026/appendix-Supplement%20I%20to%20Part%201026"}
+  },
+  {
+   "id": "trid-business-day",
+   "kind": "business-day",
+   "summary": "For these timing rules a business day is every calendar day except Sundays and the legal public holidays in 5 U.S.C. 6103(a). When a fixed-date holiday falls on a Saturday and is observed on Friday, the Friday is still a business day.",
+   "fixed_date_holidays": ["01-01", "06-19", "07-04", "11-11", "12-25"],
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "12 CFR 1026.2(a)(6); Supplement I, comment 2(a)(6)-2", "url": "https://www.ecfr.gov/current/title-12/section-1026.2"}
+  },
+  {
+   "id": "trid-new-waiting-period",
+   "kind": "redisclosure",
+   "summary": "A corrected Closing Disclosure restarts the three-business-day wait when the APR becomes inaccurate, the loan product changes, or a prepayment penalty is added. Other changes need a corrected disclosure at or before consummation without a new wait.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "12 CFR 1026.19(f)(2)(i), (ii)", "url": "https://www.ecfr.gov/current/title-12/section-1026.19"}
+  },
+  {
+   "id": "trid-waiver",
+   "kind": "waiver",
+   "summary": "A consumer facing a bona fide personal financial emergency may modify or waive the wait after receiving the disclosure, with a dated written statement that describes the emergency, waives or modifies the wait and is signed by every consumer primarily liable; printed forms are not allowed.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "12 CFR 1026.19(f)(1)(iv)", "url": "https://www.ecfr.gov/current/title-12/section-1026.19"}
+  }
+ ]
+}

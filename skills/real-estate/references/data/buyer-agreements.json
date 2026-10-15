@@ -1,0 +1,35 @@
+{
+ "about": "The written buyer agreement practice change from the NAR settlement, as NAR states it. It binds MLS Participants in MLSs that adopted it; state law can require an agreement earlier or add terms. realty checks wording, not legal sufficiency; the broker's form and state law govern.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "nar-written-buyer-agreement",
+   "kind": "requirement",
+   "summary": "An MLS Participant working with a buyer must have a written agreement with the buyer before the buyer tours a home, in person or by live virtual tour. A home is a residential property of one to four units. Working with means providing brokerage services for the buyer, such as finding properties, arranging tours, negotiating or presenting offers; hosting an open house or showing a listing for the seller only is not working with the buyer. State law may require an agreement earlier.",
+   "items": [
+    {"id": "compensation", "text": "Specifies and conspicuously discloses the amount or rate of compensation the MLS Participant will receive from any source, or how it will be determined. It must be objectively ascertainable, not open-ended (not 'whatever the seller offers')."},
+    {"id": "no-exceed", "text": "States that the MLS Participant may not receive compensation from any source that exceeds the amount or rate agreed with the buyer."},
+    {"id": "negotiable", "text": "Discloses in conspicuous language that broker commissions are not set by law and are fully negotiable."},
+    {"id": "required-by-law", "text": "Includes any provisions required by law (the owner's state)."}
+   ],
+   "in_force_from": "2024-08-17",
+   "in_force_until": null,
+   "source": {"cite": "NAR, Written Buyer Agreements 101 (settlement paragraph 58(vi)); NAR settlement FAQ of 2024-10-29, questions 73, 74, 77 and 84", "url": "https://www.nar.realtor/the-facts/written-buyer-agreements-101"}
+  },
+  {
+   "id": "nar-suggested-provisions",
+   "kind": "suggested",
+   "summary": "Not required by the practice change, but NAR suggests considering them.",
+   "items": [
+    {"id": "services", "text": "The services the agent will provide."},
+    {"id": "term", "text": "The term of the agreement and how either side may end it."},
+    {"id": "equal-housing", "text": "The Equal Housing Opportunity statement."},
+    {"id": "wire-fraud", "text": "A warning about wire fraud."}
+   ],
+   "in_force_from": "2024-08-17",
+   "in_force_until": null,
+   "source": {"cite": "NAR, Written Buyer Agreements 101, Other Considerations", "url": "https://www.nar.realtor/the-facts/written-buyer-agreements-101"}
+  }
+ ]
+}
