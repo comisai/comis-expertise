@@ -1,0 +1,45 @@
+{
+  "about": "Short-stay entry rules for the Schengen area that apply to travellers who are not EU, EEA or Swiss citizens: passport validity and the 90/180-day limit. Country entry pages from the State Department and the FCDO are read live by `trip entry`; these rules are the EU law behind them.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2025-07-01", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "schengen-members",
+      "kind": "area",
+      "in_force_from": "2025-01-01",
+      "in_force_until": null,
+      "countries": ["AT", "BE", "BG", "HR", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "NO", "CH", "LI"],
+      "text": "29 countries: 25 EU member states (not Ireland or Cyprus) and Iceland, Norway, Switzerland and Liechtenstein. Bulgaria and Romania were the last to join, on 1 January 2025.",
+      "source": {"cite": "European Commission, Migration and Home Affairs, Schengen area (read 2026-10-15)", "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en"}
+    },
+    {
+      "id": "free-movement",
+      "kind": "area",
+      "in_force_from": null,
+      "in_force_until": null,
+      "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "NO", "CH", "LI"],
+      "text": "Citizens of EU, EEA and Swiss states are not third-country nationals; the third-country rules below do not apply to their passports.",
+      "source": {"cite": "Regulation (EU) 2016/399 (Schengen Borders Code) Art. 2(5)-(6)", "url": "https://eur-lex.europa.eu/eli/reg/2016/399/oj"}
+    },
+    {
+      "id": "schengen-passport-validity",
+      "kind": "passport_validity",
+      "in_force_from": null,
+      "in_force_until": null,
+      "months_after_departure": 3,
+      "issued_within_years": 10,
+      "text": "For a short stay, a third-country national's travel document must be valid for at least three months after the intended date of leaving the Schengen area, and must have been issued within the previous 10 years.",
+      "source": {"cite": "Regulation (EU) 2016/399 (Schengen Borders Code) Art. 6(1)(a)", "url": "https://eur-lex.europa.eu/eli/reg/2016/399/oj"}
+    },
+    {
+      "id": "schengen-90-180",
+      "kind": "short_stay",
+      "in_force_from": null,
+      "in_force_until": null,
+      "max_days": 90,
+      "window_days": 180,
+      "text": "A short stay is no more than 90 days in any 180-day period, looking back over the 180 days before each day of stay. The day of entry counts as the first day of stay and the day of exit as the last. Days under a residence permit or long-stay visa do not count.",
+      "source": {"cite": "Regulation (EU) 2016/399 (Schengen Borders Code) Art. 6(1) and 6(2)", "url": "https://eur-lex.europa.eu/eli/reg/2016/399/oj"}
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "about": "Pre-trip checklist items. Each item is a pointer to the official page that decides it, not the rule itself; `when` says which trips get it. Dates in the text were read on the checked date and can change.",
+  "checked": "2026-10-15",
+  "items": [
+    {
+      "id": "passport-validity",
+      "topic": "documents",
+      "text": "Check the passport's expiry (and, for the Schengen area, its issue date) against the destination's rule: run `trip entry`.",
+      "link": "",
+      "when": {},
+      "source": "references/entry.md"
+    },
+    {
+      "id": "entry-rules",
+      "topic": "documents",
+      "text": "Read the destination's entry rules for this passport: the State Department country page for a US passport, FCDO 'Entry requirements' for a British passport, otherwise the destination government's official site or embassy.",
+      "link": "",
+      "when": {},
+      "source": "references/entry.md"
+    },
+    {
+      "id": "us-blank-pages",
+      "topic": "documents",
+      "text": "Check the blank passport pages the destination asks for; the State Department country page states it.",
+      "link": "https://travel.state.gov/",
+      "when": {"passport": ["US"]},
+      "source": "State Department country information"
+    },
+    {
+      "id": "esta",
+      "topic": "documents",
+      "text": "Visiting the US under the Visa Waiver Program needs an approved ESTA before boarding. Apply only on the official CBP site; other sites charge extra.",
+      "link": "https://esta.cbp.dhs.gov/",
+      "when": {"to": ["US"], "passport_not": ["US"]},
+      "source": "US Customs and Border Protection"
+    },
+    {
+      "id": "uk-eta",
+      "topic": "documents",
+      "text": "Most visitors to the UK, Jersey, Guernsey or the Isle of Man need an electronic travel authorisation (ETA, GBP 20) or a visa; British and Irish passport holders do not. Apply on GOV.UK, not a look-alike site.",
+      "link": "https://www.gov.uk/eta",
+      "when": {"to": ["GB", "JE", "GG", "IM"], "passport_not": ["GB", "IE"]},
+      "source": "GOV.UK, Get an electronic travel authorisation (ETA) to visit the UK (updated 2025-05-28)"
+    },
+    {
+      "id": "canada-eta",
+      "topic": "documents",
+      "text": "Check whether this passport needs a Canadian eTA or a visa to fly to Canada.",
+      "link": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",
+      "when": {"to": ["CA"], "passport_not": ["CA"]},
+      "source": "Immigration, Refugees and Citizenship Canada"
+    },
+    {
+      "id": "etias",
+      "topic": "documents",
+      "text": "ETIAS, the EU travel authorisation, is not in operation and takes no applications (official site, read 2026-10-15); the EU says it will announce the start date several months ahead and the fee will be EUR 20. Pay no website for it now.",
+      "link": "https://travel-europe.europa.eu/etias",
+      "when": {"to_area": "schengen", "passport_not_area": "free-movement"},
+      "source": "European Union, ETIAS official website (read 2026-10-15)"
+    },
+    {
+      "id": "ees",
+      "topic": "documents",
+      "text": "The EU Entry/Exit System is being rolled out at Schengen borders: on a first visit you may be asked for fingerprints and a photo at a booth. There is no fee.",
+      "link": "https://www.gov.uk/foreign-travel-advice/france/entry-requirements",
+      "when": {"to_area": "schengen", "passport_not_area": "free-movement"},
+      "source": "FCDO travel advice, France, Entry requirements (updated 2026-08-11)"
+    },
+    {
+      "id": "schengen-days",
+      "topic": "documents",
+      "text": "Keep the Schengen stay within 90 days in any 180: log past stays with `trip stay add` and check with `trip schengen`.",
+      "link": "",
+      "when": {"to_area": "schengen", "passport_not_area": "free-movement"},
+      "source": "Regulation (EU) 2016/399 Art. 6(1)-(2)"
+    },
+    {
+      "id": "advisories",
+      "topic": "safety",
+      "text": "Read the current travel advice: run `trip advisory <country>` and open the links for regional detail.",
+      "link": "",
+      "when": {},
+      "source": "references/advisories.md"
+    },
+    {
+      "id": "step",
+      "topic": "safety",
+      "text": "US citizens can enrol the trip in the State Department's Smart Traveler Enrollment Program to get embassy alerts.",
+      "link": "https://mytravel.state.gov/s/step",
+      "when": {"passport": ["US"]},
+      "source": "US Department of State"
+    },
+    {
+      "id": "insurance",
+      "topic": "insurance",
+      "text": "Check travel insurance: medical cover abroad and evacuation, cancellation and delay, pre-existing conditions, and any activity the trip includes. The FCDO 'Warnings and insurance' page and the State Department 'Health' section say what local care costs.",
+      "link": "",
+      "when": {},
+      "source": "FCDO travel advice; State Department country information"
+    },
+    {
+      "id": "health",
+      "topic": "health",
+      "text": "Check vaccines and health advice for the destination well before travel: CDC Travelers' Health destination pages; UK travellers can also use TravelHealthPro. Ask a doctor or travel clinic what applies to the traveller.",
+      "link": "https://wwwnc.cdc.gov/travel/destinations/list",
+      "when": {},
+      "source": "CDC Travelers' Health; TravelHealthPro (travelhealthpro.org.uk)"
+    },
+    {
+      "id": "medicines",
+      "topic": "health",
+      "text": "Check whether any medicine the traveller carries is restricted at the destination; the FCDO 'Health' page and the State Department 'Health' section say where to look.",
+      "link": "",
+      "when": {},
+      "source": "FCDO travel advice; State Department country information"
+    },
+    {
+      "id": "money",
+      "topic": "money",
+      "text": "Check currency and card use; convert prices with the exchange-rates skill. Tell the card issuer about the trip if it asks for that.",
+      "link": "",
+      "when": {},
+      "source": "Comis exchange-rates skill"
+    },
+    {
+      "id": "local-calendar",
+      "topic": "planning",
+      "text": "Check public holidays at the destination (holidays skill) and the forecast near departure (weather skill); find stops and departures with the transit skill.",
+      "link": "",
+      "when": {},
+      "source": "Comis holidays, weather and transit skills"
+    },
+    {
+      "id": "copies",
+      "topic": "documents",
+      "text": "Keep copies of the passport, tickets, insurance policy and booking confirmations somewhere reachable without the phone, and keep receipts for anything bought during a delay.",
+      "link": "",
+      "when": {},
+      "source": "references/rights.md"
+    },
+    {
+      "id": "driving",
+      "topic": "driving",
+      "text": "Check whether the destination asks for an International Driving Permit and how local road rules differ: State Department 'Travel and transportation' section or FCDO 'Safety and security' page.",
+      "link": "",
+      "when": {"flag": "driving"},
+      "source": "State Department country information; FCDO travel advice"
+    },
+    {
+      "id": "minor",
+      "topic": "documents",
+      "text": "A child travelling with one parent or another adult may need a consent letter or extra papers; check the destination's entry section for children.",
+      "link": "",
+      "when": {"flag": "minor"},
+      "source": "State Department country information; FCDO entry requirements"
+    },
+    {
+      "id": "pet-into-gb",
+      "topic": "pets",
+      "text": "Bringing a dog, cat or ferret into Great Britain: microchip, rabies vaccination, tapeworm treatment for dogs, the right pet document and an approved route; from a country outside the EU that GOV.UK does not list, a rabies blood test and a 3-month wait after the sample. Follow the GOV.UK guide step by step.",
+      "link": "https://www.gov.uk/bring-pet-to-great-britain",
+      "when": {"flag": "pet", "to": ["GB"]},
+      "source": "GOV.UK, Bringing your pet dog, cat or ferret to Great Britain, parts Blood tests for rabies and others (updated 2024-10-24), Open Government Licence v3.0"
+    },
+    {
+      "id": "pet-from-gb",
+      "topic": "pets",
+      "text": "Taking a dog, cat or ferret from Great Britain abroad: microchip, rabies vaccination, an animal health certificate for the EU and the destination's own rules.",
+      "link": "https://www.gov.uk/taking-your-pet-abroad",
+      "when": {"flag": "pet", "from": ["GB"]},
+      "source": "GOV.UK, Taking your pet dog, cat or ferret abroad, Open Government Licence v3.0"
+    },
+    {
+      "id": "pet-into-us",
+      "topic": "pets",
+      "text": "Bringing a dog into the US: CDC's rules depend on where the dog has been and where it was vaccinated; use CDC's dog import pages before booking.",
+      "link": "https://www.cdc.gov/importation/dogs/index.html",
+      "when": {"flag": "pet", "to": ["US"]},
+      "source": "CDC, Bringing a dog into the United States"
+    },
+    {
+      "id": "pet-from-us",
+      "topic": "pets",
+      "text": "Taking a pet out of the US: the destination sets the rules; APHIS explains health certificates endorsed by USDA and how to find an accredited vet.",
+      "link": "https://www.aphis.usda.gov/pet-travel",
+      "when": {"flag": "pet", "from": ["US"]},
+      "source": "USDA APHIS, Pet travel"
+    },
+    {
+      "id": "pet-other",
+      "topic": "pets",
+      "text": "For any other pet route, read the destination's official animal import rules and the airline's pet policy early; some routes need a rabies blood test and a wait of months before travel.",
+      "link": "",
+      "when": {"flag": "pet"},
+      "source": "references/checklist.md"
+    }
+  ]
+}

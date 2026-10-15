@@ -1,0 +1,85 @@
+{
+  "about": "Letter skeletons `trip letter` fills from the owner's facts and the rule in force. Fields in braces are filled by the command; a letter with a missing fact is refused, not left with a gap.",
+  "checked": "2026-10-15",
+  "letters": {
+    "compensation": {
+      "subject": "Compensation claim: flight {flight} on {date}, booking {booking}",
+      "body": [
+        "{written}",
+        "",
+        "{airline}",
+        "Customer relations",
+        "",
+        "Subject: {subject}",
+        "",
+        "Dear {airline},",
+        "",
+        "I was booked on flight {flight} from {origin_name} ({origin}) to {destination_name} ({destination}) on {date}, booking reference {booking}{party}.",
+        "",
+        "{event}",
+        "",
+        "{basis} The great circle distance from {origin} to {destination} is {distance} km, so the compensation is {amount} per passenger{reduction}.",
+        "",
+        "{extraordinary}",
+        "",
+        "Please pay {total} by bank transfer. I will send the account details when you confirm the claim. {care}",
+        "",
+        "{next_step}",
+        "",
+        "Yours faithfully,",
+        "",
+        "{passenger}"
+      ]
+    },
+    "refund": {
+      "subject": "Refund request: flight {flight} on {date}, booking {booking}",
+      "body": [
+        "{written}",
+        "",
+        "{airline}",
+        "Customer relations",
+        "",
+        "Subject: {subject}",
+        "",
+        "Dear {airline},",
+        "",
+        "I was booked on flight {flight} from {origin_name} ({origin}) to {destination_name} ({destination}) on {date}, booking reference {booking}{party}.",
+        "",
+        "{event} I did not accept the changed flight, a rebooking, a voucher or other compensation, and I do not accept a voucher now.",
+        "",
+        "Under 14 CFR 260.6, a covered carrier must give a full refund of the fare, taxes and fees in this case, to the original form of payment and without a processing fee. Under 14 CFR 260.2, a prompt refund is made within {timing}. Please refund {total} to the {payment} used for the booking.",
+        "",
+        "{next_step}",
+        "",
+        "Yours faithfully,",
+        "",
+        "{passenger}"
+      ]
+    },
+    "bag_fee": {
+      "subject": "Checked bag fee refund: flight {flight} on {date}, booking {booking}",
+      "body": [
+        "{written}",
+        "",
+        "{airline}",
+        "Customer relations",
+        "",
+        "Subject: {subject}",
+        "",
+        "Dear {airline},",
+        "",
+        "I was booked on flight {flight} from {origin_name} ({origin}) to {destination_name} ({destination}) on {date}, booking reference {booking}{party}.",
+        "",
+        "My checked bag was delivered {bag_hours} hours after the flight arrived. I filed a Mishandled Baggage Report with you{report}.",
+        "",
+        "Under 14 CFR 260.5, a checked bag delivered more than {limit} hours after arrival on this itinerary is significantly delayed, and the fee for it must be refunded promptly. Please refund the bag fee of {total} to the {payment} used for the booking, within {timing}.",
+        "",
+        "{next_step}",
+        "",
+        "Yours faithfully,",
+        "",
+        "{passenger}"
+      ]
+    }
+  }
+}
