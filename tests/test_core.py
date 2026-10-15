@@ -139,6 +139,11 @@ class CheckFixes(unittest.TestCase):
         self.assertTrue(core.lint("Send it TODO.")[0])
         self.assertTrue(core.lint("Dear [the client's name],")[0])
 
+    def test_a_bare_nine_digit_number_needs_an_ssn_label(self):
+        self.assertEqual(core.lint("See MLS# 202412345 for the listing.")[0], [])
+        self.assertTrue(core.lint("Her SSN is 123456789.")[0])
+        self.assertTrue(core.lint("Social Security number: 123456789")[0])
+
     def test_phrases_match_whole_words(self):
         self.assertEqual(core.lint("Thanks for the courtesy.", banned=("court",))[0], [])
         self.assertTrue(core.lint("We will see you in court.", banned=("court",))[0])
