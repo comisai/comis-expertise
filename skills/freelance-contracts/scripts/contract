@@ -1605,6 +1605,9 @@ def build():
     p.add_argument("--by", help="for a promise: the promised date")
     p.add_argument("--note")
     p.set_defaults(run=cmd_invoice_log)
+    # The core runner records usage for first-level commands only; nested ones record their own.
+    for nested in isub.choices.values():
+        nested.set_defaults(usage=nested.format_usage())
 
     p = sub.add_parser("chase", parents=[common], help="the next polite reminder for an invoice, as a draft")
     p.add_argument("number")

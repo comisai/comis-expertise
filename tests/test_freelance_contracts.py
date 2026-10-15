@@ -435,6 +435,7 @@ class Invoices(ContractTest):
         self.assertEqual((code, out["code"]), (1, "exists"))
         code, out = self.run_cli("invoice", "add", "--number", "9", "--client", "x", "--amount", "1", "--currency", "USD")
         self.assertEqual(code, 2)
+        self.assertTrue(out["usage"].startswith("usage: contract invoice add"))
 
     def test_reminders_escalate_politely_and_hold_when_they_should(self):
         self.run_cli("invoice", "add", "--number", "1042", "--contract", "1", "--amount", "4000", "--issued", "2026-10-01")
