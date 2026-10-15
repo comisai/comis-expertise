@@ -318,6 +318,13 @@
         "copyright": [],
         "text": "Its triage classes, cross-issue spotting and deadline warning steps were informed by the legal-clinic plugin in Anthropic's claude-for-legal (https://github.com/anthropics/claude-for-legal, Apache-2.0, commit 4a6c651889c9), and its small-claims checklists by Suffolk LIT Lab's docassemble-AssemblyLine (https://github.com/SuffolkLITLab/docassemble-AssemblyLine, MIT, commit eb37e033b08d) and Illinois Legal Aid Online's docassemble-SmallClaimsComplaint (https://github.com/IllinoisLegalAidOnline/docassemble-SmallClaimsComplaint, MIT, commit 311319b7007d). Its rules come from US federal and state statutes, regulations and court pages, EU and UK legislation, and California Privacy Protection Agency publications, each cited in references/data/."
       }
+    ],
+    "dating": [
+      {
+        "license": "public-domain",
+        "copyright": [],
+        "text": "Adapts no third-party code or text. Its scam signs, safety steps and legal notes restate US government works (FTC consumer advice and Data Spotlight, FBI IC3 public service announcements, Public Law 119-12 at govinfo.gov, US Department of Justice pages) in its own words, and cite facts from the public pages of Tinder, Hinge, Bumble, StopNCII.org, NCMEC, the 988 Lifeline, the National Domestic Violence Hotline, the Revenge Porn Helpline, GOV.UK, the NHS and the European Commission. None of them endorses this skill."
+      }
     ]
   }
 }
