@@ -1,0 +1,341 @@
+{
+ "about": "Appeal levels, filing windows and decision time limits by kind of US health coverage. Every window and time limit was read in the regulation text (eCFR, current to 2026-10-13) or the agency page named in its source, on 2026-10-15. The plan-type split follows Fight Health Insurance's mcp_server.py and regulatory_citations.py (Apache-2.0); the rules were rechecked at the source. The deadline printed on the owner's notice wins when it is earlier.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "through": "2027-12-31"},
+ "amount_in_controversy": {
+  "about": "Medicare minimum amounts in dispute for an ALJ hearing and for federal court.",
+  "2026": {"alj": 200, "court": 1960, "cite": "90 FR 55869 (2025-12-04)", "url": "https://www.federalregister.gov/documents/2025/12/04/2025-21879"},
+  "2027": {"alj": 200, "court": 2000, "cite": "91 FR 58681 (2026-09-16)", "url": "https://www.federalregister.gov/documents/2026/09/16/2026-19016/medicare-program-medicare-appeals-adjustment-to-the-amount-in-controversy-threshold-amounts-for"}
+ },
+ "notice_default": ["specific_reason", "plan_provision", "how_to_appeal", "external_review"],
+ "request_default": [
+  "the complete claim and appeal file, free of charge",
+  "the policy, guideline or criteria the decision relied on, with its version or date",
+  "the plan document pages that apply (summary plan description, evidence of coverage or certificate)",
+  "the name, specialty and credentials of each reviewer or medical expert consulted"
+ ],
+ "federal_contacts": [
+  {"name": "US Department of Labor, EBSA benefits advisors (employer plans)", "phone": "1-866-444-3272", "url": "https://www.askebsa.dol.gov/WebIntake/", "source": "dol.gov Ask EBSA page, checked 2026-10-15"},
+  {"name": "HHS-administered federal external review (MAXIMUS Federal Services)", "phone": "1-888-866-6205", "url": "https://www.cms.gov/cciio/programs-and-initiatives/consumer-support-and-information/csg-ext-appeals-facts", "source": "CMS page modified 2024-09-10, checked 2026-10-15"},
+  {"name": "Medicare (1-800-MEDICARE)", "phone": "1-800-633-4227", "url": "https://www.medicare.gov/", "source": "Fight Health Insurance state_help.json"},
+  {"name": "No Surprises Help Desk", "phone": "1-800-985-3059", "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights", "source": "CMS page modified 2026-10-05, checked 2026-10-15"},
+  {"name": "HealthCare.gov Marketplace", "phone": "1-800-318-2596", "url": "https://www.healthcare.gov/", "source": "Fight Health Insurance state_help.json"},
+  {"name": "OPM, FEHB disputed claims", "phone": "", "url": "https://www.opm.gov/frequently-asked-questions/insure-faq/health/my-plan-denied-my-claim-and-i-think-they-should-have-covered-the-services-what-can-i-do/", "source": "OPM FAQ, checked 2026-10-15"},
+  {"name": "VA decision reviews", "phone": "", "url": "https://www.va.gov/decision-reviews/", "source": "VA.gov, updated 2026-07-02"}
+ ],
+ "plans": {
+  "erisa": {
+   "label": "Private employer or union plan (ERISA)",
+   "aliases": ["employer", "union", "group", "self funded", "self insured", "fully insured employer", "employer private", "job"],
+   "how_to_tell": "Coverage through a private employer or a union. The letter often names ERISA or section 502(a). Ask HR whether the plan is fully insured or self-funded; that decides who oversees it and who runs external review.",
+   "law": "ERISA section 503 (29 U.S.C. 1133) and 29 CFR 2560.503-1; for plans that are not grandfathered, also 29 CFR 2590.715-2719 (the ACA appeal and external review rules).",
+   "route": "Self-funded: the US Department of Labor (EBSA, 1-866-444-3272) oversees the plan, and the state insurance department cannot decide the claim; external review goes to reviewers the plan contracts with, or the state process if the state opens it to these plans. Fully insured: the state insurance department also oversees the insurer and runs external review in most states.",
+   "levels": [
+    {"id": "internal", "name": "internal appeal", "decided_by": "the plan",
+     "file_within": {"days": 180}, "from": "receipt", "clock": "receipt of the denial",
+     "decide": {"pre": 30, "post": 60, "urgent_hours": 72},
+     "decision": "30 days for care not yet received (pre-service) and 60 days for a claim for care received (post-service); a plan with two required levels decides each in 15 and 30 days. Urgent care: 72 hours.",
+     "expedited": "Urgent care (waiting could seriously jeopardize life, health or the ability to regain maximum function, or a physician with knowledge of the condition says so) gets an expedited appeal, which may be asked orally and is decided within 72 hours. An expedited external review may be asked at the same time.",
+     "late": "a plan that misses its time limits or other claim rules may be treated as having denied the appeal, so the owner can go to external review or court (29 CFR 2560.503-1(l); 29 CFR 2590.715-2719(b)(2)(ii)(F)).",
+     "late_filing": "ERISA sets a floor of 180 days; ask the plan in writing whether it will accept a late appeal, and see references/getting-help.md.",
+     "source": {"cite": "29 CFR 2560.503-1(h)(3)(i), (h)(3)(vi), (i)(2), (m)(1)", "url": "https://www.ecfr.gov/current/title-29/section-2560.503-1"}},
+    {"id": "external", "name": "independent external review", "decided_by": "an independent review organization",
+     "file_within": {"months": 4, "overflow": "next_first"}, "from": "receipt", "clock": "receipt of the final internal denial", "state_windows": true, "window_kind": "at_least",
+     "decide": {"standard": 45, "urgent_hours": 72},
+     "decision": "The reviewer decides within 45 days of getting the request; expedited within 72 hours. A reversal binds the plan, which must cover or pay right away. Only for denials that turn on medical judgment, experimental treatment, No Surprises Act protections, parity limits or a rescission, and not for grandfathered plans except No Surprises Act matters.",
+     "expedited": "Expedited external review: decided within 72 hours (written confirmation within 48 hours of an oral decision).",
+     "late": "ask the reviewer or the plan for the status in writing.",
+     "source": {"cite": "29 CFR 2590.715-2719(d); 45 CFR 147.136(d)(2)(i), (d)(2)(iii)(B)(6), (d)(2)(iv), (d)(3)", "url": "https://www.ecfr.gov/current/title-45/section-147.136"}}
+   ],
+   "notice_must_include": ["specific_reason", "plan_provision", "how_to_appeal", "right_to_sue", "criteria_relied_on", "clinical_explanation", "claim_identity", "codes_available", "denial_code", "external_review", "consumer_help"],
+   "request": [
+    "copies of all documents, records and other information relevant to the claim, free of charge (29 CFR 2560.503-1(h)(2)(iii))",
+    "the internal rule, guideline, protocol or criteria relied on (2560.503-1(g)(1)(v)(A))",
+    "the identity of each medical expert whose advice was obtained (2560.503-1(h)(3)(iv))",
+    "the diagnosis and treatment codes and their meanings (29 CFR 2590.715-2719(b)(2)(ii)(E)(1))",
+    "the summary plan description and the plan document"
+   ],
+   "notes": [
+    "The appeal reviewer must not be the person who denied the claim or that person's subordinate, must give the denial no deference, and must consult a health care professional with the right training (29 CFR 2560.503-1(h)(3)(ii)-(iii)).",
+    "New evidence or a new rationale the plan relies on must be given to the owner free and in time to answer it (29 CFR 2590.715-2719(b)(2)(ii)(C)).",
+    "Grandfathered plans follow 29 CFR 2560.503-1 but not the ACA additions; external review then reaches only No Surprises Act matters.",
+    "After the appeals, ERISA section 502(a) allows a lawsuit; the plan may set a time limit for it. That is a lawyer's question."
+   ]
+  },
+  "marketplace": {
+   "label": "Individual plan (Marketplace or bought directly)",
+   "aliases": ["aca", "individual", "exchange", "healthcare gov", "obamacare", "state marketplace", "state marketplace affordable care act", "covered california", "individual market"],
+   "how_to_tell": "A plan the owner bought on HealthCare.gov, a state marketplace, or directly from an insurer, not through a job.",
+   "law": "45 CFR 147.136, which applies the 29 CFR 2560.503-1 standards with extra rules for individual coverage.",
+   "route": "The state insurance department oversees the insurer. External review runs through the state's process in 45 states and DC; in AL, FL, GA, TX and WI insurers use the HHS-administered federal process or contracted reviewers.",
+   "levels": [
+    {"id": "internal", "name": "internal appeal", "decided_by": "the insurer",
+     "file_within": {"days": 180}, "from": "receipt", "clock": "receipt of the denial",
+     "decide": {"pre": 30, "post": 60, "urgent_hours": 72},
+     "decision": "One level of internal appeal only. 30 days for care not yet received, 60 days for a claim for care received, 72 hours for urgent care. Coverage of ongoing treatment continues while the appeal is pending.",
+     "expedited": "Urgent care gets an expedited appeal, oral or written, decided within 72 hours; an expedited external review may be asked at the same time.",
+     "late": "an insurer that does not follow the rules may be treated as having denied the appeal, so the owner can go to external review (45 CFR 147.136(b)(2)(ii)(F), (b)(3)).",
+     "late_filing": "Ask the insurer in writing whether it accepts a late appeal for good cause, and call the state consumer help line.",
+     "source": {"cite": "45 CFR 147.136(b)(3)(ii)(G), (b)(3)(iii); 29 CFR 2560.503-1(h)(3)(i), (i)(2)", "url": "https://www.ecfr.gov/current/title-45/section-147.136"}},
+    {"id": "external", "name": "independent external review", "decided_by": "an independent review organization",
+     "file_within": {"months": 4, "overflow": "next_first"}, "from": "receipt", "clock": "receipt of the final internal denial", "state_windows": true, "window_kind": "at_least",
+     "decide": {"standard": 45, "urgent_hours": 72},
+     "decision": "Federal process: 45 days, expedited 72 hours. State processes must allow at least four months to file; some allow longer, and set their own decision times. A reversal binds the insurer.",
+     "expedited": "Expedited external review: decided within 72 hours.",
+     "late": "ask the state or the reviewer for the status in writing.",
+     "source": {"cite": "45 CFR 147.136(c)(2)(vi), (d)(2)(i), (d)(2)(iii)(B)(6), (d)(3)", "url": "https://www.ecfr.gov/current/title-45/section-147.136"}}
+   ],
+   "notice_must_include": ["specific_reason", "plan_provision", "how_to_appeal", "criteria_relied_on", "clinical_explanation", "claim_identity", "codes_available", "denial_code", "external_review", "consumer_help"],
+   "request": [
+    "copies of all documents, records and other information relevant to the claim, free of charge",
+    "the medical policy or criteria relied on",
+    "the diagnosis and treatment codes and their meanings (45 CFR 147.136(b)(3)(ii)(E))",
+    "the evidence of coverage or policy"
+   ],
+   "notes": [
+    "A drug not on the formulary: plans that cover essential health benefits must have an exception process, decided within 72 hours, or 24 hours in exigent circumstances, with an external exception review if denied (45 CFR 156.122(c))."
+   ]
+  },
+  "government": {
+   "label": "State or local government employer plan",
+   "aliases": ["public employer", "state employee", "local government", "county", "city", "school district", "employer state government", "employer other government", "non federal governmental"],
+   "how_to_tell": "Coverage through a state, county, city or school-district job. ERISA does not apply (29 U.S.C. 1003(b)(1)).",
+   "law": "45 CFR 147.136 for plans that are not grandfathered; state law for fully insured plans.",
+   "route": "The employer's benefits office runs the plan. A fully insured plan is also overseen by the state insurance department and uses the state's external review; a self-funded plan uses the HHS-administered federal process or a state process that binds it.",
+   "levels": [
+    {"id": "internal", "name": "internal appeal", "decided_by": "the plan",
+     "file_within": {"days": 180}, "from": "receipt", "clock": "receipt of the denial",
+     "decide": {"pre": 30, "post": 60, "urgent_hours": 72},
+     "decision": "30 days for care not yet received, 60 days for a claim for care received, 72 hours for urgent care.",
+     "expedited": "Urgent care gets an expedited appeal, decided within 72 hours; an expedited external review may be asked at the same time.",
+     "late": "a plan that does not follow the rules may be treated as having denied the appeal (45 CFR 147.136(b)(2)(ii)(F)).",
+     "source": {"cite": "45 CFR 147.136(b)(2); 29 CFR 2560.503-1(h)(3)(i), (i)(2)", "url": "https://www.ecfr.gov/current/title-45/section-147.136"}},
+    {"id": "external", "name": "independent external review", "decided_by": "an independent review organization",
+     "file_within": {"months": 4, "overflow": "next_first"}, "from": "receipt", "clock": "receipt of the final internal denial", "state_windows": true, "window_kind": "at_least",
+     "decide": {"standard": 45, "urgent_hours": 72},
+     "decision": "Federal process: 45 days, expedited 72 hours. A state process allows at least four months.",
+     "expedited": "Expedited external review: decided within 72 hours.",
+     "source": {"cite": "45 CFR 147.136(c)-(d)", "url": "https://www.ecfr.gov/current/title-45/section-147.136"}}
+   ],
+   "notice_must_include": ["specific_reason", "plan_provision", "how_to_appeal", "criteria_relied_on", "clinical_explanation", "claim_identity", "codes_available", "denial_code", "external_review", "consumer_help"],
+   "request": [
+    "copies of all documents, records and other information relevant to the claim, free of charge",
+    "the criteria relied on and the plan document pages that apply",
+    "the diagnosis and treatment codes and their meanings"
+   ],
+   "notes": ["Church plans are also outside ERISA and follow other rules; ask the plan for its appeal procedure."]
+  },
+  "medicare": {
+   "label": "Original Medicare (Parts A and B)",
+   "aliases": ["original medicare", "traditional medicare", "medicare regular", "part a", "part b", "medicare part a", "medicare part b", "fee for service medicare"],
+   "how_to_tell": "A red, white and blue Medicare card and a Medicare Summary Notice (MSN); no private plan between the owner and Medicare. For a drug denial under a Part D plan, use part_d.",
+   "law": "42 CFR Part 405, Subpart I.",
+   "route": "Medicare (1-800-633-4227) and the state's SHIP counselors. State insurance departments do not decide Medicare claims.",
+   "levels": [
+    {"id": "redetermination", "name": "redetermination", "decided_by": "the Medicare Administrative Contractor",
+     "file_within": {"days": 120}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the initial determination (the MSN)",
+     "decide": {"standard": 60},
+     "decision": "The contractor decides within 60 days of getting the request.",
+     "expedited": "No expedited track for a claim. For a hospital discharge or services ending at a skilled nursing facility, home health, hospice or rehabilitation facility, use a fast appeal (see the notes).",
+     "late": "ask the contractor in writing for the status.",
+     "late_filing": "Medicare may extend the deadline for good cause: ask in writing, say why it was late, and include evidence (42 CFR 405.942(b)).",
+     "source": {"cite": "42 CFR 405.942(a), 405.950(a)", "url": "https://www.ecfr.gov/current/title-42/section-405.942"}},
+    {"id": "reconsideration", "name": "reconsideration", "decided_by": "a Qualified Independent Contractor (QIC)",
+     "file_within": {"days": 180}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the redetermination",
+     "decide": {"standard": 60},
+     "decision": "The QIC decides within 60 days of getting the request.",
+     "late": "the QIC must offer to escalate the case to an ALJ; the owner asks in writing (42 CFR 405.970(c)-(d)).",
+     "source": {"cite": "42 CFR 405.962(a), 405.970(a)", "url": "https://www.ecfr.gov/current/title-42/section-405.962"}},
+    {"id": "alj", "name": "hearing before an Administrative Law Judge", "decided_by": "the Office of Medicare Hearings and Appeals",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the reconsideration",
+     "decide": {"standard": 90},
+     "decision": "Decided within 90 days of the request. The amount in dispute must be at least 200 dollars (2026 and 2027).",
+     "source": {"cite": "42 CFR 405.1014(c)(1), 405.1016(a); 90 FR 55869", "url": "https://www.ecfr.gov/current/title-42/section-405.1014"}},
+    {"id": "council", "name": "Medicare Appeals Council review", "decided_by": "the Medicare Appeals Council",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the ALJ decision",
+     "decision": "The Council reviews the ALJ decision.",
+     "source": {"cite": "42 CFR 405.1102(a)", "url": "https://www.ecfr.gov/current/title-42/section-405.1102"}},
+    {"id": "court", "name": "federal district court", "decided_by": "a federal court",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the Council decision",
+     "decision": "The amount in dispute must be at least 1,960 dollars in 2026 and 2,000 dollars in 2027. A lawyer's question.",
+     "source": {"cite": "42 CFR 405.1130, 405.1136(c)(2); 90 FR 55869; 91 FR 58681", "url": "https://www.ecfr.gov/current/title-42/section-405.1130"}}
+   ],
+   "notice_must_include": ["specific_reason", "how_to_appeal"],
+   "request": ["the Medicare Summary Notice and the claim details from the provider", "the medical records for the service", "the contractor's case file and the coverage rule it applied (a national or local coverage determination)"],
+   "notes": [
+    "Each deadline counts from receipt, which Medicare presumes is 5 days after the date on the notice; file_by counts from the notice date to be safe.",
+    "Leaving a hospital: ask the Quality Improvement Organization for a fast review no later than the day of discharge, in writing or by phone (42 CFR 405.1206(b)(1)).",
+    "Services ending at a skilled nursing facility, home health agency, hospice or rehabilitation facility: ask the Quality Improvement Organization by noon of the day after receiving the termination notice, which usually means noon the day before services end (42 CFR 405.1202(b)(1))."
+   ]
+  },
+  "medicare_advantage": {
+   "label": "Medicare Advantage plan (Part C)",
+   "aliases": ["ma", "part c", "medicare part c", "advantage", "medicare health plan"],
+   "how_to_tell": "A private plan card (not the red, white and blue Medicare card) for Medicare coverage, often with drug coverage built in. The denial is a Notice of Denial of Medical Coverage or an Integrated Denial Notice.",
+   "law": "42 CFR Part 422, Subpart M.",
+   "route": "The plan, then the independent review entity; Medicare (1-800-633-4227) and the state's SHIP counselors help. State insurance departments do not decide Medicare Advantage appeals.",
+   "levels": [
+    {"id": "reconsideration", "name": "reconsideration by the plan", "decided_by": "the Medicare Advantage plan",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the organization determination",
+     "decide": {"pre": 30, "post": 60, "urgent_hours": 72},
+     "decision": "30 days for a service not yet received, 60 days for payment, 7 days for a Part B drug, 72 hours expedited; the plan may extend by up to 14 days for services but not for drugs. If the plan upholds the denial in any part, it must send the case to the independent review entity itself.",
+     "expedited": "Ask for an expedited reconsideration, orally or in writing, when waiting could seriously jeopardize life, health or the ability to regain maximum function. If a physician says so, the plan must expedite. Decided within 72 hours. Not for payment of care already received.",
+     "late": "a missed deadline counts as upholding the denial, and the plan must send the file to the independent review entity (42 CFR 422.590(d), (g)); ask in writing.",
+     "late_filing": "The plan may extend the deadline for good cause; ask in writing and say why it was late (42 CFR 422.582(c)).",
+     "source": {"cite": "42 CFR 422.582(b), 422.584(c)(2), 422.590", "url": "https://www.ecfr.gov/current/title-42/section-422.582"}},
+    {"id": "ire", "name": "independent review entity", "decided_by": "the independent review entity", "auto": true,
+     "file_within": {"days": 0}, "from": "notice", "clock": "nothing to file: the plan forwards the case",
+     "decision": "The plan sends an upheld denial to the independent review entity; the owner files nothing but can send new evidence.",
+     "source": {"cite": "42 CFR 422.592(a)", "url": "https://www.ecfr.gov/current/title-42/section-422.592"}},
+    {"id": "alj", "name": "hearing before an Administrative Law Judge", "decided_by": "the Office of Medicare Hearings and Appeals",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the reconsidered determination",
+     "decision": "The amount in dispute must be at least 200 dollars (2026 and 2027).",
+     "source": {"cite": "42 CFR 422.602(b)(1), 422.600; 90 FR 55869", "url": "https://www.ecfr.gov/current/title-42/section-422.602"}},
+    {"id": "council", "name": "Medicare Appeals Council review", "decided_by": "the Medicare Appeals Council",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the ALJ decision",
+     "decision": "Part 405 rules apply.",
+     "source": {"cite": "42 CFR 422.608; 405.1102(a)", "url": "https://www.ecfr.gov/current/title-42/section-422.608"}},
+    {"id": "court", "name": "federal district court", "decided_by": "a federal court",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the Council decision",
+     "decision": "The amount in dispute must be at least 1,960 dollars in 2026 and 2,000 dollars in 2027. A lawyer's question.",
+     "source": {"cite": "42 CFR 422.612; 405.1130", "url": "https://www.ecfr.gov/current/title-42/section-422.612"}}
+   ],
+   "notice_must_include": ["specific_reason", "how_to_appeal", "expedited_process"],
+   "request": ["the plan's case file and the coverage criteria it applied", "the name and specialty of the physician or professional who reviewed a medical-necessity denial (42 CFR 422.566(d))", "the evidence of coverage pages that apply"],
+   "notes": [
+    "Medicare.gov says 65 days from the date on the notice; the rule is 60 days from receipt, presumed 5 days after the notice date. file_by counts 60 days from the notice date to be safe.",
+    "A Medicare Advantage plan must decide medical necessity on the person's own medical history, physician recommendations and clinical notes, not on an algorithm's larger data set alone (42 CFR 422.101(c)(1)(i); CMS FAQ of 2024-02-06).",
+    "Prior authorization decisions: since 2026-01-01 a plan has 7 days for a standard request for an item or service under its prior authorization rules (14 days for others) and 72 hours for an expedited one, and must give a specific reason for a denial (42 CFR 422.568(b)(1), 422.572, 422.122).",
+    "Leaving a hospital or services ending: the same Quality Improvement Organization fast appeals as Original Medicare apply."
+   ]
+  },
+  "part_d": {
+   "label": "Medicare Part D drug plan (or the drug part of a Medicare Advantage plan)",
+   "aliases": ["part d", "medicare part d", "medicare drug plan", "prescription drug plan", "pdp"],
+   "how_to_tell": "A Medicare prescription drug denial: a coverage determination or a refused exception request.",
+   "law": "42 CFR Part 423, Subpart M and Subpart U.",
+   "route": "The plan, then the independent review entity, which the owner must ask; Medicare (1-800-633-4227) and SHIP counselors help.",
+   "levels": [
+    {"id": "redetermination", "name": "redetermination by the plan", "decided_by": "the Part D plan",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the coverage determination",
+     "decide": {"standard": 7, "post": 14, "urgent_hours": 72},
+     "decision": "7 days for a drug not yet received, 14 days for payment, 72 hours expedited.",
+     "expedited": "Ask for an expedited redetermination when waiting could seriously harm health; decided within 72 hours. A first coverage determination takes 72 hours, or 24 hours expedited.",
+     "late": "if the plan misses its deadline, ask in writing and ask whether the case goes to the independent review entity.",
+     "source": {"cite": "42 CFR 423.582(b), 423.590, 423.568(b), 423.572(a)", "url": "https://www.ecfr.gov/current/title-42/section-423.582"}},
+    {"id": "ire", "name": "reconsideration by the independent review entity", "decided_by": "the independent review entity",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the redetermination",
+     "decide": {"standard": 7, "post": 14, "urgent_hours": 72},
+     "decision": "The owner or the prescriber must ask; the plan does not forward it. The entity follows the plan-level deadlines.",
+     "expedited": "Expedited reconsideration: 72 hours.",
+     "source": {"cite": "42 CFR 423.600(a), (d)", "url": "https://www.ecfr.gov/current/title-42/section-423.600"}},
+    {"id": "alj", "name": "hearing before an Administrative Law Judge", "decided_by": "the Office of Medicare Hearings and Appeals",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the IRE reconsideration",
+     "decision": "The amount in dispute must be at least 200 dollars (2026 and 2027); an expedited hearing may be asked.",
+     "source": {"cite": "42 CFR 423.2002(a)", "url": "https://www.ecfr.gov/current/title-42/section-423.2002"}},
+    {"id": "council", "name": "Medicare Appeals Council review", "decided_by": "the Medicare Appeals Council",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the ALJ decision",
+     "decision": "An expedited review may be asked.",
+     "source": {"cite": "42 CFR 423.2102(a)", "url": "https://www.ecfr.gov/current/title-42/section-423.2102"}},
+    {"id": "court", "name": "federal district court", "decided_by": "a federal court",
+     "file_within": {"days": 60}, "from": "receipt", "presumed_receipt_days": 5, "clock": "receipt of the Council decision",
+     "decision": "The amount in dispute must be at least 1,960 dollars in 2026 and 2,000 dollars in 2027. A lawyer's question.",
+     "source": {"cite": "42 CFR 423.2136; 90 FR 55869; 91 FR 58681", "url": "https://www.ecfr.gov/current/title-42/section-423.2136"}}
+   ],
+   "notice_must_include": ["specific_reason", "how_to_appeal", "expedited_process"],
+   "request": ["the plan's case file and the criteria it applied", "the formulary pages and any step-therapy rule that applies"],
+   "notes": ["Medicare.gov says 65 days from the date on the notice; the rule is 60 days from receipt, presumed 5 days after the notice date."]
+  },
+  "medicaid": {
+   "label": "Medicaid managed care plan (also CHIP managed care)",
+   "aliases": ["medicaid managed care", "medicaid mco", "medi cal", "masshealth", "chip", "managed medicaid", "medicaid plan"],
+   "how_to_tell": "Medicaid coverage through a private plan the state contracts with; the notice comes from the plan and calls itself an adverse benefit determination.",
+   "law": "42 CFR Part 438, Subpart F; state fair hearings under 42 CFR Part 431, Subpart E.",
+   "route": "The plan, then a state fair hearing run by the state Medicaid agency; the state's Medicaid managed care ombudsman helps. In some states the state insurance department's external review also applies.",
+   "levels": [
+    {"id": "plan_appeal", "name": "appeal to the plan", "decided_by": "the Medicaid plan",
+     "file_within": {"days": 60}, "from": "notice", "clock": "the date on the notice",
+     "decide": {"standard": 30, "urgent_hours": 72},
+     "decision": "30 days for a standard appeal, 72 hours expedited; up to 14 more days if the owner asks or the plan needs information and the delay helps the owner.",
+     "expedited": "Expedited when the plan agrees or the provider says waiting could seriously jeopardize life, physical or mental health, or the ability to attain, maintain or regain maximum function; decided within 72 hours.",
+     "late": "a plan that misses the notice or timing rules counts as having decided, so the owner may go straight to a state fair hearing (42 CFR 438.408(c)(3)).",
+     "source": {"cite": "42 CFR 438.402(c)(2)(ii), 438.408(b)-(c), 438.410", "url": "https://www.ecfr.gov/current/title-42/section-438.402"}},
+    {"id": "fair_hearing", "name": "state fair hearing", "decided_by": "the state Medicaid agency",
+     "file_within": {"days": 90}, "from": "notice", "clock": "the date on the plan's appeal decision", "window_kind": "at_least",
+     "decide": {"standard": 90},
+     "decision": "The state allows between 90 and 120 days to ask (the notice says which); file_by uses 90. The state ordinarily decides within 90 days; after an expedited plan appeal, within 3 working days of getting the case file.",
+     "expedited": "An expedited hearing is decided within 3 working days of the agency getting the plan's case file.",
+     "source": {"cite": "42 CFR 438.408(f)(2), 431.244(f)", "url": "https://www.ecfr.gov/current/title-42/section-438.408"}}
+   ],
+   "notice_must_include": ["specific_reason", "documents_free", "how_to_appeal", "fair_hearing", "expedited_process", "continued_benefits"],
+   "request": ["free copies of the case file, the records used and the medical necessity criteria (42 CFR 438.404(b)(2), 438.406(b)(5))", "the plan's member handbook pages that apply"],
+   "notes": [
+    "To keep a service going during the appeal, ask within 10 days of the plan sending the notice or by the date the change takes effect, whichever is later (42 CFR 438.420(a)). After a lost plan appeal, ask for the hearing and continued benefits within 10 days of that decision (438.420(c)(2)). The owner may have to repay if they lose.",
+    "Medicaid's own rules apply; the ACA appeal rules and ERISA do not."
+   ]
+  },
+  "medicaid_ffs": {
+   "label": "Medicaid outside a managed care plan (state fair hearing)",
+   "aliases": ["medicaid fee for service", "medicaid ffs", "fair hearing", "medicaid state", "medicaid eligibility"],
+   "how_to_tell": "The notice comes from the state Medicaid agency itself, not from a plan.",
+   "law": "42 CFR Part 431, Subpart E.",
+   "route": "A state fair hearing run by the state Medicaid agency; legal aid and the state's consumer help often assist.",
+   "levels": [
+    {"id": "fair_hearing", "name": "state fair hearing", "decided_by": "the state Medicaid agency",
+     "file_within": {"days": 90}, "from": "mailing", "clock": "the date the notice was mailed", "window_kind": "at_most",
+     "decide": {"standard": 90},
+     "decision": "Each state sets a reasonable time of no more than 90 days from the date the notice was mailed; the notice states it. The state ordinarily decides within 90 days of the request.",
+     "expedited": "Expedited hearings about services are decided within 3 working days; about eligibility, within 7 working days.",
+     "source": {"cite": "42 CFR 431.221(d), 431.244(f)", "url": "https://www.ecfr.gov/current/title-42/section-431.221"}}
+   ],
+   "notice_must_include": ["specific_reason", "how_to_appeal", "fair_hearing", "continued_benefits"],
+   "request": ["the case file and the rule the agency applied"],
+   "notes": [
+    "The agency must give notice at least 10 days before reducing or ending a service (42 CFR 431.211). Asking for a hearing before the date of action keeps the service going (431.230(a)).",
+    "The deadline printed on the notice governs and may be shorter than 90 days. Record it with `appeal track log <case> deadline --on <date>`."
+   ]
+  },
+  "fehb": {
+   "label": "Federal employee plan (FEHB)",
+   "aliases": ["federal employee", "federal employees health benefits", "employer federal government", "opm", "postal service health benefits", "pshb"],
+   "how_to_tell": "Coverage through a federal job or federal retirement. The plan brochure's Section 8 describes disputed claims.",
+   "law": "5 CFR 890.105.",
+   "route": "The carrier, then the Office of Personnel Management. ERISA and state external review do not apply.",
+   "levels": [
+    {"id": "reconsideration", "name": "reconsideration by the carrier", "decided_by": "the carrier",
+     "file_within": {"months": 6, "overflow": "clamp"}, "from": "notice", "clock": "the date of the denial notice",
+     "decide": {"standard": 30},
+     "decision": "The carrier has 30 days to affirm, pay or ask for more information; with information requested, 30 days after it arrives.",
+     "expedited": "Urgent care is not in the regulation; plan brochures set it. The 2026 Service Benefit Plan brochure decides urgent claims and reconsiderations within 72 hours and lets the owner ask OPM to review at the same time.",
+     "late": "if the carrier does not answer within 30 days, the owner may ask OPM to review, within 120 days of the reconsideration request (5 CFR 890.105(e)(1)(ii)).",
+     "source": {"cite": "5 CFR 890.105(b)", "url": "https://www.ecfr.gov/current/title-5/section-890.105"}},
+    {"id": "opm_review", "name": "review by OPM", "decided_by": "the Office of Personnel Management",
+     "file_within": {"days": 90}, "from": "notice", "clock": "the date of the carrier's decision",
+     "decide": {"standard": 90},
+     "decision": "OPM decides or sends a status notice within 90 days of the request.",
+     "source": {"cite": "5 CFR 890.105(e)", "url": "https://www.ecfr.gov/current/title-5/section-890.105"}}
+   ],
+   "notice_must_include": ["specific_reason", "how_to_appeal"],
+   "request": ["the carrier's case file and the medical policy it applied", "the plan brochure pages that apply"],
+   "notes": []
+  },
+  "va": {
+   "label": "Veterans Affairs health care, community care or CHAMPVA",
+   "aliases": ["veterans affairs", "veterans", "champva", "community care", "vha", "veterans health"],
+   "how_to_tell": "Care through VA, VA community care, or CHAMPVA for family members.",
+   "law": "38 U.S.C. 5104C (decision reviews); VHA Directive 1041 (clinical appeals).",
+   "route": "VA itself: the facility's patient advocate for clinical appeals, and VA decision reviews for benefit decisions such as community care or CHAMPVA payment. ERISA, the ACA appeal rules and state regulators do not apply.",
+   "levels": [
+    {"id": "decision_review", "name": "decision review (Higher-Level Review, Supplemental Claim or Board Appeal)", "decided_by": "VA",
+     "file_within": {"months": 12, "overflow": "clamp"}, "from": "notice", "clock": "the date on the decision letter",
+     "decision": "A Higher-Level Review or a Board Appeal must start within one year of the decision; a Supplemental Claim with new evidence can come later, but filing within the year protects the effective date.",
+     "source": {"cite": "38 U.S.C. 5104C(a)(1); 38 CFR 20.203(b)", "url": "https://www.va.gov/decision-reviews/"}}
+   ],
+   "notice_must_include": ["specific_reason", "how_to_appeal"],
+   "request": ["the decision letter and the evidence VA considered"],
+   "notes": [
+    "A clinical appeal (a disagreement with a medical decision, including eligibility for community care) has no filing deadline under VHA Directive 1041, but one filed 60 or more days after the decision is re-evaluated first. VA aims to decide within 45 business days, or 3 business days for community care eligibility."
+   ]
+  }
+ }
+}
