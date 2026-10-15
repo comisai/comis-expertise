@@ -1,0 +1,218 @@
+{
+ "about": "Rewiring America incentive data for Maryland, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "md-a-and-n-electric-cooperative": {
+   "name": "A & N Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-a-and-n-electric-cooperative"
+    ]
+   }
+  },
+  "md-baltimore-gas-and-electric": {
+   "name": "Baltimore Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-baltimore-gas-and-electric"
+    ]
+   }
+  },
+  "md-choptank-electric-cooperative": {
+   "name": "Choptank Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-choptank-electric-cooperative"
+    ]
+   }
+  },
+  "md-delmarva-power": {
+   "name": "Delmarva Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-delmarva-power"
+    ]
+   }
+  },
+  "md-easton-utilities": {
+   "name": "Easton Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-easton-utilities"
+    ]
+   }
+  },
+  "md-hagerstown-light-department": {
+   "name": "Hagerstown Light Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-hagerstown-light-department"
+    ]
+   }
+  },
+  "md-maryland-energy-authority": {
+   "name": "Maryland Energy Authority",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "md-pepco": {
+   "name": "Pepco",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-pepco"
+    ]
+   }
+  },
+  "md-potomac-edison": {
+   "name": "Potomac Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-potomac-edison"
+    ]
+   }
+  },
+  "md-quit-carbon-md": {
+   "name": "QuitCarbon-MD",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "md-southern-maryland-electric-cooperative": {
+   "name": "Southern Maryland Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "md-southern-maryland-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "md_baltimoreGasAndElectric_emPOWERMaryland": {
+   "name": "EmPOWER Maryland",
+   "url": "https://bgesmartenergy.com/residential/rebates-and-discounts",
+   "authority": "md-baltimore-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "md_baltimoreGasAndElectric_homePerformanceWithENERGYSTAR": {
+   "name": "Home Performance with ENERGYSTAR",
+   "url": "https://bgesmartenergy.com/residential/help-me-save/home-performance/rebates",
+   "authority": "md-baltimore-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "md_delmarvaPower_delmarvaPower'SApplianceRebateProgram": {
+   "name": "Delmarva Power's Appliance Rebate Program",
+   "url": "https://homeenergysavings.delmarva.com/md/residential/appliance-rebate-program",
+   "authority": "md-delmarva-power",
+   "authority_type": "utility"
+  },
+  "md_delmarvaPower_emPOWERMaryland": {
+   "name": "EmPOWER Maryland",
+   "url": "https://homeenergysavings.delmarva.com/md/residential/rebates",
+   "authority": "md-delmarva-power",
+   "authority_type": "utility"
+  },
+  "md_delmarvaPower_homePerformanceWithENERGYSTAR": {
+   "name": "Home Performance with ENERGYSTAR",
+   "url": "https://homeenergysavings.delmarva.com/md/residential/home-performance-with-energy-star-program",
+   "authority": "md-delmarva-power",
+   "authority_type": "utility"
+  },
+  "md_marylandEnergyAuthority_electricVehicleSupplyEquipmentRebateProgram": {
+   "name": "Electric Vehicle Supply Equipment Rebate Program",
+   "url": "https://energy.maryland.gov/transportation/pages/incentives_evserebate.aspx",
+   "authority": "md-maryland-energy-authority",
+   "authority_type": "state"
+  },
+  "md_pepco_emPOWERMaryland": {
+   "name": "EmPOWER Maryland",
+   "url": "https://homeenergysavings.pepco.com/md/residential/residential/rebates",
+   "authority": "md-pepco",
+   "authority_type": "utility"
+  },
+  "md_potomacEdison_emPOWERMaryland": {
+   "name": "EmPOWER Maryland",
+   "url": "https://www.firstenergycorp.com/save_energy/save_energy_maryland/for_your_home.html",
+   "authority": "md-potomac-edison",
+   "authority_type": "utility"
+  },
+  "md_potomacEdison_homePerformanceWithENERGYSTAR": {
+   "name": "Home Performance with ENERGYSTAR",
+   "url": "https://energysavemd-home.com/home-performance/",
+   "authority": "md-potomac-edison",
+   "authority_type": "utility"
+  },
+  "md_quitcarbon-Md_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "md-quit-carbon-md",
+   "authority_type": "other"
+  },
+  "md_southernMarylandElectricCooperative_sMECOResidentalPrograms": {
+   "name": "SMECO Residental Programs",
+   "url": "https://www.smeco.coop/energy-efficiency/saving-energy/",
+   "authority": "md-southern-maryland-electric-cooperative",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Allegany County": "24001",
+  "Anne Arundel County": "24003",
+  "Baltimore County": "24005",
+  "Baltimore city": "24510",
+  "Calvert County": "24009",
+  "Caroline County": "24011",
+  "Carroll County": "24013",
+  "Cecil County": "24015",
+  "Charles County": "24017",
+  "Dorchester County": "24019",
+  "Frederick County": "24021",
+  "Garrett County": "24023",
+  "Harford County": "24025",
+  "Howard County": "24027",
+  "Kent County": "24029",
+  "Montgomery County": "24031",
+  "Prince George's County": "24033",
+  "Queen Anne's County": "24035",
+  "Somerset County": "24039",
+  "St. Mary's County": "24037",
+  "Talbot County": "24041",
+  "Washington County": "24043",
+  "Wicomico County": "24045",
+  "Worcester County": "24047"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"MD-1","in_force_from":null,"in_force_until":null,"program":"md_baltimoreGasAndElectric_emPOWERMaryland","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"Up to $1,600 for the installation of a new ENERGY STAR Certified heat pump water heater.","source":{"cite":"EmPOWER Maryland","url":"https://bgesmartenergy.com/residential/rebates-and-discounts/heat-pump-water-heater"}},
+{"id":"MD-2","in_force_from":null,"in_force_until":null,"program":"md_potomacEdison_emPOWERMaryland","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"Up to $1,500 rebate on ENERGY STAR certified air-source heat pumps.","source":{"cite":"EmPOWER Maryland","url":"https://energysavemd-home.com/hvac/"}},
+{"id":"MD-3","in_force_from":null,"in_force_until":null,"program":"md_potomacEdison_emPOWERMaryland","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"Up to $800 rebate on ENERGY STAR certified ductless heat pumps.","source":{"cite":"EmPOWER Maryland","url":"https://energysavemd-home.com/hvac/"}},
+{"id":"MD-4","in_force_from":null,"in_force_until":null,"program":"md_potomacEdison_emPOWERMaryland","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"Up to $1,500 for the installation of a new ENERGY STAR certified heat pump water heater.","source":{"cite":"EmPOWER Maryland","url":"https://energysavemd-home.com/hvac/"}},
+{"id":"MD-5","in_force_from":null,"in_force_until":null,"program":"md_delmarvaPower_emPOWERMaryland","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"Up to $1,600 for the installation of a new ENERGY STAR Certified heat pump water heater.","source":{"cite":"EmPOWER Maryland","url":"https://homeenergysavings.delmarva.com/md/residential/appliance-rebate-program/overview/electric-heat-pump-water-heater"}},
+{"id":"MD-6","in_force_from":null,"in_force_until":null,"program":"md_pepco_emPOWERMaryland","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"Up to $1,600 for the installation of a new ENERGY STAR Certified heat pump water heater.","source":{"cite":"EmPOWER Maryland","url":"https://homeenergysavings.pepco.com/"}},
+{"id":"MD-7","in_force_from":null,"in_force_until":null,"program":"md_marylandEnergyAuthority_electricVehicleSupplyEquipmentRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":700},"text":"50% of Level 2 electric vehicle (EV) charger costs, up to $700.","source":{"cite":"Electric Vehicle Supply Equipment Rebate Program","url":"https://energy.maryland.gov/transportation/pages/incentives_evserebate.aspx"}},
+{"id":"MD-8","in_force_from":null,"in_force_until":null,"program":"md_southernMarylandElectricCooperative_sMECOResidentalPrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"Up to $1,600 for the installation of a new ENERGY STAR Certified heat pump water heater.","source":{"cite":"SMECO Residental Programs","url":"https://www.smeco.coop/energy-efficiency/residential-programs/appliance-rebates/heat-pump-water-heaters/"}}
+ ]
+}

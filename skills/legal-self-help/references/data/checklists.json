@@ -1,0 +1,96 @@
+{
+ "about": "Procedural checklists for an owner acting alone. They describe steps and papers, not legal strategy. The small-claims steps draw on the official court pages named in rules-us.json and on the order of questions in the Illinois Legal Aid Online small claims interview and Suffolk LIT Lab's AssemblyLine (both MIT), rewritten in this skill's words.",
+ "checked": "2026-10-15",
+ "lists": {
+  "before-filing": {
+   "title": "Before filing a small claim",
+   "source": "California, New York and Washington court self-help pages; Illinois Legal Aid Online small claims interview (ideas)",
+   "items": [
+    "Ask for what is owed in writing first, with a date to reply (legal demand). Keep a copy and proof of sending.",
+    "Check the claim is for money and within the court's limit (legal smallclaims <state> --amount <n>).",
+    "Check who may sue: some states let only individuals, or limit businesses.",
+    "Get the other side's exact legal name and address. For a business, look up its registered name and agent in the state's business registry.",
+    "Find the right court and county; the court's self-help pages say which.",
+    "Think about whether the other side can pay: a judgment is not payment, and the court does not collect it.",
+    "If the events are old, ask legal aid or a lawyer whether a time limit has run. This skill does not decide that.",
+    "Gather the evidence and put it in date order (legal evidence add, legal timeline).",
+    "Itemize the amount: each part, with the paper that shows it.",
+    "Check the filing fee and whether a fee waiver is available."
+   ]
+  },
+  "service": {
+   "title": "Serving the papers",
+   "source": "California Courts Self-Help Guide, Serve your claim; Washington Courts small claims brochure",
+   "items": [
+    "Find the service deadline before the hearing (legal deadline ca-small-claims-service --from <court date>, or wa-small-claims-service).",
+    "Use a server the state allows: an adult who is not a party, the sheriff, a process server, or certified mail where the state allows it. The owner does not serve the papers personally where that is not allowed.",
+    "Serve every defendant. For a business, serve its registered agent or the person the state names.",
+    "Get the proof of service back from the server and file it on time (California: at least 5 days before the hearing).",
+    "If the person cannot be found, ask the court clerk or the small claims advisor before the deadline passes."
+   ]
+  },
+  "hearing": {
+   "title": "Getting ready for the hearing",
+   "source": "California Courts Self-Help Guide; Washington Courts small claims brochure",
+   "items": [
+    "Confirm the date, time and courtroom with the clerk.",
+    "Bring the original papers and copies for the judge and the other side.",
+    "Bring a one-page timeline (legal timeline) and the itemized amount.",
+    "Print photos and messages, with their dates.",
+    "Ask witnesses to come, or ask the court how written statements are handled.",
+    "Ask for an interpreter early if one is needed.",
+    "Keep to the facts and the papers; the judge decides."
+   ]
+  },
+  "evidence": {
+   "title": "Keeping evidence",
+   "source": "this skill",
+   "items": [
+    "Keep originals safe; work from copies.",
+    "Log each item with its date and where it came from (legal evidence add). The log records a file's fingerprint, so a later change shows.",
+    "Screenshots: include the page address, the date and the sender.",
+    "Photos: take them on the day, with dates, before anything is repaired or cleaned.",
+    "Export whole message threads, not single messages.",
+    "Write down calls the same day: date, time, who, what was said.",
+    "Do not edit, crop or annotate the originals.",
+    "Check the state's rules before recording anyone.",
+    "Keep Social Security, account and card numbers out of the log and out of letters."
+   ]
+  },
+  "after-judgment": {
+   "title": "After the judgment",
+   "source": "California Courts Self-Help Guide, After your trial; Washington Courts small claims brochure",
+   "items": [
+    "Note the date judgment was entered or the notice was mailed, and count any appeal window (legal deadline ca-small-claims-appeal or wa-small-claims-appeal).",
+    "If the owner won: the court does not collect. The court's self-help pages explain collection steps.",
+    "If the owner was ordered to pay: the window to appeal, ask to vacate, or pay is short. Contact legal aid at once if unsure.",
+    "Log every payment and letter (legal log)."
+   ]
+  },
+  "lawyer-meeting": {
+   "title": "Meeting a lawyer or legal aid office",
+   "source": "this skill",
+   "items": [
+    "Bring the case summary (legal summary <case> --out <file>).",
+    "Bring every page of every notice, letter and court paper, in date order.",
+    "Bring the list of dates and deadlines (legal case show <case>).",
+    "Ask what deadlines apply and whether any have passed.",
+    "Ask what the options are and what each costs.",
+    "Ask about fees, and whether legal aid or a free consultation is available.",
+    "Write down the answers and the next step."
+   ]
+  },
+  "data-request": {
+   "title": "A data-rights request",
+   "source": "Regulation (EU) 2016/679; UK GDPR; Cal. Civ. Code 1798.130; Datenanfragen (ideas)",
+   "items": [
+    "Find the privacy contact: the company's privacy policy, or legal company <name>.",
+    "Use the channel the company names (email, web form or post), and keep proof of when it arrived.",
+    "Identify the owner with details the company already holds; avoid sending identity documents unless truly needed.",
+    "Record the request and its deadline (legal date add <case> --rule <rule> --from <date received>).",
+    "Check the reply against what the law lists; note anything missing.",
+    "If late or incomplete, send a reminder (legal request --right reminder), then a complaint (legal request --right complaint, or the regulator's form)."
+   ]
+  }
+ }
+}

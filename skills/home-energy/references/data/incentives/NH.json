@@ -1,0 +1,174 @@
+{
+ "about": "Rewiring America incentive data for New Hampshire, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "nh-eversource": {
+   "name": "Eversource",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nh-eversource"
+    ]
+   }
+  },
+  "nh-liberty-utilities": {
+   "name": "Liberty Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nh-liberty-utilities"
+    ]
+   }
+  },
+  "nh-littleton-electric-light-department": {
+   "name": "Littleton Electric Light Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nh-littleton-electric-light-department"
+    ]
+   }
+  },
+  "nh-new-hampshire-electric-cooperative": {
+   "name": "New Hampshire Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nh-new-hampshire-electric-cooperative"
+    ]
+   }
+  },
+  "nh-quit-carbon-nh": {
+   "name": "QuitCarbon-NH",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nh-unitil-energy-systems": {
+   "name": "Unitil Energy Systems",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nh-unitil-energy-systems"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "nh_eversource_nHSaves": {
+   "name": "NH Saves",
+   "url": "https://nhsaves.com/",
+   "authority": "nh-eversource",
+   "authority_type": "utility"
+  },
+  "nh_libertyUtilities_nHSaves": {
+   "name": "NH Saves",
+   "url": "https://nhsaves.com/",
+   "authority": "nh-liberty-utilities",
+   "authority_type": "utility"
+  },
+  "nh_littletonElectricLightDepartment_lELWDRebates": {
+   "name": "LELWD Rebates",
+   "url": "https://www.lelwd.com/rebates/",
+   "authority": "nh-littleton-electric-light-department",
+   "authority_type": "utility"
+  },
+  "nh_newHampshireElectricCooperative_driveElectric": {
+   "name": "Drive Electric",
+   "url": "https://www.nhec.com/drive-electric/",
+   "authority": "nh-new-hampshire-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nh_newHampshireElectricCooperative_nHSaves": {
+   "name": "NH Saves",
+   "url": "https://nhsaves.com/",
+   "authority": "nh-new-hampshire-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nh_quitcarbon-Nh_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "nh-quit-carbon-nh",
+   "authority_type": "other"
+  },
+  "nh_unitilEnergySystems_nHSaves": {
+   "name": "NH Saves",
+   "url": "https://nhsaves.com/",
+   "authority": "nh-unitil-energy-systems",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Belknap County": "33001",
+  "Carroll County": "33003",
+  "Cheshire County": "33005",
+  "Coos County": "33007",
+  "Grafton County": "33009",
+  "Hillsborough County": "33011",
+  "Merrimack County": "33013",
+  "Rockingham County": "33015",
+  "Strafford County": "33017",
+  "Sullivan County": "33019"
+ },
+ "relationships": {
+  "prerequisites": {
+   "NH-17": {
+    "allOf": [
+     "NH-13"
+    ]
+   },
+   "NH-18": {
+    "allOf": [
+     "NH-14"
+    ]
+   },
+   "NH-19": {
+    "allOf": [
+     "NH-9"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"NH-1","in_force_from":null,"in_force_until":null,"program":"nh_unitilEnergySystems_nHSaves","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate for an ENERGY STAR certified heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-2","in_force_from":null,"in_force_until":null,"program":"nh_newHampshireElectricCooperative_nHSaves","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate for an ENERGY STAR certified heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-3","in_force_from":null,"in_force_until":null,"program":"nh_libertyUtilities_nHSaves","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate for an ENERGY STAR certified heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-4","in_force_from":null,"in_force_until":null,"program":"nh_eversource_nHSaves","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate for an ENERGY STAR certified heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-5","in_force_from":null,"in_force_until":null,"program":"nh_unitilEnergySystems_nHSaves","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR certified hybrid heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-6","in_force_from":null,"in_force_until":null,"program":"nh_newHampshireElectricCooperative_nHSaves","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR certified hybrid heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-7","in_force_from":null,"in_force_until":null,"program":"nh_eversource_nHSaves","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR certified hybrid heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-8","in_force_from":null,"in_force_until":null,"program":"nh_newHampshireElectricCooperative_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","minimum":250},"text":"$250 per ton rebate for ducted or ductless air-source heat pump.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-9","in_force_from":null,"in_force_until":null,"program":"nh_unitilEnergySystems_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","minimum":250},"text":"$250 per ton rebate for ducted or ductless air-source heat pump.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-10","in_force_from":null,"in_force_until":null,"program":"nh_libertyUtilities_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","minimum":250},"text":"$250 per ton rebate for ducted or ductless air-source heat pump.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-11","in_force_from":null,"in_force_until":null,"program":"nh_eversource_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","minimum":250},"text":"$250 per ton rebate for ducted or ductless air-source heat pump.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-12","in_force_from":null,"in_force_until":null,"program":"nh_libertyUtilities_nHSaves","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR certified hybrid heat pump clothes dryer.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-13","in_force_from":null,"in_force_until":null,"program":"nh_eversource_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":1250,"unit":"ton","minimum":1250},"text":"$1,250 per ton per ton rebate for ducted or ductless air-source heat pump replacing electric resistance.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-14","in_force_from":null,"in_force_until":null,"program":"nh_libertyUtilities_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":1250,"unit":"ton","minimum":1250},"text":"$1,250 per ton per ton rebate for ducted or ductless air-source heat pump replacing electric resistance.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-15","in_force_from":null,"in_force_until":null,"program":"nh_unitilEnergySystems_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":1250,"unit":"ton","minimum":1250},"text":"$1,250 per ton per ton rebate for ducted or ductless air-source heat pump replacing electric resistance.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-16","in_force_from":null,"in_force_until":null,"program":"nh_newHampshireElectricCooperative_nHSaves","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":1250,"unit":"ton","minimum":1250},"text":"$1,250 per ton per ton rebate for ducted or ductless air-source heat pump replacing electric resistance.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-17","in_force_from":null,"in_force_until":null,"program":"nh_eversource_nHSaves","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":85,"maximum":85},"text":"$85 rebate on a smart thermostat when installed with a qualified heat pump system.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-18","in_force_from":null,"in_force_until":null,"program":"nh_libertyUtilities_nHSaves","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":85,"maximum":85},"text":"$85 rebate on a smart thermostat when installed with a qualified heat pump system.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-19","in_force_from":null,"in_force_until":null,"program":"nh_unitilEnergySystems_nHSaves","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":85,"maximum":85},"text":"$85 rebate on a smart thermostat when installed with a qualified heat pump system.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-20","in_force_from":null,"in_force_until":null,"program":"nh_newHampshireElectricCooperative_nHSaves","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":85,"maximum":85},"text":"$85 rebate on a smart thermostat when installed with a qualified heat pump system.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-21","in_force_from":null,"in_force_until":"2026-12-31","program":"nh_eversource_nHSaves","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit","pos_rebate"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-22","in_force_from":null,"in_force_until":"2026-12-31","program":"nh_newHampshireElectricCooperative_nHSaves","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-23","in_force_from":null,"in_force_until":"2026-12-31","program":"nh_libertyUtilities_nHSaves","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-24","in_force_from":null,"in_force_until":"2026-12-31","program":"nh_unitilEnergySystems_nHSaves","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"NH Saves","url":"https://nhsaves.com/"}},
+{"id":"NH-25","in_force_from":null,"in_force_until":null,"program":"nh_littletonElectricLightDepartment_lELWDRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250,"minimum":100,"maximum":250},"text":"Up to $250 rebate on a heat pump water heater.","source":{"cite":"LELWD Rebates","url":"https://www.lelwd.com/rebates/"}},
+{"id":"NH-26","in_force_from":null,"in_force_until":null,"program":"nh_littletonElectricLightDepartment_lELWDRebates","items":["ducted_heat_pump","ductless_heat_pump","other_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 rebate on a new qualifying heat pump.","source":{"cite":"LELWD Rebates","url":"https://www.lelwd.com/rebates/"}},
+{"id":"NH-27","in_force_from":null,"in_force_until":null,"program":"nh_littletonElectricLightDepartment_lELWDRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50,"minimum":50,"maximum":100},"text":"$50 per installation of a qualifying smart thermostat, up to two per household.","source":{"cite":"LELWD Rebates","url":"https://www.lelwd.com/rebates/"}}
+ ]
+}

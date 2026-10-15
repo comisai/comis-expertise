@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Writes each skill's LICENSE.md and the root NOTICE from tools/notices.json.
+
+Comis imports one skill folder at a time, so a repository-root licence never
+reaches the owner's copy: each skill carries its own LICENSE.md with this
+repository's MIT License, the notices for the material it adapts, and the
+full Apache License 2.0 when it adapts Apache-licensed material.
+
+  tools/build-notices          write the files
+  tools/build-notices --check  exit 1 when a file differs from what it would write
+"""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LABELS = {
+    "MIT": "Used under the MIT License; its permission notice is the one above.",
+    "Apache-2.0": "Used under the Apache License, Version 2.0, whose full text follows below.",
+    "CC-BY-4.0": "Used under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).",
+    "CC0-1.0": "Dedicated to the public domain under CC0 1.0 Universal; credited, not required.",
+    "Unlicense": "Released to the public domain under The Unlicense; credited, not required.",
+    "OGL-3.0": "Used under the Open Government Licence v3.0.",
+    "OGL-Canada-2.0": "Used under the Open Government Licence - Canada.",
+    "public-domain": "",
+    "ideas": "Ideas only: no code or text was copied.",
+}
+
+
+def mit_body() -> str:
+    text = (ROOT / "LICENSES" / "MIT.txt").read_text(encoding="utf-8")
+    return text.split("\n", 2)[2].strip()
+
+
+def block(entry: dict) -> str:
+    lines = [entry["text"]]
+    if entry.get("copyright"):
+        lines.append("\n".join(entry["copyright"]))
+    if LABELS[entry["license"]]:
+        lines.append(LABELS[entry["license"]])
+    return "\n\n".join(lines)
+
+
+def license_md(name: str, entries: list[dict], repository: str) -> str:
+    parts = [f"# Licence\n\nThe `{name}` skill is part of comis-expertise "
+             "(https://github.com/comisai/comis-expertise) and is released under the MIT License below. "
+             "Material it adapts from other projects is credited after it.",
+             f"MIT License\n\n{repository}\n\n{mit_body()}",
+             "## Material from other projects"]
+    parts += [block(entry) for entry in entries]
+    if any(entry["license"] == "Apache-2.0" for entry in entries):
+        parts.append("## Apache License 2.0\n\n" + (ROOT / "LICENSES" / "Apache-2.0.txt").read_text(encoding="utf-8").strip())
+    return "\n\n".join(parts) + "\n"
+
+
+def notice(data: dict) -> str:
+    parts = ["Third-party material in comis-expertise, by skill. Each skill folder carries these notices in "
+             "its own LICENSE.md, because Comis imports one skill folder at a time. MIT-licensed material is "
+             "used under the MIT License (LICENSES/MIT.txt) and Apache-licensed material under the Apache "
+             "License 2.0 (LICENSES/Apache-2.0.txt)."]
+    for name, entries in data["skills"].items():
+        parts.append(f"== {name} (skills/{name}) ==")
+        parts += [block(entry).replace("its permission notice is the one above", "see LICENSES/MIT.txt")
+                  .replace("whose full text follows below", "see LICENSES/Apache-2.0.txt") for entry in entries]
+    return "\n\n".join(parts) + "\n"
+
+
+def main(argv: list[str]) -> int:
+    check = argv == ["--check"]
+    if argv and not check:
+        print(__doc__.strip().splitlines()[-2].strip())
+        return 2
+    data = json.loads((ROOT / "tools" / "notices.json").read_text(encoding="utf-8"))
+    wanted = {ROOT / "NOTICE": notice(data)}
+    for name, entries in data["skills"].items():
+        if (ROOT / "skills" / name).is_dir():
+            wanted[ROOT / "skills" / name / "LICENSE.md"] = license_md(name, entries, data["repository"])
+    stale = [path for path, text in wanted.items()
+             if not path.exists() or path.read_text(encoding="utf-8") != text]
+    if check:
+        for path in stale:
+            print(f"{path.relative_to(ROOT)} differs from tools/notices.json; run tools/build-notices")
+        return 1 if stale else 0
+    for path in stale:
+        path.write_text(wanted[path], encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

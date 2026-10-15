@@ -1,0 +1,334 @@
+{
+ "about": "Fair-housing advertising rules and the phrases realty fair-housing flags. The law is the Fair Housing Act's advertising clause and HUD's advertising regulation; the phrase groups are this skill's own wording of what those texts reach, with examples from HUD's 1995 staff memo. A clean result means no listed phrase was found, not that an ad is lawful. Patterns are case-insensitive regular expressions.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "protected_classes": ["race", "color", "religion", "sex", "handicap (disability)", "familial status", "national origin"],
+ "protected_classes_source": {"cite": "42 U.S.C. 3604(c)", "url": "https://www.govinfo.gov/link/uscode/42/3604?link-type=html"},
+ "state_and_local": "State and local fair-housing laws often protect more classes. Check the owner's state law and MLS rules; this file lists federal classes only.",
+ "allow": {
+  "about": "Phrases HUD's 1995 staff memo named as facially neutral descriptions of the property. They are blanked out before the scan so they never trigger a group.",
+  "source": {"cite": "HUD FHEO memorandum, Guidance Regarding Advertisements Under 804(c) of the Fair Housing Act, 1995-01-09, items 1 to 5", "url": "https://web.archive.org/web/20210713025643/https://www.hud.gov/sites/documents/DOC_7784.PDF"},
+  "phrases": ["master bedroom", "master suite", "rare find", "desirable neighborhood", "mother-in-law suite", "mother in law suite", "in-law suite", "bachelor apartment", "family room", "great view", "walk-up", "walk-in closet", "walk-in closets", "jogging trail", "jogging trails", "walk to bus stop", "walk to bus-stop", "non-smoking", "wheelchair ramp", "quiet street", "quiet streets", "kosher meals", "chapel"]
+ },
+ "rules": [
+  {
+   "id": "fha-3604c",
+   "kind": "law",
+   "title": "Fair Housing Act, advertising",
+   "summary": "It is unlawful to make, print or publish any notice, statement or advertisement for the sale or rental of a dwelling that indicates any preference, limitation or discrimination based on race, color, religion, sex, handicap, familial status or national origin, or an intention to make one.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c)", "url": "https://www.govinfo.gov/link/uscode/42/3604?link-type=html"}
+  },
+  {
+   "id": "cfr-100-75",
+   "kind": "law",
+   "title": "HUD regulation on discriminatory advertisements",
+   "summary": "Covers written and oral notices and statements, including flyers, signs and any document used in a sale or rental. Examples include words, phrases, photographs, illustrations, symbols or forms that convey a dwelling is or is not available to a group because of a protected class (c)(1), and selecting media or locations for ads that deny parts of the housing market information because of a protected class (c)(3).",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "24 CFR 100.75", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fha-3603b",
+   "kind": "law",
+   "title": "Owner exemptions do not cover ads",
+   "summary": "The exemptions for a private owner's single-family house and for small owner-occupied buildings do not reach the advertising clause, and the house exemption is lost when a real estate agent is used.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3603(b); 24 CFR 100.10(c)", "url": "https://www.govinfo.gov/link/uscode/42/3603?link-type=html"}
+  },
+  {
+   "id": "fha-3607b",
+   "kind": "law",
+   "title": "Housing for older persons",
+   "summary": "The familial-status rules do not apply to housing for older persons: housing under a qualifying state or federal program for the elderly, housing intended for and solely occupied by people 62 or older, or housing intended and operated for people 55 or older where at least 80 percent of occupied units have at least one person 55 or older and the community publishes and follows policies showing that intent.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3607(b)", "url": "https://www.govinfo.gov/link/uscode/42/3607?link-type=html"}
+  },
+  {
+   "id": "fha-3604e",
+   "kind": "law",
+   "title": "Blockbusting",
+   "summary": "It is unlawful, for profit, to induce or try to induce a person to sell or rent by representations about the entry or prospective entry into the neighborhood of people of a particular protected class.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(e)", "url": "https://www.govinfo.gov/link/uscode/42/3604?link-type=html"}
+  },
+  {
+   "id": "fha-3604f3b",
+   "kind": "law",
+   "title": "Reasonable accommodation",
+   "summary": "Disability discrimination includes refusing reasonable accommodations in rules, policies, practices or services when they may be necessary to give a person with a disability equal opportunity to use and enjoy a dwelling.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(f)(3)(B)", "url": "https://www.govinfo.gov/link/uscode/42/3604?link-type=html"}
+  },
+  {
+   "id": "hud-1995-memo",
+   "kind": "guidance",
+   "title": "HUD staff memo on advertising words",
+   "summary": "Nonbinding guidance to HUD staff. It says liability turns on whether a preference is readily apparent to an ordinary reader, gives examples that create liability ('white family home', 'no Irish', 'no Jews', 'Christian home', 'no wheelchairs', limits on the number or ages of children, a stated preference for adults, couples or singles) and examples that do not ('master bedroom', 'family room', 'mother-in-law suite', 'walk-in closets', 'walk to bus-stop', 'quiet streets', 'wheelchair ramp'). It is no longer on hud.gov and is not listed in HUD's 2026 withdrawal notices; this skill uses it only for examples.",
+   "in_force_from": "1995-01-09",
+   "in_force_until": null,
+   "source": {"cite": "HUD FHEO memorandum of 1995-01-09 (Achtenberg), archived copy", "url": "https://web.archive.org/web/20210713025643/https://www.hud.gov/sites/documents/DOC_7784.PDF"}
+  },
+  {
+   "id": "fh-familial-limit",
+   "kind": "terms",
+   "class": "familial status",
+   "level": "flag",
+   "patterns": [
+    "\\bno (?:children|kids|minors|teens|teenagers|babies|families)\\b",
+    "\\b(?:adults?|couples?|singles?) only\\b",
+    "\\bchild[- ]?free\\b",
+    "\\b(?:children|kids|minors) (?:are )?not (?:allowed|permitted|welcome)\\b",
+    "\\bnot (?:suitable|suited|safe) for (?:children|kids|families)\\b",
+    "\\bmax(?:imum)?(?: of)? (?:one|two|1|2) (?:child|children|kids?)\\b"
+   ],
+   "why": "States a limit on families with children, which the advertising clause bars.",
+   "suggest": "Remove it. Describe the home instead, such as the number of bedrooms or the size of the yard.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-familial-preference",
+   "kind": "terms",
+   "class": "familial status",
+   "level": "review",
+   "patterns": [
+    "\\b(?:perfect|ideal|great|made) for (?:a |the )?(?:young |growing |new )?(?:couples?|famil(?:y|ies)|newlyweds|singles?|empty[- ]nesters|bachelors?)\\b",
+    "\\bempty[- ]nesters?\\b",
+    "\\bmature (?:couples?|adults?|persons?|individuals?|buyers?|tenants?)\\b",
+    "\\bnewlyweds?\\b",
+    "\\bfamily[- ](?:friendly )?(?:neighbou?rhood|area|community|street)\\b",
+    "\\byoung (?:couples?|famil(?:y|ies)|professionals)\\b"
+   ],
+   "why": "Says who should live here instead of describing the home. To an ordinary reader that can read as a preference by familial status.",
+   "suggest": "Name the feature instead: 'single-level living', 'fenced yard', 'low-maintenance garden', 'park two blocks away'.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-older-persons",
+   "kind": "terms",
+   "class": "familial status",
+   "level": "review",
+   "patterns": [
+    "\\b(?:55|62)\\s?\\+",
+    "\\b(?:55|62) (?:and|or) (?:over|older)\\b",
+    "\\bseniors?\\b",
+    "\\bretirement (?:community|living|village)\\b",
+    "\\bactive adults?\\b",
+    "\\badult (?:community|living)\\b",
+    "\\bretirees\\b"
+   ],
+   "why": "An age limit is lawful only for housing for older persons as defined in 42 U.S.C. 3607(b). Otherwise it reads as a familial-status preference.",
+   "suggest": "If the community qualifies as housing for older persons, keep the community's own wording and confirm it with the community. If not, describe the home: 'single-level living', 'no stairs'.",
+   "hopa": true,
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 42 U.S.C. 3607(b)", "url": "https://www.govinfo.gov/link/uscode/42/3607?link-type=html"}
+  },
+  {
+   "id": "fh-race-origin",
+   "kind": "terms",
+   "class": "race, color or national origin",
+   "level": "flag",
+   "patterns": [
+    "\\b(?:white|black|caucasian|african[- ]american|hispanic|latino|latina|latinx|asian|arab|mexican|chinese|korean|irish|italian|polish|russian|ethnic|minority|minorities|immigrant)\\s+(?:only|neighbou?rhood|community|famil(?:y|ies)|household|buyers?|tenants?|renters?|residents?|neighbou?rs|people|owners?|enclave)\\b",
+    "\\bno (?:blacks|whites|hispanics|latinos|mexicans|asians|arabs|indians|immigrants|foreigners|irish|chinese)\\b",
+    "\\b(?:english[- ]speaking|english speakers?|americans?|u\\.?s\\.? citizens?|citizens?) only\\b",
+    "\\bmust (?:speak english|be (?:a )?(?:u\\.?s\\.? )?citizens?)\\b"
+   ],
+   "why": "Describes residents or neighbors by race, color or national origin, or limits who may buy. HUD's 1995 staff memo gives 'white family home' and 'no Irish' as examples that create liability.",
+   "suggest": "Remove it. Describe the home and checkable facts about the location: transit, parks, shops.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-coded-people",
+   "kind": "terms",
+   "class": "race, color or national origin",
+   "level": "review",
+   "patterns": [
+    "\\b(?:exclusive|restricted|integrated|segregated|diverse|homogeneous)\\s+(?:neighbou?rhood|community|area|enclave|block)\\b"
+   ],
+   "why": "Describes the people in an area, not the home. Words like these are a common steering signal.",
+   "suggest": "Leave out who lives there. Describe the home, the lot and checkable facts about the location.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-blockbusting",
+   "kind": "terms",
+   "class": "any",
+   "level": "review",
+   "patterns": [
+    "\\bchanging (?:neighbou?rhood|area|community)\\b",
+    "\\b(?:neighbou?rhood|area) is changing\\b",
+    "\\bnew (?:kind|type|sort) of (?:people|neighbou?rs|residents)\\b",
+    "\\bbefore (?:the )?(?:neighbou?rhood|area) changes\\b"
+   ],
+   "why": "Talking about who is moving into an area to prompt a sale is blockbusting when it refers to a protected class.",
+   "suggest": "Leave out who lives or is moving in. Give market facts from the owner's MLS data instead.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(e)", "url": "https://www.govinfo.gov/link/uscode/42/3604?link-type=html"}
+  },
+  {
+   "id": "fh-safety",
+   "kind": "terms",
+   "class": "any",
+   "level": "review",
+   "patterns": [
+    "\\bsafe (?:neighbou?rhood|area|community|street|location)\\b",
+    "\\blow[- ]crime\\b",
+    "\\bcrime[- ]free\\b",
+    "\\b(?:good|better|right) (?:element|class of (?:people|buyers|residents|neighbou?rs))\\b"
+   ],
+   "why": "A claim about safety or 'the right element' describes the people in an area and is a common steering signal. Many MLSs reject it.",
+   "suggest": "Give facts the buyer can check, or point the buyer to public crime maps and let them decide.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-religion-limit",
+   "kind": "terms",
+   "class": "religion",
+   "level": "flag",
+   "patterns": [
+    "\\b(?:christian|catholic|jewish|muslim|hindu|buddhist|sikh|mormon|protestant|evangelical)\\s+(?:only|home|household|famil(?:y|ies)|neighbou?rhood|community|area|buyers?|tenants?|residents?|neighbou?rs|people)\\b(?!\\s+(?:center|centre|school|hospital|college|church|day))",
+    "\\bno (?:jews|muslims|christians|catholics|hindus|mormons|atheists)\\b"
+   ],
+   "why": "States a religious preference or limit. HUD's 1995 staff memo gives 'no Jews' and 'Christian home' as examples.",
+   "suggest": "Remove it.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-religion-landmark",
+   "kind": "terms",
+   "class": "religion",
+   "level": "review",
+   "patterns": [
+    "\\b(?:near|close to|walk(?:ing distance)? to|steps (?:from|to)|across from|next to)\\s+(?:the |a |an )?(?:[\\w'.]+\\s+){0,3}(?:church|churches|synagogue|synagogues|mosque|mosques|temple|temples|cathedral|parish)\\b"
+   ],
+   "why": "Naming a house of worship as a selling point can read as a preference for its members.",
+   "suggest": "Name neutral landmarks instead: transit, parks, shops, the school district by name.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-sex-limit",
+   "kind": "terms",
+   "class": "sex",
+   "level": "flag",
+   "patterns": [
+    "\\b(?:male|female|men|women|ladies|gentlemen|man|woman|girls?|guys?)\\s+only\\b",
+    "\\bno (?:men|women|males|females)\\b",
+    "\\b(?:perfect|ideal|great) for (?:a )?(?:single )?(?:man|woman|bachelorette|guy|girl|gentleman|lady)\\b"
+   ],
+   "why": "States a preference or limit by sex for a home or unit.",
+   "suggest": "Remove it and describe the home.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-disability-limit",
+   "kind": "terms",
+   "class": "disability",
+   "level": "flag",
+   "patterns": [
+    "\\bno (?:wheelchairs?|handicapped|disabled|disabilities)\\b",
+    "\\bnot (?:suitable|suited) for (?:the )?(?:handicapped|disabled|wheelchairs?|people with disabilities)\\b",
+    "\\bable[- ]bodied\\b",
+    "\\bmust be able to (?:walk|climb|use (?:the )?stairs)\\b",
+    "\\b(?:physically|mentally) (?:fit|healthy|sound|capable)\\b",
+    "\\bno (?:mental(?:ly)? ill|psychiatric patients|recovering addicts)\\b"
+   ],
+   "why": "States a limit by disability. Describing accessibility features is lawful; excluding people is not. HUD's 1995 staff memo gives 'no wheelchairs' as an example.",
+   "suggest": "Describe the property instead: 'second-floor unit, no elevator', 'wheelchair ramp at the front door'.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-disability-preference",
+   "kind": "terms",
+   "class": "disability",
+   "level": "review",
+   "patterns": [
+    "\\b(?:perfect|ideal|great) for (?:the )?(?:elderly|handicapped|disabled|wheelchair users)\\b"
+   ],
+   "why": "Says who should live here instead of describing the home.",
+   "suggest": "Name the feature instead: 'no-step entry', 'wide doorways', 'walk-in shower'.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(c); 24 CFR 100.75(c)(1)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  },
+  {
+   "id": "fh-assistance-animals",
+   "kind": "terms",
+   "class": "disability",
+   "level": "review",
+   "patterns": [
+    "\\bno (?:service|assistance|emotional[- ]support|support) (?:animals?|dogs?)\\b"
+   ],
+   "why": "A pet rule cannot bar an animal a person with a disability needs; refusing a reasonable accommodation is discrimination.",
+   "suggest": "State the pet policy ('no pets', 'cats only') and leave assistance animals out of it.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "42 U.S.C. 3604(f)(3)(B)", "url": "https://www.govinfo.gov/link/uscode/42/3604?link-type=html"}
+  },
+  {
+   "id": "fh-targeting",
+   "kind": "targeting",
+   "class": "any",
+   "level": "review",
+   "patterns": {
+    "an age range": "\\b(?:ages?|age range)\\s*:?\\s*\\d{2}\\s*(?:\\+|(?:-|to|\\u2013)\\s*\\d{2})",
+    "a gender setting": "\\b(?:gender|men|women|male|female)\\b",
+    "a family or parent setting": "\\b(?:parents|moms|dads|families with (?:children|kids)|no kids|childless|newlyweds)\\b",
+    "a religious, ethnic or language interest": "\\b(?:christian|jewish|muslim|catholic|hindu|hispanic|latino|african[- ]american|asian[- ]american|ethnic|multicultural|affinity|language)\\b",
+    "an excluded area": "\\bexclud\\w*\\b",
+    "an audience-matching tool": "\\b(?:lookalike|look-alike|similar audiences?|special ad audiences?)\\b"
+   },
+   "why": "Choosing who sees a housing ad can deny part of the market information about it because of a protected class.",
+   "suggest": "Target by location and the property, not by age, sex, family, religion or ethnicity, and use the platform's housing-ad category.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "24 CFR 100.75(c)(3)", "url": "https://www.ecfr.gov/current/title-24/section-100.75"}
+  }
+ ],
+ "withdrawn": [
+  {
+   "title": "Guidance on Application of the Fair Housing Act to the Advertising of Housing, Credit, and Other Real Estate-Related Transactions through Digital Platforms",
+   "issued": "2024-04-29",
+   "withdrawn_effective": "2025-09-17",
+   "note": "HUD's AI and digital-platform advertising guidance. Do not cite it; the Act and 24 CFR 100.75 still apply.",
+   "source": {"cite": "91 FR 17291 (2026-04-06)", "url": "https://www.federalregister.gov/documents/2026/04/06/2026-06624/notification-of-withdrawal-of-fair-housing-and-equal-opportunity-guidance-documents"}
+  },
+  {
+   "title": "Implementation of Executive Order 13988 on the Enforcement of the Fair Housing Act",
+   "issued": "2021-02-11",
+   "withdrawn_effective": "2025-09-17",
+   "source": {"cite": "91 FR 17291 (2026-04-06)", "url": "https://www.federalregister.gov/documents/2026/04/06/2026-06624/notification-of-withdrawal-of-fair-housing-and-equal-opportunity-guidance-documents"}
+  },
+  {
+   "title": "Application to the Fair Housing Act of the Supreme Court's Decision in Bostock v. Clayton County",
+   "issued": "2021-02-09",
+   "withdrawn_effective": "2025-09-25",
+   "source": {"cite": "91 FR 44867 (2026-07-17)", "url": "https://www.federalregister.gov/documents/2026/07/17/2026-14432/notice-of-the-withdrawal-of-ogc-guidance-documents"}
+  }
+ ]
+}

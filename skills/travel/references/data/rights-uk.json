@@ -1,0 +1,139 @@
+{
+  "about": "UK air passenger rights: retained Regulation (EC) No 261/2004 as it applies in the UK (UK261), in its form since the Aviation (Consumers) (Amendment) Regulations 2023 came into force on 14 December 2023, and the CAA's complaint route. Text read on legislation.gov.uk.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2023-12-14", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "uk261-territory",
+      "regime": "uk261",
+      "kind": "area",
+      "in_force_from": null,
+      "in_force_until": null,
+      "countries": ["GB"],
+      "text": "Airports in the United Kingdom. Jersey, Guernsey, the Isle of Man and Gibraltar are not part of the United Kingdom.",
+      "source": {"cite": "UK261 Art. 3(1)(a)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/3"}
+    },
+    {
+      "id": "uk261-eu-states",
+      "regime": "uk261",
+      "kind": "area_eu",
+      "in_force_from": null,
+      "in_force_until": null,
+      "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GP", "GF", "MQ", "YT", "RE", "MF"],
+      "text": "Territory of an EU member state to which the Treaty applies, for flights into the EU on a UK airline.",
+      "source": {"cite": "UK261 Art. 3(1)(b)(ii); TFEU Art. 355(1)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/3"}
+    },
+    {
+      "id": "uk261-scope",
+      "regime": "uk261",
+      "kind": "scope",
+      "in_force_from": "2023-12-14",
+      "in_force_until": null,
+      "text": "Applies to passengers departing from a UK airport; to passengers flying from another country to the UK on a UK or EU airline; and to passengers flying from another country to the EU on a UK airline, unless they received benefits or compensation and assistance in that other country. A flight of several legs booked as one unit is treated as a whole, departing from the first leg's airport.",
+      "source": {"cite": "UK261 Art. 3(1) and 3(1A)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/3"}
+    },
+    {
+      "id": "uk261-compensation",
+      "regime": "uk261",
+      "kind": "compensation",
+      "in_force_from": "2020-12-31",
+      "in_force_until": null,
+      "currency": "GBP",
+      "bands": [
+        {"band": "a", "upto_km": 1500, "amount": 220},
+        {"band": "b", "upto_km": 3500, "amount": 350},
+        {"band": "c", "amount": 520}
+      ],
+      "text": "GBP 220 for flights of 1,500 km or less; GBP 350 for flights between 1,500 and 3,500 km; GBP 520 for the rest. Distance by the great circle route method, to the last destination the disruption delays.",
+      "source": {"cite": "UK261 Art. 7(1) and 7(4), as substituted by S.I. 2019/278 and amended by S.I. 2023/1370", "url": "https://www.legislation.gov.uk/eur/2004/261/article/7"}
+    },
+    {
+      "id": "uk261-delay",
+      "regime": "uk261",
+      "kind": "delay",
+      "in_force_from": "2023-12-14",
+      "in_force_until": null,
+      "threshold_minutes": 180,
+      "inclusive": true,
+      "text": "A delay of three hours or more in reaching the final destination gives the right to Article 7 compensation, unless the airline proves extraordinary circumstances that all reasonable measures could not have avoided.",
+      "source": {"cite": "UK261 Art. 6(3)-(4), inserted by S.I. 2023/1370", "url": "https://www.legislation.gov.uk/eur/2004/261/article/6"}
+    },
+    {
+      "id": "uk261-reduction",
+      "regime": "uk261",
+      "kind": "reduction",
+      "in_force_from": "2020-12-31",
+      "in_force_until": null,
+      "reroute_within_minutes": {"a": 120, "b": 180, "c": 240},
+      "delay_bands": [],
+      "percent": 50,
+      "text": "With re-routing that arrives no more than 2, 3 or 4 hours late (by distance band), the airline may cut the compensation by 50%. The article names re-routing only; an airline may argue the same cut for a band (c) delay of three to four hours, as the Court of Justice allowed under the EU text.",
+      "source": {"cite": "UK261 Art. 7(2)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/7"}
+    },
+    {
+      "id": "uk261-cancellation",
+      "regime": "uk261",
+      "kind": "cancellation",
+      "in_force_from": "2020-12-31",
+      "in_force_until": null,
+      "exceptions": [
+        {"notice_days_at_least": 14},
+        {"notice_days_at_least": 7, "notice_days_under": 14, "reroute_earlier_max_minutes": 120, "reroute_later_under_minutes": 240},
+        {"notice_days_under": 7, "reroute_earlier_max_minutes": 60, "reroute_later_under_minutes": 120}
+      ],
+      "text": "Compensation is due for a cancellation unless the passenger was told at least two weeks before departure; or two weeks to seven days before and offered re-routing leaving no more than 2 hours early and arriving less than 4 hours late; or less than seven days before and offered re-routing leaving no more than 1 hour early and arriving less than 2 hours late. The airline must prove when it told the passenger.",
+      "source": {"cite": "UK261 Art. 5(1)(c) and 5(4)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/5"}
+    },
+    {
+      "id": "uk261-denied-boarding",
+      "regime": "uk261",
+      "kind": "denied_boarding",
+      "in_force_from": "2020-12-31",
+      "in_force_until": null,
+      "text": "A passenger denied boarding against their will must be compensated immediately under Article 7 and helped under Articles 8 and 9.",
+      "source": {"cite": "UK261 Art. 4(3)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/4"}
+    },
+    {
+      "id": "uk261-extraordinary",
+      "regime": "uk261",
+      "kind": "extraordinary",
+      "in_force_from": "2023-12-14",
+      "in_force_until": null,
+      "text": "No compensation if the airline proves the cancellation or delay was caused by extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken.",
+      "source": {"cite": "UK261 Art. 5(3) and 6(4)", "url": "https://www.legislation.gov.uk/eur/2004/261/article/5"}
+    },
+    {
+      "id": "uk261-care",
+      "regime": "uk261",
+      "kind": "care",
+      "in_force_from": "2020-12-31",
+      "in_force_until": null,
+      "departure_delay_minutes": {"a": 120, "b": 180, "c": 240},
+      "refund_after_minutes": 300,
+      "text": "From a departure delay of 2, 3 or 4 hours (by distance band): meals and refreshments, two calls or emails, and a hotel with transport when the new departure is the next day or later. From five hours: the choice of a refund.",
+      "source": {"cite": "UK261 Art. 6(1), 8(1) and 9", "url": "https://www.legislation.gov.uk/eur/2004/261/article/6"}
+    },
+    {
+      "id": "uk261-time-limit",
+      "deadline_label": "limitation in England and Wales (six years from the flight)",
+      "regime": "uk261",
+      "kind": "time_limit",
+      "in_force_from": "2023-12-14",
+      "in_force_until": null,
+      "months": 72,
+      "text": "For limitation, a UK261 claim follows section 9 of the Limitation Act 1980: six years from when the cause of action accrued, in England and Wales. Scotland and Northern Ireland have their own limitation rules; the CAA notes five years for Scotland.",
+      "source": {"cite": "UK261 Art. 3(9); Limitation Act 1980 s. 9(1)", "url": "https://www.legislation.gov.uk/ukpga/1980/58/section/9"}
+    },
+    {
+      "id": "uk-caa-escalation",
+      "regime": "uk261",
+      "kind": "escalation",
+      "in_force_from": null,
+      "in_force_until": null,
+      "escalate_after_days": 56,
+      "adr_within_months": 12,
+      "text": "Claim from the airline first. If its final answer is unsatisfactory, or it has not answered within eight weeks, escalate to its approved ADR body (AviationADR or CEDR) or, if it has none, the CAA's Passenger Advice and Complaints Team. ADR takes incidents from the last six years (five in Scotland), within 12 months of the airline's final response.",
+      "source": {"cite": "UK Civil Aviation Authority, Delays; Alternative Dispute Resolution (read 2026-10-15)", "url": "https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/alternative-dispute-resolution/"}
+    }
+  ]
+}

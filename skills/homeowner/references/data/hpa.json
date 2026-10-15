@@ -1,0 +1,84 @@
+{
+ "about": "Private mortgage insurance (PMI) cancellation and termination under the Homeowners Protection Act of 1998, 12 U.S.C. 4901-4905, as amended in 2000. Read from the United States Code, 2023 edition (govinfo). Covers residential mortgage transactions consummated on or after 1999-07-29 for a one-unit principal residence. The covers window bounds both the loan's closing date and the day the command runs, so the file is re-checked before 2028.",
+ "checked": "2026-10-15",
+ "covers": {"from": "1999-07-29", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "hpa-scope",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "The Act covers a mortgage on a one-unit dwelling that is the borrower's principal residence, consummated on or after 1999-07-29, to buy, build or refinance it.",
+   "source": {"cite": "12 U.S.C. 4901(14), (15), (17)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4901.htm"}
+  },
+  {
+   "id": "hpa-private-only",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "Private mortgage insurance excludes insurance under the National Housing Act (FHA), title 38 (VA) and title V of the Housing Act of 1949 (USDA rural housing). Those programs have their own rules.",
+   "source": {"cite": "12 U.S.C. 4901(13)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4901.htm"}
+  },
+  {
+   "id": "hpa-lender-paid",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "Cancellation and termination do not apply to lender-paid mortgage insurance, which ends only when the loan is refinanced, paid off or otherwise terminated.",
+   "source": {"cite": "12 U.S.C. 4905(b), (c)(1)(B)(ii)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4905.htm"}
+  },
+  {
+   "id": "hpa-original-value",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "Original value is the lesser of the contract sales price and the appraised value at closing; for a refinance of the principal residence, only the appraised value the lender relied on.",
+   "source": {"cite": "12 U.S.C. 4901(12)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4901.htm"}
+  },
+  {
+   "id": "hpa-cancel-80",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "ratio": 0.80,
+   "text": "Borrower-requested cancellation: from the date the balance is first scheduled to reach 80 percent of original value under the initial amortization schedule, or the date it actually reaches 80 percent through payments, whichever the borrower chooses. The borrower must ask in writing, have a good payment history, be current, show (as the holder requires) that the value has not fallen below original value, and certify there is no subordinate lien.",
+   "source": {"cite": "12 U.S.C. 4901(2)(A), 4902(a)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  },
+  {
+   "id": "hpa-good-history",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "Good payment history: no payment 60 or more days late in the 12 months that began 24 months before the later of the cancellation date and the request, and no payment 30 or more days late in the 12 months before that later date.",
+   "source": {"cite": "12 U.S.C. 4901(4)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4901.htm"}
+  },
+  {
+   "id": "hpa-terminate-78",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "ratio": 0.78,
+   "text": "Automatic termination: on the date the balance is first scheduled to reach 78 percent of original value under the initial amortization schedule, whatever the actual balance, if the borrower is current then; otherwise on the first day of the first month after the borrower becomes current. Extra payments do not move this date.",
+   "source": {"cite": "12 U.S.C. 4901(18)(A), 4902(b)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  },
+  {
+   "id": "hpa-midpoint",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "Final termination: PMI may not be required beyond the first day of the month after the midpoint of the amortization period, if the borrower is current. The midpoint is halfway through the period that begins on the first day of the amortization period and ends when the loan is scheduled to be paid off.",
+   "source": {"cite": "12 U.S.C. 4901(7), 4902(c)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  },
+  {
+   "id": "hpa-high-risk",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "ratio": 0.77,
+   "text": "High-risk loans: the 80 and 78 percent rules do not apply. For a loan within the conforming limit, Fannie Mae and Freddie Mac guidelines decide what is high-risk; for a larger loan the lender decides, but PMI then ends when the balance is first scheduled to reach 77 percent of original value. The midpoint rule still applies.",
+   "source": {"cite": "12 U.S.C. 4902(g)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  },
+  {
+   "id": "hpa-no-further-payments",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "days": 30,
+   "text": "No PMI payment may be required more than 30 days after an automatic or final termination date, or more than 30 days after the later of a cancellation request and meeting the evidence requirements.",
+   "source": {"cite": "12 U.S.C. 4902(e)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  },
+  {
+   "id": "hpa-refund",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "days": 45,
+   "text": "The servicer returns unearned premiums no later than 45 days after cancellation or termination.",
+   "source": {"cite": "12 U.S.C. 4902(f)(1)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  },
+  {
+   "id": "hpa-modification",
+   "in_force_from": "1999-07-29", "in_force_until": null,
+   "text": "After a loan modification, the cancellation, termination and final termination dates are recalculated on the modified terms. For an adjustable-rate loan, the dates follow the amortization schedule then in effect.",
+   "source": {"cite": "12 U.S.C. 4902(d); 4901(2)(B), (6), (18)(B)", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap49-sec4902.htm"}
+  }
+ ]
+}

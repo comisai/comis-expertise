@@ -1,0 +1,157 @@
+{
+ "about": "The public data services the care command reads. Each is a keyless HTTPS GET through the workbench proxy and the Gate; none needs a key. Terms, attribution and limits were read at each source and every endpoint answered one live request on the checked date. The command refuses network reads on dates outside covers, so this list is rechecked at least once a year.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-10-15", "until": "2027-10-31"},
+ "rules": [
+  {
+   "id": "rxnav",
+   "name": "RxNorm API (RxNav), National Library of Medicine",
+   "host": "rxnav.nlm.nih.gov",
+   "base": "https://rxnav.nlm.nih.gov/REST",
+   "endpoints": ["approximateTerm.json", "rxcui/<rxcui>/properties.json", "rxcui/<rxcui>/related.json"],
+   "auth": "none",
+   "limits": "No more than 20 requests per second per IP address. NLM recommends caching results for 12 to 24 hours; the command caches every read for 24 hours.",
+   "license": "With one exception (SNOMED CT content in RxClass, which this skill does not read), no license is needed.",
+   "attribution": "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.",
+   "disclaimer": "It is not the intention of NLM to provide specific medical advice, but rather to provide users with information to better understand their health and their medications. NLM urges you to consult with a qualified physician for advice about medications.",
+   "note": "The RxNav drug interaction API is discontinued; interaction/list.json answered 404 on the checked date. Do not look for a replacement.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "RxNav Terms of Service", "url": "https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html"}
+  },
+  {
+   "id": "openfda",
+   "name": "openFDA (drug labels, drug recalls, drug shortages), U.S. Food and Drug Administration",
+   "host": "api.fda.gov",
+   "base": "https://api.fda.gov",
+   "endpoints": ["drug/label.json", "drug/enforcement.json", "drug/shortages.json"],
+   "auth": "none",
+   "limits": "Without a key: 240 requests per minute and 1,000 requests per day per IP address.",
+   "license": "Public domain, with a CC0 1.0 Universal dedication, unless marked otherwise.",
+   "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov). FDA does not endorse this skill.",
+   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated.",
+   "note": "A search with no matches answers 404 with \"No matches found!\"; the command reads that as an empty result.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "openFDA Terms of Service; openFDA Data Licensing; openFDA Authentication", "url": "https://open.fda.gov/terms/"}
+  },
+  {
+   "id": "dailymed",
+   "name": "DailyMed web services, National Library of Medicine",
+   "host": "dailymed.nlm.nih.gov",
+   "base": "https://dailymed.nlm.nih.gov/dailymed/services/v2",
+   "endpoints": ["spls.json?setid=<set id>"],
+   "auth": "none",
+   "limits": "None published; the command reads one label record per quote and caches it for 24 hours.",
+   "license": "NLM data terms: no fees; credit NLM; do not imply endorsement; keep republished data current or say it may not be.",
+   "attribution": "Courtesy of the U.S. National Library of Medicine. NLM does not endorse this skill.",
+   "disclaimer": "Label text quoted here may not be the most current version; DailyMed holds the current label.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "NLM Terms and Conditions (last reviewed 2019-05-21)", "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"}
+  },
+  {
+   "id": "clinicaltrials",
+   "name": "ClinicalTrials.gov API v2, National Library of Medicine",
+   "host": "clinicaltrials.gov",
+   "base": "https://clinicaltrials.gov/api/v2",
+   "endpoints": ["studies", "version"],
+   "auth": "none",
+   "limits": "No official limit found; the command reads one page of at most 100 studies per search.",
+   "license": "NLM data terms: no fees; credit NLM; do not imply endorsement; keep republished data current or say it may not be.",
+   "attribution": "Courtesy of the U.S. National Library of Medicine (ClinicalTrials.gov). NLM does not endorse this skill.",
+   "disclaimer": "Study records are written by the sponsors. Listing a study is not a recommendation, and only the study team decides who qualifies.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "NLM Terms and Conditions (last reviewed 2019-05-21)", "url": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"}
+  },
+  {
+   "id": "nppes",
+   "name": "NPPES NPI Registry API v2.1, Centers for Medicare & Medicaid Services",
+   "host": "npiregistry.cms.hhs.gov",
+   "base": "https://npiregistry.cms.hhs.gov/api/",
+   "endpoints": ["?version=2.1"],
+   "auth": "none",
+   "limits": "At most 200 results per request; a larger limit silently returns 200. A search by state alone is refused (\"Field state requires additional search criteria\").",
+   "license": "A U.S. government work (17 U.S.C. 105).",
+   "attribution": "Data from the NPPES NPI Registry, Centers for Medicare & Medicaid Services. CMS does not endorse this skill.",
+   "disclaimer": "The registry shows what providers reported when they enrolled. It does not show quality, licence standing or insurance networks.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "NPPES NPI Registry API (version 2.1), read live 2026-10-15", "url": "https://npiregistry.cms.hhs.gov/api-page"}
+  },
+  {
+   "id": "cms-pdc",
+   "name": "CMS Provider Data Catalog (the data behind Medicare Care Compare)",
+   "host": "data.cms.gov",
+   "base": "https://data.cms.gov/provider-data/api/1",
+   "endpoints": ["datastore/query/<dataset>/0", "metastore/schemas/dataset/items/<dataset>"],
+   "auth": "none",
+   "limits": "None published; the command reads at most 500 rows per search.",
+   "license": "Dataset metadata lists accessLevel public; a U.S. government work (17 U.S.C. 105).",
+   "attribution": "Data from the CMS Provider Data Catalog. CMS does not endorse this skill.",
+   "disclaimer": "Star ratings summarize inspections, staffing, quality measures or surveys. Read the full reports on Medicare Care Compare and visit before deciding.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "CMS Provider Data Catalog metastore (accessLevel public), read live 2026-10-15", "url": "https://data.cms.gov/provider-data/"}
+  }
+ ],
+ "facilities": {
+  "hospital": {
+   "dataset": "xubh-q36u", "title": "Hospital General Information",
+   "name": "facility_name", "address": "address", "city": "citytown", "zip": "zip_code", "phone": "telephone_number", "id": "facility_id",
+   "ratings": {"overall": "hospital_overall_rating"},
+   "extra": ["hospital_type", "emergency_services"]
+  },
+  "nursing-home": {
+   "dataset": "4pq5-n9py", "title": "Nursing Home Provider Information",
+   "name": "provider_name", "address": "provider_address", "city": "citytown", "zip": "zip_code", "phone": "telephone_number", "id": "cms_certification_number_ccn",
+   "ratings": {"overall": "overall_rating", "inspections": "health_inspection_rating", "staffing": "staffing_rating", "quality": "qm_rating"},
+   "extra": ["number_of_certified_beds", "ownership_type", "abuse_icon", "special_focus_status", "processing_date"]
+  },
+  "home-health": {
+   "dataset": "6jpm-sxkc", "title": "Home Health Care Agencies",
+   "name": "provider_name", "address": "address", "city": "citytown", "zip": "zip_code", "phone": "telephone_number", "id": "cms_certification_number_ccn",
+   "ratings": {"patient_care": "quality_of_patient_care_star_rating"},
+   "extra": ["type_of_ownership"]
+  },
+  "hospice": {
+   "dataset": "gxki-hrr8", "title": "Hospice care - Provider CAHPS Hospice Survey Data",
+   "filter": {"measure_code": "SUMMARY_STAR_RATING"},
+   "name": "facility_name", "address": "address_line_1", "city": "citytown", "zip": "zip_code", "phone": "telephone_number", "id": "cms_certification_number_ccn",
+   "ratings": {"family_survey": "star_rating"},
+   "extra": ["date"]
+  }
+ },
+ "phases": {
+  "about": "Plain words for trial phases, from FDA's patient page on clinical research (page current as of 2018-01-04): https://www.fda.gov/patients/drug-development-process/step-3-clinical-research",
+  "PHASE1": "Phase 1: tests safety and dosage, usually in 20 to 100 people",
+  "PHASE2": "Phase 2: tests whether it works, and its side effects, in up to several hundred people",
+  "PHASE3": "Phase 3: tests whether it works, and watches for adverse reactions, in 300 to 3,000 people",
+  "PHASE4": "Phase 4: studies safety and effectiveness after FDA approval"
+ },
+ "specialties": {
+  "about": "Everyday words mapped to the provider taxonomy wording the NPI Registry searches; each fragment returned results in a live search on 2026-10-15.",
+  "cardiologist": "cardiovascular", "heart doctor": "cardiovascular",
+  "dermatologist": "dermatology", "skin doctor": "dermatology",
+  "family doctor": "family medicine", "primary care": "family medicine", "gp": "family medicine",
+  "internist": "internal medicine",
+  "geriatrician": "geriatric medicine",
+  "neurologist": "neurology",
+  "oncologist": "oncology", "cancer doctor": "oncology", "hematologist": "hematology",
+  "psychiatrist": "psychiatry",
+  "endocrinologist": "endocrinology", "diabetes doctor": "endocrinology",
+  "rheumatologist": "rheumatology",
+  "gastroenterologist": "gastroenterology",
+  "urologist": "urology",
+  "ophthalmologist": "ophthalmology", "eye doctor": "ophthalmology",
+  "pulmonologist": "pulmonary", "lung doctor": "pulmonary",
+  "nephrologist": "nephrology", "kidney doctor": "nephrology",
+  "orthopedist": "orthopaedic", "orthopedic": "orthopaedic",
+  "ob-gyn": "obstetrics", "obgyn": "obstetrics", "gynecologist": "obstetrics",
+  "pediatrician": "pediatrics",
+  "allergist": "allergy", "ent": "otolaryngology",
+  "speech therapist": "speech",
+  "palliative care": "hospice and palliative", "palliative": "hospice and palliative"
+ }
+}

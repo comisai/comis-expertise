@@ -1,0 +1,1241 @@
+{
+ "about": "Rewiring America incentive data for Missouri, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "mo-ameren-missouri": {
+   "name": "Ameren Missouri",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-ameren-missouri"
+    ]
+   }
+  },
+  "mo-atchison-holt-electric-cooperative": {
+   "name": "Atchison-Holt Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-atchison-holt-electric-cooperative"
+    ]
+   }
+  },
+  "mo-barry-electric-cooperative": {
+   "name": "Barry Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-barry-electric-cooperative"
+    ]
+   }
+  },
+  "mo-barton-county-electric-cooperative": {
+   "name": "Barton County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-barton-county-electric-cooperative"
+    ]
+   }
+  },
+  "mo-black-river-electric-cooperative": {
+   "name": "Black River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-black-river-electric-cooperative"
+    ]
+   }
+  },
+  "mo-boone-electric-cooperative": {
+   "name": "Boone Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-boone-electric-cooperative"
+    ]
+   }
+  },
+  "mo-callaway-electric-cooperative": {
+   "name": "Callaway Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-callaway-electric-cooperative"
+    ]
+   }
+  },
+  "mo-carroll-electric-cooperative-corp": {
+   "name": "Carroll Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-carroll-electric-cooperative-corp"
+    ]
+   }
+  },
+  "mo-central-missouri-electric-cooperative": {
+   "name": "Central Missouri Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-central-missouri-electric-cooperative"
+    ]
+   }
+  },
+  "mo-chillicothe-municipal-utilities": {
+   "name": "Chillicothe Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-chillicothe-municipal-utilities"
+    ]
+   }
+  },
+  "mo-citizens-electric-corporation": {
+   "name": "Citizens Electric Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-citizens-electric-corporation"
+    ]
+   }
+  },
+  "mo-city-of-ava": {
+   "name": "City of Ava",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-ava"
+    ]
+   }
+  },
+  "mo-city-of-cameron": {
+   "name": "City of Cameron",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-cameron"
+    ]
+   }
+  },
+  "mo-city-of-carthage": {
+   "name": "City of Carthage",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-carthage"
+    ]
+   }
+  },
+  "mo-city-of-columbia": {
+   "name": "City of Columbia",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-columbia"
+    ]
+   }
+  },
+  "mo-city-of-farmington": {
+   "name": "City of Farmington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-farmington"
+    ]
+   }
+  },
+  "mo-city-of-fulton": {
+   "name": "City of Fulton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-fulton"
+    ]
+   }
+  },
+  "mo-city-of-hannibal": {
+   "name": "City of Hannibal",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-hannibal"
+    ]
+   }
+  },
+  "mo-city-of-harrisonville": {
+   "name": "City of Harrisonville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-harrisonville"
+    ]
+   }
+  },
+  "mo-city-of-independence": {
+   "name": "City of Independence",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-independence"
+    ]
+   }
+  },
+  "mo-city-of-jackson": {
+   "name": "City of Jackson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-jackson"
+    ]
+   }
+  },
+  "mo-city-of-kennett": {
+   "name": "City of Kennett",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-kennett"
+    ]
+   }
+  },
+  "mo-city-of-kirkwood": {
+   "name": "City of Kirkwood",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-kirkwood"
+    ]
+   }
+  },
+  "mo-city-of-lamar": {
+   "name": "City of Lamar",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-lamar"
+    ]
+   }
+  },
+  "mo-city-of-lebanon": {
+   "name": "City of Lebanon",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-lebanon"
+    ]
+   }
+  },
+  "mo-city-of-macon": {
+   "name": "City of Macon",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-macon"
+    ]
+   }
+  },
+  "mo-city-of-marshall": {
+   "name": "City of Marshall",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-marshall"
+    ]
+   }
+  },
+  "mo-city-of-monett": {
+   "name": "City of Monett",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-monett"
+    ]
+   }
+  },
+  "mo-city-of-mount-vernon": {
+   "name": "City of Mount Vernon",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-mount-vernon"
+    ]
+   }
+  },
+  "mo-city-of-nixa": {
+   "name": "City of Nixa",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-nixa"
+    ]
+   }
+  },
+  "mo-city-of-poplar-bluff": {
+   "name": "City of Poplar Bluff",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-poplar-bluff"
+    ]
+   }
+  },
+  "mo-city-of-rolla": {
+   "name": "City of Rolla",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-rolla"
+    ]
+   }
+  },
+  "mo-city-of-sikeston": {
+   "name": "City of Sikeston",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-sikeston"
+    ]
+   }
+  },
+  "mo-city-of-sullivan": {
+   "name": "City of Sullivan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-sullivan"
+    ]
+   }
+  },
+  "mo-city-of-west-plains": {
+   "name": "City of West Plains",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-of-west-plains"
+    ]
+   }
+  },
+  "mo-city-utilities-of-springfield": {
+   "name": "City Utilities of Springfield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-city-utilities-of-springfield"
+    ]
+   }
+  },
+  "mo-clay-county-electric-cooperative-corp": {
+   "name": "Clay County Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-clay-county-electric-cooperative-corp"
+    ]
+   }
+  },
+  "mo-co-mo-electric-cooperative": {
+   "name": "Co-Mo Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-co-mo-electric-cooperative"
+    ]
+   }
+  },
+  "mo-consolidated-electric-cooperative": {
+   "name": "Consolidated Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-consolidated-electric-cooperative"
+    ]
+   }
+  },
+  "mo-crawford-electric-cooperative": {
+   "name": "Crawford Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-crawford-electric-cooperative"
+    ]
+   }
+  },
+  "mo-cuivre-river-electric-cooperative": {
+   "name": "Cuivre River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-cuivre-river-electric-cooperative"
+    ]
+   }
+  },
+  "mo-empire-district-electric": {
+   "name": "Liberty Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-empire-district-electric"
+    ]
+   }
+  },
+  "mo-evergy-formerly-kcp-and-l": {
+   "name": "Evergy (formerly KCP&L)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-evergy-formerly-kcp-and-l"
+    ]
+   }
+  },
+  "mo-farmers-electric-cooperative": {
+   "name": "Farmers Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-farmers-electric-cooperative"
+    ]
+   }
+  },
+  "mo-gascosage-electric-cooperative": {
+   "name": "Gascosage Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-gascosage-electric-cooperative"
+    ]
+   }
+  },
+  "mo-grundy-electric-cooperative": {
+   "name": "Grundy Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-grundy-electric-cooperative"
+    ]
+   }
+  },
+  "mo-howard-electric-cooperative": {
+   "name": "Howard Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-howard-electric-cooperative"
+    ]
+   }
+  },
+  "mo-howell-oregon-electric-cooperative": {
+   "name": "Howell-Oregon Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-howell-oregon-electric-cooperative"
+    ]
+   }
+  },
+  "mo-intercounty-electric-cooperative-association": {
+   "name": "Intercounty Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-intercounty-electric-cooperative-association"
+    ]
+   }
+  },
+  "mo-kansas-city-power-and-light": {
+   "name": "Kansas City Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-kansas-city-power-and-light"
+    ]
+   }
+  },
+  "mo-kcp-and-l-greater-missouri-operations": {
+   "name": "KCP&L Greater Missouri Operations",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-kcp-and-l-greater-missouri-operations"
+    ]
+   }
+  },
+  "mo-laclede-electric-cooperative": {
+   "name": "Laclede Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-laclede-electric-cooperative"
+    ]
+   }
+  },
+  "mo-lewis-county-rural-eca": {
+   "name": "Lewis County Rural ECA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-lewis-county-rural-eca"
+    ]
+   }
+  },
+  "mo-macon-electric-cooperative": {
+   "name": "Macon Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-macon-electric-cooperative"
+    ]
+   }
+  },
+  "mo-missouri-department-of-natural-resources": {
+   "name": "Missouri Department of Natural Resources",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mo-missouri-department-of-revenue": {
+   "name": "Missouri Department of Revenue",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mo-missouri-rural-electric-cooperative": {
+   "name": "Missouri Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-missouri-rural-electric-cooperative"
+    ]
+   }
+  },
+  "mo-new-mac-electric-cooperative": {
+   "name": "New-Mac Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-new-mac-electric-cooperative"
+    ]
+   }
+  },
+  "mo-north-central-mo-electric-cooperative": {
+   "name": "North Central MO Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-north-central-mo-electric-cooperative"
+    ]
+   }
+  },
+  "mo-osage-valley-electric-cooperative-association": {
+   "name": "Osage Valley Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-osage-valley-electric-cooperative-association"
+    ]
+   }
+  },
+  "mo-ozark-border-electric-cooperative": {
+   "name": "Ozark Border Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-ozark-border-electric-cooperative"
+    ]
+   }
+  },
+  "mo-ozark-electric-cooperative": {
+   "name": "Ozark Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-ozark-electric-cooperative"
+    ]
+   }
+  },
+  "mo-pemiscot-dunklin-electric-cooperative": {
+   "name": "Pemiscot-Dunklin Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-pemiscot-dunklin-electric-cooperative"
+    ]
+   }
+  },
+  "mo-platte-clay-electric-cooperative": {
+   "name": "Platte-Clay Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-platte-clay-electric-cooperative"
+    ]
+   }
+  },
+  "mo-quit-carbon-mo": {
+   "name": "QuitCarbon-MO",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mo-ralls-county-electric-cooperative": {
+   "name": "Ralls County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-ralls-county-electric-cooperative"
+    ]
+   }
+  },
+  "mo-sac-osage-electric-cooperative": {
+   "name": "Sac-Osage Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-sac-osage-electric-cooperative"
+    ]
+   }
+  },
+  "mo-se-ma-no-electric-cooperative": {
+   "name": "SE-MA-NO Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-se-ma-no-electric-cooperative"
+    ]
+   }
+  },
+  "mo-semo-electric-cooperative": {
+   "name": "SEMO Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-semo-electric-cooperative"
+    ]
+   }
+  },
+  "mo-southwest-electric-cooperative": {
+   "name": "Southwest Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-southwest-electric-cooperative"
+    ]
+   }
+  },
+  "mo-three-rivers-electric-cooperative": {
+   "name": "Three Rivers Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-three-rivers-electric-cooperative"
+    ]
+   }
+  },
+  "mo-trenton-municipal-utilities": {
+   "name": "Trenton Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-trenton-municipal-utilities"
+    ]
+   }
+  },
+  "mo-tri-county-electric-cooperative-association": {
+   "name": "Tri-County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-tri-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "mo-united-electric-cooperative": {
+   "name": "United Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-united-electric-cooperative"
+    ]
+   }
+  },
+  "mo-webster-electric-cooperative": {
+   "name": "Webster Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-webster-electric-cooperative"
+    ]
+   }
+  },
+  "mo-west-central-electric-cooperative": {
+   "name": "West Central Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-west-central-electric-cooperative"
+    ]
+   }
+  },
+  "mo-west-plains-water-and-electric-dept": {
+   "name": "West Plains Water & Electric Dept",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-west-plains-water-and-electric-dept"
+    ]
+   }
+  },
+  "mo-white-river-valley-electric-cooperative": {
+   "name": "White River Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mo-white-river-valley-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "mo_amerenMissouri_amerenMissouriEfficiencyPrograms": {
+   "name": "Ameren Missouri Efficiency Programs",
+   "url": "https://www.ameren.com/missouri/residential/energy-efficiency",
+   "authority": "mo-ameren-missouri",
+   "authority_type": "utility"
+  },
+  "mo_atchison-HoltElectricCooperative_aHECRebates": {
+   "name": "AHEC Rebates",
+   "url": "https://www.ahec.coop/index.php/products-services/rebate-information/",
+   "authority": "mo-atchison-holt-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_barryElectricCooperative_barryElectricTakeControlAndSaveRebates": {
+   "name": "Barry Electric Take Control and Save Rebates",
+   "url": "https://www.barryelectric.com/rebates",
+   "authority": "mo-barry-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_bartonCountyElectricCooperative_bartonCountyRebates": {
+   "name": "Barton County Rebates",
+   "url": "https://bartonelectric.com/energy-efficiency/rebates/",
+   "authority": "mo-barton-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_blackRiverElectricCooperative_bRECRebatePrograms": {
+   "name": "BREC Rebate Programs",
+   "url": "https://www.brec.coop/rebate-programs",
+   "authority": "mo-black-river-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_booneElectricCooperative_booneElectricTakeControlAndSaveRebates": {
+   "name": "Boone Electric Take Control and Save Rebates",
+   "url": "https://booneelectric.coop/energy-solutions/take-control-saver/",
+   "authority": "mo-boone-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_callawayElectricCooperative_callawayElectricRebates": {
+   "name": "Callaway Electric Rebates",
+   "url": "https://www.callawayelectric.com/rebates",
+   "authority": "mo-callaway-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_centralMissouriElectricCooperative_cMECRebates": {
+   "name": "CMEC Rebates",
+   "url": "https://www.cmecinc.com/rebates",
+   "authority": "mo-central-missouri-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_citizensElectricCorporation_cECMOPowerMovesRebates": {
+   "name": "CECMO Power Moves Rebates",
+   "url": "https://www.cecmo.com/residential-rebates",
+   "authority": "mo-citizens-electric-corporation",
+   "authority_type": "utility"
+  },
+  "mo_cityOfIndependence_independenceResidentialRebates": {
+   "name": "Independence Residential Rebates",
+   "url": "https://www.independencemo.gov/government/city-departments/power-and-light/residential-programs",
+   "authority": "mo-city-of-independence",
+   "authority_type": "utility"
+  },
+  "mo_cityOfKirkwood_kirkwoodElectricRebates": {
+   "name": "Kirkwood Electric Rebates",
+   "url": "https://www.kirkwoodelectric.org/environment/energy-efficiency",
+   "authority": "mo-city-of-kirkwood",
+   "authority_type": "utility"
+  },
+  "mo_cityUtilitiesOfSpringfield_springfieldResidentialRebatesAndIncentives": {
+   "name": "Springfield Residential Rebates & Incentives",
+   "url": "https://www.cityutilities.net/save/residential/",
+   "authority": "mo-city-utilities-of-springfield",
+   "authority_type": "utility"
+  },
+  "mo_co-MoElectricCooperative_co-MoElectricTakeControlAndSave": {
+   "name": "Co-Mo Electric Take Control & Save",
+   "url": "https://www.co-mo.coop/rebates",
+   "authority": "mo-co-mo-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_consolidatedElectricCooperative_consolidatedElectricRebates": {
+   "name": "Consolidated Electric Rebates",
+   "url": "https://www.consolidatedelectric.com/rebates",
+   "authority": "mo-consolidated-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_crawfordElectricCooperative_crawfordElectricResidentialRebates": {
+   "name": "Crawford Electric Residential Rebates",
+   "url": "https://crawfordelec.com/Rebates",
+   "authority": "mo-crawford-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_cuivreRiverElectricCooperative_cuivreRiverEnergyEfficiencyAndSavings": {
+   "name": "Cuivre River Energy Efficiency and Savings",
+   "url": "https://www.cuivre.com/rebates",
+   "authority": "mo-cuivre-river-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_evergyFormerlyKcpandl_evergyIncomeEligibleWeatherization": {
+   "name": "Evergy Income Eligible Weatherization",
+   "url": "https://www.evergy.com/ways-to-save/programs-link/income-qualified-support/income-eligible-weatherization",
+   "authority": "mo-evergy-formerly-kcp-and-l",
+   "authority_type": "utility"
+  },
+  "mo_evergyFormerlyKcpandl_evergyResidentialDiscounts": {
+   "name": "Evergy Residential Discounts",
+   "url": "https://www.evergy.com/ways-to-save/discounts",
+   "authority": "mo-evergy-formerly-kcp-and-l",
+   "authority_type": "utility"
+  },
+  "mo_gascosageElectricCooperative_gascosageElectricRebates": {
+   "name": "Gascosage Electric Rebates",
+   "url": "https://www.gascosage.coop/rebates-2/",
+   "authority": "mo-gascosage-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_grundyElectricCooperative_grundyElectricRebates": {
+   "name": "Grundy Electric Rebates",
+   "url": "https://www.grundyec.com/rebates",
+   "authority": "mo-grundy-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_howardElectricCooperative_howardElectricRebates": {
+   "name": "Howard Electric Rebates",
+   "url": "https://www.howardelectric.com/rebates-0",
+   "authority": "mo-howard-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_howell-OregonElectricCooperative_howell-OregonRebates": {
+   "name": "Howell-Oregon Rebates",
+   "url": "https://www.hoecoop.org/rebates",
+   "authority": "mo-howell-oregon-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_intercountyElectricCooperativeAssociation_intercountyRebateProgram": {
+   "name": "Intercounty Rebate Program",
+   "url": "https://www.ieca.coop/rebates",
+   "authority": "mo-intercounty-electric-cooperative-association",
+   "authority_type": "utility"
+  },
+  "mo_lacledeElectricCooperative_lacledeTakeControlAndSave": {
+   "name": "Laclede Take Control & Save",
+   "url": "https://lacledeelectric.com/rebate/",
+   "authority": "mo-laclede-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_libertyUtilities_libertyMOElectricEnergyEfficiencyProgram": {
+   "name": "Liberty MO Electric Energy Efficiency Program",
+   "url": "https://central.libertyutilities.com/all/residential/ways-to-save/missouri-electric-energy-efficiency-programs--residential-and-commercial-central-liberty.html",
+   "authority": "mo-empire-district-electric",
+   "authority_type": "utility"
+  },
+  "mo_maconElectricCooperative_maconTakeControlAndSave": {
+   "name": "Macon Take Control & Save",
+   "url": "https://www.maconelectric.com/rebates",
+   "authority": "mo-macon-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_missouriDepartmentOfNaturalResources_missouriWeatherizationAssistanceProgram": {
+   "name": "Missouri Weatherization Assistance Program",
+   "url": "https://dnr.mo.gov/energy/weatherization/residential-assistance/how-apply",
+   "authority": "mo-missouri-department-of-natural-resources",
+   "authority_type": "state"
+  },
+  "mo_missouriDepartmentOfRevenue_showMeGreenSalesTaxHoliday": {
+   "name": "Show Me Green Sales Tax Holiday",
+   "url": "https://dor.mo.gov/taxation/business/tax-types/sales-use/holidays/show-me-green/consumers.html",
+   "authority": "mo-missouri-department-of-revenue",
+   "authority_type": "state"
+  },
+  "mo_new-MacElectricCooperative_new-MacElectricMemberRebates": {
+   "name": "New-Mac Electric Member Rebates",
+   "url": "https://newmac.com/rebates",
+   "authority": "mo-new-mac-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_osageValleyElectricCooperativeAssociation_osageValleyTakeControlAndSaveRebates": {
+   "name": "Osage Valley Take Control & Save Rebates",
+   "url": "https://www.osagevalley.com/rebates/",
+   "authority": "mo-osage-valley-electric-cooperative-association",
+   "authority_type": "utility"
+  },
+  "mo_ozarkBorderElectricCooperative_ozarkBorderTakeControlAndSaveRebates": {
+   "name": "Ozark Border Take Control & Save Rebates",
+   "url": "https://www.ozarkborder.org/rebate-info.php",
+   "authority": "mo-ozark-border-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_ozarkElectricCooperative_ozarkTakeControlAndSaveRebates": {
+   "name": "Ozark Take Control & Save Rebates",
+   "url": "https://www.ozarkelectric.com/rebates",
+   "authority": "mo-ozark-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_platte-ClayElectricCooperative_platte-ClayTakeControlAndSaveRebates": {
+   "name": "Platte-Clay Take Control & Save Rebates",
+   "url": "https://pcec.coop/products/energy-product-rebates/",
+   "authority": "mo-platte-clay-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_quitcarbon-Mo_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "mo-quit-carbon-mo",
+   "authority_type": "other"
+  },
+  "mo_rallsCountyElectricCooperative_rallsCountyElectricTakeControlAndSaveRebates": {
+   "name": "Ralls County Electric Take Control & Save Rebates",
+   "url": "https://rallscountyelectric.com/rebate-forms",
+   "authority": "mo-ralls-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_sac-OsageElectricCooperative_sacOsageElectricTakeControlAndSaveRebates": {
+   "name": "Sac Osage Electric Take Control & Save Rebates",
+   "url": "https://sacosage.com/rebate-programs",
+   "authority": "mo-sac-osage-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_se-Ma-NoElectricCooperative_sE-MA-NOElectricMemberRebates": {
+   "name": "SE-MA-NO Electric Member Rebates",
+   "url": "https://semano.com/rebates",
+   "authority": "mo-se-ma-no-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_semoElectricCooperative_sEMOElectricTakeControlAndSaveRebates": {
+   "name": "SEMO Electric Take Control & Save Rebates",
+   "url": "https://www.gosemo.com/energy-efficiency/rebates/",
+   "authority": "mo-semo-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_southwestElectricCooperative_southwestElectricTakeControlAndSaveRebates": {
+   "name": "Southwest Electric Take Control & Save Rebates",
+   "url": "https://www.swec.org/rebates-audits",
+   "authority": "mo-southwest-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_threeRiversElectricCooperative_threeRiversElectricTakeControlAndSaveRebates": {
+   "name": "Three Rivers Electric Take Control & Save Rebates",
+   "url": "https://threeriverselectric.com/other-rebates",
+   "authority": "mo-three-rivers-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_tri-CountyElectricCooperativeAssociation_tri-CountyElectricTakeControlAndSaveRebates": {
+   "name": "Tri-County Electric Take Control & Save Rebates",
+   "url": "https://www.tricountyelectric.org/rebates-electronic",
+   "authority": "mo-tri-county-electric-cooperative-association",
+   "authority_type": "utility"
+  },
+  "mo_unitedElectricCooperative_unitedElectricTakeControlAndSaveRebates": {
+   "name": "United Electric Take Control & Save Rebates",
+   "url": "https://www.ueci.coop/rebate-program",
+   "authority": "mo-united-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_websterElectricCooperative_websterElectricTakeControlAndSaveRebates": {
+   "name": "Webster Electric Take Control & Save Rebates",
+   "url": "https://www.websterec.com/member-services/rebates/",
+   "authority": "mo-webster-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_westCentralElectricCooperative_westCentralElectricTakeControlAndSaveRebates": {
+   "name": "West Central Electric Take Control & Save Rebates",
+   "url": "https://westcentralelectric.coop/energy-saving-rebates",
+   "authority": "mo-west-central-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mo_whiteRiverValleyElectricCooperative_whiteRiverElectricTakeControlAndSaveRebates": {
+   "name": "White River Electric Take Control & Save Rebates",
+   "url": "https://www.websterec.com/member-services/rebates/",
+   "authority": "mo-white-river-valley-electric-cooperative",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "mo-200-fpl": {
+   "type": "hhsize",
+   "source_url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+   "description": "MO 200% of FPL for eligibility in WAP and Community Savers (Amaren) 2025",
+   "thresholds": {
+    "1": 31300,
+    "2": 42300,
+    "3": 53300,
+    "4": 64300,
+    "5": 75300,
+    "6": 86300,
+    "7": 97300,
+    "8": 108300
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Adair County": "29001",
+  "Andrew County": "29003",
+  "Atchison County": "29005",
+  "Audrain County": "29007",
+  "Barry County": "29009",
+  "Barton County": "29011",
+  "Bates County": "29013",
+  "Benton County": "29015",
+  "Bollinger County": "29017",
+  "Boone County": "29019",
+  "Buchanan County": "29021",
+  "Butler County": "29023",
+  "Caldwell County": "29025",
+  "Callaway County": "29027",
+  "Camden County": "29029",
+  "Cape Girardeau County": "29031",
+  "Carroll County": "29033",
+  "Carter County": "29035",
+  "Cass County": "29037",
+  "Cedar County": "29039",
+  "Chariton County": "29041",
+  "Christian County": "29043",
+  "Clark County": "29045",
+  "Clay County": "29047",
+  "Clinton County": "29049",
+  "Cole County": "29051",
+  "Cooper County": "29053",
+  "Crawford County": "29055",
+  "Dade County": "29057",
+  "Dallas County": "29059",
+  "Daviess County": "29061",
+  "DeKalb County": "29063",
+  "Dent County": "29065",
+  "Douglas County": "29067",
+  "Dunklin County": "29069",
+  "Franklin County": "29071",
+  "Gasconade County": "29073",
+  "Gentry County": "29075",
+  "Greene County": "29077",
+  "Grundy County": "29079",
+  "Harrison County": "29081",
+  "Henry County": "29083",
+  "Hickory County": "29085",
+  "Holt County": "29087",
+  "Howard County": "29089",
+  "Howell County": "29091",
+  "Iron County": "29093",
+  "Jackson County": "29095",
+  "Jasper County": "29097",
+  "Jefferson County": "29099",
+  "Johnson County": "29101",
+  "Knox County": "29103",
+  "Laclede County": "29105",
+  "Lafayette County": "29107",
+  "Lawrence County": "29109",
+  "Lewis County": "29111",
+  "Lincoln County": "29113",
+  "Linn County": "29115",
+  "Livingston County": "29117",
+  "Macon County": "29121",
+  "Madison County": "29123",
+  "Maries County": "29125",
+  "Marion County": "29127",
+  "McDonald County": "29119",
+  "Mercer County": "29129",
+  "Miller County": "29131",
+  "Mississippi County": "29133",
+  "Moniteau County": "29135",
+  "Monroe County": "29137",
+  "Montgomery County": "29139",
+  "Morgan County": "29141",
+  "New Madrid County": "29143",
+  "Newton County": "29145",
+  "Nodaway County": "29147",
+  "Oregon County": "29149",
+  "Osage County": "29151",
+  "Ozark County": "29153",
+  "Pemiscot County": "29155",
+  "Perry County": "29157",
+  "Pettis County": "29159",
+  "Phelps County": "29161",
+  "Pike County": "29163",
+  "Platte County": "29165",
+  "Polk County": "29167",
+  "Pulaski County": "29169",
+  "Putnam County": "29171",
+  "Ralls County": "29173",
+  "Randolph County": "29175",
+  "Ray County": "29177",
+  "Reynolds County": "29179",
+  "Ripley County": "29181",
+  "Saline County": "29195",
+  "Schuyler County": "29197",
+  "Scotland County": "29199",
+  "Scott County": "29201",
+  "Shannon County": "29203",
+  "Shelby County": "29205",
+  "St. Charles County": "29183",
+  "St. Clair County": "29185",
+  "St. Francois County": "29187",
+  "St. Louis County": "29189",
+  "St. Louis city": "29510",
+  "Ste. Genevieve County": "29186",
+  "Stoddard County": "29207",
+  "Stone County": "29209",
+  "Sullivan County": "29211",
+  "Taney County": "29213",
+  "Texas County": "29215",
+  "Vernon County": "29217",
+  "Warren County": "29219",
+  "Washington County": "29221",
+  "Wayne County": "29223",
+  "Webster County": "29225",
+  "Worth County": "29227",
+  "Wright County": "29229"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"MO-1","in_force_from":null,"in_force_until":null,"program":"mo_amerenMissouri_amerenMissouriEfficiencyPrograms","items":["efficiency_rebates","air_sealing","basement_insulation","central_air_conditioner","crawlspace_insulation","duct_sealing","ducted_heat_pump","ductless_heat_pump","other_insulation","other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"No cost insulation, air sealing, and heating/cooling installation for income-qualified residents. Tenants must work with their landlord.","source":{"cite":"Ameren Missouri Efficiency Programs","url":"https://www.ameren.com/missouri/residential/energy-efficiency"},"low_income":"mo-200-fpl","paused":true},
+{"id":"MO-4","in_force_from":null,"in_force_until":null,"program":"mo_blackRiverElectricCooperative_bRECRebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":750},"text":"Up to $750/ton rebate for a ground source heat pump.","source":{"cite":"BREC Rebate Programs","url":"https://www.brec.coop/rebate-programs"}},
+{"id":"MO-5","in_force_from":"2025-07-01","in_force_until":null,"program":"mo_intercountyElectricCooperativeAssociation_intercountyRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"Up to $750 rebate not to exceed 50% of total cost for a heat pump water heater. Limit 2 per address.","source":{"cite":"Intercounty Rebate Program","url":"https://www.ieca.coop/rebates"}},
+{"id":"MO-7","in_force_from":null,"in_force_until":null,"program":"mo_intercountyElectricCooperativeAssociation_intercountyRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton rebate for ENERGY STAR rated air source heat pumps, depending on type and efficiency.","source":{"cite":"Intercounty Rebate Program","url":"https://www.ieca.coop/rebates"}},
+{"id":"MO-8","in_force_from":null,"in_force_until":null,"program":"mo_intercountyElectricCooperativeAssociation_intercountyRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for ground source heat pumps.","source":{"cite":"Intercounty Rebate Program","url":"https://www.ieca.coop/rebates"}},
+{"id":"MO-9","in_force_from":null,"in_force_until":null,"program":"mo_evergyFormerlyKcpandl_evergyIncomeEligibleWeatherization","items":["efficiency_rebates","other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free in home weatherization upgrades for income-qualified residents.","source":{"cite":"Evergy Income Eligible Weatherization","url":"https://www.evergy.com/ways-to-save/programs-link/income-qualified-support/income-eligible-weatherization"},"low_income":"mo-200-fpl"},
+{"id":"MO-10","in_force_from":null,"in_force_until":null,"program":"mo_evergyFormerlyKcpandl_evergyResidentialDiscounts","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for installation of a level 2 electric vehicle charger.","source":{"cite":"Evergy Residential Discounts","url":"https://www.evergy.com/ways-to-save/discounts"}},
+{"id":"MO-11","in_force_from":null,"in_force_until":null,"program":"mo_evergyFormerlyKcpandl_evergyResidentialDiscounts","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"Up to $150 upfront rebate for a smart thermostat.","source":{"cite":"Evergy Residential Discounts","url":"https://www.evergy.com/ways-to-save/discounts"}},
+{"id":"MO-12","in_force_from":null,"in_force_until":null,"program":"mo_intercountyElectricCooperativeAssociation_intercountyRebateProgram","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.2,"maximum":250},"text":"20% of project cost for attic insulation on existing building, up to $250 rebate.","source":{"cite":"Intercounty Rebate Program","url":"https://www.ieca.coop/rebates"}},
+{"id":"MO-13","in_force_from":null,"in_force_until":null,"program":"mo_intercountyElectricCooperativeAssociation_intercountyRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":50},"text":"50% of cost up to $50 rebate for an ENERGY STAR smart thermostat.","source":{"cite":"Intercounty Rebate Program","url":"https://www.ieca.coop/rebates"}},
+{"id":"MO-14","in_force_from":null,"in_force_until":null,"program":"mo_missouriDepartmentOfNaturalResources_missouriWeatherizationAssistanceProgram","items":["efficiency_rebates","other_weatherization","energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home efficiency audit and weatherization services for income-qualified residents.","source":{"cite":"Missouri Weatherization Assistance Program","url":"https://dnr.mo.gov/energy/weatherization/residential-assistance/how-apply"},"low_income":"mo-200-fpl"},
+{"id":"MO-15","in_force_from":null,"in_force_until":null,"program":"mo_cityOfKirkwood_kirkwoodElectricRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an electric vehicle charger.","source":{"cite":"Kirkwood Electric Rebates","url":"https://www.kirkwoodelectric.org/environment/energy-efficiency"}},
+{"id":"MO-16","in_force_from":null,"in_force_until":null,"program":"mo_consolidatedElectricCooperative_consolidatedElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton"},"text":"$750/ton rebate for a ground source heat pump installation.","source":{"cite":"Consolidated Electric Rebates","url":"https://www.consolidatedelectric.com/rebates"}},
+{"id":"MO-17","in_force_from":null,"in_force_until":null,"program":"mo_consolidatedElectricCooperative_consolidatedElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for replacement of an existing ground source heat pump.","source":{"cite":"Consolidated Electric Rebates","url":"https://www.consolidatedelectric.com/rebates"}},
+{"id":"MO-18","in_force_from":null,"in_force_until":null,"program":"mo_atchison-HoltElectricCooperative_aHECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":1500},"text":"$150/ton rebate for a qualifying ducted or ductless air source heat pump.","source":{"cite":"AHEC Rebates","url":"https://www.ahec.coop/index.php/products-services/rebate-information/"}},
+{"id":"MO-19","in_force_from":null,"in_force_until":null,"program":"mo_atchison-HoltElectricCooperative_aHECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"AHEC Rebates","url":"https://www.ahec.coop/index.php/products-services/rebate-information/"}},
+{"id":"MO-20","in_force_from":null,"in_force_until":null,"program":"mo_atchison-HoltElectricCooperative_aHECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"50% rebate up to $500 for an ENERGY STAR rated heat pump water heater.","source":{"cite":"AHEC Rebates","url":"https://www.ahec.coop/index.php/products-services/rebate-information/"}},
+{"id":"MO-21","in_force_from":null,"in_force_until":null,"program":"mo_bartonCountyElectricCooperative_bartonCountyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":1500},"text":"$150/ton for a ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Barton County Rebates","url":"https://bartonelectric.com/energy-efficiency/rebates/"}},
+{"id":"MO-22","in_force_from":null,"in_force_until":null,"program":"mo_bartonCountyElectricCooperative_bartonCountyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton for a qualifying ground source heat pump.","source":{"cite":"Barton County Rebates","url":"https://bartonelectric.com/energy-efficiency/rebates/"}},
+{"id":"MO-25","in_force_from":null,"in_force_until":null,"program":"mo_callawayElectricCooperative_callawayElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":850,"unit":"ton"},"text":"Up to $850/ton for an ENERGY STAR rated ground source heat pump.","source":{"cite":"Callaway Electric Rebates","url":"https://www.callawayelectric.com/rebates"}},
+{"id":"MO-26","in_force_from":null,"in_force_until":null,"program":"mo_callawayElectricCooperative_callawayElectricRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Up to $500/ton for an ENERGY STAR rated air source heat pump.","source":{"cite":"Callaway Electric Rebates","url":"https://www.callawayelectric.com/rebates"}},
+{"id":"MO-27","in_force_from":null,"in_force_until":null,"program":"mo_callawayElectricCooperative_callawayElectricRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Up to $250 rebate for an electric water heater. Heat pump water heaters are not eligible.","source":{"cite":"Callaway Electric Rebates","url":"https://www.callawayelectric.com/rebates"}},
+{"id":"MO-28","in_force_from":null,"in_force_until":null,"program":"mo_callawayElectricCooperative_callawayElectricRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Up to $250 rebate for an electric vehicle charger, up to 50% of total cost.","source":{"cite":"Callaway Electric Rebates","url":"https://www.callawayelectric.com/ev-info"}},
+{"id":"MO-29","in_force_from":null,"in_force_until":null,"program":"mo_centralMissouriElectricCooperative_cMECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% rebate up to $750 for an ENERGY STAR certified heat pump water heater.","source":{"cite":"CMEC Rebates","url":"https://www.cmecinc.com/rebates"}},
+{"id":"MO-30","in_force_from":null,"in_force_until":null,"program":"mo_centralMissouriElectricCooperative_cMECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":300,"maximum":500},"text":"$300-500/ton rebate for ducted air source heat pumps.","source":{"cite":"CMEC Rebates","url":"https://www.cmecinc.com/rebates"}},
+{"id":"MO-31","in_force_from":null,"in_force_until":null,"program":"mo_centralMissouriElectricCooperative_cMECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":3750},"text":"$750/ton rebate for an ENERGY STAR certified ground source heat pump.","source":{"cite":"CMEC Rebates","url":"https://www.cmecinc.com/rebates"}},
+{"id":"MO-32","in_force_from":null,"in_force_until":null,"program":"mo_citizensElectricCorporation_cECMOPowerMovesRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an air source heat pump when used with another fuel source.","source":{"cite":"CECMO Power Moves Rebates","url":"https://www.cecmo.com/residential-rebates"}},
+{"id":"MO-33","in_force_from":null,"in_force_until":null,"program":"mo_citizensElectricCorporation_cECMOPowerMovesRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":250,"maximum":1800},"text":"Up to $1,500 rebate for an air source heat pump depending on efficiency level, cold climate rating, and system replaced.","source":{"cite":"CECMO Power Moves Rebates","url":"https://www.cecmo.com/residential-rebates"}},
+{"id":"MO-34","in_force_from":null,"in_force_until":null,"program":"mo_citizensElectricCorporation_cECMOPowerMovesRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"maximum":800},"text":"$800 rebate for a heat pump water heater.","source":{"cite":"CECMO Power Moves Rebates","url":"https://www.cecmo.com/residential-rebates"}},
+{"id":"MO-35","in_force_from":null,"in_force_until":null,"program":"mo_citizensElectricCorporation_cECMOPowerMovesRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":4000},"text":"$750/ton rebate for a ground source heat pump, up to $4,000 total.","source":{"cite":"CECMO Power Moves Rebates","url":"https://www.cecmo.com/residential-rebates"}},
+{"id":"MO-36","in_force_from":null,"in_force_until":null,"program":"mo_cityOfIndependence_independenceResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":701,"minimum":309,"maximum":701},"text":"Up to $701 rebate for an ENERGY STAR certified air source heat pump, depending on efficiency rating.","source":{"cite":"Independence Residential Rebates","url":"https://www.independencemo.gov/government/city-departments/power-and-light/residential-programs"}},
+{"id":"MO-37","in_force_from":null,"in_force_until":null,"program":"mo_cityOfIndependence_independenceResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"$300 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"Independence Residential Rebates","url":"https://www.independencemo.gov/government/city-departments/power-and-light/residential-programs"}},
+{"id":"MO-38","in_force_from":null,"in_force_until":null,"program":"mo_cityUtilitiesOfSpringfield_springfieldResidentialRebatesAndIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an ENERGY STAR certified air source heat pump","source":{"cite":"Springfield Residential Rebates & Incentives","url":"https://www.cityutilities.net/save/residential/"}},
+{"id":"MO-39","in_force_from":null,"in_force_until":null,"program":"mo_cityUtilitiesOfSpringfield_springfieldResidentialRebatesAndIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1025},"text":"$1025 rebate for an ENERGY STAR certified ground source heat pump.","source":{"cite":"Springfield Residential Rebates & Incentives","url":"https://www.cityutilities.net/save/residential/"}},
+{"id":"MO-40","in_force_from":null,"in_force_until":null,"program":"mo_cityUtilitiesOfSpringfield_springfieldResidentialRebatesAndIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"50% up to $500 rebate for an electric vehicle charger.","source":{"cite":"Springfield Residential Rebates & Incentives","url":"https://www.cityutilities.net/save/residential/"}},
+{"id":"MO-41","in_force_from":null,"in_force_until":null,"program":"mo_co-MoElectricCooperative_co-MoElectricTakeControlAndSave","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a level 2 electric vehicle charger. Cannot exceed 50% of purchase cost.","source":{"cite":"Co-Mo Electric Take Control & Save","url":"https://www.co-mo.coop/rebates"}},
+{"id":"MO-42","in_force_from":null,"in_force_until":null,"program":"mo_co-MoElectricCooperative_co-MoElectricTakeControlAndSave","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater. Cannot exceed 50% of purchase cost.","source":{"cite":"Co-Mo Electric Take Control & Save","url":"https://www.co-mo.coop/rebates"}},
+{"id":"MO-43","in_force_from":null,"in_force_until":null,"program":"mo_co-MoElectricCooperative_co-MoElectricTakeControlAndSave","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton"},"text":"Up to $150/ton rebate for an air source heat pump depending on system configuration and efficiency rating. Cannot exceed 50% of purchase cost.","source":{"cite":"Co-Mo Electric Take Control & Save","url":"https://www.co-mo.coop/rebates"}},
+{"id":"MO-44","in_force_from":null,"in_force_until":null,"program":"mo_co-MoElectricCooperative_co-MoElectricTakeControlAndSave","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":850,"unit":"ton","maximum":8500},"text":"Up to $850/ton rebate for an ground source heat pump depending on system configuration and efficiency rating. Cannot exceed 50% of purchase cost.","source":{"cite":"Co-Mo Electric Take Control & Save","url":"https://www.co-mo.coop/rebates"}},
+{"id":"MO-45","in_force_from":null,"in_force_until":null,"program":"mo_crawfordElectricCooperative_crawfordElectricResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for a high-efficiency heat pump water heater.","source":{"cite":"Crawford Electric Residential Rebates","url":"https://crawfordelec.com/Rebates"}},
+{"id":"MO-46","in_force_from":null,"in_force_until":null,"program":"mo_crawfordElectricCooperative_crawfordElectricResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton"},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Crawford Electric Residential Rebates","url":"https://crawfordelec.com/Rebates"}},
+{"id":"MO-47","in_force_from":null,"in_force_until":null,"program":"mo_crawfordElectricCooperative_crawfordElectricResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":3500},"text":"Up to $700/ton rebate for a ducted dual fuel air source heat pump.","source":{"cite":"Crawford Electric Residential Rebates","url":"https://crawfordelec.com/Rebates"}},
+{"id":"MO-49","in_force_from":null,"in_force_until":null,"program":"mo_cuivreRiverElectricCooperative_cuivreRiverEnergyEfficiencyAndSavings","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% up to $750 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"Cuivre River Energy Efficiency and Savings","url":"https://www.cuivre.com/rebates"}},
+{"id":"MO-50","in_force_from":null,"in_force_until":null,"program":"mo_cuivreRiverElectricCooperative_cuivreRiverEnergyEfficiencyAndSavings","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton"},"text":"$750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"Cuivre River Energy Efficiency and Savings","url":"https://www.cuivre.com/rebates"}},
+{"id":"MO-51","in_force_from":null,"in_force_until":null,"program":"mo_cuivreRiverElectricCooperative_cuivreRiverEnergyEfficiencyAndSavings","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":300,"maximum":500},"text":"Up to $500/ton rebate for a qualifying ducted dual fuel air source heat pump.","source":{"cite":"Cuivre River Energy Efficiency and Savings","url":"https://www.cuivre.com/rebates"}},
+{"id":"MO-55","in_force_from":null,"in_force_until":null,"program":"mo_gascosageElectricCooperative_gascosageElectricRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR heat pump water heater.","source":{"cite":"Gascosage Electric Rebates","url":"https://www.gascosage.coop/rebates-2/"}},
+{"id":"MO-56","in_force_from":null,"in_force_until":null,"program":"mo_gascosageElectricCooperative_gascosageElectricRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"Gascosage Electric Rebates","url":"https://www.gascosage.coop/rebates-2/"}},
+{"id":"MO-57","in_force_from":null,"in_force_until":null,"program":"mo_grundyElectricCooperative_grundyElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton"},"text":"$750/ton for an ENERGY STAR certified ground source heat pump.","source":{"cite":"Grundy Electric Rebates","url":"https://www.grundyec.com/rebates"}},
+{"id":"MO-58","in_force_from":null,"in_force_until":null,"program":"mo_grundyElectricCooperative_grundyElectricRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton"},"text":"$150/ton for an ENERGY STAR certified ducted or ductless air source heat pump.","source":{"cite":"Grundy Electric Rebates","url":"https://www.grundyec.com/rebates"}},
+{"id":"MO-59","in_force_from":null,"in_force_until":null,"program":"mo_howardElectricCooperative_howardElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":800,"unit":"ton","maximum":7500},"text":"$800/ton rebate for a qualifying ground source heat pump installation.","source":{"cite":"Howard Electric Rebates","url":"https://www.howardelectric.com/rebates-0"}},
+{"id":"MO-60","in_force_from":null,"in_force_until":null,"program":"mo_howardElectricCooperative_howardElectricRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","minimum":1050},"text":"$150/ton rebate for a qualifying mini split heat pump. Plus $150 rebate per outdoor condensing unit. Minimum 3 ton.","source":{"cite":"Howard Electric Rebates","url":"https://www.howardelectric.com/rebates-0"}},
+{"id":"MO-61","in_force_from":null,"in_force_until":null,"program":"mo_howardElectricCooperative_howardElectricRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Up to $500/ton rebate for a qualifying dual fuel air source heat pump installation.","source":{"cite":"Howard Electric Rebates","url":"https://www.howardelectric.com/rebates-0"}},
+{"id":"MO-62","in_force_from":null,"in_force_until":null,"program":"mo_howardElectricCooperative_howardElectricRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% of cost up to $750 rebate for a heat pump water heater.","source":{"cite":"Howard Electric Rebates","url":"https://www.howardelectric.com/rebates-0"}},
+{"id":"MO-63","in_force_from":null,"in_force_until":null,"program":"mo_howardElectricCooperative_howardElectricRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of total cost, up to $250 for a level 2 electric vehicle charger.","source":{"cite":"Howard Electric Rebates","url":"https://www.howardelectric.com/rebates-0"}},
+{"id":"MO-64","in_force_from":null,"in_force_until":null,"program":"mo_howell-OregonElectricCooperative_howell-OregonRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a level 2 electric vehicle charger. Cannot exceed 50% of the total cost of the unit.","source":{"cite":"Howell-Oregon Rebates","url":"https://www.hoecoop.org/rebates"}},
+{"id":"MO-65","in_force_from":null,"in_force_until":null,"program":"mo_howell-OregonElectricCooperative_howell-OregonRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":1500},"text":"$150/ton rebate for a qualifying mini split heat pump.","source":{"cite":"Howell-Oregon Rebates","url":"https://www.hoecoop.org/rebates"}},
+{"id":"MO-66","in_force_from":null,"in_force_until":null,"program":"mo_howell-OregonElectricCooperative_howell-OregonRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Up to $500/ton rebate for a qualifying dual fuel air source heat pump system.","source":{"cite":"Howell-Oregon Rebates","url":"https://www.hoecoop.org/rebates"}},
+{"id":"MO-67","in_force_from":null,"in_force_until":null,"program":"mo_howell-OregonElectricCooperative_howell-OregonRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton","maximum":3500},"text":"$350/ton rebate for a qualifying ground source heat pump.","source":{"cite":"Howell-Oregon Rebates","url":"https://www.hoecoop.org/rebates"}},
+{"id":"MO-68","in_force_from":null,"in_force_until":null,"program":"mo_howell-OregonElectricCooperative_howell-OregonRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% of cost, up to $750 rebate for a heat pump water heater.","source":{"cite":"Howell-Oregon Rebates","url":"https://www.hoecoop.org/rebates"}},
+{"id":"MO-69","in_force_from":null,"in_force_until":null,"program":"mo_lacledeElectricCooperative_lacledeTakeControlAndSave","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Laclede Take Control & Save","url":"https://lacledeelectric.com/rebate/"}},
+{"id":"MO-70","in_force_from":null,"in_force_until":null,"program":"mo_lacledeElectricCooperative_lacledeTakeControlAndSave","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":5000},"text":"Up to $500/ton rebate for a qualifying dual fuel ducted or ductless air source heat pump.","source":{"cite":"Laclede Take Control & Save","url":"https://lacledeelectric.com/rebate/"}},
+{"id":"MO-71","in_force_from":null,"in_force_until":null,"program":"mo_lacledeElectricCooperative_lacledeTakeControlAndSave","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a qualifying heat pump water heater. Cannot exceed 50% of the total cost of the unit","source":{"cite":"Laclede Take Control & Save","url":"https://lacledeelectric.com/rebate/"}},
+{"id":"MO-72","in_force_from":null,"in_force_until":null,"program":"mo_lacledeElectricCooperative_lacledeTakeControlAndSave","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a qualifying level 2 electric vehicle charger. Must be enrolled in managed charging program.","source":{"cite":"Laclede Take Control & Save","url":"https://lacledeelectric.com/rebate/"}},
+{"id":"MO-73","in_force_from":null,"in_force_until":null,"program":"mo_maconElectricCooperative_maconTakeControlAndSave","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump. Cannot exceed 50% of the total cost of the unit.","source":{"cite":"Macon Take Control & Save","url":"https://www.maconelectric.com/rebates"}},
+{"id":"MO-74","in_force_from":null,"in_force_until":null,"program":"mo_maconElectricCooperative_maconTakeControlAndSave","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton","maximum":3000},"text":"$300/ton rebate for a qualifying mini split heat pump.","source":{"cite":"Macon Take Control & Save","url":"https://www.maconelectric.com/rebates"}},
+{"id":"MO-75","in_force_from":null,"in_force_until":null,"program":"mo_maconElectricCooperative_maconTakeControlAndSave","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":5000},"text":"Up to $500/ton rebate for a qualifying air source heat pump.","source":{"cite":"Macon Take Control & Save","url":"https://www.maconelectric.com/rebates"}},
+{"id":"MO-76","in_force_from":null,"in_force_until":null,"program":"mo_maconElectricCooperative_maconTakeControlAndSave","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1050},"text":"$1050 rebate for a heat pump water heater.","source":{"cite":"Macon Take Control & Save","url":"https://www.maconelectric.com/rebates"}},
+{"id":"MO-77","in_force_from":null,"in_force_until":null,"program":"mo_maconElectricCooperative_maconTakeControlAndSave","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of cost up to $250 for a level 2 electric vehicle charger.","source":{"cite":"Macon Take Control & Save","url":"https://www.maconelectric.com/rebates"}},
+{"id":"MO-78","in_force_from":null,"in_force_until":null,"program":"mo_new-MacElectricCooperative_new-MacElectricMemberRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"New-Mac Electric Member Rebates","url":"https://newmac.com/rebates"}},
+{"id":"MO-79","in_force_from":null,"in_force_until":null,"program":"mo_new-MacElectricCooperative_new-MacElectricMemberRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton","maximum":3000},"text":"$300/ton rebate for a qualifying ground source heat pump.","source":{"cite":"New-Mac Electric Member Rebates","url":"https://newmac.com/rebates"}},
+{"id":"MO-80","in_force_from":null,"in_force_until":null,"program":"mo_new-MacElectricCooperative_new-MacElectricMemberRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":2000},"text":"Up to $500/ton for a dual fuel ducted air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"New-Mac Electric Member Rebates","url":"https://newmac.com/rebates"}},
+{"id":"MO-81","in_force_from":null,"in_force_until":null,"program":"mo_new-MacElectricCooperative_new-MacElectricMemberRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for a heat pump water heater. Cannot exceed 50% of purchase cost.","source":{"cite":"New-Mac Electric Member Rebates","url":"https://newmac.com/rebates"}},
+{"id":"MO-82","in_force_from":null,"in_force_until":null,"program":"mo_osageValleyElectricCooperativeAssociation_osageValleyTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"Osage Valley Take Control & Save Rebates","url":"https://www.osagevalley.com/rebates/"}},
+{"id":"MO-83","in_force_from":null,"in_force_until":null,"program":"mo_osageValleyElectricCooperativeAssociation_osageValleyTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Osage Valley Take Control & Save Rebates","url":"https://www.osagevalley.com/rebates/"}},
+{"id":"MO-84","in_force_from":null,"in_force_until":null,"program":"mo_osageValleyElectricCooperativeAssociation_osageValleyTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Osage Valley Take Control & Save Rebates","url":"https://www.osagevalley.com/rebates/"}},
+{"id":"MO-86","in_force_from":null,"in_force_until":null,"program":"mo_ozarkBorderElectricCooperative_ozarkBorderTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR rated heat pump water heater up to 50% of the total cost of the unit.","source":{"cite":"Ozark Border Take Control & Save Rebates","url":"https://www.ozarkborder.org/rebate-info.php"}},
+{"id":"MO-87","in_force_from":null,"in_force_until":null,"program":"mo_ozarkBorderElectricCooperative_ozarkBorderTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":1500},"text":"Up to $500/ton for a dual fuel ducted air source heat pump up to 50% of the total unit cost.","source":{"cite":"Ozark Border Take Control & Save Rebates","url":"https://www.ozarkborder.org/rebate-info.php"}},
+{"id":"MO-88","in_force_from":null,"in_force_until":null,"program":"mo_ozarkBorderElectricCooperative_ozarkBorderTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump installation up to 50% of the total unit cost.","source":{"cite":"Ozark Border Take Control & Save Rebates","url":"https://www.ozarkborder.org/rebate-info.php"}},
+{"id":"MO-89","in_force_from":null,"in_force_until":null,"program":"mo_ozarkElectricCooperative_ozarkTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Ozark Take Control & Save Rebates","url":"https://www.ozarkelectric.com/rebates"}},
+{"id":"MO-90","in_force_from":null,"in_force_until":null,"program":"mo_ozarkElectricCooperative_ozarkTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Ozark Take Control & Save Rebates","url":"https://www.ozarkelectric.com/rebates"}},
+{"id":"MO-91","in_force_from":null,"in_force_until":null,"program":"mo_ozarkElectricCooperative_ozarkTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"Ozark Take Control & Save Rebates","url":"https://www.ozarkelectric.com/rebates"}},
+{"id":"MO-93","in_force_from":null,"in_force_until":null,"program":"mo_platte-ClayElectricCooperative_platte-ClayTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Platte-Clay Take Control & Save Rebates","url":"https://pcec.coop/products/energy-product-rebates/"}},
+{"id":"MO-94","in_force_from":null,"in_force_until":null,"program":"mo_platte-ClayElectricCooperative_platte-ClayTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Platte-Clay Take Control & Save Rebates","url":"https://pcec.coop/products/energy-product-rebates/"}},
+{"id":"MO-95","in_force_from":null,"in_force_until":null,"program":"mo_platte-ClayElectricCooperative_platte-ClayTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR rated heat pump water heater up to 50% of the total cost of the unit.","source":{"cite":"Platte-Clay Take Control & Save Rebates","url":"https://pcec.coop/products/energy-product-rebates/"}},
+{"id":"MO-97","in_force_from":null,"in_force_until":null,"program":"mo_rallsCountyElectricCooperative_rallsCountyElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":1500},"text":"$150/ton for a ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Ralls County Electric Take Control & Save Rebates","url":"https://rallscountyelectric.com/rebate-forms"}},
+{"id":"MO-98","in_force_from":null,"in_force_until":null,"program":"mo_rallsCountyElectricCooperative_rallsCountyElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"Ralls County Electric Take Control & Save Rebates","url":"https://rallscountyelectric.com/rebate-forms"}},
+{"id":"MO-99","in_force_from":null,"in_force_until":null,"program":"mo_rallsCountyElectricCooperative_rallsCountyElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton for a qualifying ground source heat pump.","source":{"cite":"Ralls County Electric Take Control & Save Rebates","url":"https://rallscountyelectric.com/rebate-forms"}},
+{"id":"MO-100","in_force_from":null,"in_force_until":null,"program":"mo_sac-OsageElectricCooperative_sacOsageElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Sac Osage Electric Take Control & Save Rebates","url":"https://sacosage.com/rebate-programs"}},
+{"id":"MO-101","in_force_from":null,"in_force_until":null,"program":"mo_sac-OsageElectricCooperative_sacOsageElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":1500},"text":"$150/ton for a ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Sac Osage Electric Take Control & Save Rebates","url":"https://sacosage.com/rebate-programs"}},
+{"id":"MO-102","in_force_from":null,"in_force_until":null,"program":"mo_se-Ma-NoElectricCooperative_sE-MA-NOElectricMemberRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump up to 50% of the total cost of the unit.","source":{"cite":"SE-MA-NO Electric Member Rebates","url":"https://semano.com/rebates"}},
+{"id":"MO-103","in_force_from":null,"in_force_until":null,"program":"mo_se-Ma-NoElectricCooperative_sE-MA-NOElectricMemberRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":1500},"text":"Up to $500/ton for a ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"SE-MA-NO Electric Member Rebates","url":"https://semano.com/rebates"}},
+{"id":"MO-104","in_force_from":null,"in_force_until":null,"program":"mo_semoElectricCooperative_sEMOElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"SEMO Electric Take Control & Save Rebates","url":"https://www.gosemo.com/energy-efficiency/rebates/"}},
+{"id":"MO-105","in_force_from":null,"in_force_until":null,"program":"mo_semoElectricCooperative_sEMOElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"SEMO Electric Take Control & Save Rebates","url":"https://www.gosemo.com/energy-efficiency/rebates/"}},
+{"id":"MO-107","in_force_from":null,"in_force_until":null,"program":"mo_semoElectricCooperative_sEMOElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"SEMO Electric Take Control & Save Rebates","url":"https://www.gosemo.com/energy-efficiency/rebates/"}},
+{"id":"MO-108","in_force_from":null,"in_force_until":null,"program":"mo_southwestElectricCooperative_southwestElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Southwest Electric Take Control & Save Rebates","url":"https://www.swec.org/rebates-audits"}},
+{"id":"MO-109","in_force_from":null,"in_force_until":null,"program":"mo_southwestElectricCooperative_southwestElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Southwest Electric Take Control & Save Rebates","url":"https://www.swec.org/rebates-audits"}},
+{"id":"MO-110","in_force_from":null,"in_force_until":null,"program":"mo_southwestElectricCooperative_southwestElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"Southwest Electric Take Control & Save Rebates","url":"https://www.swec.org/rebates-audits"}},
+{"id":"MO-112","in_force_from":null,"in_force_until":null,"program":"mo_threeRiversElectricCooperative_threeRiversElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Three Rivers Electric Take Control & Save Rebates","url":"https://threeriverselectric.com/other-rebates"}},
+{"id":"MO-113","in_force_from":null,"in_force_until":null,"program":"mo_threeRiversElectricCooperative_threeRiversElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR rated heat pump water heater up to 50% of the cost of the unit.","source":{"cite":"Three Rivers Electric Take Control & Save Rebates","url":"https://threeriverselectric.com/other-rebates"}},
+{"id":"MO-115","in_force_from":null,"in_force_until":null,"program":"mo_threeRiversElectricCooperative_threeRiversElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton for a qualifying ground source heat pump.","source":{"cite":"Three Rivers Electric Take Control & Save Rebates","url":"https://threeriverselectric.com/other-rebates"}},
+{"id":"MO-117","in_force_from":null,"in_force_until":null,"program":"mo_tri-CountyElectricCooperativeAssociation_tri-CountyElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"Tri-County Electric Take Control & Save Rebates","url":"https://www.tricountyelectric.org/rebates-electronic"}},
+{"id":"MO-118","in_force_from":null,"in_force_until":null,"program":"mo_tri-CountyElectricCooperativeAssociation_tri-CountyElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"Tri-County Electric Take Control & Save Rebates","url":"https://www.tricountyelectric.org/rebates-electronic"}},
+{"id":"MO-119","in_force_from":"2025-07-01","in_force_until":null,"program":"mo_tri-CountyElectricCooperativeAssociation_tri-CountyElectricTakeControlAndSaveRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of cost up to $250 for a level 2 electric vehicle charger.","source":{"cite":"Tri-County Electric Take Control & Save Rebates","url":"https://www.tricountyelectric.org/rebates-electronic"}},
+{"id":"MO-120","in_force_from":null,"in_force_until":null,"program":"mo_unitedElectricCooperative_unitedElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"United Electric Take Control & Save Rebates","url":"https://www.ueci.coop/rebate-program"}},
+{"id":"MO-121","in_force_from":null,"in_force_until":null,"program":"mo_unitedElectricCooperative_unitedElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"United Electric Take Control & Save Rebates","url":"https://www.ueci.coop/rebate-program"}},
+{"id":"MO-122","in_force_from":null,"in_force_until":null,"program":"mo_unitedElectricCooperative_unitedElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton","maximum":1500},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"United Electric Take Control & Save Rebates","url":"https://www.ueci.coop/rebate-program"}},
+{"id":"MO-124","in_force_from":null,"in_force_until":null,"program":"mo_websterElectricCooperative_websterElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"Webster Electric Take Control & Save Rebates","url":"https://www.websterec.com/member-services/rebates/"}},
+{"id":"MO-125","in_force_from":null,"in_force_until":null,"program":"mo_websterElectricCooperative_websterElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"Up to $750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"Webster Electric Take Control & Save Rebates","url":"https://www.websterec.com/member-services/rebates/"}},
+{"id":"MO-126","in_force_from":null,"in_force_until":null,"program":"mo_websterElectricCooperative_websterElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton","maximum":6000},"text":"Up to $650/ton for a dual fuel ducted or ductless air source heat pump.","source":{"cite":"Webster Electric Take Control & Save Rebates","url":"https://www.websterec.com/member-services/rebates/"}},
+{"id":"MO-127","in_force_from":null,"in_force_until":null,"program":"mo_websterElectricCooperative_websterElectricTakeControlAndSaveRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of cost up to $250 for a level 2 electric vehicle charger.","source":{"cite":"Webster Electric Take Control & Save Rebates","url":"https://www.websterec.com/member-services/rebates/"}},
+{"id":"MO-129","in_force_from":null,"in_force_until":null,"program":"mo_westCentralElectricCooperative_westCentralElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"West Central Electric Take Control & Save Rebates","url":"https://westcentralelectric.coop/energy-saving-rebates"}},
+{"id":"MO-130","in_force_from":null,"in_force_until":null,"program":"mo_westCentralElectricCooperative_westCentralElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump.","source":{"cite":"West Central Electric Take Control & Save Rebates","url":"https://westcentralelectric.coop/energy-saving-rebates"}},
+{"id":"MO-131","in_force_from":null,"in_force_until":null,"program":"mo_westCentralElectricCooperative_westCentralElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"West Central Electric Take Control & Save Rebates","url":"https://westcentralelectric.coop/energy-saving-rebates"}},
+{"id":"MO-134","in_force_from":null,"in_force_until":null,"program":"mo_whiteRiverValleyElectricCooperative_whiteRiverElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a qualifying ground source heat pump. Must be pre-approved.","source":{"cite":"White River Electric Take Control & Save Rebates","url":"https://www.whiteriver.org/member-center/rebates-audits/"}},
+{"id":"MO-135","in_force_from":null,"in_force_until":null,"program":"mo_whiteRiverValleyElectricCooperative_whiteRiverElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500/ton for a dual fuel ducted or ductless air source heat pump. Supplemental heat must be controlled by an automatic thermostat.","source":{"cite":"White River Electric Take Control & Save Rebates","url":"https://www.whiteriver.org/member-center/rebates-audits/"}},
+{"id":"MO-136","in_force_from":"2025-07-01","in_force_until":null,"program":"mo_tri-CountyElectricCooperativeAssociation_tri-CountyElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR certified heat pump water heater, not to exceed 50% of total cost.","source":{"cite":"Tri-County Electric Take Control & Save Rebates","url":"https://www.tricountyelectric.org/rebates-electronic"}},
+{"id":"MO-137","in_force_from":null,"in_force_until":null,"program":"mo_blackRiverElectricCooperative_bRECRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"$500/ton rebate for a ducted air source heat pump with dual fuel system.","source":{"cite":"BREC Rebate Programs","url":"https://www.brec.coop/rebate-programs"}},
+{"id":"MO-138","in_force_from":null,"in_force_until":null,"program":"mo_blackRiverElectricCooperative_bRECRebatePrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for a heat pump water heater, must be 40 gallons or more.","source":{"cite":"BREC Rebate Programs","url":"https://www.brec.coop/rebate-programs"}},
+{"id":"MO-139","in_force_from":null,"in_force_until":null,"program":"mo_booneElectricCooperative_booneElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"maximum":1500},"text":"50% of cost up to $750 rebate for a heat pump water heater.","source":{"cite":"Boone Electric Take Control and Save Rebates","url":"https://booneelectric.coop/energy-solutions/take-control-saver/"}}
+ ]
+}

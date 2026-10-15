@@ -1,0 +1,262 @@
+{
+ "about": "Claim-handling time limits for US homeowners, renters and condo property claims, from each state's own statute or regulation, read on 2026-10-15. Only the states listed under states are covered; for any other state the command refuses and points the owner to the state's insurance department. The NAIC model regulation under naic_model is a model, not law in any state by itself, and is never used to compute a date. Insurer rules say what the insurer must do; owner rules say what the owner must do. A date printed on a letter from the insurer, or a longer period in the policy, can change an owner deadline; when in doubt the earlier date is the safe one.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2024-07-01",
+  "until": "2027-12-31"
+ },
+ "states": {
+  "CA": {
+   "name": "California",
+   "regulator": "California Department of Insurance",
+   "complaint": "https://www.insurance.ca.gov/01-consumers/101-help/index.cfm",
+   "phone": "1-800-927-4357",
+   "counting": "calendar days",
+   "law": "Fair Claims Settlement Practices Regulations, 10 CCR 2695.1 to 2695.14, and Insurance Code 2051.5, 2060, 2061, 2071 and 10103.7",
+   "law_url": "https://www.insurance.ca.gov/01-consumers/130-laws-regs-hearings/05-CCR/fair-claims-regs.cfm"
+  },
+  "FL": {
+   "name": "Florida",
+   "regulator": "Florida Department of Financial Services, Division of Consumer Services",
+   "complaint": "https://www.myfloridacfo.com/division/consumers",
+   "phone": "1-877-693-5236",
+   "mediation": "https://www.myfloridacfo.com/division/consumers/mediation",
+   "counting": "calendar days",
+   "law": "Florida Statutes 627.70131, 627.70132, 627.7015, 627.70152, 627.7142 and 95.11 (2026 Florida Statutes)",
+   "law_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"
+  },
+  "NY": {
+   "name": "New York",
+   "regulator": "New York State Department of Financial Services",
+   "complaint": "https://www.dfs.ny.gov/complaint",
+   "phone": "",
+   "counting": "business days: not Saturday, Sunday or a New York State legal holiday (11 NYCRR 216.1(d))",
+   "law": "Insurance Regulation 64, 11 NYCRR Part 216",
+   "law_url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.6"
+  },
+  "TX": {
+   "name": "Texas",
+   "regulator": "Texas Department of Insurance",
+   "complaint": "https://www.tdi.texas.gov/consumer/complfrm.html",
+   "phone": "800-252-3439",
+   "counting": "days, and business days: not Saturday, Sunday or a holiday recognized by Texas (Insurance Code 542.051(1))",
+   "law": "Texas Insurance Code chapter 542, subchapter B (Prompt Payment of Claims)",
+   "law_url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"
+  }
+ },
+ "holidays": {
+  "TX": {
+   "source": {
+    "cite": "Tex. Gov't Code 662.003(a) and (b)",
+    "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm"
+   },
+   "note": "National and state holidays that fall on a weekday. The statute moves none of them off a weekend. The optional holidays in 662.003(c) (Rosh Hashanah, Yom Kippur, Good Friday) are not counted; an insurer closed on one may count one more business day.",
+   "dates": {
+    "2024-01-01": "New Year's Day",
+    "2024-01-15": "Martin Luther King, Jr., Day",
+    "2024-01-19": "Confederate Heroes Day",
+    "2024-02-19": "Presidents' Day",
+    "2024-05-27": "Memorial Day",
+    "2024-06-19": "Emancipation Day in Texas",
+    "2024-07-04": "Independence Day",
+    "2024-08-27": "Lyndon Baines Johnson Day",
+    "2024-09-02": "Labor Day",
+    "2024-11-11": "Veterans Day",
+    "2024-11-28": "Thanksgiving Day",
+    "2024-11-29": "Friday after Thanksgiving Day",
+    "2024-12-24": "December 24",
+    "2024-12-25": "Christmas Day",
+    "2024-12-26": "December 26",
+    "2025-01-01": "New Year's Day",
+    "2025-01-20": "Martin Luther King, Jr., Day",
+    "2025-02-17": "Presidents' Day",
+    "2025-04-21": "San Jacinto Day",
+    "2025-05-26": "Memorial Day",
+    "2025-06-19": "Emancipation Day in Texas",
+    "2025-07-04": "Independence Day",
+    "2025-08-27": "Lyndon Baines Johnson Day",
+    "2025-09-01": "Labor Day",
+    "2025-11-11": "Veterans Day",
+    "2025-11-27": "Thanksgiving Day",
+    "2025-11-28": "Friday after Thanksgiving Day",
+    "2025-12-24": "December 24",
+    "2025-12-25": "Christmas Day",
+    "2025-12-26": "December 26",
+    "2026-01-01": "New Year's Day",
+    "2026-01-19": "Martin Luther King, Jr., Day; Confederate Heroes Day",
+    "2026-02-16": "Presidents' Day",
+    "2026-03-02": "Texas Independence Day",
+    "2026-04-21": "San Jacinto Day",
+    "2026-05-25": "Memorial Day",
+    "2026-06-19": "Emancipation Day in Texas",
+    "2026-08-27": "Lyndon Baines Johnson Day",
+    "2026-09-07": "Labor Day",
+    "2026-11-11": "Veterans Day",
+    "2026-11-26": "Thanksgiving Day",
+    "2026-11-27": "Friday after Thanksgiving Day",
+    "2026-12-24": "December 24",
+    "2026-12-25": "Christmas Day",
+    "2027-01-01": "New Year's Day",
+    "2027-01-18": "Martin Luther King, Jr., Day",
+    "2027-01-19": "Confederate Heroes Day",
+    "2027-02-15": "Presidents' Day",
+    "2027-03-02": "Texas Independence Day",
+    "2027-04-21": "San Jacinto Day",
+    "2027-05-31": "Memorial Day",
+    "2027-08-27": "Lyndon Baines Johnson Day",
+    "2027-09-06": "Labor Day",
+    "2027-11-11": "Veterans Day",
+    "2027-11-25": "Thanksgiving Day",
+    "2027-11-26": "Friday after Thanksgiving Day",
+    "2027-12-24": "December 24"
+   }
+  },
+  "NY": {
+   "source": {
+    "cite": "N.Y. General Construction Law 24; Election Law 8-100(1)(c) for general election day",
+    "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+   },
+   "note": "Public holidays that fall on a weekday; one that falls on a Sunday moves to Monday, and general election day is the Tuesday after the first Monday in November. Days a governor or president proclaims are not included.",
+   "dates": {
+    "2024-01-01": "New Year's Day",
+    "2024-01-15": "Dr. Martin Luther King, Jr. day",
+    "2024-02-12": "Lincoln's birthday",
+    "2024-02-19": "Washington's birthday",
+    "2024-05-27": "Memorial day",
+    "2024-06-19": "Juneteenth",
+    "2024-07-04": "Independence day",
+    "2024-09-02": "Labor day",
+    "2024-10-14": "Columbus day",
+    "2024-11-05": "General election day",
+    "2024-11-11": "Veterans' day",
+    "2024-11-28": "Thanksgiving day",
+    "2024-12-25": "Christmas day",
+    "2025-01-01": "New Year's Day",
+    "2025-01-20": "Dr. Martin Luther King, Jr. day",
+    "2025-02-12": "Lincoln's birthday",
+    "2025-02-17": "Washington's birthday",
+    "2025-05-26": "Memorial day",
+    "2025-06-19": "Juneteenth",
+    "2025-07-04": "Independence day",
+    "2025-09-01": "Labor day",
+    "2025-10-13": "Columbus day",
+    "2025-11-04": "General election day",
+    "2025-11-11": "Veterans' day",
+    "2025-11-27": "Thanksgiving day",
+    "2025-12-25": "Christmas day",
+    "2026-01-01": "New Year's Day",
+    "2026-01-19": "Dr. Martin Luther King, Jr. day",
+    "2026-02-12": "Lincoln's birthday",
+    "2026-02-16": "Washington's birthday",
+    "2026-05-25": "Memorial day",
+    "2026-06-19": "Juneteenth",
+    "2026-09-07": "Labor day",
+    "2026-10-12": "Columbus day",
+    "2026-11-03": "General election day",
+    "2026-11-11": "Veterans' day",
+    "2026-11-26": "Thanksgiving day",
+    "2026-12-25": "Christmas day",
+    "2027-01-01": "New Year's Day",
+    "2027-01-18": "Dr. Martin Luther King, Jr. day",
+    "2027-02-12": "Lincoln's birthday",
+    "2027-02-15": "Washington's birthday",
+    "2027-05-31": "Memorial day",
+    "2027-07-05": "Independence day (Sunday, observed Monday)",
+    "2027-09-06": "Labor day",
+    "2027-10-11": "Columbus day",
+    "2027-11-02": "General election day",
+    "2027-11-11": "Veterans' day",
+    "2027-11-25": "Thanksgiving day"
+   }
+  }
+ },
+ "rules": [
+  {"id": "ca-acknowledge", "state": "CA", "who": "insurer", "trigger": ["notice"], "amount": 15, "unit": "days", "done_by": ["acknowledged", "forms", "accepted", "partial", "denied", "paid"], "duty": "acknowledge the claim, send the forms and instructions (including what proof of claim needs) and begin any needed investigation", "in_force_from": "2003-07-23", "in_force_until": null, "source": {"cite": "10 CCR 2695.5(e)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.5"}},
+  {"id": "ca-reply", "state": "CA", "who": "insurer", "trigger": ["communication"], "amount": 15, "unit": "days", "done_by": ["reply", "accepted", "partial", "denied", "paid"], "duty": "send a complete response to a communication about the claim that reasonably calls for one", "in_force_from": "2003-07-23", "in_force_until": null, "source": {"cite": "10 CCR 2695.5(b)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.5"}},
+  {"id": "ca-decide", "state": "CA", "who": "insurer", "trigger": ["proof"], "amount": 40, "unit": "days", "done_by": ["accepted", "partial", "denied"], "extended_by": "more-time", "duty": "accept or deny the claim, in whole or in part; a denial must be in writing and list every basis for it, or the insurer must send written notice that it needs more time and what it still needs", "in_force_from": "2006-08-30", "in_force_until": null, "source": {"cite": "10 CCR 2695.7(b), (b)(1) and (c)(1)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.7"}},
+  {"id": "ca-status", "state": "CA", "who": "insurer", "trigger": ["more-time"], "amount": 30, "unit": "days", "repeat": true, "done_by": ["status-letter"], "stops_on": ["accepted", "partial", "denied"], "duty": "send another written notice of the need for more time, what it still needs and why, every 30 calendar days until it decides", "in_force_from": "2006-08-30", "in_force_until": null, "source": {"cite": "10 CCR 2695.7(c)(1)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.7"}},
+  {"id": "ca-pay", "state": "CA", "who": "insurer", "trigger": ["accepted", "partial"], "amount": 30, "unit": "days", "done_by": ["paid"], "duty": "pay the accepted amount (after any needed release) or otherwise perform its claim obligation", "in_force_from": "2006-08-30", "in_force_until": null, "source": {"cite": "10 CCR 2695.7(h)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.7"}},
+  {"id": "ca-proof-of-loss", "state": "CA", "who": "owner", "trigger": ["loss"], "amount": 60, "unit": "days", "done_by": ["proof"], "duty": "send the insurer a signed, sworn proof of loss, unless the insurer extends the time in writing (the standard fire policy's term; read your own policy)", "in_force_from": "2018-09-21", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2071, Requirements in case loss occurs", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2071"}},
+  {"id": "ca-proof-of-loss-emergency", "state": "CA", "who": "owner", "trigger": ["loss"], "amount": 100, "unit": "days", "when": {"emergency": true}, "replaces": "ca-proof-of-loss", "done_by": [], "duty": "for a loss tied to a declared state of emergency, the insurer may not require a proof of loss sooner than 100 days after the loss, and must give 3-month extensions for good cause", "in_force_from": "2026-01-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2051.5(b)(3), as amended by Stats. 2025, ch. 542 (SB 495)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2051.5"}, "kind": "coverage"},
+  {"id": "ca-suit", "state": "CA", "who": "owner", "trigger": ["loss"], "amount": 12, "unit": "months", "done_by": [], "duty": "a lawsuit on the policy must start within 12 months after the loss began; ask a lawyer how this period is counted for your claim", "in_force_from": "2018-09-21", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2071, Suit", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2071"}},
+  {"id": "ca-suit-emergency", "state": "CA", "who": "owner", "trigger": ["loss"], "amount": 24, "unit": "months", "when": {"emergency": true}, "replaces": "ca-suit", "done_by": [], "duty": "for a loss related to a state of emergency, a lawsuit on the policy must start within 24 months after the loss began; ask a lawyer how this period is counted", "in_force_from": "2018-09-21", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2071, Suit", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2071"}},
+  {"id": "ca-replacement-cost", "state": "CA", "who": "owner", "trigger": ["acv-paid"], "amount": 12, "unit": "months", "done_by": [], "duty": "the policy may not give less than 12 months from the first actual-cash-value payment to repair or replace and collect the full replacement cost; the insurer must give 6-month extensions for delays beyond your control", "in_force_from": "2026-01-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2051.5(b)(1)(A) and (b)(2)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2051.5"}, "kind": "coverage"},
+  {"id": "ca-replacement-cost-emergency", "state": "CA", "who": "owner", "trigger": ["acv-paid"], "amount": 36, "unit": "months", "when": {"emergency": true}, "replaces": "ca-replacement-cost", "done_by": [], "duty": "for a state-of-emergency loss, the policy may not give less than 36 months from the first actual-cash-value payment to collect the full replacement cost; 6-month extensions for delays beyond your control", "in_force_from": "2026-01-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2051.5(b)(1)(B) and (b)(2)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2051.5"}, "kind": "coverage"},
+  {"id": "ca-ale-emergency", "state": "CA", "who": "insurer", "trigger": ["loss"], "amount": 24, "unit": "months", "when": {"emergency": true}, "done_by": [], "kind": "coverage", "duty": "additional living expense coverage runs at least 24 months from the loss, with up to 12 more months for rebuilding delays beyond your control and 6-month extensions after that for good cause, subject to other policy terms", "in_force_from": "2021-07-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2060(b)(1)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2060"}},
+  {"id": "ca-ale-advance", "state": "CA", "who": "insurer", "trigger": [], "when": {"emergency": true}, "kind": "info", "duty": "after a total loss tied to a state of emergency, the insurer must, on request, advance at least four months of living expenses", "in_force_from": "2021-01-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2061(a)(1)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2061"}},
+  {"id": "ca-inventory-emergency", "state": "CA", "who": "insurer", "trigger": [], "when": {"emergency": true}, "kind": "info", "duty": "after a total loss of a primary home tied to a state of emergency, the insurer may not insist on its own inventory form if yours has substantially the same information, and must accept groupings by category (clothing, shoes, books, food) where listing each item is impractical", "in_force_from": "2021-01-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2061(a)(2) and (3)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2061"}},
+  {"id": "ca-contents-advance", "state": "CA", "who": "insurer", "trigger": [], "when": {"emergency": true}, "kind": "info", "percent": 60, "cap": 350000, "duty": "after a covered total loss of a furnished primary home from a state of emergency, the insurer must offer at least 60 percent of the contents limit, up to $350,000, without an itemized claim; you may still claim more, up to the limit, with an inventory", "in_force_from": "2026-01-01", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 10103.7(b), as amended by Stats. 2025, ch. 542 (SB 495)", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=10103.7"}},
+  {"id": "ca-estimate-copy", "state": "CA", "who": "insurer", "trigger": [], "kind": "info", "duty": "an insurer that settles on its own scope or estimate must give you a copy of each document the settlement rests on, and any deduction for depreciation, betterment or salvage must be itemized and explained in writing; labor to repair or rebuild is not depreciated", "in_force_from": "2006-08-30", "in_force_until": null, "source": {"cite": "10 CCR 2695.9(d) and (f)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.9"}},
+  {"id": "ca-limitation-notice", "state": "CA", "who": "insurer", "trigger": [], "kind": "info", "duty": "unless the claim was settled by payment, the insurer must tell you in writing about any time limit it may rely on to deny the claim at least 60 days before it runs out (not required once you have a lawyer)", "in_force_from": "2006-08-30", "in_force_until": null, "source": {"cite": "10 CCR 2695.7(f)", "url": "https://www.law.cornell.edu/regulations/california/10-CCR-2695.7"}},
+  {"id": "ca-appraisal", "state": "CA", "who": "both", "trigger": [], "kind": "info", "duty": "appraisal settles only the amount of loss: after a written request each side names an appraiser within 20 days, the appraisers pick an umpire (a judge picks one if they cannot agree in 15 days), and the proceeding is informal; after a government-declared disaster, either side may ask for appraisal but neither can force it", "in_force_from": "2018-09-21", "in_force_until": null, "source": {"cite": "Cal. Ins. Code 2071, Appraisal", "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=INS&sectionNum=2071"}},
+  {"id": "fl-acknowledge", "state": "FL", "who": "insurer", "trigger": ["notice"], "amount": 7, "unit": "days", "done_by": ["acknowledged", "forms", "accepted", "partial", "denied", "paid"], "duty": "review and acknowledge the claim; for a new claim, send the claim forms, instructions and a phone number", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70131(1)(a) and (2)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"}},
+  {"id": "fl-reply", "state": "FL", "who": "insurer", "trigger": ["communication"], "amount": 7, "unit": "days", "done_by": ["reply", "accepted", "partial", "denied", "paid"], "duty": "review and acknowledge, responsively, a communication about the claim", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70131(1)(a) and (2)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"}},
+  {"id": "fl-investigate", "state": "FL", "who": "insurer", "trigger": ["proof"], "amount": 7, "unit": "days", "done_by": ["inspection", "estimate", "accepted", "partial", "denied", "paid"], "duty": "begin the investigation reasonably needed, unless the policy or law provides otherwise", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70131(3)(a)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"}},
+  {"id": "fl-inspect", "state": "FL", "who": "insurer", "trigger": ["proof"], "amount": 30, "unit": "days", "done_by": ["inspection"], "duty": "do any physical inspection the investigation needs within 30 days of receiving the proof-of-loss statements; the adjuster must give a name and state license number", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70131(3)(b)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"}},
+  {"id": "fl-pay-or-deny", "state": "FL", "who": "insurer", "trigger": ["notice", "supplement"], "amount": 60, "unit": "days", "done_by": ["paid", "partial", "denied"], "duty": "pay or deny the claim, or a part of it, with a reasonable written explanation (and of any shortfall against its own estimate); a later payment bears interest from the date of notice. The clock pauses during state mediation or a policy dispute process, and when you have not answered an information request within 10 days", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70131(7)(a) and (8)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"}},
+  {"id": "fl-estimate-copy", "state": "FL", "who": "insurer", "trigger": [], "kind": "info", "duty": "the insurer must send you a copy of any detailed estimate of the loss within 7 days after its adjuster generates it", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70131(3)(e)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70131.html"}},
+  {"id": "fl-bill-of-rights", "state": "FL", "who": "insurer", "trigger": [], "kind": "info", "duty": "for a personal residential policy, the insurer must give you the Homeowner Claims Bill of Rights within 14 days after your first communication about a claim", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.7142", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.7142.html"}},
+  {"id": "fl-mediation", "state": "FL", "who": "both", "trigger": [], "kind": "info", "duty": "for a disputed residential claim, the Department of Financial Services runs a mediation program the insurer pays for; you can ask for it before appraisal or a lawsuit (Division of Consumer Services, 1-877-693-5236)", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.7015", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.7015.html"}},
+  {"id": "fl-notice", "state": "FL", "who": "owner", "trigger": ["loss"], "amount": 12, "unit": "months", "done_by": ["notice"], "duty": "give the insurer notice of a new or reopened claim within 1 year after the date of loss, or the claim is barred; for a hurricane or other weather event, the date of loss is landfall or the date NOAA verifies the event", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70132(2) and (3)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70132.html"}},
+  {"id": "fl-supplement", "state": "FL", "who": "owner", "trigger": ["loss"], "amount": 18, "unit": "months", "done_by": ["supplement"], "duty": "give notice of a supplemental claim (more damage from the same peril, or costs found during repairs) within 18 months after the date of loss", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 627.70132(2)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.70132.html"}},
+  {"id": "fl-suit", "state": "FL", "who": "owner", "trigger": ["loss"], "amount": 60, "unit": "months", "done_by": [], "duty": "a lawsuit for breach of a property insurance contract must start within five years of the date of loss, and only after a written notice of intent filed with the Department at least 10 business days before; a lawyer handles both", "in_force_from": null, "in_force_until": null, "source": {"cite": "Fla. Stat. 95.11(2)(e); 627.70152(3)", "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.11.html"}},
+  {"id": "ny-acknowledge", "state": "NY", "who": "insurer", "trigger": ["notice"], "amount": 15, "unit": "business_days", "done_by": ["acknowledged", "forms", "accepted", "partial", "denied", "paid"], "duty": "acknowledge the notice of claim", "in_force_from": null, "in_force_until": null, "source": {"cite": "11 NYCRR 216.4(a)", "url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.4"}},
+  {"id": "ny-reply", "state": "NY", "who": "insurer", "trigger": ["communication"], "amount": 15, "unit": "business_days", "done_by": ["reply", "accepted", "partial", "denied", "paid"], "duty": "make an appropriate reply to other pertinent communications", "in_force_from": null, "in_force_until": null, "source": {"cite": "11 NYCRR 216.4(b)", "url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.4"}},
+  {"id": "ny-decide", "state": "NY", "who": "insurer", "trigger": ["proof"], "amount": 15, "unit": "business_days", "done_by": ["accepted", "partial", "denied"], "extended_by": "more-time", "duty": "tell you in writing whether it accepts or rejects the claim, after a properly executed proof of loss and every item it asked for, or notify you within the same time that it needs more time and why (30 business days when it suspects arson)", "in_force_from": null, "in_force_until": null, "source": {"cite": "11 NYCRR 216.6(c)", "url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.6"}},
+  {"id": "ny-status", "state": "NY", "who": "insurer", "trigger": ["more-time"], "amount": 90, "unit": "days", "repeat": true, "done_by": ["status-letter"], "stops_on": ["accepted", "partial", "denied"], "duty": "send a letter with the reasons more time is needed 90 days after the first such letter and every 90 days after that, while the claim stays unsettled and is not in litigation or arbitration", "in_force_from": null, "in_force_until": null, "source": {"cite": "11 NYCRR 216.6(c)", "url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.6"}},
+  {"id": "ny-pay", "state": "NY", "who": "insurer", "trigger": ["accepted", "partial"], "amount": 5, "unit": "business_days", "done_by": ["paid"], "duty": "pay any amount finally agreed in settlement within five business days of receiving the agreement, or of your meeting a condition it sets, whichever is later", "in_force_from": null, "in_force_until": null, "source": {"cite": "11 NYCRR 216.6(f)", "url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.6"}},
+  {"id": "ny-undisputed", "state": "NY", "who": "insurer", "trigger": [], "kind": "info", "duty": "where some parts of a claim are not in dispute, the insurer must pay those parts even while others are disputed, if it can do so without prejudice to either side; a check may not say that cashing it settles the claim", "in_force_from": null, "in_force_until": null, "source": {"cite": "11 NYCRR 216.6(e) and (g)", "url": "https://www.law.cornell.edu/regulations/new-york/11-NYCRR-216.6"}},
+  {"id": "tx-acknowledge", "state": "TX", "who": "insurer", "trigger": ["notice"], "amount": 15, "unit": "days", "when": {"surplus_lines": false}, "emergency_extra_days": 15, "done_by": ["acknowledged", "forms", "accepted", "partial", "denied", "paid"], "duty": "acknowledge the claim, begin any investigation and ask for every item, statement and form it reasonably expects to need", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.055(a)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-acknowledge-surplus", "state": "TX", "who": "insurer", "trigger": ["notice"], "amount": 30, "unit": "business_days", "when": {"surplus_lines": true}, "emergency_extra_days": 15, "done_by": ["acknowledged", "forms", "accepted", "partial", "denied", "paid"], "duty": "acknowledge the claim, begin any investigation and ask for the items it needs (an eligible surplus lines insurer has 30 business days)", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.055(a)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-decide", "state": "TX", "who": "insurer", "trigger": ["proof"], "amount": 15, "unit": "business_days", "emergency_extra_days": 15, "done_by": ["accepted", "partial", "denied"], "extended_by": "more-time", "duty": "accept or reject the claim in writing, giving reasons for a rejection, counted from receiving every item, statement and form it required; or, in the same time, say why it needs more time (30 days when it reasonably suspects arson)", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.056(a), (b) and (c)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-decide-extended", "state": "TX", "who": "insurer", "trigger": ["more-time"], "amount": 45, "unit": "days", "emergency_extra_days": 15, "done_by": ["accepted", "partial", "denied"], "duty": "accept or reject the claim no later than the 45th day after notifying you that it needs more time", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.056(d)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-pay", "state": "TX", "who": "insurer", "trigger": ["accepted", "partial"], "amount": 5, "unit": "business_days", "when": {"surplus_lines": false}, "emergency_extra_days": 15, "done_by": ["paid"], "duty": "pay the claim, or the accepted part, after notifying you it will pay (counted from the act instead when payment depends on something you must do)", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.057(a) and (b)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-pay-surplus", "state": "TX", "who": "insurer", "trigger": ["accepted", "partial"], "amount": 20, "unit": "business_days", "when": {"surplus_lines": true}, "emergency_extra_days": 15, "done_by": ["paid"], "duty": "pay within 20 business days after its notice, or after the act payment depends on (eligible surplus lines insurers)", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.057(c)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-catastrophe", "state": "TX", "who": "insurer", "trigger": [], "kind": "info", "duty": "when the commissioner defines a weather-related catastrophe or major natural disaster, every claim-handling deadline in subchapter B gets 15 more days (open the claim with --emergency to count them)", "in_force_from": "2005-04-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.059(b)", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}},
+  {"id": "tx-delay", "state": "TX", "who": "insurer", "trigger": [], "kind": "info", "duty": "an insurer that does not comply with subchapter B owes, on top of the claim, interest as damages and reasonable attorney's fees (a different interest rate applies to weather claims under chapter 542A); a lawyer decides whether and how to claim it", "in_force_from": "2017-09-01", "in_force_until": null, "source": {"cite": "Tex. Ins. Code 542.058 and 542.060", "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm"}}
+ ],
+ "naic_model": {
+  "name": "NAIC Unfair Property/Casualty Claims Settlement Practices Model Regulation (Model 902)",
+  "copyright": "Copyright 1997 National Association of Insurance Commissioners. Cited and summarized here; no text is reproduced.",
+  "url": "https://content.naic.org/sites/default/files/model-law-902.pdf",
+  "note": "A model that states may adopt, change or ignore. It is not law in any state by itself. Use it only to know what to ask the state's insurance department about.",
+  "timelines": [
+   {
+    "section": "3D",
+    "summary": "days are calendar days"
+   },
+   {
+    "section": "6A",
+    "summary": "acknowledge a notice of claim within 15 days unless paid in that time"
+   },
+   {
+    "section": "6C",
+    "summary": "reply within 15 days to other claimant communications that call for a reply"
+   },
+   {
+    "section": "6D",
+    "summary": "give forms, instructions and reasonable help promptly; doing so within 15 days counts as acknowledging"
+   },
+   {
+    "section": "7A",
+    "summary": "accept or deny within 21 days after receiving properly executed proofs of loss; a denial is written and names the policy provision"
+   },
+   {
+    "section": "7B",
+    "summary": "if more time is needed, say so within 21 days with reasons, then write again 45 days after the first notice and every 45 days"
+   },
+   {
+    "section": "7D",
+    "summary": "before negotiating with an unrepresented first-party claimant near a limitation date, give written notice at least 30 days before it expires"
+   },
+   {
+    "section": "7F",
+    "summary": "pay within 30 days of affirming liability when the amount is set and undisputed"
+   },
+   {
+    "section": "9B(1)",
+    "summary": "on an actual-cash-value settlement, give the depreciation worksheets on request"
+   }
+  ]
+ }
+}

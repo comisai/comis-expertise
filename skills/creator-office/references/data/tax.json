@@ -1,0 +1,180 @@
+{
+  "about": "US federal figures a self-employed creator needs for estimated tax, self-employment tax and the information returns (Forms 1099) that payers send. Keyed by tax year: the command asks about 1 January of the year in question. Figures for a year the IRS has not published are left out, so the command refuses that year instead of guessing.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2025-01-01", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "estimated-tax-due-dates",
+      "topic": "estimated_dates",
+      "in_force_from": null,
+      "in_force_until": null,
+      "payments": [
+        {"number": 1, "month": 4, "day": 15, "year_offset": 0},
+        {"number": 2, "month": 6, "day": 15, "year_offset": 0},
+        {"number": 3, "month": 9, "day": 15, "year_offset": 0},
+        {"number": 4, "month": 1, "day": 15, "year_offset": 1}
+      ],
+      "file_by": {"month": 1, "day": 31, "year_offset": 1},
+      "fourth_payment_note": "The January payment is not needed if the return is filed and the whole balance paid by the file-by date.",
+      "published": {
+        "2025": ["2025-04-15", "2025-06-16", "2025-09-15", "2026-01-15"],
+        "2026": ["2026-04-15", "2026-06-15", "2026-09-15", "2027-01-15"]
+      },
+      "published_file_by": {"2025": "2026-02-02", "2026": "2027-02-01"},
+      "source": {
+        "cite": "IRS Form 1040-ES (2026), Payment Due Dates and Fiscal year taxpayers; IRS Form 1040-ES (2025), Payment Due Dates",
+        "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"
+      }
+    },
+    {
+      "id": "irs-weekend-holiday-roll",
+      "topic": "roll",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "A due date on a Saturday, Sunday or legal holiday moves to the next day that is none of these. A legal holiday includes a legal holiday in the District of Columbia, so DC Emancipation Day (16 April, observed on the Friday before when it falls on a Saturday and the Monday after when it falls on a Sunday) counts as well as the federal holidays.",
+      "extra_holidays": [{"name": "District of Columbia Emancipation Day", "month": 4, "day": 16}],
+      "source": {
+        "cite": "26 U.S.C. 7503; IRS, Estimated taxes; D.C. Code 1-612.02(a)(11) and (b)(1)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/7503"
+      }
+    },
+    {
+      "id": "estimated-tax-who-pays",
+      "topic": "estimated_rules",
+      "in_force_from": null,
+      "in_force_until": null,
+      "owe_threshold": 1000,
+      "current_year_pct": 90,
+      "prior_year_pct": 100,
+      "high_income_prior_year_pct": 110,
+      "high_income_agi": {"default": 150000, "mfs": 75000},
+      "summary": "Individuals generally must pay estimated tax if they expect to owe $1,000 or more after withholding and refundable credits. The penalty is generally avoided by paying at least 90% of this year's tax or 100% of last year's tax, whichever is smaller; 110% of last year's tax if last year's AGI was over $150,000 ($75,000 married filing separately). With income received unevenly, the annualized income installment method (Form 2210, Schedule AI) can lower or remove the penalty.",
+      "source": {
+        "cite": "IRS Form 1040-ES (2026), General Rule and Higher income taxpayers; IRS, Estimated taxes",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"
+      }
+    },
+    {
+      "id": "se-tax-rates",
+      "topic": "se_rates",
+      "in_force_from": null,
+      "in_force_until": null,
+      "net_earnings_factor": 0.9235,
+      "social_security_rate": 0.124,
+      "medicare_rate": 0.029,
+      "deduction_share": 0.5,
+      "minimum_net_earnings": 400,
+      "summary": "Self-employment tax is 15.3%: 12.4% social security up to the year's wage base (less wages already taxed for social security) and 2.9% Medicare on all net earnings. Net earnings are 92.35% of net profit. No self-employment tax is due when net earnings are under $400. Half of the tax is deducted in figuring AGI.",
+      "source": {
+        "cite": "IRS Form 1040-ES (2026), Self-Employment Tax and Deduction Worksheet; IRS, Self-employment tax (Social Security and Medicare taxes)",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+      }
+    },
+    {
+      "id": "ss-wage-base-2025",
+      "topic": "wage_base",
+      "in_force_from": "2025-01-01",
+      "in_force_until": "2025-12-31",
+      "amount": 176100,
+      "source": {
+        "cite": "IRS Form 1040-ES (2025), Social security tax: maximum earned income subject to social security tax for 2025",
+        "url": "https://www.irs.gov/pub/irs-prior/f1040es--2025.pdf"
+      }
+    },
+    {
+      "id": "ss-wage-base-2026",
+      "topic": "wage_base",
+      "in_force_from": "2026-01-01",
+      "in_force_until": "2026-12-31",
+      "amount": 184500,
+      "source": {
+        "cite": "IRS Form 1040-ES (2026), Social security tax: maximum earned income subject to social security tax for 2026",
+        "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"
+      }
+    },
+    {
+      "id": "additional-medicare-tax",
+      "topic": "additional_medicare",
+      "in_force_from": null,
+      "in_force_until": null,
+      "rate": 0.009,
+      "thresholds": {"single": 200000, "hoh": 200000, "qss": 200000, "mfj": 250000, "mfs": 125000},
+      "summary": "An additional 0.9% Medicare tax applies to wages and self-employment income above the threshold for the filing status (Form 8959).",
+      "source": {
+        "cite": "IRS, Self-employment tax (Social Security and Medicare taxes), additional Medicare tax thresholds",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+      }
+    },
+    {
+      "id": "info-return-threshold-2025",
+      "topic": "nec_threshold",
+      "in_force_from": "2025-01-01",
+      "in_force_until": "2025-12-31",
+      "amount": 600,
+      "summary": "For payments made in 2025, a business generally files Form 1099-NEC for nonemployee compensation of $600 or more paid to one person in the course of its business.",
+      "source": {
+        "cite": "IRS Publication 1099 (2026), What's New: Increase in threshold (previously $600)",
+        "url": "https://www.irs.gov/pub/irs-pdf/p1099.pdf"
+      }
+    },
+    {
+      "id": "info-return-threshold-2026",
+      "topic": "nec_threshold",
+      "in_force_from": "2026-01-01",
+      "in_force_until": "2026-12-31",
+      "amount": 2000,
+      "summary": "For tax years beginning after 2025 the threshold for Form 1099-NEC and most Form 1099-MISC payments is $2,000, adjusted for inflation from calendar year 2027.",
+      "source": {
+        "cite": "IRS Publication 1099 (2026), What's New: Increase in threshold for requiring filing of certain information returns; Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+        "url": "https://www.irs.gov/pub/irs-pdf/p1099.pdf"
+      }
+    },
+    {
+      "id": "royalty-threshold",
+      "topic": "royalty_threshold",
+      "in_force_from": null,
+      "in_force_until": null,
+      "amount": 10,
+      "summary": "Royalties of $10 or more (for example from copyrights) go on Form 1099-MISC, box 2.",
+      "source": {
+        "cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), Box 2. Royalties",
+        "url": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"
+      }
+    },
+    {
+      "id": "form-1099-k-threshold",
+      "topic": "k_threshold",
+      "in_force_from": null,
+      "in_force_until": null,
+      "amount": 20000,
+      "transactions": 200,
+      "summary": "A payment app or online marketplace must file Form 1099-K when payments for goods or services in the year are more than $20,000 and the transactions are more than 200. It may send one for less.",
+      "source": {
+        "cite": "IRS, Understanding your Form 1099-K; IRS Fact Sheet FS-2026-07 (March 2026)",
+        "url": "https://www.irs.gov/businesses/understanding-your-form-1099-k"
+      }
+    },
+    {
+      "id": "card-and-app-payments",
+      "topic": "card_payments",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "Payments made by credit or payment card, or through a third-party network such as a payment app, are reported by the payment company on Form 1099-K, not by the payer on Form 1099-NEC or 1099-MISC.",
+      "source": {
+        "cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), Form 1099-K",
+        "url": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"
+      }
+    },
+    {
+      "id": "report-all-income",
+      "topic": "all_income",
+      "in_force_from": null,
+      "in_force_until": null,
+      "summary": "All income must be reported on the return whether or not a Form 1099 arrives.",
+      "source": {
+        "cite": "IRS Fact Sheet FS-2026-07 (March 2026); IRS, Understanding your Form 1099-K",
+        "url": "https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know"
+      }
+    }
+  ]
+}

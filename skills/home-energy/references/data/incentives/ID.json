@@ -1,0 +1,293 @@
+{
+ "about": "Rewiring America incentive data for Idaho, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "id-avista-utilities": {
+   "name": "Avista Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-avista-utilities"
+    ]
+   }
+  },
+  "id-city-of-burley": {
+   "name": "City of Burley",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-city-of-burley"
+    ]
+   }
+  },
+  "id-city-of-idaho-falls": {
+   "name": "City of Idaho Falls",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-city-of-idaho-falls"
+    ]
+   }
+  },
+  "id-city-of-rupert": {
+   "name": "City of Rupert",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-city-of-rupert"
+    ]
+   }
+  },
+  "id-clearwater-power-company": {
+   "name": "Clearwater Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-clearwater-power-company"
+    ]
+   }
+  },
+  "id-fall-river-rural-electric-cooperative": {
+   "name": "Fall River Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-fall-river-rural-electric-cooperative"
+    ]
+   }
+  },
+  "id-idaho-power": {
+   "name": "Idaho Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-idaho-power"
+    ]
+   }
+  },
+  "id-inland-power-and-light-company": {
+   "name": "Inland Power & Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-inland-power-and-light-company"
+    ]
+   }
+  },
+  "id-kootenai-electric-cooperative": {
+   "name": "Kootenai Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-kootenai-electric-cooperative"
+    ]
+   }
+  },
+  "id-lower-valley-energy": {
+   "name": "Lower Valley Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-lower-valley-energy"
+    ]
+   }
+  },
+  "id-missoula-electric-cooperative": {
+   "name": "Missoula Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-missoula-electric-cooperative"
+    ]
+   }
+  },
+  "id-northern-lights": {
+   "name": "Northern Lights",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-northern-lights"
+    ]
+   }
+  },
+  "id-quit-carbon-id": {
+   "name": "QuitCarbon-ID",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "id-raft-rural-electric-cooperative": {
+   "name": "Raft Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-raft-rural-electric-cooperative"
+    ]
+   }
+  },
+  "id-rocky-mountain-power": {
+   "name": "Rocky Mountain Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-rocky-mountain-power"
+    ]
+   }
+  },
+  "id-salmon-river-electric-cooperative": {
+   "name": "Salmon River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-salmon-river-electric-cooperative"
+    ]
+   }
+  },
+  "id-united-electric-cooperative": {
+   "name": "United Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-united-electric-cooperative"
+    ]
+   }
+  },
+  "id-vigilante-electric-cooperative": {
+   "name": "Vigilante Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "id-vigilante-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "id_avistaUtilities_hVACAndWaterHeaterIncentives": {
+   "name": "HVAC and Water Heater Incentives",
+   "url": "https://www.myavista.com/energy-savings/rebates-washington/hvac-and-water-heating-incentives",
+   "authority": "id-avista-utilities",
+   "authority_type": "utility"
+  },
+  "id_avistaUtilities_idahoEnergyStarCertifiedApplianceRebates": {
+   "name": "Idaho Energy Star Certified appliance Rebates",
+   "url": "https://www.myavista.com/energy-savings/rebates-idaho/single-family-energy-rebates-idaho/energy-star-rated-front-load-washer-and-energy-star-rated-electric-dryer",
+   "authority": "id-avista-utilities",
+   "authority_type": "utility"
+  },
+  "id_avistaUtilities_idahoInsulationRebatesForMultifamilyHomes": {
+   "name": "Idaho Insulation Rebates for Multifamily Homes",
+   "url": "https://www.myavista.com/energy-savings/rebates-idaho/residential-multifamily-energy-rebates-idaho/idaho-insulation-rebates-for-multifamily-homes",
+   "authority": "id-avista-utilities",
+   "authority_type": "utility"
+  },
+  "id_cityOfIdahoFalls_iFPForYourHomeWaterHeater": {
+   "name": "IFP For Your Home Water Heater",
+   "url": "https://www.ifpower.org/accounts-and-services/energy-efficiency/your-home/water-heating/",
+   "authority": "id-city-of-idaho-falls",
+   "authority_type": "utility"
+  },
+  "id_cityOfIdahoFalls_iFPHeatPumpProgram": {
+   "name": "IFP Heat Pump Program",
+   "url": "https://www.ifpower.org/accounts-and-services/energy-efficiency/your-home/heating-air-conditioning/",
+   "authority": "id-city-of-idaho-falls",
+   "authority_type": "utility"
+  },
+  "id_idahoPower_iPHeatingAndCoolingEfficiencyProgram": {
+   "name": "IP Heating and Cooling Efficiency Program",
+   "url": "https://www.idahopower.com/energy-environment/ways-to-save/savings-for-your-home/rebates-and-offers/heating-and-cooling-efficiency-program/existing-homes/",
+   "authority": "id-idaho-power",
+   "authority_type": "utility"
+  },
+  "id_kootenaiElectricCooperative_kootenaiElectricResidentialRebates": {
+   "name": "Kootenai Electric Residential Rebates",
+   "url": "https://www.directefficiency.com/kec-residential-rebates/",
+   "authority": "id-kootenai-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "id_quitcarbon-Id_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "id-quit-carbon-id",
+   "authority_type": "other"
+  },
+  "id_rockyMountainPower_wattSmartHeatingAndCoolingRebates": {
+   "name": "WattSmart Heating and Cooling Rebates",
+   "url": "https://wattsmarthomes.com/",
+   "authority": "id-rocky-mountain-power",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Ada County": "16001",
+  "Adams County": "16003",
+  "Bannock County": "16005",
+  "Bear Lake County": "16007",
+  "Benewah County": "16009",
+  "Bingham County": "16011",
+  "Blaine County": "16013",
+  "Boise County": "16015",
+  "Bonner County": "16017",
+  "Bonneville County": "16019",
+  "Boundary County": "16021",
+  "Butte County": "16023",
+  "Camas County": "16025",
+  "Canyon County": "16027",
+  "Caribou County": "16029",
+  "Cassia County": "16031",
+  "Clark County": "16033",
+  "Clearwater County": "16035",
+  "Custer County": "16037",
+  "Elmore County": "16039",
+  "Franklin County": "16041",
+  "Fremont County": "16043",
+  "Gem County": "16045",
+  "Gooding County": "16047",
+  "Idaho County": "16049",
+  "Jefferson County": "16051",
+  "Jerome County": "16053",
+  "Kootenai County": "16055",
+  "Latah County": "16057",
+  "Lemhi County": "16059",
+  "Lewis County": "16061",
+  "Lincoln County": "16063",
+  "Madison County": "16065",
+  "Minidoka County": "16067",
+  "Nez Perce County": "16069",
+  "Oneida County": "16071",
+  "Owyhee County": "16073",
+  "Payette County": "16075",
+  "Power County": "16077",
+  "Shoshone County": "16079",
+  "Teton County": "16081",
+  "Twin Falls County": "16083",
+  "Valley County": "16085",
+  "Washington County": "16087"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"ID-1","in_force_from":null,"in_force_until":null,"program":"id_idahoPower_iPHeatingAndCoolingEfficiencyProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on ductless air-source heat pumps in existing homes.","source":{"cite":"IP Heating and Cooling Efficiency Program","url":"https://www.idahopower.com/energy-environment/ways-to-save/savings-for-your-home/rebates-and-offers/heating-and-cooling-efficiency-program/ductless-heat-pump-existing-homes/"}},
+{"id":"ID-2","in_force_from":null,"in_force_until":null,"program":"id_idahoPower_iPHeatingAndCoolingEfficiencyProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000,"minimum":1000,"maximum":3000},"text":"Earn up to $3,000 when you replace existing heat system with ground-source heat pumps.","source":{"cite":"IP Heating and Cooling Efficiency Program","url":"https://www.idahopower.com/energy-environment/ways-to-save/savings-for-your-home/rebates-and-offers/heating-and-cooling-efficiency-program/ductless-heat-pump-existing-homes/"}},
+{"id":"ID-3","in_force_from":null,"in_force_until":null,"program":"id_idahoPower_iPHeatingAndCoolingEfficiencyProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":500,"maximum":1000},"text":"Earn up to $1,000 when you replace existing heat system with a ducted open loop water source heat pump.","source":{"cite":"IP Heating and Cooling Efficiency Program","url":"https://www.idahopower.com/energy-environment/ways-to-save/savings-for-your-home/rebates-and-offers/heating-and-cooling-efficiency-program/open-loop-water-source-heat-pump-existing-homes/"}},
+{"id":"ID-4","in_force_from":null,"in_force_until":null,"program":"id_idahoPower_iPHeatingAndCoolingEfficiencyProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate on ducted air-source heat pumps in new and existing homes.","source":{"cite":"IP Heating and Cooling Efficiency Program","url":"https://www.idahopower.com/energy-environment/ways-to-save/savings-for-your-home/rebates-and-offers/heating-and-cooling-efficiency-program/"}},
+{"id":"ID-5","in_force_from":null,"in_force_until":null,"program":"id_avistaUtilities_idahoEnergyStarCertifiedApplianceRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on ENERGY STAR-certified electric clothes dryer.","source":{"cite":"Idaho Energy Star Certified appliance Rebates","url":"https://www.myavista.com/energy-savings/rebates-idaho/single-family-energy-rebates-idaho/energy-star-rated-front-load-washer-and-energy-star-rated-electric-dryer"}},
+{"id":"ID-6","in_force_from":null,"in_force_until":null,"program":"id_kootenaiElectricCooperative_kootenaiElectricResidentialRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on ENERGY STAR-certified electric clothes dryer.","source":{"cite":"Kootenai Electric Residential Rebates","url":"https://www.directefficiency.com/kec-residential-rebates/"}},
+{"id":"ID-7","in_force_from":null,"in_force_until":null,"program":"id_kootenaiElectricCooperative_kootenaiElectricResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2200,"minimum":1400,"maximum":2200},"text":"Up to $2,200 rebate on a heat pump water heater replacing any existing water heater.","source":{"cite":"Kootenai Electric Residential Rebates","url":"https://www.directefficiency.com/kec-heat-pump-water-heater-rebate/"}},
+{"id":"ID-8","in_force_from":null,"in_force_until":null,"program":"id_kootenaiElectricCooperative_kootenaiElectricResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":20},"text":"$20 rebate on a Level 2 electric vehicle (EV) charger.","source":{"cite":"Kootenai Electric Residential Rebates","url":"https://www.directefficiency.com/kec-level-2-ev-charger-rebate/"}},
+{"id":"ID-9","in_force_from":null,"in_force_until":null,"program":"id_kootenaiElectricCooperative_kootenaiElectricResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1560},"text":"$1,560 rebate on a variable speed air-source heat pump installed in an existing home.","source":{"cite":"Kootenai Electric Residential Rebates","url":"https://www.directefficiency.com/kec-residential-rebates/"}},
+{"id":"ID-10","in_force_from":null,"in_force_until":null,"program":"id_kootenaiElectricCooperative_kootenaiElectricResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1250},"text":"$1,250 rebate on a non-variable speed air-source heat pump installed in an existing home.","source":{"cite":"Kootenai Electric Residential Rebates","url":"https://www.directefficiency.com/kec-residential-rebates/"}}
+ ]
+}

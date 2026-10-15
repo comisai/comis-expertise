@@ -1,0 +1,562 @@
+{
+ "about": "Rewiring America incentive data for Pennsylvania, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "pa-adams-electric-cooperative": {
+   "name": "Adams Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-adams-electric-cooperative"
+    ]
+   }
+  },
+  "pa-bedford-rural-electric-cooperative": {
+   "name": "Bedford Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-bedford-rural-electric-cooperative"
+    ]
+   }
+  },
+  "pa-borough-of-chambersburg": {
+   "name": "Borough of Chambersburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-borough-of-chambersburg"
+    ]
+   }
+  },
+  "pa-borough-of-ephrata": {
+   "name": "Borough of Ephrata",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-borough-of-ephrata"
+    ]
+   }
+  },
+  "pa-borough-of-lansdale": {
+   "name": "Borough of Lansdale",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-borough-of-lansdale"
+    ]
+   }
+  },
+  "pa-borough-of-quakertown": {
+   "name": "Borough of Quakertown",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-borough-of-quakertown"
+    ]
+   }
+  },
+  "pa-central-electric-cooperative": {
+   "name": "Central Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-central-electric-cooperative"
+    ]
+   }
+  },
+  "pa-citizens-electric": {
+   "name": "Citizens Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-citizens-electric"
+    ]
+   }
+  },
+  "pa-claverack-rural-electric-cooperative": {
+   "name": "Claverack Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-claverack-rural-electric-cooperative"
+    ]
+   }
+  },
+  "pa-duquesne-light-company": {
+   "name": "Duquesne Light Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-duquesne-light-company"
+    ]
+   }
+  },
+  "pa-first-energy": {
+   "name": "First Energy",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "pa-met-ed",
+     "pa-penelec",
+     "pa-penn-power",
+     "pa-west-penn-power-company"
+    ]
+   }
+  },
+  "pa-met-ed": {
+   "name": "Met-Ed",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-met-ed"
+    ]
+   }
+  },
+  "pa-new-wilmington-pa-borough-of": {
+   "name": "New Wilmington PA (Borough of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-new-wilmington-pa-borough-of"
+    ]
+   }
+  },
+  "pa-northwestern-rural-eca": {
+   "name": "Northwestern Rural ECA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-northwestern-rural-eca"
+    ]
+   }
+  },
+  "pa-peco": {
+   "name": "PECO",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-peco"
+    ]
+   }
+  },
+  "pa-penelec": {
+   "name": "Penelec",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-penelec"
+    ]
+   }
+  },
+  "pa-penn-power": {
+   "name": "Penn Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-penn-power"
+    ]
+   }
+  },
+  "pa-pennsylvania-department-of-community-and-economic-development": {
+   "name": "Pennsylvania Department of Community and Economic Development",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "pa-pennsylvania-department-of-environmental-protection": {
+   "name": "Pennsylvania Department of Environmental Protection",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "pa-pike-county-light-and-power": {
+   "name": "Pike County Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-pike-county-light-and-power"
+    ]
+   }
+  },
+  "pa-ppl-electric-utilities-corp": {
+   "name": "PPL Electric Utilities Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-ppl-electric-utilities-corp"
+    ]
+   }
+  },
+  "pa-quit-carbon-pa": {
+   "name": "QuitCarbon-PA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "pa-rea-energy-cooperative": {
+   "name": "REA Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-rea-energy-cooperative"
+    ]
+   }
+  },
+  "pa-somerset-rural-electric-cooperative": {
+   "name": "Somerset Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-somerset-rural-electric-cooperative"
+    ]
+   }
+  },
+  "pa-tri-county-rural-electric-cooperative": {
+   "name": "Tri-County Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-tri-county-rural-electric-cooperative"
+    ]
+   }
+  },
+  "pa-ugi-utilities": {
+   "name": "UGI Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-ugi-utilities"
+    ]
+   }
+  },
+  "pa-united-electric-cooperative": {
+   "name": "United Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-united-electric-cooperative"
+    ]
+   }
+  },
+  "pa-valley-rural-electric-cooperative": {
+   "name": "Valley Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-valley-rural-electric-cooperative"
+    ]
+   }
+  },
+  "pa-vicinity-energy": {
+   "name": "Vicinity Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-vicinity-energy"
+    ]
+   }
+  },
+  "pa-wellsborough-electric": {
+   "name": "Wellsborough Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-wellsborough-electric"
+    ]
+   }
+  },
+  "pa-west-penn-power-company": {
+   "name": "West Penn Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "pa-west-penn-power-company"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "pa_duquesneLightCompany_dLCEVRegistrationIncentive": {
+   "name": "DLC EV Registration Incentive",
+   "url": "https://frontdoor.portal.poweredbyefi.org/initiative/duqpev",
+   "authority": "pa-duquesne-light-company",
+   "authority_type": "utility"
+  },
+  "pa_duquesneLightCompany_duquesneEnergyEfficiencyRebateProgram": {
+   "name": "Duquesne Energy Efficiency Rebate Program",
+   "url": "https://duquesne.clearesult.com/",
+   "authority": "pa-duquesne-light-company",
+   "authority_type": "utility"
+  },
+  "pa_duquesneLightCompany_duquesneHomeWeatherization": {
+   "name": "Duquesne Home Weatherization",
+   "url": "https://duquesnelight.com/account-billing/payment-assistance/income-eligible-energy-assessment",
+   "authority": "pa-duquesne-light-company",
+   "authority_type": "utility"
+  },
+  "pa_firstEnergy_firstEnergyWARMProgram": {
+   "name": "First Energy WARM Program",
+   "url": "https://www.firstenergycorp.com/save_energy/save_energy_pennsylvania/met_ed/for_your_home/warm-info.html",
+   "authority": "pa-first-energy",
+   "authority_type": "other"
+  },
+  "pa_firstEnergy_residentialProductsRebateProgram": {
+   "name": "Residential Products Rebate Program",
+   "url": "https://rebates.energysavepa.com/",
+   "authority": "pa-first-energy",
+   "authority_type": "other"
+  },
+  "pa_met-Ed_residentialProductsRebateProgram": {
+   "name": "Residential Products Rebate Program",
+   "url": "https://rebates.energysavepa.com/",
+   "authority": "pa-met-ed",
+   "authority_type": "utility"
+  },
+  "pa_pECO_applianceRebates": {
+   "name": "Appliance Rebates",
+   "url": "https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/appliance-rebates",
+   "authority": "pa-peco",
+   "authority_type": "utility"
+  },
+  "pa_pECO_heating&CoolingRebates": {
+   "name": "Heating & Cooling Rebates",
+   "url": "https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/heating-cooling-rebates",
+   "authority": "pa-peco",
+   "authority_type": "utility"
+  },
+  "pa_pECO_pECODriverRebates": {
+   "name": "PECO Driver Rebates",
+   "url": "https://www.peco.com/smart-energy/innovation-technology/electric-vehicles-l3",
+   "authority": "pa-peco",
+   "authority_type": "utility"
+  },
+  "pa_pECO_waterHeatingRebates": {
+   "name": "Water Heating Rebates",
+   "url": "https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/water-heater-rebates",
+   "authority": "pa-peco",
+   "authority_type": "utility"
+  },
+  "pa_pPLElectricUtilitiesCorp_products&Rebates": {
+   "name": "Products & Rebates",
+   "url": "https://www.pplelectricsavings.com/ppl/homeequipment/products",
+   "authority": "pa-ppl-electric-utilities-corp",
+   "authority_type": "utility"
+  },
+  "pa_peco_flexAndSaveRewardsProgram": {
+   "name": "Flex & Save Rewards Program",
+   "url": "https://greatergrid.com/enroll/programs/evs/pecoflexandsaveev",
+   "authority": "pa-peco",
+   "authority_type": "utility"
+  },
+  "pa_penelec_residentialProductsRebateProgram": {
+   "name": "Residential Products Rebate Program",
+   "url": "https://rebates.energysavepa.com/",
+   "authority": "pa-penelec",
+   "authority_type": "utility"
+  },
+  "pa_pennPower_residentialProductsRebateProgram": {
+   "name": "Residential Products Rebate Program",
+   "url": "https://rebates.energysavepa.com/",
+   "authority": "pa-penn-power",
+   "authority_type": "utility"
+  },
+  "pa_pennsylvaniaDepartmentOfCommunityAndEconomicDevelopment_pennsylvaniaWeatherizationAssistanceProgram": {
+   "name": "Pennsylvania Weatherization Assistance Program",
+   "url": "https://dced.pa.gov/programs/weatherization-assistance-program-wap/",
+   "authority": "pa-pennsylvania-department-of-community-and-economic-development",
+   "authority_type": "state"
+  },
+  "pa_pennsylvaniaDepartmentOfEnvironmentalProtection_alternativeFuelVehicleRebates": {
+   "name": "Alternative Fuel Vehicle Rebates",
+   "url": "https://www.dep.pa.gov/Citizens/GrantsLoansRebates/Alternative-Fuels-Incentive-Grant/pages/alternative-fuel-vehicles.aspx",
+   "authority": "pa-pennsylvania-department-of-environmental-protection",
+   "authority_type": "state"
+  },
+  "pa_quitcarbon-Pa_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "pa-quit-carbon-pa",
+   "authority_type": "other"
+  },
+  "pa_uGIUtilities_applianceRebateProgram": {
+   "name": "Appliance Rebate Program",
+   "url": "https://www.ugi.com/rebates-for-home/electric/appliance-rebate-program",
+   "authority": "pa-ugi-utilities",
+   "authority_type": "utility"
+  },
+  "pa_uGIUtilities_equipmentRebateProgram": {
+   "name": "Equipment Rebate Program",
+   "url": "https://www.ugi.com/rebates-for-home/electric/equipment-rebate-program",
+   "authority": "pa-ugi-utilities",
+   "authority_type": "utility"
+  },
+  "pa_westPennPowerCompany_residentialProductsRebateProgram": {
+   "name": "Residential Products Rebate Program",
+   "url": "https://rebates.energysavepa.com/",
+   "authority": "pa-west-penn-power-company",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "pa-department-of-community-and-economic-development": {
+   "type": "hhsize",
+   "source_url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+   "description": "200% FPL",
+   "thresholds": {
+    "1": 30120,
+    "2": 40880,
+    "3": 51640,
+    "4": 62400,
+    "5": 73160,
+    "6": 83920,
+    "7": 94680,
+    "8": 105440
+   }
+  },
+  "pa-duquesne-light-company": {
+   "type": "hhsize",
+   "source_url": "https://duquesnelight.com/account-billing/payment-assistance/home-weatherization",
+   "description": "2024 federal guidelines",
+   "thresholds": {
+    "1": 22596,
+    "2": 30660,
+    "3": 38736,
+    "4": 46800,
+    "5": 54876,
+    "6": 62940,
+    "7": 71016,
+    "8": 79092
+   }
+  },
+  "pa-first-energy-warm": {
+   "type": "hhsize",
+   "source_url": "https://www.firstenergycorp.com/save_energy/save_energy_pennsylvania/met_ed/for_your_home/warm-info.html",
+   "description": "Says 2023 on their website, 200% of FPL",
+   "thresholds": {
+    "1": 30120,
+    "2": 40880,
+    "3": 51640,
+    "4": 62400,
+    "5": 73160,
+    "6": 83920,
+    "7": 94680,
+    "8": 105440
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Adams County": "42001",
+  "Allegheny County": "42003",
+  "Armstrong County": "42005",
+  "Beaver County": "42007",
+  "Bedford County": "42009",
+  "Berks County": "42011",
+  "Blair County": "42013",
+  "Bradford County": "42015",
+  "Bucks County": "42017",
+  "Butler County": "42019",
+  "Cambria County": "42021",
+  "Cameron County": "42023",
+  "Carbon County": "42025",
+  "Centre County": "42027",
+  "Chester County": "42029",
+  "Clarion County": "42031",
+  "Clearfield County": "42033",
+  "Clinton County": "42035",
+  "Columbia County": "42037",
+  "Crawford County": "42039",
+  "Cumberland County": "42041",
+  "Dauphin County": "42043",
+  "Delaware County": "42045",
+  "Elk County": "42047",
+  "Erie County": "42049",
+  "Fayette County": "42051",
+  "Forest County": "42053",
+  "Franklin County": "42055",
+  "Fulton County": "42057",
+  "Greene County": "42059",
+  "Huntingdon County": "42061",
+  "Indiana County": "42063",
+  "Jefferson County": "42065",
+  "Juniata County": "42067",
+  "Lackawanna County": "42069",
+  "Lancaster County": "42071",
+  "Lawrence County": "42073",
+  "Lebanon County": "42075",
+  "Lehigh County": "42077",
+  "Luzerne County": "42079",
+  "Lycoming County": "42081",
+  "McKean County": "42083",
+  "Mercer County": "42085",
+  "Mifflin County": "42087",
+  "Monroe County": "42089",
+  "Montgomery County": "42091",
+  "Montour County": "42093",
+  "Northampton County": "42095",
+  "Northumberland County": "42097",
+  "Perry County": "42099",
+  "Philadelphia County": "42101",
+  "Pike County": "42103",
+  "Potter County": "42105",
+  "Schuylkill County": "42107",
+  "Snyder County": "42109",
+  "Somerset County": "42111",
+  "Sullivan County": "42113",
+  "Susquehanna County": "42115",
+  "Tioga County": "42117",
+  "Union County": "42119",
+  "Venango County": "42121",
+  "Warren County": "42123",
+  "Washington County": "42125",
+  "Wayne County": "42127",
+  "Westmoreland County": "42129",
+  "Wyoming County": "42131",
+  "York County": "42133"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"PA-1","in_force_from":null,"in_force_until":null,"program":"pa_pennsylvaniaDepartmentOfCommunityAndEconomicDevelopment_pennsylvaniaWeatherizationAssistanceProgram","items":["energy_audit","other_weatherization"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy audit and weatherization services for income-qualified residents. Average value per household is $7,669 depending on results.","source":{"cite":"Pennsylvania Weatherization Assistance Program","url":"https://dced.pa.gov/programs/weatherization-assistance-program-wap/"},"low_income":"pa-department-of-community-and-economic-development"},
+{"id":"PA-2","in_force_from":null,"in_force_until":null,"program":"pa_duquesneLightCompany_duquesneHomeWeatherization","items":["energy_audit","other_weatherization"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy audit and weatherization services for income-qualified residents.","source":{"cite":"Duquesne Home Weatherization","url":"https://duquesnelight.com/account-billing/payment-assistance/income-eligible-energy-assessment"},"low_income":"pa-duquesne-light-company"},
+{"id":"PA-26","in_force_from":null,"in_force_until":null,"program":"pa_firstEnergy_firstEnergyWARMProgram","items":["energy_audit","other_weatherization"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy audit and weatherization services for income-qualified residents.","source":{"cite":"First Energy WARM Program","url":"https://www.firstenergycorp.com/save_energy/save_energy_pennsylvania/met_ed/for_your_home/warm-info.html"},"low_income":"pa-first-energy-warm"},
+{"id":"PA-27","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"Up to $350 rebate for an in-home audit for electric heating and/or central A/C.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-29","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"Up to $300 rebate for central air conditioner. $300 for SEER2 16.3 / EER2 12.9. $200 for SEER2 of 15.2 and EER2 of 12.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-30","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["attic_or_roof_insulation","basement_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":1000},"text":"Rebate for 75% of costs up to $1000 for insulation in an electric heated house. Up to $500 for attic insulation and $500 for basement wall insulation.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-31","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["attic_or_roof_insulation","basement_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":400},"text":"Rebate for 75% of costs up to $400 for insulation in non-electric heated homes with central AC. Up to $200 for attic and $200 for basement insulation.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-34","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["air_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"$200 rebate for air sealing. Air infiltration reduction (@ CFM50) x $0.25 up to a max of $200.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-35","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":50,"maximum":100},"text":"Up to $100 rebate for ENERGY STAR® certified smart thermostat. $50 for self-installed, $100 for professionally installed.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-36","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for heat pump water heater with UEF of 3.3 or greater.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-37","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450,"maximum":450},"text":"Up to $450 rebate for air source heat pump. $450 for SEER2 of 16.3, EER2 of 12.9, HSPF2 of 8.2. $350 for SEER2 of 15.2, EER2 of 11.7, HSPF2 of 7.8.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-38","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate per outdoor unit for ductless mini-split heat pump with SEER2 of 15.2, EER2 of 11.7, and HSPF2 of 7.8.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-39","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_applianceRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":15},"text":"$15 rebate for ENERGY STAR® certified electric clothes dryers.","source":{"cite":"Appliance Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/appliance-rebates"}},
+{"id":"PA-40","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_applianceRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for heat pump clothes dryers.","source":{"cite":"Appliance Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/appliance-rebates"}},
+{"id":"PA-41","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_waterHeatingRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for ENERGY STAR® certified heat pump hot water heaters.","source":{"cite":"Water Heating Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/water-heater-rebates"}},
+{"id":"PA-42","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_applianceRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for ENERGY STAR® certified smart thermostats.","source":{"cite":"Appliance Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/appliance-rebates"}},
+{"id":"PA-43","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_heating&CoolingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":200,"maximum":300},"text":"Up to $300 rebate for air source heat pumps. Rebate value depends on the equipment efficiency.","source":{"cite":"Heating & Cooling Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/heating-cooling-rebates"}},
+{"id":"PA-44","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_heating&CoolingRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":150,"maximum":300},"text":"Up to $300 rebate for ductless mini-split heat pumps. Rebate value depends on the equipment efficiency.","source":{"cite":"Heating & Cooling Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/heating-cooling-rebates"}},
+{"id":"PA-45","in_force_from":"2025-01-01","in_force_until":"2027-12-31","program":"pa_duquesneLightCompany_dLCEVRegistrationIncentive","items":["new_electric_vehicle","new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate per new electric vehicle you own or lease. Must be either full electric or plug-in hybrid.","source":{"cite":"DLC EV Registration Incentive","url":"https://frontdoor.portal.poweredbyefi.org/initiative/duqpev"}},
+{"id":"PA-51","in_force_from":null,"in_force_until":null,"program":"pa_uGIUtilities_equipmentRebateProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":150,"maximum":1500},"text":"Up to $1,500 rebate for ENERGY STAR® certified mini-split heat pumps. Rebate amount varies depending on heat pump efficiency and capacity.","source":{"cite":"Equipment Rebate Program","url":"https://www.ugi.com/rebates-for-home/electric/equipment-rebate-program"}},
+{"id":"PA-52","in_force_from":null,"in_force_until":null,"program":"pa_uGIUtilities_applianceRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for ENERGY STAR® certified smart thermostats.","source":{"cite":"Appliance Rebate Program","url":"https://www.ugi.com/rebates-for-home/electric/appliance-rebate-program"}},
+{"id":"PA-53","in_force_from":null,"in_force_until":"2026-12-31","program":"pa_pECO_applianceRebates","items":["new_electric_vehicle"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for purchasing a plug-in EV.","source":{"cite":"Appliance Rebates","url":"https://www.peco.com/smart-energy/innovation-technology/electric-vehicles/residential-evs/ev-programs-and-incentives/peco-smart-driver-rebate"}},
+{"id":"PA-54","in_force_from":null,"in_force_until":null,"program":"pa_pPLElectricUtilitiesCorp_products&Rebates","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1},"text":"Free virtual home energy assessment for a home with electric heating and/or central A/C.","source":{"cite":"Products & Rebates","url":"https://www.pplelectricsavings.com/ppl/homeequipment/products"}},
+{"id":"PA-55","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"pa_pECO_heating&CoolingRebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":150,"maximum":200},"text":"Up to $200 rebate for an ENERGY STAR central air conditioning unit.","source":{"cite":"Heating & Cooling Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/heating-cooling-rebates"}},
+{"id":"PA-56","in_force_from":null,"in_force_until":null,"program":"pa_uGIUtilities_applianceRebateProgram","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for an ENERGY STAR central air conditioner.","source":{"cite":"Appliance Rebate Program","url":"https://www.ugi.com/rebates-for-home/electric/equipment-rebate-program/"}},
+{"id":"PA-57","in_force_from":null,"in_force_until":null,"program":"pa_uGIUtilities_applianceRebateProgram","items":["ductless_heat_pump","ducted_heat_pump","other_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for an air source heat pump.","source":{"cite":"Appliance Rebate Program","url":"https://www.ugi.com/rebates-for-home/electric/equipment-rebate-program/"}},
+{"id":"PA-58","in_force_from":null,"in_force_until":null,"program":"pa_uGIUtilities_applianceRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for an ENERGY STAR electric heat pump water heater.","source":{"cite":"Appliance Rebate Program","url":"https://www.ugi.com/rebates-for-home/electric/equipment-rebate-program/"}},
+{"id":"PA-59","in_force_from":null,"in_force_until":"2026-12-31","program":"pa_pECO_pECODriverRebates","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on solar installation.","source":{"cite":"PECO Driver Rebates","url":"https://www.peco.com/ways-to-save/for-your-home/rebates-discounts/solar-rebates"}}
+ ]
+}

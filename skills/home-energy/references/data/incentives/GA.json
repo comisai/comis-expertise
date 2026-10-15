@@ -1,0 +1,975 @@
+{
+ "about": "Rewiring America incentive data for Georgia, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ga-albany-water-gas-and-light-comm": {
+   "name": "Albany Water Gas & Light Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-albany-water-gas-and-light-comm"
+    ]
+   }
+  },
+  "ga-altamaha-electric-member-corp": {
+   "name": "Altamaha Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-altamaha-electric-member-corp"
+    ]
+   }
+  },
+  "ga-amicalola-electric-member-corp": {
+   "name": "Amicalola Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-amicalola-electric-member-corp"
+    ]
+   }
+  },
+  "ga-blue-ridge-mountain-emc": {
+   "name": "Blue Ridge Mountain EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-blue-ridge-mountain-emc"
+    ]
+   }
+  },
+  "ga-canoochee-electric-member-corp": {
+   "name": "Canoochee Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-canoochee-electric-member-corp"
+    ]
+   }
+  },
+  "ga-carroll-electric-member-corp": {
+   "name": "Carroll Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-carroll-electric-member-corp"
+    ]
+   }
+  },
+  "ga-central-georgia-electric-member-corp": {
+   "name": "Central Georgia Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-central-georgia-electric-member-corp"
+    ]
+   }
+  },
+  "ga-city-of-acworth": {
+   "name": "City of Acworth",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-acworth"
+    ]
+   }
+  },
+  "ga-city-of-adel": {
+   "name": "City of Adel",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-adel"
+    ]
+   }
+  },
+  "ga-city-of-buford": {
+   "name": "City of Buford",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-buford"
+    ]
+   }
+  },
+  "ga-city-of-cairo": {
+   "name": "City of Cairo",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-cairo"
+    ]
+   }
+  },
+  "ga-city-of-calhoun": {
+   "name": "City of Calhoun",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-calhoun"
+    ]
+   }
+  },
+  "ga-city-of-camilla": {
+   "name": "City of Camilla",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-camilla"
+    ]
+   }
+  },
+  "ga-city-of-cartersville": {
+   "name": "City of Cartersville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-cartersville"
+    ]
+   }
+  },
+  "ga-city-of-chattanooga": {
+   "name": "City of Chattanooga",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-chattanooga"
+    ]
+   }
+  },
+  "ga-city-of-chickamauga": {
+   "name": "City of Chickamauga",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-chickamauga"
+    ]
+   }
+  },
+  "ga-city-of-college-park": {
+   "name": "City of College Park",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-college-park"
+    ]
+   }
+  },
+  "ga-city-of-covington": {
+   "name": "City of Covington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-covington"
+    ]
+   }
+  },
+  "ga-city-of-douglas": {
+   "name": "City of Douglas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-douglas"
+    ]
+   }
+  },
+  "ga-city-of-east-point": {
+   "name": "City of East Point",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-east-point"
+    ]
+   }
+  },
+  "ga-city-of-elberton": {
+   "name": "City of Elberton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-elberton"
+    ]
+   }
+  },
+  "ga-city-of-griffin": {
+   "name": "City of Griffin",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-griffin"
+    ]
+   }
+  },
+  "ga-city-of-la-grange": {
+   "name": "City of La Grange",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-la-grange"
+    ]
+   }
+  },
+  "ga-city-of-lawrenceville": {
+   "name": "City of Lawrenceville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-lawrenceville"
+    ]
+   }
+  },
+  "ga-city-of-marietta": {
+   "name": "City of Marietta",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-marietta"
+    ]
+   }
+  },
+  "ga-city-of-monroe": {
+   "name": "City of Monroe",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-monroe"
+    ]
+   }
+  },
+  "ga-city-of-moultrie": {
+   "name": "City of Moultrie",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-moultrie"
+    ]
+   }
+  },
+  "ga-city-of-norcross": {
+   "name": "City of Norcross",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-norcross"
+    ]
+   }
+  },
+  "ga-city-of-sylvania": {
+   "name": "City of Sylvania",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-sylvania"
+    ]
+   }
+  },
+  "ga-city-of-thomaston": {
+   "name": "City of Thomaston",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-thomaston"
+    ]
+   }
+  },
+  "ga-city-of-thomasville": {
+   "name": "City of Thomasville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-thomasville"
+    ]
+   }
+  },
+  "ga-city-of-washington": {
+   "name": "City of Washington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-city-of-washington"
+    ]
+   }
+  },
+  "ga-coastal-electric-member-corp": {
+   "name": "Coastal Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-coastal-electric-member-corp"
+    ]
+   }
+  },
+  "ga-cobb-electric-membership-corp": {
+   "name": "Cobb Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-cobb-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-colquitt-electric-membership-corp": {
+   "name": "Colquitt Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-colquitt-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-coweta-fayette-electric-member-corp": {
+   "name": "Coweta-Fayette Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-coweta-fayette-electric-member-corp"
+    ]
+   }
+  },
+  "ga-crisp-county-power-comm": {
+   "name": "Crisp County Power Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-crisp-county-power-comm"
+    ]
+   }
+  },
+  "ga-dalton-utilities": {
+   "name": "Dalton Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-dalton-utilities"
+    ]
+   }
+  },
+  "ga-diverse-power-incorporated": {
+   "name": "Diverse Power Incorporated",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-diverse-power-incorporated"
+    ]
+   }
+  },
+  "ga-excelsior-electric-member-corp": {
+   "name": "Excelsior Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-excelsior-electric-member-corp"
+    ]
+   }
+  },
+  "ga-fitzgerald-wtr-lgt-and-bond-comm": {
+   "name": "Fitzgerald Wtr Lgt & Bond Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-fitzgerald-wtr-lgt-and-bond-comm"
+    ]
+   }
+  },
+  "ga-flint-electric-membership-corp": {
+   "name": "Flint Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-flint-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-fort-valley-utility-comm": {
+   "name": "Fort Valley Utility Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-fort-valley-utility-comm"
+    ]
+   }
+  },
+  "ga-gefa": {
+   "name": "Georgia Environmental Finance Authority",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ga-georgia-power": {
+   "name": "Georgia Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-georgia-power"
+    ]
+   }
+  },
+  "ga-grady-electric-membership-corp": {
+   "name": "Grady Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-grady-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-grey-stone-power-corporation": {
+   "name": "GreyStone Power Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-grey-stone-power-corporation"
+    ]
+   }
+  },
+  "ga-habersham-electric-membership-corp": {
+   "name": "Habersham Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-habersham-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-hart-electric-member-corp": {
+   "name": "Hart Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-hart-electric-member-corp"
+    ]
+   }
+  },
+  "ga-haywood-electric-member-corp": {
+   "name": "Haywood Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-haywood-electric-member-corp"
+    ]
+   }
+  },
+  "ga-irwin-electric-membership-corp": {
+   "name": "Irwin Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-irwin-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-jackson-electric-member-corp": {
+   "name": "Jackson Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-jackson-electric-member-corp"
+    ]
+   }
+  },
+  "ga-jefferson-energy-cooperative": {
+   "name": "Jefferson Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-jefferson-energy-cooperative"
+    ]
+   }
+  },
+  "ga-little-ocmulgee-electric-member-corp": {
+   "name": "Little Ocmulgee Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-little-ocmulgee-electric-member-corp"
+    ]
+   }
+  },
+  "ga-middle-georgia-electric-member-corp": {
+   "name": "Middle Georgia Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-middle-georgia-electric-member-corp"
+    ]
+   }
+  },
+  "ga-mitchell-electric-member-corp": {
+   "name": "Mitchell Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-mitchell-electric-member-corp"
+    ]
+   }
+  },
+  "ga-newnan-wtr-sewer-and-light-comm": {
+   "name": "Newnan Wtr,  Sewer & Light Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-newnan-wtr-sewer-and-light-comm"
+    ]
+   }
+  },
+  "ga-north-georgia-electric-member-corp": {
+   "name": "North Georgia Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-north-georgia-electric-member-corp"
+    ]
+   }
+  },
+  "ga-ocmulgee-electric-member-corp": {
+   "name": "Ocmulgee Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-ocmulgee-electric-member-corp"
+    ]
+   }
+  },
+  "ga-oconee-electric-member-corp": {
+   "name": "Oconee Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-oconee-electric-member-corp"
+    ]
+   }
+  },
+  "ga-okefenoke-remc": {
+   "name": "Okefenoke REMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-okefenoke-remc"
+    ]
+   }
+  },
+  "ga-planters-electric-member-corp": {
+   "name": "Planters Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-planters-electric-member-corp"
+    ]
+   }
+  },
+  "ga-quit-carbon-ga": {
+   "name": "QuitCarbon-GA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ga-rayle-electric-membership-corp": {
+   "name": "Rayle Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-rayle-electric-membership-corp"
+    ]
+   }
+  },
+  "ga-satilla-rural-electric-member-corporation": {
+   "name": "Satilla Rural Electric Member Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-satilla-rural-electric-member-corporation"
+    ]
+   }
+  },
+  "ga-sawnee-electric-membership-corporation": {
+   "name": "Sawnee Electric Membership Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-sawnee-electric-membership-corporation"
+    ]
+   }
+  },
+  "ga-slash-pine-electric-member-corp": {
+   "name": "Slash Pine Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-slash-pine-electric-member-corp"
+    ]
+   }
+  },
+  "ga-snapping-shoals-electric-member-corp": {
+   "name": "Snapping Shoals Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-snapping-shoals-electric-member-corp"
+    ]
+   }
+  },
+  "ga-south-carolina-electric-and-gas": {
+   "name": "South Carolina Electric & Gas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-south-carolina-electric-and-gas"
+    ]
+   }
+  },
+  "ga-southern-rivers-energy": {
+   "name": "Southern Rivers Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-southern-rivers-energy"
+    ]
+   }
+  },
+  "ga-sumter-electric-member-corp": {
+   "name": "Sumter Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-sumter-electric-member-corp"
+    ]
+   }
+  },
+  "ga-three-notch-electric-member-corp": {
+   "name": "Three Notch Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-three-notch-electric-member-corp"
+    ]
+   }
+  },
+  "ga-tri-county-electric-member-corp": {
+   "name": "Tri-County Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-tri-county-electric-member-corp"
+    ]
+   }
+  },
+  "ga-tri-state-electric-member-corp": {
+   "name": "Tri-State Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-tri-state-electric-member-corp"
+    ]
+   }
+  },
+  "ga-upson-electric-member-corp": {
+   "name": "Upson Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-upson-electric-member-corp"
+    ]
+   }
+  },
+  "ga-walton-electric-member-corp": {
+   "name": "Walton Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-walton-electric-member-corp"
+    ]
+   }
+  },
+  "ga-washington-electric-member-corp": {
+   "name": "Washington Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ga-washington-electric-member-corp"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ga-hear": {
+   "name": "Georgia Home Electrification and Appliance Rebates",
+   "url": "https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates",
+   "authority": "ga-gefa",
+   "authority_type": "state"
+  },
+  "ga-her": {
+   "name": "Georgia Home Efficiency Rebates",
+   "url": "https://energyrebates.georgia.gov/home-efficiency-rebates",
+   "authority": "ga-gefa",
+   "authority_type": "state"
+  },
+  "ga_energy-assistance-for-savings-efficiency": {
+   "name": "Energy Assistance for Savings & Efficiency (EASE)",
+   "url": "https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/ease.html",
+   "authority": "ga-georgia-power",
+   "authority_type": "utility"
+  },
+  "ga_georgiaPower_eVChargingEquipmentRebate": {
+   "name": "EV Charging Equipment Rebate",
+   "url": "https://dnrec.alpha.delaware.gov/climate-coastal-energy/clean-transportation/ev-charging-equipment-rebates/",
+   "authority": "ga-georgia-power",
+   "authority_type": "utility"
+  },
+  "ga_georgiaPower_homeEnergyImprovementProgram": {
+   "name": "Home Energy Improvement Program",
+   "url": "https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html",
+   "authority": "ga-georgia-power",
+   "authority_type": "utility"
+  },
+  "ga_jeffersonEnergyCooperative_heatPumpRebateProgram": {
+   "name": "Heat Pump Rebate Program",
+   "url": "https://www.jec.coop/member-services/products/",
+   "authority": "ga-jefferson-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "ga_quitcarbon-Ga_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ga-quit-carbon-ga",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {
+  "ga-her-low-income": {
+   "type": "ami-percentage",
+   "source_url": "https://energyrebates.georgia.gov/home-efficiency-rebates",
+   "description": "GA HER program low income threshold",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "ga-her-moderate": {
+   "type": "ami-percentage",
+   "source_url": "https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates",
+   "description": "GA HEAR program moderate income",
+   "thresholds": {
+    "percentage": 150
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Appling County": "13001",
+  "Atkinson County": "13003",
+  "Bacon County": "13005",
+  "Baker County": "13007",
+  "Baldwin County": "13009",
+  "Banks County": "13011",
+  "Barrow County": "13013",
+  "Bartow County": "13015",
+  "Ben Hill County": "13017",
+  "Berrien County": "13019",
+  "Bibb County": "13021",
+  "Bleckley County": "13023",
+  "Brantley County": "13025",
+  "Brooks County": "13027",
+  "Bryan County": "13029",
+  "Bulloch County": "13031",
+  "Burke County": "13033",
+  "Butts County": "13035",
+  "Calhoun County": "13037",
+  "Camden County": "13039",
+  "Candler County": "13043",
+  "Carroll County": "13045",
+  "Catoosa County": "13047",
+  "Charlton County": "13049",
+  "Chatham County": "13051",
+  "Chattahoochee County": "13053",
+  "Chattooga County": "13055",
+  "Cherokee County": "13057",
+  "Clarke County": "13059",
+  "Clay County": "13061",
+  "Clayton County": "13063",
+  "Clinch County": "13065",
+  "Cobb County": "13067",
+  "Coffee County": "13069",
+  "Colquitt County": "13071",
+  "Columbia County": "13073",
+  "Cook County": "13075",
+  "Coweta County": "13077",
+  "Crawford County": "13079",
+  "Crisp County": "13081",
+  "Dade County": "13083",
+  "Dawson County": "13085",
+  "DeKalb County": "13089",
+  "Decatur County": "13087",
+  "Dodge County": "13091",
+  "Dooly County": "13093",
+  "Dougherty County": "13095",
+  "Douglas County": "13097",
+  "Early County": "13099",
+  "Echols County": "13101",
+  "Effingham County": "13103",
+  "Elbert County": "13105",
+  "Emanuel County": "13107",
+  "Evans County": "13109",
+  "Fannin County": "13111",
+  "Fayette County": "13113",
+  "Floyd County": "13115",
+  "Forsyth County": "13117",
+  "Franklin County": "13119",
+  "Fulton County": "13121",
+  "Gilmer County": "13123",
+  "Glascock County": "13125",
+  "Glynn County": "13127",
+  "Gordon County": "13129",
+  "Grady County": "13131",
+  "Greene County": "13133",
+  "Gwinnett County": "13135",
+  "Habersham County": "13137",
+  "Hall County": "13139",
+  "Hancock County": "13141",
+  "Haralson County": "13143",
+  "Harris County": "13145",
+  "Hart County": "13147",
+  "Heard County": "13149",
+  "Henry County": "13151",
+  "Houston County": "13153",
+  "Irwin County": "13155",
+  "Jackson County": "13157",
+  "Jasper County": "13159",
+  "Jeff Davis County": "13161",
+  "Jefferson County": "13163",
+  "Jenkins County": "13165",
+  "Johnson County": "13167",
+  "Jones County": "13169",
+  "Lamar County": "13171",
+  "Lanier County": "13173",
+  "Laurens County": "13175",
+  "Lee County": "13177",
+  "Liberty County": "13179",
+  "Lincoln County": "13181",
+  "Long County": "13183",
+  "Lowndes County": "13185",
+  "Lumpkin County": "13187",
+  "Macon County": "13193",
+  "Madison County": "13195",
+  "Marion County": "13197",
+  "McDuffie County": "13189",
+  "McIntosh County": "13191",
+  "Meriwether County": "13199",
+  "Miller County": "13201",
+  "Mitchell County": "13205",
+  "Monroe County": "13207",
+  "Montgomery County": "13209",
+  "Morgan County": "13211",
+  "Murray County": "13213",
+  "Muscogee County": "13215",
+  "Newton County": "13217",
+  "Oconee County": "13219",
+  "Oglethorpe County": "13221",
+  "Paulding County": "13223",
+  "Peach County": "13225",
+  "Pickens County": "13227",
+  "Pierce County": "13229",
+  "Pike County": "13231",
+  "Polk County": "13233",
+  "Pulaski County": "13235",
+  "Putnam County": "13237",
+  "Quitman County": "13239",
+  "Rabun County": "13241",
+  "Randolph County": "13243",
+  "Richmond County": "13245",
+  "Rockdale County": "13247",
+  "Schley County": "13249",
+  "Screven County": "13251",
+  "Seminole County": "13253",
+  "Spalding County": "13255",
+  "Stephens County": "13257",
+  "Stewart County": "13259",
+  "Sumter County": "13261",
+  "Talbot County": "13263",
+  "Taliaferro County": "13265",
+  "Tattnall County": "13267",
+  "Taylor County": "13269",
+  "Telfair County": "13271",
+  "Terrell County": "13273",
+  "Thomas County": "13275",
+  "Tift County": "13277",
+  "Toombs County": "13279",
+  "Towns County": "13281",
+  "Treutlen County": "13283",
+  "Troup County": "13285",
+  "Turner County": "13287",
+  "Twiggs County": "13289",
+  "Union County": "13291",
+  "Upson County": "13293",
+  "Walker County": "13295",
+  "Walton County": "13297",
+  "Ware County": "13299",
+  "Warren County": "13301",
+  "Washington County": "13303",
+  "Wayne County": "13305",
+  "Webster County": "13307",
+  "Wheeler County": "13309",
+  "White County": "13311",
+  "Whitfield County": "13313",
+  "Wilcox County": "13315",
+  "Wilkes County": "13317",
+  "Wilkinson County": "13319",
+  "Worth County": "13321"
+ },
+ "relationships": {
+  "combinations": [
+   {
+    "ids": [
+     "GA-1",
+     "GA-2",
+     "GA-3",
+     "GA-4",
+     "GA-7"
+    ],
+    "max_value": 750
+   }
+  ]
+ },
+ "rules": [
+{"id":"GA-1","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":200},"text":"Rebate for 50% of cost up to $200 for attic insulation. Addition of R-38 or greater required.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-2","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["air_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":300},"text":"Rebate for 50% of cost up to $300 for air sealing. Must be completed by a participating program contractor.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-3","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["duct_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":400},"text":"Rebate for 50% of cost up to $400 for duct sealing.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-5","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":300},"text":"Rebate for 50% of cost up to $300 for ENERGY STAR® certified ground source heat pumps.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-8","in_force_from":null,"in_force_until":null,"program":"ga_jeffersonEnergyCooperative_heatPumpRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450,"minimum":250,"maximum":450},"text":"Up to $450 rebate available for all gas to electric heat pump conversions. Rebate amount is based on the size (tonnage) of the heat pump installed.","source":{"cite":"Heat Pump Rebate Program","url":"https://www.jec.coop/member-services/products/"}},
+{"id":"GA-9","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1000},"text":"Rebate for 50% of cost up to $1,000 for converting an electric furnace to an air-source heat pump.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-10","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["rebate","performance_rebate"],"amount":{"type":"percent","number":0.5,"maximum":1100},"text":"Rebate for 50% of cost up to $1,100 for air sealing, duct sealing, and attic insulation completed by a program contractor.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-11","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":150},"text":"Rebate for 50% of cost up to $150 for a Home Energy Assessment.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-12","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":35},"text":"Rebate for 50% of cost up to $35 for an ENERGY STAR certified ceiling fan.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-13","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":150},"text":"Rebate of 50% of cost up to $150 for installing a timer on an existing pool pump or installing a new pool pump with a timer.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-14","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":40},"text":"Rebate of 50% of cost up to $40 for installing a high efficiency circulator pump with electronically commutated motor.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-15","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":25},"text":"Rebate of 50% of cost up to $25 for installing an ENERGY STAR certified dehumidifier.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-16","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":20},"text":"Rebate of 50% of cost up to $20 for installing a tier 1 or tier 2 advanced power strip.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-17","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":25},"text":"Rebate of 50% of cost up to $25 for HVAC service from a licensed HVAC contractor.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-18","in_force_from":null,"in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":175},"text":"Rebate for a home energy management system bundle, including smart thermostat, LED bulbs, connected plug load device, and occupancy/motion sensor.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}},
+{"id":"GA-21","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-her","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","duct_replacement","duct_sealing","ducted_heat_pump","ductless_heat_pump","efficiency_rebates","electric_stove","heat_pump_clothes_dryer","heat_pump_water_heater","other_weatherization","other_insulation"],"owner_status":["homeowner"],"payment_methods":["performance_rebate"],"amount":{"type":"percent","number":0.98,"maximum":16000},"text":"Up to $16,000 for efficiency measures that have a minimum of 20% modeled energy savings. Covers 98% of project cost. Income-qualified residents only.","source":{"cite":"Georgia Home Efficiency Rebates","url":"https://energyrebates.georgia.gov/home-efficiency-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-22","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-her","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","duct_replacement","duct_sealing","ducted_heat_pump","ductless_heat_pump","efficiency_rebates","electric_stove","heat_pump_clothes_dryer","heat_pump_water_heater","other_weatherization","other_insulation"],"owner_status":["homeowner"],"payment_methods":["performance_rebate"],"amount":{"type":"percent","number":0.5,"maximum":4000},"text":"Up to $4,000 for efficiency measures that have a minimum of 20% modeled energy savings. Covers 50% of project cost.","source":{"cite":"Georgia Home Efficiency Rebates","url":"https://energyrebates.georgia.gov/home-efficiency-rebates"}},
+{"id":"GA-23","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":1750},"text":"100% of total cost up to $1,750 for Energy Star qualified heat pump water heater for income-qualified residents. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-24","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":8000},"text":"100% of total cost up to $8,000 for Energy Star qualified heat pump for income-qualified residents. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-25","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["electric_stove","heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":840},"text":"100% of total cost up to $840 for Energy Star qualified electric stove, cooktop, range, oven, or heat pump dryer for income-qualified residents.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-26","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":4000},"text":"100% of total cost up to $4,000 for a new electrical panel for income-qualified residents. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-27","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["air_sealing","basement_insulation","attic_or_roof_insulation","duct_sealing","floor_insulation","other_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":1600},"text":"100% of total cost up to $1,600 for insulation, air sealing, and ventilation improvements. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-28","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["electric_wiring"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":2500},"text":"100% of total cost up to $2,500 for electric wiring. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-low-income"},
+{"id":"GA-29","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1750},"text":"50% of total cost up to $1,750 for Energy Star qualified heat pump water heater for income-qualified residents. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-moderate"},
+{"id":"GA-30","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":8000},"text":"50% of total cost up to $8,000 for Energy Star qualified heat pump for income-qualified residents. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-moderate"},
+{"id":"GA-31","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["electric_stove","heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":840},"text":"50% of total cost up to $840 for Energy Star qualified electric stove, cooktop, range, oven, or heat pump dryer for income-qualified residents.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-moderate"},
+{"id":"GA-32","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":4000},"text":"50% of total cost up to $4,000 for a new electrical panel for income-qualified residents. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-moderate"},
+{"id":"GA-33","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["air_sealing","basement_insulation","attic_or_roof_insulation","duct_sealing","floor_insulation","other_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1600},"text":"50% of total cost up to $1,600 for insulation, air sealing, and ventilation improvements. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-moderate"},
+{"id":"GA-34","in_force_from":"2024-10-31","in_force_until":null,"program":"ga-hear","items":["electric_wiring"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":2500},"text":"50% of total cost up to $2,500 for electric wiring. Must use an approved contractor.","source":{"cite":"Georgia Home Electrification and Appliance Rebates","url":"https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},"low_income":"ga-her-moderate"},
+{"id":"GA-35","in_force_from":"2026-01-01","in_force_until":null,"program":"ga_georgiaPower_homeEnergyImprovementProgram","items":["solar_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"Rebate for 50% of cost up to $250 for a solar hot water system.","source":{"cite":"Home Energy Improvement Program","url":"https://www.georgiapower.com/residential/save-money-and-energy/products-programs/home-energy-efficiency-programs/home-energy-improvementprogram.html"}}
+ ]
+}

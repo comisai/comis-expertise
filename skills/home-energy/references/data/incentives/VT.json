@@ -1,0 +1,971 @@
+{
+ "about": "Rewiring America incentive data for Vermont, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "vt-burlington-electric-department": {
+   "name": "Burlington Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-burlington-electric-department"
+    ]
+   }
+  },
+  "vt-efficiency-vermont": {
+   "name": "Efficiency Vermont",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "vt-green-mountain-power": {
+   "name": "Green Mountain Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-green-mountain-power"
+    ]
+   }
+  },
+  "vt-lyndon-electric-department": {
+   "name": "Lyndon Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-lyndon-electric-department"
+    ]
+   }
+  },
+  "vt-morrisville-water-and-light": {
+   "name": "Morrisville Water & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-morrisville-water-and-light"
+    ]
+   }
+  },
+  "vt-quit-carbon-vt": {
+   "name": "QuitCarbon-VT",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "vt-state-of-vermont": {
+   "name": "State of Vermont",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "vt-stowe-electric-department": {
+   "name": "Stowe Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-stowe-electric-department"
+    ]
+   }
+  },
+  "vt-swanton-electric": {
+   "name": "Swanton Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-swanton-electric"
+    ]
+   }
+  },
+  "vt-town-of-hardwick-electric-department": {
+   "name": "Town of Hardwick Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-town-of-hardwick-electric-department"
+    ]
+   }
+  },
+  "vt-town-of-northfield-electric-department": {
+   "name": "Town of Northfield Electric Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-town-of-northfield-electric-department"
+    ]
+   }
+  },
+  "vt-vermont-electric-cooperative": {
+   "name": "Vermont Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-vermont-electric-cooperative"
+    ]
+   }
+  },
+  "vt-vermont-gas-systems-inc": {
+   "name": "VGS",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "vt-vermont-gas-systems-inc"
+    ]
+   }
+  },
+  "vt-village-of-ludlow-electric-light-department": {
+   "name": "Village of Ludlow Electric Light Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-village-of-ludlow-electric-light-department"
+    ]
+   }
+  },
+  "vt-vppsa": {
+   "name": "VPPSA",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "vt-lyndon-electric-department",
+     "vt-morrisville-water-and-light",
+     "vt-stowe-electric-department",
+     "vt-swanton-electric",
+     "vt-town-of-hardwick-electric-department",
+     "vt-town-of-northfield-electric-department",
+     "vt-village-of-ludlow-electric-light-department"
+    ]
+   }
+  },
+  "vt-washington-electric-cooperative": {
+   "name": "Washington Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "vt-washington-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-HeatPumpRebates-IncomeBonus": {
+   "name": "Burlington Electric Department - Heat Pump Rebates - Income Bonus",
+   "url": "https://www.burlingtonelectric.com/waterheaters",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-LawnCare-ResidentialRebate": {
+   "name": "Burlington Electric Department - Lawn Care - Residential Rebate",
+   "url": "https://www.burlingtonelectric.com/lawnmowers",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForAir-To-WaterHeatPump": {
+   "name": "Burlington Electric Department - Rebate for Air-to-Water Heat Pump",
+   "url": "https://www.burlingtonelectric.com/rebate-form",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForClothesDryer": {
+   "name": "Burlington Electric Department - Rebate for Heat Pump Clothes Dryers",
+   "url": "https://www.burlingtonelectric.com/laundry",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctedHeatPump": {
+   "name": "Burlington Electric Department - Rebate for Ducted Heat Pump",
+   "url": "https://www.burlingtonelectric.com/heatpumps",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctlessHeatPump": {
+   "name": "Burlington Electric Department - Rebate for Ductless Heat Pump",
+   "url": "https://www.burlingtonelectric.com/rebate-form?item_purchased=Mini-Split%20Heat%20Pump",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForGroundSourceHeatPump": {
+   "name": "Burlington Electric Department - Rebate for Ground Source Heat Pump",
+   "url": "https://www.burlingtonelectric.com/gshp",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForHeatPumpWaterHeater": {
+   "name": "Burlington Electric Department - Rebate for Heat Pump Water Heater",
+   "url": "https://www.burlingtonelectric.com/waterheaters",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForInductionCooktop": {
+   "name": "Burlington Electric Department - Rebate for Induction Cooktop",
+   "url": "https://www.burlingtonelectric.com/rebate-form?item_purchased=Induction%20Cooktop",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartment-ResidentialEVChargerRebate": {
+   "name": "Burlington Electric Department - Residential EV Charger Rebate",
+   "url": "https://www.burlingtonelectric.com/evchargers#",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartmentEbikeRebates": {
+   "name": "Burlington Electric Department E-Bike Rebate",
+   "url": "https://www.burlingtonelectric.com/ebike/",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartmentElectricVehicleRebateIncomeBonus": {
+   "name": "Burlington Electric Department Electric Vehicle Rebate Income Bonus",
+   "url": "https://www.burlingtonelectric.com/evrebates/",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_burlingtonElectricDepartment_burlingtonElectricDepartmentElectricVehicleRebates": {
+   "name": "Burlington Electric Department Electric Vehicle Rebates",
+   "url": "https://www.burlingtonelectric.com/evrebates/",
+   "authority": "vt-burlington-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-CentralWoodPelletBoilerRebate": {
+   "name": "Efficiency Vermont - Central Wood Pellet Boiler Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/central-wood-pellet-furnaces-boilers-business",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-DehumidifierRebate": {
+   "name": "Efficiency Vermont - Dehumidifier Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/dehumidifiers",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-High-PerformanceCirculatorPumpRebate": {
+   "name": "Efficiency Vermont - High-Performance Circulator Pump Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/high-performance-circulator-pumps",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-HomeElectricSystemUpgrades": {
+   "name": "Efficiency Vermont - Home Electric System Upgrades",
+   "url": "https://www.efficiencyvermont.com/rebates/list/home-electric-system-upgrade",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-LEDsForIndoorGrowing": {
+   "name": "Efficiency Vermont - LEDs for Indoor Growing",
+   "url": "https://www.efficiencyvermont.com/rebates/list/led-indoor-growing",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-ResidentialEnergyEfficiencyRebateProgram": {
+   "name": "Efficiency Vermont - Residential Energy Efficiency Rebate Program",
+   "url": "https://www.efficiencyvermont.com/rebates/list/integrated-controls",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-ResidentialEnergyEfficiencyRebateProgram(DIYWeatherization)": {
+   "name": "Efficiency Vermont - Residential Energy Efficiency Rebate Program (DIY Weatherization)",
+   "url": "https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-residential-diy-weatherization-rebate-form.pdf",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-SmartThermostats": {
+   "name": "Efficiency Vermont - Smart Thermostats",
+   "url": "https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-smart-therm-rebate-form.pdf, https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-smart-therm-rebate-form.pdf",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-Washer&DryerRebate": {
+   "name": "Efficiency Vermont - Washer & Dryer Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/washer-dryer",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-WindowAirConditionerRebate": {
+   "name": "Efficiency Vermont - Window Air Conditioner Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/window-air-conditioners",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermont-Wood&PelletStoveRebate": {
+   "name": "Efficiency Vermont - Wood & Pellet Stove Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/wood-stoves",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontAirToWaterHeatPumpRebate": {
+   "name": "Efficiency Vermont Air to Water Heat Pump Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/air-to-water-heat-pumps",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontAirToWaterHeatPumpRebateIncomeBonus": {
+   "name": "Efficiency Vermont Air to Water Heat Pump Rebate Income Bonus",
+   "url": "https://www.efficiencyvermont.com/rebates/list/air-to-water-heat-pumps",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontClothesDryerRebate": {
+   "name": "Efficiency Vermont Clothes Dryer Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/clothes-dryers",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontDuctedHeatPumpRebate": {
+   "name": "Efficiency Vermont Ducted Heat Pump Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/centrally-ducted-heat-pumps",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontDuctedHeatPumpRebateIncomeBonus": {
+   "name": "Efficiency Vermont Ducted Heat Pump Rebate Income Bonus",
+   "url": "https://www.efficiencyvermont.com/rebates/list/centrally-ducted-heat-pumps",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontDuctlessHeatPumpRebate": {
+   "name": "Efficiency Vermont Ductless Heat Pump Rebate",
+   "url": "https://www.efficiencyvermont.com/rebates/list/heat-pump-heating-cooling-system",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontDuctlessHeatPumpRebateIncomeBonus": {
+   "name": "Efficiency Vermont Ductless Heat Pump Rebate Income Bonus",
+   "url": "https://www.efficiencyvermont.com/rebates/list/heat-pump-heating-cooling-system",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontGroundSourceHeatPumpRebate": {
+   "name": "Efficiency Vermont Ground Source Heat Pump Rebate",
+   "url": "https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-ground-source-heat-pump-rebate-form.pdf",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontGroundSourceHeatPumpRebateIncomeBonus": {
+   "name": "Efficiency Vermont Ground Source Heat Pump Rebate Income Bonus",
+   "url": "https://www.efficiencyvermont.com/rebates/list/ground-source-heat-pumps",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_efficiencyVermontHeatPumpWaterHeaterRebateProgram": {
+   "name": "Efficiency Vermont Heat Pump Water Heater Rebate Program",
+   "url": "https://www.efficiencyvermont.com/rebates/list/heat-pump-water-heaters",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_efficiencyVermont_homePerformanceWithENERGYSTAR": {
+   "name": "Home performance with ENERGY STAR",
+   "url": "https://www.efficiencyvermont.com/rebates/list/home-performance-with-energy-star",
+   "authority": "vt-efficiency-vermont",
+   "authority_type": "state"
+  },
+  "vt_greenMountainPower_greenMountainPower-EbikeRebate": {
+   "name": "Green Mountain Power Electric Bike Rebate",
+   "url": "https://greenmountainpower.com/rebates-programs/electric-vehicles/electric-bike-rebate/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_greenMountainPower_greenMountainPower-FreeLevel2EVCharger": {
+   "name": "Green Mountain Power - Free Level 2 EV Charger",
+   "url": "https://greenmountainpower.com/rebates-programs/electric-vehicles/in-home-ev-charger/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_greenMountainPower_greenMountainPower-RebateForInductionCooktop": {
+   "name": "Green Mountain Power - Rebate for Induction Cooktop",
+   "url": "https://greenmountainpower.com/rebates-programs/home-and-yard/induction-cooktop-rebate/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_greenMountainPower_greenMountainPower-YardCareRebates": {
+   "name": "Green Mountain Power - Yard care rebates",
+   "url": "https://greenmountainpower.com/rebates-programs/home-and-yard/electric-mower-rebate/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_greenMountainPower_greenMountainPowerElectricVehicleRebate": {
+   "name": "Green Mountain Power Electric Vehicle Rebate",
+   "url": "https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_greenMountainPower_greenMountainPowerElectricVehicleRebateIncomeBonus": {
+   "name": "Green Mountain Power Electric Vehicle Rebate Income Bonus",
+   "url": "https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_greenMountainPower_greenMountainPowerHeatPumpRebate": {
+   "name": "Green Mountain Power Heat Pump Rebate",
+   "url": "https://greenmountainpower.com/rebates-programs/home-and-yard/heat-pump/",
+   "authority": "vt-green-mountain-power",
+   "authority_type": "utility"
+  },
+  "vt_quitcarbon-Vt_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "vt-quit-carbon-vt",
+   "authority_type": "other"
+  },
+  "vt_stateOfVermont_driveElectricVermont": {
+   "name": "Drive Electric Vermont",
+   "url": "https://www.driveelectricvt.com/Media/Default/docs/purchase-incentives/vermont-new-pev-incentive-form.pdf?refresh",
+   "authority": "vt-state-of-vermont",
+   "authority_type": "state"
+  },
+  "vt_stateOfVermont_incomeBasedWeatherizationAssistanceProgram": {
+   "name": "Income based Weatherization Assistance Program",
+   "url": "https://dcf.vermont.gov/benefits/weatherization",
+   "authority": "vt-state-of-vermont",
+   "authority_type": "state"
+  },
+  "vt_stateOfVermont_mileageSmartUsedHighEfficiencyVehicleIncentiveProgram": {
+   "name": "MileageSmart Used High Efficiency Vehicle Incentive Program",
+   "url": "https://www.driveelectricvt.com/incentives/vermont-state-incentives#mileagesmart",
+   "authority": "vt-state-of-vermont",
+   "authority_type": "state"
+  },
+  "vt_stoweElectricDepartment_stoweElectricRebates&Incentives": {
+   "name": "Stowe Electric Rebates & Incentives",
+   "url": "https://www.stoweelectric.com/rebates/electric-yard-equipment",
+   "authority": "vt-stowe-electric-department",
+   "authority_type": "utility"
+  },
+  "vt_vPPSA_ebikeRebate": {
+   "name": "VPPSA E-Bike and Retrofit Kit Rebate",
+   "url": "https://vppsa.com/e-bike-and-retrofit-kit-rebate-2020/",
+   "authority": "vt-vppsa",
+   "authority_type": "other"
+  },
+  "vt_vPPSA_electricLawnMowerRebate": {
+   "name": "Electric Lawn Mower Rebate",
+   "url": "https://vppsa.com/2023-electric-lawn-mower-rebate/",
+   "authority": "vt-vppsa",
+   "authority_type": "other"
+  },
+  "vt_vPPSA_vPPSA-PowerShift": {
+   "name": "VPPSA - PowerShift",
+   "url": "https://www.efficiencyvermont.com/powershift",
+   "authority": "vt-vppsa",
+   "authority_type": "other"
+  },
+  "vt_vPPSA_vPPSAHeatPumpRebateIncomeBonus": {
+   "name": "VPPSA Heat Pump Rebate Income Bonus",
+   "url": "https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/vppsa-tc-income-bonus-form.pdf",
+   "authority": "vt-vppsa",
+   "authority_type": "other"
+  },
+  "vt_vermontElectricCooperative_energyTransformationIncentives": {
+   "name": "Energy Transformation Incentives",
+   "url": "https://vermontelectric.coop/energy-transformation-programs",
+   "authority": "vt-vermont-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_vermontElectricCooperative_thermalEfficiencyBillCreditBonus": {
+   "name": "Thermal Efficiency Bill Credit Bonus",
+   "url": "https://eternityweb.formstack.com/forms/vermont_electric_coop_thermal_efficiency_bonus",
+   "authority": "vt-vermont-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_vermontElectricCooperative_vermontElectric-BillCreditForInductionCooktop": {
+   "name": "Vermont Electric - Bill Credit for Induction Cooktop",
+   "url": "https://vermontelectric.coop/client_media/files/Induction_cooktop_incentive_form_9_1_22_Fillable.pdf",
+   "authority": "vt-vermont-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_vermontElectricCooperative_vermontElectricCo-OpEnergyTransformationIncentives": {
+   "name": "Vermont Electric Co-op Energy Transformation Incentives",
+   "url": "https://vermontelectric.coop/energy-transformation-programs",
+   "authority": "vt-vermont-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_vermontElectricCooperative_vermontElectricCoop-BillCreditForLevel2HomeEVChargingEquipment": {
+   "name": "Vermont Electric Coop - Bill Credit for Level 2 Home EV Charging Equipment",
+   "url": "https://vermontelectric.coop/energy-transformation-programs",
+   "authority": "vt-vermont-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_vermontElectricCooperative_vermontElectricCoop-FreeLevel2EVCharger": {
+   "name": "Vermont Electric Coop - Free Level 2 EV Charger",
+   "url": "https://vermontelectric.coop/energy-transformation-programs",
+   "authority": "vt-vermont-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_vermontGasSystemsInc_vGSWeatherizationProgram": {
+   "name": "VGS Weatherization Program",
+   "url": "https://vgsvt.com/savings/residentialrebate/energy-audits-weatherization/",
+   "authority": "vt-vermont-gas-systems-inc",
+   "authority_type": "gas_utility"
+  },
+  "vt_vermontGasSystemsInc_vGSWeatherizationRebatesForIncome-QualifiedHomeowners": {
+   "name": "VGS Weatherization Rebates for Income-Qualified Homeowners",
+   "url": "https://vgsvt.com/savings/residentialrebate/weatherization-rebates/",
+   "authority": "vt-vermont-gas-systems-inc",
+   "authority_type": "gas_utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWEC-AirToWaterHeatPumpRebate": {
+   "name": "Button Up WEC - Air to Water Heat Pump Rebate",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2024/01/1-2024-WEC-Button-Up-Thermal-incentives.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWEC-DuctedHeatPumpRebate": {
+   "name": "Button Up WEC - Ducted Heat Pump Rebate",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2023/06/5-2023-WEC-Button-Up-Thermal-incentives.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWEC-DuctlessHeatPumpRebate": {
+   "name": "Button Up WEC - Ductless Heat Pump Rebate",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2023/06/5-2023-WEC-Button-Up-Thermal-incentives.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWEC-GroundSourceHeatPumpRebate": {
+   "name": "Button Up WEC - Ground Source Heat Pump Rebate",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2024/01/1-2024-WEC-Button-Up-Thermal-incentives.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWEC-HeatPumpWaterHeaterRebate": {
+   "name": "Button Up WEC - Heat Pump Water Heater Rebate",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2024/01/1-2024-WEC-Button-Up-Thermal-incentives.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWEC-WeatherizationProgram": {
+   "name": "Button Up WEC - Weatherization Program",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2023/06/5-2023-WEC-Button-Up-Thermal-incentives.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_buttonUpWECTransportationIncentives": {
+   "name": "Button Up WEC Transportation Incentives",
+   "url": "https://www.washingtonelectric.coop/wp-content/uploads/2024/02/2-2024-WEC-Button-Up-Transportation-sheet.pdf",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "vt_washingtonElectricCooperative_washingtonElectricCo-Op-PowerShift": {
+   "name": "Washington Electric Co-op - PowerShift",
+   "url": "https://www.efficiencyvermont.com/powershift",
+   "authority": "vt-washington-electric-cooperative",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "vt-burlington-electric-department": {
+   "type": "hhsize",
+   "source_url": "https://www.burlingtonelectric.com/rebate-form",
+   "thresholds": {
+    "1": 66600,
+    "2": 76100,
+    "3": 85600,
+    "4": 95100,
+    "5": 102750,
+    "6": 110350,
+    "7": 117950,
+    "8": 125550
+   }
+  },
+  "vt-burlington-electric-department-ev": {
+   "type": "hhsize",
+   "source_url": "https://www.burlingtonelectric.com/evrebates/",
+   "thresholds": {
+    "1": 61040,
+    "2": 69760,
+    "3": 78480,
+    "4": 87200,
+    "5": 94176,
+    "6": 101152,
+    "7": 108128,
+    "8": 115104
+   }
+  },
+  "vt-default": {
+   "type": "county-hhsize",
+   "source_url": "https://www.efficiencyvermont.com/income-limit",
+   "thresholds": {
+    "50001": {
+     "1": 61050,
+     "2": 69750,
+     "3": 78500,
+     "4": 87200,
+     "5": 94200,
+     "6": 101200,
+     "7": 108150,
+     "8": 115150
+    },
+    "50007": {
+     "1": 66600,
+     "2": 76100,
+     "3": 85600,
+     "4": 95100,
+     "5": 102750,
+     "6": 110350,
+     "7": 117950,
+     "8": 125550
+    },
+    "50011": {
+     "1": 66600,
+     "2": 76100,
+     "3": 85600,
+     "4": 95100,
+     "5": 102750,
+     "6": 110350,
+     "7": 117950,
+     "8": 125550
+    },
+    "50013": {
+     "1": 66600,
+     "2": 76100,
+     "3": 85600,
+     "4": 95100,
+     "5": 102750,
+     "6": 110350,
+     "7": 117950,
+     "8": 125550
+    },
+    "50023": {
+     "1": 59050,
+     "2": 67450,
+     "3": 75900,
+     "4": 84300,
+     "5": 91050,
+     "6": 97800,
+     "7": 104550,
+     "8": 111300
+    },
+    "other": {
+     "1": 57300,
+     "2": 65500,
+     "3": 73700,
+     "4": 81850,
+     "5": 88400,
+     "6": 94950,
+     "7": 101500,
+     "8": 108050
+    }
+   }
+  },
+  "vt-default-moderate": {
+   "type": "county-hhsize",
+   "source_url": "https://www.efficiencyvermont.com/income-limit",
+   "description": "",
+   "thresholds": {
+    "50001": {
+     "1": 91560,
+     "2": 104640,
+     "3": 117720,
+     "4": 130800,
+     "5": 141360,
+     "6": 151800,
+     "7": 162120,
+     "8": 172680
+    },
+    "50007": {
+     "1": 100000,
+     "2": 114200,
+     "3": 128400,
+     "4": 142600,
+     "5": 154200,
+     "6": 167840,
+     "7": 189360,
+     "8": 210880
+    },
+    "50011": {
+     "1": 100000,
+     "2": 114200,
+     "3": 128400,
+     "4": 142600,
+     "5": 154200,
+     "6": 167840,
+     "7": 189360,
+     "8": 210880
+    },
+    "50013": {
+     "1": 100000,
+     "2": 114200,
+     "3": 128400,
+     "4": 142600,
+     "5": 154200,
+     "6": 167840,
+     "7": 189360,
+     "8": 210880
+    },
+    "50023": {
+     "1": 88560,
+     "2": 101280,
+     "3": 113880,
+     "4": 126480,
+     "5": 136680,
+     "6": 146760,
+     "7": 156840,
+     "8": 167040
+    },
+    "other": {
+     "1": 86000,
+     "2": 98400,
+     "3": 110600,
+     "4": 122800,
+     "5": 132800,
+     "6": 142600,
+     "7": 152400,
+     "8": 162200
+    }
+   }
+  },
+  "vt-green-mountain-power-ev": {
+   "type": "hhsize",
+   "source_url": "https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/",
+   "thresholds": {
+    "1": 52922,
+    "2": 60465,
+    "3": 68027,
+    "4": 75568,
+    "5": 81634,
+    "6": 87682,
+    "7": 93731,
+    "8": 99777
+   }
+  },
+  "vt-vgs-low": {
+   "type": "hhsize",
+   "source_url": "https://vgsvt.com/savings/residentialrebate/weatherization-rebates/",
+   "thresholds": {
+    "1": 55550,
+    "2": 63450,
+    "3": 71400,
+    "4": 79300,
+    "5": 85650,
+    "6": 92000,
+    "7": 92000,
+    "8": 92000
+   }
+  },
+  "vt-vgs-moderate": {
+   "type": "hhsize",
+   "source_url": "https://vgsvt.com/savings/residentialrebate/weatherization-rebates/",
+   "thresholds": {
+    "1": 83280,
+    "2": 95160,
+    "3": 107040,
+    "4": 118920,
+    "5": 128520,
+    "6": 138000,
+    "7": 138000,
+    "8": 138000
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Addison County": "50001",
+  "Bennington County": "50003",
+  "Caledonia County": "50005",
+  "Chittenden County": "50007",
+  "Essex County": "50009",
+  "Franklin County": "50011",
+  "Grand Isle County": "50013",
+  "Lamoille County": "50015",
+  "Orange County": "50017",
+  "Orleans County": "50019",
+  "Rutland County": "50021",
+  "Washington County": "50023",
+  "Windham County": "50025",
+  "Windsor County": "50027"
+ },
+ "relationships": {
+  "exclusions": {
+   "VT-10": {
+    "ids": [
+     "VT-8",
+     "VT-21"
+    ]
+   },
+   "VT-23": {
+    "ids": [
+     "VT-8",
+     "VT-21"
+    ]
+   },
+   "VT-40": {
+    "ids": [
+     "VT-37"
+    ]
+   },
+   "VT-54": {
+    "ids": [
+     "VT-53"
+    ]
+   },
+   "VT-56": {
+    "ids": [
+     "VT-55"
+    ]
+   },
+   "VT-97": {
+    "ids": [
+     "VT-55",
+     "VT-56"
+    ]
+   },
+   "VT-101": {
+    "ids": [
+     "VT-18"
+    ]
+   },
+   "VT-111": {
+    "ids": [
+     "VT-110"
+    ]
+   },
+   "VT-117": {
+    "ids": [
+     "VT-51"
+    ]
+   },
+   "VT-118": {
+    "ids": [
+     "VT-51"
+    ]
+   }
+  },
+  "prerequisites": {
+   "VT-2": {
+    "allOf": [
+     "VT-1"
+    ]
+   },
+   "VT-8": {
+    "allOf": [
+     "VT-7"
+    ]
+   },
+   "VT-13": {
+    "allOf": [
+     "VT-12"
+    ]
+   },
+   "VT-21": {
+    "allOf": [
+     "VT-18"
+    ]
+   },
+   "VT-25": {
+    "allOf": [
+     "VT-23"
+    ]
+   },
+   "VT-38": {
+    "allOf": [
+     "VT-37"
+    ]
+   },
+   "VT-85": {
+    "allOf": [
+     "VT-83"
+    ]
+   },
+   "VT-86": {
+    "allOf": [
+     "VT-84"
+    ]
+   },
+   "VT-89": {
+    "allOf": [
+     "VT-87"
+    ]
+   },
+   "VT-108": {
+    "allOf": [
+     "VT-41"
+    ]
+   },
+   "VT-116": {
+    "allOf": [
+     "VT-41"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"VT-1","in_force_from":"2020-01-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontAirToWaterHeatPumpRebate","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","minimum":1000,"maximum":6000},"text":"Work with an Efficiency Excellence Network contractor to install your air-to-water heat pump and get up to $6,000 back.","source":{"cite":"Efficiency Vermont Air to Water Heat Pump Rebate","url":"https://www.efficiencyvermont.com/rebates/list/air-to-water-heat-pumps"}},
+{"id":"VT-2","in_force_from":null,"in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontAirToWaterHeatPumpRebateIncomeBonus","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 bonus rebate for income-eligible Vermonters to work with an Efficiency Excellence Network contractor to install an air-to-water heat pump.","source":{"cite":"Efficiency Vermont Air to Water Heat Pump Rebate Income Bonus","url":"https://www.efficiencyvermont.com/rebates/list/air-to-water-heat-pumps"},"low_income":"vt-default-moderate"},
+{"id":"VT-6","in_force_from":"2019-07-15","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontClothesDryerRebate","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"Earn a $200-$400 rebate on qualifying ENERGY STAR® heat pump clothes dryers.","source":{"cite":"Efficiency Vermont Clothes Dryer Rebate","url":"https://www.efficiencyvermont.com/rebates/list/clothes-dryers"}},
+{"id":"VT-7","in_force_from":"2025-11-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontDuctedHeatPumpRebate","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":2200,"minimum":1200,"maximum":2200},"text":"Work with a contractor to install your ducted heat pump and get a $1,200-$2,200 upfront rebate.","source":{"cite":"Efficiency Vermont Ducted Heat Pump Rebate","url":"https://www.efficiencyvermont.com/rebates/list/centrally-ducted-heat-pumps"}},
+{"id":"VT-8","in_force_from":null,"in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontDuctedHeatPumpRebateIncomeBonus","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2200,"minimum":200,"maximum":2200},"text":"Vermonters with low or moderate household income may qualify for up to $2,200 bonus rebate on a ducted heat pump, depending on their utility.","source":{"cite":"Efficiency Vermont Ducted Heat Pump Rebate Income Bonus","url":"https://www.efficiencyvermont.com/rebates/list/centrally-ducted-heat-pumps"},"low_income":"vt-default-moderate"},
+{"id":"VT-10","in_force_from":null,"in_force_until":null,"program":"vt_greenMountainPower_greenMountainPowerHeatPumpRebate","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"Income-eligible GMP customers qualify for a $2,000 bonus rebate on a heat pump.","source":{"cite":"Green Mountain Power Heat Pump Rebate","url":"https://greenmountainpower.com/rebates-programs/home-and-yard/heat-pump/"},"low_income":"vt-default"},
+{"id":"VT-11","in_force_from":"2023-01-01","in_force_until":null,"program":"vt_vPPSA_vPPSAHeatPumpRebateIncomeBonus","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2200,"maximum":2200},"text":"Income-eligible Vermonters can receive additional $1,000 rebate on a ducted or ductless heat pump.","source":{"cite":"VPPSA Heat Pump Rebate Income Bonus","url":"https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/vppsa-tc-income-bonus-form.pdf"},"low_income":"vt-default-moderate"},
+{"id":"VT-12","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctedHeatPump","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":5450,"minimum":1350,"maximum":5450},"text":"Up to $5,450 on heat pump installation.","source":{"cite":"Burlington Electric Department - Rebate for Ducted Heat Pump","url":"https://www.burlingtonelectric.com/heatpumps"}},
+{"id":"VT-13","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctedHeatPump","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":350,"maximum":400},"text":"Income-eligible BED customers can receive a $400 enhanced rebate for a qualifying ducted heat pump.","source":{"cite":"Burlington Electric Department - Rebate for Ducted Heat Pump","url":"https://www.burlingtonelectric.com/heatpumps"},"low_income":"vt-burlington-electric-department"},
+{"id":"VT-16","in_force_from":"2021-01-01","in_force_until":null,"program":"vt_vermontElectricCooperative_thermalEfficiencyBillCreditBonus","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"Receive a one-time $150 bill credit per unit installed for a qualifying ducted heat pump.","source":{"cite":"Thermal Efficiency Bill Credit Bonus","url":"https://eternityweb.formstack.com/forms/vermont_electric_coop_thermal_efficiency_bonus"}},
+{"id":"VT-17","in_force_from":null,"in_force_until":null,"program":"vt_washingtonElectricCooperative_buttonUpWEC-DuctedHeatPumpRebate","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"WEC members receive a flat $100 bonus rebate for a ducted heat pump.","source":{"cite":"Button Up WEC - Ducted Heat Pump Rebate","url":"https://www.washingtonelectric.coop/wp-content/uploads/2023/06/5-2023-WEC-Button-Up-Thermal-incentives.pdf"}},
+{"id":"VT-18","in_force_from":"2021-11-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontDuctlessHeatPumpRebate","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":450,"minimum":375,"maximum":475},"text":"Hire a contractor and get a $375-$475 instant discount on qualifying models of ductless heat pumps at a participating distributor.","source":{"cite":"Efficiency Vermont Ductless Heat Pump Rebate","url":"https://www.efficiencyvermont.com/rebates/list/heat-pump-heating-cooling-system"}},
+{"id":"VT-21","in_force_from":null,"in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontDuctlessHeatPumpRebateIncomeBonus","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2200,"minimum":200,"maximum":2200},"text":"Income-eligible Vermonters qualify for a $200-$2,200 bonus rebate on a ductless heat pump, depending on their utility.","source":{"cite":"Efficiency Vermont Ductless Heat Pump Rebate Income Bonus","url":"https://www.efficiencyvermont.com/rebates/list/heat-pump-heating-cooling-system"},"low_income":"vt-default-moderate"},
+{"id":"VT-22","in_force_from":null,"in_force_until":null,"program":"vt_washingtonElectricCooperative_buttonUpWEC-DuctlessHeatPumpRebate","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"WEC members receive a flat $100 bonus rebate for a ductless heat pump.","source":{"cite":"Button Up WEC - Ductless Heat Pump Rebate","url":"https://www.washingtonelectric.coop/wp-content/uploads/2023/06/5-2023-WEC-Button-Up-Thermal-incentives.pdf"}},
+{"id":"VT-23","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctlessHeatPump","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"minimum":500,"maximum":2500},"text":"Rebate of up to $2,500 on qualifying ductless heat pumps, or $500 for a second heat pump, up to 75% of cost. Available through your contractor.","source":{"cite":"Burlington Electric Department - Rebate for Ductless Heat Pump","url":"https://www.burlingtonelectric.com/rebate-form?item_purchased=Mini-Split%20Heat%20Pump"}},
+{"id":"VT-25","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctlessHeatPump","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":400,"maximum":500},"text":"Income-eligible customers qualify for up to $500 enhanced rebate for a ductless heat pump.","source":{"cite":"Burlington Electric Department - Rebate for Ductless Heat Pump","url":"https://www.burlingtonelectric.com/rebate-form?item_purchased=Mini-Split%20Heat%20Pump"},"low_income":"vt-burlington-electric-department"},
+{"id":"VT-26","in_force_from":null,"in_force_until":null,"program":"vt_vermontElectricCooperative_thermalEfficiencyBillCreditBonus","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"Receive a one-time $150 bill credit per unit installed for a qualifying ductless heat pump.","source":{"cite":"Thermal Efficiency Bill Credit Bonus","url":"https://eternityweb.formstack.com/forms/vermont_electric_coop_thermal_efficiency_bonus"}},
+{"id":"VT-31","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-ResidentialEVChargerRebate","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"minimum":700,"maximum":900},"text":"Up to $900 back on qualifying level 2 charger purchased within 60 days of vehicle purchase or lease. May be eligible for discounted EV charging rate.","source":{"cite":"Burlington Electric Department - Residential EV Charger Rebate","url":"https://www.burlingtonelectric.com/evchargers#"}},
+{"id":"VT-32","in_force_from":null,"in_force_until":null,"program":"vt_vermontElectricCooperative_vermontElectricCoop-FreeLevel2EVCharger","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"VEC offers level 2 EV chargers to members at no charge or offers a $250 incentive if you purchases your own level 2 charger.","source":{"cite":"Vermont Electric Coop - Free Level 2 EV Charger","url":"https://vermontelectric.coop/energy-transformation-programs"}},
+{"id":"VT-33","in_force_from":"2018-12-31","in_force_until":null,"program":"vt_vermontElectricCooperative_vermontElectricCoop-BillCreditForLevel2HomeEVChargingEquipment","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"$250 bill credit for qualifying level 2 home charging equipment when avoiding charging between 5:00-9:00pm.","source":{"cite":"Vermont Electric Coop - Bill Credit for Level 2 Home EV Charging Equipment","url":"https://vermontelectric.coop/energy-transformation-programs"}},
+{"id":"VT-34","in_force_from":"2018-12-31","in_force_until":null,"program":"vt_greenMountainPower_greenMountainPower-FreeLevel2EVCharger","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free level 2 charger with electric vehicle purchase (not including installation). Charger must be part of GMP peak demand reduction program.","source":{"cite":"Green Mountain Power - Free Level 2 EV Charger","url":"https://greenmountainpower.com/rebates-programs/electric-vehicles/in-home-ev-charger/"}},
+{"id":"VT-35","in_force_from":"2018-12-31","in_force_until":null,"program":"vt_washingtonElectricCooperative_washingtonElectricCo-Op-PowerShift","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Receive Level 2 charger and $500 rebate once charger is connected to Wi-Fi with a schedule set. Members pay cost of installation and service upgrades.","source":{"cite":"Washington Electric Co-op - PowerShift","url":"https://www.efficiencyvermont.com/powershift"}},
+{"id":"VT-36","in_force_from":"2018-12-31","in_force_until":null,"program":"vt_vPPSA_vPPSA-PowerShift","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free Level 2 charger and $500 rebate once charger is connected to Wi-Fi with a schedule set. Members pay cost of installation and service upgrades.","source":{"cite":"VPPSA - PowerShift","url":"https://www.efficiencyvermont.com/powershift"}},
+{"id":"VT-37","in_force_from":"2021-07-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontGroundSourceHeatPumpRebate","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2100,"unit":"ton"},"text":"Hire a participating contractor and get up to $2,100/ton rebate on qualifying equipment for a ground source heat pump.","source":{"cite":"Efficiency Vermont Ground Source Heat Pump Rebate","url":"https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-ground-source-heat-pump-rebate-form.pdf"}},
+{"id":"VT-38","in_force_from":"2021-07-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontGroundSourceHeatPumpRebateIncomeBonus","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Income-eligible Vermonters qualify for a $500 bonus rebate on eligible ground source heat pump.","source":{"cite":"Efficiency Vermont Ground Source Heat Pump Rebate Income Bonus","url":"https://www.efficiencyvermont.com/rebates/list/ground-source-heat-pumps"},"low_income":"vt-default-moderate"},
+{"id":"VT-40","in_force_from":null,"in_force_until":null,"program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForGroundSourceHeatPump","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","maximum":15000},"text":"BED customers can receive generous rebates on ground source heat pump systems. Rebate amounts are calculated on a customer basis.","source":{"cite":"Burlington Electric Department - Rebate for Ground Source Heat Pump","url":"https://www.burlingtonelectric.com/gshp"}},
+{"id":"VT-41","in_force_from":"2020-01-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermontHeatPumpWaterHeaterRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for a heat pump water heater, or $600 instant discount through participating distributors.","source":{"cite":"Efficiency Vermont Heat Pump Water Heater Rebate Program","url":"https://www.efficiencyvermont.com/rebates/list/heat-pump-water-heaters"}},
+{"id":"VT-43","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForHeatPumpWaterHeater","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":500,"maximum":800},"text":"$800 available from BED through Efficiency VT, available through your contractor.","source":{"cite":"Burlington Electric Department - Rebate for Heat Pump Water Heater","url":"https://www.burlingtonelectric.com/waterheaters"}},
+{"id":"VT-48","in_force_from":"2022-09-01","in_force_until":null,"program":"vt_vermontElectricCooperative_vermontElectric-BillCreditForInductionCooktop","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 bill credit for installing an induction cooktop or range.","source":{"cite":"Vermont Electric - Bill Credit for Induction Cooktop","url":"https://vermontelectric.coop/client_media/files/Induction_cooktop_incentive_form_9_1_22_Fillable.pdf"}},
+{"id":"VT-49","in_force_from":"2019-09-23","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-ResidentialEnergyEfficiencyRebateProgram(DIYWeatherization)","items":["other_insulation","air_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate on materials for three eligible DIY projects, including weather-stripping, insulation, and air sealing.","source":{"cite":"Efficiency Vermont - Residential Energy Efficiency Rebate Program (DIY Weatherization)","url":"https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-residential-diy-weatherization-rebate-form.pdf"}},
+{"id":"VT-50","in_force_from":"2023-08-01","in_force_until":null,"program":"vt_efficiencyVermont_homePerformanceWithENERGYSTAR","items":["other_insulation","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":4000},"text":"Work with an Efficiency Excellence Network contractor to improve your home's insulation and air sealing and get 75% off project cost up to $4,000.","source":{"cite":"Home performance with ENERGY STAR","url":"https://www.efficiencyvermont.com/rebates/list/home-performance-with-energy-star"}},
+{"id":"VT-51","in_force_from":"2023-08-01","in_force_until":null,"program":"vt_efficiencyVermont_homePerformanceWithENERGYSTAR","items":["other_insulation","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":4000},"text":"75% rebate up to $4000 for insulation and air sealing regardless of income.","source":{"cite":"Home performance with ENERGY STAR","url":"https://www.efficiencyvermont.com/rebates/list/home-performance-with-energy-star"}},
+{"id":"VT-52","in_force_from":null,"in_force_until":null,"program":"vt_stateOfVermont_incomeBasedWeatherizationAssistanceProgram","items":["energy_audit","other_insulation","air_sealing"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The State's Weatherization Assistance Program offers free services including energy audits, insulation and air sealing for income-eligible households.","source":{"cite":"Income based Weatherization Assistance Program","url":"https://dcf.vermont.gov/benefits/weatherization"},"low_income":"vt-default"},
+{"id":"VT-54","in_force_from":null,"in_force_until":null,"program":"vt_washingtonElectricCooperative_buttonUpWEC-WeatherizationProgram","items":["other_weatherization"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":5000},"text":"Vermont residents whose annual household income falls at or below moderate income thresholds are eligible for 75% of project costs back, up to $5,000.","source":{"cite":"Button Up WEC - Weatherization Program","url":"https://www.washingtonelectric.coop/wp-content/uploads/2023/06/5-2023-WEC-Button-Up-Thermal-incentives.pdf"},"low_income":"vt-default-moderate"},
+{"id":"VT-55","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_vermontGasSystemsInc_vGSWeatherizationProgram","items":["other_weatherization","other_insulation","floor_insulation","wall_insulation","window_replacement","crawlspace_insulation","attic_or_roof_insulation","basement_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":4000},"text":"VGS offers qualifying single-family homeowners an incentive to cover 50% of comprehensive weatherization project costs up to $3,500.","source":{"cite":"VGS Weatherization Program","url":"https://vgsvt.com/savings/residentialrebate/energy-audits-weatherization/"}},
+{"id":"VT-56","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_vermontGasSystemsInc_vGSWeatherizationRebatesForIncome-QualifiedHomeowners","items":["other_weatherization"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":7000},"text":"VGS offers qualifying single-family homeowners an incentive to cover 75% of comprehensive weatherization project costs up to $7,000.","source":{"cite":"VGS Weatherization Rebates for Income-Qualified Homeowners","url":"https://vgsvt.com/savings/residentialrebate/weatherization-rebates/"},"low_income":"vt-vgs-moderate"},
+{"id":"VT-57","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-LawnCare-ResidentialRebate","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"minimum":40,"maximum":300},"text":"Up to $100 rebate for residential push mower or $300 rebate for a ride-on mower, or $50 on electric chainsaws and trimmers.","source":{"cite":"Burlington Electric Department - Lawn Care - Residential Rebate","url":"https://www.burlingtonelectric.com/lawnmowers"}},
+{"id":"VT-58","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-LawnCare-ResidentialRebate","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"Receive up to $50 back for residential electric leaf blower (commercial up to $150).","source":{"cite":"Burlington Electric Department - Lawn Care - Residential Rebate","url":"https://www.burlingtonelectric.com/lawnmowers"}},
+{"id":"VT-63","in_force_from":"2019-05-11","in_force_until":null,"program":"vt_vermontElectricCooperative_energyTransformationIncentives","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 bill credit for new, corded or cordless residential electric lawnmowers purchased on or after May 11, 2019.","source":{"cite":"Energy Transformation Incentives","url":"https://vermontelectric.coop/energy-transformation-programs"}},
+{"id":"VT-64","in_force_from":null,"in_force_until":null,"program":"vt_vPPSA_electricLawnMowerRebate","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":50,"maximum":100},"text":"$50 rebate for an electric lawnmower. $50 rebate on electric trimmers, electric leaf blowers, and electric chainsaws.","source":{"cite":"Electric Lawn Mower Rebate","url":"https://vppsa.com/2023-electric-lawn-mower-rebate/"}},
+{"id":"VT-65","in_force_from":"2019-01-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-SmartThermostats","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"Up to $100 rebate on qualifying ENERGY STAR® smart thermostats.","source":{"cite":"Efficiency Vermont - Smart Thermostats","url":"https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-smart-therm-rebate-form.pdf, https://www.efficiencyvermont.com/Media/Default/docs/rebates/forms/efficiency-vermont-smart-therm-rebate-form.pdf"}},
+{"id":"VT-66","in_force_from":"2025-06-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-DehumidifierRebate","items":["other"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":40,"minimum":25,"maximum":90},"text":"Apply for a rebate and get $25-90 cash back on qualifying ENERGY STAR® dehumidifier models.","source":{"cite":"Efficiency Vermont - Dehumidifier Rebate","url":"https://www.efficiencyvermont.com/rebates/list/dehumidifiers"}},
+{"id":"VT-67","in_force_from":"2019-01-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-CentralWoodPelletBoilerRebate","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":6000,"minimum":3000,"maximum":6000},"text":"Get $6,000 back for installing a wood pellet boiler or furnace.","source":{"cite":"Efficiency Vermont - Central Wood Pellet Boiler Rebate","url":"https://www.efficiencyvermont.com/rebates/list/central-wood-pellet-furnaces-boilers-business"}},
+{"id":"VT-68","in_force_from":"2024-08-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-High-PerformanceCirculatorPumpRebate","items":["other"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":40,"minimum":40,"maximum":1500},"text":"Hire a contractor and get a $40-$1500 instant rebate on each qualifying high-performance circulator pump at participating distributors.","source":{"cite":"Efficiency Vermont - High-Performance Circulator Pump Rebate","url":"https://www.efficiencyvermont.com/rebates/list/high-performance-circulator-pumps"}},
+{"id":"VT-69","in_force_from":"2021-12-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-ResidentialEnergyEfficiencyRebateProgram","items":["integrated_heat_pump_controls"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Install integrated controls with a new ductless heat pump in a single family home and get up to $600 back.","source":{"cite":"Efficiency Vermont - Residential Energy Efficiency Rebate Program","url":"https://www.efficiencyvermont.com/rebates/list/integrated-controls"}},
+{"id":"VT-70","in_force_from":"2020-06-15","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-LEDsForIndoorGrowing","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"Apply for a rebate and get up to $100 cash back on qualifying fixtures.","source":{"cite":"Efficiency Vermont - LEDs for Indoor Growing","url":"https://www.efficiencyvermont.com/rebates/list/led-indoor-growing"}},
+{"id":"VT-72","in_force_from":"2023-10-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-Washer&DryerRebate","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Up to $400 rebate on qualifying ENERGY STAR® heat pump clothes dryers.","source":{"cite":"Efficiency Vermont - Washer & Dryer Rebate","url":"https://www.efficiencyvermont.com/rebates/list/washer-dryer"}},
+{"id":"VT-73","in_force_from":"2021-04-01","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-WindowAirConditionerRebate","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"Get $150 back for ENERGY STAR® “Most Efficient” certified window air conditioners.","source":{"cite":"Efficiency Vermont - Window Air Conditioner Rebate","url":"https://www.efficiencyvermont.com/rebates/list/window-air-conditioners"}},
+{"id":"VT-74","in_force_from":"2022-10-15","in_force_until":null,"program":"vt_efficiencyVermont_efficiencyVermont-Wood&PelletStoveRebate","items":["other"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"$400 instant rebate at participating retailers for a new, high-efficiency wood stove.","source":{"cite":"Efficiency Vermont - Wood & Pellet Stove Rebate","url":"https://www.efficiencyvermont.com/rebates/list/wood-stoves"}},
+{"id":"VT-83","in_force_from":null,"in_force_until":null,"program":"vt_greenMountainPower_greenMountainPowerElectricVehicleRebate","items":["new_electric_vehicle","new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":1000,"maximum":1500},"text":"Incentive up to $1500 for a new electric vehicle, or up to $1,000 for a plug-in hybrid.","source":{"cite":"Green Mountain Power Electric Vehicle Rebate","url":"https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/"}},
+{"id":"VT-84","in_force_from":null,"in_force_until":null,"program":"vt_greenMountainPower_greenMountainPowerElectricVehicleRebate","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":750,"maximum":1500},"text":"Incentive up to $1,500 for a used electric vehicle, or up to $750 for a plug-in hybrid.","source":{"cite":"Green Mountain Power Electric Vehicle Rebate","url":"https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/"}},
+{"id":"VT-85","in_force_from":null,"in_force_until":null,"program":"vt_greenMountainPower_greenMountainPowerElectricVehicleRebateIncomeBonus","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"An extra $1,000 for leasing or buying a new all-electric vehicle, for income-qualified customers.","source":{"cite":"Green Mountain Power Electric Vehicle Rebate Income Bonus","url":"https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/"},"low_income":"vt-green-mountain-power-ev"},
+{"id":"VT-86","in_force_from":null,"in_force_until":null,"program":"vt_greenMountainPower_greenMountainPowerElectricVehicleRebateIncomeBonus","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"An extra $1,000 for leasing or buying a used all-electric vehicle, for income-qualified customers.","source":{"cite":"Green Mountain Power Electric Vehicle Rebate Income Bonus","url":"https://greenmountainpower.com/rebates-programs/electric-vehicles/ev-rebate/"},"low_income":"vt-green-mountain-power-ev"},
+{"id":"VT-87","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartmentElectricVehicleRebates","items":["new_electric_vehicle","new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2300,"minimum":2000,"maximum":2300},"text":"$5000 rebate for a new electric vehicle, or $2,000 for a plug-in hybrid.","source":{"cite":"Burlington Electric Department Electric Vehicle Rebates","url":"https://www.burlingtonelectric.com/evrebates/"}},
+{"id":"VT-88","in_force_from":null,"in_force_until":null,"program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartmentElectricVehicleRebates","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1300},"text":"Incentive up to $1,300 for a used electric vehicle or plug-in hybrid.","source":{"cite":"Burlington Electric Department Electric Vehicle Rebates","url":"https://www.burlingtonelectric.com/evrebates/"}},
+{"id":"VT-89","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartmentElectricVehicleRebateIncomeBonus","items":["new_electric_vehicle","new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":300,"maximum":700},"text":"An extra $700 for a new all-electric vehicle, or $300 for a plug-in hybrid, for income-qualified customers.","source":{"cite":"Burlington Electric Department Electric Vehicle Rebate Income Bonus","url":"https://www.burlingtonelectric.com/evrebates/"},"low_income":"vt-burlington-electric-department-ev"},
+{"id":"VT-97","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_vermontGasSystemsInc_vGSWeatherizationRebatesForIncome-QualifiedHomeowners","items":["other_weatherization"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":9500},"text":"VGS offers qualifying single-family homeowners an incentive to cover 90% of comprehensive weatherization project costs up to $9,500.","source":{"cite":"VGS Weatherization Rebates for Income-Qualified Homeowners","url":"https://vgsvt.com/savings/residentialrebate/weatherization-rebates/"},"low_income":"vt-vgs-low"},
+{"id":"VT-99","in_force_from":"2023-10-01","in_force_until":null,"program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForClothesDryer","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"BED rebate offered through Efficiency Vermont. Apply for a rebate and get up to $400 cash back on qualifying ENERGY STAR® heat pump models.","source":{"cite":"Burlington Electric Department - Rebate for Heat Pump Clothes Dryers","url":"https://www.burlingtonelectric.com/laundry"}},
+{"id":"VT-101","in_force_from":"2021-11-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-RebateForDuctlessHeatPump","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":450,"minimum":350,"maximum":450},"text":"Hire a contractor and get a $350-$450 instant discount on qualifying models of ductless heat pumps at a participating distributor.","source":{"cite":"Burlington Electric Department - Rebate for Ductless Heat Pump","url":"https://www.burlingtonelectric.com/rebate-form?item_purchased=Mini-Split%20Heat%20Pump"}},
+{"id":"VT-105","in_force_from":null,"in_force_until":null,"program":"vt_stoweElectricDepartment_stoweElectricRebates&Incentives","items":["new_electric_vehicle","new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":350,"maximum":700},"text":"Up to $700 rebate for purchase or lease of a new EV or plug-in hybrid EV.","source":{"cite":"Stowe Electric Rebates & Incentives","url":"https://www.stoweelectric.com/rebates/electric-vehicles"}},
+{"id":"VT-106","in_force_from":null,"in_force_until":null,"program":"vt_stoweElectricDepartment_stoweElectricRebates&Incentives","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":350,"maximum":500},"text":"$500 rebate for purchase or lease of a used EV or plug-in hybrid EV.","source":{"cite":"Stowe Electric Rebates & Incentives","url":"https://www.stoweelectric.com/rebates/electric-vehicles"}},
+{"id":"VT-107","in_force_from":null,"in_force_until":null,"program":"vt_stoweElectricDepartment_stoweElectricRebates&Incentives","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an all-electric induction cooktop.","source":{"cite":"Stowe Electric Rebates & Incentives","url":"https://www.stoweelectric.com/rebates/electric-yard-equipment"}},
+{"id":"VT-108","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-HeatPumpRebates-IncomeBonus","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Income-eligible customers recieve an enhanced bonus rebate of $400 for a heat pump water heater.","source":{"cite":"Burlington Electric Department - Heat Pump Rebates - Income Bonus","url":"https://www.burlingtonelectric.com/waterheaters"},"low_income":"vt-burlington-electric-department"},
+{"id":"VT-110","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartmentEbikeRebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"percent","number":0.25,"maximum":600},"text":"$600 rebate on an e-bike, up to 25% of purchase price.","source":{"cite":"Burlington Electric Department E-Bike Rebate","url":"https://www.burlingtonelectric.com/ebike/"}},
+{"id":"VT-111","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartmentEbikeRebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"percent","number":0.5,"maximum":850},"text":"$850 rebate on an e-bike, up to 50% of purchase price, for income-qualified customers.","source":{"cite":"Burlington Electric Department E-Bike Rebate","url":"https://www.burlingtonelectric.com/ebike/"},"low_income":"vt-burlington-electric-department"},
+{"id":"VT-115","in_force_from":null,"in_force_until":"2026-12-31","program":"vt_burlingtonElectricDepartment_burlingtonElectricDepartment-ResidentialEVChargerRebate","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":1000},"text":"Up to $1000 for income qualified buyers of qualifying level 2 charger purchased within 60 days of vehicle purchase or lease.","source":{"cite":"Burlington Electric Department - Residential EV Charger Rebate","url":"https://www.burlingtonelectric.com/evchargers#"},"low_income":"vt-burlington-electric-department-ev"},
+{"id":"VT-116","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"vt_efficiencyVermont_efficiencyVermontHeatPumpWaterHeaterRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Income-eligible customers recieve an enhanced bonus rebate of $400 for a heat pump water heater.","source":{"cite":"Efficiency Vermont Heat Pump Water Heater Rebate Program","url":"https://www.burlingtonelectric.com/waterheaters"},"low_income":"vt-default-moderate"},
+{"id":"VT-117","in_force_from":"2023-08-01","in_force_until":null,"program":"vt_efficiencyVermont_homePerformanceWithENERGYSTAR","items":["other_insulation","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":9500},"text":"75% rebate up to $9500 for insulation and air sealing.  For moderate income households.","source":{"cite":"Home performance with ENERGY STAR","url":"https://www.efficiencyvermont.com/rebates/list/home-performance-with-energy-star"},"low_income":"vt-default-moderate"},
+{"id":"VT-118","in_force_from":"2023-08-01","in_force_until":null,"program":"vt_efficiencyVermont_homePerformanceWithENERGYSTAR","items":["other_insulation","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.95,"maximum":9500},"text":"95% rebate up to $9500 for insulation and air sealing.  For low income households.","source":{"cite":"Home performance with ENERGY STAR","url":"https://www.efficiencyvermont.com/rebates/list/home-performance-with-energy-star"},"low_income":"vt-default"}
+ ]
+}

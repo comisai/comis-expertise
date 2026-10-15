@@ -1,0 +1,127 @@
+{
+  "about": "US federal rules and guidance with legal or money effect that the digital-safety skill states: credit freezes and fraud alerts, liability for unauthorized bank transfers and card charges, the billing-error clock, subscription cancellation law, and the NIST password rules. Each was read at its official source on the checked date. A rule counts only between in_force_from and in_force_until. The command refuses dates outside covers.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2026-01-01", "until": "2027-06-30"},
+  "rules": [
+    {
+      "id": "freeze-free",
+      "topic": ["breach", "identity"],
+      "title": "Credit freeze is free",
+      "summary": "Each of the three nationwide bureaus must place a security freeze free of charge, within 1 business day of a request by phone or online (3 business days by mail), and lift it free within 1 hour of a phone or online request (3 business days by mail). A freeze lasts until the owner removes it.",
+      "in_force_from": "2018-09-21",
+      "in_force_until": null,
+      "source": {
+        "cite": "15 U.S.C. 1681c-1(i), added by Pub. L. 115-174, sec. 301 (effective 120 days after May 24, 2018); FTC, What To Know About Credit Freezes and Fraud Alerts (August 2025)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c-1.htm"
+      }
+    },
+    {
+      "id": "fraud-alert",
+      "topic": ["breach", "identity"],
+      "title": "Fraud alerts",
+      "summary": "On a good-faith request, a bureau must add an initial fraud alert for at least 1 year; it tells the other two bureaus. With an identity theft report, an extended alert lasts 7 years. An active duty alert lasts 1 year.",
+      "in_force_from": "2018-09-21",
+      "in_force_until": null,
+      "source": {
+        "cite": "15 U.S.C. 1681c-1(a) and (b); FTC, What To Know About Credit Freezes and Fraud Alerts (August 2025)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapIII-sec1681c-1.htm"
+      }
+    },
+    {
+      "id": "reg-e-liability",
+      "topic": ["bank", "card", "breach"],
+      "title": "Unauthorized bank transfers (Regulation E)",
+      "summary": "If a debit card or other access device is lost or stolen, liability for unauthorized transfers is at most $50 if the bank is told within 2 business days of learning of it, and at most $500 after. Report an unauthorized transfer on a statement within 60 days of the bank sending it, or later transfers can become the owner's loss. Banks must extend these times for extenuating circumstances. Transfers the owner made, even when tricked, are generally not unauthorized.",
+      "in_force_from": null,
+      "in_force_until": null,
+      "source": {
+        "cite": "12 CFR 1005.6(b)",
+        "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.6"
+      }
+    },
+    {
+      "id": "reg-z-unauthorized",
+      "topic": ["card", "breach"],
+      "title": "Unauthorized credit card use (Regulation Z)",
+      "summary": "A cardholder's liability for unauthorized use of a credit card is at most $50, or less, and nothing for use after the issuer is told.",
+      "in_force_from": null,
+      "in_force_until": null,
+      "source": {
+        "cite": "12 CFR 1026.12(b)",
+        "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.12"
+      }
+    },
+    {
+      "id": "reg-z-billing-error",
+      "topic": ["card", "subscriptions"],
+      "title": "Credit card billing errors (Regulation Z)",
+      "summary": "A written billing-error notice must reach the card issuer, at the address it discloses for disputes, within 60 days after it sent the first statement showing the error. The issuer must acknowledge it within 30 days and resolve it within 2 billing cycles, and never more than 90 days.",
+      "in_force_from": null,
+      "in_force_until": null,
+      "source": {
+        "cite": "12 CFR 1026.13(b) and (c)",
+        "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13"
+      }
+    },
+    {
+      "id": "rosca",
+      "topic": ["subscriptions"],
+      "title": "Online subscriptions must offer a simple way to stop (ROSCA)",
+      "summary": "A seller charging for an online subscription must disclose its material terms before taking billing details, get express informed consent before charging, and provide simple mechanisms to stop recurring charges.",
+      "in_force_from": "2010-12-29",
+      "in_force_until": null,
+      "source": {
+        "cite": "Restore Online Shoppers' Confidence Act, 15 U.S.C. 8403 (Pub. L. 111-345, sec. 4)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap110-sec8403.htm"
+      }
+    },
+    {
+      "id": "click-to-cancel-vacated",
+      "topic": ["subscriptions"],
+      "title": "No federal click-to-cancel rule",
+      "summary": "The FTC's 2024 click-to-cancel amendments to its Negative Option Rule never took full effect: the Eighth Circuit vacated them on 8 July 2025, and the FTC restored the older rule text on 12 February 2026. The FTC asked for comment on a new rule in March 2026; none is in force. Do not promise the owner a federal right to cancel online in one step.",
+      "in_force_from": "2025-07-08",
+      "in_force_until": null,
+      "source": {
+        "cite": "Custom Commc'ns, Inc. v. FTC, 142 F.4th 1060 (8th Cir. 2025); 91 FR 6507 (Feb. 12, 2026); 91 FR 12318 (Mar. 13, 2026)",
+        "url": "https://www.federalregister.gov/documents/2026/02/12/2026-02866/revision-of-the-negative-option-rule-withdrawal-of-the-cars-rule-removal-of-the-non-compete-rule-to"
+      }
+    },
+    {
+      "id": "state-auto-renewal",
+      "topic": ["subscriptions"],
+      "title": "State automatic-renewal laws vary",
+      "summary": "Several states regulate automatic renewals with different protections; the FTC names California (Bus. & Prof. Code sec. 17600 et seq.), Colorado (Rev. Stat. sec. 6-1-732), Vermont (9 V.S.A. sec. 2454a) and Virginia (Code sec. 59.1-207.46) as examples. This skill does not say what a state's law requires; the owner's state attorney general or a lawyer can.",
+      "in_force_from": null,
+      "in_force_until": null,
+      "source": {
+        "cite": "FTC, Rule Concerning the Use of Prenotification Negative Option Plans, advance notice of proposed rulemaking, 91 FR 12318, note 8 (Mar. 13, 2026)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-03-13/html/2026-04952.htm"
+      }
+    },
+    {
+      "id": "nist-passwords",
+      "topic": ["passwords", "breach"],
+      "title": "Password rules (NIST SP 800-63B-4)",
+      "summary": "A password used on its own must be at least 15 characters; one used only with a second factor at least 8. Sites should allow at least 64 characters, must not demand character mixes or routine changes, must force a change on evidence of compromise, must check new passwords against a blocklist of common and breached values, must allow password managers and autofill, should allow paste, and must not use hints or security questions. They bind US federal systems and guide everyone else.",
+      "in_force_from": null,
+      "in_force_until": null,
+      "source": {
+        "cite": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management (July 2025), sec. 3.1.1.2",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+    },
+    {
+      "id": "nist-phishing-resistance",
+      "topic": ["passwords"],
+      "title": "Which second factors resist phishing (NIST SP 800-63B-4)",
+      "summary": "Codes the owner types, from an app, a text or an email, are not phishing-resistant, because a fake site can relay them. Cryptographic authenticators such as security keys and passkeys are. Codes sent by text or phone call are the one restricted authenticator.",
+      "in_force_from": null,
+      "in_force_until": null,
+      "source": {
+        "cite": "NIST SP 800-63B-4 (July 2025), sections on phishing resistance and restricted authenticators",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+    }
+  ]
+}

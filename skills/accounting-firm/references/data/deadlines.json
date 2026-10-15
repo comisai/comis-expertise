@@ -1,0 +1,186 @@
+{
+ "about": "Federal due dates for the returns a small US tax and accounting firm prepares, as rules the firm command turns into dates. 'covers' and each rule's in_force dates are compared with the first day of the tax year (the form year, the year the tax year begins); payroll and information-return rules use the first day of the calendar year they report. Every rule was read in the source named on 2026-10-15 and checked against the dated calendar in IRS Publication 509 (2026). Federal only: state due dates differ and are not here. A disaster postponement the IRS announces is entered by the owner and moves a date only for the clients it names.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2025-01-01", "until": "2026-12-31"},
+ "legal_holidays": {
+  "id": "irc-7503",
+  "summary": "When the last day for an act under the internal revenue laws falls on a Saturday, Sunday or legal holiday, the act is timely on the next day that is none of these. Legal holidays are those of the District of Columbia, which adds District of Columbia Emancipation Day (16 April) to the federal holidays. An extension counts in finding the last day: the extended date is figured from the original date before it rolls. A statewide holiday also counts where the IRS office for the filing is in that state, and for an individual's return in the state where the individual lives; this command does not apply statewide holidays.",
+  "dc_emancipation_day": {"month": 4, "day": 16, "saturday": "the Friday before is the holiday", "sunday": "the Monday after is the holiday"},
+  "source": {"cite": "26 U.S.C. 7503; 26 CFR 301.7503-1(a)-(b); D.C. Code 28-2701; IRS Publication 509 (2026), Saturday, Sunday, or legal holiday", "url": "https://www.ecfr.gov/current/title-26/section-301.7503-1"},
+  "dc_source": {"cite": "D.C. Code 28-2701 (holidays designated; Saturday and Sunday rule)", "url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"}
+ },
+ "postponements": {
+  "summary": "The IRS may postpone deadlines for taxpayers in a federally declared disaster area. Each announcement names the localities, the window of deadlines it covers and the new date. The command applies only postponements the owner enters, to the clients the owner names.",
+  "source": {"cite": "26 U.S.C. 7508A; IRS, Tax relief in disaster situations", "url": "https://www.irs.gov/newsroom/tax-relief-in-disaster-situations"}
+ },
+ "rules": [
+  {
+   "id": "1040-return",
+   "returns": ["1040"],
+   "event": "return",
+   "label": "Form 1040 or 1040-SR: file and pay",
+   "anchor": "after_year_end", "months": 4, "day": 15,
+   "extension": {"form": "4868", "months": 6, "note": "An extension of time to file is not an extension of time to pay."},
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Fiscal-Year Taxpayers, Individuals; General Tax Calendar, April 15 and October 15", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "1040-estimates",
+   "returns": ["1040"],
+   "event": "estimate",
+   "label": "Form 1040-ES estimated tax installment",
+   "anchor": "from_start", "offsets": [3, 5, 8, 12], "day": 15,
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Fiscal-Year Taxpayers, Individuals: estimated tax payments are due on the 15th day of the 4th, 6th and 9th months of the tax year and the 15th day of the 1st month after it ends", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "1065-return",
+   "returns": ["1065"],
+   "event": "return",
+   "label": "Form 1065 and partners' Schedules K-1 (and K-3 if applicable)",
+   "anchor": "after_year_end", "months": 3, "day": 15,
+   "extension": {"form": "7004", "months": 6},
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Fiscal-Year Taxpayers, Partnerships; Instructions for Form 7004 (Rev. December 2025)", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "1120s-return",
+   "returns": ["1120-S"],
+   "event": "return",
+   "label": "Form 1120-S and shareholders' Schedules K-1 (and K-3 if applicable): file and pay any tax",
+   "anchor": "after_year_end", "months": 3, "day": 15,
+   "extension": {"form": "7004", "months": 6, "note": "Form 7004 extends the time to file, not to pay."},
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Fiscal-Year Taxpayers, Corporations and S Corporations; Instructions for Form 7004 (Rev. December 2025)", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "1120-return",
+   "returns": ["1120"],
+   "event": "return",
+   "label": "Form 1120: file and pay",
+   "anchor": "after_year_end", "months": 4, "day": 15,
+   "extension": {"form": "7004", "months": 6, "note": "Form 7004 extends the time to file, not to pay."},
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Fiscal-Year Taxpayers, Corporations; Instructions for Form 1120 (2025), When To File; Instructions for Form 7004 (Rev. December 2025)", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "1120-june-fye",
+   "returns": ["1120"],
+   "event": "return",
+   "label": "Form 1120 for a tax year ending June 30 that began before 1 January 2026: file and pay",
+   "anchor": "after_year_end", "months": 3, "day": 15,
+   "extension": {"form": "7004", "months": 7, "note": "Form 7004 extends the time to file, not to pay."},
+   "pays": true,
+   "year_end_month": 6,
+   "in_force_from": null, "in_force_until": "2025-12-31",
+   "source": {"cite": "IRS Publication 509 (2026), Form 1120 (or Form 7004); Instructions for Form 7004 (Rev. December 2025): 7-month extension for June 30 years beginning before 1 January 2026, 6 months for years beginning in 2026; 26 CFR 1.6081-3(e)", "url": "https://www.irs.gov/instructions/i7004"}
+  },
+  {
+   "id": "1120-estimates",
+   "returns": ["1120"],
+   "event": "estimate",
+   "label": "Corporate estimated tax installment",
+   "anchor": "from_start", "offsets": [3, 5, 8, 11], "day": 15,
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Fiscal-Year Taxpayers, Corporations and S Corporations: estimated tax is due on the 15th day of the 4th, 6th, 9th and 12th months of the tax year", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "990-return",
+   "returns": ["990"],
+   "event": "return",
+   "label": "Form 990 series return",
+   "anchor": "after_year_end", "months": 5, "day": 15,
+   "extension": {"form": "8868", "months": 6},
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "Instructions for Form 990 (2025), E. When, Where, and How To File; Form 8868 (Rev. January 2025), automatic 6-month extension", "url": "https://www.irs.gov/instructions/i990"}
+  },
+  {
+   "id": "941-quarterly",
+   "returns": ["payroll"],
+   "event": "payroll",
+   "label": "Form 941 for the quarter (10 more days if every deposit was made on time and in full)",
+   "anchor": "from_start", "offsets": [3, 6, 9, 12], "day": "last",
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Employer's Tax Calendar: Form 941 is due the last day of the first calendar month after the quarter ends", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "940-annual",
+   "returns": ["payroll"],
+   "event": "payroll",
+   "label": "Form 940 (FUTA) for the year",
+   "anchor": "from_start", "offsets": [12], "day": "last",
+   "pays": true,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), Employer's Tax Calendar: Form 940 is due the last day of the first calendar month after the year ends", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "w2-file-furnish",
+   "returns": ["payroll"],
+   "event": "information",
+   "label": "Forms W-2 to employees and Copy A with Form W-3 to the SSA",
+   "anchor": "from_start", "offsets": [12], "day": 31,
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), February 2 (W-2 for 2025); General Instructions for Forms W-2 and W-3 (2026): due February 1, 2027", "url": "https://www.irs.gov/instructions/iw2w3"}
+  },
+  {
+   "id": "1099nec-file-furnish",
+   "returns": ["1099"],
+   "event": "information",
+   "label": "Form 1099-NEC: furnish to recipients and file with the IRS",
+   "anchor": "from_start", "offsets": [12], "day": 31,
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), Filing dates (section 6071(c)); IRS Publication 509 (2026), February 2", "url": "https://www.irs.gov/instructions/i1099mec"}
+  },
+  {
+   "id": "1099misc-furnish",
+   "returns": ["1099"],
+   "event": "information",
+   "label": "Form 1099-MISC: furnish to recipients (except boxes 8 and 10)",
+   "anchor": "from_start", "offsets": [12], "day": 31,
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026); IRS Publication 509 (2026), February 2", "url": "https://www.irs.gov/instructions/i1099mec"}
+  },
+  {
+   "id": "1099misc-furnish-8-10",
+   "returns": ["1099"],
+   "event": "information",
+   "label": "Form 1099-MISC with box 8 or box 10 (attorney gross proceeds): furnish to recipients",
+   "anchor": "from_start", "offsets": [13], "day": 15,
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "IRS Publication 509 (2026), February 17 (February 15 rolled): substitute payments in box 8 and gross proceeds paid to an attorney in box 10", "url": "https://www.irs.gov/publications/p509"}
+  },
+  {
+   "id": "1099misc-file-paper",
+   "returns": ["1099"],
+   "event": "information",
+   "label": "Form 1099-MISC with Form 1096: file on paper with the IRS",
+   "anchor": "from_start", "offsets": [13], "day": 28,
+   "pays": false,
+   "note": "February 28 even in a leap year.",
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), Filing dates: 'Leap years do not impact the due date.'", "url": "https://www.irs.gov/instructions/i1099mec"}
+  },
+  {
+   "id": "1099misc-file-electronic",
+   "returns": ["1099"],
+   "event": "information",
+   "label": "Form 1099-MISC: file electronically with the IRS (required at 10 or more information returns in all)",
+   "anchor": "from_start", "offsets": [14], "day": 31,
+   "pays": false,
+   "in_force_from": null, "in_force_until": null,
+   "source": {"cite": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), Filing dates and E-filing returns (T.D. 9972)", "url": "https://www.irs.gov/instructions/i1099mec"}
+  }
+ ]
+}

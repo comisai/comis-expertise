@@ -1,0 +1,1414 @@
+{
+ "about": "Rewiring America incentive data for Iowa, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ia-access-energy-cooperative": {
+   "name": "Access Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-access-energy-cooperative"
+    ]
+   }
+  },
+  "ia-allamakee-clayton-electric-cooperative": {
+   "name": "Allamakee-Clayton Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-allamakee-clayton-electric-cooperative"
+    ]
+   }
+  },
+  "ia-amana-society-service": {
+   "name": "Amana Society Service",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-amana-society-service"
+    ]
+   }
+  },
+  "ia-atchison-holt-electric-cooperative": {
+   "name": "Atchison-Holt Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-atchison-holt-electric-cooperative"
+    ]
+   }
+  },
+  "ia-atlantic-municipal-utilities": {
+   "name": "Atlantic Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-atlantic-municipal-utilities"
+    ]
+   }
+  },
+  "ia-board-of-water-electric-and-communications": {
+   "name": "Board of Water Electric & Communications",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-board-of-water-electric-and-communications"
+    ]
+   }
+  },
+  "ia-butler-county-rural-electric-cooperative": {
+   "name": "Butler County Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-butler-county-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-calhoun-county-electric-cooperative-association": {
+   "name": "Calhoun County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-calhoun-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "ia-cedar-falls-utilities": {
+   "name": "Cedar Falls Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-cedar-falls-utilities"
+    ]
+   }
+  },
+  "ia-chariton-valley-electric-cooperative": {
+   "name": "Chariton Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-chariton-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ia-city-of-algona": {
+   "name": "City of Algona",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-algona"
+    ]
+   }
+  },
+  "ia-city-of-ames": {
+   "name": "City of Ames",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-ames"
+    ]
+   }
+  },
+  "ia-city-of-bloomfield": {
+   "name": "City of Bloomfield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-bloomfield"
+    ]
+   }
+  },
+  "ia-city-of-denison": {
+   "name": "City of Denison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-denison"
+    ]
+   }
+  },
+  "ia-city-of-estherville": {
+   "name": "City of Estherville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-estherville"
+    ]
+   }
+  },
+  "ia-city-of-forest-city": {
+   "name": "City of Forest City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-forest-city"
+    ]
+   }
+  },
+  "ia-city-of-graettinger": {
+   "name": "City of Graettinger",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-graettinger"
+    ]
+   }
+  },
+  "ia-city-of-greenfield": {
+   "name": "City of Greenfield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-greenfield"
+    ]
+   }
+  },
+  "ia-city-of-hawarden": {
+   "name": "City of Hawarden",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-hawarden"
+    ]
+   }
+  },
+  "ia-city-of-hinton": {
+   "name": "City of Hinton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-hinton"
+    ]
+   }
+  },
+  "ia-city-of-independence": {
+   "name": "City of Independence",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-independence"
+    ]
+   }
+  },
+  "ia-city-of-lake-mills": {
+   "name": "City of Lake Mills",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-lake-mills"
+    ]
+   }
+  },
+  "ia-city-of-lamoni": {
+   "name": "City of Lamoni",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-lamoni"
+    ]
+   }
+  },
+  "ia-city-of-laurens": {
+   "name": "City of Laurens",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-laurens"
+    ]
+   }
+  },
+  "ia-city-of-lenox": {
+   "name": "City of Lenox",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-lenox"
+    ]
+   }
+  },
+  "ia-city-of-manning": {
+   "name": "City of Manning",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-manning"
+    ]
+   }
+  },
+  "ia-city-of-maquoketa": {
+   "name": "City of Maquoketa",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-maquoketa"
+    ]
+   }
+  },
+  "ia-city-of-milford": {
+   "name": "City of Milford",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-milford"
+    ]
+   }
+  },
+  "ia-city-of-montezuma": {
+   "name": "City of Montezuma",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-montezuma"
+    ]
+   }
+  },
+  "ia-city-of-mt-pleasant": {
+   "name": "City of Mt Pleasant",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-mt-pleasant"
+    ]
+   }
+  },
+  "ia-city-of-new-hampton": {
+   "name": "City of New Hampton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-new-hampton"
+    ]
+   }
+  },
+  "ia-city-of-onawa": {
+   "name": "City of Onawa",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-onawa"
+    ]
+   }
+  },
+  "ia-city-of-orange-city": {
+   "name": "City of Orange City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-orange-city"
+    ]
+   }
+  },
+  "ia-city-of-osage": {
+   "name": "City of Osage",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-osage"
+    ]
+   }
+  },
+  "ia-city-of-pella": {
+   "name": "City of Pella",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-pella"
+    ]
+   }
+  },
+  "ia-city-of-preston": {
+   "name": "City of Preston",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-preston"
+    ]
+   }
+  },
+  "ia-city-of-remsen": {
+   "name": "City of Remsen",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-remsen"
+    ]
+   }
+  },
+  "ia-city-of-sanborn": {
+   "name": "City of Sanborn",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-sanborn"
+    ]
+   }
+  },
+  "ia-city-of-sergeant-bluff": {
+   "name": "City of Sergeant Bluff",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-sergeant-bluff"
+    ]
+   }
+  },
+  "ia-city-of-sibley": {
+   "name": "City of Sibley",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-sibley"
+    ]
+   }
+  },
+  "ia-city-of-sioux-center": {
+   "name": "City of Sioux Center",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-sioux-center"
+    ]
+   }
+  },
+  "ia-city-of-spencer": {
+   "name": "City of Spencer",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-spencer"
+    ]
+   }
+  },
+  "ia-city-of-story-city": {
+   "name": "City of Story City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-story-city"
+    ]
+   }
+  },
+  "ia-city-of-tipton": {
+   "name": "City of Tipton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-tipton"
+    ]
+   }
+  },
+  "ia-city-of-vinton": {
+   "name": "City of Vinton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-vinton"
+    ]
+   }
+  },
+  "ia-city-of-webster-city": {
+   "name": "City of Webster City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-webster-city"
+    ]
+   }
+  },
+  "ia-city-of-west-liberty": {
+   "name": "City of West Liberty",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-west-liberty"
+    ]
+   }
+  },
+  "ia-city-of-wilton": {
+   "name": "City of Wilton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-wilton"
+    ]
+   }
+  },
+  "ia-city-of-winterset": {
+   "name": "City of Winterset",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-city-of-winterset"
+    ]
+   }
+  },
+  "ia-clarke-electric-cooperative": {
+   "name": "Clarke Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-clarke-electric-cooperative"
+    ]
+   }
+  },
+  "ia-consumers-energy": {
+   "name": "Consumers Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-consumers-energy"
+    ]
+   }
+  },
+  "ia-east-central-iowa-rural-electric-cooperative": {
+   "name": "East-Central Iowa Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-east-central-iowa-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-eastern-iowa-light-and-power-cooperative": {
+   "name": "Eastern Iowa Light & Power Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-eastern-iowa-light-and-power-cooperative"
+    ]
+   }
+  },
+  "ia-eldridge-city-utilities": {
+   "name": "Eldridge City Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-eldridge-city-utilities"
+    ]
+   }
+  },
+  "ia-farmers-electric-cooperative": {
+   "name": "Farmers Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-farmers-electric-cooperative"
+    ]
+   }
+  },
+  "ia-federated-rural-electric-association": {
+   "name": "Federated Rural Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-federated-rural-electric-association"
+    ]
+   }
+  },
+  "ia-franklin-rural-electric-cooperative": {
+   "name": "Franklin Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-franklin-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-freeborn-mower-cooperative-services": {
+   "name": "Freeborn-Mower Cooperative Services",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-freeborn-mower-cooperative-services"
+    ]
+   }
+  },
+  "ia-grundy-center-mun-light-and-power": {
+   "name": "Grundy Center Mun Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-grundy-center-mun-light-and-power"
+    ]
+   }
+  },
+  "ia-grundy-county-rural-electric-cooperative": {
+   "name": "Grundy County Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-grundy-county-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-grundy-electric-cooperative": {
+   "name": "Grundy Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-grundy-electric-cooperative"
+    ]
+   }
+  },
+  "ia-guthrie-county-rec": {
+   "name": "Guthrie County REC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-guthrie-county-rec"
+    ]
+   }
+  },
+  "ia-harlan-municipal-utilities": {
+   "name": "Harlan Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-harlan-municipal-utilities"
+    ]
+   }
+  },
+  "ia-harrison-county-rec": {
+   "name": "Harrison County REC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-harrison-county-rec"
+    ]
+   }
+  },
+  "ia-heartland-power-cooperative": {
+   "name": "Heartland Power Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-heartland-power-cooperative"
+    ]
+   }
+  },
+  "ia-indianola-municipal-utilities": {
+   "name": "Indianola Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-indianola-municipal-utilities"
+    ]
+   }
+  },
+  "ia-interstate-power-and-light": {
+   "name": "Alliant Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-interstate-power-and-light"
+    ]
+   }
+  },
+  "ia-iowa-lakes-electric-cooperative": {
+   "name": "Iowa Lakes Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-iowa-lakes-electric-cooperative"
+    ]
+   }
+  },
+  "ia-linn-county-rec": {
+   "name": "Linn County REC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-linn-county-rec"
+    ]
+   }
+  },
+  "ia-lyon-rural-electric-cooperative": {
+   "name": "Lyon Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-lyon-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-maquoketa-valley-electric-cooperative": {
+   "name": "Maquoketa Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-maquoketa-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ia-mi-energy": {
+   "name": "MiEnergy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-mi-energy"
+    ]
+   }
+  },
+  "ia-mid-american-energy": {
+   "name": "MidAmerican Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-mid-american-energy"
+    ]
+   }
+  },
+  "ia-midland-power-cooperative": {
+   "name": "Midland Power Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-midland-power-cooperative"
+    ]
+   }
+  },
+  "ia-nishabotna-valley-rec": {
+   "name": "Nishnabotna Valley REC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-nishabotna-valley-rec"
+    ]
+   }
+  },
+  "ia-nobles-cooperative-electric": {
+   "name": "Nobles Cooperative Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-nobles-cooperative-electric"
+    ]
+   }
+  },
+  "ia-north-west-rural-electric-cooperative": {
+   "name": "North West Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-north-west-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-osceola-electric-cooperative": {
+   "name": "Osceola Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-osceola-electric-cooperative"
+    ]
+   }
+  },
+  "ia-pella-cooperative-electric-association": {
+   "name": "Pella Cooperative Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-pella-cooperative-electric-association"
+    ]
+   }
+  },
+  "ia-prairie-energy-cooperative": {
+   "name": "Prairie Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-prairie-energy-cooperative"
+    ]
+   }
+  },
+  "ia-quit-carbon-ia": {
+   "name": "QuitCarbon-IA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ia-raccoon-valley-electric-cooperative": {
+   "name": "Raccoon Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-raccoon-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ia-rock-rapids-municipal-utility": {
+   "name": "Rock Rapids Municipal Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-rock-rapids-municipal-utility"
+    ]
+   }
+  },
+  "ia-southern-iowa-electric-cooperative": {
+   "name": "Southern Iowa Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-southern-iowa-electric-cooperative"
+    ]
+   }
+  },
+  "ia-southwest-iowa-rural-electric-cooperative": {
+   "name": "Southwest Iowa Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-southwest-iowa-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-tip-rural-electric-cooperative": {
+   "name": "T.I.P. Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-tip-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ia-town-of-manilla": {
+   "name": "Town of Manilla",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-town-of-manilla"
+    ]
+   }
+  },
+  "ia-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "ia-united-electric-cooperative": {
+   "name": "United Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-united-electric-cooperative"
+    ]
+   }
+  },
+  "ia-waverly-municipal-electric-utility": {
+   "name": "Waverly Municipal Electric Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-waverly-municipal-electric-utility"
+    ]
+   }
+  },
+  "ia-western-iowa-power-cooperative": {
+   "name": "Western Iowa Power Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-western-iowa-power-cooperative"
+    ]
+   }
+  },
+  "ia-woodbury-county-rec": {
+   "name": "Woodbury County REC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ia-woodbury-county-rec"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ia_accessEnergyCooperative_accessEnergyResidentialRebates": {
+   "name": "Access Energy Residential Rebates",
+   "url": "https://www.accessenergycoop.com/residential-rebates",
+   "authority": "ia-access-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_allamakee-ClaytonElectricCooperative_aCECRebates": {
+   "name": "ACEC Rebates",
+   "url": "https://acrec.com/rebates",
+   "authority": "ia-allamakee-clayton-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_alliantEnergy_alliantEnergyResidentialRebates": {
+   "name": "Alliant Energy Residential Rebates",
+   "url": "https://www.alliantenergy.com/waystosave/rebatesandmarketplace/rebatelocatortool",
+   "authority": "ia-interstate-power-and-light",
+   "authority_type": "utility"
+  },
+  "ia_atchison-HoltElectricCooperative_aHECRebates": {
+   "name": "AHEC Rebates",
+   "url": "https://www.ahec.coop/index.php/products-services/rebate-information/",
+   "authority": "ia-atchison-holt-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates": {
+   "name": "Butler County Rural Electric Rebates",
+   "url": "https://butlerrural.coop",
+   "authority": "ia-butler-county-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_calhounCountyElectricCooperativeAssociation_calhounCountyElectricCoopResidentialRebates": {
+   "name": "Calhoun County Electric Coop Residential Rebates",
+   "url": "https://www.calhounrec.coop/rebate-forms-and-specifications",
+   "authority": "ia-calhoun-county-electric-cooperative-association",
+   "authority_type": "utility"
+  },
+  "ia_cedarFallsUtilities_cFUResidentialRebates": {
+   "name": "CFU Residential Rebates",
+   "url": "https://www.cfu.net/save-energy/residential-business/residential-rebates",
+   "authority": "ia-cedar-falls-utilities",
+   "authority_type": "utility"
+  },
+  "ia_charitonValleyElectricCooperative_charitonValleyElectricTakeControlAndSaveRebates": {
+   "name": "Chariton Valley Electric Take Control & Save Rebates",
+   "url": "https://www.cvrec.com/energy-efficiency-rebates",
+   "authority": "ia-chariton-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_cityOfAlgona_aMUEnergyEfficiencyRebateProgram": {
+   "name": "AMU Energy Efficiency Rebate Program",
+   "url": "https://www.netamu.com/energy-efficiency-rebate-program.php",
+   "authority": "ia-city-of-algona",
+   "authority_type": "utility"
+  },
+  "ia_cityOfAmes_amesSmartEnergyRebates": {
+   "name": "Ames Smart Energy Rebates",
+   "url": "https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs",
+   "authority": "ia-city-of-ames",
+   "authority_type": "utility"
+  },
+  "ia_cityOfAmes_cityOfAmesResidentialPrograms": {
+   "name": "City of Ames Residential Programs",
+   "url": "https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs",
+   "authority": "ia-city-of-ames",
+   "authority_type": "utility"
+  },
+  "ia_cityOfGreenfield_gMUResidentialRebates": {
+   "name": "GMU Residential Rebates",
+   "url": "https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209",
+   "authority": "ia-city-of-greenfield",
+   "authority_type": "utility"
+  },
+  "ia_cityOfLaurens_laurensEnergyRebates": {
+   "name": "Laurens Energy Rebates",
+   "url": "https://lmpc-ia.com/energy-efficiency-program/",
+   "authority": "ia-city-of-laurens",
+   "authority_type": "utility"
+  },
+  "ia_cityOfLenox_lenoxEnergyEfficientRebates": {
+   "name": "Lenox Energy Efficient Rebates",
+   "url": "https://sites.google.com/lenoxschools.org/lenox-municipal-utilities/energy-efficient-rebates?authuser=0",
+   "authority": "ia-city-of-lenox",
+   "authority_type": "utility"
+  },
+  "ia_cityOfManning_mMUResidentialRebates": {
+   "name": "MMU Residential Rebates",
+   "url": "https://mmuia.com/wp-content/uploads/2025/01/2025-Residential-Rebates-Manning.pdf",
+   "authority": "ia-city-of-manning",
+   "authority_type": "utility"
+  },
+  "ia_cityOfMaquoketa_maquoketaEnergySavingRebates": {
+   "name": "Maquoketa Energy Saving Rebates",
+   "url": "https://www.mmeu.org/energy-saving-rebates",
+   "authority": "ia-city-of-maquoketa",
+   "authority_type": "utility"
+  },
+  "ia_cityOfMilford_milfordMunicipalUtilitiesRebates": {
+   "name": "Milford Municipal Utilities Rebates",
+   "url": "https://milfordiautilities.com/rebates/",
+   "authority": "ia-city-of-milford",
+   "authority_type": "utility"
+  },
+  "ia_cityOfPella_pellaHomeRebates": {
+   "name": "Pella Home Rebates",
+   "url": "https://www.brightenergysolutions.com/members/pella-municipal-electric-utility?rebates=residential",
+   "authority": "ia-city-of-pella",
+   "authority_type": "utility"
+  },
+  "ia_cityOfPreston_prestonIncentivePrograms": {
+   "name": "Preston Incentive Programs",
+   "url": "https://www.prestoniowa.com/FormsandDocuments.aspx?CNID=3851",
+   "authority": "ia-city-of-preston",
+   "authority_type": "utility"
+  },
+  "ia_cityOfSpencer_sMUResidentialRebates": {
+   "name": "SMU Residential Rebates",
+   "url": "https://www.smunet.net/electric/energy-efficiency/residential-rebate-form/",
+   "authority": "ia-city-of-spencer",
+   "authority_type": "utility"
+  },
+  "ia_cityOfVinton_vMEUResidentialRebates": {
+   "name": "VMEU Residential Rebates",
+   "url": "https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=3f5b7fea-b76d-4ce7-9b6a-0d761d52f46d&accountId=VintonMU&pageId=1556",
+   "authority": "ia-city-of-vinton",
+   "authority_type": "utility"
+  },
+  "ia_cityOfWebsterCity_websterCityRebates": {
+   "name": "Webster City Rebates",
+   "url": "https://webstercity.com/government/departments/finance-utilities/rebates/",
+   "authority": "ia-city-of-webster-city",
+   "authority_type": "utility"
+  },
+  "ia_cityOfWinterset_cityOfWintersetEnergyEfficiencyAndRebatePrograms": {
+   "name": "City of Winterset Energy Efficiency & Rebate Programs",
+   "url": "https://winterset.gov/188/Energy-Efficiency-Rebate-Programs",
+   "authority": "ia-city-of-winterset",
+   "authority_type": "utility"
+  },
+  "ia_clarkeElectricCooperative_clarkeElectricResidentialRebates": {
+   "name": "Clarke Electric Residential Rebates",
+   "url": "https://cecnet.net/rebates",
+   "authority": "ia-clarke-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_consumersEnergy_consumersEnergyRebates": {
+   "name": "Consumers Energy Rebates",
+   "url": "https://www.consumersenergy.coop/rebates",
+   "authority": "ia-consumers-energy",
+   "authority_type": "utility"
+  },
+  "ia_east-CentralIowaRuralElectricCooperative_eCIRECRebates": {
+   "name": "ECI REC Rebates",
+   "url": "https://www.ecirec.coop/rebate-forms-and-specifications",
+   "authority": "ia-east-central-iowa-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_farmersElectricCooperative_farmersEnergyEfficiencyRebates": {
+   "name": "Farmers Energy Efficiency Rebates",
+   "url": "http://www.feckalona.net/energy-efficiency-rebates.html",
+   "authority": "ia-farmers-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_guthrieCountyRec_guthrieCountyRECRebates": {
+   "name": "Guthrie County REC Rebates",
+   "url": "https://www.guthrie-rec.coop/rebates",
+   "authority": "ia-guthrie-county-rec",
+   "authority_type": "utility"
+  },
+  "ia_indianolaMunicipalUtilities_iMUEnergyEfficiencyRebateProgram": {
+   "name": "IMU Energy Efficiency Rebate Program",
+   "url": "https://www.indianola.com/about/utility-programs/energy-efficiency",
+   "authority": "ia-indianola-municipal-utilities",
+   "authority_type": "utility"
+  },
+  "ia_linnCountyRec_linnCountyRECResidentialRebates": {
+   "name": "Linn County REC Residential Rebates",
+   "url": "https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/",
+   "authority": "ia-linn-county-rec",
+   "authority_type": "utility"
+  },
+  "ia_midamericanEnergy_iowaResidentialInstantDiscountsAndRebates": {
+   "name": "Iowa Residential Instant Discounts and Rebates",
+   "url": "https://www.midamericanenergy.com/ia-residential-rebates",
+   "authority": "ia-mid-american-energy",
+   "authority_type": "utility"
+  },
+  "ia_midamericanEnergy_midAmericanHomeDiscountsAndRebates": {
+   "name": "MidAmerican Home Discounts and Rebates",
+   "url": "https://www.midamericanenergy.com/home-discounts-and-rebates",
+   "authority": "ia-mid-american-energy",
+   "authority_type": "utility"
+  },
+  "ia_midlandPowerCooperative_midlandPowerRebates": {
+   "name": "Midland Power Rebates",
+   "url": "https://www.midlandpower.coop/energy-efficiency/rebates/",
+   "authority": "ia-midland-power-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_mienergy_miEnergyCoopRebates": {
+   "name": "MiEnergy Coop Rebates",
+   "url": "https://www.mienergy.coop/rebates",
+   "authority": "ia-mi-energy",
+   "authority_type": "utility"
+  },
+  "ia_nishnabotnaValleyRec_nishnabotnaValleyRECRebates": {
+   "name": "Nishnabotna Valley REC Rebates",
+   "url": "https://www.nvrec.com/rebates",
+   "authority": "ia-nishabotna-valley-rec",
+   "authority_type": "utility"
+  },
+  "ia_northWestRuralElectricCooperative_northWestRECRebates": {
+   "name": "North West REC Rebates",
+   "url": "https://www.nwrec.coop/rebates",
+   "authority": "ia-north-west-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_osceolaElectricCooperative_osceolaMemberRebates": {
+   "name": "Osceola Member Rebates",
+   "url": "https://osceolaelectric.com/heating-and-cooling-rebates",
+   "authority": "ia-osceola-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_prairieEnergyCooperative_prairieEnergyRebates": {
+   "name": "Prairie Energy Rebates",
+   "url": "https://www.prairieenergy.coop/rebates",
+   "authority": "ia-prairie-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_quitcarbon-Ia_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ia-quit-carbon-ia",
+   "authority_type": "other"
+  },
+  "ia_raccoonValleyElectricCooperative_raccoonValleyRebates": {
+   "name": "Raccoon Valley Rebates",
+   "url": "https://www.rvec.coop/rebates",
+   "authority": "ia-raccoon-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_rockRapidsMunicipalUtility_rockRapidsResidentialRebates": {
+   "name": "Rock Rapids Residential Rebates",
+   "url": "https://rockrapids.net/rebates-%26-incentives",
+   "authority": "ia-rock-rapids-municipal-utility",
+   "authority_type": "utility"
+  },
+  "ia_southernIowaElectricCooperative_sIECRebates": {
+   "name": "SIEC Rebates",
+   "url": "https://sie.coop/heating-cooling-rebates",
+   "authority": "ia-southern-iowa-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_southwestIowaRuralElectricCooperative_sWIARECResidentialIncentives": {
+   "name": "SWIA REC Residential Incentives",
+   "url": "https://www.swiarec.coop/residential-incentives",
+   "authority": "ia-southwest-iowa-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_tipRuralElectricCooperative_tIPRuralElectricResidentialRebates": {
+   "name": "T.I.P. Rural Electric Residential Rebates",
+   "url": "https://tiprec.com/rebates",
+   "authority": "ia-tip-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_unitedElectricCooperative_unitedElectricCoopRebates": {
+   "name": "United Electric Coop Rebates",
+   "url": "https://www.mienergy.coop/rebates",
+   "authority": "ia-united-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_waverlyMunicipalElectricUtility_waverlyEnergyEfficiencyRebates": {
+   "name": "Waverly Energy Efficiency Rebates",
+   "url": "https://www.waverlyutilities.com/electric/residential/rebates/",
+   "authority": "ia-waverly-municipal-electric-utility",
+   "authority_type": "utility"
+  },
+  "ia_westernIowaPowerCooperative_westernIowaPowerResidentialRebates": {
+   "name": "Western Iowa Power Residential Rebates",
+   "url": "https://www.wipco.com/rebates",
+   "authority": "ia-western-iowa-power-cooperative",
+   "authority_type": "utility"
+  },
+  "ia_woodburyCountyRec_woodburyCountyRECRebates": {
+   "name": "Woodbury County REC Rebates",
+   "url": "https://www.woodburyrec.com/rebates",
+   "authority": "ia-woodbury-county-rec",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Adair County": "19001",
+  "Adams County": "19003",
+  "Allamakee County": "19005",
+  "Appanoose County": "19007",
+  "Audubon County": "19009",
+  "Benton County": "19011",
+  "Black Hawk County": "19013",
+  "Boone County": "19015",
+  "Bremer County": "19017",
+  "Buchanan County": "19019",
+  "Buena Vista County": "19021",
+  "Butler County": "19023",
+  "Calhoun County": "19025",
+  "Carroll County": "19027",
+  "Cass County": "19029",
+  "Cedar County": "19031",
+  "Cerro Gordo County": "19033",
+  "Cherokee County": "19035",
+  "Chickasaw County": "19037",
+  "Clarke County": "19039",
+  "Clay County": "19041",
+  "Clayton County": "19043",
+  "Clinton County": "19045",
+  "Crawford County": "19047",
+  "Dallas County": "19049",
+  "Davis County": "19051",
+  "Decatur County": "19053",
+  "Delaware County": "19055",
+  "Des Moines County": "19057",
+  "Dickinson County": "19059",
+  "Dubuque County": "19061",
+  "Emmet County": "19063",
+  "Fayette County": "19065",
+  "Floyd County": "19067",
+  "Franklin County": "19069",
+  "Fremont County": "19071",
+  "Greene County": "19073",
+  "Grundy County": "19075",
+  "Guthrie County": "19077",
+  "Hamilton County": "19079",
+  "Hancock County": "19081",
+  "Hardin County": "19083",
+  "Harrison County": "19085",
+  "Henry County": "19087",
+  "Howard County": "19089",
+  "Humboldt County": "19091",
+  "Ida County": "19093",
+  "Iowa County": "19095",
+  "Jackson County": "19097",
+  "Jasper County": "19099",
+  "Jefferson County": "19101",
+  "Johnson County": "19103",
+  "Jones County": "19105",
+  "Keokuk County": "19107",
+  "Kossuth County": "19109",
+  "Lee County": "19111",
+  "Linn County": "19113",
+  "Louisa County": "19115",
+  "Lucas County": "19117",
+  "Lyon County": "19119",
+  "Madison County": "19121",
+  "Mahaska County": "19123",
+  "Marion County": "19125",
+  "Marshall County": "19127",
+  "Mills County": "19129",
+  "Mitchell County": "19131",
+  "Monona County": "19133",
+  "Monroe County": "19135",
+  "Montgomery County": "19137",
+  "Muscatine County": "19139",
+  "O'Brien County": "19141",
+  "Osceola County": "19143",
+  "Page County": "19145",
+  "Palo Alto County": "19147",
+  "Plymouth County": "19149",
+  "Pocahontas County": "19151",
+  "Polk County": "19153",
+  "Pottawattamie County": "19155",
+  "Poweshiek County": "19157",
+  "Ringgold County": "19159",
+  "Sac County": "19161",
+  "Scott County": "19163",
+  "Shelby County": "19165",
+  "Sioux County": "19167",
+  "Story County": "19169",
+  "Tama County": "19171",
+  "Taylor County": "19173",
+  "Union County": "19175",
+  "Van Buren County": "19177",
+  "Wapello County": "19179",
+  "Warren County": "19181",
+  "Washington County": "19183",
+  "Wayne County": "19185",
+  "Webster County": "19187",
+  "Winnebago County": "19189",
+  "Winneshiek County": "19191",
+  "Woodbury County": "19193",
+  "Worth County": "19195",
+  "Wright County": "19197"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"IA-1","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an induction stove or cooktop.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-2","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an electric clothes dryer.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-3","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"Up to $1,200 rebate for ducted air source heat pumps, including cold climate models.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/My-Government/Departments/Electric/Smart-Energy/2026-Smart-Energy-Rebate-Update"}},
+{"id":"IA-4","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for ductless air source mini split heat pump units.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/My-Government/Departments/Electric/Smart-Energy/2026-Smart-Energy-Rebate-Update"}},
+{"id":"IA-5","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"Up to $1,000/ton rebate for geothermal heat pumps, depending on efficiency level.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/My-Government/Departments/Electric/Smart-Energy/2026-Smart-Energy-Rebate-Update"}},
+{"id":"IA-6","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for whole house air conditioners with 17.2 SEER or better.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-7","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for smart thermostat.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-8","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a level 2 electric vehicle charger.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-9","in_force_from":null,"in_force_until":null,"program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for a battery electric lawn mower.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-10","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"kilowatt"},"text":"$500/kw rebate installed for a residential solar system.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-11","in_force_from":null,"in_force_until":null,"program":"ia_cityOfAmes_cityOfAmesResidentialPrograms","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate","assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy audit for residential properties.","source":{"cite":"City of Ames Residential Programs","url":"https://www.cityofames.org/government/departments-divisions-a-h/electric/smart-energy/residential-programs"}},
+{"id":"IA-12","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"ia_waverlyMunicipalElectricUtility_waverlyEnergyEfficiencyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":275},"text":"$275 rebate for an air source heat pump.","source":{"cite":"Waverly Energy Efficiency Rebates","url":"https://www.waverlyutilities.com/electric/residential/rebates/"}},
+{"id":"IA-13","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"ia_waverlyMunicipalElectricUtility_waverlyEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for a heat pump water heater.","source":{"cite":"Waverly Energy Efficiency Rebates","url":"https://www.waverlyutilities.com/electric/residential/rebates/"}},
+{"id":"IA-14","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"ia_waverlyMunicipalElectricUtility_waverlyEnergyEfficiencyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for a level 2 electric vehicle charger.","source":{"cite":"Waverly Energy Efficiency Rebates","url":"https://www.waverlyutilities.com/electric/residential/rebates/"}},
+{"id":"IA-29","in_force_from":null,"in_force_until":null,"program":"ia_guthrieCountyRec_guthrieCountyRECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"Guthrie County REC Rebates","url":"https://www.guthrie-rec.coop/rebates"}},
+{"id":"IA-30","in_force_from":null,"in_force_until":null,"program":"ia_guthrieCountyRec_guthrieCountyRECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for geothermal heat pump, depending on type.","source":{"cite":"Guthrie County REC Rebates","url":"https://www.guthrie-rec.coop/rebates"}},
+{"id":"IA-31","in_force_from":null,"in_force_until":null,"program":"ia_guthrieCountyRec_guthrieCountyRECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of installed cost up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Guthrie County REC Rebates","url":"https://www.guthrie-rec.coop/rebates"}},
+{"id":"IA-32","in_force_from":null,"in_force_until":null,"program":"ia_guthrieCountyRec_guthrieCountyRECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"Up to $750 rebate for a heat pump water heater, based on size and whether it is replacing gas.","source":{"cite":"Guthrie County REC Rebates","url":"https://www.guthrie-rec.coop/rebates"}},
+{"id":"IA-33","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for a heat pump water heater.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-34","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"$1,000/ton rebate for a qualifying ground source heat pump.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-35","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for an air source heat pump.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-36","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":100,"unit":"ton"},"text":"$100/ton rebate for an ductless air source heat pump.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-37","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":100},"text":"Free smart thermostat, up to $100 rebate.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-38","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.6},"text":"60% of project cost for insulation and air sealing improvements.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-39","in_force_from":null,"in_force_until":null,"program":"ia_cedarFallsUtilities_cFUResidentialRebates","items":["new_electric_vehicle","new_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"Up to $50 rebate per electric vehicle.","source":{"cite":"CFU Residential Rebates","url":"https://www.cfu.net/save-energy/residential-business/residential-rebates"}},
+{"id":"IA-40","in_force_from":null,"in_force_until":null,"program":"ia_woodburyCountyRec_woodburyCountyRECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1400,"unit":"ton","maximum":10000},"text":"$1,400/ton rebate for a ground source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"Woodbury County REC Rebates","url":"https://www.woodburyrec.com/rebates"}},
+{"id":"IA-41","in_force_from":null,"in_force_until":null,"program":"ia_woodburyCountyRec_woodburyCountyRECRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":10000},"text":"Up to $700/ton rebate for an air source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"Woodbury County REC Rebates","url":"https://www.woodburyrec.com/rebates"}},
+{"id":"IA-42","in_force_from":null,"in_force_until":null,"program":"ia_woodburyCountyRec_woodburyCountyRECRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":5000},"text":"Up to $700/ton rebate for a ductless air source heat pump, up to 15% of the cost, up to $5,000 per home.","source":{"cite":"Woodbury County REC Rebates","url":"https://www.woodburyrec.com/rebates"}},
+{"id":"IA-43","in_force_from":null,"in_force_until":null,"program":"ia_woodburyCountyRec_woodburyCountyRECRebates","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.2,"maximum":800},"text":"20% of cost for insulation, up to $800 rebate, in electrically heated homes.","source":{"cite":"Woodbury County REC Rebates","url":"https://www.woodburyrec.com/rebates"}},
+{"id":"IA-44","in_force_from":null,"in_force_until":null,"program":"ia_woodburyCountyRec_woodburyCountyRECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5},"text":"50% of cost rebate for a level 2 electric vehicle charger","source":{"cite":"Woodbury County REC Rebates","url":"https://www.woodburyrec.com/rebates"}},
+{"id":"IA-45","in_force_from":null,"in_force_until":null,"program":"ia_woodburyCountyRec_woodburyCountyRECRebates","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"Up to $500 rebate for an electric or  heat pump water heater, depending on size.","source":{"cite":"Woodbury County REC Rebates","url":"https://www.woodburyrec.com/rebates"}},
+{"id":"IA-46","in_force_from":null,"in_force_until":null,"program":"ia_farmersElectricCooperative_farmersEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","minimum":350,"maximum":700},"text":"Up to $700/ton rebate for a ground source heat pump, depending on existing heating source.","source":{"cite":"Farmers Energy Efficiency Rebates","url":"http://www.feckalona.net/energy-efficiency-rebates.html"}},
+{"id":"IA-47","in_force_from":null,"in_force_until":null,"program":"ia_farmersElectricCooperative_farmersEnergyEfficiencyRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":400,"maximum":800},"text":"Up to $800 rebate for an air source heat pump, depending on existing heating source.","source":{"cite":"Farmers Energy Efficiency Rebates","url":"http://www.feckalona.net/energy-efficiency-rebates.html"}},
+{"id":"IA-48","in_force_from":null,"in_force_until":null,"program":"ia_farmersElectricCooperative_farmersEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"$400 rebate for a heat pump water heater for upgrades from electric resistance or LP.","source":{"cite":"Farmers Energy Efficiency Rebates","url":"http://www.feckalona.net/energy-efficiency-rebates.html"}},
+{"id":"IA-49","in_force_from":null,"in_force_until":null,"program":"ia_indianolaMunicipalUtilities_iMUEnergyEfficiencyRebateProgram","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an ENERGY STAR certified electric clothes dryer.","source":{"cite":"IMU Energy Efficiency Rebate Program","url":"https://www.indianola.com/about/utility-programs/energy-efficiency"}},
+{"id":"IA-50","in_force_from":null,"in_force_until":null,"program":"ia_indianolaMunicipalUtilities_iMUEnergyEfficiencyRebateProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 for a qualifying ducted air source heat pump, depending on efficiency rating.","source":{"cite":"IMU Energy Efficiency Rebate Program","url":"https://www.indianola.com/about/utility-programs/energy-efficiency"}},
+{"id":"IA-51","in_force_from":null,"in_force_until":null,"program":"ia_indianolaMunicipalUtilities_iMUEnergyEfficiencyRebateProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 for a qualifying ductless mini-split air source heat pump, depending on efficiency rating.","source":{"cite":"IMU Energy Efficiency Rebate Program","url":"https://www.indianola.com/about/utility-programs/energy-efficiency"}},
+{"id":"IA-52","in_force_from":null,"in_force_until":null,"program":"ia_indianolaMunicipalUtilities_iMUEnergyEfficiencyRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for an ENERGY STAR certified smart thermostat.","source":{"cite":"IMU Energy Efficiency Rebate Program","url":"https://www.indianola.com/about/utility-programs/energy-efficiency"}},
+{"id":"IA-53","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":550,"unit":"ton","minimum":450,"maximum":550},"text":"Up to $550/ton rebate for a ground source heat pump.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-54","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton","minimum":300,"maximum":400},"text":"Up to $300/ton rebate for an air source heat pump.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-55","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":500,"maximum":600},"text":"Up to $500/ton rebate for a cold climate air source heat pump.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-56","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","minimum":600,"maximum":700},"text":"$600 rebate for an ENERGY STAR certified heat pump water heater. $100 bonus when replacing gas or propane. Limit 2 per address.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-57","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":175,"maximum":175},"text":"$175 rebate for level 2 electric vehicle charger.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-58","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"$150 rebate for an ENERGY STAR heat pump dryer. Must be paired with an ENERGY STAR washer.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-59","in_force_from":null,"in_force_until":null,"program":"ia_linnCountyRec_linnCountyRECResidentialRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75,"maximum":75},"text":"$75 rebate for an induction cooktop or stove.","source":{"cite":"Linn County REC Residential Rebates","url":"https://www.linncountyrec.com/energy-solutions/rebates/residential-rebates/"}},
+{"id":"IA-60","in_force_from":null,"in_force_until":null,"program":"ia_accessEnergyCooperative_accessEnergyResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":2500},"text":"Up to $500/ton rebate for a ducted or ductless air source heat pump.","source":{"cite":"Access Energy Residential Rebates","url":"https://www.accessenergycoop.com/residential-rebates"}},
+{"id":"IA-61","in_force_from":null,"in_force_until":null,"program":"ia_accessEnergyCooperative_accessEnergyResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Access Energy Residential Rebates","url":"https://www.accessenergycoop.com/residential-rebates"}},
+{"id":"IA-62","in_force_from":null,"in_force_until":null,"program":"ia_accessEnergyCooperative_accessEnergyResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1050,"maximum":1050},"text":"Up to $1,050 rebate for a heat pump water heater.","source":{"cite":"Access Energy Residential Rebates","url":"https://www.accessenergycoop.com/residential-rebates"}},
+{"id":"IA-63","in_force_from":null,"in_force_until":null,"program":"ia_accessEnergyCooperative_accessEnergyResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of cost, up to $250 rebate for a level 2 electric vehicle charger.","source":{"cite":"Access Energy Residential Rebates","url":"https://www.accessenergycoop.com/residential-rebates"}},
+{"id":"IA-64","in_force_from":null,"in_force_until":null,"program":"ia_allamakee-ClaytonElectricCooperative_aCECRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for all-in-one ventless heat pump washer and dryer combo unit.","source":{"cite":"ACEC Rebates","url":"https://acrec.com/rebates"}},
+{"id":"IA-65","in_force_from":null,"in_force_until":null,"program":"ia_allamakee-ClaytonElectricCooperative_aCECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for air source and mini split heat pumps.","source":{"cite":"ACEC Rebates","url":"https://acrec.com/rebates"}},
+{"id":"IA-66","in_force_from":null,"in_force_until":null,"program":"ia_allamakee-ClaytonElectricCooperative_aCECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for a geothermal heat pump.","source":{"cite":"ACEC Rebates","url":"https://acrec.com/rebates"}},
+{"id":"IA-67","in_force_from":null,"in_force_until":null,"program":"ia_allamakee-ClaytonElectricCooperative_aCECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"ACEC Rebates","url":"https://acrec.com/rebates"}},
+{"id":"IA-68","in_force_from":null,"in_force_until":null,"program":"ia_allamakee-ClaytonElectricCooperative_aCECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"ACEC Rebates","url":"https://acrec.com/rebates"}},
+{"id":"IA-69","in_force_from":null,"in_force_until":null,"program":"ia_atchison-HoltElectricCooperative_aHECRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton"},"text":"$150/ton rebate for an air source heat pump.","source":{"cite":"AHEC Rebates","url":"https://www.ahec.coop/index.php/products-services/rebate-information/"}},
+{"id":"IA-70","in_force_from":null,"in_force_until":null,"program":"ia_atchison-HoltElectricCooperative_aHECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"AHEC Rebates","url":"https://www.ahec.coop/index.php/products-services/rebate-information/"}},
+{"id":"IA-71","in_force_from":null,"in_force_until":null,"program":"ia_atchison-HoltElectricCooperative_aHECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"AHEC Rebates","url":"https://www.ahec.coop/index.php/products-services/rebate-information/"}},
+{"id":"IA-72","in_force_from":null,"in_force_until":null,"program":"ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR heat pump dryer.","source":{"cite":"Butler County Rural Electric Rebates","url":"https://butlerrural.coop"}},
+{"id":"IA-73","in_force_from":null,"in_force_until":null,"program":"ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"Up to $1,000 rebate for a level 2 electric vehicle charger.","source":{"cite":"Butler County Rural Electric Rebates","url":"https://butlerrural.coop"}},
+{"id":"IA-74","in_force_from":null,"in_force_until":null,"program":"ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate for a ground source heat pump.","source":{"cite":"Butler County Rural Electric Rebates","url":"https://butlerrural.coop"}},
+{"id":"IA-75","in_force_from":null,"in_force_until":null,"program":"ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"$600 rebate for an air source heat pump.","source":{"cite":"Butler County Rural Electric Rebates","url":"https://butlerrural.coop"}},
+{"id":"IA-76","in_force_from":null,"in_force_until":null,"program":"ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":650,"minimum":250,"maximum":1250},"text":"Up to $650 rebate for a heat pump water heater, depending on size and whether the water heater was a Marathon unit.","source":{"cite":"Butler County Rural Electric Rebates","url":"https://butlerrural.coop"}},
+{"id":"IA-77","in_force_from":null,"in_force_until":null,"program":"ia_calhounCountyElectricCooperativeAssociation_calhounCountyElectricCoopResidentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":100},"text":"$50 rebate for an ENERGY STAR heat pump dryer.","source":{"cite":"Calhoun County Electric Coop Residential Rebates","url":"https://www.calhounrec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-78","in_force_from":null,"in_force_until":null,"program":"ia_calhounCountyElectricCooperativeAssociation_calhounCountyElectricCoopResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":20000},"text":"$1000/ton rebate for a ground source heat pump.","source":{"cite":"Calhoun County Electric Coop Residential Rebates","url":"https://www.calhounrec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-79","in_force_from":null,"in_force_until":null,"program":"ia_calhounCountyElectricCooperativeAssociation_calhounCountyElectricCoopResidentialRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton","maximum":10000},"text":"Up to $650/ton rebate for an air source heat pump.","source":{"cite":"Calhoun County Electric Coop Residential Rebates","url":"https://www.calhounrec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-80","in_force_from":null,"in_force_until":null,"program":"ia_calhounCountyElectricCooperativeAssociation_calhounCountyElectricCoopResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for a heat pump water heater, depending on size.","source":{"cite":"Calhoun County Electric Coop Residential Rebates","url":"https://www.calhounrec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-81","in_force_from":null,"in_force_until":null,"program":"ia_calhounCountyElectricCooperativeAssociation_calhounCountyElectricCoopResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Calhoun County Electric Coop Residential Rebates","url":"https://www.calhounrec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-82","in_force_from":null,"in_force_until":null,"program":"ia_charitonValleyElectricCooperative_charitonValleyElectricTakeControlAndSaveRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$250 rebate for a ducted air source heat pump, depending on efficiency rating.","source":{"cite":"Chariton Valley Electric Take Control & Save Rebates","url":"https://www.cvrec.com/energy-efficiency-rebates"}},
+{"id":"IA-83","in_force_from":null,"in_force_until":null,"program":"ia_charitonValleyElectricCooperative_charitonValleyElectricTakeControlAndSaveRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an ENERGY STAR certified electric clothes dryer.","source":{"cite":"Chariton Valley Electric Take Control & Save Rebates","url":"https://www.cvrec.com/energy-efficiency-rebates"}},
+{"id":"IA-84","in_force_from":null,"in_force_until":null,"program":"ia_charitonValleyElectricCooperative_charitonValleyElectricTakeControlAndSaveRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"Chariton Valley Electric Take Control & Save Rebates","url":"https://www.cvrec.com/energy-efficiency-rebates"}},
+{"id":"IA-85","in_force_from":null,"in_force_until":null,"program":"ia_charitonValleyElectricCooperative_charitonValleyElectricTakeControlAndSaveRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1050,"maximum":1050},"text":"$1,050 rebate for a heat pump water heater.","source":{"cite":"Chariton Valley Electric Take Control & Save Rebates","url":"https://www.cvrec.com/energy-efficiency-rebates"}},
+{"id":"IA-86","in_force_from":null,"in_force_until":null,"program":"ia_charitonValleyElectricCooperative_charitonValleyElectricTakeControlAndSaveRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"Chariton Valley Electric Take Control & Save Rebates","url":"https://www.cvrec.com/energy-efficiency-rebates"}},
+{"id":"IA-87","in_force_from":null,"in_force_until":null,"program":"ia_cityOfAlgona_aMUEnergyEfficiencyRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"AMU Energy Efficiency Rebate Program","url":"https://www.netamu.com/energy-efficiency-rebate-program.php"}},
+{"id":"IA-88","in_force_from":null,"in_force_until":null,"program":"ia_cityOfAlgona_aMUEnergyEfficiencyRebateProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton","maximum":10000},"text":"Up to $600/ton rebate for a ducted or ductless air source heat pump.","source":{"cite":"AMU Energy Efficiency Rebate Program","url":"https://www.netamu.com/energy-efficiency-rebate-program.php"}},
+{"id":"IA-89","in_force_from":null,"in_force_until":null,"program":"ia_cityOfAlgona_aMUEnergyEfficiencyRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":10000},"text":"Up to $1000/ton rebate for a ground source heat pump, depending on type and efficiency rating.","source":{"cite":"AMU Energy Efficiency Rebate Program","url":"https://www.netamu.com/energy-efficiency-rebate-program.php"}},
+{"id":"IA-90","in_force_from":null,"in_force_until":null,"program":"ia_clarkeElectricCooperative_clarkeElectricResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Clarke Electric Residential Rebates","url":"https://cecnet.net/rebates"}},
+{"id":"IA-91","in_force_from":null,"in_force_until":null,"program":"ia_clarkeElectricCooperative_clarkeElectricResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for a geothermal heat pump.","source":{"cite":"Clarke Electric Residential Rebates","url":"https://cecnet.net/rebates"}},
+{"id":"IA-92","in_force_from":null,"in_force_until":null,"program":"ia_clarkeElectricCooperative_clarkeElectricResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"Clarke Electric Residential Rebates","url":"https://cecnet.net/rebates"}},
+{"id":"IA-93","in_force_from":null,"in_force_until":null,"program":"ia_clarkeElectricCooperative_clarkeElectricResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate for a heat pump water heater.","source":{"cite":"Clarke Electric Residential Rebates","url":"https://cecnet.net/rebates"}},
+{"id":"IA-94","in_force_from":null,"in_force_until":null,"program":"ia_cityOfWebsterCity_websterCityRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton"},"text":"Up to $650/ton rebate for air source heat pumps, depending on efficiency rating.","source":{"cite":"Webster City Rebates","url":"https://ia-webstercity.civicplus.com/289/Rebates"}},
+{"id":"IA-95","in_force_from":null,"in_force_until":null,"program":"ia_cityOfWebsterCity_websterCityRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"Up to $1,000/ton rebate for a geothermal heat pump.","source":{"cite":"Webster City Rebates","url":"https://ia-webstercity.civicplus.com/289/Rebates"}},
+{"id":"IA-96","in_force_from":null,"in_force_until":null,"program":"ia_cityOfVinton_vMEUResidentialRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an ENERGY STAR certified electric clothes dryer.","source":{"cite":"VMEU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=3f5b7fea-b76d-4ce7-9b6a-0d761d52f46d&accountId=VintonMU&pageId=1556"}},
+{"id":"IA-97","in_force_from":null,"in_force_until":null,"program":"ia_cityOfVinton_vMEUResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for a heat pump water heater, depending on efficiency.","source":{"cite":"VMEU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=3f5b7fea-b76d-4ce7-9b6a-0d761d52f46d&accountId=VintonMU&pageId=1556"}},
+{"id":"IA-98","in_force_from":null,"in_force_until":null,"program":"ia_cityOfVinton_vMEUResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for a ducted air source heat pump, based on efficiency rating.","source":{"cite":"VMEU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=3f5b7fea-b76d-4ce7-9b6a-0d761d52f46d&accountId=VintonMU&pageId=1556"}},
+{"id":"IA-100","in_force_from":null,"in_force_until":null,"program":"ia_cityOfVinton_vMEUResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate for a level 2 electric vehicle charger.","source":{"cite":"VMEU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=3f5b7fea-b76d-4ce7-9b6a-0d761d52f46d&accountId=VintonMU&pageId=1556"}},
+{"id":"IA-101","in_force_from":null,"in_force_until":null,"program":"ia_cityOfSpencer_sMUResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an ENERGY STAR heat pump water heater.","source":{"cite":"SMU Residential Rebates","url":"https://www.smunet.net/electric/energy-efficiency/residential-rebate-form/"}},
+{"id":"IA-102","in_force_from":null,"in_force_until":null,"program":"ia_cityOfSpencer_sMUResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$250/ton rebate for a ducted air source heat pump.","source":{"cite":"SMU Residential Rebates","url":"https://www.smunet.net/electric/energy-efficiency/residential-rebate-form/"}},
+{"id":"IA-103","in_force_from":null,"in_force_until":null,"program":"ia_cityOfSpencer_sMUResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"$1,000/ton rebate for a ground source heat pump.","source":{"cite":"SMU Residential Rebates","url":"https://www.smunet.net/electric/energy-efficiency/residential-rebate-form/"}},
+{"id":"IA-104","in_force_from":null,"in_force_until":null,"program":"ia_cityOfSpencer_sMUResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for a ductless mini split heat pump.","source":{"cite":"SMU Residential Rebates","url":"https://www.smunet.net/electric/energy-efficiency/residential-rebate-form/"}},
+{"id":"IA-105","in_force_from":null,"in_force_until":null,"program":"ia_cityOfPreston_prestonIncentivePrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a heat pump water heater.","source":{"cite":"Preston Incentive Programs","url":"https://www.prestoniowa.com/FormsandDocuments.aspx?CNID=3851"}},
+{"id":"IA-106","in_force_from":null,"in_force_until":null,"program":"ia_cityOfPreston_prestonIncentivePrograms","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":150,"unit":"ton"},"text":"$150/ton rebate for an air source heat pump.","source":{"cite":"Preston Incentive Programs","url":"https://www.prestoniowa.com/FormsandDocuments.aspx?CNID=3851"}},
+{"id":"IA-107","in_force_from":null,"in_force_until":null,"program":"ia_cityOfGreenfield_gMUResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":550},"text":"$550 rebate for an ENERGY STAR heat pump water heater.","source":{"cite":"GMU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209"}},
+{"id":"IA-108","in_force_from":null,"in_force_until":null,"program":"ia_cityOfGreenfield_gMUResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":450,"unit":"ton"},"text":"Up to $450/ton rebate for a cold climate air source heat pump, based on efficiency rating.","source":{"cite":"GMU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209"}},
+{"id":"IA-109","in_force_from":null,"in_force_until":null,"program":"ia_cityOfGreenfield_gMUResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"Up to $300/ton rebate for an air source heat pump, based on efficiency rating.","source":{"cite":"GMU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209"}},
+{"id":"IA-110","in_force_from":null,"in_force_until":null,"program":"ia_cityOfGreenfield_gMUResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Up to $500/ton rebate for a ductless mini split heat pump, based on efficiency rating and type.","source":{"cite":"GMU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209"}},
+{"id":"IA-111","in_force_from":null,"in_force_until":null,"program":"ia_cityOfGreenfield_gMUResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"Up to $300/ton rebate for geothermal heat pumps, depending on efficiency level.","source":{"cite":"GMU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209"}},
+{"id":"IA-112","in_force_from":null,"in_force_until":null,"program":"ia_cityOfGreenfield_gMUResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$250 rebate for a level 2 electric vehicle charger, plus $100 for EV ready wiring.","source":{"cite":"GMU Residential Rebates","url":"https://claims.incentit.com/Site/PageOpen?uniqueIdentifier=RESOURCEREF&siteIdentifier=d4720371-2f1e-4bc2-a5a2-dd2629d31577&accountId=GreenfieldMU&pageId=1209"}},
+{"id":"IA-113","in_force_from":null,"in_force_until":null,"program":"ia_cityOfPella_pellaHomeRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a CharePoint Home Flex level 2 electric vehicle charger. $150 rebate for other brands.","source":{"cite":"Pella Home Rebates","url":"https://www.brightenergysolutions.com/members/pella-municipal-electric-utility?rebates=residential"}},
+{"id":"IA-114","in_force_from":null,"in_force_until":null,"program":"ia_cityOfPella_pellaHomeRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1050},"text":"Up to $1,050 rebate for ducted air source heat pumps.","source":{"cite":"Pella Home Rebates","url":"https://www.brightenergysolutions.com/members/pella-municipal-electric-utility?rebates=residential"}},
+{"id":"IA-116","in_force_from":null,"in_force_until":null,"program":"ia_cityOfPella_pellaHomeRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for a geothermal heat pump.","source":{"cite":"Pella Home Rebates","url":"https://www.brightenergysolutions.com/members/pella-municipal-electric-utility?rebates=residential"}},
+{"id":"IA-117","in_force_from":null,"in_force_until":null,"program":"ia_cityOfPella_pellaHomeRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for a heat pump water heater.","source":{"cite":"Pella Home Rebates","url":"https://www.brightenergysolutions.com/members/pella-municipal-electric-utility?rebates=residential"}},
+{"id":"IA-118","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMilford_milfordMunicipalUtilitiesRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an ENERGY STAR heat pump water heater.","source":{"cite":"Milford Municipal Utilities Rebates","url":"https://milfordiautilities.com/rebates/"}},
+{"id":"IA-119","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMilford_milfordMunicipalUtilitiesRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton"},"text":"Up to $600/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"Milford Municipal Utilities Rebates","url":"https://milfordiautilities.com/rebates/"}},
+{"id":"IA-120","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMilford_milfordMunicipalUtilitiesRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"$1,000/ton rebate for a ground source heat pump.","source":{"cite":"Milford Municipal Utilities Rebates","url":"https://milfordiautilities.com/rebates/"}},
+{"id":"IA-121","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMilford_milfordMunicipalUtilitiesRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Milford Municipal Utilities Rebates","url":"https://milfordiautilities.com/rebates/"}},
+{"id":"IA-122","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMaquoketa_maquoketaEnergySavingRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"$150 rebate for an ENERGY STAR heat pump dryer.","source":{"cite":"Maquoketa Energy Saving Rebates","url":"https://www.mmeu.org/energy-saving-rebates"}},
+{"id":"IA-124","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMaquoketa_maquoketaEnergySavingRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":100,"unit":"ton"},"text":"$100/ton rebate for an ductless mini split.","source":{"cite":"Maquoketa Energy Saving Rebates","url":"https://www.mmeu.org/energy-saving-rebates"}},
+{"id":"IA-125","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMaquoketa_maquoketaEnergySavingRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton","maximum":1000},"text":"Up to $200/ton rebate for a ground source heat pump.","source":{"cite":"Maquoketa Energy Saving Rebates","url":"https://www.mmeu.org/energy-saving-rebates"}},
+{"id":"IA-126","in_force_from":null,"in_force_until":null,"program":"ia_cityOfMaquoketa_maquoketaEnergySavingRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of cost, up to $250 rebate for a level 2 electric vehicle charger.","source":{"cite":"Maquoketa Energy Saving Rebates","url":"https://www.mmeu.org/energy-saving-rebates"}},
+{"id":"IA-128","in_force_from":null,"in_force_until":null,"program":"ia_cityOfManning_mMUResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"MMU Residential Rebates","url":"https://mmuia.com/wp-content/uploads/Residential-Rebates.pdf"}},
+{"id":"IA-129","in_force_from":null,"in_force_until":null,"program":"ia_cityOfManning_mMUResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":10000},"text":"Up to $700/ton rebate for an air source heat pump, depending on backup heat source. Up to 30% of cost.","source":{"cite":"MMU Residential Rebates","url":"https://mmuia.com/wp-content/uploads/Residential-Rebates.pdf"}},
+{"id":"IA-130","in_force_from":null,"in_force_until":null,"program":"ia_cityOfManning_mMUResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":5000},"text":"Up to $700/ton rebate for a ductless air source heat pump, up to 15% of the cost, up to $5,000 per home.","source":{"cite":"MMU Residential Rebates","url":"https://mmuia.com/wp-content/uploads/Residential-Rebates.pdf"}},
+{"id":"IA-131","in_force_from":null,"in_force_until":null,"program":"ia_cityOfManning_mMUResidentialRebates","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"Up to $500 rebate for an electric or heat pump water heater, depending on size.","source":{"cite":"MMU Residential Rebates","url":"https://mmuia.com/wp-content/uploads/Residential-Rebates.pdf"}},
+{"id":"IA-132","in_force_from":null,"in_force_until":null,"program":"ia_cityOfManning_mMUResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% of cost, up to $750 rebate for a level 2 electric vehicle charger.","source":{"cite":"MMU Residential Rebates","url":"https://mmuia.com/wp-content/uploads/Residential-Rebates.pdf"}},
+{"id":"IA-133","in_force_from":null,"in_force_until":null,"program":"ia_consumersEnergy_consumersEnergyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for air source and mini split heat pumps.","source":{"cite":"Consumers Energy Rebates","url":"https://www.consumersenergy.coop/rebates"}},
+{"id":"IA-134","in_force_from":null,"in_force_until":null,"program":"ia_consumersEnergy_consumersEnergyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% of cost, up to $750 rebate for a level 2 electric vehicle charger.","source":{"cite":"Consumers Energy Rebates","url":"https://www.consumersenergy.coop/rebates"}},
+{"id":"IA-136","in_force_from":null,"in_force_until":null,"program":"ia_consumersEnergy_consumersEnergyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"$300/ton rebate for a geothermal heat pump.","source":{"cite":"Consumers Energy Rebates","url":"https://www.consumersenergy.coop/rebates"}},
+{"id":"IA-137","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"ia_westernIowaPowerCooperative_westernIowaPowerResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1400,"unit":"ton","maximum":10000},"text":"Up to $1,400/ton rebate for geothermal heat pumps, not to exceed 30% of cost up to $10,000 per home.","source":{"cite":"Western Iowa Power Residential Rebates","url":"https://www.wipco.com/rebates"}},
+{"id":"IA-138","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_westernIowaPowerCooperative_westernIowaPowerResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":10000},"text":"Up to $700/ton rebate for an air source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"Western Iowa Power Residential Rebates","url":"https://www.wipco.com/rebates"}},
+{"id":"IA-139","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_westernIowaPowerCooperative_westernIowaPowerResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":5000},"text":"Up to $700/ton rebate for a ductless air source heat pump, up to 15% of the cost, up to $5,000 per home.","source":{"cite":"Western Iowa Power Residential Rebates","url":"https://www.wipco.com/rebates"}},
+{"id":"IA-140","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_westernIowaPowerCooperative_westernIowaPowerResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater, not to exceed 30% of cost.","source":{"cite":"Western Iowa Power Residential Rebates","url":"https://www.wipco.com/rebates"}},
+{"id":"IA-141","in_force_from":null,"in_force_until":null,"program":"ia_unitedElectricCooperative_unitedElectricCoopRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"United Electric Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-142","in_force_from":null,"in_force_until":null,"program":"ia_unitedElectricCooperative_unitedElectricCoopRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton","maximum":4000},"text":"$400/ton rebate for a ground source heat pump.","source":{"cite":"United Electric Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-143","in_force_from":null,"in_force_until":null,"program":"ia_unitedElectricCooperative_unitedElectricCoopRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for an air source heat pump or mini split heat pump.","source":{"cite":"United Electric Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-144","in_force_from":null,"in_force_until":null,"program":"ia_unitedElectricCooperative_unitedElectricCoopRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a level 2 electric vehicle charger.","source":{"cite":"United Electric Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-145","in_force_from":null,"in_force_until":null,"program":"ia_tipRuralElectricCooperative_tIPRuralElectricResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost rebate, up to $500 for a level 2 electric vehicle charger","source":{"cite":"T.I.P. Rural Electric Residential Rebates","url":"https://tiprec.com/rebates"}},
+{"id":"IA-146","in_force_from":null,"in_force_until":null,"program":"ia_tipRuralElectricCooperative_tIPRuralElectricResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"T.I.P. Rural Electric Residential Rebates","url":"https://tiprec.com/rebates"}},
+{"id":"IA-147","in_force_from":null,"in_force_until":null,"program":"ia_tipRuralElectricCooperative_tIPRuralElectricResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for a geothermal heat pump.","source":{"cite":"T.I.P. Rural Electric Residential Rebates","url":"https://tiprec.com/rebates"}},
+{"id":"IA-148","in_force_from":null,"in_force_until":null,"program":"ia_tipRuralElectricCooperative_tIPRuralElectricResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"T.I.P. Rural Electric Residential Rebates","url":"https://tiprec.com/rebates"}},
+{"id":"IA-149","in_force_from":null,"in_force_until":null,"program":"ia_southwestIowaRuralElectricCooperative_sWIARECResidentialIncentives","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"SWIA REC Residential Incentives","url":"https://www.swiarec.coop/residential-incentives"}},
+{"id":"IA-150","in_force_from":null,"in_force_until":null,"program":"ia_southwestIowaRuralElectricCooperative_sWIARECResidentialIncentives","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for a geothermal heat pump.","source":{"cite":"SWIA REC Residential Incentives","url":"https://www.swiarec.coop/residential-incentives"}},
+{"id":"IA-151","in_force_from":null,"in_force_until":null,"program":"ia_southwestIowaRuralElectricCooperative_sWIARECResidentialIncentives","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost rebate, up to $500 for a level 2 electric vehicle charger","source":{"cite":"SWIA REC Residential Incentives","url":"https://www.swiarec.coop/residential-incentives"}},
+{"id":"IA-152","in_force_from":null,"in_force_until":null,"program":"ia_southwestIowaRuralElectricCooperative_sWIARECResidentialIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"SWIA REC Residential Incentives","url":"https://www.swiarec.coop/residential-incentives"}},
+{"id":"IA-153","in_force_from":null,"in_force_until":null,"program":"ia_southernIowaElectricCooperative_sIECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1050,"unit":"ton","minimum":1050,"maximum":1050},"text":"$1,050 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"SIEC Rebates","url":"https://sie.coop/heating-cooling-rebates"}},
+{"id":"IA-154","in_force_from":null,"in_force_until":null,"program":"ia_southernIowaElectricCooperative_sIECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","maximum":7500},"text":"$750/ton rebate for a ground source heat pump.","source":{"cite":"SIEC Rebates","url":"https://sie.coop/heating-cooling-rebates"}},
+{"id":"IA-155","in_force_from":null,"in_force_until":null,"program":"ia_southernIowaElectricCooperative_sIECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton","maximum":2500},"text":"Up to $600/ton rebate for a ducted or ductless air source heat pump.","source":{"cite":"SIEC Rebates","url":"https://sie.coop/heating-cooling-rebates"}},
+{"id":"IA-156","in_force_from":null,"in_force_until":null,"program":"ia_rockRapidsMunicipalUtility_rockRapidsResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a CharePoint Home Flex level 2 electric vehicle charger. $150 rebate for other brands.","source":{"cite":"Rock Rapids Residential Rebates","url":"https://rockrapids.net/rebates-%26-incentives"}},
+{"id":"IA-157","in_force_from":null,"in_force_until":null,"program":"ia_raccoonValleyElectricCooperative_raccoonValleyRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR heat pump dryer.","source":{"cite":"Raccoon Valley Rebates","url":"https://www.rvec.coop/rebates"}},
+{"id":"IA-158","in_force_from":null,"in_force_until":null,"program":"ia_raccoonValleyElectricCooperative_raccoonValleyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"$1,000/ton rebate for a ground source heat pump.","source":{"cite":"Raccoon Valley Rebates","url":"https://www.rvec.coop/rebates"}},
+{"id":"IA-159","in_force_from":null,"in_force_until":null,"program":"ia_raccoonValleyElectricCooperative_raccoonValleyRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton"},"text":"Up to $650/ton rebate for a qualifying air source heat pump.","source":{"cite":"Raccoon Valley Rebates","url":"https://www.rvec.coop/rebates"}},
+{"id":"IA-160","in_force_from":null,"in_force_until":null,"program":"ia_raccoonValleyElectricCooperative_raccoonValleyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton"},"text":"$600 rebate for an ENERGY STAR certified heat pump water heater.","source":{"cite":"Raccoon Valley Rebates","url":"https://www.rvec.coop/rebates"}},
+{"id":"IA-161","in_force_from":null,"in_force_until":null,"program":"ia_raccoonValleyElectricCooperative_raccoonValleyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Raccoon Valley Rebates","url":"https://www.rvec.coop/rebates"}},
+{"id":"IA-162","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"ia_prairieEnergyCooperative_prairieEnergyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for a heat pump water heater, depending on size.","source":{"cite":"Prairie Energy Rebates","url":"https://www.prairieenergy.coop/rebates"}},
+{"id":"IA-163","in_force_from":null,"in_force_until":"2026-12-31","program":"ia_prairieEnergyCooperative_prairieEnergyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Prairie Energy Rebates","url":"https://www.prairieenergy.coop/rebates"}},
+{"id":"IA-164","in_force_from":null,"in_force_until":null,"program":"ia_prairieEnergyCooperative_prairieEnergyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"$1000/ton rebate for an ENERGY STAR rated qualifying geothermal heat pump.","source":{"cite":"Prairie Energy Rebates","url":"https://www.prairieenergy.coop/rebates"}},
+{"id":"IA-165","in_force_from":null,"in_force_until":null,"program":"ia_prairieEnergyCooperative_prairieEnergyRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton"},"text":"Up to $650/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"Prairie Energy Rebates","url":"https://www.prairieenergy.coop/rebates"}},
+{"id":"IA-166","in_force_from":null,"in_force_until":null,"program":"ia_prairieEnergyCooperative_prairieEnergyRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"$500/ton rebate for a ductless mini split heat pump.","source":{"cite":"Prairie Energy Rebates","url":"https://www.prairieenergy.coop/rebates"}},
+{"id":"IA-167","in_force_from":null,"in_force_until":null,"program":"ia_osceolaElectricCooperative_osceolaMemberRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% of cost, up to $750 rebate for a level 2 electric vehicle charger.","source":{"cite":"Osceola Member Rebates","url":"https://osceolaelectric.com/weatherization-rebates-electric-vehicle-chargers"}},
+{"id":"IA-168","in_force_from":null,"in_force_until":null,"program":"ia_northWestRuralElectricCooperative_northWestRECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a level 2 electric vehicle charger.","source":{"cite":"North West REC Rebates","url":"https://www.nwrec.coop/rebates"}},
+{"id":"IA-169","in_force_from":null,"in_force_until":null,"program":"ia_northWestRuralElectricCooperative_northWestRECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1400,"unit":"ton","maximum":10000},"text":"$1,400/ton rebate for a ground source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"North West REC Rebates","url":"https://www.nwrec.coop/rebates"}},
+{"id":"IA-170","in_force_from":null,"in_force_until":null,"program":"ia_northWestRuralElectricCooperative_northWestRECRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":10000},"text":"Up to $700/ton rebate for an air source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"North West REC Rebates","url":"https://www.nwrec.coop/rebates"}},
+{"id":"IA-171","in_force_from":null,"in_force_until":null,"program":"ia_northWestRuralElectricCooperative_northWestRECRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":5000},"text":"Up to $700/ton rebate for a ductless air source heat pump, up to 15% of the cost, up to $5,000 per home.","source":{"cite":"North West REC Rebates","url":"https://www.nwrec.coop/rebates"}},
+{"id":"IA-172","in_force_from":null,"in_force_until":null,"program":"ia_northWestRuralElectricCooperative_northWestRECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate for a Marathon heat pump water heater, depending on size.","source":{"cite":"North West REC Rebates","url":"https://www.nwrec.coop/rebates"}},
+{"id":"IA-173","in_force_from":null,"in_force_until":null,"program":"ia_nishnabotnaValleyRec_nishnabotnaValleyRECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1400,"unit":"ton","maximum":10000},"text":"$1,400/ton rebate for a ground source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"Nishnabotna Valley REC Rebates","url":"https://www.nvrec.com/rebates"}},
+{"id":"IA-174","in_force_from":null,"in_force_until":null,"program":"ia_nishnabotnaValleyRec_nishnabotnaValleyRECRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":10000},"text":"Up to $700/ton rebate for an air source heat pump, up to 30% of cost, up to $10,000 per home.","source":{"cite":"Nishnabotna Valley REC Rebates","url":"https://www.nvrec.com/rebates"}},
+{"id":"IA-175","in_force_from":null,"in_force_until":null,"program":"ia_nishnabotnaValleyRec_nishnabotnaValleyRECRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":700,"unit":"ton","maximum":5000},"text":"Up to $700/ton rebate for a ductless air source heat pump, up to 15% of the cost, up to $5,000 per home.","source":{"cite":"Nishnabotna Valley REC Rebates","url":"https://www.nvrec.com/rebates"}},
+{"id":"IA-176","in_force_from":null,"in_force_until":null,"program":"ia_nishnabotnaValleyRec_nishnabotnaValleyRECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater, not to exceed 30% of cost.","source":{"cite":"Nishnabotna Valley REC Rebates","url":"https://www.nvrec.com/rebates"}},
+{"id":"IA-177","in_force_from":null,"in_force_until":null,"program":"ia_nishnabotnaValleyRec_nishnabotnaValleyRECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":750},"text":"50% of cost, up to $750 rebate for a level 2 electric vehicle charger.","source":{"cite":"Nishnabotna Valley REC Rebates","url":"https://www.nvrec.com/rebates"}},
+{"id":"IA-178","in_force_from":null,"in_force_until":null,"program":"ia_mienergy_miEnergyCoopRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a level 2 electric vehicle charger.","source":{"cite":"MiEnergy Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-179","in_force_from":null,"in_force_until":null,"program":"ia_mienergy_miEnergyCoopRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"$400/ton rebate for a geothermal heat pump.","source":{"cite":"MiEnergy Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-180","in_force_from":null,"in_force_until":null,"program":"ia_mienergy_miEnergyCoopRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for air source and mini split heat pumps.","source":{"cite":"MiEnergy Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-181","in_force_from":null,"in_force_until":null,"program":"ia_mienergy_miEnergyCoopRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a heat pump water heater.","source":{"cite":"MiEnergy Coop Rebates","url":"https://www.mienergy.coop/rebates"}},
+{"id":"IA-182","in_force_from":null,"in_force_until":null,"program":"ia_midlandPowerCooperative_midlandPowerRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1250,"unit":"ton"},"text":"Up to $1,250/ton rebate for a ground source heat pump.","source":{"cite":"Midland Power Rebates","url":"https://www.midlandpower.coop/energy-efficiency/rebates/"}},
+{"id":"IA-183","in_force_from":null,"in_force_until":null,"program":"ia_midlandPowerCooperative_midlandPowerRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":650,"unit":"ton"},"text":"Up to $650/ton rebate for a qualifying air source heat pump.","source":{"cite":"Midland Power Rebates","url":"https://www.midlandpower.coop/energy-efficiency/rebates/"}},
+{"id":"IA-184","in_force_from":null,"in_force_until":null,"program":"ia_midlandPowerCooperative_midlandPowerRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"Up to $600 rebate for a heat pump water heater.","source":{"cite":"Midland Power Rebates","url":"https://www.midlandpower.coop/energy-efficiency/rebates/"}},
+{"id":"IA-185","in_force_from":null,"in_force_until":null,"program":"ia_midlandPowerCooperative_midlandPowerRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Midland Power Rebates","url":"https://www.midlandpower.coop/energy-efficiency/rebates/"}},
+{"id":"IA-186","in_force_from":null,"in_force_until":null,"program":"ia_midlandPowerCooperative_midlandPowerRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an induction stove or cooktop.","source":{"cite":"Midland Power Rebates","url":"https://www.midlandpower.coop/energy-efficiency/rebates/"}},
+{"id":"IA-187","in_force_from":null,"in_force_until":null,"program":"ia_midlandPowerCooperative_midlandPowerRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"$150 rebate for an ENERGY STAR heat pump dryer.","source":{"cite":"Midland Power Rebates","url":"https://www.midlandpower.coop/energy-efficiency/rebates/"}},
+{"id":"IA-188","in_force_from":null,"in_force_until":null,"program":"ia_east-CentralIowaRuralElectricCooperative_eCIRECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton"},"text":"Up to $350/ton rebate for an air source heat pump, depending on cold climate efficiency rating.","source":{"cite":"ECI REC Rebates","url":"https://www.ecirec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-189","in_force_from":null,"in_force_until":null,"program":"ia_east-CentralIowaRuralElectricCooperative_eCIRECRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR heat pump dryer.","source":{"cite":"ECI REC Rebates","url":"https://www.ecirec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-190","in_force_from":null,"in_force_until":null,"program":"ia_east-CentralIowaRuralElectricCooperative_eCIRECRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"ECI REC Rebates","url":"https://www.ecirec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-191","in_force_from":null,"in_force_until":null,"program":"ia_east-CentralIowaRuralElectricCooperative_eCIRECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Up to $500/ton rebate for geothermal heat pumps, depending on loop type.","source":{"cite":"ECI REC Rebates","url":"https://www.ecirec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-192","in_force_from":null,"in_force_until":null,"program":"ia_east-CentralIowaRuralElectricCooperative_eCIRECRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"ECI REC Rebates","url":"https://www.ecirec.coop/rebate-forms-and-specifications"}},
+{"id":"IA-193","in_force_from":null,"in_force_until":null,"program":"ia_butlerCountyRuralElectricCooperative_butlerCountyRuralElectricRebates","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate","account_credit"],"amount":{"type":"percent","number":0.5,"maximum":800},"text":"50% of costs for insulation and air sealing, up to $800.","source":{"cite":"Butler County Rural Electric Rebates","url":"https://butlerrural.coop/co-op-rebates"}},
+{"id":"IA-194","in_force_from":null,"in_force_until":null,"program":"ia_cityOfWebsterCity_websterCityRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of cost, up to $500 for a level 2 electric vehicle charger.","source":{"cite":"Webster City Rebates","url":"https://ia-webstercity.civicplus.com/289/Rebates"}},
+{"id":"IA-195","in_force_from":null,"in_force_until":null,"program":"ia_rockRapidsMunicipalUtility_rockRapidsResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1050},"text":"Up to $1,050 for a cold climate air source heat pump.","source":{"cite":"Rock Rapids Residential Rebates","url":"https://img1.wsimg.com/blobby/go/5aa54d6f-9d8d-4368-a77e-6e83f7b7f710/downloads/5d4c2a8f-6e6f-4e7f-9984-806cf103f889/Residential%20HVAC.pdf?ver=1768862614793"}}
+ ]
+}

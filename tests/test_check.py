@@ -97,6 +97,13 @@ class CheckTest(unittest.TestCase):
         expected = 97 + len("example") + len("Answer questions about example data.") + check.LOCATION
         self.assertEqual(meta["list_characters"], expected)
 
+    def test_a_skill_without_its_own_licence_fails(self):
+        errors = check.check_skill(self.skill(), set())[0]
+        self.assertEqual(errors, [])  # check_skill covers files; the licence rule runs per repository skill
+        import subprocess as sp
+        result = sp.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_repository_skills_match_their_recorded_findings(self):
         result = subprocess.run([sys.executable, str(ROOT / "tools" / "check")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout)

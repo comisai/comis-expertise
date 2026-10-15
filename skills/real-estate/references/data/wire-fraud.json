@@ -1,0 +1,46 @@
+{
+ "about": "Context figures and official guidance for closing wire fraud. The figures are what complainants reported to the FBI's Internet Crime Complaint Center; IC3 counts closing-funds diversion mostly under business email compromise, and its Real Estate category also covers rental and timeshare fraud.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "ic3-2025-real-estate",
+   "kind": "figure",
+   "year": 2025,
+   "complaints": 12368,
+   "losses_usd": 275110419,
+   "prior_year": {"year": 2024, "complaints": 9359, "losses_usd": 173586820},
+   "summary": "IC3's Real Estate category in 2025: 12,368 complaints and $275,110,419 in reported losses, up from 9,359 and $173,586,820 in 2024. IC3 defines the category as loss of funds from a real estate investment or fraud involving rental or timeshare property.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "FBI IC3, 2025 Internet Crime Report, three-year comparison tables and Appendix", "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"}
+  },
+  {
+   "id": "ic3-2025-bec",
+   "kind": "figure",
+   "year": 2025,
+   "complaints": 24768,
+   "losses_usd": 3046598558,
+   "summary": "Business email compromise in 2025: 24,768 complaints and $3,046,598,558 in reported losses. The report describes a 2025 case where buyers closing on a home wired over $449,000 after an email impersonating their attorneys.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "FBI IC3, 2025 Internet Crime Report", "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"}
+  },
+  {
+   "id": "ic3-verify",
+   "kind": "guidance",
+   "summary": "Use secondary channels or two-factor authentication to verify requests to change account information. Check that links and sender addresses match the business they claim to be from, and watch for misspelled domains.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "FBI IC3 public service announcement I-091124-PSA (2024-09-11)", "url": "https://www.ic3.gov/PSA/2024/PSA240911"}
+  },
+  {
+   "id": "ic3-recall",
+   "kind": "guidance",
+   "summary": "If a fraudulent transfer is found, time matters: contact the financial institution at once and ask for a recall of the funds, then file a complaint at www.ic3.gov whatever the amount, with full transaction details.",
+   "in_force_from": null,
+   "in_force_until": null,
+   "source": {"cite": "FBI IC3, 2025 Internet Crime Report, Financial Fraud Kill Chain; I-091124-PSA", "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"}
+  }
+ ]
+}

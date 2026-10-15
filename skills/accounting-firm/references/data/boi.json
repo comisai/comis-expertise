@@ -1,0 +1,38 @@
+{
+ "about": "Federal beneficial ownership information (BOI) reporting under the Corporate Transparency Act, by the date asked about. 'covers' and the in_force dates are compared with that date. Federal only: some states have their own disclosure laws, which are not covered here.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2025-03-26",
+  "until": "2027-12-31"
+ },
+ "rules": [
+  {
+   "id": "boi-interim-final-rule",
+   "in_force_from": "2025-03-26",
+   "in_force_until": "2026-08-13",
+   "domestic_companies_report": false,
+   "foreign_companies_report": true,
+   "foreign_deadline_days_after_registration": 30,
+   "us_person_owners_reported": false,
+   "summary": "Companies created in the United States (formerly 'domestic reporting companies') do not file or update BOI reports. A company formed under foreign law and registered to do business in a US state or tribal jurisdiction reports, but not the BOI of any US person who is a beneficial owner. One registered after 26 March 2025 files within 30 days of the earlier of the day it received actual notice that its registration took effect or the day a secretary of state first gave public notice of it; one registered earlier had until 25 April 2025. It updates or corrects a report within 30 days of a change.",
+   "source": {
+    "cite": "FinCEN, Beneficial Ownership Information Reporting Requirement Revision and Deadline Extension, interim final rule, 90 FR 13688 (26 March 2025); 31 CFR 1010.380",
+    "url": "https://www.federalregister.gov/documents/2025/03/26/2025-05199/beneficial-ownership-information-reporting-requirement-revision-and-deadline-extension"
+   }
+  },
+  {
+   "id": "boi-final-rule-2026",
+   "in_force_from": "2026-08-14",
+   "in_force_until": null,
+   "domestic_companies_report": false,
+   "foreign_companies_report": true,
+   "foreign_deadline_days_after_registration": 30,
+   "us_person_owners_reported": false,
+   "summary": "The final rule adopts the interim final rule with limited changes and leaves the 30-day deadline as it was. US companies still do not report. A foreign reporting company still reports, but not the BOI of US person beneficial owners, and now also not its US person company applicants. US persons need not update information given to obtain a FinCEN identifier.",
+   "source": {
+    "cite": "FinCEN, Beneficial Ownership Information Reporting Requirement Revision, final rule, 91 FR 52508 (14 August 2026), effective 14 August 2026",
+    "url": "https://www.federalregister.gov/documents/2026/08/14/2026-16576/beneficial-ownership-information-reporting-requirement-revision"
+   }
+  }
+ ]
+}

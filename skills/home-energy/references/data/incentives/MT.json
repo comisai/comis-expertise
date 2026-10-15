@@ -1,0 +1,466 @@
+{
+ "about": "Rewiring America incentive data for Montana, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "mt-avista-utilities": {
+   "name": "Avista Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-avista-utilities"
+    ]
+   }
+  },
+  "mt-beartooth-electric-cooperative": {
+   "name": "Beartooth Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-beartooth-electric-cooperative"
+    ]
+   }
+  },
+  "mt-big-flat-electric-cooperative": {
+   "name": "Big Flat Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-big-flat-electric-cooperative"
+    ]
+   }
+  },
+  "mt-big-horn-county-electric-cooperative": {
+   "name": "Big Horn County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-big-horn-county-electric-cooperative"
+    ]
+   }
+  },
+  "mt-big-horn-rural-electric": {
+   "name": "Big Horn Rural Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-big-horn-rural-electric"
+    ]
+   }
+  },
+  "mt-black-hills-power": {
+   "name": "Black Hills Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-black-hills-power"
+    ]
+   }
+  },
+  "mt-fall-river-rural-electric-cooperative": {
+   "name": "Fall River Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-fall-river-rural-electric-cooperative"
+    ]
+   }
+  },
+  "mt-fergus-electric-cooperative": {
+   "name": "Fergus Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-fergus-electric-cooperative"
+    ]
+   }
+  },
+  "mt-flathead-electric-cooperative": {
+   "name": "Flathead Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-flathead-electric-cooperative"
+    ]
+   }
+  },
+  "mt-glacier-electric-cooperative": {
+   "name": "Glacier Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-glacier-electric-cooperative"
+    ]
+   }
+  },
+  "mt-grand-electric-cooperative": {
+   "name": "Grand Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-grand-electric-cooperative"
+    ]
+   }
+  },
+  "mt-hill-county-electric-cooperative": {
+   "name": "Hill County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-hill-county-electric-cooperative"
+    ]
+   }
+  },
+  "mt-lincoln-electric-cooperative": {
+   "name": "Lincoln Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-lincoln-electric-cooperative"
+    ]
+   }
+  },
+  "mt-lower-yellowstone-rural-electric-cooperative": {
+   "name": "Lower Yellowstone Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-lower-yellowstone-rural-electric-cooperative"
+    ]
+   }
+  },
+  "mt-marias-river-electric-cooperative": {
+   "name": "Marias River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-marias-river-electric-cooperative"
+    ]
+   }
+  },
+  "mt-mc-cone-electric-cooperative": {
+   "name": "McCone Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-mc-cone-electric-cooperative"
+    ]
+   }
+  },
+  "mt-mc-kenzie-electric-cooperative": {
+   "name": "McKenzie Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-mc-kenzie-electric-cooperative"
+    ]
+   }
+  },
+  "mt-mdu-resources-group": {
+   "name": "MDU Resources Group",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-mdu-resources-group"
+    ]
+   }
+  },
+  "mt-mid-yellowstone-electric-cooperative": {
+   "name": "Mid-Yellowstone Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-mid-yellowstone-electric-cooperative"
+    ]
+   }
+  },
+  "mt-missoula-electric-cooperative": {
+   "name": "Missoula Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-missoula-electric-cooperative"
+    ]
+   }
+  },
+  "mt-montana-dakota-utilities": {
+   "name": "Montana-Dakota Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-montana-dakota-utilities"
+    ]
+   }
+  },
+  "mt-north-western-corp": {
+   "name": "NorthWestern Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-north-western-corp"
+    ]
+   }
+  },
+  "mt-north-western-energy-llc": {
+   "name": "NorthWestern Energy LLC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-north-western-energy-llc"
+    ]
+   }
+  },
+  "mt-northern-lights": {
+   "name": "Northern Lights",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-northern-lights"
+    ]
+   }
+  },
+  "mt-norval-electric-cooperative": {
+   "name": "Norval Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-norval-electric-cooperative"
+    ]
+   }
+  },
+  "mt-park-electric-cooperative": {
+   "name": "Park Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-park-electric-cooperative"
+    ]
+   }
+  },
+  "mt-powder-river-energy-corp": {
+   "name": "Powder River Energy Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-powder-river-energy-corp"
+    ]
+   }
+  },
+  "mt-quit-carbon-mt": {
+   "name": "QuitCarbon-MT",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mt-ravalli-county-electric-cooperative": {
+   "name": "Ravalli County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-ravalli-county-electric-cooperative"
+    ]
+   }
+  },
+  "mt-sheridan-electric-cooperative": {
+   "name": "Sheridan Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-sheridan-electric-cooperative"
+    ]
+   }
+  },
+  "mt-southeast-electric-cooperative": {
+   "name": "Southeast Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-southeast-electric-cooperative"
+    ]
+   }
+  },
+  "mt-sun-river-electric-cooperative": {
+   "name": "Sun River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-sun-river-electric-cooperative"
+    ]
+   }
+  },
+  "mt-tongue-river-electric-cooperative": {
+   "name": "Tongue River Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-tongue-river-electric-cooperative"
+    ]
+   }
+  },
+  "mt-usbia-mission-valley-power": {
+   "name": "USBIA-Mission Valley Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-usbia-mission-valley-power"
+    ]
+   }
+  },
+  "mt-vigilante-electric-cooperative": {
+   "name": "Vigilante Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-vigilante-electric-cooperative"
+    ]
+   }
+  },
+  "mt-yellowstone-valley-electric-cooperative": {
+   "name": "Yellowstone Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mt-yellowstone-valley-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms": {
+   "name": "Flathead Electric Energy Efficiency Rebate Programs",
+   "url": "https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/",
+   "authority": "mt-flathead-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates": {
+   "name": "Residential Energy Efficiency Rebates",
+   "url": "https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/",
+   "authority": "mt-missoula-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "mt_northwesternEnergyLlc_northWesternElectricRebatesAndIncentives": {
+   "name": "NorthWestern Electric Rebates and Incentives",
+   "url": "https://www.northwesternenergy.com/billing-payment/ways-to-save/rebates-incentives",
+   "authority": "mt-north-western-energy-llc",
+   "authority_type": "utility"
+  },
+  "mt_quitcarbon-Mt_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "mt-quit-carbon-mt",
+   "authority_type": "other"
+  },
+  "mt_usbia-MissionValleyPower_missionValleyConservationRebates": {
+   "name": "Mission Valley Conservation Rebates",
+   "url": "https://missionvalleypower.org/conservation-form/",
+   "authority": "mt-usbia-mission-valley-power",
+   "authority_type": "utility"
+  },
+  "mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates": {
+   "name": "Yellowstone Valley Rebates",
+   "url": "https://www.yvec.com/member-services/rebates/",
+   "authority": "mt-yellowstone-valley-electric-cooperative",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Beaverhead County": "30001",
+  "Big Horn County": "30003",
+  "Blaine County": "30005",
+  "Broadwater County": "30007",
+  "Carbon County": "30009",
+  "Carter County": "30011",
+  "Cascade County": "30013",
+  "Chouteau County": "30015",
+  "Custer County": "30017",
+  "Daniels County": "30019",
+  "Dawson County": "30021",
+  "Deer Lodge County": "30023",
+  "Fallon County": "30025",
+  "Fergus County": "30027",
+  "Flathead County": "30029",
+  "Gallatin County": "30031",
+  "Garfield County": "30033",
+  "Glacier County": "30035",
+  "Golden Valley County": "30037",
+  "Granite County": "30039",
+  "Hill County": "30041",
+  "Jefferson County": "30043",
+  "Judith Basin County": "30045",
+  "Lake County": "30047",
+  "Lewis and Clark County": "30049",
+  "Liberty County": "30051",
+  "Lincoln County": "30053",
+  "Madison County": "30057",
+  "McCone County": "30055",
+  "Meagher County": "30059",
+  "Mineral County": "30061",
+  "Missoula County": "30063",
+  "Musselshell County": "30065",
+  "Park County": "30067",
+  "Petroleum County": "30069",
+  "Phillips County": "30071",
+  "Pondera County": "30073",
+  "Powder River County": "30075",
+  "Powell County": "30077",
+  "Prairie County": "30079",
+  "Ravalli County": "30081",
+  "Richland County": "30083",
+  "Roosevelt County": "30085",
+  "Rosebud County": "30087",
+  "Sanders County": "30089",
+  "Sheridan County": "30091",
+  "Silver Bow County": "30093",
+  "Stillwater County": "30095",
+  "Sweet Grass County": "30097",
+  "Teton County": "30099",
+  "Toole County": "30101",
+  "Treasure County": "30103",
+  "Valley County": "30105",
+  "Wheatland County": "30107",
+  "Wibaux County": "30109",
+  "Yellowstone County": "30111"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"MT-2","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1560},"text":"$1,560 rebate on a variable speed air-source heat pump for homes with electric forced air furnace as primary heating source.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/air-source-heat-pumps/"}},
+{"id":"MT-3","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":1560},"text":"$600 rebate on a variable speed air-source heat pump for homes with electric resistance heat as primary heating source.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/air-source-heat-pumps/"}},
+{"id":"MT-4","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on variable speed air-source heat pumps for homes with existing ducted air source heat pumps, ductless heat pump, or non-electric furnace.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/air-source-heat-pumps/"}},
+{"id":"MT-5","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1250},"text":"$1,250 rebate on air-source heat pump for homes with electric forced air furnace as primary heating source.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/air-source-heat-pumps/"}},
+{"id":"MT-6","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":920},"text":"$920 rebate on a ductless heat pump for homes with electric forced air furnace or electric resistance heat as primary heating source.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/air-source-heat-pumps/"}},
+{"id":"MT-7","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000},"text":"$3,000 rebate on a ground-source heat pump replacing any other heating system in existing homes.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/ground-source-heat-pumps/"}},
+{"id":"MT-8","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for upgrading your existing ground-source heat pump system.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/heat-pumps/ground-source-heat-pumps/"}},
+{"id":"MT-9","in_force_from":null,"in_force_until":null,"program":"mt_northwesternEnergyLlc_northWesternElectricRebatesAndIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000,"maximum":3000},"text":"Up to $3000 rebate for heat pump water heater.","source":{"cite":"NorthWestern Electric Rebates and Incentives","url":"https://northwesternenergyhpwh.com/"}},
+{"id":"MT-10","in_force_from":null,"in_force_until":null,"program":"mt_flatheadElectricCooperative_flatheadElectricEnergyEfficiencyRebatePrograms","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on an ENERGY STAR-certified clothes dryer.","source":{"cite":"Flathead Electric Energy Efficiency Rebate Programs","url":"https://www.flatheadelectric.com/energy-solutions/energy-efficiency-rebate-programs/residential-rebate-programs/energy-star-washers-dryers/"}},
+{"id":"MT-11","in_force_from":null,"in_force_until":null,"program":"mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 water heater rebate if replacing a gas or propane water heater or installed in new residence.","source":{"cite":"Yellowstone Valley Rebates","url":"https://www.yvec.com/member-services/rebates/water-heater-rebate/"}},
+{"id":"MT-12","in_force_from":null,"in_force_until":null,"program":"mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 water heater rebate if replacing an existing electric water heater.","source":{"cite":"Yellowstone Valley Rebates","url":"https://www.yvec.com/member-services/rebates/water-heater-rebate/"}},
+{"id":"MT-13","in_force_from":null,"in_force_until":null,"program":"mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton","maximum":1000},"text":"$200 per ton up to $1,000 rebate on for ground-source heat pumps.","source":{"cite":"Yellowstone Valley Rebates","url":"https://www.yvec.com/member-services/rebates/geothermal-heat-pump-rebate/"}},
+{"id":"MT-14","in_force_from":null,"in_force_until":null,"program":"mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton","maximum":800},"text":"$200 per ton up to $800 rebate for adding am air-source heat pump to your existing heating system.","source":{"cite":"Yellowstone Valley Rebates","url":"https://www.yvec.com/member-services/rebates/add-on-heat-pump-rebate/"}},
+{"id":"MT-15","in_force_from":null,"in_force_until":null,"program":"mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on an ENERGY STAR-certified clothes dryer.","source":{"cite":"Yellowstone Valley Rebates","url":"https://www.yvec.com/member-services/rebates/energy-star-rebate/"}},
+{"id":"MT-16","in_force_from":null,"in_force_until":null,"program":"mt_yellowstoneValleyElectricCooperative_yellowstoneValleyRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate on an ENERGY STAR-certified washer/dryer.","source":{"cite":"Yellowstone Valley Rebates","url":"https://www.yvec.com/member-services/rebates/energy-star-rebate/"}},
+{"id":"MT-17","in_force_from":null,"in_force_until":null,"program":"mt_usbia-MissionValleyPower_missionValleyConservationRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1400},"text":"$1,400 rebate per qualifying heat pump water heater.","source":{"cite":"Mission Valley Conservation Rebates","url":"https://missionvalleypower.org/heat-pump-water-heater-rebate-application-form/"}},
+{"id":"MT-18","in_force_from":null,"in_force_until":null,"program":"mt_usbia-MissionValleyPower_missionValleyConservationRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on an ENERGY STAR-certified clothes dryer.","source":{"cite":"Mission Valley Conservation Rebates","url":"https://missionvalleypower.org/appliance-application-form/"}},
+{"id":"MT-19","in_force_from":null,"in_force_until":null,"program":"mt_usbia-MissionValleyPower_missionValleyConservationRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":920},"text":"$920 ductless heat pump rebate if only electric heat is present.","source":{"cite":"Mission Valley Conservation Rebates","url":"https://missionvalleypower.org/ductless-heat-pump-rebate-form/"}},
+{"id":"MT-20","in_force_from":null,"in_force_until":null,"program":"mt_usbia-MissionValleyPower_missionValleyConservationRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450},"text":"$450 ductless heat pump rebate for homes where there is a non-electric auxiliary heat source.","source":{"cite":"Mission Valley Conservation Rebates","url":"https://missionvalleypower.org/ductless-heat-pump-rebate-form/"}},
+{"id":"MT-21","in_force_from":null,"in_force_until":null,"program":"mt_usbia-MissionValleyPower_missionValleyConservationRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate for ground source heat pump.","source":{"cite":"Mission Valley Conservation Rebates","url":"https://missionvalleypower.org/ground-source-heat-pump-rebate-form/"}},
+{"id":"MT-22","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on an ENERGY STAR-certified clothes dryer.","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/energy-star-appliances/"}},
+{"id":"MT-23","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1800,"minimum":1400,"maximum":1800},"text":"$1,400 – $1,800 rebate for qualified installations of heat pump water heaters which replace existing electric storage water heaters","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/energy-star-appliances/"}},
+{"id":"MT-24","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on an ENERGY STAR-certified clothes dryer.","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/energy-star-appliances/"}},
+{"id":"MT-25","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":920},"text":"$920 rebate for qualifying ductless heat pumps.","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/ductless-heat-pumps/"}},
+{"id":"MT-26","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for ground source heat pump upgrade (compressor only replacement).","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/ground-source-heat-pumps/"}},
+{"id":"MT-27","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000},"text":"$3,000 rebate for ground source heat pump upgrade or conversion without Desuperheater.","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/ground-source-heat-pumps/"}},
+{"id":"MT-28","in_force_from":null,"in_force_until":null,"program":"mt_missoulaElectricCooperative_residentialEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3500},"text":"$3,500 rebate for ground source heat pump upgrade or conversion with Desuperheater.","source":{"cite":"Residential Energy Efficiency Rebates","url":"https://missoulaelectric.com/energy-efficiency/residential-energy-efficiency/ground-source-heat-pumps/"}}
+ ]
+}

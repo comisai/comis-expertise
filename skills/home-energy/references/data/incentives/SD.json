@@ -1,0 +1,581 @@
+{
+ "about": "Rewiring America incentive data for South Dakota, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "sd-badger-sd-city-of": {
+   "name": "Badger SD (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-badger-sd-city-of"
+    ]
+   }
+  },
+  "sd-black-hills-electric-cooperative": {
+   "name": "Black Hills Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-black-hills-electric-cooperative"
+    ]
+   }
+  },
+  "sd-black-hills-power": {
+   "name": "Black Hills Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-black-hills-power"
+    ]
+   }
+  },
+  "sd-bon-homme-yankton-electric-association": {
+   "name": "Bon Homme Yankton Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-bon-homme-yankton-electric-association"
+    ]
+   }
+  },
+  "sd-butte-electric-cooperative": {
+   "name": "Butte Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-butte-electric-cooperative"
+    ]
+   }
+  },
+  "sd-cam-wal-electric-cooperative": {
+   "name": "Cam Wal Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-cam-wal-electric-cooperative"
+    ]
+   }
+  },
+  "sd-central-electric-cooperative": {
+   "name": "Central Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-central-electric-cooperative"
+    ]
+   }
+  },
+  "sd-charles-mix-electric-association": {
+   "name": "Charles Mix Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-charles-mix-electric-association"
+    ]
+   }
+  },
+  "sd-cherry-todd-electric-cooperative": {
+   "name": "Cherry-Todd Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-cherry-todd-electric-cooperative"
+    ]
+   }
+  },
+  "sd-city-of-beresford": {
+   "name": "City of Beresford",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-beresford"
+    ]
+   }
+  },
+  "sd-city-of-brookings": {
+   "name": "City of Brookings",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-brookings"
+    ]
+   }
+  },
+  "sd-city-of-flandreau": {
+   "name": "City of Flandreau",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-flandreau"
+    ]
+   }
+  },
+  "sd-city-of-fort-pierre": {
+   "name": "City of Fort Pierre",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-fort-pierre"
+    ]
+   }
+  },
+  "sd-city-of-madison": {
+   "name": "City of Madison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-madison"
+    ]
+   }
+  },
+  "sd-city-of-miller": {
+   "name": "City of Miller",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-miller"
+    ]
+   }
+  },
+  "sd-city-of-pierre": {
+   "name": "City of Pierre",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-pierre"
+    ]
+   }
+  },
+  "sd-city-of-sioux-falls": {
+   "name": "City of Sioux Falls",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-sioux-falls"
+    ]
+   }
+  },
+  "sd-city-of-vermillion": {
+   "name": "City of Vermillion",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-vermillion"
+    ]
+   }
+  },
+  "sd-city-of-volga": {
+   "name": "City of Volga",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-city-of-volga"
+    ]
+   }
+  },
+  "sd-clay-union-electric-corp": {
+   "name": "Clay-Union Electric Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-clay-union-electric-corp"
+    ]
+   }
+  },
+  "sd-codington-clark-electric-cooperative": {
+   "name": "Codington-Clark Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-codington-clark-electric-cooperative"
+    ]
+   }
+  },
+  "sd-dakota-energy-cooperative": {
+   "name": "Dakota Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-dakota-energy-cooperative"
+    ]
+   }
+  },
+  "sd-douglas-electric-cooperative": {
+   "name": "Douglas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-douglas-electric-cooperative"
+    ]
+   }
+  },
+  "sd-fem-electric-association": {
+   "name": "FEM Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-fem-electric-association"
+    ]
+   }
+  },
+  "sd-grand-electric-cooperative": {
+   "name": "Grand Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-grand-electric-cooperative"
+    ]
+   }
+  },
+  "sd-h-d-electric-cooperative": {
+   "name": "H-D Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-h-d-electric-cooperative"
+    ]
+   }
+  },
+  "sd-la-creek-electric-association": {
+   "name": "LaCreek Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-la-creek-electric-association"
+    ]
+   }
+  },
+  "sd-lake-region-electric-association": {
+   "name": "Lake Region Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-lake-region-electric-association"
+    ]
+   }
+  },
+  "sd-mid-american-energy": {
+   "name": "MidAmerican Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-mid-american-energy"
+    ]
+   }
+  },
+  "sd-montana-dakota-utilities": {
+   "name": "Montana-Dakota Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-montana-dakota-utilities"
+    ]
+   }
+  },
+  "sd-moreau-grand-electric-cooperative": {
+   "name": "Moreau-Grand Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-moreau-grand-electric-cooperative"
+    ]
+   }
+  },
+  "sd-nebraska-public-power-district": {
+   "name": "Nebraska Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-nebraska-public-power-district"
+    ]
+   }
+  },
+  "sd-north-western-corp": {
+   "name": "NorthWestern Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-north-western-corp"
+    ]
+   }
+  },
+  "sd-northern-electric-cooperative": {
+   "name": "Northern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-northern-electric-cooperative"
+    ]
+   }
+  },
+  "sd-oahe-electric-cooperative": {
+   "name": "Oahe Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-oahe-electric-cooperative"
+    ]
+   }
+  },
+  "sd-otter-tail-power": {
+   "name": "Otter Tail Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-otter-tail-power"
+    ]
+   }
+  },
+  "sd-quit-carbon-sd": {
+   "name": "QuitCarbon-SD",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "sd-rosebud-electric-cooperative": {
+   "name": "Rosebud Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-rosebud-electric-cooperative"
+    ]
+   }
+  },
+  "sd-sioux-valley-sw-electric-cooperative": {
+   "name": "Sioux Valley SW Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-sioux-valley-sw-electric-cooperative"
+    ]
+   }
+  },
+  "sd-southeastern-electric-cooperative": {
+   "name": "Southeastern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-southeastern-electric-cooperative"
+    ]
+   }
+  },
+  "sd-traverse-electric-cooperative": {
+   "name": "Traverse Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-traverse-electric-cooperative"
+    ]
+   }
+  },
+  "sd-union-county-electric-cooperative": {
+   "name": "Union County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-union-county-electric-cooperative"
+    ]
+   }
+  },
+  "sd-watertown-municipal-utilities": {
+   "name": "Watertown Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-watertown-municipal-utilities"
+    ]
+   }
+  },
+  "sd-west-central-electric-cooperative": {
+   "name": "West Central Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-west-central-electric-cooperative"
+    ]
+   }
+  },
+  "sd-west-river-electric-association": {
+   "name": "West River Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-west-river-electric-association"
+    ]
+   }
+  },
+  "sd-whetstone-valley-electric-cooperative": {
+   "name": "Whetstone Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-whetstone-valley-electric-cooperative"
+    ]
+   }
+  },
+  "sd-winner-municipal-utility": {
+   "name": "Winner Municipal Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-winner-municipal-utility"
+    ]
+   }
+  },
+  "sd-xcel-energy": {
+   "name": "Xcel Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "sd-xcel-energy"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "sd_blackHillsPower_bHEResidentialRebateProgram": {
+   "name": "BHE Residential Rebate Program",
+   "url": "https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/south-dakota-electric-residential-rebates",
+   "authority": "sd-black-hills-power",
+   "authority_type": "utility"
+  },
+  "sd_otterTailPower_oTPCRebatesAndSavings": {
+   "name": "OTPC Rebates and Savings",
+   "url": "https://www.otpco.com/ways-to-save/residential/programs/",
+   "authority": "sd-otter-tail-power",
+   "authority_type": "utility"
+  },
+  "sd_quitcarbon-Sd_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "sd-quit-carbon-sd",
+   "authority_type": "other"
+  },
+  "sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions": {
+   "name": "Sioux Valley Energy Solutions",
+   "url": "https://siouxvalleyenergy.com/programs-and-rebates",
+   "authority": "sd-sioux-valley-sw-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sd_southeasternElectricCooperative_southeasternElectricMemberRebatesAndIncentives": {
+   "name": "Southeastern Electric Member Rebates & Incentives",
+   "url": "https://southeasternelectric.com/member-rebates-incentives/",
+   "authority": "sd-southeastern-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "sd_westRiverElectricAssociation_westRiverHeatPumpRebate": {
+   "name": "West River Heat Pump Rebate",
+   "url": "https://westriver.coop/air-source-heat-pumps",
+   "authority": "sd-west-river-electric-association",
+   "authority_type": "utility"
+  },
+  "sd_xcelEnergy_xEResidentialServices": {
+   "name": "XE Residential Services",
+   "url": "https://sd.my.xcelenergy.com/s/residential",
+   "authority": "sd-xcel-energy",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Aurora County": "46003",
+  "Beadle County": "46005",
+  "Bennett County": "46007",
+  "Bon Homme County": "46009",
+  "Brookings County": "46011",
+  "Brown County": "46013",
+  "Brule County": "46015",
+  "Buffalo County": "46017",
+  "Butte County": "46019",
+  "Campbell County": "46021",
+  "Charles Mix County": "46023",
+  "Clark County": "46025",
+  "Clay County": "46027",
+  "Codington County": "46029",
+  "Corson County": "46031",
+  "Custer County": "46033",
+  "Davison County": "46035",
+  "Day County": "46037",
+  "Deuel County": "46039",
+  "Dewey County": "46041",
+  "Douglas County": "46043",
+  "Edmunds County": "46045",
+  "Fall River County": "46047",
+  "Faulk County": "46049",
+  "Grant County": "46051",
+  "Gregory County": "46053",
+  "Haakon County": "46055",
+  "Hamlin County": "46057",
+  "Hand County": "46059",
+  "Hanson County": "46061",
+  "Harding County": "46063",
+  "Hughes County": "46065",
+  "Hutchinson County": "46067",
+  "Hyde County": "46069",
+  "Jackson County": "46071",
+  "Jerauld County": "46073",
+  "Jones County": "46075",
+  "Kingsbury County": "46077",
+  "Lake County": "46079",
+  "Lawrence County": "46081",
+  "Lincoln County": "46083",
+  "Lyman County": "46085",
+  "Marshall County": "46091",
+  "McCook County": "46087",
+  "McPherson County": "46089",
+  "Meade County": "46093",
+  "Mellette County": "46095",
+  "Miner County": "46097",
+  "Minnehaha County": "46099",
+  "Moody County": "46101",
+  "Oglala Lakota County": "46102",
+  "Pennington County": "46103",
+  "Perkins County": "46105",
+  "Potter County": "46107",
+  "Roberts County": "46109",
+  "Sanborn County": "46111",
+  "Spink County": "46115",
+  "Stanley County": "46117",
+  "Sully County": "46119",
+  "Todd County": "46121",
+  "Tripp County": "46123",
+  "Turner County": "46125",
+  "Union County": "46127",
+  "Walworth County": "46129",
+  "Yankton County": "46135",
+  "Ziebach County": "46137"
+ },
+ "relationships": {
+  "prerequisites": {
+   "SD-4": {
+    "allOf": [
+     "SD-3"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"SD-1","in_force_from":null,"in_force_until":null,"program":"sd_westRiverElectricAssociation_westRiverHeatPumpRebate","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","maximum":750},"text":"$250 per ton (up to $750) rebate on a qualifying air-source heat pump system.","source":{"cite":"West River Heat Pump Rebate","url":"https://westriver.coop/air-source-heat-pumps"}},
+{"id":"SD-2","in_force_from":null,"in_force_until":null,"program":"sd_westRiverElectricAssociation_westRiverHeatPumpRebate","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","maximum":1000},"text":"$250 per ton (up to $1,00) rebate on a qualifying ground-source heat pump system.","source":{"cite":"West River Heat Pump Rebate","url":"https://westriver.coop/air-source-heat-pumps"}},
+{"id":"SD-3","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on qualifying Marathon water heaters in 85 and 100-gallon options.  Must participate in load management program.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-4","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate on additional Marathon water heater with load management.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-5","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate on qualifying air-source heat pump with electric back-up.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-6","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on qualifying air-source heat pump.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-7","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate on qualifying ground-source heat pump.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-8","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on qualifying ductless air-source heat pump.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-9","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["new_electric_vehicle"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on qualifying battery electric vehicle purchase or lease after enrolling in Time of use Rate or Vehicle Plug-In Rate.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}},
+{"id":"SD-10","in_force_from":null,"in_force_until":null,"program":"sd_siouxValleySwElectricCooperative_siouxValleyEnergySolutions","items":["new_plugin_hybrid_vehicle"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate on qualifying plug-in hybrid electric vehicle purchase or lease after enrolling in Time of use Rate or Vehicle Plug-In Rate.","source":{"cite":"Sioux Valley Energy Solutions","url":"https://siouxvalleyenergy.com/energy-solutions-catalog"}}
+ ]
+}

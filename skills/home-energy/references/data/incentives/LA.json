@@ -1,0 +1,380 @@
+{
+ "about": "Rewiring America incentive data for Louisiana, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "la-beauregard-electric-cooperative": {
+   "name": "Beauregard Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-beauregard-electric-cooperative"
+    ]
+   }
+  },
+  "la-city-of-abbeville": {
+   "name": "City of Abbeville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-city-of-abbeville"
+    ]
+   }
+  },
+  "la-city-of-alexandria": {
+   "name": "City of Alexandria",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-city-of-alexandria"
+    ]
+   }
+  },
+  "la-city-of-lafayette": {
+   "name": "City of Lafayette",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-city-of-lafayette"
+    ]
+   }
+  },
+  "la-city-of-minden": {
+   "name": "City of Minden",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-city-of-minden"
+    ]
+   }
+  },
+  "la-city-of-natchitoches": {
+   "name": "City of Natchitoches",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-city-of-natchitoches"
+    ]
+   }
+  },
+  "la-city-of-ruston": {
+   "name": "City of Ruston",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-city-of-ruston"
+    ]
+   }
+  },
+  "la-claiborne-electric-cooperative": {
+   "name": "Claiborne Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-claiborne-electric-cooperative"
+    ]
+   }
+  },
+  "la-cleco-power-llc": {
+   "name": "Cleco Power LLC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-cleco-power-llc"
+    ]
+   }
+  },
+  "la-concordia-electric-cooperative": {
+   "name": "Concordia Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-concordia-electric-cooperative"
+    ]
+   }
+  },
+  "la-dixie-electric-membership-corp": {
+   "name": "Dixie Electric Membership Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-dixie-electric-membership-corp"
+    ]
+   }
+  },
+  "la-entergy-gulf-states-louisiana": {
+   "name": "Entergy Gulf States Louisiana",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-entergy-gulf-states-louisiana"
+    ]
+   }
+  },
+  "la-entergy-louisiana": {
+   "name": "Entergy Louisiana",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-entergy-louisiana"
+    ]
+   }
+  },
+  "la-entergy-new-orleans": {
+   "name": "Entergy New Orleans",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-entergy-new-orleans"
+    ]
+   }
+  },
+  "la-jefferson-davis-electric-cooperative": {
+   "name": "Jefferson Davis Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-jefferson-davis-electric-cooperative"
+    ]
+   }
+  },
+  "la-lafayette-utilities-system": {
+   "name": "Lafayette Utilities System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-lafayette-utilities-system"
+    ]
+   }
+  },
+  "la-morgan-city": {
+   "name": "Morgan City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-morgan-city"
+    ]
+   }
+  },
+  "la-northeast-louisiana-power-cooperative": {
+   "name": "Northeast Louisiana Power Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-northeast-louisiana-power-cooperative"
+    ]
+   }
+  },
+  "la-panola-harrison-electric-cooperative": {
+   "name": "Panola-Harrison Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-panola-harrison-electric-cooperative"
+    ]
+   }
+  },
+  "la-pointe-coupee-electric-member-corp": {
+   "name": "Pointe Coupee Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-pointe-coupee-electric-member-corp"
+    ]
+   }
+  },
+  "la-quit-carbon-la": {
+   "name": "QuitCarbon-LA",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "la-south-louisiana-electric-cooperative-association": {
+   "name": "South Louisiana Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-south-louisiana-electric-cooperative-association"
+    ]
+   }
+  },
+  "la-southwest-louisiana-emc": {
+   "name": "Southwest Louisiana EMC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-southwest-louisiana-emc"
+    ]
+   }
+  },
+  "la-southwestern-electric-power": {
+   "name": "Southwestern Electric Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-southwestern-electric-power"
+    ]
+   }
+  },
+  "la-terrebonne-parish-consolidated-government": {
+   "name": "Terrebonne Parish Consolidated Government",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-terrebonne-parish-consolidated-government"
+    ]
+   }
+  },
+  "la-washington-st-tammany-electric-cooperative": {
+   "name": "Washington-St. Tammany Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "la-washington-st-tammany-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "la_clecoPowerLlc_powerWiseResidentialProgram": {
+   "name": "Power Wise Residential Program",
+   "url": "https://www.cleco.com/residential-commercial/energy-efficiency-renewables/power-wise/residential",
+   "authority": "la-cleco-power-llc",
+   "authority_type": "utility"
+  },
+  "la_entergyLouisiana_eTECH": {
+   "name": "eTECH",
+   "url": "https://entergyetech.com/",
+   "authority": "la-entergy-louisiana",
+   "authority_type": "utility"
+  },
+  "la_entergyLouisiana_entergyLouisianaEnergySmart": {
+   "name": "Entergy Louisiana Energy Smart",
+   "url": "https://www.entergy-louisiana.com/energy-efficiency-program/residential/",
+   "authority": "la-entergy-louisiana",
+   "authority_type": "utility"
+  },
+  "la_entergyNewOrleans_eTECH": {
+   "name": "eTECH",
+   "url": "https://entergyetech.com/",
+   "authority": "la-entergy-new-orleans",
+   "authority_type": "utility"
+  },
+  "la_entergyNewOrleans_entergyNewOrleansEnergySmart": {
+   "name": "Entergy New Orleans Energy Smart",
+   "url": "https://energysmartnola.info/residents/",
+   "authority": "la-entergy-new-orleans",
+   "authority_type": "utility"
+  },
+  "la_quitcarbon-La_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "la-quit-carbon-la",
+   "authority_type": "other"
+  },
+  "la_southwesternElectricPower_southwesternElectricEfficientProductsRebates": {
+   "name": "Southwestern Electric Efficient Products Rebates",
+   "url": "https://www.swepco.com/savings/home/money/rebates/",
+   "authority": "la-southwestern-electric-power",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Acadia Parish": "22001",
+  "Allen Parish": "22003",
+  "Ascension Parish": "22005",
+  "Assumption Parish": "22007",
+  "Avoyelles Parish": "22009",
+  "Beauregard Parish": "22011",
+  "Bienville Parish": "22013",
+  "Bossier Parish": "22015",
+  "Caddo Parish": "22017",
+  "Calcasieu Parish": "22019",
+  "Caldwell Parish": "22021",
+  "Cameron Parish": "22023",
+  "Catahoula Parish": "22025",
+  "Claiborne Parish": "22027",
+  "Concordia Parish": "22029",
+  "De Soto Parish": "22031",
+  "East Baton Rouge Parish": "22033",
+  "East Carroll Parish": "22035",
+  "East Feliciana Parish": "22037",
+  "Evangeline Parish": "22039",
+  "Franklin Parish": "22041",
+  "Grant Parish": "22043",
+  "Iberia Parish": "22045",
+  "Iberville Parish": "22047",
+  "Jackson Parish": "22049",
+  "Jefferson Davis Parish": "22053",
+  "Jefferson Parish": "22051",
+  "LaSalle Parish": "22059",
+  "Lafayette Parish": "22055",
+  "Lafourche Parish": "22057",
+  "Lincoln Parish": "22061",
+  "Livingston Parish": "22063",
+  "Madison Parish": "22065",
+  "Morehouse Parish": "22067",
+  "Natchitoches Parish": "22069",
+  "Orleans Parish": "22071",
+  "Ouachita Parish": "22073",
+  "Plaquemines Parish": "22075",
+  "Pointe Coupee Parish": "22077",
+  "Rapides Parish": "22079",
+  "Red River Parish": "22081",
+  "Richland Parish": "22083",
+  "Sabine Parish": "22085",
+  "St. Bernard Parish": "22087",
+  "St. Charles Parish": "22089",
+  "St. Helena Parish": "22091",
+  "St. James Parish": "22093",
+  "St. John the Baptist Parish": "22095",
+  "St. Landry Parish": "22097",
+  "St. Martin Parish": "22099",
+  "St. Mary Parish": "22101",
+  "St. Tammany Parish": "22103",
+  "Tangipahoa Parish": "22105",
+  "Tensas Parish": "22107",
+  "Terrebonne Parish": "22109",
+  "Union Parish": "22111",
+  "Vermilion Parish": "22113",
+  "Vernon Parish": "22115",
+  "Washington Parish": "22117",
+  "Webster Parish": "22119",
+  "West Baton Rouge Parish": "22121",
+  "West Carroll Parish": "22123",
+  "West Feliciana Parish": "22125",
+  "Winn Parish": "22127"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"LA-1","in_force_from":null,"in_force_until":null,"program":"la_entergyLouisiana_entergyLouisianaEnergySmart","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Entergy Louisiana Energy Smart","url":"https://www.entergylouisiana.com/energyefficiency/residential/appliances"}},
+{"id":"LA-2","in_force_from":null,"in_force_until":null,"program":"la_entergyLouisiana_entergyLouisianaEnergySmart","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":250,"maximum":500},"text":"Up to $500 rebate on ENERGY STAR-certified air-source heat pumps.","source":{"cite":"Entergy Louisiana Energy Smart","url":"https://www.entergylouisiana.com/energyefficiency/residential/ac"}},
+{"id":"LA-3","in_force_from":null,"in_force_until":null,"program":"la_entergyLouisiana_entergyLouisianaEnergySmart","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate on ENERGY STAR-certified mini-split heat pumps.","source":{"cite":"Entergy Louisiana Energy Smart","url":"https://www.entergylouisiana.com/energyefficiency/residential/ac"}},
+{"id":"LA-4","in_force_from":null,"in_force_until":null,"program":"la_clecoPowerLlc_powerWiseResidentialProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate for a newly installed ENERGY STAR certified geothermal heat pump system.","source":{"cite":"Power Wise Residential Program","url":"https://www.cleco.com/residential-commercial/energy-efficiency-renewables/power-wise/residential-rebates"}},
+{"id":"LA-5","in_force_from":null,"in_force_until":null,"program":"la_clecoPowerLlc_powerWiseResidentialProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3500},"text":"Up to $3,500 rebate when upgrading an air conditioning system to a new, qualifying heat pump system.","source":{"cite":"Power Wise Residential Program","url":"https://www.cleco.com/residential-commercial/energy-efficiency-renewables/power-wise/residential-rebates"}},
+{"id":"LA-6","in_force_from":null,"in_force_until":null,"program":"la_clecoPowerLlc_powerWiseResidentialProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for a newly installed ENERGY STAR certified heat pump water heater.","source":{"cite":"Power Wise Residential Program","url":"https://www.cleco.com/residential-commercial/energy-efficiency-renewables/power-wise/residential-rebates"}},
+{"id":"LA-7","in_force_from":null,"in_force_until":null,"program":"la_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"Up to $100 rebate on ENERGY STAR-certified clothes dryers.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://swepcosolutions.com/rebates/energy-star-clothes-dryers/"}},
+{"id":"LA-8","in_force_from":null,"in_force_until":null,"program":"la_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Up to $3,500 per unit rebate on qualifying heat pumps.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://www.swepco.com/savings/home/money/rebates/"}},
+{"id":"LA-9","in_force_from":null,"in_force_until":null,"program":"la_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1150},"text":"Up to $1,150 rebate on ENERGY STAR-certified heat pump water heaters.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://swepcosolutions.com/rebates/energy-star-heat-pump-water-heaters-1150/"}},
+{"id":"LA-10","in_force_from":null,"in_force_until":null,"program":"la_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Up to $250 per charger for ENERGY STAR-certified Level 2 EV chargers.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://swepcosolutions.com/rebates/energy-star-level-2-ev-charging-station/"}},
+{"id":"LA-11","in_force_from":null,"in_force_until":null,"program":"la_entergyNewOrleans_entergyNewOrleansEnergySmart","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Up to $250 rebate on ENERGY STAR-certified air-source heat pumps.","source":{"cite":"Entergy New Orleans Energy Smart","url":"https://energysmartnola.info/a-c-solutions/"}},
+{"id":"LA-12","in_force_from":null,"in_force_until":null,"program":"la_entergyNewOrleans_entergyNewOrleansEnergySmart","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate on ENERGY STAR-certified mini-split heat pumps replacing electric strip heat.","source":{"cite":"Entergy New Orleans Energy Smart","url":"https://energysmartnola.info/a-c-solutions/"}},
+{"id":"LA-13","in_force_from":null,"in_force_until":null,"program":"la_entergyNewOrleans_entergyNewOrleansEnergySmart","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate on ENERGY STAR-certified heat pump water heater. Limit 4 per customer per year.","source":{"cite":"Entergy New Orleans Energy Smart","url":"https://energysmartnola.info/a-c-solutions/"}},
+{"id":"LA-14","in_force_from":null,"in_force_until":null,"program":"la_entergyNewOrleans_entergyNewOrleansEnergySmart","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on ENERGY STAR-certified heat pump clothes dryer. Limit 2 per customer per year.","source":{"cite":"Entergy New Orleans Energy Smart","url":"https://energysmartnola.info/residential-appliances/#chooseappliance"}},
+{"id":"LA-15","in_force_from":null,"in_force_until":null,"program":"la_entergyNewOrleans_entergyNewOrleansEnergySmart","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate on ENERGY STAR-certified electric clothes dryer. Limit 2 per customer per year.","source":{"cite":"Entergy New Orleans Energy Smart","url":"https://energysmartnola.info/residential-appliances/#chooseappliance"}},
+{"id":"LA-16","in_force_from":null,"in_force_until":null,"program":"la_entergyNewOrleans_entergyNewOrleansEnergySmart","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$50-100 discounts on ENERGY STAR-certified Level 2 electric vehicle (EV) chargers through Energy Smart Online Marketplace.","source":{"cite":"Entergy New Orleans Energy Smart","url":"https://shop.energysmartnola.com/?_gl=1*1jis3zg*_gcl_au*MTAwNzA0MTU0LjE3NjEyNjIxNDE."}},
+{"id":"LA-17","in_force_from":null,"in_force_until":null,"program":"la_southwesternElectricPower_southwesternElectricEfficientProductsRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":75},"text":"Up to $75 per unit rebate on qualifying ENERGY STAR-certified smart thermostats.","source":{"cite":"Southwestern Electric Efficient Products Rebates","url":"https://www.swepco.com/savings/home/money/rebates/"}}
+ ]
+}

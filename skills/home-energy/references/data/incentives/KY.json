@@ -1,0 +1,725 @@
+{
+ "about": "Rewiring America incentive data for Kentucky, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ky-barbourville-utility-commission": {
+   "name": "Barbourville Utility Commission",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-barbourville-utility-commission"
+    ]
+   }
+  },
+  "ky-big-sandy-rural-electric-cooperative-corp": {
+   "name": "Big Sandy Rural Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-big-sandy-rural-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ky-blue-grass-energy-cooperative-corp": {
+   "name": "Blue Grass Energy Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-blue-grass-energy-cooperative-corp"
+    ]
+   }
+  },
+  "ky-city-of-bardstown": {
+   "name": "City of Bardstown",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-bardstown"
+    ]
+   }
+  },
+  "ky-city-of-benton": {
+   "name": "City of Benton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-benton"
+    ]
+   }
+  },
+  "ky-city-of-berea-municipal-utility": {
+   "name": "City of Berea Municipal Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-berea-municipal-utility"
+    ]
+   }
+  },
+  "ky-city-of-bowling-green": {
+   "name": "City of Bowling Green",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-bowling-green"
+    ]
+   }
+  },
+  "ky-city-of-frankfort": {
+   "name": "City of Frankfort",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-frankfort"
+    ]
+   }
+  },
+  "ky-city-of-franklin": {
+   "name": "City of Franklin",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-franklin"
+    ]
+   }
+  },
+  "ky-city-of-fulton": {
+   "name": "City of Fulton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-fulton"
+    ]
+   }
+  },
+  "ky-city-of-glasgow": {
+   "name": "City of Glasgow",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-glasgow"
+    ]
+   }
+  },
+  "ky-city-of-hickman": {
+   "name": "City of Hickman",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-hickman"
+    ]
+   }
+  },
+  "ky-city-of-hopkinsville": {
+   "name": "City of Hopkinsville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-hopkinsville"
+    ]
+   }
+  },
+  "ky-city-of-jellico": {
+   "name": "City of Jellico",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-jellico"
+    ]
+   }
+  },
+  "ky-city-of-mayfield-plant-board": {
+   "name": "City of Mayfield Plant Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-mayfield-plant-board"
+    ]
+   }
+  },
+  "ky-city-of-murray": {
+   "name": "City of Murray",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-murray"
+    ]
+   }
+  },
+  "ky-city-of-nicholasville": {
+   "name": "City of Nicholasville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-nicholasville"
+    ]
+   }
+  },
+  "ky-city-of-owensboro": {
+   "name": "City of Owensboro",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-owensboro"
+    ]
+   }
+  },
+  "ky-city-of-paducah": {
+   "name": "City of Paducah",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-paducah"
+    ]
+   }
+  },
+  "ky-city-of-princeton": {
+   "name": "City of Princeton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-princeton"
+    ]
+   }
+  },
+  "ky-city-of-russellville": {
+   "name": "City of Russellville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-city-of-russellville"
+    ]
+   }
+  },
+  "ky-clark-energy-cooperative": {
+   "name": "Clark Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-clark-energy-cooperative"
+    ]
+   }
+  },
+  "ky-corbin-utilities-commission": {
+   "name": "Corbin Utilities Commission",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-corbin-utilities-commission"
+    ]
+   }
+  },
+  "ky-cumberland-valley-electric": {
+   "name": "Cumberland Valley Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-cumberland-valley-electric"
+    ]
+   }
+  },
+  "ky-duke-energy-kentucky": {
+   "name": "Duke Energy Kentucky",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-duke-energy-kentucky"
+    ]
+   }
+  },
+  "ky-electric-energy": {
+   "name": "Electric Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-electric-energy"
+    ]
+   }
+  },
+  "ky-farmers-rural-electric-cooperative-corp": {
+   "name": "Farmers Rural Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-farmers-rural-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ky-fleming-mason-energy-cooperative": {
+   "name": "Fleming-Mason Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-fleming-mason-energy-cooperative"
+    ]
+   }
+  },
+  "ky-grayson-rural-electric-cooperative-corp": {
+   "name": "Grayson Rural Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-grayson-rural-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ky-henderson-city-utility-comm": {
+   "name": "Henderson City Utility Comm",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-henderson-city-utility-comm"
+    ]
+   }
+  },
+  "ky-hickman-fulton-counties-recc": {
+   "name": "Hickman-Fulton Counties RECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-hickman-fulton-counties-recc"
+    ]
+   }
+  },
+  "ky-inter-county-energy-cooperative-corp": {
+   "name": "Inter County Energy Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-inter-county-energy-cooperative-corp"
+    ]
+   }
+  },
+  "ky-jackson-energy-cooperative": {
+   "name": "Jackson Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-jackson-energy-cooperative"
+    ]
+   }
+  },
+  "ky-jackson-energy-cooperative-corp": {
+   "name": "Jackson Energy Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-jackson-energy-cooperative-corp"
+    ]
+   }
+  },
+  "ky-jackson-purchase-energy-corporation": {
+   "name": "Jackson Purchase Energy Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-jackson-purchase-energy-corporation"
+    ]
+   }
+  },
+  "ky-kenergy-corp": {
+   "name": "Kenergy Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-kenergy-corp"
+    ]
+   }
+  },
+  "ky-kentucky-power": {
+   "name": "Kentucky Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-kentucky-power"
+    ]
+   }
+  },
+  "ky-kentucky-utilities": {
+   "name": "Kentucky Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-kentucky-utilities"
+    ]
+   }
+  },
+  "ky-licking-valley-recc": {
+   "name": "Licking Valley RECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-licking-valley-recc"
+    ]
+   }
+  },
+  "ky-licking-valley-rural-ecc": {
+   "name": "Licking Valley Rural ECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-licking-valley-rural-ecc"
+    ]
+   }
+  },
+  "ky-louisville-gas-and-electric": {
+   "name": "Louisville Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-louisville-gas-and-electric"
+    ]
+   }
+  },
+  "ky-madisonville-municipal-utils": {
+   "name": "Madisonville Municipal Utils",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-madisonville-municipal-utils"
+    ]
+   }
+  },
+  "ky-meade-county-rural-ecc": {
+   "name": "Meade County Rural ECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-meade-county-rural-ecc"
+    ]
+   }
+  },
+  "ky-nolin-rural-electric-cooperative-corp": {
+   "name": "Nolin Rural Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-nolin-rural-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ky-owen-electric-cooperative": {
+   "name": "Owen Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-owen-electric-cooperative"
+    ]
+   }
+  },
+  "ky-paris-ky-city-of": {
+   "name": "Paris KY (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-paris-ky-city-of"
+    ]
+   }
+  },
+  "ky-pennyrile-rural-electric-cooperative": {
+   "name": "Pennyrile Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-pennyrile-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ky-quit-carbon-ky": {
+   "name": "QuitCarbon-KY",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ky-salt-river-electric-cooperative-corp": {
+   "name": "Salt River Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-salt-river-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ky-shelby-energy-cooperative": {
+   "name": "Shelby Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-shelby-energy-cooperative"
+    ]
+   }
+  },
+  "ky-south-kentucky-rural-ecc": {
+   "name": "South Kentucky Rural ECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-south-kentucky-rural-ecc"
+    ]
+   }
+  },
+  "ky-taylor-county-rural-ecc": {
+   "name": "Taylor County Rural ECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-taylor-county-rural-ecc"
+    ]
+   }
+  },
+  "ky-tri-county-electric-member-corp": {
+   "name": "Tri-County Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-tri-county-electric-member-corp"
+    ]
+   }
+  },
+  "ky-warren-rural-electric-cooperative-corp": {
+   "name": "Warren Rural Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-warren-rural-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ky-west-kentucky-rural-ecc": {
+   "name": "West Kentucky Rural ECC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ky-west-kentucky-rural-ecc"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ky_blueGrassEnergyCooperativeCorp_blueGrassHeatPumpRebates": {
+   "name": "Blue Grass Heat Pump Rebates",
+   "url": "https://bgenergy.com/replacing-resistance-heat",
+   "authority": "ky-blue-grass-energy-cooperative-corp",
+   "authority_type": "utility"
+  },
+  "ky_dukeEnergyKentucky_dukeEnergyHomeImprovementRebates": {
+   "name": "Duke Energy Home Improvement Rebates",
+   "url": "https://www.duke-energy.com/home/products/home-energy-improvement",
+   "authority": "ky-duke-energy-kentucky",
+   "authority_type": "utility"
+  },
+  "ky_dukeEnergyKentucky_smart$Aver": {
+   "name": "Smart $aver",
+   "url": "https://www.duke-energy.com/home/products/smart-saver",
+   "authority": "ky-duke-energy-kentucky",
+   "authority_type": "utility"
+  },
+  "ky_kentuckyPower_targetedEnergyEfficiencyProgram": {
+   "name": "Targeted Energy Efficiency Program",
+   "url": "https://www.kentuckypower.com/savings/home/targeted-energy-efficiency",
+   "authority": "ky-kentucky-power",
+   "authority_type": "utility"
+  },
+  "ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates": {
+   "name": "Louisville Gas and Electric Kentucky University Residential Rebates",
+   "url": "https://lge-ku.com/residential-rebates",
+   "authority": "ky-louisville-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ky_owenElectricCooperative_owenElectricEnergyEfficiencyRebates": {
+   "name": "Owen Electric Energy Efficiency Rebates",
+   "url": "https://owenelectric.com/energy-efficiency-rebates",
+   "authority": "ky-owen-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ky_quitcarbon-Ky_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ky-quit-carbon-ky",
+   "authority_type": "other"
+  },
+  "ky_saltRiverElectricCooperativeCorp_saltRiverHeatPumpRebates": {
+   "name": "Salt River Heat Pump Rebates",
+   "url": "https://www.srelectric.com/rebates/",
+   "authority": "ky-salt-river-electric-cooperative-corp",
+   "authority_type": "utility"
+  },
+  "ky_southKentuckyRuralEcc_southKentuckyRuralHeatPumpRetrofitProgram": {
+   "name": "South Kentucky Rural Heat Pump Retrofit Program",
+   "url": "https://www.skrecc.com/heat-pump-retrofit",
+   "authority": "ky-south-kentucky-rural-ecc",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {
+  "ky-util-lgeku": {
+   "description": "LG&E and KU are part of the PPL Corporation",
+   "area": {
+    "utilities": [
+     "ky-kentucky-utilities",
+     "ky-louisville-gas-and-electric"
+    ]
+   }
+  }
+ },
+ "counties": {
+  "Adair County": "21001",
+  "Allen County": "21003",
+  "Anderson County": "21005",
+  "Ballard County": "21007",
+  "Barren County": "21009",
+  "Bath County": "21011",
+  "Bell County": "21013",
+  "Boone County": "21015",
+  "Bourbon County": "21017",
+  "Boyd County": "21019",
+  "Boyle County": "21021",
+  "Bracken County": "21023",
+  "Breathitt County": "21025",
+  "Breckinridge County": "21027",
+  "Bullitt County": "21029",
+  "Butler County": "21031",
+  "Caldwell County": "21033",
+  "Calloway County": "21035",
+  "Campbell County": "21037",
+  "Carlisle County": "21039",
+  "Carroll County": "21041",
+  "Carter County": "21043",
+  "Casey County": "21045",
+  "Christian County": "21047",
+  "Clark County": "21049",
+  "Clay County": "21051",
+  "Clinton County": "21053",
+  "Crittenden County": "21055",
+  "Cumberland County": "21057",
+  "Daviess County": "21059",
+  "Edmonson County": "21061",
+  "Elliott County": "21063",
+  "Estill County": "21065",
+  "Fayette County": "21067",
+  "Fleming County": "21069",
+  "Floyd County": "21071",
+  "Franklin County": "21073",
+  "Fulton County": "21075",
+  "Gallatin County": "21077",
+  "Garrard County": "21079",
+  "Grant County": "21081",
+  "Graves County": "21083",
+  "Grayson County": "21085",
+  "Green County": "21087",
+  "Greenup County": "21089",
+  "Hancock County": "21091",
+  "Hardin County": "21093",
+  "Harlan County": "21095",
+  "Harrison County": "21097",
+  "Hart County": "21099",
+  "Henderson County": "21101",
+  "Henry County": "21103",
+  "Hickman County": "21105",
+  "Hopkins County": "21107",
+  "Jackson County": "21109",
+  "Jefferson County": "21111",
+  "Jessamine County": "21113",
+  "Johnson County": "21115",
+  "Kenton County": "21117",
+  "Knott County": "21119",
+  "Knox County": "21121",
+  "Larue County": "21123",
+  "Laurel County": "21125",
+  "Lawrence County": "21127",
+  "Lee County": "21129",
+  "Leslie County": "21131",
+  "Letcher County": "21133",
+  "Lewis County": "21135",
+  "Lincoln County": "21137",
+  "Livingston County": "21139",
+  "Logan County": "21141",
+  "Lyon County": "21143",
+  "Madison County": "21151",
+  "Magoffin County": "21153",
+  "Marion County": "21155",
+  "Marshall County": "21157",
+  "Martin County": "21159",
+  "Mason County": "21161",
+  "McCracken County": "21145",
+  "McCreary County": "21147",
+  "McLean County": "21149",
+  "Meade County": "21163",
+  "Menifee County": "21165",
+  "Mercer County": "21167",
+  "Metcalfe County": "21169",
+  "Monroe County": "21171",
+  "Montgomery County": "21173",
+  "Morgan County": "21175",
+  "Muhlenberg County": "21177",
+  "Nelson County": "21179",
+  "Nicholas County": "21181",
+  "Ohio County": "21183",
+  "Oldham County": "21185",
+  "Owen County": "21187",
+  "Owsley County": "21189",
+  "Pendleton County": "21191",
+  "Perry County": "21193",
+  "Pike County": "21195",
+  "Powell County": "21197",
+  "Pulaski County": "21199",
+  "Robertson County": "21201",
+  "Rockcastle County": "21203",
+  "Rowan County": "21205",
+  "Russell County": "21207",
+  "Scott County": "21209",
+  "Shelby County": "21211",
+  "Simpson County": "21213",
+  "Spencer County": "21215",
+  "Taylor County": "21217",
+  "Todd County": "21219",
+  "Trigg County": "21221",
+  "Trimble County": "21223",
+  "Union County": "21225",
+  "Warren County": "21227",
+  "Washington County": "21229",
+  "Wayne County": "21231",
+  "Webster County": "21233",
+  "Whitley County": "21235",
+  "Wolfe County": "21237",
+  "Woodford County": "21239"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"KY-1","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"}},
+{"id":"KY-2","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on an ENERGY STAR certified central air conditioner.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"}},
+{"id":"KY-3","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an ENERGY STAR certified air source heat pump.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"}},
+{"id":"KY-4","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an ENERGY STAR certified ductless heat pump.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"}},
+{"id":"KY-5","in_force_from":null,"in_force_until":null,"program":"ky_southKentuckyRuralEcc_southKentuckyRuralHeatPumpRetrofitProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"Up to $750 rebate when you replace your existing heating source with a high efficiency heat pump.","source":{"cite":"South Kentucky Rural Heat Pump Retrofit Program","url":"https://www.skrecc.com/heat-pump-retrofit"}},
+{"id":"KY-6","in_force_from":null,"in_force_until":null,"program":"ky_owenElectricCooperative_owenElectricEnergyEfficiencyRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on an ENERGY STAR certified high efficiency heat pump replacing in existing homes.","source":{"cite":"Owen Electric Energy Efficiency Rebates","url":"https://owenelectric.com/energy-efficiency-rebates"}},
+{"id":"KY-7","in_force_from":null,"in_force_until":null,"program":"ky_owenElectricCooperative_owenElectricEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate on an ENERGY STAR certified geothermal heat pump replacing in existing homes.","source":{"cite":"Owen Electric Energy Efficiency Rebates","url":"https://owenelectric.com/energy-efficiency-rebates"}},
+{"id":"KY-8","in_force_from":null,"in_force_until":null,"program":"ky_owenElectricCooperative_owenElectricEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate on an ENERGY STAR certified heat pump water heaters in existing homes. Limit 2.","source":{"cite":"Owen Electric Energy Efficiency Rebates","url":"https://owenelectric.com/energy-efficiency-rebates"}},
+{"id":"KY-9","in_force_from":null,"in_force_until":null,"program":"ky_owenElectricCooperative_owenElectricEnergyEfficiencyRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":500,"maximum":1000},"text":"Up to a $1,000 rebate when you install a heat pump to replace an existing resistance heat source.","source":{"cite":"Owen Electric Energy Efficiency Rebates","url":"https://owenelectric.com/energy-efficiency-rebates"}},
+{"id":"KY-10","in_force_from":null,"in_force_until":null,"program":"ky_blueGrassEnergyCooperativeCorp_blueGrassHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on heat pumps replacing resistance heat. Limit two.","source":{"cite":"Blue Grass Heat Pump Rebates","url":"https://bgenergy.com/replacing-resistance-heat"}},
+{"id":"KY-11","in_force_from":null,"in_force_until":null,"program":"ky_blueGrassEnergyCooperativeCorp_blueGrassHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate on ENERGY STAR heat pumps replacing resistance heat. Limit 2.","source":{"cite":"Blue Grass Heat Pump Rebates","url":"https://bgenergy.com/replacing-resistance-heat"}},
+{"id":"KY-12","in_force_from":null,"in_force_until":null,"program":"ky_blueGrassEnergyCooperativeCorp_blueGrassHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"minimum":250,"maximum":750},"text":"$250 rebate per indoor head unit on ENERGY STAR mini-split heat pumps replacing electric resistance heat. Limit 3 units.","source":{"cite":"Blue Grass Heat Pump Rebates","url":"https://bgenergy.com/replacing-resistance-heat"}},
+{"id":"KY-13","in_force_from":null,"in_force_until":null,"program":"ky_saltRiverElectricCooperativeCorp_saltRiverHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on heat pumps replacing resistance heat.","source":{"cite":"Salt River Heat Pump Rebates","url":"https://www.srelectric.com/rebates/"}},
+{"id":"KY-14","in_force_from":null,"in_force_until":null,"program":"ky_saltRiverElectricCooperativeCorp_saltRiverHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate on ENERGY STAR certified heat pump replacing resistance heat.","source":{"cite":"Salt River Heat Pump Rebates","url":"https://www.srelectric.com/rebates/"}},
+{"id":"KY-15","in_force_from":null,"in_force_until":null,"program":"ky_saltRiverElectricCooperativeCorp_saltRiverHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"minimum":250,"maximum":750},"text":"$250 rebate per indoor head unit on ENERGY STAR mini-split heat pumps replacing electric resistance heat. Limit 3 units.","source":{"cite":"Salt River Heat Pump Rebates","url":"https://www.srelectric.com/rebates/"}},
+{"id":"KY-16","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate on heat pump water heaters.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"},"eligible_geo_group":"ky-util-lgeku"},
+{"id":"KY-17","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on ductless heat pumps.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"},"eligible_geo_group":"ky-util-lgeku"},
+{"id":"KY-18","in_force_from":null,"in_force_until":null,"program":"ky_louisvilleGasAndElectric_louisvilleGasAndElectricKentuckyUniversityResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on air-source heat pumps.","source":{"cite":"Louisville Gas and Electric Kentucky University Residential Rebates","url":"https://lge-ku.com/residential-rebates"},"eligible_geo_group":"ky-util-lgeku"},
+{"id":"KY-19","in_force_from":null,"in_force_until":null,"program":"ky_dukeEnergyKentucky_smart$Aver","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"Receive $350 rebate for a qualifying heat pump water heater.","source":{"cite":"Smart $aver","url":"https://www.duke-energy.com/home/products/smart-saver"}},
+{"id":"KY-20","in_force_from":null,"in_force_until":null,"program":"ky_dukeEnergyKentucky_smart$Aver","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"Receive up to $500 on qualifying air-source heat pumps replacing a failing (non-operational) HVAC system.","source":{"cite":"Smart $aver","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"KY-21","in_force_from":null,"in_force_until":null,"program":"ky_dukeEnergyKentucky_smart$Aver","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Receive up to $500 on qualifying geothermal heat pumps replacing a failing (non-operational) HVAC system.","source":{"cite":"Smart $aver","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"KY-22","in_force_from":null,"in_force_until":null,"program":"ky_dukeEnergyKentucky_smart$Aver","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":800},"text":"Receive up to $800 on qualifying air-source heat pumps.","source":{"cite":"Smart $aver","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}},
+{"id":"KY-23","in_force_from":null,"in_force_until":null,"program":"ky_dukeEnergyKentucky_smart$Aver","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Receive up to $500 on qualifying ducted mini split heat pumps replacing a failing (non-operational) HVAC system.","source":{"cite":"Smart $aver","url":"https://www.duke-energy.com/home/products/smart-saver/hvac-install"}}
+ ]
+}

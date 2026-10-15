@@ -1,0 +1,1230 @@
+{
+ "about": "Rewiring America incentive data for New York, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ny-central-hudson-gas-and-electric": {
+   "name": "Central Hudson Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-central-hudson-gas-and-electric"
+    ]
+   }
+  },
+  "ny-city-of-plattsburgh": {
+   "name": "City of Plattsburgh",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-city-of-plattsburgh"
+    ]
+   }
+  },
+  "ny-con-edison": {
+   "name": "Con Edison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-con-edison"
+    ]
+   }
+  },
+  "ny-fishers-island-utility-co": {
+   "name": "Fishers Island Utility Co",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-fishers-island-utility-co"
+    ]
+   }
+  },
+  "ny-jamestown-board-of-public-util": {
+   "name": "Jamestown Board of Public Util",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-jamestown-board-of-public-util"
+    ]
+   }
+  },
+  "ny-lake-placid-village": {
+   "name": "Lake Placid Village",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-lake-placid-village"
+    ]
+   }
+  },
+  "ny-massena-electric": {
+   "name": "Massena Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-massena-electric"
+    ]
+   }
+  },
+  "ny-national-grid": {
+   "name": "National Grid",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-national-grid"
+    ]
+   }
+  },
+  "ny-nyseg": {
+   "name": "NYSEG",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-nyseg"
+    ]
+   }
+  },
+  "ny-nyserda": {
+   "name": "New York State Energy Research and Development Authority",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ny-orange-and-rockland": {
+   "name": "Orange & Rockland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-orange-and-rockland"
+    ]
+   }
+  },
+  "ny-penelec": {
+   "name": "Penelec",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-penelec"
+    ]
+   }
+  },
+  "ny-pseg-long-island": {
+   "name": "PSEG Long Island",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-pseg-long-island"
+    ]
+   }
+  },
+  "ny-quit-carbon-ny": {
+   "name": "QuitCarbon-NY",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ny-rochester-gas-and-electric": {
+   "name": "Rochester Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-rochester-gas-and-electric"
+    ]
+   }
+  },
+  "ny-salamanca-board-of-public-utilities": {
+   "name": "Salamanca Board of Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-salamanca-board-of-public-utilities"
+    ]
+   }
+  },
+  "ny-state-of-ny": {
+   "name": "State of NY",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ny-steuben-rural-electric-cooperative": {
+   "name": "Steuben Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-steuben-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ny-village-of-arcade": {
+   "name": "Village of Arcade",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-village-of-arcade"
+    ]
+   }
+  },
+  "ny-village-of-fairport": {
+   "name": "Village of Fairport",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-village-of-fairport"
+    ]
+   }
+  },
+  "ny-village-of-freeport": {
+   "name": "Village of Freeport",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-village-of-freeport"
+    ]
+   }
+  },
+  "ny-village-of-rockville-centre": {
+   "name": "Village of Rockville Centre",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-village-of-rockville-centre"
+    ]
+   }
+  },
+  "ny-village-of-rouses-point": {
+   "name": "Village of Rouses Point",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-village-of-rouses-point"
+    ]
+   }
+  },
+  "ny-village-of-solvay": {
+   "name": "Village of Solvay",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ny-village-of-solvay"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ny-appliance-upgrade-program": {
+   "name": "Appliance Upgrade Program",
+   "url": "https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program",
+   "authority": "ny-nyserda",
+   "authority_type": "state"
+  },
+  "ny_centralHudsonGasAndElectric_centralHudsonRebates": {
+   "name": "Central Hudson Rebates",
+   "url": "https://www.cenhud.com/en/my-energy/save-energy-money/residential-incentives/",
+   "authority": "ny-central-hudson-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ny_conEdison_consolidatedEdisonAirSourceHeatPumpRebates": {
+   "name": "Consolidated Edison Air Source Heat Pump Rebates",
+   "url": "https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/save-on-a-central-air-source-heat-pump",
+   "authority": "ny-con-edison",
+   "authority_type": "utility"
+  },
+  "ny_conEdison_consolidatedEdisonGeothermalHeatPumpRebates": {
+   "name": "Consolidated Edison Geothermal Heat Pump Rebates",
+   "url": "https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/save-thousands-on-a-geothermal-system",
+   "authority": "ny-con-edison",
+   "authority_type": "utility"
+  },
+  "ny_conEdison_consolidatedEdisonRebates": {
+   "name": "Consolidated Edison Rebates",
+   "url": "https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers",
+   "authority": "ny-con-edison",
+   "authority_type": "utility"
+  },
+  "ny_empower+": {
+   "name": "EmPower+",
+   "url": "https://www.nyserda.ny.gov/All-Programs/EmPower-New-York-Program",
+   "authority": "ny-nyserda",
+   "authority_type": "state"
+  },
+  "ny_nationalGrid_nationalGridEnergySavingPrograms": {
+   "name": "National Grid Energy Saving Programs",
+   "url": "https://www.nationalgridus.com/Upstate-NY-Home/Energy-Saving-Programs/?regionkey=nyupstate&customertype=home",
+   "authority": "ny-national-grid",
+   "authority_type": "utility"
+  },
+  "ny_nationalGrid_totalHomeComfortProgram": {
+   "name": "Total Home Comfort Program",
+   "url": "https://www.nationalgridus.com/NY-Home/Energy-Saving-Programs/total-home-comfort",
+   "authority": "ny-national-grid",
+   "authority_type": "utility"
+  },
+  "ny_nyseg_nYSEGCleanHeatProgram": {
+   "name": "NYSEG Clean Heat Program",
+   "url": "https://www.nyseg.com/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program",
+   "authority": "ny-nyseg",
+   "authority_type": "utility"
+  },
+  "ny_psegLongIsland_pSEGLongIslandHomeComfortPlusProgram": {
+   "name": "PSEG Long Island Home Comfort Plus Program",
+   "url": "https://www.psegliny.com/saveenergyandmoney/homeefficiency/homecomfort/plus",
+   "authority": "ny-pseg-long-island",
+   "authority_type": "utility"
+  },
+  "ny_psegLongIsland_pSEGLongIslandHomeComfortProgram": {
+   "name": "PSEG Long Island Home Comfort Program",
+   "url": "https://www.psegliny.com/saveenergyandmoney/homeefficiency",
+   "authority": "ny-pseg-long-island",
+   "authority_type": "utility"
+  },
+  "ny_quitcarbon-Ny_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ny-quit-carbon-ny",
+   "authority_type": "other"
+  },
+  "ny_rochesterGasAndElectric_rGandECleanHeatProgram": {
+   "name": "RG&E Clean Heat Program",
+   "url": "https://www.rge.com/en/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program",
+   "authority": "ny-rochester-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ny_salamancaBoardOfPublicUtilities_salamancaBPUEnergyRebates": {
+   "name": "Salamanca BPU Energy Rebates",
+   "url": "https://www.salamancabpu.com/energy-rebates.html",
+   "authority": "ny-salamanca-board-of-public-utilities",
+   "authority_type": "utility"
+  },
+  "ny_stateOfNy_nYWeatherizationAssistanceProgramWAP": {
+   "name": "NY Weatherization Assistance Program (WAP)",
+   "url": "https://otda.ny.gov/workingfamilies/wap.asp",
+   "authority": "ny-state-of-ny",
+   "authority_type": "state"
+  },
+  "ny_stateOfNy_newYorkStateGeothermalEnergyCredit": {
+   "name": "New York State Geothermal Energy Credit",
+   "url": "https://www.tax.ny.gov/pit/credits/geothermal-energy-system-credit.htm",
+   "authority": "ny-state-of-ny",
+   "authority_type": "state"
+  }
+ },
+ "income_limits": {
+  "ny-appliance-low": {
+   "type": "ami-percentage",
+   "source_url": "https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program",
+   "description": "NYSERDA Appliance Upgrade Program Low Income",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "ny-appliance-moderate": {
+   "type": "ami-percentage",
+   "source_url": "https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program",
+   "description": "NYSERDA Appliance Upgrade Program Moderate Income",
+   "thresholds": {
+    "percentage": 150
+   }
+  },
+  "ny-empower-low": {
+   "type": "ami-percentage",
+   "source_url": "https://www.nyserda.ny.gov/All-Programs/EmPower-New-York-Program/Eligibility-Guidelines",
+   "description": "80% AMI",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "ny-empower-moderate": {
+   "type": "county-hhsize",
+   "source_url": "https://www.nyserda.ny.gov/All-Programs/EmPower-New-York-Program/Eligibility-Guidelines",
+   "thresholds": {
+    "36001": {
+     "1": 62850,
+     "2": 71800,
+     "3": 80800,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36003": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36005": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36007": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36009": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36011": {
+     "1": 49250,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36013": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36015": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36017": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36019": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36021": {
+     "1": 52600,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36023": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36025": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36027": {
+     "1": 66300,
+     "2": 75750,
+     "3": 85200,
+     "4": 94650,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 132510,
+     "10": 140082
+    },
+    "36029": {
+     "1": 52000,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36031": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36033": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36035": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36037": {
+     "1": 50300,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36039": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36041": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36043": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36045": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36047": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36049": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36051": {
+     "1": 53200,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36053": {
+     "1": 52300,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36055": {
+     "1": 53200,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36057": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36059": {
+     "1": 71400,
+     "2": 81600,
+     "3": 91800,
+     "4": 102000,
+     "5": 110200,
+     "6": 123296,
+     "7": 126500,
+     "8": 134650,
+     "9": 142800,
+     "10": 150960
+    },
+    "36061": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36063": {
+     "1": 52000,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36065": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36067": {
+     "1": 52300,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36069": {
+     "1": 53200,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36071": {
+     "1": 66300,
+     "2": 75750,
+     "3": 85200,
+     "4": 94650,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 132510,
+     "10": 140082
+    },
+    "36073": {
+     "1": 53200,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36075": {
+     "1": 52300,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36077": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36079": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36081": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36083": {
+     "1": 62850,
+     "2": 71800,
+     "3": 80800,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36085": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36087": {
+     "1": 79200,
+     "2": 90500,
+     "3": 101800,
+     "4": 113100,
+     "5": 122150,
+     "6": 131200,
+     "7": 140250,
+     "8": 149300,
+     "9": 158340,
+     "10": 167388
+    },
+    "36089": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36091": {
+     "1": 62850,
+     "2": 71800,
+     "3": 80800,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36093": {
+     "1": 62850,
+     "2": 71800,
+     "3": 80800,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36095": {
+     "1": 62850,
+     "2": 71800,
+     "3": 80800,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36097": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36099": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36101": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36103": {
+     "1": 71400,
+     "2": 81600,
+     "3": 91800,
+     "4": 102000,
+     "5": 110200,
+     "6": 123296,
+     "7": 126500,
+     "8": 134650,
+     "9": 142800,
+     "10": 150960
+    },
+    "36105": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36107": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36109": {
+     "1": 59400,
+     "2": 67900,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36111": {
+     "1": 56950,
+     "2": 65050,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36113": {
+     "1": 50750,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36115": {
+     "1": 50750,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36117": {
+     "1": 53200,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36119": {
+     "1": 66750,
+     "2": 76250,
+     "3": 85800,
+     "4": 95300,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 133420,
+     "10": 141044
+    },
+    "36121": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    },
+    "36123": {
+     "1": 48560,
+     "2": 63520,
+     "3": 78464,
+     "4": 93408,
+     "5": 108352,
+     "6": 123296,
+     "7": 126096,
+     "8": 128896,
+     "9": 131696,
+     "10": 134512
+    }
+   }
+  },
+  "ny-wap-heap": {
+   "type": "hhsize",
+   "source_url": "https://otda.ny.gov/programs/heap/#income",
+   "description": "NY Low Income (less than 60%) for WAP and HEAP programs. 2024-2025 heating season",
+   "thresholds": {
+    "1": 39864,
+    "2": 52140,
+    "3": 64404,
+    "4": 76680,
+    "5": 88944,
+    "6": 101208,
+    "7": 103512,
+    "8": 105816
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Albany County": "36001",
+  "Allegany County": "36003",
+  "Bronx County": "36005",
+  "Broome County": "36007",
+  "Cattaraugus County": "36009",
+  "Cayuga County": "36011",
+  "Chautauqua County": "36013",
+  "Chemung County": "36015",
+  "Chenango County": "36017",
+  "Clinton County": "36019",
+  "Columbia County": "36021",
+  "Cortland County": "36023",
+  "Delaware County": "36025",
+  "Dutchess County": "36027",
+  "Erie County": "36029",
+  "Essex County": "36031",
+  "Franklin County": "36033",
+  "Fulton County": "36035",
+  "Genesee County": "36037",
+  "Greene County": "36039",
+  "Hamilton County": "36041",
+  "Herkimer County": "36043",
+  "Jefferson County": "36045",
+  "Kings County": "36047",
+  "Lewis County": "36049",
+  "Livingston County": "36051",
+  "Madison County": "36053",
+  "Monroe County": "36055",
+  "Montgomery County": "36057",
+  "Nassau County": "36059",
+  "New York County": "36061",
+  "Niagara County": "36063",
+  "Oneida County": "36065",
+  "Onondaga County": "36067",
+  "Ontario County": "36069",
+  "Orange County": "36071",
+  "Orleans County": "36073",
+  "Oswego County": "36075",
+  "Otsego County": "36077",
+  "Putnam County": "36079",
+  "Queens County": "36081",
+  "Rensselaer County": "36083",
+  "Richmond County": "36085",
+  "Rockland County": "36087",
+  "Saratoga County": "36091",
+  "Schenectady County": "36093",
+  "Schoharie County": "36095",
+  "Schuyler County": "36097",
+  "Seneca County": "36099",
+  "St. Lawrence County": "36089",
+  "Steuben County": "36101",
+  "Suffolk County": "36103",
+  "Sullivan County": "36105",
+  "Tioga County": "36107",
+  "Tompkins County": "36109",
+  "Ulster County": "36111",
+  "Warren County": "36113",
+  "Washington County": "36115",
+  "Wayne County": "36117",
+  "Westchester County": "36119",
+  "Wyoming County": "36121",
+  "Yates County": "36123"
+ },
+ "relationships": {
+  "exclusions": {
+   "NY-27": {
+    "ids": [
+     "NY-28"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"NY-27","in_force_from":null,"in_force_until":null,"program":"ny_empower+","items":["efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"percent","number":1,"maximum":10000},"text":"No-cost energy audit and efficiency upgrades, up to $10,000, including weatherization, heat pumps, and electrical upgrades for qualified homes.","source":{"cite":"EmPower+","url":"https://www.nyserda.ny.gov/All-Programs/EmPower-New-York-Program"},"low_income":"ny-empower-low"},
+{"id":"NY-28","in_force_from":null,"in_force_until":null,"program":"ny_empower+","items":["efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"percent","number":1,"maximum":5000},"text":"No-cost energy audit and efficiency upgrades, up to $5,000, including weatherization, heat pumps, and electrical upgrades for qualified homes.","source":{"cite":"EmPower+","url":"https://www.nyserda.ny.gov/All-Programs/EmPower-New-York-Program"},"low_income":"ny-empower-moderate"},
+{"id":"NY-29","in_force_from":"2024-11-26","in_force_until":null,"program":"ny-appliance-upgrade-program","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"percent","number":1,"maximum":840},"text":"Up to $840 upfront rebate for an ENERGY STAR® certified heat pump clothes dryer through participating retailers.  For income-qualified residents only.","source":{"cite":"Appliance Upgrade Program","url":"https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program"},"low_income":"ny-appliance-low"},
+{"id":"NY-30","in_force_from":"2024-11-26","in_force_until":null,"program":"ny-appliance-upgrade-program","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"percent","number":0.5,"maximum":840},"text":"Up to $840 upfront rebate for an ENERGY STAR® certified heat pump clothes dryer through participating retailers.  For income-qualified residents only.","source":{"cite":"Appliance Upgrade Program","url":"https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program"},"low_income":"ny-appliance-moderate"},
+{"id":"NY-31","in_force_from":"2024-11-26","in_force_until":null,"program":"ny-appliance-upgrade-program","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":4000},"text":"100% of cost of an electric panel upgrade, up to $4,000 for income-eligible residents. Must use a participating contractor.","source":{"cite":"Appliance Upgrade Program","url":"https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program"},"low_income":"ny-appliance-low"},
+{"id":"NY-32","in_force_from":"2024-11-26","in_force_until":null,"program":"ny-appliance-upgrade-program","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":4000},"text":"50% of cost of an electric panel upgrade, up to $4,000 for income-eligible residents. Must use a participating contractor.","source":{"cite":"Appliance Upgrade Program","url":"https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program"},"low_income":"ny-appliance-moderate"},
+{"id":"NY-33","in_force_from":"2024-11-26","in_force_until":null,"program":"ny-appliance-upgrade-program","items":["electric_wiring"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":2500},"text":"100% of cost of electrical wiring, up to $2,500 for income-eligible residents. Must use a participating contractor.","source":{"cite":"Appliance Upgrade Program","url":"https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program"},"low_income":"ny-appliance-low"},
+{"id":"NY-34","in_force_from":"2024-11-26","in_force_until":null,"program":"ny-appliance-upgrade-program","items":["electric_wiring"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":2500},"text":"50% of cost of electrical wiring, up to $2,500 for income-eligible residents. Must use a participating contractor.","source":{"cite":"Appliance Upgrade Program","url":"https://www.nyserda.ny.gov/All-Programs/Appliance-Upgrade-Program"},"low_income":"ny-appliance-moderate"},
+{"id":"NY-35","in_force_from":null,"in_force_until":null,"program":"ny_stateOfNy_nYWeatherizationAssistanceProgramWAP","items":["efficiency_rebates","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","door_replacement","duct_sealing","energy_audit","floor_insulation","other_insulation","other_weatherization","wall_insulation","window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy audit and weatherization services potentially including insulation, air sealing, heating system repairs, and window/door replacement.","source":{"cite":"NY Weatherization Assistance Program (WAP)","url":"https://otda.ny.gov/workingfamilies/wap.asp"},"low_income":"ny-wap-heap"},
+{"id":"NY-36","in_force_from":null,"in_force_until":null,"program":"ny_stateOfNy_newYorkStateGeothermalEnergyCredit","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":0.25,"maximum":10000},"text":"25% tax credit, up to $10,000 for installation of a geothermal heat pump system. Non-refundable but may carry forward.","source":{"cite":"New York State Geothermal Energy Credit","url":"https://www.tax.ny.gov/pit/credits/geothermal-energy-system-credit.htm"}},
+{"id":"NY-37","in_force_from":null,"in_force_until":null,"program":"ny_centralHudsonGasAndElectric_centralHudsonRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"btuh10k"},"text":"Up to $1,000/ 10,000 Btuh rebate for an air source heat pump, depending on fuel switching.","source":{"cite":"Central Hudson Rebates","url":"https://www.cenhud.com/en/my-energy/save-energy-money/residential-incentives/"}},
+{"id":"NY-38","in_force_from":null,"in_force_until":null,"program":"ny_centralHudsonGasAndElectric_centralHudsonRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2000,"unit":"btuh10k"},"text":"Up to $2,000/ 10,000 Btuh rebate for a ground source heat pump, depending on fuel switching.","source":{"cite":"Central Hudson Rebates","url":"https://www.cenhud.com/en/my-energy/save-energy-money/residential-incentives/"}},
+{"id":"NY-39","in_force_from":null,"in_force_until":null,"program":"ny_centralHudsonGasAndElectric_centralHudsonRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a heat pump water heater.","source":{"cite":"Central Hudson Rebates","url":"https://www.cenhud.com/en/my-energy/save-energy-money/residential-incentives/"}},
+{"id":"NY-40","in_force_from":null,"in_force_until":null,"program":"ny_rochesterGasAndElectric_rGandECleanHeatProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1200,"unit":"btuh10k","minimum":800,"maximum":1200},"text":"Up to $1,200/ 10,000 Btuh rebate for a cold climate air source heat pump, depending on fuel switching.","source":{"cite":"RG&E Clean Heat Program","url":"https://www.rge.com/en/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-41","in_force_from":null,"in_force_until":null,"program":"ny_rochesterGasAndElectric_rGandECleanHeatProgram","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":800,"unit":"btuh10k"},"text":"$800/ 10,000 Btuh rebate for an air to water heat pump.","source":{"cite":"RG&E Clean Heat Program","url":"https://www.rge.com/en/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-42","in_force_from":null,"in_force_until":null,"program":"ny_rochesterGasAndElectric_rGandECleanHeatProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"btuh10k"},"text":"$1,500/ 10,000 Btuh rebate for a ground source heat pump.","source":{"cite":"RG&E Clean Heat Program","url":"https://www.rge.com/en/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-44","in_force_from":null,"in_force_until":null,"program":"ny_nyseg_nYSEGCleanHeatProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"btuh10k","minimum":1000,"maximum":1500},"text":"Up to $1,500/ 10,000 Btuh rebate for a cold climate air source heat pump, depending on fuel switching.","source":{"cite":"NYSEG Clean Heat Program","url":"https://www.nyseg.com/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-45","in_force_from":null,"in_force_until":null,"program":"ny_nyseg_nYSEGCleanHeatProgram","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"btuh10k"},"text":"$1,000/ 10,000 Btuh rebate for an air to water heat pump.","source":{"cite":"NYSEG Clean Heat Program","url":"https://www.nyseg.com/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-46","in_force_from":null,"in_force_until":null,"program":"ny_nyseg_nYSEGCleanHeatProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2000,"unit":"btuh10k","minimum":1500,"maximum":2000},"text":"Up to $2,000/ 10,000 Btuh rebate for a ground source heat pump.","source":{"cite":"NYSEG Clean Heat Program","url":"https://www.nyseg.com/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-48","in_force_from":null,"in_force_until":null,"program":"ny_nyseg_nYSEGCleanHeatProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 upfront rebate when purchasing a heat pump water heater through a registered retailer.","source":{"cite":"NYSEG Clean Heat Program","url":"https://www.nyseg.com/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-49","in_force_from":null,"in_force_until":null,"program":"ny_nyseg_nYSEGCleanHeatProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a heat pump water heater through a participating contractor.","source":{"cite":"NYSEG Clean Heat Program","url":"https://www.nyseg.com/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-50","in_force_from":null,"in_force_until":null,"program":"ny_rochesterGasAndElectric_rGandECleanHeatProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 upfront rebate when purchasing a heat pump water heater through a registered retailer.","source":{"cite":"RG&E Clean Heat Program","url":"https://www.rge.com/en/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-51","in_force_from":null,"in_force_until":null,"program":"ny_rochesterGasAndElectric_rGandECleanHeatProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a heat pump water heater through a participating contractor.","source":{"cite":"RG&E Clean Heat Program","url":"https://www.rge.com/en/smartenergy/rebatesandprograms/nys-clean-heat-rebate-program"}},
+{"id":"NY-52","in_force_from":"2025-03-01","in_force_until":null,"program":"ny_nationalGrid_nationalGridEnergySavingPrograms","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1600,"unit":"btuh10k","minimum":1200,"maximum":1600},"text":"Up to $1,600/ 10,000 Btuh rebate for an air source heat pump, depending on load and decommissioning.","source":{"cite":"National Grid Energy Saving Programs","url":"https://www.nationalgridus.com/Upstate-NY-Home/Energy-Saving-Programs/?regionkey=nyupstate&customertype=home"}},
+{"id":"NY-53","in_force_from":"2025-03-01","in_force_until":null,"program":"ny_nationalGrid_nationalGridEnergySavingPrograms","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1600,"unit":"btuh10k"},"text":"Up to $1,600/ 10,000 Btuh rebate for an air to water heat pump, depending on load and decommissioning.","source":{"cite":"National Grid Energy Saving Programs","url":"https://www.nationalgridus.com/Upstate-NY-Home/Energy-Saving-Programs/?regionkey=nyupstate&customertype=home"}},
+{"id":"NY-54","in_force_from":"2025-03-01","in_force_until":null,"program":"ny_nationalGrid_nationalGridEnergySavingPrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2500,"unit":"btuh10k"},"text":"Up to $2,500/ 10,000 Btuh rebate for a ground source heat pump.","source":{"cite":"National Grid Energy Saving Programs","url":"https://www.nationalgridus.com/Upstate-NY-Home/Energy-Saving-Programs/?regionkey=nyupstate&customertype=home"}},
+{"id":"NY-55","in_force_from":null,"in_force_until":null,"program":"ny_nationalGrid_nationalGridEnergySavingPrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a heat pump water heater.","source":{"cite":"National Grid Energy Saving Programs","url":"https://www.nationalgridus.com/Upstate-NY-Home/Energy-Saving-Programs/?regionkey=nyupstate&customertype=home"}},
+{"id":"NY-56","in_force_from":null,"in_force_until":null,"program":"ny_conEdison_consolidatedEdisonAirSourceHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":8000,"minimum":2500,"maximum":8000},"text":"Up to $8,000 rebate for installing an air source heat pump, depending on decommissioning.","source":{"cite":"Consolidated Edison Air Source Heat Pump Rebates","url":"https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/save-on-a-central-air-source-heat-pump"}},
+{"id":"NY-57","in_force_from":null,"in_force_until":null,"program":"ny_conEdison_consolidatedEdisonAirSourceHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000,"maximum":4000},"text":"Up to $4,000 rebate for disabling old fossil fuel system if you already have a partial home heat pump.","source":{"cite":"Consolidated Edison Air Source Heat Pump Rebates","url":"https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/save-on-a-central-air-source-heat-pump"}},
+{"id":"NY-59","in_force_from":"2025-06-01","in_force_until":null,"program":"ny_conEdison_consolidatedEdisonGeothermalHeatPumpRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":25000},"text":"50% rebate, up to $25,000 for a geothermal heating system. All applications after 6/1/2025.","source":{"cite":"Consolidated Edison Geothermal Heat Pump Rebates","url":"https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers/electric-heating-and-cooling-technology-for-renters-homeowners/save-thousands-on-a-geothermal-system"}},
+{"id":"NY-60","in_force_from":null,"in_force_until":null,"program":"ny_conEdison_consolidatedEdisonRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 upfront rebate for a heat pump rebate, through participating retailers or contractors.","source":{"cite":"Consolidated Edison Rebates","url":"https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers"}},
+{"id":"NY-61","in_force_from":null,"in_force_until":null,"program":"ny_conEdison_consolidatedEdisonRebates","items":["efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"percent","number":0.7,"maximum":2000},"text":"70% rebate, up to $2,000 for weatherization including insulation and air sealing.","source":{"cite":"Consolidated Edison Rebates","url":"https://www.coned.com/en/save-money/rebates-incentives-tax-credits/rebates-incentives-tax-credits-for-residential-customers"}},
+{"id":"NY-62","in_force_from":null,"in_force_until":null,"program":"ny_psegLongIsland_pSEGLongIslandHomeComfortPlusProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":4000,"unit":"ton","maximum":11000},"text":"Up to $4,000/ton rebate for whole home air source heat pumps, for income-qualified customers.","source":{"cite":"PSEG Long Island Home Comfort Plus Program","url":"https://www.psegliny.com/saveenergyandmoney/homeefficiency/homecomfort/plus"},"low_income":"ny-wap-heap"},
+{"id":"NY-63","in_force_from":null,"in_force_until":null,"program":"ny_psegLongIsland_pSEGLongIslandHomeComfortProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":5000},"text":"Up to $1,000/ton for a whole home air source heat pump.","source":{"cite":"PSEG Long Island Home Comfort Program","url":"https://www.psegliny.com/saveenergyandmoney/homeefficiency"}},
+{"id":"NY-64","in_force_from":null,"in_force_until":null,"program":"ny_salamancaBoardOfPublicUtilities_salamancaBPUEnergyRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for an ENERGY STAR rated electric clothes dryer.","source":{"cite":"Salamanca BPU Energy Rebates","url":"https://www.salamancabpu.com/energy-rebates.html"}},
+{"id":"NY-65","in_force_from":null,"in_force_until":null,"program":"ny_salamancaBoardOfPublicUtilities_salamancaBPUEnergyRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate per system for a cold climate (ducted or ductless) heat pump. Pre-approval required.","source":{"cite":"Salamanca BPU Energy Rebates","url":"https://www.salamancabpu.com/energy-rebates.html"}},
+{"id":"NY-66","in_force_from":null,"in_force_until":null,"program":"ny_salamancaBoardOfPublicUtilities_salamancaBPUEnergyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2100,"minimum":200,"maximum":2100},"text":"$2,000 rebate per system for a ground source heat pump. $100 bonus for a desuperheater. Pre-approval required.","source":{"cite":"Salamanca BPU Energy Rebates","url":"https://www.salamancabpu.com/energy-rebates.html"}},
+{"id":"NY-67","in_force_from":null,"in_force_until":null,"program":"ny_salamancaBoardOfPublicUtilities_salamancaBPUEnergyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate for an ENERGY STAR rated heat pump water heater.","source":{"cite":"Salamanca BPU Energy Rebates","url":"https://www.salamancabpu.com/energy-rebates.html"}},
+{"id":"NY-68","in_force_from":null,"in_force_until":null,"program":"ny_salamancaBoardOfPublicUtilities_salamancaBPUEnergyRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":25,"maximum":100},"text":"$100 rebate for an electric battery powered snow blower or riding lawn mower. $25 rebate for an electric push mower.","source":{"cite":"Salamanca BPU Energy Rebates","url":"https://www.salamancabpu.com/energy-rebates.html"}}
+ ]
+}

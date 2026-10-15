@@ -1,0 +1,590 @@
+{
+ "about": "Rewiring America incentive data for Alaska, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ak-akutan-ak-city-of": {
+   "name": "Akutan AK (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-akutan-ak-city-of"
+    ]
+   }
+  },
+  "ak-alaska-electric-light-and-power": {
+   "name": "Alaska Electric Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-alaska-electric-light-and-power"
+    ]
+   }
+  },
+  "ak-alaska-power": {
+   "name": "Alaska Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-alaska-power"
+    ]
+   }
+  },
+  "ak-alaska-power-and-telephone": {
+   "name": "Alaska Power and Telephone",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-alaska-power-and-telephone"
+    ]
+   }
+  },
+  "ak-alaska-village-electric-cooperative": {
+   "name": "Alaska Village Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-alaska-village-electric-cooperative"
+    ]
+   }
+  },
+  "ak-anchorage-municipal-light-and-power": {
+   "name": "Anchorage Municipal Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-anchorage-municipal-light-and-power"
+    ]
+   }
+  },
+  "ak-atka-city-of": {
+   "name": "Atka (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-atka-city-of"
+    ]
+   }
+  },
+  "ak-atmautluak-tribal-utilities": {
+   "name": "Atmautluak Tribal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-atmautluak-tribal-utilities"
+    ]
+   }
+  },
+  "ak-barrow-utils-and-electric-cooperative": {
+   "name": "Barrow Utils & Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-barrow-utils-and-electric-cooperative"
+    ]
+   }
+  },
+  "ak-bethel-utilities-corp": {
+   "name": "Bethel Utilities Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-bethel-utilities-corp"
+    ]
+   }
+  },
+  "ak-chignik-electric": {
+   "name": "Chignik Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-chignik-electric"
+    ]
+   }
+  },
+  "ak-chugach-electric-association": {
+   "name": "Chugach Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-chugach-electric-association"
+    ]
+   }
+  },
+  "ak-city-and-borough-of-sitka": {
+   "name": "City & Borough of Sitka",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-city-and-borough-of-sitka"
+    ]
+   }
+  },
+  "ak-city-of-seward": {
+   "name": "City of Seward",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-city-of-seward"
+    ]
+   }
+  },
+  "ak-city-of-unalaska": {
+   "name": "City of Unalaska",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-city-of-unalaska"
+    ]
+   }
+  },
+  "ak-city-of-wrangell": {
+   "name": "City of Wrangell",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-city-of-wrangell"
+    ]
+   }
+  },
+  "ak-copper-valley-electric-association": {
+   "name": "Copper Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-copper-valley-electric-association"
+    ]
+   }
+  },
+  "ak-cordova-electric-cooperative": {
+   "name": "Cordova Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-cordova-electric-cooperative"
+    ]
+   }
+  },
+  "ak-egegik-city-of": {
+   "name": "Egegik (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-egegik-city-of"
+    ]
+   }
+  },
+  "ak-elfin-cove-ak-city-of": {
+   "name": "Elfin Cove AK (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-elfin-cove-ak-city-of"
+    ]
+   }
+  },
+  "ak-g-and-k": {
+   "name": "G & K",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-g-and-k"
+    ]
+   }
+  },
+  "ak-golden-valley-electric-association": {
+   "name": "Golden Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-golden-valley-electric-association"
+    ]
+   }
+  },
+  "ak-gustavus-electric": {
+   "name": "Gustavus Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-gustavus-electric"
+    ]
+   }
+  },
+  "ak-homer-electric-association": {
+   "name": "Homer Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-homer-electric-association"
+    ]
+   }
+  },
+  "ak-hughes-power-and-light": {
+   "name": "Hughes Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-hughes-power-and-light"
+    ]
+   }
+  },
+  "ak-i-n-n-electric-cooperative": {
+   "name": "I N N Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-i-n-n-electric-cooperative"
+    ]
+   }
+  },
+  "ak-inside-passage-electric-cooperative": {
+   "name": "Inside Passage Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-inside-passage-electric-cooperative"
+    ]
+   }
+  },
+  "ak-ketchikan-public-utilities": {
+   "name": "Ketchikan Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-ketchikan-public-utilities"
+    ]
+   }
+  },
+  "ak-king-cove-ak-city-of": {
+   "name": "King Cove AK (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-king-cove-ak-city-of"
+    ]
+   }
+  },
+  "ak-kodiak-electric-association": {
+   "name": "Kodiak Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-kodiak-electric-association"
+    ]
+   }
+  },
+  "ak-kotzebue-electric-association": {
+   "name": "Kotzebue Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-kotzebue-electric-association"
+    ]
+   }
+  },
+  "ak-kuiggluum-kallugvia": {
+   "name": "Kuiggluum Kallugvia",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-kuiggluum-kallugvia"
+    ]
+   }
+  },
+  "ak-kwig-power": {
+   "name": "Kwig Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-kwig-power"
+    ]
+   }
+  },
+  "ak-larsen-bay-utility": {
+   "name": "Larsen Bay Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-larsen-bay-utility"
+    ]
+   }
+  },
+  "ak-manokotak-power": {
+   "name": "Manokotak Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-manokotak-power"
+    ]
+   }
+  },
+  "ak-matanuska-electric-association": {
+   "name": "Matanuska Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-matanuska-electric-association"
+    ]
+   }
+  },
+  "ak-mc-grath-light-and-power": {
+   "name": "McGrath Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-mc-grath-light-and-power"
+    ]
+   }
+  },
+  "ak-middle-kuskokwim-electric-cooperative": {
+   "name": "Middle Kuskokwim Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-middle-kuskokwim-electric-cooperative"
+    ]
+   }
+  },
+  "ak-naknek-electric-association": {
+   "name": "Naknek Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-naknek-electric-association"
+    ]
+   }
+  },
+  "ak-naterkak-light-plant": {
+   "name": "Naterkak Light Plant",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-naterkak-light-plant"
+    ]
+   }
+  },
+  "ak-native-village-perryville": {
+   "name": "Native Village Perryville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-native-village-perryville"
+    ]
+   }
+  },
+  "ak-nelson-lagoon-electric-cooperative": {
+   "name": "Nelson Lagoon Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-nelson-lagoon-electric-cooperative"
+    ]
+   }
+  },
+  "ak-nome-joint-utility-systems": {
+   "name": "Nome Joint Utility Systems",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-nome-joint-utility-systems"
+    ]
+   }
+  },
+  "ak-north-slope-borough": {
+   "name": "North Slope Borough",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-north-slope-borough"
+    ]
+   }
+  },
+  "ak-nushagak-electric-cooperative": {
+   "name": "Nushagak Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-nushagak-electric-cooperative"
+    ]
+   }
+  },
+  "ak-ouzinkie-ak-city-of": {
+   "name": "Ouzinkie AK (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-ouzinkie-ak-city-of"
+    ]
+   }
+  },
+  "ak-pedro-bay-village-council": {
+   "name": "Pedro Bay Village Council",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-pedro-bay-village-council"
+    ]
+   }
+  },
+  "ak-pelican-utility-district": {
+   "name": "Pelican Utility District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-pelican-utility-district"
+    ]
+   }
+  },
+  "ak-petersburg-borough": {
+   "name": "Petersburg Borough",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-petersburg-borough"
+    ]
+   }
+  },
+  "ak-quit-carbon-ak": {
+   "name": "QuitCarbon-AK",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ak-st-paul-municipal-electric-utility": {
+   "name": "St Paul Municipal Electric Utility",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-st-paul-municipal-electric-utility"
+    ]
+   }
+  },
+  "ak-tanana-power-co": {
+   "name": "Tanana Power Co",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-tanana-power-co"
+    ]
+   }
+  },
+  "ak-tenakee-springs-ak-city-of": {
+   "name": "Tenakee Springs AK (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-tenakee-springs-ak-city-of"
+    ]
+   }
+  },
+  "ak-tuntutuliak-commission-service-association": {
+   "name": "Tuntutuliak Commission Service Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-tuntutuliak-commission-service-association"
+    ]
+   }
+  },
+  "ak-unalakleet-valley-electric-cooperative": {
+   "name": "Unalakleet Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-unalakleet-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ak-yakutat-power": {
+   "name": "Yakutat Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ak-yakutat-power"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ak_chugachElectricAssociation_chugachBeneficialElectrificationIncentives": {
+   "name": "Chugach Beneficial Electrification Incentives",
+   "url": "https://www.chugachelectric.com/energy-solutions",
+   "authority": "ak-chugach-electric-association",
+   "authority_type": "utility"
+  },
+  "ak_chugachElectricAssociation_chugachEnergySolutionsProgram": {
+   "name": "Chugach Energy Solutions Program",
+   "url": "https://www.chugachelectric.com/energy-solutions/save-energy",
+   "authority": "ak-chugach-electric-association",
+   "authority_type": "utility"
+  },
+  "ak_chugachElectricAssociation_chugachHeatPumpPilotProgram": {
+   "name": "Chugach Heat Pump Pilot Program",
+   "url": "https://www.chugachelectric.com/energy-solutions/",
+   "authority": "ak-chugach-electric-association",
+   "authority_type": "utility"
+  },
+  "ak_homerElectricAssociation_homerElectricHeatPumpRebateProgram": {
+   "name": "Homer Electric Heat Pump Rebate Program",
+   "url": "https://www.homerelectric.com/energy-efficiency/heat-pump-program/",
+   "authority": "ak-homer-electric-association",
+   "authority_type": "utility"
+  },
+  "ak_quitcarbon-Ak_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ak-quit-carbon-ak",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Aleutians East Borough": "02013",
+  "Aleutians West Census Area": "02016",
+  "Anchorage Municipality": "02020",
+  "Bethel Census Area": "02050",
+  "Bristol Bay Borough": "02060",
+  "Chugach Census Area": "02063",
+  "Copper River Census Area": "02066",
+  "Denali Borough": "02068",
+  "Dillingham Census Area": "02070",
+  "Fairbanks North Star Borough": "02090",
+  "Haines Borough": "02100",
+  "Hoonah-Angoon Census Area": "02105",
+  "Juneau City and Borough": "02110",
+  "Kenai Peninsula Borough": "02122",
+  "Ketchikan Gateway Borough": "02130",
+  "Kodiak Island Borough": "02150",
+  "Kusilvak Census Area": "02158",
+  "Lake and Peninsula Borough": "02164",
+  "Matanuska-Susitna Borough": "02170",
+  "Nome Census Area": "02180",
+  "North Slope Borough": "02185",
+  "Northwest Arctic Borough": "02188",
+  "Petersburg Borough": "02195",
+  "Prince of Wales-Hyder Census Area": "02198",
+  "Sitka City and Borough": "02220",
+  "Skagway Municipality": "02230",
+  "Southeast Fairbanks Census Area": "02240",
+  "Wrangell City and Borough": "02275",
+  "Yakutat City and Borough": "02282",
+  "Yukon-Koyukuk Census Area": "02290"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"AK-1","in_force_from":null,"in_force_until":null,"program":"ak_chugachElectricAssociation_chugachEnergySolutionsProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on qualifying Level 2 electric vehicle (EV) chargers. Limit two per household.","source":{"cite":"Chugach Energy Solutions Program","url":"https://www.chugachelectric.com/energy-solutions/electric-vehicles"}},
+{"id":"AK-2","in_force_from":null,"in_force_until":null,"program":"ak_chugachElectricAssociation_chugachHeatPumpPilotProgram","items":["ductless_heat_pump","ducted_heat_pump","geothermal_heating_installation","other_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.15,"maximum":900},"text":"Earn maximum incentive of 15%, up to $900 on a qualifying heat pump system.","source":{"cite":"Chugach Heat Pump Pilot Program","url":"https://www.chugachelectric.com/system/files/Heat%20Pump%20Pilot%20Program_requirements_2025.pdf"}},
+{"id":"AK-3","in_force_from":null,"in_force_until":null,"program":"ak_homerElectricAssociation_homerElectricHeatPumpRebateProgram","items":["ductless_heat_pump","ducted_heat_pump","geothermal_heating_installation","other_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"Earn up to $1,000 for the purchase and installation of a qualified heat pump.","source":{"cite":"Homer Electric Heat Pump Rebate Program","url":"https://www.homerelectric.com/energy-efficiency/heat-pump-program/"}}
+ ]
+}

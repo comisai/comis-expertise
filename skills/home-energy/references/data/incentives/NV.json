@@ -1,0 +1,485 @@
+{
+ "about": "Rewiring America incentive data for Nevada, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "nv-city-of-boulder-city": {
+   "name": "City of Boulder City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-city-of-boulder-city"
+    ]
+   }
+  },
+  "nv-csa-reno": {
+   "name": "CSA Reno",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Washoe County"
+    ]
+   }
+  },
+  "nv-fallon-nv-city-of": {
+   "name": "Fallon NV (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-fallon-nv-city-of"
+    ]
+   }
+  },
+  "nv-harney-electric-cooperative": {
+   "name": "Harney Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-harney-electric-cooperative"
+    ]
+   }
+  },
+  "nv-help-of-southern-nevada": {
+   "name": "HELP of Southern Nevada",
+   "type": "other",
+   "area": {
+    "places": [
+     "City of Henderson",
+     "City of Las Vegas"
+    ]
+   }
+  },
+  "nv-idaho-power": {
+   "name": "Idaho Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-idaho-power"
+    ]
+   }
+  },
+  "nv-lincoln-county-power-district-no-1": {
+   "name": "Lincoln County Power District No 1",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-lincoln-county-power-district-no-1"
+    ]
+   }
+  },
+  "nv-mt-wheeler-power": {
+   "name": "Mt Wheeler Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-mt-wheeler-power"
+    ]
+   }
+  },
+  "nv-nevada-clean-energy-fund": {
+   "name": "Nevada Clean Energy Fund",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nv-nevada-rural-housing": {
+   "name": "Nevada Rural Housing",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nv-nv-energy": {
+   "name": "NV Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-nv-energy"
+    ]
+   }
+  },
+  "nv-overton-power-district-no-5": {
+   "name": "Overton Power District No 5",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-overton-power-district-no-5"
+    ]
+   }
+  },
+  "nv-plumas-sierra-rural-electric-cooperative": {
+   "name": "Plumas-Sierra Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-plumas-sierra-rural-electric-cooperative"
+    ]
+   }
+  },
+  "nv-quit-carbon-nv": {
+   "name": "QuitCarbon-NV",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nv-raft-rural-electric-cooperative": {
+   "name": "Raft Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-raft-rural-electric-cooperative"
+    ]
+   }
+  },
+  "nv-rural-nevada-development-corporation": {
+   "name": "Rural Nevada Development Corporation",
+   "type": "other",
+   "area": {
+    "counties": [
+     "Elko County",
+     "Esmeralda County",
+     "Eureka County",
+     "Humboldt County",
+     "Lander County",
+     "Lincoln County",
+     "Mineral County",
+     "Nye County",
+     "Pershing County",
+     "White Pine County"
+    ]
+   }
+  },
+  "nv-sierra-pacific-power": {
+   "name": "Sierra Pacific Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-sierra-pacific-power"
+    ]
+   }
+  },
+  "nv-surprise-valley-electrification": {
+   "name": "Surprise Valley Electrification",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-surprise-valley-electrification"
+    ]
+   }
+  },
+  "nv-valley-electric-association": {
+   "name": "Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-valley-electric-association"
+    ]
+   }
+  },
+  "nv-wells-rural-electric": {
+   "name": "Wells Rural Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nv-wells-rural-electric"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "nv_cSAReno_weatherizationAssistanceProgram": {
+   "name": "Weatherization Assistance Program",
+   "url": "https://www.csareno.org/Energy-Efficiency-Weatherization",
+   "authority": "nv-csa-reno",
+   "authority_type": "other"
+  },
+  "nv_cityOfBoulderCity_utilityRebateProgram": {
+   "name": "Utility Rebate Program",
+   "url": "https://bcnv.org/284/Utility-Rebate-Program",
+   "authority": "nv-city-of-boulder-city",
+   "authority_type": "utility"
+  },
+  "nv_hELPOfSouthernNevada_weatherizationAssistanceProgram": {
+   "name": "Weatherization Assistance Program",
+   "url": "https://www.helpsonv.org/weatherization",
+   "authority": "nv-help-of-southern-nevada",
+   "authority_type": "other"
+  },
+  "nv_lincolnCountyPowerDistrictNo1_residentialAndCommercialHighEfficiencyAirConditioningAndHeatPumpRebate": {
+   "name": "Residential and Commercial High Efficiency Air Conditioning and Heat Pump Rebate",
+   "url": "https://lcpd1.com/form/hvac-rebate-application",
+   "authority": "nv-lincoln-county-power-district-no-1",
+   "authority_type": "utility"
+  },
+  "nv_mtWheelerPower_airAndHeatRebates": {
+   "name": "Air and Heat Rebates",
+   "url": "https://www.mwpower.net/sites/default/files/Air%20%26%20Heat%20Rebate%20Application%20revised%201-2024_0.pdf",
+   "authority": "nv-mt-wheeler-power",
+   "authority_type": "utility"
+  },
+  "nv_mtWheelerPower_appliancesRebates": {
+   "name": "Appliances Rebates",
+   "url": "https://www.mwpower.net/sites/default/files/Appliances%20Rebate%20Application%20-%20updated%209-2022.pdf",
+   "authority": "nv-mt-wheeler-power",
+   "authority_type": "utility"
+  },
+  "nv_mtWheelerPower_hybridWaterHeaterRebate": {
+   "name": "Hybrid Water Heater Rebate",
+   "url": "https://www.mwpower.net/sites/default/files/Hybrid%20Water%20Heater%20Rebate%20Application%20updated%20%2011-2022.pdf",
+   "authority": "nv-mt-wheeler-power",
+   "authority_type": "utility"
+  },
+  "nv_mtWheelerPower_renewableEnergyGenerationRebates": {
+   "name": "Renewable Energy Generation Rebates",
+   "url": "https://www.mwpower.net/sites/default/files/Renewable%20Energy%20Generation%20Rebate%20Application%20-revised%209-2022.pdf",
+   "authority": "nv-mt-wheeler-power",
+   "authority_type": "utility"
+  },
+  "nv_mtWheelerPower_windowsAndInsulationRebates": {
+   "name": "Windows and Insulation Rebates",
+   "url": "https://www.mwpower.net/sites/default/files/WINDOW%20%26%20INSULATION%20REBATE%20Application%20revised%209-2022.pdf",
+   "authority": "nv-mt-wheeler-power",
+   "authority_type": "utility"
+  },
+  "nv_nVEnergy_nVEnergyHeatPumpWaterHeating": {
+   "name": "NV Energy Heat Pump Water Heating",
+   "url": "https://www.nvenergy.com/save-with-powershift/home-energy-saver/residential-ac-and-mid-stream/water-heating",
+   "authority": "nv-nv-energy",
+   "authority_type": "utility"
+  },
+  "nv_nVEnergy_nVEnergyHomeImprovements": {
+   "name": "NV Energy Home Improvements",
+   "url": "https://www.nvenergy.com/save-with-powershift/home-energy-saver/home-improvements",
+   "authority": "nv-nv-energy",
+   "authority_type": "utility"
+  },
+  "nv_nVEnergy_nVEnergyQualifiedApplianceReplacementProgram": {
+   "name": "NV Energy Qualified Appliance Replacement program",
+   "url": "https://www.nvenergy.com/save-with-powershift/qualified-appliance-replacement",
+   "authority": "nv-nv-energy",
+   "authority_type": "utility"
+  },
+  "nv_nVEnergy_nVEnergyResidentialAirConditioning": {
+   "name": "NV Energy Residential Air Conditioning",
+   "url": "https://www.nvenergy.com/save-with-powershift/home-energy-saver/residential-ac-and-mid-stream/residential-air-conditioning",
+   "authority": "nv-nv-energy",
+   "authority_type": "utility"
+  },
+  "nv_nVEnergy_nVEnergyResidentialAppliancesAndProducts": {
+   "name": "NV Energy Residential Appliances and Products",
+   "url": "https://www.nvenergy.com/save-with-powershift/home-energy-saver/retail-appliances-and-products",
+   "authority": "nv-nv-energy",
+   "authority_type": "utility"
+  },
+  "nv_nVEnergy_nVEnergyResidentialSmartThermostatProgram": {
+   "name": "NV Energy Residential Smart Thermostat Program",
+   "url": "https://www.nvenergy.com/save-with-powershift/smart-thermostat",
+   "authority": "nv-nv-energy",
+   "authority_type": "utility"
+  },
+  "nv_nevadaCleanEnergyFund_energyAuditIncentiveProgram": {
+   "name": "Energy Audit Incentive Program",
+   "url": "https://nevadacef.org/audit/",
+   "authority": "nv-nevada-clean-energy-fund",
+   "authority_type": "state"
+  },
+  "nv_nevadaCleanEnergyFund_nevadaSolarForAll": {
+   "name": "Nevada Solar for All",
+   "url": "https://nevadacef.org/solar-for-all/",
+   "authority": "nv-nevada-clean-energy-fund",
+   "authority_type": "state"
+  },
+  "nv_nevadaRuralHousing_weatherizationAssistanceProgram": {
+   "name": "Weatherization Assistance Program",
+   "url": "https://nvrural.org/programs/weatherization/",
+   "authority": "nv-nevada-rural-housing",
+   "authority_type": "other"
+  },
+  "nv_plumas-SierraRuralElectricCooperative_rebates": {
+   "name": "Rebates",
+   "url": "https://www.psrec.coop/energy/rebates/",
+   "authority": "nv-plumas-sierra-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nv_quitcarbon-Nv_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "nv-quit-carbon-nv",
+   "authority_type": "other"
+  },
+  "nv_raftRuralElectricCooperative_energyEfficiencyRebate": {
+   "name": "Energy Efficiency Rebate",
+   "url": "https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/",
+   "authority": "nv-raft-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nv_ruralNevadaDevelopmentCorporation_weatherizationAssistanceProgram": {
+   "name": "Weatherization Assistance Program",
+   "url": "https://rndcnv.org/weatherization-services-rural-nevada-development-corporation/",
+   "authority": "nv-rural-nevada-development-corporation",
+   "authority_type": "other"
+  },
+  "nv_wellsRuralElectric_saveEnergy,SaveMoney": {
+   "name": "Save Energy, Save Money",
+   "url": "https://www.wrec.coop/save-energy-save-money/rebates/",
+   "authority": "nv-wells-rural-electric",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "nv-csa-reno": {
+   "type": "hhsize",
+   "source_url": "https://csareno.org/program/home-weatherization-assistance/#who",
+   "description": "200% FPL for WAP programs",
+   "thresholds": {
+    "1": 30120,
+    "2": 40880,
+    "3": 51640,
+    "4": 62400,
+    "5": 73160,
+    "6": 83920,
+    "7": 94680,
+    "8": 105440
+   }
+  },
+  "nv-nv-energy-appliance-replacement": {
+   "type": "hhsize",
+   "source_url": "https://www.nvenergy.com/save-with-powershift/qualified-appliance-replacement",
+   "thresholds": {
+    "1": 61400,
+    "2": 70200,
+    "3": 78950,
+    "4": 87700,
+    "5": 94750,
+    "6": 101750,
+    "7": 108750,
+    "8": 115800
+   }
+  }
+ },
+ "geo_groups": {
+  "nv-group-nevada-rural-housing": {
+   "description": "",
+   "area": {
+    "counties": [
+     "Carson City",
+     "Churchill County",
+     "Douglas County",
+     "Lyon County",
+     "Storey County"
+    ]
+   }
+  },
+  "nv-group-nevada-rural-housing-north-lv": {
+   "description": "",
+   "area": {
+    "places": [
+     "City of North Las Vegas"
+    ]
+   }
+  }
+ },
+ "counties": {
+  "Carson City": "32510",
+  "Churchill County": "32001",
+  "Clark County": "32003",
+  "Douglas County": "32005",
+  "Elko County": "32007",
+  "Esmeralda County": "32009",
+  "Eureka County": "32011",
+  "Humboldt County": "32013",
+  "Lander County": "32015",
+  "Lincoln County": "32017",
+  "Lyon County": "32019",
+  "Mineral County": "32021",
+  "Nye County": "32023",
+  "Pershing County": "32027",
+  "Storey County": "32029",
+  "Washoe County": "32031",
+  "White Pine County": "32033"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"NV-1","in_force_from":null,"in_force_until":null,"program":"nv_nVEnergy_nVEnergyResidentialAppliancesAndProducts","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 upfront rebate for ENERGY STAR certified electric dryers. Redeemable at Home Depot and participating retailers. Limit 1 per customer.","source":{"cite":"NV Energy Residential Appliances and Products","url":"https://www.nvenergy.com/save-with-powershift/home-energy-saver/retail-appliances-and-products"}},
+{"id":"NV-2","in_force_from":null,"in_force_until":null,"program":"nv_nVEnergy_nVEnergyResidentialAppliancesAndProducts","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 upfront rebate for ENERGY STAR certified heat pump dryers. Redeemable at Home Depot and participating retailers. Limit 1 per customer.","source":{"cite":"NV Energy Residential Appliances and Products","url":"https://www.nvenergy.com/save-with-powershift/home-energy-saver/retail-appliances-and-products"}},
+{"id":"NV-3","in_force_from":null,"in_force_until":null,"program":"nv_nVEnergy_nVEnergyHeatPumpWaterHeating","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 upfront rebate for ENERGY STAR certified heat pump water heaters. Redeemable at Lowe's. Limit 1 per customer.","source":{"cite":"NV Energy Heat Pump Water Heating","url":"https://www.nvenergy.com/save-with-powershift/home-energy-saver/residential-ac-and-mid-stream/water-heating"}},
+{"id":"NV-4","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for a qualifying smart thermostat.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-5","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1800,"minimum":1400,"maximum":1800},"text":"Up to $1,800 for a qualifying heat pump water heater. Rebate varies depending on model and capacity.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-6","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for ENERGY STAR rated electric dryers.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-7","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["window_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":16,"unit":"square_foot","minimum":12,"maximum":16},"text":"Site built home and manufactured homes may qualify for a rebate for window replacements, up to 100% of costs. Up to $16/sq ft depending on U-factor.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-9","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["door_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":16,"unit":"square_foot","minimum":12,"maximum":16},"text":"Site built home and manufactured homes may qualify for a fractional rebate on patio/sliding doors replacement. Up to $16/sq ft depending on U-factor.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-11","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["door_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":40},"text":"$40 rebate for ENERGY STAR certified insulated exterior doors, up to 100% of costs.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-12","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["attic_or_roof_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2.3,"unit":"square_foot"},"text":"Up to $2.30/square foot for attic insulation, up to 100% of costs.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-13","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["floor_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1.75,"unit":"square_foot"},"text":"$1.75/square foot for floor insulation.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-14","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2,"unit":"square_foot"},"text":"$2/square foot for wall insulation.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-15","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["attic_or_roof_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1.5,"unit":"square_foot"},"text":"Manufactured homes may be eligible for $1.50/sq ft on insulation upgrades in manufactured home attic/roof, up to 100% of costs.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-16","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["floor_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1.5,"unit":"square_foot"},"text":"Manufactured homes may be eligible for $1.50/sq ft rebate on insulation upgrades in manufactured home floor, up to 100% of costs.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-17","in_force_from":null,"in_force_until":null,"program":"nv_nVEnergy_nVEnergyQualifiedApplianceReplacementProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free replacement of electric dryers (10 years or older) when you meet income eligibility requirements.","source":{"cite":"NV Energy Qualified Appliance Replacement program","url":"https://www.nvenergy.com/save-with-powershift/qualified-appliance-replacement"},"low_income":"nv-nv-energy-appliance-replacement"},
+{"id":"NV-18","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":920},"text":"Existing site built homes or manufactured homes are eligible to receive a $920 rebate on a ductless heat pump.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"NV-19","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1560,"minimum":1250,"maximum":1560},"text":"Up to $1,560 rebate on qualified projects for existing single-family site built or manufactured homes when replacing electric forced air furnace.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/air-source-heat-pump/"}},
+{"id":"NV-20","in_force_from":null,"in_force_until":null,"program":"nv_nVEnergy_nVEnergyResidentialAirConditioning","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":100,"maximum":2500},"text":"Receive up to $2,500 instant rebate from qualifying distributors when you replace your old air conditioning system with higher efficiency equipment.","source":{"cite":"NV Energy Residential Air Conditioning","url":"https://www.nvenergy.com/save-with-powershift/home-energy-saver/residential-ac-and-mid-stream/residential-air-conditioning"}},
+{"id":"NV-26","in_force_from":null,"in_force_until":null,"program":"nv_nVEnergy_nVEnergyResidentialSmartThermostatProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Receive a free smart thermostat valued at $300 with free professional installation.","source":{"cite":"NV Energy Residential Smart Thermostat Program","url":"https://www.nvenergy.com/save-with-powershift/smart-thermostat"}},
+{"id":"NV-27","in_force_from":null,"in_force_until":null,"program":"nv_lincolnCountyPowerDistrictNo1_residentialAndCommercialHighEfficiencyAirConditioningAndHeatPumpRebate","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for air source heat pump with minimum efficiency of 9.0 HSPF, 15 SEER.","source":{"cite":"Residential and Commercial High Efficiency Air Conditioning and Heat Pump Rebate","url":"https://lcpd1.com/form/hvac-rebate-application"}},
+{"id":"NV-28","in_force_from":null,"in_force_until":null,"program":"nv_lincolnCountyPowerDistrictNo1_residentialAndCommercialHighEfficiencyAirConditioningAndHeatPumpRebate","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for air source heat pump with minimum efficiency of 9.5 HSPF, 16 SEER.","source":{"cite":"Residential and Commercial High Efficiency Air Conditioning and Heat Pump Rebate","url":"https://lcpd1.com/form/hvac-rebate-application"}},
+{"id":"NV-29","in_force_from":null,"in_force_until":null,"program":"nv_lincolnCountyPowerDistrictNo1_residentialAndCommercialHighEfficiencyAirConditioningAndHeatPumpRebate","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for ductless mini split heat pump – single head (single air handler unit) with minimum efficiency of 9.5 HSPF, 16 SEER.","source":{"cite":"Residential and Commercial High Efficiency Air Conditioning and Heat Pump Rebate","url":"https://lcpd1.com/form/hvac-rebate-application"}},
+{"id":"NV-30","in_force_from":null,"in_force_until":null,"program":"nv_lincolnCountyPowerDistrictNo1_residentialAndCommercialHighEfficiencyAirConditioningAndHeatPumpRebate","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for ductless mini split heat pump – double head (single air handler unit) with minimum efficiency of 9.5 HSPF, 16 SEER.","source":{"cite":"Residential and Commercial High Efficiency Air Conditioning and Heat Pump Rebate","url":"https://lcpd1.com/form/hvac-rebate-application"}},
+{"id":"NV-31","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_windowsAndInsulationRebates","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2.5,"unit":"square_foot","maximum":2000},"text":"$2.50/sq ft for installations of new windows with U-Value of .35 or less.","source":{"cite":"Windows and Insulation Rebates","url":"https://www.mwpower.net/sites/default/files/WINDOW%20%26%20INSULATION%20REBATE%20Application%20revised%209-2022.pdf"}},
+{"id":"NV-32","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_windowsAndInsulationRebates","items":["attic_or_roof_insulation","floor_insulation","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.4,"unit":"square_foot","maximum":2500},"text":"$0.40/sq ft for attic, wall, and floor insulation installations.","source":{"cite":"Windows and Insulation Rebates","url":"https://www.mwpower.net/sites/default/files/WINDOW%20%26%20INSULATION%20REBATE%20Application%20revised%209-2022.pdf"}},
+{"id":"NV-33","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_appliancesRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for purchasing ENERGY STAR rated electric stoves.","source":{"cite":"Appliances Rebates","url":"https://www.mwpower.net/sites/default/files/2025-04/appliances-rebate-application-updated-9-2022.pdf"}},
+{"id":"NV-34","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_appliancesRebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for purchasing ENERGY STAR rated electric clothes washers.","source":{"cite":"Appliances Rebates","url":"https://www.mwpower.net/sites/default/files/Appliances%20Rebate%20Application%20-%20updated%209-2022.pdf"}},
+{"id":"NV-35","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_appliancesRebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for purchasing ENERGY STAR rated electric dishwashers.","source":{"cite":"Appliances Rebates","url":"https://www.mwpower.net/sites/default/files/Appliances%20Rebate%20Application%20-%20updated%209-2022.pdf"}},
+{"id":"NV-36","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_appliancesRebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for purchasing ENERGY STAR rated refrigerators.","source":{"cite":"Appliances Rebates","url":"https://www.mwpower.net/sites/default/files/Appliances%20Rebate%20Application%20-%20updated%209-2022.pdf"}},
+{"id":"NV-37","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_hybridWaterHeaterRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for purchasing an ENERGY STAR certified heat pump water heater.","source":{"cite":"Hybrid Water Heater Rebate","url":"https://www.mwpower.net/sites/default/files/2025-04/hybrid-water-heater-rebate-application-updated-8-2020.pdf"}},
+{"id":"NV-38","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_airAndHeatRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":3000},"text":"Up to $500 per ton rebate (capped at $3,000) for ground source heat pumps. Must be tier 3, 16.5 SEER.","source":{"cite":"Air and Heat Rebates","url":"https://www.mwpower.net/sites/default/files/2025-04/air-heat-rebate-application-revised-9-2022.pdf"}},
+{"id":"NV-41","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_airAndHeatRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton","maximum":2000},"text":"Up to $300 per ton rebate (capped at $2,000) for air-to-air heat pumps. Tier 3, 16.5 SEER.","source":{"cite":"Air and Heat Rebates","url":"https://www.mwpower.net/sites/default/files/2025-04/air-heat-rebate-application-revised-9-2022.pdf"}},
+{"id":"NV-42","in_force_from":null,"in_force_until":null,"program":"nv_mtWheelerPower_renewableEnergyGenerationRebates","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"Rebates of up to 25% or $1000 for installing solar energy with up to 5 kW (residential).","source":{"cite":"Renewable Energy Generation Rebates","url":"https://www.mwpower.net/sites/default/files/2025-04/renewable-energy-generation-rebate-application-revised-9-2022.pdf"}},
+{"id":"NV-43","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":75},"text":"Up to $75 rebate per smart controller or 50% off the MSRP, whichever is less, for the installation of a smart thermostat.","source":{"cite":"Utility Rebate Program","url":"https://bcnv.org/284/Utility-Rebate-Program"}},
+{"id":"NV-44","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2400},"text":"$600 rebate for air source heat pump rated 16 SEER/9 HSPF, $1,200 for 18 SEER/10 HSPF, and $2,400 for 20 SEER/11 HSPF and above.","source":{"cite":"Utility Rebate Program","url":"https://bcnv.org/284/Utility-Rebate-Program"}},
+{"id":"NV-45","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600},"text":"$1,600 rebate for Ductless Heat Pump replacement with a 16 SEER/9 HSPF and above.","source":{"cite":"Utility Rebate Program","url":"https://bcnv.org/284/Utility-Rebate-Program"}},
+{"id":"NV-46","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3600,"minimum":400,"maximum":3600},"text":"Up to $3,600 rebate for air conditioner replacement, depending on efficiency level and membership status in Boulder City Energy Assistance Program.","source":{"cite":"Utility Rebate Program","url":"https://www.bcnv.org/285/Air-Conditioners"}},
+{"id":"NV-47","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":75},"text":"Up to $75 rebate per smart controller or 50% off the MSRP, whichever is less for the installation of a smart irrigation controller.","source":{"cite":"Utility Rebate Program","url":"https://bcnv.org/284/Utility-Rebate-Program"}},
+{"id":"NV-48","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["solar_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for a solar water heating system to supplement electric domestic water heating. Minimum 40 gallons.","source":{"cite":"Utility Rebate Program","url":"https://www.bcnv.org/288/Solar-Water-Heaters"}},
+{"id":"NV-49","in_force_from":null,"in_force_until":null,"program":"nv_cityOfBoulderCity_utilityRebateProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$100 rebate for the replacement of an existing pool pump with a new efficient 2 speed pump or $200 for an efficient variable-speed pump.","source":{"cite":"Utility Rebate Program","url":"https://bcnv.org/284/Utility-Rebate-Program"}},
+{"id":"NV-50","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for a new ENERGY STAR electric clothes dryer.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-51","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450},"text":"Up to $450 rebate for Unitary Tier 2 or 3 or Split System heat pump water heaters. Up to $270 available for Unitary Tier 1.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-52","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":30},"text":"Up to $30 rebate for electric washers and dryers.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-53","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["door_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":36},"text":"Up to $36 rebate per door.. Applies when replacing a qualified un-insulated exterior door with a pre-hung ENERGY STAR qualified door.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-54","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":16},"text":"$16 per unit rebate when you replace qualifying bi-metal line-voltage thermostats with line-voltage electronic thermostats.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-55","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1260},"text":"Up to $1,260 rebate when purchasing a NEEM 2.0 certified manufactured home.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-56","in_force_from":null,"in_force_until":null,"program":"nv_raftRuralElectricCooperative_energyEfficiencyRebate","items":["window_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":7.2,"unit":"square_foot"},"text":"Up to $7.20/sq ft rebate for replacing qualifying windows in an existing single family or manufactured home with primary electric heat.","source":{"cite":"Energy Efficiency Rebate","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"NV-59","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of the cost up to $500 rebate for the purchase and installation of a new ENERGY STAR® certified Hybrid/Heat Pump Water Heater.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-60","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":100},"text":"50% up to $100 rebate for installation of a new, ENERGY STAR® Clothes Washer.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-61","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":100},"text":"Up to 50% rebate for the purchase and installation of a new, ENERGY STAR® Clothes Dryer.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-62","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":50},"text":"50% up to $50 rebate for the purchase and installation of a new, ENERGY STAR® Dishwasher.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-63","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":125},"text":"$50 rebate for the purchase of a new ENERGY STAR certified refrigerator. Additional $75 available for recycling old refrigerator.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-64","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":125},"text":"$50 rebate for the purchase of a new ENERGY STAR certified freezer. Additional $75 available for recycling old freezer.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-65","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":75},"text":"50% up to $15 per string for the purchase of new, ENERGY STAR® certified holiday LED strings.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-66","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":75},"text":"$75 rebate for the purchase and installation of a new ENERGY STAR® certified Room Air Conditioner.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-67","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% of project costs up to $500 rebate for the purchase and installation of a qualified new electric storage water heater.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-68","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollars_per_unit","number":3,"unit":"square_foot"},"text":"$3/sq ft up to 50% of costs rebate  for the purchase and installation of qualified new Replacement Windows.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-69","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["other_insulation","attic_or_roof_insulation","crawlspace_insulation","floor_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollars_per_unit","number":0.25,"unit":"square_foot"},"text":"Up to $0.25/sq foot for insulation, up to 50% of project cost for attic, wall, and floor insulation.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-70","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":100,"unit":"ton"},"text":"Up to $100/ton, limited to 50% of project cost, for qualifying high efficiency air conditioning units.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-71","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"Up to $250/ton rebate, up to 50% of project cost for the purchase and installation of a new qualifying air source heat pump.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-72","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"Up to $250/ton, up to 50% rebate for the purchase and installation of a new qualifying ductless heat pump.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-73","in_force_from":null,"in_force_until":null,"program":"nv_plumas-SierraRuralElectricCooperative_rebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":600,"unit":"ton"},"text":"Up to $600/ton rebate for the purchase and installation of a new ENERGY STAR® certified ground source heat pump.","source":{"cite":"Rebates","url":"https://www.psrec.coop/energy/rebates/"}},
+{"id":"NV-74","in_force_from":null,"in_force_until":null,"program":"nv_cSAReno_weatherizationAssistanceProgram","items":["other_weatherization","efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Weatherization Assistance Program implements home energy conservation measures at no cost for income-qualified residents. Application required.","source":{"cite":"Weatherization Assistance Program","url":"https://csareno.org/program/home-weatherization-assistance/"},"low_income":"nv-csa-reno"},
+{"id":"NV-75","in_force_from":null,"in_force_until":null,"program":"nv_ruralNevadaDevelopmentCorporation_weatherizationAssistanceProgram","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Weatherization Assistance Program implements home energy conservation measures at no cost for income-qualified residents. Application required.","source":{"cite":"Weatherization Assistance Program","url":"https://rndcnv.org/weatherization-services-rural-nevada-development-corporation/"},"low_income":"nv-csa-reno"},
+{"id":"NV-76","in_force_from":null,"in_force_until":null,"program":"nv_nevadaRuralHousing_weatherizationAssistanceProgram","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Weatherization Assistance Program implements home energy conservation measures at no cost for income-qualified residents. Application required.","source":{"cite":"Weatherization Assistance Program","url":"https://nvrural.org/programs/weatherization/"},"low_income":"nv-csa-reno","paused":true,"eligible_geo_group":"nv-group-nevada-rural-housing"},
+{"id":"NV-77","in_force_from":null,"in_force_until":null,"program":"nv_hELPOfSouthernNevada_weatherizationAssistanceProgram","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Weatherization Assistance Program implements home energy conservation measures at no cost for income-qualified residents. Application required.","source":{"cite":"Weatherization Assistance Program","url":"https://www.helpsonv.org/weatherization"},"low_income":"nv-csa-reno"},
+{"id":"NV-79","in_force_from":null,"in_force_until":null,"program":"nv_nevadaRuralHousing_weatherizationAssistanceProgram","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Weatherization Assistance Program implements home energy conservation measures at no cost for income-qualified residents. Application required.","source":{"cite":"Weatherization Assistance Program","url":"https://nvrural.org/programs/weatherization/"},"low_income":"nv-csa-reno","paused":true,"eligible_geo_group":"nv-group-nevada-rural-housing-north-lv"},
+{"id":"NV-80","in_force_from":null,"in_force_until":null,"program":"nv_wellsRuralElectric_saveEnergy,SaveMoney","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":1800,"maximum":2000},"text":"Up to $2,000 for a new manufactured home built to NEEM 1.1 or 2.0 Program standards.","source":{"cite":"Save Energy, Save Money","url":"https://www.wrec.coop/save-energy-save-money/rebates/new-manufactured-home/"}},
+{"id":"NV-81","in_force_from":null,"in_force_until":null,"program":"nv_nevadaCleanEnergyFund_energyAuditIncentiveProgram","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"A free energy audit, as long as the resident takes steps to implement an eligible home upgrade that was recommended in the audit.","source":{"cite":"Energy Audit Incentive Program","url":"https://nevadacef.org/residents/"}},
+{"id":"NV-82","in_force_from":null,"in_force_until":null,"program":"nv_nevadaCleanEnergyFund_nevadaSolarForAll","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2250,"unit":"kilowatt","minimum":2130,"maximum":2250},"text":"Up to $2,250 per kW rebate for individually owned rooftop solar systems.","source":{"cite":"Nevada Solar for All","url":"https://nevadacef.org/solar-for-all/"},"paused":true}
+ ]
+}

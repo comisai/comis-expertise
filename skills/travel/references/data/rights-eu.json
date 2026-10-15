@@ -1,0 +1,271 @@
+{
+  "about": "EU air passenger rights: Regulation (EC) No 261/2004 as read by the Court of Justice, and the same regulation as amended by Regulation (EU) 2026/2202 from the day that amendment applies (23 October 2027). Each rule names its article or judgment. The command picks rules by the scheduled departure date.",
+  "checked": "2026-10-15",
+  "covers": {"from": "2021-01-01", "until": "2027-12-31"},
+  "rules": [
+    {
+      "id": "eu261-territory",
+      "regime": "eu261",
+      "kind": "area",
+      "in_force_from": null,
+      "in_force_until": null,
+      "countries": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GP", "GF", "MQ", "YT", "RE", "MF"],
+      "text": "The 27 member states, with Guadeloupe, French Guiana, Martinique, Mayotte, Reunion, Saint-Martin, the Azores, Madeira and the Canary Islands (the last three carry the codes PT and ES). Not the Faroe Islands or Greenland.",
+      "source": {"cite": "TFEU Art. 355(1) and (5)(a), with Art. 349; Regulation (EC) No 261/2004 Art. 3(1)", "url": "https://eur-lex.europa.eu/eli/treaty/tfeu_2016/art_355/oj"}
+    },
+    {
+      "id": "eu261-also-applies",
+      "regime": "eu261",
+      "kind": "area_extended",
+      "in_force_from": null,
+      "in_force_until": null,
+      "countries": ["IS", "NO", "CH"],
+      "text": "EU rules also apply to flights to and from Iceland, Norway and Switzerland.",
+      "source": {"cite": "Your Europe, Air passenger rights (European Commission, last checked by the Commission 21/09/2026)", "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm"}
+    },
+    {
+      "id": "eu261-scope",
+      "regime": "eu261",
+      "kind": "scope",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "text": "Applies to passengers departing from an airport in the EU, and to passengers flying from a non-EU country to the EU when the operating airline is an EU airline, unless they received benefits or compensation and assistance in that country. A journey under one booking counts from its first departure, even with a stopover outside the EU.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 3(1) and 3(5); Wegener v Royal Air Maroc, C-537/17, 31 May 2018", "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj"}
+    },
+    {
+      "id": "eu261-compensation",
+      "regime": "eu261",
+      "kind": "compensation",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "currency": "EUR",
+      "bands": [
+        {"band": "a", "upto_km": 1500, "amount": 250},
+        {"band": "b", "upto_km": 3500, "amount": 400, "intra_area_over_km": 1500},
+        {"band": "c", "amount": 600}
+      ],
+      "text": "EUR 250 for flights of 1,500 km or less; EUR 400 for intra-Community flights over 1,500 km and other flights of 1,500 to 3,500 km; EUR 600 for the rest. Distance by the great circle route method.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 7(1) and 7(4)", "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj"}
+    },
+    {
+      "id": "eu261-distance",
+      "regime": "eu261",
+      "kind": "distance",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "text": "With connecting flights, the distance is the great circle distance from the first point of departure to the final destination, whatever distance was flown.",
+      "source": {"cite": "Bossen v Brussels Airlines, C-559/16, 7 September 2017", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62016CJ0559"}
+    },
+    {
+      "id": "eu261-delay",
+      "regime": "eu261",
+      "kind": "delay",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "threshold_minutes": 180,
+      "inclusive": true,
+      "text": "Passengers who reach their final destination three hours or more after the scheduled arrival time may claim the Article 7 compensation, unless the airline proves extraordinary circumstances that all reasonable measures could not have avoided. Arrival time is when at least one aircraft door opens.",
+      "source": {"cite": "Sturgeon, C-402/07 and C-432/07, 19 November 2009, ruling 2; Nelson, C-581/10 and C-629/10, 23 October 2012; Germanwings, C-452/13, 4 September 2014", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62007CJ0402"}
+    },
+    {
+      "id": "eu261-reduction",
+      "regime": "eu261",
+      "kind": "reduction",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "reroute_within_minutes": {"a": 120, "b": 180, "c": 240},
+      "delay_bands": ["c"],
+      "delay_limit_minutes": 240,
+      "delay_limit_inclusive": false,
+      "percent": 50,
+      "text": "With re-routing that arrives no more than 2, 3 or 4 hours late (by distance band), the airline may cut the compensation by 50%. For a delay on a band (c) flight of three hours or more but less than four, the same 50% cut may apply.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 7(2); Sturgeon, C-402/07 and C-432/07, para. 63", "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj"}
+    },
+    {
+      "id": "eu261-cancellation",
+      "regime": "eu261",
+      "kind": "cancellation",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "exceptions": [
+        {"notice_days_at_least": 14},
+        {"notice_days_at_least": 7, "notice_days_under": 14, "reroute_earlier_max_minutes": 120, "reroute_later_under_minutes": 240},
+        {"notice_days_under": 7, "reroute_earlier_max_minutes": 60, "reroute_later_under_minutes": 120}
+      ],
+      "text": "Compensation is due for a cancellation unless the passenger was told at least two weeks before departure; or two weeks to seven days before and offered re-routing leaving no more than 2 hours early and arriving less than 4 hours late; or less than seven days before and offered re-routing leaving no more than 1 hour early and arriving less than 2 hours late. The airline must prove when it told the passenger.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 5(1)(c) and 5(4)", "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj"}
+    },
+    {
+      "id": "eu261-denied-boarding",
+      "regime": "eu261",
+      "kind": "denied_boarding",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "text": "A passenger denied boarding against their will must be compensated immediately under Article 7 and helped under Articles 8 and 9. Refusal for health, safety, security or inadequate travel documents is not denied boarding.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 2(j) and 4(3)", "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj"}
+    },
+    {
+      "id": "eu261-extraordinary",
+      "regime": "eu261",
+      "kind": "extraordinary",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "text": "No compensation if the airline proves the cancellation or delay came from extraordinary circumstances that all reasonable measures could not have avoided. A technical problem with the aircraft is not extraordinary unless it stems from events that are not inherent in the airline's normal activity and are beyond its actual control.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 5(3); Sturgeon, C-402/07 and C-432/07, ruling 3", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62007CJ0402"}
+    },
+    {
+      "id": "eu261-care",
+      "regime": "eu261",
+      "kind": "care",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "departure_delay_minutes": {"a": 120, "b": 180, "c": 240},
+      "refund_after_minutes": 300,
+      "text": "From a departure delay of 2, 3 or 4 hours (by distance band): meals and refreshments, two calls or emails, and a hotel with transport when the new departure is the next day or later. From five hours: the choice of a refund of the ticket within seven days. After a cancellation: the choice of refund or re-routing, and the same care.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 5(1)(a)-(b), 6(1), 8(1) and 9", "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj"}
+    },
+    {
+      "id": "eu261-time-limit",
+      "regime": "eu261",
+      "kind": "time_limit",
+      "in_force_from": "2005-02-17",
+      "in_force_until": "2027-10-22",
+      "months": null,
+      "text": "The regulation sets no time limit for a claim. The limitation rules of the member state where the claim is brought apply, and they differ by country.",
+      "source": {"cite": "More v KLM, C-139/11, 22 November 2012", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0139"}
+    },
+    {
+      "id": "eu261-escalation",
+      "regime": "eu261",
+      "kind": "escalation",
+      "in_force_from": null,
+      "in_force_until": null,
+      "text": "If the airline refuses or does not answer: the national enforcement body of the country where the incident happened (the Commission publishes the list), a European Consumer Centre for cross-border help, or the European Small Claims Procedure.",
+      "source": {"cite": "European Commission, national enforcement bodies under Regulation 261/2004 (list of 30 January 2024); Your Europe", "url": "https://transport.ec.europa.eu/document/download/d7b5dd33-4083-4faa-8132-b6dc8b3a1c07_en?filename=2004_261_national_enforcement_bodies-2024-01-30.pdf"}
+    },
+    {
+      "id": "eu261r-scope",
+      "regime": "eu261",
+      "kind": "scope",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "text": "Applies to passengers departing from an airport in the EU, and to passengers flying from a non-EU country to the EU on an EU airline, unless they received equivalent benefits, compensation and assistance in that country. Passengers need a ticket; check-in conditions no longer apply.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 3 as replaced by Regulation (EU) 2026/2202 Art. 1(3); applies from 23 October 2027 (Art. 3)", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-compensation",
+      "regime": "eu261",
+      "kind": "compensation",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "currency": "EUR",
+      "bands": [
+        {"band": "a", "upto_km": 1500, "amount": 250},
+        {"band": "b", "upto_km": 3500, "amount": 400, "intra_area_over_km": 1500},
+        {"band": "c", "amount": 600}
+      ],
+      "text": "EUR 250 for journeys of 1,500 km or less; EUR 400 for intra-Union journeys over 1,500 km and other journeys of 1,500 to 3,500 km; EUR 600 for the rest. Paid by bank transfer unless the passenger agrees otherwise on a durable medium.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 7(1) and 7(7) as replaced by Regulation (EU) 2026/2202 Art. 1(9)", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-distance",
+      "regime": "eu261",
+      "kind": "distance",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "text": "Distance runs from the initial point of departure to the final destination; for connecting flights only those two points count. Measured by the great circle route method.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 7(5) as replaced by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-delay",
+      "regime": "eu261",
+      "kind": "delay",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "threshold_minutes": 180,
+      "inclusive": false,
+      "text": "Passengers who reach their final destination with a delay at arrival exceeding three hours may claim Article 7 compensation; the same applies after a missed connection under one contract, counted from the original ticketed arrival time.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 6(4) and 6b(3) as amended by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-reduction",
+      "regime": "eu261",
+      "kind": "reduction",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "reroute_within_minutes": {"c": 240},
+      "delay_bands": ["c"],
+      "delay_limit_minutes": 240,
+      "delay_limit_inclusive": true,
+      "percent": 50,
+      "text": "For band (c) only, the airline may cut compensation by 50% when arrival is no more than four hours late, after re-routing or a delay. After a cancellation, a replacement leaving more than one hour early may cut compensation by 50% (brought forward less than two hours) or 25% (less than three hours) if the passenger took it.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 7(2) and 7(3) as replaced by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-cancellation",
+      "regime": "eu261",
+      "kind": "cancellation",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "exceptions": [
+        {"notice_days_at_least": 14},
+        {"notice_days_under": 14, "reroute_earlier_max_minutes": 60, "reroute_later_under_minutes": 120}
+      ],
+      "text": "Compensation is due on request for a cancellation unless the passenger was told at least 14 calendar days before departure, or told later and offered re-routing leaving no more than one hour early and arriving less than two hours late. The airline must prove when it told the passenger.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 5(4)-(5) as replaced by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-denied-boarding",
+      "regime": "eu261",
+      "kind": "denied_boarding",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "pay_within_days": 7,
+      "text": "A passenger denied boarding against their will must be compensated under Article 7 without undue delay and at the latest within seven calendar days.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 4 as replaced by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-extraordinary",
+      "regime": "eu261",
+      "kind": "extraordinary",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "text": "The airline pays unless it proves extraordinary circumstances with a direct causal link to the disruption and that all reasonable measures were taken. An Annex lists circumstances such as severe weather, air traffic management restrictions, airport closures, security incidents, strikes at airports or air navigation providers, and hidden manufacturing defects. A refusal must name the circumstance and explain the causal link.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 6c, 7(9) and Annex as amended by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-care",
+      "regime": "eu261",
+      "kind": "care",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "departure_delay_minutes": null,
+      "refund_after_minutes": 300,
+      "text": "While waiting: refreshments every two hours, a meal after three hours and every five hours after that (at most three a day), internet access and two calls; a hotel and transport when an overnight stay is needed (the airline may limit the hotel to three nights in extraordinary circumstances). If the airline gives no care, the passenger may arrange it and claim reasonable costs, repaid within 14 days. From a five-hour departure delay: a refund offer.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 6(2)-(3) and 9 as replaced by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-claim-window",
+      "deadline_label": "ask the airline for compensation (nine months from the departure date)",
+      "regime": "eu261",
+      "kind": "time_limit",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "months": 9,
+      "reply_days": 30,
+      "text": "Ask for compensation within nine months of the actual departure date on the ticket. The airline must acknowledge at once and, within 30 calendar days of receipt, pay or explain its refusal. It must send information on the right to compensation within 96 hours after the journey ends.",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 7(4) and 7(9) as replaced by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    },
+    {
+      "id": "eu261r-complaint",
+      "regime": "eu261",
+      "kind": "complaint",
+      "in_force_from": "2027-10-23",
+      "in_force_until": null,
+      "months": 12,
+      "months_after_request": 3,
+      "text": "A complaint to the airline goes in within 12 months of the flight date, or three months after the compensation request, whichever is later. The airline confirms receipt within seven working days and replies within one month (two months in justified cases).",
+      "source": {"cite": "Regulation (EC) No 261/2004 Art. 15a(2) as inserted by Regulation (EU) 2026/2202", "url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj"}
+    }
+  ]
+}

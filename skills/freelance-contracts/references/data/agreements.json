@@ -1,0 +1,595 @@
+{
+  "about": "The standard agreements the contract command fills, and the cover-page fields each one needs. Standard terms are by Common Paper, Inc. under CC BY 4.0; the field labels follow Common Paper's own cover pages, reworded. 'required_if' names another field that makes this one required when it has a value.",
+  "checked": "2026-10-15",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "agreements": [
+    {
+      "id": "psa",
+      "title": "Professional Services Agreement",
+      "version": "1.1",
+      "terms_file": "standard-terms/psa-1.1.md",
+      "posted": "https://commonpaper.com/standards/professional-services-agreement/1.1",
+      "repo": "https://github.com/CommonPaper/PSA",
+      "commit": "3fb650a72d229f6d6e6d64abebae5e83c6699535",
+      "fits": "Most freelance and consulting work, with or without deliverables: design, writing, development, research, advice. One set of Key Terms, then one SOW per project.",
+      "not_for": "Employment, selling a software product or subscription, or work governed by the client's own master agreement.",
+      "fields": [
+        "@parties",
+        "@key_terms",
+        "@sow"
+      ]
+    },
+    {
+      "id": "sow",
+      "title": "Statement of Work under a signed Professional Services Agreement",
+      "version": "1.1",
+      "terms_file": "standard-terms/psa-1.1.md",
+      "posted": "https://commonpaper.com/standards/professional-services-agreement/1.1",
+      "repo": "https://github.com/CommonPaper/PSA",
+      "commit": "3fb650a72d229f6d6e6d64abebae5e83c6699535",
+      "fits": "A second or later project with a client who already signed the Professional Services Agreement Key Terms.",
+      "not_for": "A first project: use psa, which holds the Key Terms and SOW 1 together.",
+      "fields": [
+        {
+          "key": "agreement_date",
+          "label": "Effective Date of the signed Key Terms this SOW joins",
+          "kind": "date",
+          "required": true
+        },
+        "@parties",
+        "@sow"
+      ]
+    },
+    {
+      "id": "mnda",
+      "title": "Mutual Non-Disclosure Agreement",
+      "version": "1.0",
+      "terms_file": "standard-terms/mutual-nda-1.0.md",
+      "posted": "https://commonpaper.com/standards/mutual-nda/1.0",
+      "repo": "https://github.com/CommonPaper/Mutual-NDA",
+      "commit": "2a3068b6c0ab6015c440f541d5b215bc3ac2f4cb",
+      "fits": "Talks before a project, when both sides share confidential information.",
+      "not_for": "A one-way NDA, or confidentiality inside a project (the Professional Services Agreement already has a confidentiality section). Its Standard Terms say 'the laws of the State of', so it is written for a US state's law.",
+      "fields": [
+        {
+          "key": "party_1.name",
+          "label": "Party 1: name of the person signing",
+          "required": true
+        },
+        {
+          "key": "party_1.company",
+          "label": "Party 1: company (leave out if signing as yourself)"
+        },
+        {
+          "key": "party_1.title",
+          "label": "Party 1: title"
+        },
+        {
+          "key": "party_1.address",
+          "label": "Party 1: notice address, email or postal",
+          "required": true
+        },
+        {
+          "key": "party_2.name",
+          "label": "Party 2: name of the person signing",
+          "required": true
+        },
+        {
+          "key": "party_2.company",
+          "label": "Party 2: company"
+        },
+        {
+          "key": "party_2.title",
+          "label": "Party 2: title"
+        },
+        {
+          "key": "party_2.address",
+          "label": "Party 2: notice address, email or postal",
+          "required": true
+        },
+        {
+          "key": "purpose",
+          "label": "Purpose: how Confidential Information may be used",
+          "default": "Evaluating whether to enter into a business relationship with the other party."
+        },
+        {
+          "key": "effective_date",
+          "label": "Effective Date: a date, or 'signature' for the date of last signature",
+          "kind": "date_or_signature",
+          "default": "signature"
+        },
+        {
+          "key": "mnda_term",
+          "label": "MNDA Term: {\"years\": n}, or 'until_terminated'",
+          "kind": "term",
+          "default": {
+            "years": 1
+          },
+          "options": [
+            "until_terminated"
+          ]
+        },
+        {
+          "key": "confidentiality_term",
+          "label": "Term of Confidentiality: {\"years\": n} (trade secrets stay protected while they are trade secrets), or 'perpetual'",
+          "kind": "term",
+          "default": {
+            "years": 1
+          },
+          "options": [
+            "perpetual"
+          ]
+        },
+        {
+          "key": "governing_law",
+          "label": "Governing Law: a US state, such as New York",
+          "required": true
+        },
+        {
+          "key": "jurisdiction",
+          "label": "Jurisdiction: city or county and state of the courts, such as New Castle, DE",
+          "required": true
+        },
+        {
+          "key": "modifications",
+          "label": "MNDA Modifications: any change to the Standard Terms"
+        }
+      ]
+    },
+    {
+      "id": "dpa",
+      "title": "Data Processing Agreement",
+      "version": "1.1",
+      "terms_file": "standard-terms/dpa-1.1.md",
+      "posted": "https://commonpaper.com/standards/data-processing-agreement/1.1",
+      "repo": "https://github.com/CommonPaper/DPA",
+      "commit": "9f1c40d3fb0bb900397a919d058a9c0870f6b0f0",
+      "fits": "You process personal data for a client under the GDPR or UK GDPR and the data moves from inside the EU/EEA or UK to you outside it. It supplements an underlying agreement such as the psa.",
+      "not_for": "Processing that stays inside the EU/EEA, controller-to-controller or joint-controller relationships, or privacy laws other than the GDPR (Common Paper's own scope). Have a privacy professional check the transfer annexes.",
+      "fields": [
+        {
+          "key": "provider.name",
+          "label": "Provider (you, the processor): legal name",
+          "required": true
+        },
+        {
+          "key": "provider.address",
+          "label": "Provider: physical address",
+          "required": true
+        },
+        {
+          "key": "provider.contact_name",
+          "label": "Provider: contact person",
+          "required": true
+        },
+        {
+          "key": "provider.contact_title",
+          "label": "Provider: contact person's position"
+        },
+        {
+          "key": "customer.name",
+          "label": "Customer (the data exporter): legal name",
+          "required": true
+        },
+        {
+          "key": "customer.address",
+          "label": "Customer: physical address",
+          "required": true
+        },
+        {
+          "key": "customer.contact_name",
+          "label": "Customer: contact person",
+          "required": true
+        },
+        {
+          "key": "customer.contact_title",
+          "label": "Customer: contact person's position"
+        },
+        {
+          "key": "customer_role",
+          "label": "Customer's role for this data",
+          "kind": "choice",
+          "options": [
+            "controller",
+            "processor"
+          ],
+          "required": true
+        },
+        {
+          "key": "agreement",
+          "label": "Agreement: the underlying agreement's name, date and parties",
+          "required": true
+        },
+        {
+          "key": "service",
+          "label": "Service: the services that involve the personal data",
+          "required": true
+        },
+        {
+          "key": "subprocessors",
+          "label": "Approved Subprocessors: {\"url\": ...}, a list of {\"name\", \"country\", \"task\"}, or 'none'",
+          "kind": "subprocessors",
+          "required": true
+        },
+        {
+          "key": "security_contact",
+          "label": "Provider Security Contact: email or postal address",
+          "required": true
+        },
+        {
+          "key": "security_policy",
+          "label": "Security Policy: 'agreement' (as defined in the Agreement), 'reasonable' (commercially reasonable efforts), or your own text or URL",
+          "required": true
+        },
+        {
+          "key": "data_subjects",
+          "label": "Categories of Data Subjects, such as Customer's end users",
+          "kind": "list",
+          "required": true
+        },
+        {
+          "key": "personal_data",
+          "label": "Categories of Personal Data, such as names and email addresses",
+          "kind": "list",
+          "required": true
+        },
+        {
+          "key": "special_category",
+          "label": "Is special category data processed (health, religion and similar)?",
+          "kind": "bool",
+          "default": false
+        },
+        {
+          "key": "special_restrictions",
+          "label": "Special Category Data Restrictions or Safeguards",
+          "required_if": "special_category"
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency of Transfer",
+          "default": "Continuous"
+        },
+        {
+          "key": "nature",
+          "label": "Nature of Processing, such as receiving, holding, using, returning or erasing data",
+          "kind": "list",
+          "required": true
+        },
+        {
+          "key": "security_measures",
+          "label": "Annex II technical and organizational security measures",
+          "default": "See Security Policy."
+        },
+        {
+          "key": "member_state.eea",
+          "label": "Governing Member State for EEA transfers: an EEA country"
+        },
+        {
+          "key": "member_state.uk",
+          "label": "Governing Member State for UK transfers: England and Wales, Scotland or Northern Ireland"
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "parties": [
+      {
+        "key": "provider.name",
+        "label": "Provider (you): legal or business name",
+        "required": true
+      },
+      {
+        "key": "provider.address",
+        "label": "Provider: mailing address",
+        "required": true
+      },
+      {
+        "key": "provider.email",
+        "label": "Provider: email for notices"
+      },
+      {
+        "key": "provider.signer",
+        "label": "Provider: person signing"
+      },
+      {
+        "key": "provider.title",
+        "label": "Provider: signer's title"
+      },
+      {
+        "key": "customer.name",
+        "label": "Customer (the client): legal name",
+        "required": true
+      },
+      {
+        "key": "customer.address",
+        "label": "Customer: mailing address",
+        "required": true
+      },
+      {
+        "key": "customer.email",
+        "label": "Customer: email for notices"
+      },
+      {
+        "key": "customer.signer",
+        "label": "Customer: person signing"
+      },
+      {
+        "key": "customer.title",
+        "label": "Customer: signer's title"
+      }
+    ],
+    "key_terms": [
+      {
+        "key": "effective_date",
+        "label": "Effective Date: a date, or 'signature' for the date of last signature",
+        "kind": "date_or_signature",
+        "default": "signature"
+      },
+      {
+        "key": "governing_law",
+        "label": "Governing Law: state and/or country, such as 'the State of New York, United States'",
+        "required": true
+      },
+      {
+        "key": "chosen_courts",
+        "label": "Chosen Courts: where disputes are filed, such as 'New York County, New York'",
+        "required": true
+      },
+      {
+        "key": "general_cap",
+        "label": "General Cap Amount: {\"multiple\": 1} (times fees in the 12 months before the claim), {\"amount\": 50000}, or both for the greater of the two. Leaving it out means no cap at all.",
+        "kind": "cap",
+        "required": true
+      },
+      {
+        "key": "covered_claims",
+        "label": "Covered Claims (indemnities): 'standard' (Common Paper's defaults), 'none', or {\"provider\": text, \"customer\": text}",
+        "kind": "covered",
+        "default": "standard"
+      },
+      {
+        "key": "increased_claims",
+        "label": "Increased Claims under a higher cap; any of: privacy, confidentiality, indemnity, privacy_gross, confidentiality_gross, gross_negligence, or 'other: <text>'",
+        "kind": "claims"
+      },
+      {
+        "key": "increased_cap",
+        "label": "Increased Cap Amount, same shape as the General Cap Amount",
+        "kind": "cap",
+        "required_if": "increased_claims"
+      },
+      {
+        "key": "unlimited_claims",
+        "label": "Unlimited Claims with no cap; same choices as Increased Claims",
+        "kind": "claims"
+      },
+      {
+        "key": "warranties.provider",
+        "label": "Additional Warranties by Provider"
+      },
+      {
+        "key": "warranties.customer",
+        "label": "Additional Warranties by Customer"
+      },
+      {
+        "key": "insurance.provider",
+        "label": "Insurance Minimums for Provider"
+      },
+      {
+        "key": "insurance.customer",
+        "label": "Insurance Minimums for Customer"
+      },
+      {
+        "key": "dpa",
+        "label": "DPA: the data processing agreement that applies, if any"
+      },
+      {
+        "key": "customer_policies",
+        "label": "Customer Policies Provider must follow, if any"
+      },
+      {
+        "key": "security_policy",
+        "label": "Security Policy Provider must follow, if any"
+      },
+      {
+        "key": "publicity",
+        "label": "Publicity: 'none' (the standard: no announcements), 'public' (may name Customer as a customer), 'private' (only in non-public settings)",
+        "kind": "choice",
+        "options": [
+          "none",
+          "public",
+          "private"
+        ],
+        "default": "none"
+      },
+      {
+        "key": "other_changes",
+        "label": "Other Changes to the Standard Terms for the whole Agreement"
+      }
+    ],
+    "sow": [
+      {
+        "key": "sow.number",
+        "label": "SOW number",
+        "kind": "int",
+        "default": 1
+      },
+      {
+        "key": "sow.title",
+        "label": "Project name"
+      },
+      {
+        "key": "sow.services",
+        "label": "Services: what you will do, itemized",
+        "required": true
+      },
+      {
+        "key": "sow.deliverables",
+        "label": "Deliverables: a list of {\"name\", \"acceptance\" (how the client can check it), \"due\" (date), \"description\"}",
+        "kind": "deliverables"
+      },
+      {
+        "key": "sow.drafts_included",
+        "label": "Do Deliverables include drafts and work in progress?",
+        "kind": "bool",
+        "default": false
+      },
+      {
+        "key": "sow.specifications",
+        "label": "Specifications the Deliverables must meet, such as 'attached as Exhibit A'"
+      },
+      {
+        "key": "sow.rejection_period",
+        "label": "Rejection Period: time the client has to reject a Deliverable after it is submitted, such as '10 business days'",
+        "required_if": "sow.deliverables"
+      },
+      {
+        "key": "sow.resubmission_period",
+        "label": "Resubmission Period: time you have to fix a rejected Deliverable after notice of rejection, such as '10 business days'",
+        "required_if": "sow.deliverables"
+      },
+      {
+        "key": "sow.time_of_assignment",
+        "label": "Time of Assignment: 'payment' (client owns Deliverables when their Fees are paid) or 'creation' (as they are created)",
+        "kind": "choice",
+        "options": [
+          "payment",
+          "creation"
+        ],
+        "required_if": "sow.deliverables"
+      },
+      {
+        "key": "sow.third_party_materials",
+        "label": "Third-Party Materials: 'none', 'provider' (you procure them), 'customer' or 'both'",
+        "kind": "choice",
+        "options": [
+          "none",
+          "provider",
+          "customer",
+          "both"
+        ],
+        "default": "none"
+      },
+      {
+        "key": "sow.revisions",
+        "label": "Revisions included, such as 'two rounds per Deliverable; more at the hourly rate'"
+      },
+      {
+        "key": "sow.fees.currency",
+        "label": "Currency, a three-letter code such as USD",
+        "required": true
+      },
+      {
+        "key": "sow.fees.type",
+        "label": "Fee type",
+        "kind": "choice",
+        "options": [
+          "fixed",
+          "milestones",
+          "hourly",
+          "daily",
+          "retainer"
+        ],
+        "required": true
+      },
+      {
+        "key": "sow.fees.amount",
+        "label": "Total fee (fixed or milestones) or monthly fee (retainer)",
+        "kind": "number",
+        "required_if": "sow.fees.type=fixed|milestones|retainer"
+      },
+      {
+        "key": "sow.fees.rate",
+        "label": "Rate per hour or per day",
+        "kind": "number",
+        "required_if": "sow.fees.type=hourly|daily"
+      },
+      {
+        "key": "sow.fees.cap",
+        "label": "Most the client pays without a Change Order (hourly or daily work)",
+        "kind": "number"
+      },
+      {
+        "key": "sow.fees.description",
+        "label": "Anything else about the fees"
+      },
+      {
+        "key": "sow.fees.method",
+        "label": "How you are paid, such as bank transfer"
+      },
+      {
+        "key": "sow.fees.expenses",
+        "label": "Travel and expenses: what the client reimburses"
+      },
+      {
+        "key": "sow.milestones",
+        "label": "Payment schedule: a list of {\"name\", \"trigger\", \"amount\", \"due\"}",
+        "kind": "milestones",
+        "required_if": "sow.fees.type=milestones"
+      },
+      {
+        "key": "sow.payment_days",
+        "label": "Payment Period in days from the client's receipt of each invoice",
+        "kind": "int",
+        "required": true
+      },
+      {
+        "key": "sow.invoice_period",
+        "label": "Invoice Period: how often you invoice, such as 'monthly' or 'on acceptance of each Deliverable'",
+        "required": true
+      },
+      {
+        "key": "sow.services_list_due",
+        "label": "When you submit your list of services rendered (your invoice), such as 'within 5 days after each month ends'"
+      },
+      {
+        "key": "sow.sow_date",
+        "label": "SOW Date: a date, or 'signature'",
+        "kind": "date_or_signature",
+        "default": "signature"
+      },
+      {
+        "key": "sow.end",
+        "label": "SOW end date"
+      },
+      {
+        "key": "sow.term",
+        "label": "SOW Term in words when there is no end date, such as '3 months after the SOW Date' or 'until the Deliverables are accepted'",
+        "required_if": "!sow.end"
+      },
+      {
+        "key": "sow.customer_obligations",
+        "label": "Customer Obligations: what the client must provide, and by when"
+      },
+      {
+        "key": "sow.out_of_scope",
+        "label": "Not included in this SOW",
+        "kind": "list"
+      },
+      {
+        "key": "sow.assumptions",
+        "label": "Assumptions the price depends on",
+        "kind": "list"
+      },
+      {
+        "key": "sow.other_changes",
+        "label": "Other Changes to the Standard Terms for this SOW only"
+      }
+    ]
+  },
+  "claims": {
+    "privacy": "Breach of Section 3 (Privacy & Security)",
+    "confidentiality": "Breach of Section 11 (Confidentiality) (however, excluding any breach of Section 3 (Privacy & Security))",
+    "indemnity": "An Indemnifying Party's indemnification obligations for its Covered Claims",
+    "privacy_gross": "Breach of Section 3 (Privacy & Security) resulting from gross negligence or willful misconduct",
+    "confidentiality_gross": "Breach of Section 11 (Confidentiality) resulting from gross negligence or willful misconduct (however, excluding any breach of Section 3 (Privacy & Security))",
+    "gross_negligence": "Claims resulting from a party's gross negligence or willful misconduct"
+  },
+  "covered_claims": {
+    "provider": "Any action, suit, proceeding, or claim that (a) the Deliverables (excluding any Customer Materials and Third-Party Materials procured by Customer), when used by Customer according to the terms of the SOW and the Agreement, violate, misappropriate, or otherwise infringe upon anyone else's intellectual property or other proprietary rights; (b) Provider's employees or Subcontractors are deemed to be Customer's employees because of Provider's actions or omissions; or (c) arises out of Provider's gross negligence, fraud, or willful misconduct.",
+    "customer": "Any action, suit, proceeding, or claim that (a) Customer Materials or Third-Party Materials procured by Customer, when used by Provider according to the terms of the SOW and the Agreement, violate, misappropriate, or otherwise infringe upon anyone else's intellectual property or other proprietary rights; or (b) arises out of Customer's gross negligence, fraud, or willful misconduct."
+  }
+}

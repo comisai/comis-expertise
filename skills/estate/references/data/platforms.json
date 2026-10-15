@@ -1,0 +1,87 @@
+{
+ "about": "Legacy-contact and deceased-user processes at large online platforms, each read at the company's own help page on the checked date. 'plan' is what an account holder can set up now; 'after' is what family or the estate can ask for after a death. Companies change these pages; the command refuses dates outside 'covers' so the pointers are rechecked. No company hands over passwords.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-10-15", "until": "2027-10-15"},
+ "rules": [
+  {
+   "id": "google",
+   "name": "Google (Gmail, Drive, Photos, YouTube)",
+   "domains": ["google.com", "gmail.com", "googlemail.com", "youtube.com"],
+   "plan": "Inactive Account Manager: after a period of inactivity the account holder chooses, Google notifies up to 10 trusted contacts and can share chosen data with them, or delete the account. Contacts hear nothing during setup.",
+   "plan_url": "https://support.google.com/accounts/answer/3036546?hl=en",
+   "after": "Immediate family and representatives can ask Google to close a deceased person's account, request funds from it, or obtain data from it. Google decides after careful review and cannot provide passwords. Once an account is closed, Google cannot later turn over its contents, so ask for data first.",
+   "after_url": "https://support.google.com/accounts/troubleshooter/6357590?hl=en",
+   "source": {"cite": "Google Account Help, About Inactive Account Manager; Submit a request regarding a deceased user's account", "url": "https://support.google.com/accounts/troubleshooter/6357590?hl=en"}
+  },
+  {
+   "id": "apple",
+   "name": "Apple (Apple Account, iCloud)",
+   "domains": ["apple.com", "icloud.com", "me.com", "mac.com"],
+   "plan": "Legacy Contact: the account holder adds one or more people in Sign-In & Security, Legacy Contact (iOS 15.2, iPadOS 15.2 or macOS 12.1 or later). Each gets an access key; with the key and the death certificate they can request access to photos, messages, notes, files and backups. They cannot get purchased media, subscriptions or iCloud Keychain (payment details, passwords, passkeys). Any one Legacy Contact can delete the data.",
+   "plan_url": "https://support.apple.com/en-us/102631",
+   "after": "With an access key, start a Legacy Contact request on Apple's Digital Legacy website. Without one, family can ask Apple to delete the account with the required legal documents, or, in the US and some other places, request access with a court order naming them as the rightful inheritor. Apple cannot remove a device passcode without erasing the device.",
+   "after_url": "https://support.apple.com/en-us/102431",
+   "source": {"cite": "Apple Support, How to add a Legacy Contact for your Apple Account (102631); Request access to a deceased family member's Apple Account (102431)", "url": "https://support.apple.com/en-us/102431"}
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook",
+   "domains": ["facebook.com", "fb.com", "messenger.com", "facebookmail.com"],
+   "plan": "Choose a legacy contact, or choose Delete After Death. A legacy contact can manage a memorialized profile, write a pinned post, respond to new friend requests, update the profile and cover photo, download what was shared if allowed, and delete the account. A legacy contact cannot log in, edit past posts, read messages or remove friends.",
+   "plan_url": "https://www.facebook.com/help/1506822589577997",
+   "after": "Facebook memorializes an account when it receives a valid request; no one can log into a memorialized account. Family with the right documents can request removal instead. Meta will not give login details and says logging into another person's account is always against its policies.",
+   "after_url": "https://www.facebook.com/help/150486848354038",
+   "source": {"cite": "Facebook Help Center, Legacy Contacts; About Memorialized Accounts; Reporting a deceased person or a Facebook account that needs to be memorialized", "url": "https://www.facebook.com/help/150486848354038"}
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "domains": ["instagram.com"],
+   "plan": "Choose a legacy contact, or choose Delete After Death, which deletes the profile when Instagram receives a valid memorialization request.",
+   "plan_url": "https://help.instagram.com/231764660354188",
+   "after": "Instagram has a request process to memorialize a deceased person's profile. No one can log into a memorialized profile, and one without a legacy contact cannot be changed.",
+   "after_url": "https://help.instagram.com/264154560391256",
+   "source": {"cite": "Instagram Help Center, About memorialized Instagram profiles", "url": "https://help.instagram.com/231764660354188"}
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "domains": ["linkedin.com"],
+   "plan": "LinkedIn's deceased-member page describes no setting to plan ahead; record a wish in the inventory.",
+   "plan_url": "",
+   "after": "Someone authorized to act for the member can ask LinkedIn to close the account, with the death certificate and letters testamentary, letters of administration or another court order. Anyone else can report the member as deceased and LinkedIn will memorialize the profile after confirming a connection or shared last name. Requests need the member's name, profile URL and the requester's relationship.",
+   "after_url": "https://www.linkedin.com/help/linkedin/answer/2842",
+   "source": {"cite": "LinkedIn Help, Deceased LinkedIn member (answer 2842)", "url": "https://www.linkedin.com/help/linkedin/answer/2842"}
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft (Outlook.com, Hotmail, OneDrive, Xbox)",
+   "domains": ["microsoft.com", "outlook.com", "hotmail.com", "live.com", "msn.com", "xbox.com"],
+   "plan": "No legacy contact setting is described; Microsoft says an account closes after 2 years of inactivity. Keep anything the family needs somewhere they can reach.",
+   "plan_url": "",
+   "after": "Microsoft does not need to be told of a death. Cancel Microsoft subscriptions through the bank or card. Outlook.com and OneDrive accounts are frozen after 1 year and their mail and files deleted shortly after; accounts expire after 2 years of inactivity. Microsoft releases a personal account's content only after being served a valid subpoena or court order, and may still decline, so get legal advice first.",
+   "after_url": "https://support.microsoft.com/en-us/office/accessing-outlook-com-onedrive-and-other-microsoft-services-when-someone-has-died-ebbd2860-917e-4b39-9913-212362da6b2f",
+   "source": {"cite": "Microsoft Support, Accessing Outlook.com, OneDrive and other Microsoft services when someone has died", "url": "https://support.microsoft.com/en-us/office/accessing-outlook-com-onedrive-and-other-microsoft-services-when-someone-has-died-ebbd2860-917e-4b39-9913-212362da6b2f"}
+  },
+  {
+   "id": "x",
+   "name": "X (Twitter)",
+   "domains": ["x.com", "twitter.com"],
+   "plan": "No legacy contact setting is described.",
+   "plan_url": "",
+   "after": "A person authorized to act for the estate, or a verified immediate family member, can ask X to deactivate the account; X then asks for details, the requester's ID and the death certificate. X does not give account access to anyone.",
+   "after_url": "https://help.x.com/en/rules-and-policies/contact-x-about-a-deceased-family-members-account",
+   "source": {"cite": "X Help Center, How to contact X about a deceased family member's account", "url": "https://help.x.com/en/rules-and-policies/contact-x-about-a-deceased-family-members-account"}
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "domains": ["github.com"],
+   "plan": "Name an account successor on GitHub so someone can act on the account's repositories.",
+   "plan_url": "https://docs.github.com/en/site-policy/other-site-policies/github-deceased-user-policy",
+   "after": "Next of kin, a designated successor or another authorized person contacts GitHub Support with the account holder's name and username, their relationship, and the action wanted (for example transferring public repositories or cancelling billing). GitHub may ask for ID, the death certificate and proof of authority.",
+   "after_url": "https://docs.github.com/en/site-policy/other-site-policies/github-deceased-user-policy",
+   "source": {"cite": "GitHub Docs, GitHub Deceased User Policy", "url": "https://docs.github.com/en/site-policy/other-site-policies/github-deceased-user-policy"}
+  }
+ ]
+}

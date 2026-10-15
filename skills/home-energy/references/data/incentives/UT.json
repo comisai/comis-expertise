@@ -1,0 +1,525 @@
+{
+ "about": "Rewiring America incentive data for Utah, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ut-bridger-valley-electric-association": {
+   "name": "Bridger Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-bridger-valley-electric-association"
+    ]
+   }
+  },
+  "ut-brigham-city-corporation": {
+   "name": "Brigham City Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-brigham-city-corporation"
+    ]
+   }
+  },
+  "ut-city-of-bountiful": {
+   "name": "City of Bountiful",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-city-of-bountiful"
+    ]
+   }
+  },
+  "ut-city-of-logan": {
+   "name": "City of Logan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-city-of-logan"
+    ]
+   }
+  },
+  "ut-city-of-murray": {
+   "name": "City of Murray",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-city-of-murray"
+    ]
+   }
+  },
+  "ut-city-of-springville": {
+   "name": "City of Springville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-city-of-springville"
+    ]
+   }
+  },
+  "ut-city-of-st-george": {
+   "name": "City of St George",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-city-of-st-george"
+    ]
+   }
+  },
+  "ut-city-of-washington": {
+   "name": "City of Washington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-city-of-washington"
+    ]
+   }
+  },
+  "ut-dixie-power": {
+   "name": "DixiePower",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-dixie-power"
+    ]
+   }
+  },
+  "ut-empire-electric-association": {
+   "name": "Empire Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-empire-electric-association"
+    ]
+   }
+  },
+  "ut-enterprise-ut-city-of": {
+   "name": "Enterprise UT (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-enterprise-ut-city-of"
+    ]
+   }
+  },
+  "ut-garkane-energy-cooperative": {
+   "name": "Garkane Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-garkane-energy-cooperative"
+    ]
+   }
+  },
+  "ut-heber-light-and-power-company": {
+   "name": "Heber Light & Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-heber-light-and-power-company"
+    ]
+   }
+  },
+  "ut-hurricane-city-power": {
+   "name": "Hurricane City Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-hurricane-city-power"
+    ]
+   }
+  },
+  "ut-hyrum-city-corporation": {
+   "name": "Hyrum City Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-hyrum-city-corporation"
+    ]
+   }
+  },
+  "ut-kaysville-city-corporation": {
+   "name": "Kaysville City Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-kaysville-city-corporation"
+    ]
+   }
+  },
+  "ut-lehi-city-corporation": {
+   "name": "Lehi City Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-lehi-city-corporation"
+    ]
+   }
+  },
+  "ut-meadow-town-corp": {
+   "name": "Meadow Town Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-meadow-town-corp"
+    ]
+   }
+  },
+  "ut-moon-lake-electric-association": {
+   "name": "Moon Lake Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-moon-lake-electric-association"
+    ]
+   }
+  },
+  "ut-mt-wheeler-power": {
+   "name": "Mt Wheeler Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-mt-wheeler-power"
+    ]
+   }
+  },
+  "ut-navajo-tribal-utility-authority": {
+   "name": "Navajo Tribal Utility Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-navajo-tribal-utility-authority"
+    ]
+   }
+  },
+  "ut-payson-city-corporation": {
+   "name": "Payson City Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-payson-city-corporation"
+    ]
+   }
+  },
+  "ut-price-city-utilities": {
+   "name": "Price City Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-price-city-utilities"
+    ]
+   }
+  },
+  "ut-provo-city-corp": {
+   "name": "Provo City Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-provo-city-corp"
+    ]
+   }
+  },
+  "ut-quit-carbon-ut": {
+   "name": "QuitCarbon-UT",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ut-raft-rural-electric-cooperative": {
+   "name": "Raft Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-raft-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ut-rocky-mountain-power": {
+   "name": "Rocky Mountain Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-rocky-mountain-power"
+    ]
+   }
+  },
+  "ut-south-utah-valley-electric-service-district": {
+   "name": "South Utah Valley Electric Service District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-south-utah-valley-electric-service-district"
+    ]
+   }
+  },
+  "ut-spanish-fork-city-corporation": {
+   "name": "Spanish Fork City Corporation",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-spanish-fork-city-corporation"
+    ]
+   }
+  },
+  "ut-utah-associated-municipal-power-systems-uamps": {
+   "name": "Utah Associated Municipal Power Systems (UAMPS)",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "ut-brigham-city-corporation",
+     "ut-city-of-springville",
+     "ut-enterprise-ut-city-of",
+     "ut-hurricane-city-power",
+     "ut-hyrum-city-corporation",
+     "ut-kaysville-city-corporation",
+     "ut-lehi-city-corporation",
+     "ut-payson-city-corporation",
+     "ut-price-city-utilities",
+     "ut-south-utah-valley-electric-service-district"
+    ]
+   }
+  },
+  "ut-utah-municipal-power-agency": {
+   "name": "Utah Municipal Power Agency",
+   "type": "other",
+   "area": {
+    "utilities": [
+     "ut-provo-city-corp",
+     "ut-spanish-fork-city-corporation"
+    ]
+   }
+  },
+  "ut-utah-workforce-service-housing-and-community-development": {
+   "name": "Utah Workforce Service Housing and Community Development",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ut-wells-rural-electric": {
+   "name": "Wells Rural Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ut-wells-rural-electric"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ut_cityOfLogan_loganResidentialRebates": {
+   "name": "Logan Residential Rebates",
+   "url": "https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php",
+   "authority": "ut-city-of-logan",
+   "authority_type": "utility"
+  },
+  "ut_dixiepower_dixiePowerRebates": {
+   "name": "DixiePower Rebates",
+   "url": "https://www.dixiepower.com/services/rebates/",
+   "authority": "ut-dixie-power",
+   "authority_type": "utility"
+  },
+  "ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram": {
+   "name": "EEA Residential Energy Efficiency Products Program",
+   "url": "https://www.eea.coop/residential-energy-efficiency-program",
+   "authority": "ut-empire-electric-association",
+   "authority_type": "utility"
+  },
+  "ut_garkaneEnergyCooperative_garkaneRebatePrograms": {
+   "name": "Garkane Rebate Programs",
+   "url": "https://www.garkaneenergy.com/energy-efficient-rebates",
+   "authority": "ut-garkane-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "ut_heberLightAndPowerCompany_heberLightAndPowerEnergySavings": {
+   "name": "Heber Light and Power Energy Savings",
+   "url": "https://www.heberpower.com/clear-peaks-savings-energy/rebates/",
+   "authority": "ut-heber-light-and-power-company",
+   "authority_type": "utility"
+  },
+  "ut_mtWheelerPower_mtWheelerPowerRebates": {
+   "name": "Mt Wheeler Power Rebates",
+   "url": "https://www.mwpower.net/forms",
+   "authority": "ut-mt-wheeler-power",
+   "authority_type": "utility"
+  },
+  "ut_priceCityUtilities_priceCityUAMPSRebates": {
+   "name": "Price City UAMPS Rebates",
+   "url": "https://www.uamps.com/Smart-Energy",
+   "authority": "ut-price-city-utilities",
+   "authority_type": "utility"
+  },
+  "ut_quitcarbon-Ut_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ut-quit-carbon-ut",
+   "authority_type": "other"
+  },
+  "ut_raftRuralElectricCooperative_raftRuralCoopEnergyEfficiencyRebates": {
+   "name": "Raft Rural Coop Energy Efficiency Rebates",
+   "url": "https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/",
+   "authority": "ut-raft-rural-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ut_rockyMountainPower_wattSmartHomes": {
+   "name": "WattSmart Homes",
+   "url": "https://wattsmarthomes.com",
+   "authority": "ut-rocky-mountain-power",
+   "authority_type": "utility"
+  },
+  "ut_utahAssociatedMunicipalPowerSystemsUamps_uAMPSHomeEnergySavingsProgram": {
+   "name": "UAMPS Home Energy Savings Program",
+   "url": "https://www.uamps.com/Smart-Energy",
+   "authority": "ut-utah-associated-municipal-power-systems-uamps",
+   "authority_type": "other"
+  },
+  "ut_utahMunicipalPowerAgency_renewChoiceRebates": {
+   "name": "RenewChoice Rebates",
+   "url": "https://renewchoice.com/conserve/",
+   "authority": "ut-utah-municipal-power-agency",
+   "authority_type": "other"
+  },
+  "ut_utahWorkforceServiceHousingAndCommunityDevelopment_utahWeatherizationAssistancePrograms": {
+   "name": "Utah Weatherization Assistance Programs",
+   "url": "https://jobs.utah.gov/housing/scso/wap/index.html",
+   "authority": "ut-utah-workforce-service-housing-and-community-development",
+   "authority_type": "state"
+  },
+  "ut_wellsRuralElectric_wellsRuralElectricRebates": {
+   "name": "Wells Rural Electric Rebates",
+   "url": "https://www.wrec.coop/save-energy-save-money/rebates/",
+   "authority": "ut-wells-rural-electric",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "ut-200-fpl": {
+   "type": "hhsize",
+   "source_url": "https://aspe.hhs.gov/sites/default/files/documents/7240229f28375f54435c5b83a3764cd1/detailed-guidelines-2024.pdf",
+   "description": "Utah 200% of FPL for WAP",
+   "thresholds": {
+    "1": 30120,
+    "2": 40880,
+    "3": 51640,
+    "4": 62400,
+    "5": 73160,
+    "6": 83920,
+    "7": 94680,
+    "8": 105440
+   }
+  },
+  "ut-logan-low-income": {
+   "type": "hhsize",
+   "source_url": "https://form.jotform.com/250215857470154",
+   "description": "Logan Low Income Threshold",
+   "thresholds": {
+    "1": 28952,
+    "2": 39127,
+    "3": 49302,
+    "4": 59477,
+    "5": 69652,
+    "6": 79827,
+    "7": 90002,
+    "8": 100177
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Beaver County": "49001",
+  "Box Elder County": "49003",
+  "Cache County": "49005",
+  "Carbon County": "49007",
+  "Daggett County": "49009",
+  "Davis County": "49011",
+  "Duchesne County": "49013",
+  "Emery County": "49015",
+  "Garfield County": "49017",
+  "Grand County": "49019",
+  "Iron County": "49021",
+  "Juab County": "49023",
+  "Kane County": "49025",
+  "Millard County": "49027",
+  "Morgan County": "49029",
+  "Piute County": "49031",
+  "Rich County": "49033",
+  "Salt Lake County": "49035",
+  "San Juan County": "49037",
+  "Sanpete County": "49039",
+  "Sevier County": "49041",
+  "Summit County": "49043",
+  "Tooele County": "49045",
+  "Uintah County": "49047",
+  "Utah County": "49049",
+  "Wasatch County": "49051",
+  "Washington County": "49053",
+  "Wayne County": "49055",
+  "Weber County": "49057"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"UT-1","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1700,"minimum":600,"maximum":1700},"text":"Up to $1,700 rebate for ductless air source heat pump systems.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-2","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"minimum":450,"maximum":1600},"text":"Up to $1,600 rebate for ducted air source heat pump systems.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-3","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"$2,000 rebate for ground source heat pump systems.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-4","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for an ENERGY STAR certified smart thermostat in electrically heated/cooled homes.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-5","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["duct_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":100,"maximum":400},"text":"Up to $400 rebate for qualifying duct sealing and duct insulation.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-6","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for heat pump clothes dryers.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-7","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for a qualifying heat pump water heater.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-8","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["air_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.1,"unit":"square_foot"},"text":"$0.10/sq ft for air sealing in electrically heated homes (80%). Pre and post home air leakage must be measured to qualify for rebate.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-9","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["attic_or_roof_insulation","wall_insulation","floor_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.65,"unit":"square_foot"},"text":"Up to $0.65 /sq. ft rebate for insulation, depending on home heating/cooling type and location of insulation (attic, wall, or floor).","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-10","in_force_from":null,"in_force_until":null,"program":"ut_rockyMountainPower_wattSmartHomes","items":["window_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":3,"unit":"square_foot"},"text":"Up to $3.00/sq ft rebate for new windows, depending on U-factor.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"UT-11","in_force_from":null,"in_force_until":null,"program":"ut_utahWorkforceServiceHousingAndCommunityDevelopment_utahWeatherizationAssistancePrograms","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","efficiency_rebates","energy_audit","floor_insulation","other_insulation","other_weatherization","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization services for low-income individuals.","source":{"cite":"Utah Weatherization Assistance Programs","url":"https://jobs.utah.gov/housing/scso/wap/index.html"},"low_income":"ut-200-fpl"},
+{"id":"UT-12","in_force_from":null,"in_force_until":null,"program":"ut_dixiepower_dixiePowerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for an air source heat pump. 2 ton minimum.","source":{"cite":"DixiePower Rebates","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"UT-13","in_force_from":null,"in_force_until":null,"program":"ut_dixiepower_dixiePowerRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"$200/ton rebate for a ground source heat pump.","source":{"cite":"DixiePower Rebates","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"UT-14","in_force_from":null,"in_force_until":null,"program":"ut_dixiepower_dixiePowerRebates","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1475},"text":"$1,475 rebate for 400 Amp services.","source":{"cite":"DixiePower Rebates","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"UT-15","in_force_from":null,"in_force_until":null,"program":"ut_dixiepower_dixiePowerRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":300},"text":"$150 rebate for a smart thermostat, maximum 2 per household.","source":{"cite":"DixiePower Rebates","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"UT-16","in_force_from":null,"in_force_until":null,"program":"ut_garkaneEnergyCooperative_garkaneRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":50,"maximum":400},"text":"Up to $400/ton rebate for a qualifying air source heat pump.","source":{"cite":"Garkane Rebate Programs","url":"https://www.garkaneenergy.com/energy-efficient-rebates"}},
+{"id":"UT-17","in_force_from":null,"in_force_until":null,"program":"ut_garkaneEnergyCooperative_garkaneRebatePrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":50,"maximum":400},"text":"Up to $400/ton rebate for a qualifying ground source heat pump.","source":{"cite":"Garkane Rebate Programs","url":"https://www.garkaneenergy.com/energy-efficient-rebates"}},
+{"id":"UT-18","in_force_from":null,"in_force_until":null,"program":"ut_garkaneEnergyCooperative_garkaneRebatePrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"$350 rebate for a qualified energy efficient water heater.","source":{"cite":"Garkane Rebate Programs","url":"https://www.garkaneenergy.com/energy-efficient-rebates"}},
+{"id":"UT-19","in_force_from":null,"in_force_until":null,"program":"ut_utahAssociatedMunicipalPowerSystemsUamps_uAMPSHomeEnergySavingsProgram","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for qualifying models of electric water heaters.","source":{"cite":"UAMPS Home Energy Savings Program","url":"https://www.uamps.com/Smart-Energy"}},
+{"id":"UT-20","in_force_from":null,"in_force_until":null,"program":"ut_priceCityUtilities_priceCityUAMPSRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1300,"minimum":400,"maximum":1300},"text":"Up to $1,300 rebate for a ductless air source heat pump.","source":{"cite":"Price City UAMPS Rebates","url":"https://www.uamps.com/Smart-Energy"}},
+{"id":"UT-21","in_force_from":null,"in_force_until":null,"program":"ut_priceCityUtilities_priceCityUAMPSRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"Up to $400 rebate for a ducted air source heat pump.","source":{"cite":"Price City UAMPS Rebates","url":"https://www.uamps.com/Smart-Energy"}},
+{"id":"UT-22","in_force_from":null,"in_force_until":null,"program":"ut_cityOfLogan_loganResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for a heat pump water heater.","source":{"cite":"Logan Residential Rebates","url":"https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php"}},
+{"id":"UT-23","in_force_from":null,"in_force_until":null,"program":"ut_cityOfLogan_loganResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1300,"minimum":600,"maximum":1300},"text":"Up to $1,300 rebate for a ductless mini split heat pump.","source":{"cite":"Logan Residential Rebates","url":"https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php"}},
+{"id":"UT-24","in_force_from":null,"in_force_until":null,"program":"ut_cityOfLogan_loganResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"minimum":1300,"maximum":1600},"text":"Up to $1,600 rebate for an air source heat pump, depending on fuel switching.","source":{"cite":"Logan Residential Rebates","url":"https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php"}},
+{"id":"UT-25","in_force_from":null,"in_force_until":null,"program":"ut_cityOfLogan_loganResidentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for a heat pump dryer.","source":{"cite":"Logan Residential Rebates","url":"https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php"}},
+{"id":"UT-27","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton"},"text":"$1,000/ton rebate for new ground source heat pump systems, not to exceed 50% of equipment cost.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-28","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":500,"maximum":1500},"text":"Up to $1,500 rebate for a ducted or ductless air source heat pump system, not to exceed 50% of equipment cost.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-29","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","maximum":500},"text":"$500/ton rebate for an air to water heat pump, not to exceed 50% of cost.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-30","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":120},"text":"$120 rebate for an ENERGY STAR heat pump clothes dryer.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-31","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"Up to $350 for an induction stove or cooktop when replacing gas.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-32","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for an ENERGY STAR heat pump water heater, minimum 30 gallons.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-33","in_force_from":null,"in_force_until":null,"program":"ut_heberLightAndPowerCompany_heberLightAndPowerEnergySavings","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"minimum":250,"maximum":1600},"text":"Up to $1,600 rebate for an air source heat pump, depending on previous fuel type and efficiency ratings.","source":{"cite":"Heber Light and Power Energy Savings","url":"https://www.heberpower.com/clear-peaks-savings-energy/rebates/"}},
+{"id":"UT-34","in_force_from":null,"in_force_until":null,"program":"ut_heberLightAndPowerCompany_heberLightAndPowerEnergySavings","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate for a ground source heat pump.","source":{"cite":"Heber Light and Power Energy Savings","url":"https://www.heberpower.com/clear-peaks-savings-energy/rebates/"}},
+{"id":"UT-35","in_force_from":null,"in_force_until":null,"program":"ut_heberLightAndPowerCompany_heberLightAndPowerEnergySavings","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a heat pump water heater.","source":{"cite":"Heber Light and Power Energy Savings","url":"https://www.heberpower.com/clear-peaks-savings-energy/rebates/"}},
+{"id":"UT-36","in_force_from":null,"in_force_until":null,"program":"ut_mtWheelerPower_mtWheelerPowerRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for an electric stove.","source":{"cite":"Mt Wheeler Power Rebates","url":"https://www.mwpower.net/forms"}},
+{"id":"UT-37","in_force_from":null,"in_force_until":null,"program":"ut_mtWheelerPower_mtWheelerPowerRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a heat pump water heater.","source":{"cite":"Mt Wheeler Power Rebates","url":"https://www.mwpower.net/forms"}},
+{"id":"UT-38","in_force_from":null,"in_force_until":null,"program":"ut_mtWheelerPower_mtWheelerPowerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"Up to $300/ton rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"Mt Wheeler Power Rebates","url":"https://www.mwpower.net/forms"}},
+{"id":"UT-39","in_force_from":null,"in_force_until":null,"program":"ut_mtWheelerPower_mtWheelerPowerRebates","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1250},"text":"25% rebate of cost for solar installation, or $1,250, whichever is less. Must be enrolled in net metering.","source":{"cite":"Mt Wheeler Power Rebates","url":"https://www.mwpower.net/forms"}},
+{"id":"UT-40","in_force_from":null,"in_force_until":null,"program":"ut_raftRuralElectricCooperative_raftRuralCoopEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450,"minimum":270,"maximum":450},"text":"Up to $450 rebate for a heat pump water heater.","source":{"cite":"Raft Rural Coop Energy Efficiency Rebates","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"UT-41","in_force_from":null,"in_force_until":null,"program":"ut_raftRuralElectricCooperative_raftRuralCoopEnergyEfficiencyRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for an ENERGY STAR heat pump clothes dryer.","source":{"cite":"Raft Rural Coop Energy Efficiency Rebates","url":"https://www.rrelectric.com/member-services/energy-efficiency/energy-efficiency-rebates/"}},
+{"id":"UT-42","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"Up to $50 rebate for a smart thermostat when on a time of use rate.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-43","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":250},"text":"25% of purchase price, up to $250 rebate for electric snow blowers or walk-behind mowers.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-44","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% of purchase price, up to $1,000 rebate for an electric riding lawn mower.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-45","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"25% of purchase price, up to $150 rebate for an electric bicycle.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-46","in_force_from":null,"in_force_until":null,"program":"ut_empireElectricAssociation_eEAResidentialEnergyEfficiencyProductsProgram","items":["electric_vehicle_charger","electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1250},"text":"50% of purchase price, up to $1,250 for electric vehicle chargers and accompanying electrical service.","source":{"cite":"EEA Residential Energy Efficiency Products Program","url":"https://www.eea.coop/residential-energy-efficiency-program"}},
+{"id":"UT-47","in_force_from":null,"in_force_until":null,"program":"ut_wellsRuralElectric_wellsRuralElectricRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2200,"minimum":1400,"maximum":2200},"text":"Up to $2,200 rebate for a heat pump water heater, depending on capacity.","source":{"cite":"Wells Rural Electric Rebates","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"UT-48","in_force_from":null,"in_force_until":null,"program":"ut_wellsRuralElectric_wellsRuralElectricRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":920,"maximum":920},"text":"$920 rebate for a ductless mini split air source heat pump.","source":{"cite":"Wells Rural Electric Rebates","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"UT-49","in_force_from":null,"in_force_until":null,"program":"ut_wellsRuralElectric_wellsRuralElectricRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1560,"minimum":1250,"maximum":1560},"text":"Up to $1,560 rebate for a ducted air source heat pump. Pre-approval strongly encouraged.","source":{"cite":"Wells Rural Electric Rebates","url":"https://www.wrec.coop/save-energy-save-money/rebates/"}},
+{"id":"UT-50","in_force_from":null,"in_force_until":null,"program":"ut_utahMunicipalPowerAgency_renewChoiceRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 rebate for switching to a heat pump water heater from gas.","source":{"cite":"RenewChoice Rebates","url":"https://renewchoice.com/conserve/"}},
+{"id":"UT-51","in_force_from":null,"in_force_until":null,"program":"ut_utahMunicipalPowerAgency_renewChoiceRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a qualifying air source heat pump.","source":{"cite":"RenewChoice Rebates","url":"https://renewchoice.com/conserve/"}},
+{"id":"UT-52","in_force_from":null,"in_force_until":null,"program":"ut_utahMunicipalPowerAgency_renewChoiceRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for a ductless mini split air source heat pump.","source":{"cite":"RenewChoice Rebates","url":"https://renewchoice.com/conserve/"}},
+{"id":"UT-53","in_force_from":null,"in_force_until":null,"program":"ut_cityOfLogan_loganResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 (each) rebate for battery operated lawn mowers and snow blowers.","source":{"cite":"Logan Residential Rebates","url":"https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php"}},
+{"id":"UT-54","in_force_from":null,"in_force_until":null,"program":"ut_cityOfLogan_loganResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 (each) rebate for battery operated lawn mowers and snow blowers, for income-qualified residents.","source":{"cite":"Logan Residential Rebates","url":"https://www.loganutah.gov/government/departments/light_and_power/energy_conservation_solar/appliance_incentives.php"},"low_income":"ut-logan-low-income"}
+ ]
+}

@@ -1,0 +1,1614 @@
+#!/usr/bin/env python3
+"""care: a dated care brief, a medication desk and care lookups for the owner
+or a family member.
+
+It informs and prepares questions for clinicians and pharmacists. It never
+diagnoses, doses, recommends a treatment or decides who qualifies for a
+trial, and it sends nothing: every contact and every draft is the owner's.
+
+State: ${XDG_STATE_HOME:-$HOME/.local/state}/comis-care/care.db.
+Network: keyless HTTPS GETs through comis_net and the Gate, only to the
+hosts in references/data/sources.json. guard() refuses a search that holds
+a person's label, a private word, a date, an email address or a long number.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+import shlex
+import sys
+import urllib.parse
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import (Failure, Parser, Rules, Usage, count, deadline, emit, lint,  # noqa: E402
+                        now, open_store, parse_date, parser, read_document, run, today, unbacked)
+from comis_net import get  # noqa: E402
+
+SKILL = Path(__file__).resolve().parent.parent
+DATA = SKILL / "references" / "data"
+CACHE_HOURS = 24
+RELATIONS = ("self", "parent", "spouse", "partner", "child", "sibling", "grandparent", "relative", "friend", "other")
+KINDS = ("condition", "allergy", "clinician", "visit", "question", "task", "note")
+DOC_STATUS = ("have", "missing", "outdated", "unknown")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS people (
+  id INTEGER PRIMARY KEY, label TEXT NOT NULL UNIQUE COLLATE NOCASE, relation TEXT NOT NULL,
+  private TEXT NOT NULL DEFAULT '[]', created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS entries (
+  id INTEGER PRIMARY KEY, person INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL, text TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', on_date TEXT, due TEXT,
+  who TEXT NOT NULL DEFAULT '', npi TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open',
+  closed TEXT, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS meds (
+  id INTEGER PRIMARY KEY, person INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  written TEXT NOT NULL, name TEXT NOT NULL, rxcui TEXT NOT NULL DEFAULT '', tty TEXT NOT NULL DEFAULT '',
+  ingredients TEXT NOT NULL DEFAULT '[]', brands TEXT NOT NULL DEFAULT '[]', products TEXT NOT NULL DEFAULT '[]',
+  instructions TEXT NOT NULL DEFAULT '', times TEXT NOT NULL DEFAULT '', prescriber TEXT NOT NULL DEFAULT '',
+  pharmacy TEXT NOT NULL DEFAULT '', supply_days INTEGER, filled TEXT, refills INTEGER,
+  status TEXT NOT NULL DEFAULT 'active', stopped TEXT, note TEXT NOT NULL DEFAULT '', created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS docs (
+  person INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE, kind TEXT NOT NULL, status TEXT NOT NULL,
+  location TEXT NOT NULL DEFAULT '', signed TEXT, expires TEXT, note TEXT NOT NULL DEFAULT '',
+  updated TEXT NOT NULL, PRIMARY KEY (person, kind));
+CREATE TABLE IF NOT EXISTS seen (
+  med INTEGER NOT NULL REFERENCES meds(id) ON DELETE CASCADE, kind TEXT NOT NULL, key TEXT NOT NULL,
+  first_seen TEXT NOT NULL, summary TEXT NOT NULL DEFAULT '', PRIMARY KEY (med, kind, key));
+CREATE TABLE IF NOT EXISTS cache (url TEXT PRIMARY KEY, fetched TEXT NOT NULL, status INTEGER NOT NULL,
+  body TEXT NOT NULL);
+"""
+
+# ── Data and store ───────────────────────────────────────────────────────
+
+_RULES: dict[str, Rules] = {}
+
+
+def rules(name: str) -> Rules:
+    if name not in _RULES:
+        _RULES[name] = Rules.load(DATA / f"{name}.json")
+    return _RULES[name]
+
+
+def source(source_id: str, args) -> dict:
+    """A data service, refused when the source list does not cover today."""
+    return rules("sources").get(source_id, today(args))
+
+
+def attribution(source_id: str) -> dict:
+    """A source's attribution lines for a saved brief, which must still
+    credit its sources after the source list needs a recheck."""
+    return next(r for r in rules("sources").rules if r["id"] == source_id)
+
+
+def document_rules() -> list[dict]:
+    return [r for r in rules("rules").rules if r.get("kind") == "document"]
+
+
+def store():
+    con = open_store("care", SCHEMA)
+    stale = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
+    con.execute("DELETE FROM cache WHERE fetched < ?", (stale,))
+    return con
+
+
+def q(value) -> str:
+    return shlex.quote(str(value))
+
+
+def person(con, label: str):
+    row = con.execute("SELECT * FROM people WHERE label = ?", (label.strip(),)).fetchone()
+    if not row:
+        known = [r["label"] for r in con.execute("SELECT label FROM people ORDER BY label")]
+        raise Failure("unknown_person", f"No one called {label!r} in the care record"
+                      + (f"; known: {', '.join(known)}." if known else ". Add them with care person add."))
+    return row
+
+
+# ── Privacy ──────────────────────────────────────────────────────────────
+
+LONG_DIGITS = re.compile(r"\d{6,}")
+DATE_LIKE = re.compile(r"\b\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4}\b")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+LABEL = re.compile(r"^[A-Za-z][\w .'-]{0,39}$")
+
+
+def plain(text, field: str, limit: int = 300) -> str:
+    """One line of owner text for the store, refused when it carries an
+    identifier: member, record and claim numbers stay in the owner's files."""
+    text = " ".join(str(text or "").split())
+    if len(text) > limit:
+        raise Usage(f"{field} is {len(text)} characters; keep it under {limit}.")
+    if LONG_DIGITS.search(text):
+        raise Failure("identifier", f"{field} holds a run of six or more digits, which looks like a member, record "
+                      "or claim number. Keep identifiers in the owner's own files; write phone numbers with dashes.")
+    errors, _ = lint(text)
+    if any("Social Security" in e or "card number" in e for e in errors):
+        raise Failure("identifier", f"{field} holds what looks like a Social Security or card number; leave it out.")
+    return text
+
+
+def word_hash(word: str) -> str:
+    return hashlib.sha256(f"comis-care:{word.lower()}".encode()).hexdigest()[:20]
+
+
+def words(text) -> list[str]:
+    return re.findall(r"[a-z][a-z'-]*[a-z]|[a-z]", str(text).lower())
+
+
+def guard(con, *values) -> None:
+    """Refuse a search that could carry a person out of the workbench."""
+    labels, hashes = set(), set()
+    for row in con.execute("SELECT label, private FROM people"):
+        labels.update(w for w in words(row["label"]) if len(w) >= 3)
+        hashes.update(json.loads(row["private"]))
+    for value in values:
+        if value in (None, ""):
+            continue
+        text = str(value)
+        if LONG_DIGITS.search(text) or DATE_LIKE.search(text) or EMAIL.search(text):
+            raise Failure("private_query", f"The search {text!r} holds a date, an email address or a long number. "
+                          "Searches carry only medicine names, conditions, specialties and places.")
+        if any(w in labels or word_hash(w) in hashes for w in words(text)):
+            raise Failure("private_query", f"The search {text!r} holds a word that names someone in the care "
+                          "record. Search the medicine, condition, specialty or place, never the person.")
+
+
+# ── Network ──────────────────────────────────────────────────────────────
+
+def read_api(con, url: str, empty_on_404: bool = False):
+    """One cached GET that must return JSON. Reads are kept 24 hours, as
+    NLM asks, and dropped after two days."""
+    row = con.execute("SELECT fetched, status, body FROM cache WHERE url = ?", (url,)).fetchone()
+    if row and datetime.fromisoformat(row["fetched"]) > datetime.now(timezone.utc) - timedelta(hours=CACHE_HOURS):
+        status, body = row["status"], row["body"]
+    else:
+        status, _kind, body = get(url)
+        if status in (200, 404):
+            con.execute("INSERT OR REPLACE INTO cache (url, fetched, status, body) VALUES (?, ?, ?, ?)",
+                        (url, now(), status, body))
+            con.commit()
+    host = urllib.parse.urlsplit(url).hostname
+    if status == 404:
+        if empty_on_404:
+            return None
+        raise Failure("not_found", f"{host} has nothing at that address.")
+    if status == 429:
+        raise Failure("rate_limited", f"{host} asked for fewer requests (429). Wait and try again.")
+    if status != 200:
+        raise Failure("upstream", f"{host} answered {status}.")
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        raise Failure("upstream", f"{host} returned something that is not JSON.") from None
+
+
+def address(base: str, path: str, params: dict) -> str:
+    return f"{base}{path}?{urllib.parse.urlencode(params)}"
+
+
+# ── RxNorm ───────────────────────────────────────────────────────────────
+
+def rx_candidates(con, args, text: str, n: int = 4) -> list[dict]:
+    base = source("rxnav", args)["base"]
+    data = read_api(con, address(base, "/approximateTerm.json", {"term": text, "maxEntries": n}), empty_on_404=True) or {}
+    found, seen = [], set()
+    for c in (data.get("approximateGroup") or {}).get("candidate") or []:
+        rxcui = str(c.get("rxcui") or "")
+        if not rxcui.isdigit() or rxcui in seen:
+            continue
+        seen.add(rxcui)
+        found.append({"rxcui": rxcui, "name": c.get("name") or "", "rank": int(c.get("rank") or 99),
+                      "rxnorm": c.get("source") == "RXNORM"})
+    found.sort(key=lambda c: (c["rank"], not c["rxnorm"]))
+    return found
+
+
+def rx_concept(con, args, rxcui: str) -> dict:
+    if not str(rxcui).isdigit():
+        raise Usage(f"An RxCUI is a number, not {rxcui!r}.")
+    base = source("rxnav", args)["base"]
+    props = (read_api(con, f"{base}/rxcui/{rxcui}/properties.json") or {}).get("properties") or {}
+    if not props:
+        raise Failure("not_found", f"RxNorm has no concept {rxcui}.")
+    related = read_api(con, f"{base}/rxcui/{rxcui}/related.json?tty=IN+MIN+BN+SCD+SBD") or {}
+    groups: dict[str, list] = {}
+    for group in (related.get("relatedGroup") or {}).get("conceptGroup") or []:
+        groups[group.get("tty")] = group.get("conceptProperties") or []
+    tty, name = props.get("tty", ""), props.get("name", "")
+    ingredients = [c["name"] for c in groups.get("IN", [])] or ([name] if tty in ("IN", "PIN") else [])
+    brands = [c["name"] for c in groups.get("BN", [])] or ([name] if tty == "BN" else [])
+    products = [[c["rxcui"], tty_] for tty_ in ("SBD", "SCD") for c in groups.get(tty_, [])[:6]]
+    if tty in ("SBD", "SCD"):
+        products.insert(0, [rxcui, tty])
+    return {"rxcui": rxcui, "name": name, "tty": tty, "ingredients": ingredients, "brands": brands,
+            "products": products}
+
+
+def strength_check(written: str, name: str) -> str:
+    missing = sorted(set(re.findall(r"\d+(?:\.\d+)?", written)) - set(re.findall(r"\d+(?:\.\d+)?", name)))
+    if missing:
+        return (f"{', '.join(missing)} in what was written is not in the matched name; confirm the medicine "
+                "and strength against the bottle or the pharmacy label")
+    return "matches what was written; still confirm against the bottle"
+
+
+def med_dict(row) -> dict:
+    return {"id": row["id"], "name": row["name"], "written": row["written"], "rxcui": row["rxcui"],
+            "tty": row["tty"], "ingredients": json.loads(row["ingredients"]), "brands": json.loads(row["brands"]),
+            "products": json.loads(row["products"])}
+
+
+# ── openFDA and DailyMed ─────────────────────────────────────────────────
+
+SECTIONS = {
+    "boxed": ["boxed_warning"],
+    "contraindications": ["contraindications"],
+    "warnings": ["warnings_and_cautions", "warnings"],
+    "interactions": ["drug_interactions"],
+    "indications": ["indications_and_usage"],
+    "dosage": ["dosage_and_administration"],
+    "adverse": ["adverse_reactions"],
+    "pregnancy": ["pregnancy", "use_in_specific_populations"],
+    "patients": ["spl_medguide", "information_for_patients", "spl_patient_package_insert"],
+    "overdose": ["overdosage"],
+    "storage": ["storage_and_handling", "how_supplied"],
+}
+DEFAULT_SECTIONS = ("boxed", "contraindications", "warnings", "interactions")
+MENTION_FIELDS = ("boxed_warning", "contraindications", "warnings_and_cautions", "warnings", "drug_interactions")
+
+
+def fda(con, args, path: str, search: str, limit: int = 1, sort: str = "") -> list[dict]:
+    params = {"search": search, "limit": limit}
+    if sort:
+        params["sort"] = sort
+    data = read_api(con, address(source("openfda", args)["base"], path, params), empty_on_404=True)
+    return (data or {}).get("results") or []
+
+
+def find_label(con, args, med: dict) -> dict | None:
+    brand_first = med["tty"] in ("SBD", "SBDC", "BN", "BPCK")
+    by_tty = {"SBD": [], "SCD": []}
+    for rxcui, tty in med["products"]:
+        by_tty.setdefault(tty, []).append(rxcui)
+    order = ("SBD", "SCD") if brand_first else ("SCD", "SBD")
+    tries = [" ".join(f'openfda.rxcui:"{i}"' for i in by_tty[t][:6]) for t in order if by_tty[t]]
+    if med["rxcui"]:
+        tries.append(f'openfda.rxcui:"{med["rxcui"]}"')
+    tries += [f'openfda.brand_name:"{b}"' for b in med["brands"][:1] if brand_first]
+    tries += [f'openfda.generic_name:"{i}"' for i in med["ingredients"][:1]]
+    if not tries:
+        tries.append(f'openfda.generic_name:"{med["name"]}"')
+    wanted = {n.lower() for n in (med["brands"] if brand_first else med["ingredients"])}
+    for search in tries:
+        found = fda(con, args, "/drug/label.json", search, limit=5)
+        if found:
+            # Prefer the brand's own label for a brand, and a generic label for a generic.
+            return next((r for r in found if wanted & {b.lower() for b in (r.get("openfda") or {}).get("brand_name", [])}),
+                        found[0])
+    return None
+
+
+def label_text(label: dict, field: str) -> str:
+    value = label.get(field)
+    if isinstance(value, list):
+        return "\n\n".join(str(v).strip() for v in value if str(v).strip())
+    return str(value or "").strip()
+
+
+def iso(yyyymmdd: str) -> str:
+    text = str(yyyymmdd or "")
+    return f"{text[:4]}-{text[4:6]}-{text[6:8]}" if re.fullmatch(r"\d{8}", text) else text
+
+
+def us_date(text: str) -> str:
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", str(text or "").strip())
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else str(text or "")
+
+
+def dailymed(con, args, set_id: str) -> dict | None:
+    if not re.fullmatch(r"[0-9a-fA-F-]{36}", set_id or ""):
+        return None
+    data = read_api(con, address(source("dailymed", args)["base"], "/spls.json", {"setid": set_id}), empty_on_404=True)
+    rows = (data or {}).get("data") or []
+    if not rows:
+        return None
+    published = str(rows[0].get("published_date") or "")
+    try:
+        published = datetime.strptime(published, "%b %d, %Y").date().isoformat()
+    except ValueError:
+        pass
+    return {"version": str(rows[0].get("spl_version") or ""), "published": published}
+
+
+def label_summary(con, args, label: dict) -> dict:
+    openfda = label.get("openfda") or {}
+    set_id = label.get("set_id") or ""
+    current = dailymed(con, args, set_id)
+    version = str(label.get("version") or "")
+    link = f"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid={set_id}" if set_id else ""
+    if not current:
+        status = "DailyMed did not list this label; check the current label before relying on the quote"
+    elif current["version"] and version and current["version"].isdigit() and version.isdigit() \
+            and int(current["version"]) > int(version):
+        status = (f"DailyMed has version {current['version']} (published {current['published']}); the quote is "
+                  f"version {version}. Read the current label at the link before relying on it")
+    else:
+        status = f"matches DailyMed version {current['version']} (published {current['published']})"
+    return {"product": ", ".join((openfda.get("brand_name") or openfda.get("generic_name") or ["unknown"])[:2]),
+            "maker": ", ".join((openfda.get("manufacturer_name") or [""])[:1]),
+            "effective": iso(label.get("effective_time")), "version": version, "set_id": set_id,
+            "url": link, "dailymed": status}
+
+
+def sentence_around(text: str, start: int, end: int, limit: int = 320) -> str:
+    """The sentence holding a match, word for word; a long run such as a
+    table is cut to a window around the match."""
+    bounds = [m.end() for m in re.finditer(r"[.;•](?=\s)|\n", text[:start])]
+    left = bounds[-1] if bounds else 0
+    after = re.search(r"[.;](\s|$)|•|\n", text[end:])
+    right = end + after.end() if after else len(text)
+    cut_left = cut_right = False
+    if right - left > limit:
+        cut_left, cut_right = start - limit // 2 > left, end + limit // 2 < right
+        left, right = max(left, start - limit // 2), min(right, end + limit // 2)
+    piece = " ".join(text[left:right].split())
+    return ("…" if cut_left else "") + piece + ("…" if cut_right else "")
+
+
+# ── People and entries ───────────────────────────────────────────────────
+
+def cmd_person_add(args):
+    con = store()
+    label = args.label.strip()
+    if not LABEL.match(label):
+        raise Usage("A label is a first name or a relationship, such as Mom or Alex: it starts with a letter and "
+                    "has at most 40 letters, digits, spaces, dots, hyphens, underscores and apostrophes.")
+    private = sorted({word_hash(w) for w in words(args.private or "") if len(w) >= 2})
+    if con.execute("SELECT 1 FROM people WHERE label = ?", (label,)).fetchone():
+        raise Failure("duplicate", f"{label!r} is already in the care record.")
+    con.execute("INSERT INTO people (label, relation, private, created) VALUES (?, ?, ?, ?)",
+                (label, args.relation, json.dumps(private), now()))
+    con.commit()
+    emit(args, {"added": label, "relation": args.relation, "private_words": len(private),
+                "note": "Private words are kept only as hashes and every search is checked against them; a hash "
+                        "of a name is not secrecy, so the store stays in the owner's workbench."},
+         [f"care add {q(label)} condition <name> --on <since>", f"care med add {q(label)} <medicine as written>",
+          f"care docs {q(label)}"])
+
+
+def cmd_person_list(args):
+    con = store()
+    rows = [{"label": r["label"], "relation": r["relation"],
+             "entries": con.execute("SELECT COUNT(*) FROM entries WHERE person = ?", (r["id"],)).fetchone()[0],
+             "medicines": con.execute("SELECT COUNT(*) FROM meds WHERE person = ? AND status = 'active'",
+                                      (r["id"],)).fetchone()[0]}
+            for r in con.execute("SELECT * FROM people ORDER BY label")]
+    emit(args, {"summary": count(len(rows), "person", "people") if rows else "No one in the care record yet.",
+                "people": rows}, ["care person add <label> --relation <relation>"] if not rows
+         else [f"care brief {q(rows[0]['label'])}", "care due"])
+
+
+def cmd_person_remove(args):
+    con = store()
+    row = person(con, args.label)
+    if not args.confirm:
+        raise Usage(f"Removing {row['label']} deletes every entry, medicine and document record for them. "
+                    "Ask the owner, then add --confirm.")
+    con.execute("DELETE FROM people WHERE id = ?", (row["id"],))
+    con.execute("DELETE FROM cache")
+    con.commit()
+    emit(args, {"removed": row["label"], "note": "Files the owner saved elsewhere, such as a brief, stay where they are."})
+
+
+def cmd_add(args):
+    con, day = store(), today(args)
+    p = person(con, args.label)
+    text = plain(" ".join(args.text), "the text")
+    detail = plain(args.detail or "", "--detail", 500)
+    who = plain(args.who or "", "--who", 60)
+    on = parse_date(args.on, "--on").isoformat() if args.on else None
+    due = parse_date(args.due, "--due").isoformat() if args.due else None
+    npi = (args.npi or "").strip()
+    if npi:
+        if args.kind != "clinician":
+            raise Usage("--npi belongs to a clinician.")
+        if not npi_valid(npi):
+            raise Failure("bad_npi", f"{npi} is not a valid NPI: it needs 10 digits and a correct check digit.")
+    if args.kind == "visit" and not on:
+        raise Usage("A visit needs its date: --on <date>.")
+    if args.kind == "note" and not on:
+        on = day.isoformat()
+    cur = con.execute("INSERT INTO entries (person, kind, text, detail, on_date, due, who, npi, created) "
+                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (p["id"], args.kind, text, detail, on, due, who, npi, now()))
+    con.commit()
+    hints = {"question": [f"care questions {q(p['label'])}"], "visit": [f"care questions {q(p['label'])}"],
+             "clinician": [f"care find npi {npi}" if npi else "care find clinician --specialty <s> --zip <zip>"]}
+    emit(args, {"added": cur.lastrowid, "person": p["label"], "kind": args.kind, "text": text,
+                "on": on or "", "due": due or "", "who": who},
+         hints.get(args.kind, []) + [f"care brief {q(p['label'])}"])
+
+
+def cmd_close(args):
+    con, day = store(), today(args)
+    row = con.execute("SELECT * FROM entries WHERE id = ?", (args.id,)).fetchone()
+    if not row:
+        raise Failure("unknown_entry", f"No entry {args.id}.")
+    detail = plain(args.answer, "--answer", 500) if args.answer else row["detail"]
+    on = parse_date(args.on, "--on").isoformat() if args.on else day.isoformat()
+    con.execute("UPDATE entries SET status = 'closed', closed = ?, detail = ? WHERE id = ?", (on, detail, args.id))
+    con.commit()
+    word = {"question": "answered", "visit": "done", "task": "done", "condition": "past", "records": "received"}
+    emit(args, {"closed": args.id, "kind": row["kind"], "text": row["text"], "as": word.get(row["kind"], "closed"),
+                "on": on})
+
+
+def cmd_delete(args):
+    con = store()
+    row = con.execute("SELECT * FROM entries WHERE id = ?", (args.id,)).fetchone()
+    if not row:
+        raise Failure("unknown_entry", f"No entry {args.id}.")
+    con.execute("DELETE FROM entries WHERE id = ?", (args.id,))
+    con.commit()
+    emit(args, {"deleted": args.id, "kind": row["kind"], "text": row["text"]})
+
+
+def entries(con, person_id: int, kind: str, status: str | None = None) -> list:
+    sql = "SELECT * FROM entries WHERE person = ? AND kind = ?" + (" AND status = ?" if status else "")
+    params = (person_id, kind, status) if status else (person_id, kind)
+    return list(con.execute(sql + " ORDER BY COALESCE(on_date, due, created) DESC, id DESC", params))
+
+
+def cmd_show(args):
+    con = store()
+    p = person(con, args.label)
+    out = {"person": p["label"], "relation": p["relation"]}
+    for kind in KINDS + ("records",):
+        rows = [{"id": e["id"], "text": e["text"], "detail": e["detail"], "on": e["on_date"] or "",
+                 "due": e["due"] or "", "who": e["who"], "npi": e["npi"], "status": e["status"]}
+                for e in entries(con, p["id"], kind)]
+        out[kind + ("s" if kind != "records" else "")] = rows
+    out["medicines"] = med_rows(con, p["id"], include_stopped=True)
+    emit(args, out, [f"care brief {q(p['label'])}", f"care questions {q(p['label'])}"])
+
+
+# ── Medicines ────────────────────────────────────────────────────────────
+
+def parse_times(text: str | None) -> str:
+    if not text:
+        return ""
+    times = []
+    for part in re.split(r"[,\s]+", text.strip()):
+        if not re.fullmatch(r"([01]?\d|2[0-3]):[0-5]\d", part):
+            raise Usage(f"Times are 24-hour HH:MM, comma separated, such as 08:00,20:00; not {part!r}.")
+        hour, minute = part.split(":")
+        times.append(f"{int(hour):02d}:{minute}")
+    return ",".join(sorted(set(times)))
+
+
+def run_out(row) -> date | None:
+    if row["filled"] and row["supply_days"]:
+        return date.fromisoformat(row["filled"]) + timedelta(days=row["supply_days"])
+    return None
+
+
+def med_rows(con, person_id: int, include_stopped: bool = False) -> list[dict]:
+    sql = "SELECT * FROM meds WHERE person = ?" + ("" if include_stopped else " AND status = 'active'")
+    rows = []
+    for m in con.execute(sql + " ORDER BY name", (person_id,)):
+        end = run_out(m)
+        rows.append({"id": m["id"], "name": m["name"], "written": m["written"], "instructions": m["instructions"],
+                     "times": m["times"], "prescriber": m["prescriber"], "run_out": end.isoformat() if end else "",
+                     "refills": "" if m["refills"] is None else m["refills"], "status": m["status"]})
+    return rows
+
+
+def med_by_id(con, med_id: int):
+    row = con.execute("SELECT * FROM meds WHERE id = ?", (med_id,)).fetchone()
+    if not row:
+        raise Failure("unknown_medicine", f"No medicine {med_id} on any list.")
+    return row
+
+
+def cmd_med_add(args):
+    con = store()
+    p = person(con, args.label)
+    written = plain(" ".join(args.written), "the medicine", 200)
+    info = {"rxcui": "", "name": written, "tty": "", "ingredients": [], "brands": [], "products": []}
+    check = "kept as written, not matched to RxNorm"
+    if not args.offline:
+        guard(con, written)
+        chosen = args.pick
+        if not chosen:
+            found = rx_candidates(con, args, written)
+            if not found:
+                raise Failure("no_match", f"RxNorm found nothing like {written!r}. Check the spelling on the bottle, "
+                              "or keep it as written with --offline.")
+            chosen = found[0]["rxcui"]
+        info = rx_concept(con, args, chosen)
+        check = strength_check(written, info["name"])
+    for flag, value, low, high in (("--supply-days", args.supply_days, 1, 400), ("--refills", args.refills, 0, 99)):
+        if value is not None and not low <= value <= high:
+            raise Usage(f"{flag} must be between {low} and {high}.")
+    filled = parse_date(args.filled, "--filled").isoformat() if args.filled else None
+    same = con.execute("SELECT id FROM meds WHERE person = ? AND status = 'active' AND (name = ? OR (rxcui != '' "
+                       "AND rxcui = ?))", (p["id"], info["name"], info["rxcui"])).fetchone()
+    cur = con.execute(
+        "INSERT INTO meds (person, written, name, rxcui, tty, ingredients, brands, products, instructions, times, "
+        "prescriber, pharmacy, supply_days, filled, refills, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (p["id"], written, info["name"], info["rxcui"], info["tty"], json.dumps(info["ingredients"]),
+         json.dumps(info["brands"]), json.dumps(info["products"]), plain(args.instructions or "", "--instructions"),
+         parse_times(args.times), plain(args.prescriber or "", "--prescriber", 120),
+         plain(args.pharmacy or "", "--pharmacy", 120), args.supply_days, filled, args.refills, now()))
+    con.commit()
+    out = {"added": cur.lastrowid, "person": p["label"], "written": written, "name": info["name"],
+           "rxcui": info["rxcui"], "ingredients": info["ingredients"], "check": check,
+           "source": "RxNorm, U.S. National Library of Medicine" if info["rxcui"] else "as written"}
+    if same:
+        out["duplicate"] = f"medicine {same['id']} is already on the list with the same name; ask the owner which is right"
+    emit(args, out, [f"care med label {cur.lastrowid}", f"care med list {q(p['label'])}",
+                     f"care med watch {q(p['label'])}"])
+
+
+def cmd_med_lookup(args):
+    con = store()
+    text = " ".join(" ".join(args.text).split())
+    guard(con, text)
+    rows = []
+    for c in rx_candidates(con, args, text):
+        concept = rx_concept(con, args, c["rxcui"])
+        rows.append({"rxcui": c["rxcui"], "name": concept["name"], "type": concept["tty"],
+                     "ingredients": ", ".join(concept["ingredients"])})
+    emit(args, {"summary": count(len(rows), "match", "matches") if rows else f"RxNorm found nothing like {text!r}.",
+                "matches": rows, "source": "RxNorm, U.S. National Library of Medicine"},
+         [f"care med add <label> {q(text)} --pick {rows[0]['rxcui']}"] if rows else [])
+
+
+def cmd_med_list(args):
+    con = store()
+    p = person(con, args.label)
+    rows = med_rows(con, p["id"], include_stopped=args.all)
+    emit(args, {"person": p["label"], "summary": count(len(rows), "medicine") if rows else "No medicines recorded.",
+                "medicines": rows},
+         [f"care med add {q(p['label'])} <medicine as written> --instructions <as on the label>"] if not rows else
+         [f"care med schedule {q(p['label'])}", f"care med mentions {q(p['label'])}", f"care med watch {q(p['label'])}"])
+
+
+def cmd_med_filled(args):
+    con = store()
+    m = med_by_id(con, args.id)
+    on = parse_date(args.on, "--on").isoformat()
+    supply = args.supply_days if args.supply_days is not None else m["supply_days"]
+    if supply is not None and not 1 <= supply <= 400:
+        raise Usage("--supply-days must be between 1 and 400.")
+    refills = args.refills if args.refills is not None else m["refills"]
+    con.execute("UPDATE meds SET filled = ?, supply_days = ?, refills = ? WHERE id = ?", (on, supply, refills, m["id"]))
+    con.commit()
+    end = run_out(con.execute("SELECT * FROM meds WHERE id = ?", (m["id"],)).fetchone())
+    emit(args, {"medicine": m["name"], "filled": on, "supply_days": supply or "", "runs_out": end.isoformat() if end else "",
+                "refills": "" if refills is None else refills}, ["care due"])
+
+
+def cmd_med_stop(args):
+    con = store()
+    m = med_by_id(con, args.id)
+    on = parse_date(args.on, "--on").isoformat()
+    con.execute("UPDATE meds SET status = 'stopped', stopped = ?, note = ? WHERE id = ?",
+                (on, plain(args.note or "", "--note"), m["id"]))
+    con.commit()
+    emit(args, {"stopped": m["name"], "on": on,
+                "note": "Recorded as the owner reported the prescriber's decision. This skill never suggests stopping."})
+
+
+def cmd_med_remove(args):
+    con = store()
+    m = med_by_id(con, args.id)
+    con.execute("DELETE FROM meds WHERE id = ?", (m["id"],))
+    con.commit()
+    emit(args, {"removed": m["name"], "note": "Use care med stop instead when the prescriber stopped it, to keep the history."})
+
+
+def cmd_med_schedule(args):
+    con = store()
+    p = person(con, args.label)
+    timed, untimed = [], []
+    for m in con.execute("SELECT * FROM meds WHERE person = ? AND status = 'active' ORDER BY name", (p["id"],)):
+        if m["times"]:
+            timed += [{"time": t, "medicine": m["name"], "instructions": m["instructions"] or "see the label"}
+                      for t in m["times"].split(",")]
+        else:
+            untimed.append(f"{m['name']} ({m['instructions'] or 'no instructions recorded'})")
+    timed.sort(key=lambda r: (r["time"], r["medicine"]))
+    emit(args, {"person": p["label"],
+                "summary": f"{count(len(timed), 'dose time')}; {count(len(untimed), 'medicine')} with no time set",
+                "schedule": timed, "no_time_set": untimed,
+                "note": "Times and instructions are as the owner gave them from the prescription label. Reminders "
+                        "are the owner's choice: ask the chief of staff to schedule them."},
+         [f"care med list {q(p['label'])}"])
+
+
+def med_target(con, args, ref: str) -> dict:
+    if ref.isdigit() and con.execute("SELECT 1 FROM meds WHERE id = ?", (int(ref),)).fetchone():
+        return med_dict(med_by_id(con, int(ref)))
+    guard(con, ref)
+    found = rx_candidates(con, args, ref)
+    if not found:
+        raise Failure("no_match", f"RxNorm found nothing like {ref!r}.")
+    concept = rx_concept(con, args, found[0]["rxcui"])
+    return {"id": None, "written": ref, **concept}
+
+
+def cmd_med_label(args):
+    con = store()
+    med = med_target(con, args, " ".join(args.medicine))
+    wanted = args.section or list(DEFAULT_SECTIONS)
+    label = find_label(con, args, med)
+    if not label:
+        raise Failure("no_label", f"openFDA has no label for {med['name']}. Ask the pharmacist for the printed "
+                      "label or medication guide, or look it up on DailyMed.")
+    sections, missing = [], []
+    for key in wanted:
+        field = next((f for f in SECTIONS[key] if label_text(label, f)), None)
+        if not field:
+            missing.append(key)
+            continue
+        text = label_text(label, field)
+        sections.append({"section": key, "field": field, "characters": len(text), "text": text})
+    summary = label_summary(con, args, label)
+    fda_source = source("openfda", args)
+    out = {"medicine": med["name"], "label": summary, "sections": sections, "not_in_label": missing,
+           "note": "Quoted word for word from the FDA label. It is not advice for this person: the prescriber's "
+                   "instructions come first, and the pharmacist answers questions about combinations.",
+           "disclaimer": fda_source["disclaimer"], "attribution": fda_source["attribution"]}
+    if args.out:
+        lines = [f"# Label sections: {summary['product']}", "",
+                 f"From the FDA label effective {summary['effective']}, version {summary['version']} ({summary['maker']}).",
+                 f"DailyMed: {summary['url']} ({summary['dailymed']}).", ""]
+        for s in sections:
+            quoted = [f"> {line}" if line else ">" for line in s["text"].splitlines()]
+            lines += [f"## {s['section'].capitalize()}", "", *quoted, ""]
+        lines += ["---", out["note"], fda_source["disclaimer"], fda_source["attribution"],
+                  source("dailymed", args)["attribution"]]
+        out["written_to"] = write_out(args.out, "\n".join(lines) + "\n")
+    emit(args, out, ["care med mentions <label>", "care med label <medicine> --section patients"])
+
+
+def cmd_med_mentions(args):
+    con = store()
+    p = person(con, args.label)
+    meds = [med_dict(m) for m in con.execute("SELECT * FROM meds WHERE person = ? AND status = 'active'", (p["id"],))]
+    if len(meds) < 1:
+        raise Failure("no_medicines", f"No active medicines for {p['label']}.")
+    allergies = [e["text"] for e in entries(con, p["id"], "allergy")]
+    rows, no_label = [], []
+    for a in meds:
+        label = find_label(con, args, a)
+        if not label:
+            no_label.append(a["name"])
+            continue
+        effective = iso(label.get("effective_time"))
+        targets = [(f"medicine: {b['name']}", b["id"], {t.lower() for t in b["ingredients"] + b["brands"] if len(t) >= 4})
+                   for b in meds if b["id"] != a["id"]]
+        targets += [(f"allergy: {text}", None, {text.lower()}) for text in allergies if len(text) >= 4]
+        for what, other, terms in targets:
+            for field in MENTION_FIELDS:
+                text = label_text(label, field)
+                hit = next((m for t in sorted(terms) for m in [re.search(rf"\b{re.escape(t)}\b", text, re.I)] if m), None)
+                if hit:
+                    rows.append({"label_of": a["name"], "mentions": what, "section": field,
+                                 "quote": sentence_around(text, hit.start(), hit.end()), "label_date": effective})
+                    mark_seen(con, a["id"], "mention" if other else "allergy",
+                              f"{other}" if other else what.split(": ", 1)[1], today(args), field.replace("_", " "))
+                    break
+    con.commit()
+    fda_source = source("openfda", args)
+    emit(args, {"person": p["label"],
+                "summary": f"{count(len(rows), 'label mention')} among {count(len(meds), 'medicine')}"
+                           + (f"; no label found for {', '.join(no_label)}" if no_label else ""),
+                "mentions": rows,
+                "note": "These are places where one label names another medicine or a recorded allergy. This is "
+                        "not an interaction check: a label that names nothing does not mean a pair is fine, because "
+                        "labels often name drug classes or enzymes instead. Ask the pharmacist to review the whole "
+                        "list, and bring these quotes.",
+                "disclaimer": fda_source["disclaimer"]},
+         [f"care questions {q(p['label'])}", "care med label <id> --section interactions"])
+
+
+def mark_seen(con, med_id: int, kind: str, key: str, day: date, summary: str) -> bool:
+    cur = con.execute("INSERT OR IGNORE INTO seen (med, kind, key, first_seen, summary) VALUES (?, ?, ?, ?, ?)",
+                      (med_id, kind, key, day.isoformat(), summary))
+    return cur.rowcount == 1
+
+
+def cmd_med_watch(args):
+    con, day = store(), today(args)
+    if not 1 <= args.days <= 1095:
+        raise Usage("--days must be between 1 and 1095.")
+    since = day - timedelta(days=args.days)
+    sql = "SELECT meds.*, people.label FROM meds JOIN people ON people.id = meds.person WHERE meds.status = 'active'"
+    params: tuple = ()
+    if args.label:
+        sql += " AND people.id = ?"
+        params = (person(con, args.label)["id"],)
+    meds = list(con.execute(sql + " ORDER BY people.label, meds.name", params))
+    classes = {r["class"]: r["meaning"] for r in rules("rules").in_force(day, kind="recall-class")}
+    rows, keys = [], set()
+    for m in meds:
+        for term in json.loads(m["ingredients"]) or [m["name"]]:
+            guard(con, term)
+            for r in fda(con, args, "/drug/enforcement.json",
+                         f'product_description:"{term}" AND report_date:[{since:%Y%m%d} TO {day:%Y%m%d}]',
+                         limit=25, sort="report_date:desc"):
+                key = r.get("recall_number") or r.get("event_id") or ""
+                if (m["id"], key) in keys:
+                    continue
+                keys.add((m["id"], key))
+                detail = f"{r.get('classification', '')}: {r.get('reason_for_recall', '')}"
+                rows.append({"person": m["label"], "medicine": m["name"], "kind": "recall",
+                             "new": mark_seen(con, m["id"], "recall", key, day, detail),
+                             "date": iso(r.get("report_date")), "status": r.get("status", ""), "id": key,
+                             "detail": detail, "product": r.get("product_description", ""),
+                             "meaning": classes.get(r.get("classification", ""), "")})
+            for r in fda(con, args, "/drug/shortages.json", f'generic_name:"{term}"', limit=25):
+                if r.get("status") not in ("Current", "To Be Discontinued"):
+                    continue
+                key = "|".join(str(r.get(k, "")) for k in ("presentation", "company_name", "status", "availability"))
+                key = hashlib.sha256(key.encode()).hexdigest()[:16]
+                if (m["id"], key) in keys:
+                    continue
+                keys.add((m["id"], key))
+                detail = f"{r.get('status', '')}, {r.get('availability', 'availability not stated')}"
+                rows.append({"person": m["label"], "medicine": m["name"], "kind": "shortage",
+                             "new": mark_seen(con, m["id"], "shortage", key, day, detail),
+                             "date": us_date(r.get("update_date", "")), "status": r.get("status", ""), "id": key,
+                             "detail": f"{detail}. {r.get('related_info', '')}".strip(),
+                             "product": r.get("presentation") or r.get("generic_name", ""), "meaning": ""})
+    con.commit()
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    rows.sort(key=lambda r: not r["new"])
+    recalls = sum(r["kind"] == "recall" for r in rows)
+    fresh = sum(r["new"] for r in rows)
+    fda_source = source("openfda", args)
+    emit(args, {"summary": (f"{count(recalls, 'recall')} and {count(len(rows) - recalls, 'shortage')} across "
+                            f"{count(len(meds), 'medicine')} since {since}; {fresh} new") if rows else
+                           f"No recalls since {since} and no current shortages for {count(len(meds), 'medicine')}.",
+                "items": rows,
+                "note": "Matches are by ingredient, so they include every maker and strength. Check the maker, "
+                        "strength and lot on the bottle, or ask the pharmacist, before changing anything.",
+                "disclaimer": fda_source["disclaimer"], "attribution": fda_source["attribution"]},
+         [f"care questions {q(args.label) if args.label else '<label>'}"] if rows else ["care med list <label>"])
+
+
+# ── Questions, due dates and the brief ───────────────────────────────────
+
+def questions_for(con, p, day: date) -> list[dict]:
+    """The owner's open questions first, then questions the record raises:
+    recalls, shortages and label mentions for the pharmacist, and checks
+    for the clinician or the office."""
+    label = p["label"]
+    found = [{"from": "owner", "ask": "clinician", "question": e["text"], "id": e["id"]}
+             for e in reversed(entries(con, p["id"], "question", "open"))]
+    meds = {m["id"]: m for m in con.execute("SELECT * FROM meds WHERE person = ? AND status = 'active'", (p["id"],))}
+    recent = (day - timedelta(days=180)).isoformat()
+    pairs: dict[tuple, set] = {}
+    for med_id, m in meds.items():
+        seen = list(con.execute("SELECT * FROM seen WHERE med = ? AND first_seen >= ? ORDER BY key", (med_id, recent)))
+        recalls = [s for s in seen if s["kind"] == "recall"]
+        if recalls:
+            reasons = "; ".join(sorted({s["summary"] for s in recalls}))[:200]
+            found.append({"from": "record", "ask": "pharmacist", "id": "",
+                          "question": f"Is our {m['name']} from a recalled lot? FDA "
+                                      f"{'recall' if len(recalls) == 1 else 'recalls'} "
+                                      f"{', '.join(s['key'] for s in recalls[:4])}: {reasons}."})
+        for s in (s for s in seen if s["kind"] == "shortage"):
+            found.append({"from": "record", "ask": "pharmacist", "id": "",
+                          "question": f"{m['name']} is on FDA's shortage list ({s['summary']}). Will the next refill "
+                                      "be available?"})
+            break
+        for s in (s for s in seen if s["kind"] == "allergy"):
+            found.append({"from": "record", "ask": "pharmacist", "id": "",
+                          "question": f"The {m['name']} label mentions {s['key']}, which is recorded as an allergy "
+                                      f"for {label}. Is that a concern?"})
+        for s in (s for s in seen if s["kind"] == "mention" and s["key"].isdigit()):
+            pairs.setdefault(tuple(sorted((med_id, int(s["key"])))), set()).add(med_id)
+    for (a, b), sides in sorted(pairs.items()):
+        if a in meds and b in meds:
+            text = (f"The labels of {meds[a]['name']} and {meds[b]['name']} mention each other" if len(sides) == 2 else
+                    f"The {meds[min(sides)]['name']} label mentions {meds[b if min(sides) == a else a]['name']}")
+            found.append({"from": "record", "ask": "pharmacist", "id": "",
+                          "question": f"{text}. Does that matter for {label}?"})
+    if meds:
+        found.append({"from": "record", "ask": "clinician", "id": "",
+                      "question": "Can we go through the medication list together, including anything taken "
+                                  "without a prescription, to check it is current?"})
+    if not entries(con, p["id"], "allergy"):
+        found.append({"from": "record", "ask": "clinician", "id": "",
+                      "question": f"Are {label}'s allergies recorded correctly in the chart?"})
+    if p["relation"] != "self":
+        have = {r["kind"] for r in con.execute("SELECT kind FROM docs WHERE person = ? AND status = 'have'", (p["id"],))}
+        if not have & {"hipaa-authorization", "health-care-proxy"}:
+            found.append({"from": "record", "ask": "office", "id": "",
+                          "question": f"What does the office need on file so it can talk with me about {label}'s care?"})
+    return found
+
+
+def due_items(con, day: date, within: int, lead: int, person_id: int | None = None) -> list[dict]:
+    horizon = day + timedelta(days=within)
+    people = {r["id"]: r["label"] for r in con.execute("SELECT id, label FROM people")}
+    where = " AND person = ?" if person_id else ""
+    params = (person_id,) if person_id else ()
+    items = []
+
+    def add(pid, kind, when: date, what: str, ref, extra: str = ""):
+        state = "late" if when < day else "soon"
+        if kind == "visit":
+            state = "check" if when < day else "soon"
+        items.append({"date": when.isoformat(), "state": state, "person": people.get(pid, ""), "kind": kind,
+                      "what": what, "ref": ref, "detail": extra})
+
+    for e in con.execute("SELECT * FROM entries WHERE status = 'open'" + where, params):
+        when = e["on_date"] if e["kind"] == "visit" else e["due"]
+        if e["kind"] in ("visit", "task", "records") and when and date.fromisoformat(when) <= horizon:
+            extra = {"visit": "past and not marked done; record what happened" if date.fromisoformat(when) < day else "",
+                     "task": e["who"], "records": "the provider's response was due"}[e["kind"]]
+            add(e["person"], e["kind"], date.fromisoformat(when), e["text"], e["id"], extra)
+    for m in con.execute("SELECT * FROM meds WHERE status = 'active'" + where, params):
+        end = run_out(m)
+        if end and end - timedelta(days=lead) <= horizon:
+            ask_by = end - timedelta(days=lead)
+            items.append({"date": ask_by.isoformat(), "state": "late" if end < day else "soon",
+                          "person": people.get(m["person"], ""), "kind": "refill",
+                          "what": f"ask for a refill of {m['name']}", "ref": m["id"],
+                          "detail": f"supply runs out {end}"
+                                    + ("" if m["refills"] is None else f"; {m['refills']} refills left")})
+    names = {r["id"]: r["name"] for r in document_rules()}
+    for d in con.execute("SELECT * FROM docs WHERE expires IS NOT NULL" + where, params):
+        when = date.fromisoformat(d["expires"])
+        if when <= horizon:
+            add(d["person"], "document", when, f"{names.get(d['kind'], d['kind'])} expires", d["kind"],
+                "expired" if when < day else "")
+    return sorted(items, key=lambda i: (i["date"], i["person"]))
+
+
+def cmd_questions(args):
+    con, day = store(), today(args)
+    p = person(con, args.label)
+    rows = questions_for(con, p, day)
+    for n, row in enumerate(rows, 1):
+        row["n"] = n
+    rows = [{"n": r["n"], "from": r["from"], "ask": r["ask"], "question": r["question"], "id": r["id"]} for r in rows]
+    nxt = next((e for e in reversed(entries(con, p["id"], "visit", "open")) if e["on_date"] >= day.isoformat()), None)
+    emit(args, {"person": p["label"], "next_visit": f"{nxt['text']} on {nxt['on_date']}" if nxt else "none recorded",
+                "summary": count(len(rows), "question"), "questions": rows,
+                "note": "Owner questions come first. Bring the top five to the appointment; questions for the "
+                        "pharmacist can go at the next pickup. Close an answered one with care close <id> --answer."},
+         [f"care add {q(p['label'])} question <text>", f"care brief {q(p['label'])}"])
+
+
+def cmd_due(args):
+    con, day = store(), today(args)
+    pid = person(con, args.label)["id"] if args.label else None
+    items = due_items(con, day, args.within, args.lead, pid)
+    late = sum(i["state"] == "late" for i in items)
+    emit(args, {"today": day.isoformat(),
+                "summary": f"{count(len(items), 'item')} in the next {args.within} days, {late} late" if items
+                else f"Nothing due in the next {args.within} days.", "items": items},
+         ["care med filled <id> --on <date>", "care close <id>"] if items else ["care person list"])
+
+
+def write_out(path: str, text: str) -> str:
+    target = Path(path).expanduser().resolve()
+    if SKILL in target.parents or target == SKILL:
+        raise Usage("Write to the owner's folder, never into the skill folder, which is read-only.")
+    if not target.parent.is_dir():
+        raise Usage(f"The folder {target.parent} does not exist.")
+    target.write_text(text, encoding="utf-8")
+    return str(target)
+
+
+def brief_markdown(con, args, p) -> tuple[str, dict]:
+    day = today(args)
+    pid, label = p["id"], p["label"]
+    lines = [f"# {label}'s care brief", "",
+             f"Prepared {day} from what the owner gave. It organizes care and prepares questions; it is not "
+             "medical advice. Check each line against the records before relying on it.", ""]
+    actions = []
+    for item in due_items(con, day, 30, 7, pid)[:3]:
+        if item["kind"] == "visit":
+            actions.append(f"**{item['what']} on {item['date']}**: bring the questions below and the medication list.")
+        elif item["kind"] == "refill":
+            medicine = item["what"].split("refill of ", 1)[1]
+            actions.append(f"**Ask for a refill of {medicine} by {item['date']}**: the {item['detail']}.")
+        elif item["kind"] == "task":
+            actions.append(f"**{item['what']}** by {item['date']}" + (f" ({item['detail']})" if item["detail"] else "") + ".")
+        else:
+            actions.append(f"**{item['what']}**: {item['date']}" + (f", {item['detail']}" if item["detail"] else "") + ".")
+    lines += ["## What to do next", ""] + ([f"{n}. {a}" for n, a in enumerate(actions, 1)] or
+                                           ["No appointment, refill or task is dated in the next 30 days."]) + [""]
+    asks = questions_for(con, p, day)
+    for title, group in (("Questions for the next appointment", [a for a in asks if a["ask"] != "pharmacist"]),
+                         ("Questions for the pharmacist", [a for a in asks if a["ask"] == "pharmacist"])):
+        if not group and title.endswith("pharmacist"):
+            continue
+        lines += [f"## {title}", ""]
+        lines += [f"{n}. {a['question']}" + (" (for the office)" if a["ask"] == "office" else "")
+                  for n, a in enumerate(group[:5], 1)] or ["None recorded."]
+        lines += [f"\n{len(group) - 5} more in the full question list."] if len(group) > 5 else []
+        lines.append("")
+    lines.pop()
+    conditions = entries(con, pid, "condition")
+    lines += ["", "## Conditions", ""] + ([f"- {e['text']}" + (f" (since {e['on_date']})" if e["on_date"] else "")
+                                            + (f": {e['detail']}" if e["detail"] else "")
+                                            + (" (past)" if e["status"] == "closed" else "") for e in conditions]
+                                          or ["None recorded."])
+    meds = med_rows(con, pid)
+    lines += ["", "## Medicines", ""]
+    if meds:
+        lines += ["| Medicine | As written | Instructions | Times | Prescriber | Supply runs out |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        lines += [f"| {m['name']} | {m['written']} | {m['instructions'] or ' '} | {m['times'] or ' '} | "
+                  f"{m['prescriber'] or ' '} | {m['run_out'] or ' '} |" for m in meds]
+    else:
+        lines.append("None recorded.")
+    allergies = entries(con, pid, "allergy")
+    lines += ["", "## Allergies", ""] + ([f"- {e['text']}" + (f": {e['detail']}" if e["detail"] else "") for e in allergies]
+                                         or ["None recorded. No record is not the same as no allergy; confirm with "
+                                             "the care team."])
+    team = entries(con, pid, "clinician")
+    lines += ["", "## Care team", ""] + ([f"- {e['text']}" + (f", NPI {e['npi']}" if e["npi"] else "")
+                                          + (f", {e['detail']}" if e["detail"] else "") for e in team] or ["None recorded."])
+    since = (day - timedelta(days=180)).isoformat()
+    visits = [e for e in entries(con, pid, "visit") if e["on_date"] and since <= e["on_date"] < day.isoformat()]
+    lines += ["", "## Recent visits", ""] + ([f"- {e['on_date']}: {e['text']}" + (f". {e['detail']}" if e["detail"] else "")
+                                              for e in visits] or ["None in the last 180 days."])
+    tasks = entries(con, pid, "task", "open") + entries(con, pid, "records", "open")
+    if tasks:
+        lines += ["", "## Who does what", "", "| Task | Who | Due |", "| --- | --- | --- |"]
+        lines += [f"| {e['text']} | {e['who'] or ('the provider' if e['kind'] == 'records' else 'unassigned')} | "
+                  f"{e['due'] or ' '} |" for e in tasks]
+    docs = {d["kind"]: d for d in con.execute("SELECT * FROM docs WHERE person = ?", (pid,))}
+    lines += ["", "## Documents", ""]
+    for rule in document_rules():
+        d = docs.get(rule["id"])
+        state = d["status"] if d else "unknown"
+        lines.append(f"- {rule['name']}: {state}" + (f", kept at {d['location']}" if d and d["location"] else "")
+                     + (f", expires {d['expires']}" if d and d["expires"] else ""))
+    notes = entries(con, pid, "note")[:12]
+    lines += ["", "## Care log", ""] + ([f"{n}. {e['on_date']}: {e['text']}" for n, e in enumerate(notes, 1)]
+                                        or ["Nothing logged yet."])
+    lines += ["", "## Sources", ""]
+    if any(con.execute("SELECT 1 FROM meds WHERE person = ? AND rxcui != ''", (pid,))):
+        lines.append("- Medicine names matched with RxNorm. " + attribution("rxnav")["attribution"])
+    if any(a["ask"] == "pharmacist" for a in asks):
+        fda_source = attribution("openfda")
+        lines.append(f"- Recall, shortage and label notes from openFDA. {fda_source['attribution']} "
+                     f"{fda_source['disclaimer']}")
+    lines.append("- Everything else comes from the owner's own notes and documents.")
+    counts = {"conditions": len(conditions), "medicines": len(meds), "allergies": len(allergies), "care_team": len(team),
+              "questions": len(asks), "next_actions": len(actions)}
+    return "\n".join(lines) + "\n", counts
+
+
+def cmd_brief(args):
+    con = store()
+    p = person(con, args.label)
+    text, counts = brief_markdown(con, args, p)
+    out = {"person": p["label"], "prepared": today(args).isoformat(), **counts}
+    if args.out:
+        out["written_to"] = write_out(args.out, text)
+    else:
+        out["markdown"] = text
+    emit(args, out, [f"care brief {q(p['label'])} --out <owner folder>/{p['label'].lower().replace(' ', '-')}-brief.md",
+                     "care check <draft> --sources <owner notes>"] if not args.out else [f"care questions {q(p['label'])}"])
+
+
+# ── Caregiving documents and records ─────────────────────────────────────
+
+def cmd_docs(args):
+    con, day = store(), today(args)
+    p = person(con, args.label)
+    have = {d["kind"]: d for d in con.execute("SELECT * FROM docs WHERE person = ?", (p["id"],))}
+    rows = []
+    for rule in rules("rules").in_force(day, kind="document"):
+        d = have.get(rule["id"])
+        rows.append({"kind": rule["id"], "name": rule["name"], "status": d["status"] if d else "unknown",
+                     "kept_at": d["location"] if d else "", "expires": (d["expires"] or "") if d else "",
+                     "what": rule["what"], "where_to_get": rule["where"], "source": rule["source"]["cite"]})
+    missing = [r["kind"] for r in rows if r["status"] in ("unknown", "missing", "outdated")]
+    emit(args, {"person": p["label"], "summary": f"{count(len(rows) - len(missing), 'document')} on file, "
+                                                 f"{len(missing)} to check", "documents": rows,
+                "note": "Forms come from the state or the provider; this skill never fills, signs or files them. "
+                        "A lawyer or legal aid office is the right help for powers of attorney and guardianship."},
+         [f"care doc {q(p['label'])} <kind> --status have --where <where it is kept>",
+          "care authcheck <form file>"])
+
+
+def cmd_doc(args):
+    con, day = store(), today(args)
+    p = person(con, args.label)
+    kinds = {r["id"]: r for r in rules("rules").in_force(day, kind="document")}
+    if args.kind not in kinds:
+        raise Usage(f"Document kinds: {', '.join(kinds)}.")
+    signed = parse_date(args.signed, "--signed").isoformat() if args.signed else None
+    expires = parse_date(args.expires, "--expires").isoformat() if args.expires else None
+    con.execute("INSERT OR REPLACE INTO docs (person, kind, status, location, signed, expires, note, updated) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (p["id"], args.kind, args.status, plain(args.where or "", "--where", 120),
+                                                   signed, expires, plain(args.note or "", "--note"), now()))
+    con.commit()
+    emit(args, {"person": p["label"], "document": kinds[args.kind]["name"], "status": args.status,
+                "kept_at": args.where or "", "expires": expires or ""}, [f"care docs {q(p['label'])}"])
+
+
+MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+          "november", "december")
+DATES = re.compile(r"(\d{4})-(\d{2})-(\d{2})|(\d{1,2})/(\d{1,2})/(\d{4})|("
+                   + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})", re.I)
+
+
+def dates_in(text: str) -> list[date]:
+    found = []
+    for m in DATES.finditer(text):
+        try:
+            if m.group(1):
+                found.append(date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+            elif m.group(4):
+                found.append(date(int(m.group(6)), int(m.group(4)), int(m.group(5))))
+            else:
+                found.append(date(int(m.group(9)), MONTHS.index(m.group(7).lower()) + 1, int(m.group(8))))
+        except ValueError:
+            continue
+    return found
+
+
+def cmd_authcheck(args):
+    day = today(args)
+    text = read_document(args.file)
+    flat = " ".join(text.lower().split())
+    rows = []
+    for rule in rules("rules").in_force(day, kind="authorization-element"):
+        if rule.get("when") and not any(w in flat for w in rule["when"]):
+            continue
+        found = any(re.search(p, flat) for p in rule["patterns"]) and \
+            (not rule.get("also") or any(re.search(a, flat) for a in rule["also"]))
+        rows.append({"element": rule["element"], "found": found, "cite": rule["source"]["cite"]})
+    expired = []
+    for m in re.finditer(r"expir", flat):
+        expired += [d for d in dates_in(flat[m.start(): m.start() + 160]) if d < day]
+    missing = [r for r in rows if not r["found"]]
+    defects = rules("rules").get("auth-defects", day)
+    emit(args, {"summary": f"{len(rows) - len(missing)} of {len(rows)} elements found by their usual wording",
+                "elements": rows,
+                "expired": f"an expiration date ({max(expired)}) has passed; {defects['source']['cite']} says an "
+                           "expired authorization is not valid" if expired else "no passed expiration date found",
+                "note": "A keyword check, not a legal opinion. Read the form for each element marked false; an "
+                        "element that is missing or not filled out makes the form invalid "
+                        f"({defects['source']['cite']}). The provider decides whether it accepts the form."},
+         ["care doc <label> hipaa-authorization --status outdated"] if missing or expired
+         else ["care doc <label> hipaa-authorization --status have --where <where it is kept>"])
+
+
+def cmd_records(args):
+    con = store()
+    p = person(con, args.label)
+    received = parse_date(args.received, "--received")
+    rule = rules("rules").get("hipaa-access-timing", received)
+    role = args.role or ("self" if p["relation"] == "self" else "")
+    if not role:
+        raise Usage(f"{p['label']} is not the owner. Say how the request is made: --as representative (authority "
+                    "under state law, such as a health care power of attorney in effect) or --as authorization.")
+    if role == "self" and p["relation"] != "self":
+        raise Usage(f"Only {p['label']} can request as self; use --as representative or --as authorization.")
+    provider = plain(args.provider, "--provider", 120)
+    if role == "authorization":
+        emit(args, {"provider": provider, "clock": "none",
+                    "why": f"{rule['source']['cite']} times a request by the person or their personal representative. "
+                           "A release to someone under the person's authorization has no federal deadline.",
+                    "options": f"Ask {p['label']} to make the request, or, if the owner holds authority under state "
+                               "law, request as their personal representative."})
+        return 0
+    days = rule["days"] + (rule["extension_days"] if args.extended else 0)
+    due = deadline(received, days, "days", roll=rule["roll"])
+    cur = con.execute("INSERT INTO entries (person, kind, text, detail, on_date, due, created) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                      (p["id"], "records", f"records from {provider}", "extended once" if args.extended else "",
+                       received.isoformat(), due["due"], now()))
+    con.commit()
+    out = {"tracked": cur.lastrowid, "provider": provider, "received": received.isoformat(), "due": due["due"],
+           "weekday": due["weekday"], "rule": rule["summary"], "cite": rule["source"]["cite"], "note": rule["note"]}
+    if role == "representative":
+        rep = rules("rules").get("hipaa-personal-representative", received)
+        out["representative"] = f"{rep['summary']} ({rep['source']['cite']})"
+    emit(args, out, ["care due", f"care close {cur.lastrowid}"])
+
+
+# ── Finding care ─────────────────────────────────────────────────────────
+
+def npi_valid(npi: str) -> bool:
+    """CMS's NPI check digit: the Luhn formula over the first nine digits,
+    plus 24 for the 80840 card prefix."""
+    if not re.fullmatch(r"[12]\d{9}", npi):
+        return False
+    total = 24
+    for i, ch in enumerate(reversed(npi[:9])):
+        d = int(ch) * (2 if i % 2 == 0 else 1)
+        total += d - 9 if d > 9 else d
+    return (10 - total % 10) % 10 == int(npi[9])
+
+
+def phone(text) -> str:
+    digits = re.sub(r"\D", "", str(text or ""))
+    return f"{digits[:3]}-{digits[3:6]}-{digits[6:]}" if len(digits) == 10 else str(text or "")
+
+
+def npi_row(r: dict, wanted: str = "") -> dict:
+    basic = r.get("basic") or {}
+    if r.get("enumeration_type") == "NPI-2":
+        name = basic.get("organization_name", "")
+    else:
+        name = " ".join(x for x in (basic.get("first_name", "").title(), basic.get("last_name", "").title()) if x)
+        name += f", {basic['credential']}" if basic.get("credential") else ""
+    taxonomies = r.get("taxonomies") or []
+    primary = next((t for t in taxonomies if t.get("primary")), taxonomies[0] if taxonomies else {})
+    place = next((a for a in r.get("addresses") or [] if a.get("address_purpose") == "LOCATION"), {})
+    return {"npi": r.get("number", ""), "name": name, "specialty": primary.get("desc", ""),
+            "primary_match": bool(wanted) and wanted.lower() in primary.get("desc", "").lower(),
+            "address": ", ".join(x for x in (place.get("address_1", "").title(), place.get("city", "").title(),
+                                             place.get("state", ""), str(place.get("postal_code", ""))[:5]) if x),
+            "phone": phone(place.get("telephone_number")),
+            "status": "active" if basic.get("status") == "A" else basic.get("status", ""),
+            "updated": basic.get("last_updated", "")}
+
+
+def cmd_find_clinician(args):
+    con = store()
+    src = source("nppes", args)
+    aliases = rules("sources").data.get("specialties", {})
+    specialty = aliases.get(args.specialty.strip().lower(), args.specialty.strip())
+    if not (args.city or args.zip or args.name):
+        raise Usage("Give a place (--city with --state, or --zip) or a clinician's --name; the registry refuses a "
+                    "state alone.")
+    if args.zip and not re.fullmatch(r"\d{3,5}", args.zip):
+        raise Usage("--zip is the first three to five digits of a ZIP code.")
+    guard(con, specialty, args.city, args.name)
+    limit = max(1, min(args.limit, 200))
+    params = {"version": "2.1", "taxonomy_description": specialty, "limit": limit,
+              "enumeration_type": "NPI-2" if args.org else "NPI-1"}
+    for key, value in (("city", args.city), ("state", args.state), ("postal_code", args.zip), ("last_name", args.name)):
+        if value:
+            params[key] = value.strip()
+    data = read_api(con, address(src["base"], "", params)) or {}
+    if data.get("Errors"):
+        raise Failure("bad_search", "The NPI Registry refused the search: "
+                      + "; ".join(e.get("description", "") for e in data["Errors"]) + ".")
+    rows = [npi_row(r, specialty) for r in data.get("results") or []]
+    rows.sort(key=lambda r: not r["primary_match"])
+    emit(args, {"search": specialty, "summary": count(len(rows), "clinician") + (
+        f"; the registry returned its limit of {limit}, so narrow by city or ZIP" if len(rows) >= limit else "")
+        if rows else f"No {specialty} listings matched; try a nearby ZIP or a broader word.",
+        "clinicians": rows, "note": src["disclaimer"] + " Check licence standing with the state board and the "
+                                                        "network with the plan.", "attribution": src["attribution"]},
+         [f"care find npi {rows[0]['npi']}", "care add <label> clinician <name and role> --npi <npi> --detail <phone>"]
+         if rows else [])
+
+
+def cmd_find_npi(args):
+    con = store()
+    npi = args.npi.strip()
+    if not npi_valid(npi):
+        raise Failure("bad_npi", f"{npi} is not a valid NPI: it needs 10 digits, starting with 1 or 2, and a correct "
+                      "check digit. Check it against the bill or the clinician's office.")
+    src = source("nppes", args)
+    data = read_api(con, address(src["base"], "", {"version": "2.1", "number": npi})) or {}
+    results = data.get("results") or []
+    if not results:
+        raise Failure("not_found", f"No provider has NPI {npi} in the registry.")
+    r = results[0]
+    row = npi_row(r)
+    row["taxonomies"] = [f"{t.get('desc', '')} ({t.get('state', '')})" for t in r.get("taxonomies") or []]
+    emit(args, {**row, "note": src["disclaimer"], "attribution": src["attribution"]},
+         [f"care add <label> clinician {q(row['name'] + ', ' + row['specialty'])} --npi {npi}"])
+
+
+def cms_rows(con, args, kind: str) -> tuple[list[dict], int, dict]:
+    spec = rules("sources").data["facilities"][kind]
+    base = source("cms-pdc", args)["base"]
+    conditions = [("state", args.state.upper())]
+    if args.city:
+        conditions.append((spec["city"], args.city))
+    if args.zip:
+        conditions.append((spec["zip"], args.zip))
+    conditions += list((spec.get("filter") or {}).items())
+    fields = [spec[k] for k in ("id", "name", "address", "city", "zip", "phone")] + list(spec["ratings"].values()) + spec["extra"]
+    params: dict = {"limit": 500, "count": "true"}
+    for i, f in enumerate(fields):
+        params[f"properties[{i}]"] = f
+    for i, (prop, value) in enumerate(conditions):
+        params.update({f"conditions[{i}][property]": prop, f"conditions[{i}][value]": value,
+                       f"conditions[{i}][operator]": "="})
+    data = read_api(con, address(base, f"/datastore/query/{spec['dataset']}/0", params)) or {}
+    meta = read_api(con, f"{base}/metastore/schemas/dataset/items/{spec['dataset']}") or {}
+    return data.get("results") or [], int(data.get("count") or 0), {"title": meta.get("title", spec["title"]),
+                                                                    "modified": meta.get("modified", "")}
+
+
+def stars(value) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return -1.0
+
+
+def cmd_find_facility(args):
+    con = store()
+    spec = rules("sources").data["facilities"][args.type]
+    if not re.fullmatch(r"[A-Za-z]{2}", args.state):
+        raise Usage("--state is a two-letter code such as VT.")
+    if args.zip and not re.fullmatch(r"\d{5}", args.zip):
+        raise Usage("--zip is a five-digit ZIP code.")
+    guard(con, args.city)
+    found, total, meta = cms_rows(con, args, args.type)
+    first = next(iter(spec["ratings"]))
+    found.sort(key=lambda r: (-stars(r.get(spec["ratings"][first])), r.get(spec["name"], "")))
+    rows = []
+    for r in found[:max(1, min(args.limit, 100))]:
+        row = {"name": r.get(spec["name"], ""), "city": str(r.get(spec["city"], "")).title(),
+               "zip": r.get(spec["zip"], ""), "phone": phone(r.get(spec["phone"])), "id": r.get(spec["id"], "")}
+        row.update({k: r.get(v, "") for k, v in spec["ratings"].items()})
+        row.update({k: r.get(k, "") for k in spec["extra"]})
+        rows.append(row)
+    src = source("cms-pdc", args)
+    emit(args, {"type": args.type, "data": f"{meta['title']}, updated {meta['modified'] or 'date not listed'}",
+                "summary": (f"{count(len(rows), 'listing')} of {total}" + ("; the search holds more than 500, so add "
+                            "--city or --zip" if total > 500 else "")) if rows else "No listings matched; check the "
+                           "city spelling or search the state.",
+                "facilities": rows, "note": src["disclaimer"], "attribution": src["attribution"]},
+         ["care find facility <type> --state <ST> --zip <zip>",
+          "care add <label> task <visit and ask about staffing> --who <name>"])
+
+
+COUNTRIES = {"us": "United States", "usa": "United States", "u.s.": "United States", "united states of america":
+             "United States", "uk": "United Kingdom", "u.k.": "United Kingdom"}
+STATES = dict(zip("al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd "
+                  "oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy dc pr".split(),
+                  ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware",
+                   "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky",
+                   "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi",
+                   "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico",
+                   "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania",
+                   "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont",
+                   "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming", "District of Columbia",
+                   "Puerto Rico"]))
+OPEN = ("RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION")
+TRIAL_FIELDS = ("NCTId,BriefTitle,BriefSummary,OverallStatus,LastUpdatePostDate,Phase,StudyType,InterventionName,"
+                "InterventionType,Sex,MinimumAge,MaximumAge,LocationFacility,LocationStatus,LocationCity,"
+                "LocationState,LocationCountry,LocationGeoPoint")
+
+
+def miles(origin: tuple[float, float], point: dict) -> float | None:
+    try:
+        lat2, lon2 = math.radians(float(point["lat"])), math.radians(float(point["lon"]))
+    except (KeyError, TypeError, ValueError):
+        return None
+    lat1, lon1 = map(math.radians, origin)
+    a = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * 3958.8 * math.asin(math.sqrt(a))
+
+
+def open_sites(study: dict, args, near) -> list[dict]:
+    """Sites that are open and in the place asked for. A site with no status
+    of its own counts as open only when the whole study is."""
+    status = (study.get("statusModule") or {}).get("overallStatus", "")
+    sites = []
+    for loc in (study.get("contactsLocationsModule") or {}).get("locations") or []:
+        site_status = (loc.get("status") or "").upper()
+        if (site_status and site_status not in OPEN) or (not site_status and status not in OPEN):
+            continue
+        if any(want and (loc.get(k) or "").lower() != want.lower()
+               for k, want in (("country", args.country), ("state", args.state), ("city", args.city))):
+            continue
+        distance = miles(near, loc.get("geoPoint") or {}) if near else None
+        if near and (distance is None or distance > args.radius):
+            continue
+        sites.append({"facility": loc.get("facility", ""), "city": loc.get("city", ""), "state": loc.get("state", ""),
+                      "status": site_status or f"not listed (study {status})",
+                      "miles": round(distance) if distance is not None else None})
+    return sorted(sites, key=lambda s: s["miles"] if s["miles"] is not None else 0)
+
+
+def cmd_find_trial(args):
+    con = store()
+    src = source("clinicaltrials", args)
+    phases = rules("sources").data.get("phases", {})
+    args.country = COUNTRIES.get((args.country or "").strip().lower(), (args.country or "").strip())
+    args.state = STATES.get((args.state or "").strip().lower(), (args.state or "").strip())
+    args.city = (args.city or "").strip()
+    near = None
+    if args.near:
+        try:
+            lat, lon = (float(x) for x in args.near.split(","))
+        except ValueError:
+            raise Usage("--near is LAT,LON, such as 44.48,-73.21.") from None
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            raise Usage("--near is out of range.")
+        near = (lat, lon)
+    guard(con, args.condition, args.terms, args.city)
+    params = {"query.cond": args.condition, "filter.overallStatus": "|".join(OPEN), "format": "json",
+              "pageSize": 100, "fields": TRIAL_FIELDS}
+    if args.terms:
+        params["query.term"] = args.terms
+    place = ", ".join(x for x in (args.city, args.state, args.country) if x)
+    if place:
+        params["query.locn"] = place
+    if near:
+        params["filter.geo"] = f"distance({near[0]},{near[1]},{args.radius}mi)"
+    data = read_api(con, address(src["base"], "/studies", params)) or {}
+    version = read_api(con, f"{src['base']}/version") or {}
+    rows = []
+    for study in data.get("studies") or []:
+        s = study.get("protocolSection") or {}
+        sites = open_sites(s, args, near)
+        if not sites:
+            continue
+        ident, status = s.get("identificationModule") or {}, s.get("statusModule") or {}
+        design, elig = s.get("designModule") or {}, s.get("eligibilityModule") or {}
+        names = [i.get("name", "") for i in (s.get("armsInterventionsModule") or {}).get("interventions") or []]
+        nct = ident.get("nctId", "")
+        site = sites[0]
+        rows.append({"nct": nct, "title": ident.get("briefTitle", ""), "status": status.get("overallStatus", ""),
+                     "phase": "; ".join(phases.get(p) or {"NA": "phase not applicable", "EARLY_PHASE1": "early phase 1"}
+                                        .get(p, p) for p in design.get("phases") or []) or "no phase listed",
+                     "interventions": ", ".join(names[:4]),
+                     "placebo": any("placebo" in n.lower() for n in names),
+                     "ages": f"{elig.get('minimumAge') or 'any'} to {elig.get('maximumAge') or 'any'}",
+                     "sex": (elig.get("sex") or "ALL").lower(),
+                     "nearest_site": f"{site['facility']}, {site['city']}, {site['state']}"
+                                     + (f" ({site['miles']} miles)" if site["miles"] is not None else ""),
+                     "open_sites": len(sites), "updated": (status.get("lastUpdatePostDateStruct") or {}).get("date", ""),
+                     "summary": " ".join(((s.get("descriptionModule") or {}).get("briefSummary") or "").split())[:400],
+                     "url": f"https://clinicaltrials.gov/study/{nct}"})
+    rows.sort(key=lambda r: (r["status"] != "RECRUITING", -int(re.sub(r"\D", "", r["updated"]) or 0)))
+    rows = rows[:max(1, min(args.limit, 10))]
+    emit(args, {"condition": args.condition, "data_as_of": version.get("dataTimestamp", ""),
+                "summary": count(len(rows), "study", "studies") + (" (more matched; narrow the search)"
+                                                                   if data.get("nextPageToken") else "")
+                if rows else "No open studies matched that place; widen it, or try --near with a larger --radius.",
+                "studies": rows,
+                "ask": "Ask your doctor whether you qualify. Only the study team decides who can join.",
+                "note": "Summaries are the sponsors' own words; explain them plainly and never say the person is "
+                        "eligible. " + src["disclaimer"], "attribution": src["attribution"]},
+         [f"care add <label> question {q('Would the study ' + rows[0]['nct'] + ' be worth asking about?')}"]
+         if rows else [])
+
+
+# ── Draft check and sources ──────────────────────────────────────────────
+
+BOUNDARY = (
+    (r"\b(stop|start|quit|skip|double|halve|increase|decrease|reduce|raise|lower|cut|switch|change)\w*\s+"
+     r"(taking\s+|the\s+|your\s+|his\s+|her\s+|their\s+|this\s+|that\s+)*(dose|doses|dosage|medicine|medication|"
+     r"medications|pills?|tablets?|insulin|prescription)\b",
+     "tells someone to change a medicine; only the prescriber decides that"),
+    (r"\b(you|he|she|they|mom|dad)\s+(should|must|need to|ought to)\s+(take|stop|start|skip|use)\b",
+     "a dosing instruction; quote the prescriber's instructions or the label instead"),
+    (r"\bsafe to (take|combine|use|mix)\b|\b(is|are) safe together\b|\bno (known )?interactions?\b|\bwon'?t interact\b"
+     r"|\bdo(es)?(n'?t| not) interact\b|\bnothing to worry about\b", "a safety verdict; the pharmacist gives that"),
+    (r"\b(probably|likely|sounds like|must be|looks like)\b.{0,40}\b(cancer|infection|disease|syndrome|disorder|"
+     r"diabetes|stroke|dementia|failure|fracture)\b", "a diagnosis; only a clinician diagnoses"),
+    (r"\b(you|he|she|they) (qualif(y|ies)|(are|is) eligible)\b|\beligible for (this|the|a) (trial|study)\b",
+     "an eligibility claim; only the study team decides who qualifies"),
+    (r"\b(will|guaranteed to) (cure|fix|heal)\b|\bthe best (treatment|option|drug|medicine)\b",
+     "a treatment claim; present options and questions, never a choice"),
+)
+
+
+def boundary_findings(text: str) -> list[dict]:
+    body = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
+    body = re.sub(r"\"[^\"]*\"|“[^”]*”", " ", body)
+    found = []
+    for piece in re.split(r"(?<=[.!?])\s+|\n+", body):
+        piece = piece.strip()
+        if not piece or piece.endswith("?"):
+            continue
+        for pattern, why in BOUNDARY:
+            if re.search(pattern, piece, re.I):
+                found.append({"sentence": piece[:200], "why": why})
+                break
+    return found
+
+
+def cmd_check(args):
+    text = read_document(args.draft)
+    errors, warnings = lint(text)
+    crossing = boundary_findings(text)
+    numbers, names = [], []
+    if args.sources:
+        numbers, names = unbacked(text, "\n".join(read_document(p) for p in args.sources))
+        if numbers:
+            errors.append(f"numbers not found in the sources: {numbers[:8]}")
+    else:
+        warnings.append("no --sources given, so facts were not checked against the owner's notes")
+    if crossing:
+        errors.append(f"{count(len(crossing), 'sentence')} cross into medical advice; turn each into a question "
+                      "for the clinician or pharmacist, or quote the label")
+    emit(args, {"ok": not errors, "words": len(text.split()), "errors": errors, "warnings": warnings,
+                "advice_sentences": crossing, "names_to_check": names[:12],
+                "note": "Questions are fine; statements that diagnose, dose, judge safety or claim eligibility are "
+                        "not. Quoted label text (in quotation marks or > lines) is not checked."},
+         [] if errors else ["Show the draft to the owner; nothing is sent from here."])
+    return 1 if errors else 0
+
+
+def cmd_sources(args):
+    day = today(args)
+    src = rules("sources")
+    rows = [{"id": r["id"], "name": r["name"], "host": r["host"], "limits": r["limits"],
+             "attribution": r["attribution"], "terms": r["source"]["url"]} for r in src.in_force(day)]
+    emit(args, {"checked": src.checked, "covers": f"{src.start} to {src.end}", "sources": rows,
+                "rules_checked": rules("rules").checked,
+                "note": "Every read is a keyless GET. Interaction checking is not offered: the free NLM interaction "
+                        "API was discontinued, and the pharmacist is the right person to ask."})
+
+
+# ── Command line ─────────────────────────────────────────────────────────
+
+def build():
+    top, common, sub = parser("care", "A care brief, a medication desk and care lookups for the owner or a family "
+                                      "member. Information and questions, never medical advice.")
+
+    def leaf(group, name, handler, help_text):
+        p = group.add_parser(name, parents=[common], help=help_text)
+        p.set_defaults(run=handler)
+        return p
+
+    def nest(name, help_text):
+        p = sub.add_parser(name, parents=[common], help=help_text)
+        return p.add_subparsers(dest=f"{name}_command", required=True, parser_class=Parser)
+
+    people = nest("person", "people in the care record")
+    p = leaf(people, "add", cmd_person_add, "add the owner or a family member")
+    p.add_argument("label", help="a first name or relationship, such as Mom")
+    p.add_argument("--relation", choices=RELATIONS, default="other")
+    p.add_argument("--private", help="names and words that must never leave in a search (kept as hashes)")
+    leaf(people, "list", cmd_person_list, "everyone in the care record")
+    p = leaf(people, "remove", cmd_person_remove, "delete a person and everything recorded for them")
+    p.add_argument("label")
+    p.add_argument("--confirm", action="store_true")
+
+    p = leaf(sub, "add", cmd_add, "record a condition, allergy, clinician, visit, question, task or note")
+    p.add_argument("label")
+    p.add_argument("kind", choices=KINDS)
+    p.add_argument("text", nargs="+")
+    p.add_argument("--on", help="date it happened, started or is booked")
+    p.add_argument("--due", help="date a task is due")
+    p.add_argument("--who", help="who does a task")
+    p.add_argument("--detail", help="a short detail: a reaction, a phone number, a note")
+    p.add_argument("--npi", help="a clinician's NPI")
+    p = leaf(sub, "close", cmd_close, "mark a question answered, a visit or task done, a condition past")
+    p.add_argument("id", type=int)
+    p.add_argument("--answer")
+    p.add_argument("--on")
+    p = leaf(sub, "delete", cmd_delete, "delete an entry recorded by mistake")
+    p.add_argument("id", type=int)
+    p = leaf(sub, "show", cmd_show, "everything recorded for a person")
+    p.add_argument("label")
+    p = leaf(sub, "brief", cmd_brief, "the dated care brief, as Markdown")
+    p.add_argument("label")
+    p.add_argument("--out", help="a file in the owner's folder")
+    p = leaf(sub, "questions", cmd_questions, "questions for the next appointment or pickup")
+    p.add_argument("label")
+    p = leaf(sub, "due", cmd_due, "visits, tasks, refills, records and documents coming due")
+    p.add_argument("--label")
+    p.add_argument("--within", type=int, default=14)
+    p.add_argument("--lead", type=int, default=7, help="days before a supply runs out to ask for a refill")
+
+    meds = nest("med", "the medication desk")
+    p = leaf(meds, "add", cmd_med_add, "add a medicine, matched to RxNorm")
+    p.add_argument("label")
+    p.add_argument("written", nargs="+", help="the medicine as written on the bottle")
+    p.add_argument("--instructions", help="the directions as printed on the prescription label")
+    p.add_argument("--times", help="reminder times the owner chose, 24-hour HH:MM, comma separated")
+    p.add_argument("--supply-days", type=int)
+    p.add_argument("--filled")
+    p.add_argument("--refills", type=int)
+    p.add_argument("--prescriber")
+    p.add_argument("--pharmacy")
+    p.add_argument("--pick", help="the RxCUI to use, from care med lookup")
+    p.add_argument("--offline", action="store_true", help="keep it as written, without RxNorm")
+    p = leaf(meds, "lookup", cmd_med_lookup, "RxNorm matches for a medicine name, without saving")
+    p.add_argument("text", nargs="+")
+    p = leaf(meds, "list", cmd_med_list, "a person's medicines")
+    p.add_argument("label")
+    p.add_argument("--all", action="store_true", help="include stopped medicines")
+    p = leaf(meds, "filled", cmd_med_filled, "record a fill or refill")
+    p.add_argument("id", type=int)
+    p.add_argument("--on", required=True)
+    p.add_argument("--supply-days", type=int)
+    p.add_argument("--refills", type=int)
+    p = leaf(meds, "stop", cmd_med_stop, "record that the prescriber stopped a medicine")
+    p.add_argument("id", type=int)
+    p.add_argument("--on", required=True)
+    p.add_argument("--note")
+    p = leaf(meds, "remove", cmd_med_remove, "delete a medicine entered by mistake")
+    p.add_argument("id", type=int)
+    p = leaf(meds, "schedule", cmd_med_schedule, "the day's dose times as the owner set them")
+    p.add_argument("label")
+    p = leaf(meds, "label", cmd_med_label, "quote FDA label sections word for word")
+    p.add_argument("medicine", nargs="+", help="a medicine id from the list, or a name")
+    p.add_argument("--section", action="append", choices=list(SECTIONS))
+    p.add_argument("--out", help="write the quotes to a file in the owner's folder")
+    p = leaf(meds, "mentions", cmd_med_mentions, "where one label names another medicine or an allergy")
+    p.add_argument("label")
+    p = leaf(meds, "watch", cmd_med_watch, "FDA recalls and shortages for the medicines on file")
+    p.add_argument("label", nargs="?")
+    p.add_argument("--days", type=int, default=365, help="recalls reported in this many days")
+
+    find = nest("find", "find clinicians, facilities and trials")
+    p = leaf(find, "clinician", cmd_find_clinician, "clinicians by specialty and place from the NPI Registry")
+    p.add_argument("--specialty", required=True)
+    p.add_argument("--city")
+    p.add_argument("--state")
+    p.add_argument("--zip")
+    p.add_argument("--name", help="a clinician's last name")
+    p.add_argument("--org", action="store_true", help="organizations, such as pharmacies and clinics")
+    p.add_argument("--limit", type=int, default=20)
+    p = leaf(find, "npi", cmd_find_npi, "check an NPI and read its registry entry")
+    p.add_argument("npi")
+    p = leaf(find, "facility", cmd_find_facility, "hospitals, nursing homes, home health and hospice with CMS ratings")
+    p.add_argument("type", choices=["hospital", "nursing-home", "home-health", "hospice"])
+    p.add_argument("--state", required=True)
+    p.add_argument("--city")
+    p.add_argument("--zip")
+    p.add_argument("--limit", type=int, default=15)
+    p = leaf(find, "trial", cmd_find_trial, "open studies on ClinicalTrials.gov")
+    p.add_argument("--condition", required=True)
+    p.add_argument("--terms")
+    p.add_argument("--country", default="United States")
+    p.add_argument("--state")
+    p.add_argument("--city")
+    p.add_argument("--near", help="LAT,LON of the home area")
+    p.add_argument("--radius", type=int, default=50, help="miles from --near")
+    p.add_argument("--limit", type=int, default=5)
+
+    p = leaf(sub, "docs", cmd_docs, "the caregiving documents checklist")
+    p.add_argument("label")
+    p = leaf(sub, "doc", cmd_doc, "record the status of a caregiving document")
+    p.add_argument("label")
+    p.add_argument("kind")
+    p.add_argument("--status", required=True, choices=DOC_STATUS)
+    p.add_argument("--where", help="where the original is kept")
+    p.add_argument("--signed")
+    p.add_argument("--expires")
+    p.add_argument("--note")
+    p = leaf(sub, "authcheck", cmd_authcheck, "check a HIPAA authorization form for the required elements")
+    p.add_argument("file")
+    p = leaf(sub, "records", cmd_records, "track a request for medical records and its federal deadline")
+    p.add_argument("label")
+    p.add_argument("--provider", required=True)
+    p.add_argument("--received", required=True, help="the date the provider received the request")
+    p.add_argument("--as", dest="role", choices=["self", "representative", "authorization"])
+    p.add_argument("--extended", action="store_true", help="the provider sent a written one-time extension")
+    p = leaf(sub, "check", cmd_check, "check a draft message or brief before the owner uses it")
+    p.add_argument("draft")
+    p.add_argument("--sources", nargs="*", help="the owner's notes and records the draft must agree with")
+    leaf(sub, "sources", cmd_sources, "the data services, their terms and attribution")
+
+    def usages(parser_):
+        for action in parser_._actions:
+            if getattr(action, "choices", None) and isinstance(action.choices, dict):
+                for child in action.choices.values():
+                    child.set_defaults(usage=child.format_usage())
+                    usages(child)
+    usages(top)
+    return top
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

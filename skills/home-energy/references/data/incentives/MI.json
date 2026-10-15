@@ -1,0 +1,791 @@
+{
+ "about": "Rewiring America incentive data for Michigan, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "mi-alger-delta-cooperative-electric-association": {
+   "name": "Alger-Delta Cooperative Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-alger-delta-cooperative-electric-association"
+    ]
+   }
+  },
+  "mi-alpena-power": {
+   "name": "Alpena Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-alpena-power"
+    ]
+   }
+  },
+  "mi-ann-arbor-city-of": {
+   "name": "City of Ann Arbor",
+   "type": "city",
+   "area": {
+    "places": [
+     "City of Ann Arbor"
+    ]
+   }
+  },
+  "mi-bay-city-electric-light-and-power": {
+   "name": "Bay City Electric Light and Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-bay-city-electric-light-and-power"
+    ]
+   }
+  },
+  "mi-bayfield-electric-cooperative": {
+   "name": "Bayfield Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-bayfield-electric-cooperative"
+    ]
+   }
+  },
+  "mi-cherryland-electric-cooperative": {
+   "name": "Cherryland Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-cherryland-electric-cooperative"
+    ]
+   }
+  },
+  "mi-city-of-charlevoix": {
+   "name": "City of Charlevoix",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-charlevoix"
+    ]
+   }
+  },
+  "mi-city-of-crystal-falls": {
+   "name": "City of Crystal Falls",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-crystal-falls"
+    ]
+   }
+  },
+  "mi-city-of-escanaba": {
+   "name": "City of Escanaba",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-escanaba"
+    ]
+   }
+  },
+  "mi-city-of-gladstone": {
+   "name": "City of Gladstone",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-gladstone"
+    ]
+   }
+  },
+  "mi-city-of-grand-haven": {
+   "name": "City of Grand Haven",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-grand-haven"
+    ]
+   }
+  },
+  "mi-city-of-holland": {
+   "name": "Holland Board of Public Works (BPW)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-holland"
+    ]
+   }
+  },
+  "mi-city-of-marquette": {
+   "name": "City of Marquette",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-marquette"
+    ]
+   }
+  },
+  "mi-city-of-marshall": {
+   "name": "City of Marshall",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-marshall"
+    ]
+   }
+  },
+  "mi-city-of-negaunee": {
+   "name": "City of Negaunee",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-negaunee"
+    ]
+   }
+  },
+  "mi-city-of-niles": {
+   "name": "City of Niles",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-niles"
+    ]
+   }
+  },
+  "mi-city-of-norway": {
+   "name": "City of Norway",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-norway"
+    ]
+   }
+  },
+  "mi-city-of-petoskey": {
+   "name": "City of Petoskey",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-petoskey"
+    ]
+   }
+  },
+  "mi-city-of-south-haven": {
+   "name": "City of South Haven",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-south-haven"
+    ]
+   }
+  },
+  "mi-city-of-sturgis": {
+   "name": "City of Sturgis",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-sturgis"
+    ]
+   }
+  },
+  "mi-city-of-zeeland": {
+   "name": "City of Zeeland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-city-of-zeeland"
+    ]
+   }
+  },
+  "mi-cloverland-electric-cooperative": {
+   "name": "Cloverland Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-cloverland-electric-cooperative"
+    ]
+   }
+  },
+  "mi-coldwater-board-of-public-utilities": {
+   "name": "Coldwater Board of Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-coldwater-board-of-public-utilities"
+    ]
+   }
+  },
+  "mi-consumers-energy": {
+   "name": "Consumers Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-consumers-energy"
+    ]
+   }
+  },
+  "mi-dte": {
+   "name": "DTE",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-dte"
+    ]
+   }
+  },
+  "mi-great-lakes-energy-cooperative": {
+   "name": "Great Lakes Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-great-lakes-energy-cooperative"
+    ]
+   }
+  },
+  "mi-hillsdale-board-of-public-utilities": {
+   "name": "Hillsdale Board of Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-hillsdale-board-of-public-utilities"
+    ]
+   }
+  },
+  "mi-indiana-michigan-power": {
+   "name": "Indiana Michigan Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-indiana-michigan-power"
+    ]
+   }
+  },
+  "mi-lansing-board-of-water-and-light": {
+   "name": "Lansing Board of Water & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-lansing-board-of-water-and-light"
+    ]
+   }
+  },
+  "mi-marshall-municipal-utilities": {
+   "name": "Marshall Municipal Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-marshall-municipal-utilities"
+    ]
+   }
+  },
+  "mi-michigan-department-of-environment-great-lakes-and-energy": {
+   "name": "Michigan Department of Environment, Great Lakes, and Energy",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mi-michigan-department-of-health-and-human-services": {
+   "name": "Michigan Department of Health and Human Services",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mi-midwest-energy-cooperative": {
+   "name": "Midwest Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-midwest-energy-cooperative"
+    ]
+   }
+  },
+  "mi-presque-isle-electric-and-gas-cooperative": {
+   "name": "Presque Isle Electric & Gas Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-presque-isle-electric-and-gas-cooperative"
+    ]
+   }
+  },
+  "mi-quit-carbon-mi": {
+   "name": "QuitCarbon-MI",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "mi-thumb-electric-cooperative": {
+   "name": "Thumb Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-thumb-electric-cooperative"
+    ]
+   }
+  },
+  "mi-traverse-city-light-and-power": {
+   "name": "Traverse City Light & Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-traverse-city-light-and-power"
+    ]
+   }
+  },
+  "mi-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "mi-upper-peninsula-power-company": {
+   "name": "Upper Peninsula Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-upper-peninsula-power-company"
+    ]
+   }
+  },
+  "mi-village-of-baraga": {
+   "name": "Village of Baraga",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-village-of-baraga"
+    ]
+   }
+  },
+  "mi-village-of-l-anse": {
+   "name": "Village of L'Anse",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-village-of-l-anse"
+    ]
+   }
+  },
+  "mi-we-energies": {
+   "name": "We Energies",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-we-energies"
+    ]
+   }
+  },
+  "mi-wisconsin-public-service-corp": {
+   "name": "Wisconsin Public Service Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-wisconsin-public-service-corp"
+    ]
+   }
+  },
+  "mi-wyandotte-municipal-services": {
+   "name": "Wyandotte Municipal Services",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-wyandotte-municipal-services"
+    ]
+   }
+  },
+  "mi-xcel-energy": {
+   "name": "Xcel Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "mi-xcel-energy"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "mi_a2zero_home_energy_rebates": {
+   "name": "Ann Arbor A2 ZERO Home Energy Rebates",
+   "url": "https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx",
+   "authority": "mi-ann-arbor-city-of",
+   "authority_type": "city"
+  },
+  "mi_consumersEnergy_heatingAndCoolingRebates": {
+   "name": "Heating and Cooling Rebates",
+   "url": "https://www.consumersenergy.com/residential/save-money-and-energy/rebates/heating-and-cooling",
+   "authority": "mi-consumers-energy",
+   "authority_type": "utility"
+  },
+  "mi_consumersEnergy_powerMIDrive™HomeChargerInstallationRebates": {
+   "name": "PowerMIDrive™ Home Charger Installation Rebates",
+   "url": "https://www.consumersenergy.com/residential/programs-and-services/electric-vehicles#savings",
+   "authority": "mi-consumers-energy",
+   "authority_type": "utility"
+  },
+  "mi_consumersEnergy_residentialApplianceRebateProgram": {
+   "name": "Residential Appliance Rebate Program",
+   "url": "https://www.consumersenergy.com/-/media/CE/Documents/save%20money%20and%20energy/2020-appliance-application.pdf",
+   "authority": "mi-consumers-energy",
+   "authority_type": "utility"
+  },
+  "mi_dte_dTEAirConditionerRebates": {
+   "name": "DTE Air Conditioner Rebates",
+   "url": "https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/air-conditioners.html",
+   "authority": "mi-dte",
+   "authority_type": "utility"
+  },
+  "mi_dte_dTEElectricVehicleRebate": {
+   "name": "DTE Electric Vehicle Rebate",
+   "url": "https://www.dteenergy.com/us/en/residential/service-request/pev/electric-vehicle-rebate.html",
+   "authority": "mi-dte",
+   "authority_type": "utility"
+  },
+  "mi_dte_dTEHomeEVChargerRebate": {
+   "name": "DTE Home EV Charger Rebate",
+   "url": "https://www.dteenergy.com/us/en/residential/service-request/pev/home-ev-charger-rebate.html",
+   "authority": "mi-dte",
+   "authority_type": "utility"
+  },
+  "mi_dte_dTEInsulationAndWindowsRebates": {
+   "name": "DTE Insulation & Windows Rebates",
+   "url": "https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/Insulation.html",
+   "authority": "mi-dte",
+   "authority_type": "utility"
+  },
+  "mi_dte_dTEWashersAndDryersRebates": {
+   "name": "DTE Washers & Dryers Rebates",
+   "url": "https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/washers-dryers.html#tabs-f1a15f985f-item-83a9b1fa23",
+   "authority": "mi-dte",
+   "authority_type": "utility"
+  },
+  "mi_dte_dTEWi-FiEnabledThermostatRebates": {
+   "name": "DTE Wi-Fi Enabled Thermostat Rebates",
+   "url": "https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/wi-fi-enabled-thermostats.html",
+   "authority": "mi-dte",
+   "authority_type": "utility"
+  },
+  "mi_greatLakesEnergyCooperative_energyWise": {
+   "name": "Energy Wise",
+   "url": "https://www.gtlakes.com/energy-wise/",
+   "authority": "mi-great-lakes-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale": {
+   "name": "Efficiency Smart Home Energy Rebates - Hillsdale",
+   "url": "https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan",
+   "authority": "mi-hillsdale-board-of-public-utilities",
+   "authority_type": "utility"
+  },
+  "mi_hollandBoardOfPublicWorksBpw_hollandBPWElectricVehiclesProgram": {
+   "name": "Holland BPW Electric Vehicles Program",
+   "url": "https://hollandbpw.com/en/electric-vehicles#ev-rebates",
+   "authority": "mi-city-of-holland",
+   "authority_type": "utility"
+  },
+  "mi_hollandBoardOfPublicWorksBpw_hollandBPWResidentialRebates": {
+   "name": "Holland BPW Residential Rebates",
+   "url": "https://hollandbpw.com/en/customer-service/residential/residential-rebates",
+   "authority": "mi-city-of-holland",
+   "authority_type": "utility"
+  },
+  "mi_indianaMichiganPower_i&MMarketplace": {
+   "name": "I&M Marketplace",
+   "url": "https://electricideas.com/at-home/rebates-products/marketplace/",
+   "authority": "mi-indiana-michigan-power",
+   "authority_type": "utility"
+  },
+  "mi_lansingBoardOfWaterAndLight_lansingBWLENERGYSTARApplianceRebates": {
+   "name": "Lansing BWL ENERGY STAR Appliance Rebates",
+   "url": "https://www.lbwl.com/appliances",
+   "authority": "mi-lansing-board-of-water-and-light",
+   "authority_type": "utility"
+  },
+  "mi_lansingBoardOfWaterAndLight_lansingBWLElectrificationPrograms": {
+   "name": "Lansing BWL Electrification Programs",
+   "url": "https://www.lbwl.com/customers/save-money-energy/electrification-programs",
+   "authority": "mi-lansing-board-of-water-and-light",
+   "authority_type": "utility"
+  },
+  "mi_lansingBoardOfWaterAndLight_lansingBWLHeatingAndCoolingRebates": {
+   "name": "Lansing BWL Heating and Cooling Rebates",
+   "url": "https://www.lbwl.com/hvac",
+   "authority": "mi-lansing-board-of-water-and-light",
+   "authority_type": "utility"
+  },
+  "mi_lansingBoardOfWaterAndLight_lansingBWLPlug-InElectricVehicleRebates": {
+   "name": "Lansing BWL Plug-in Electric Vehicle Rebates",
+   "url": "https://www.lbwl.com/customers/save-money-energy/plug-electric-vehicles-pev",
+   "authority": "mi-lansing-board-of-water-and-light",
+   "authority_type": "utility"
+  },
+  "mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeEfficiencyRebatesHOMESProgram": {
+   "name": "Michigan Home Efficiency Rebates (HOMES) Program",
+   "url": "https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs",
+   "authority": "mi-michigan-department-of-environment-great-lakes-and-energy",
+   "authority_type": "state"
+  },
+  "mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram": {
+   "name": "Michigan Home Electrification and Appliance Rebates (HEAR) Program",
+   "url": "https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate",
+   "authority": "mi-michigan-department-of-environment-great-lakes-and-energy",
+   "authority_type": "state"
+  },
+  "mi_michiganDepartmentOfHealthAndHumanServices_mIWeatherizationAssistanceProgram": {
+   "name": "MI Weatherization Assistance Program",
+   "url": "https://www.michigan.gov/mdhhs/doing-business/weatherization/prospective-clients",
+   "authority": "mi-michigan-department-of-health-and-human-services",
+   "authority_type": "state"
+  },
+  "mi_quitcarbon-Mi_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "mi-quit-carbon-mi",
+   "authority_type": "other"
+  },
+  "mi_upperPeninsulaPowerCompany_uPPCOENERGYSTAR®Program": {
+   "name": "UPPCO ENERGY STAR ® Program",
+   "url": "https://ee.uppco.com/uppco-energy-star/",
+   "authority": "mi-upper-peninsula-power-company",
+   "authority_type": "utility"
+  },
+  "mi_upperPeninsulaPowerCompany_uPPCOHeatPumpRebates": {
+   "name": "UPPCO Heat Pump Rebates",
+   "url": "https://ee.uppco.com/heatpump/",
+   "authority": "mi-upper-peninsula-power-company",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "mi-a2zero": {
+   "type": "hhsize",
+   "source_url": "https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx",
+   "description": "Ann Arbor LMI Thresholds",
+   "thresholds": {
+    "1": 104200,
+    "2": 119200,
+    "3": 134000,
+    "4": 148800,
+    "5": 160800,
+    "6": 172800,
+    "7": 184600,
+    "8": 196600
+   }
+  },
+  "mi-hear-her-low": {
+   "type": "ami-percentage",
+   "source_url": "https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/communities",
+   "description": "MI HEAR and HER program low income threshold - below 80% AMI",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "mi-hear-high": {
+   "type": "ami-percentage",
+   "source_url": "https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/communities",
+   "description": "MI HEAR program high threshold - 150% AMI ",
+   "thresholds": {
+    "percentage": 150
+   }
+  },
+  "mi-lbwl": {
+   "type": "hhsize",
+   "source_url": "https://www.lbwl.com/sites/default/files/documents/Income%20Chart_BWL_2025.png",
+   "description": "2025 income guidelines",
+   "thresholds": {
+    "1": 51700,
+    "2": 59100,
+    "3": 66500,
+    "4": 73850,
+    "5": 79800,
+    "6": 85700,
+    "7": 91600,
+    "8": 97500
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Alcona County": "26001",
+  "Alger County": "26003",
+  "Allegan County": "26005",
+  "Alpena County": "26007",
+  "Antrim County": "26009",
+  "Arenac County": "26011",
+  "Baraga County": "26013",
+  "Barry County": "26015",
+  "Bay County": "26017",
+  "Benzie County": "26019",
+  "Berrien County": "26021",
+  "Branch County": "26023",
+  "Calhoun County": "26025",
+  "Cass County": "26027",
+  "Charlevoix County": "26029",
+  "Cheboygan County": "26031",
+  "Chippewa County": "26033",
+  "Clare County": "26035",
+  "Clinton County": "26037",
+  "Crawford County": "26039",
+  "Delta County": "26041",
+  "Dickinson County": "26043",
+  "Eaton County": "26045",
+  "Emmet County": "26047",
+  "Genesee County": "26049",
+  "Gladwin County": "26051",
+  "Gogebic County": "26053",
+  "Grand Traverse County": "26055",
+  "Gratiot County": "26057",
+  "Hillsdale County": "26059",
+  "Houghton County": "26061",
+  "Huron County": "26063",
+  "Ingham County": "26065",
+  "Ionia County": "26067",
+  "Iosco County": "26069",
+  "Iron County": "26071",
+  "Isabella County": "26073",
+  "Jackson County": "26075",
+  "Kalamazoo County": "26077",
+  "Kalkaska County": "26079",
+  "Kent County": "26081",
+  "Keweenaw County": "26083",
+  "Lake County": "26085",
+  "Lapeer County": "26087",
+  "Leelanau County": "26089",
+  "Lenawee County": "26091",
+  "Livingston County": "26093",
+  "Luce County": "26095",
+  "Mackinac County": "26097",
+  "Macomb County": "26099",
+  "Manistee County": "26101",
+  "Marquette County": "26103",
+  "Mason County": "26105",
+  "Mecosta County": "26107",
+  "Menominee County": "26109",
+  "Midland County": "26111",
+  "Missaukee County": "26113",
+  "Monroe County": "26115",
+  "Montcalm County": "26117",
+  "Montmorency County": "26119",
+  "Muskegon County": "26121",
+  "Newaygo County": "26123",
+  "Oakland County": "26125",
+  "Oceana County": "26127",
+  "Ogemaw County": "26129",
+  "Ontonagon County": "26131",
+  "Osceola County": "26133",
+  "Oscoda County": "26135",
+  "Otsego County": "26137",
+  "Ottawa County": "26139",
+  "Presque Isle County": "26141",
+  "Roscommon County": "26143",
+  "Saginaw County": "26145",
+  "Sanilac County": "26151",
+  "Schoolcraft County": "26153",
+  "Shiawassee County": "26155",
+  "St. Clair County": "26147",
+  "St. Joseph County": "26149",
+  "Tuscola County": "26157",
+  "Van Buren County": "26159",
+  "Washtenaw County": "26161",
+  "Wayne County": "26163",
+  "Wexford County": "26165"
+ },
+ "relationships": {
+  "exclusions": {
+   "MI-73": {
+    "ids": [
+     "MI-72"
+    ]
+   }
+  },
+  "combinations": [
+   {
+    "ids": [
+     "MI-104",
+     "MI-105",
+     "MI-106",
+     "MI-107",
+     "MI-108",
+     "MI-109",
+     "MI-110"
+    ],
+    "max_value": 14000,
+    "description": "MI HEAR Maximum"
+   }
+  ]
+ },
+ "rules": [
+{"id":"MI-20","in_force_from":null,"in_force_until":null,"program":"mi_consumersEnergy_powerMIDrive™HomeChargerInstallationRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Up to $500 rebate on installation costs for a qualified level 2 EV charger.","source":{"cite":"PowerMIDrive™ Home Charger Installation Rebates","url":"https://www.consumersenergy.com/residential/programs-and-services/electric-vehicles#savings"}},
+{"id":"MI-21","in_force_from":null,"in_force_until":null,"program":"mi_dte_dTEAirConditionerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":150,"maximum":500},"text":"Up to $500 rebate for air source heat pumps. Rebate value depends on appliance efficiency.","source":{"cite":"DTE Air Conditioner Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/air-conditioners.html"}},
+{"id":"MI-25","in_force_from":null,"in_force_until":null,"program":"mi_dte_dTEAirConditionerRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":600,"maximum":800},"text":"Up to $800 rebate for 16+ EER2 ground source heat pumps.","source":{"cite":"DTE Air Conditioner Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/air-conditioners.html"}},
+{"id":"MI-26","in_force_from":null,"in_force_until":null,"program":"mi_dte_dTEAirConditionerRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":700,"maximum":1000},"text":"Up to $1,000 for ductless heat pumps. Must be both 17+ SEER2 and HSPF2 7.5+, and must replace a heat pump or electric heat system.","source":{"cite":"DTE Air Conditioner Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/air-conditioners.html"}},
+{"id":"MI-27","in_force_from":"2024-01-01","in_force_until":null,"program":"mi_dte_dTEWi-FiEnabledThermostatRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 for new Wi-Fi enabled thermostat.","source":{"cite":"DTE Wi-Fi Enabled Thermostat Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/wi-fi-enabled-thermostats.html"}},
+{"id":"MI-28","in_force_from":"2024-08-01","in_force_until":"2026-12-31","program":"mi_dte_dTEInsulationAndWindowsRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 for roof & attic insulation. Must insulate a minimum of 500 square feet of attic area.","source":{"cite":"DTE Insulation & Windows Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/Insulation.html"}},
+{"id":"MI-29","in_force_from":"2024-08-01","in_force_until":"2026-12-31","program":"mi_dte_dTEInsulationAndWindowsRebates","items":["wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"$125 for above-grade wall insulation. Must insulate a minimum of 250 square feet of attic area.","source":{"cite":"DTE Insulation & Windows Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/Insulation.html"}},
+{"id":"MI-37","in_force_from":"2024-01-01","in_force_until":null,"program":"mi_dte_dTEWashersAndDryersRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"minimum":25,"maximum":250},"text":"Up to $250 for a qualifying ENERGY STAR heat pump clothes dryer.","source":{"cite":"DTE Washers & Dryers Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/washers-dryers.html#tabs-f1a15f985f-item-83a9b1fa23"}},
+{"id":"MI-41","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for ENERGY STAR qualified electric heat pump clothes dryer.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-42","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":10},"text":"$10 rebate for induction stove replacing gas or electric resistance. 3 burner minimum. Portable units do not qualify.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-43","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for Wi-Fi enabled smart thermostat. Thermostat must control an HVAC system with an air conditioner and/or electric heat. Limit 1.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-49","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":450},"text":"Up to $450 rebate for central air source heat pump. Rebate amount depends on appliance efficiency. Requires a licensed mechanical contractor.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-51","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":2000},"text":"$500 rebate per outdoor unit for mini/multi split air-source heat pumps. Limit 4 units.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-53","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for an air-to-water heat pump.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-55","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2250},"text":"$2,250 rebate for a new or replacement ground loop installed with eligible ground source heat pump.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-56","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for a desuperheater connected to a ground source heat pump for domestic hot water generation.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-57","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"mi_greatLakesEnergyCooperative_energyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for a heat pump water heater. Minimum 2.0 UEF.","source":{"cite":"Energy Wise","url":"https://www.gtlakes.com/energy-wise/"}},
+{"id":"MI-60","in_force_from":null,"in_force_until":null,"program":"mi_indianaMichiganPower_i&MMarketplace","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":75,"minimum":75,"maximum":150},"text":"$75 rebate for smart thermostats. Limit 2 of each kind per account lifetime. Household must have electric heat.","source":{"cite":"I&M Marketplace","url":"https://electricideas.com/at-home/rebates-products/marketplace/"}},
+{"id":"MI-65","in_force_from":null,"in_force_until":null,"program":"mi_consumersEnergy_heatingAndCoolingRebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":75,"maximum":500},"text":"Up to $500 rebate for installing a high efficiency air conditioner. Rebate value depends on efficiency of appliance.","source":{"cite":"Heating and Cooling Rebates","url":"https://www.consumersenergy.com/residential/save-money-and-energy/rebates/heating-and-cooling"}},
+{"id":"MI-67","in_force_from":null,"in_force_until":null,"program":"mi_indianaMichiganPower_i&MMarketplace","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75,"minimum":75,"maximum":150},"text":"$75 rebate for electric water heaters. Must be UEF >= 0.92. Limit 2/account/lifetime.","source":{"cite":"I&M Marketplace","url":"https://electricideas.com/at-home/rebates-products/marketplace/"}},
+{"id":"MI-68","in_force_from":null,"in_force_until":null,"program":"mi_upperPeninsulaPowerCompany_uPPCOHeatPumpRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"$300/ton rebate with baseline SEER of 15 or more. Additional bonuses available for better efficiency heat pumps.","source":{"cite":"UPPCO Heat Pump Rebates","url":"https://ee.uppco.com/heatpump/"}},
+{"id":"MI-69","in_force_from":null,"in_force_until":null,"program":"mi_upperPeninsulaPowerCompany_uPPCOENERGYSTAR®Program","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for ENERGY STAR® certified electric clothes dryers.","source":{"cite":"UPPCO ENERGY STAR ® Program","url":"https://ee.uppco.com/uppco-energy-star/"}},
+{"id":"MI-70","in_force_from":null,"in_force_until":null,"program":"mi_upperPeninsulaPowerCompany_uPPCOENERGYSTAR®Program","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for ENERGY STAR® certified heat pump clothes dryers.","source":{"cite":"UPPCO ENERGY STAR ® Program","url":"https://ee.uppco.com/uppco-energy-star/"}},
+{"id":"MI-71","in_force_from":null,"in_force_until":null,"program":"mi_upperPeninsulaPowerCompany_uPPCOENERGYSTAR®Program","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":475,"maximum":600},"text":"Up to $600 rebate for ENERGY STAR® heat pump water heaters. $600 for UEF of at least 3.5, $475 for UEF of at least 3.0.","source":{"cite":"UPPCO ENERGY STAR ® Program","url":"https://ee.uppco.com/uppco-energy-star/"}},
+{"id":"MI-72","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLElectrificationPrograms","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"$500 rebate for a cargo e-bike or $300 rebate for a standard e-bike. Must be UL 2849 certified. Motor must be 750 watts or less. Limit 1.","source":{"cite":"Lansing BWL Electrification Programs","url":"https://www.lbwl.com/customers/save-money-energy/electrification-programs"}},
+{"id":"MI-73","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLElectrificationPrograms","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":1200,"maximum":1500},"text":"Up to $1,500 rebate for an e-bike. Income qualified. Must be UL 2849 certified. Motor must be 750 watts or less. Limit 1.","source":{"cite":"Lansing BWL Electrification Programs","url":"https://www.lbwl.com/customers/save-money-energy/electrification-programs"},"low_income":"mi-lbwl"},
+{"id":"MI-74","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLElectrificationPrograms","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an induction cooktop. Must include no less than three elements. Must be at least 24 inches in both length and width. Limit 1.","source":{"cite":"Lansing BWL Electrification Programs","url":"https://www.lbwl.com/customers/save-money-energy/electrification-programs"}},
+{"id":"MI-75","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLElectrificationPrograms","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":25,"maximum":150},"text":"Up to $100 rebate for electric lawn equipment. Includes rebates for mowers, trimmers, chainsaws and blowers.","source":{"cite":"Lansing BWL Electrification Programs","url":"https://www.lbwl.com/customers/save-money-energy/electrification-programs"}},
+{"id":"MI-77","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLENERGYSTARApplianceRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on a heat pump clothes dryer. Must be ENERGY STAR certified. Limit 1.","source":{"cite":"Lansing BWL ENERGY STAR Appliance Rebates","url":"https://www.lbwl.com/appliances"}},
+{"id":"MI-78","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLHeatingAndCoolingRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":200,"maximum":600},"text":"Up to $600 rebate for a ducted heat pump system. Minimum 15.2 SEER2.","source":{"cite":"Lansing BWL Heating and Cooling Rebates","url":"https://www.lbwl.com/hvac"}},
+{"id":"MI-79","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLHeatingAndCoolingRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":300,"maximum":500},"text":"Up to $500 rebate for a ductless heat pump system. Minimum 25 SEER2.","source":{"cite":"Lansing BWL Heating and Cooling Rebates","url":"https://www.lbwl.com/hvac"}},
+{"id":"MI-80","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLHeatingAndCoolingRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for a Smart Wi-Fi enabled thermostat. Limit 1.","source":{"cite":"Lansing BWL Heating and Cooling Rebates","url":"https://www.lbwl.com/hvac"}},
+{"id":"MI-81","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLPlug-InElectricVehicleRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":500,"maximum":1000},"text":"Up to $1,000 rebate for installation of a home EV charger on a secondary rate meter.","source":{"cite":"Lansing BWL Plug-in Electric Vehicle Rebates","url":"https://www.lbwl.com/customers/save-money-energy/plug-electric-vehicles-pev"}},
+{"id":"MI-82","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"$2,000 rebate for battery storage.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"}},
+{"id":"MI-83","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["other_weatherization","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 rebate for weatherization.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"}},
+{"id":"MI-84","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000,"maximum":4000},"text":"$4,000 rebate for an air source heat pump.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"}},
+{"id":"MI-85","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"$1,000 rebate for heat pump water heater.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"}},
+{"id":"MI-86","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"$2,000 rebate for heat pump water heater for income-qualified residents.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"},"low_income":"mi-a2zero"},
+{"id":"MI-87","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3500,"maximum":3500},"text":"$3,500 rebate for battery storage for income-qualified residents.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"},"low_income":"mi-a2zero"},
+{"id":"MI-88","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["other_weatherization","attic_or_roof_insulation","basement_insulation","air_sealing","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"$1,000 rebate for weatherization for income-qualified residents.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"},"low_income":"mi-a2zero"},
+{"id":"MI-89","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":5500,"maximum":5500},"text":"$5,500 rebate for an air source heat pump for income-qualified residents.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"},"low_income":"mi-a2zero"},
+{"id":"MI-91","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% rebate up to $250 for standard e-bikes.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"}},
+{"id":"MI-92","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1000},"text":"50% rebate up to $1,000 for e-bikes for income-qualified residents.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"},"low_income":"mi-a2zero"},
+{"id":"MI-93","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"$1,000 rebate for electric panel upgrades.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"}},
+{"id":"MI-94","in_force_from":"2024-07-01","in_force_until":null,"program":"mi_a2zero_home_energy_rebates","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"$2,000 rebate for electric panel upgrades for income-qualified residents.","source":{"cite":"Ann Arbor A2 ZERO Home Energy Rebates","url":"https://www.a2gov.org/departments/sustainability/Sustainability-Me/Families-Individuals/Pages/Home-Energy-Rebates.aspx"},"low_income":"mi-a2zero"},
+{"id":"MI-95","in_force_from":"2022-10-01","in_force_until":"2026-12-31","program":"mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an ENERGY STAR qualified air source heat pump.","source":{"cite":"Efficiency Smart Home Energy Rebates - Hillsdale","url":"https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan"}},
+{"id":"MI-96","in_force_from":"2022-10-01","in_force_until":"2026-12-31","program":"mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"$350 rebate for an ENERGY STAR qualified cold climate air source heat pump, less than 2 tons.","source":{"cite":"Efficiency Smart Home Energy Rebates - Hillsdale","url":"https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan"}},
+{"id":"MI-97","in_force_from":"2022-10-01","in_force_until":"2026-12-31","program":"mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"maximum":750},"text":"$750 rebate for an ENERGY STAR qualified cold climate air source heat pump, 2 or more tons.","source":{"cite":"Efficiency Smart Home Energy Rebates - Hillsdale","url":"https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan"}},
+{"id":"MI-98","in_force_from":"2022-10-01","in_force_until":"2026-12-31","program":"mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"$50 rebate for an ENERGY STAR qualified electric clothes dryer.","source":{"cite":"Efficiency Smart Home Energy Rebates - Hillsdale","url":"https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan"}},
+{"id":"MI-99","in_force_from":"2022-10-01","in_force_until":"2026-12-31","program":"mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"$300 rebate for an ENERGY STAR qualified heat pump water heater.","source":{"cite":"Efficiency Smart Home Energy Rebates - Hillsdale","url":"https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan"}},
+{"id":"MI-100","in_force_from":"2022-10-01","in_force_until":"2026-12-31","program":"mi_hillsdaleBoardOfPublicUtilities_efficiencySmartHomeEnergyRebates-Hillsdale","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for a smart thermostat.","source":{"cite":"Efficiency Smart Home Energy Rebates - Hillsdale","url":"https://www.efficiencysmart.org/home-energy-rebates?community=hillsdale-michigan"}},
+{"id":"MI-101","in_force_from":null,"in_force_until":null,"program":"mi_michiganDepartmentOfHealthAndHumanServices_mIWeatherizationAssistanceProgram","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","duct_sealing","energy_audit","floor_insulation","other_insulation","other_weatherization","smart_thermostat","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy audit and weatherization services for income-qualified residents.","source":{"cite":"MI Weatherization Assistance Program","url":"https://www.michigan.gov/mdhhs/doing-business/weatherization/prospective-clients"}},
+{"id":"MI-102","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeEfficiencyRebatesHOMESProgram","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","duct_sealing","ducted_heat_pump","ductless_heat_pump","efficiency_rebates","electric_panel","electric_wiring","energy_audit","floor_insulation","heat_pump_water_heater","other_insulation","other_weatherization","smart_thermostat","wall_insulation","window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1,"maximum":20000},"text":"100% of costs, up to $20,000, for efficiency improvements based on modeled energy savings for income-qualified customers.","source":{"cite":"Michigan Home Efficiency Rebates (HOMES) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs"},"low_income":"mi-hear-her-low"},
+{"id":"MI-103","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeEfficiencyRebatesHOMESProgram","items":["air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","duct_sealing","ducted_heat_pump","ductless_heat_pump","efficiency_rebates","electric_panel","electric_wiring","energy_audit","floor_insulation","heat_pump_water_heater","other_insulation","other_weatherization","smart_thermostat","wall_insulation","window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"dollar_amount","number":4000,"maximum":4000},"text":"Up to $4,000 rebate for efficiency improvements based on modeled energy savings, for income-qualified customers.","source":{"cite":"Michigan Home Efficiency Rebates (HOMES) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs"},"low_income":"mi-hear-high"},
+{"id":"MI-104","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["duct_replacement","efficiency_rebates","duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"maximum":1600},"text":"Up to $1,600 rebate for ventilation improvements for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-105","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"maximum":1600},"text":"Up to $1,600 rebate for air sealing improvements for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-106","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"maximum":1600},"text":"Up to $1,600 rebate for insulation improvements for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-107","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000,"maximum":4000},"text":"Up to $4,000 rebate for electrical panel improvements for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-108","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1750,"maximum":1750},"text":"Up to $1,750 rebate for a heat pump water heater for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-109","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":8000,"maximum":8000},"text":"Up to $8,000 rebate for an air source heat pump for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-110","in_force_from":"2024-10-29","in_force_until":null,"program":"mi_michiganDepartmentOfEnvironment,GreatLakes,AndEnergy_michiganHomeElectrificationAndApplianceRebatesHEARProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":840,"maximum":840},"text":"Up to $840 rebate for an electric stove, cooktop, range, or oven for income-qualified residents.","source":{"cite":"Michigan Home Electrification and Appliance Rebates (HEAR) Program","url":"https://www.michigan.gov/egle/about/organization/materials-management/energy/rfps-loans/home-energy-rebate-programs/get-rebate"},"low_income":"mi-hear-high"},
+{"id":"MI-111","in_force_from":null,"in_force_until":null,"program":"mi_dte_dTEAirConditionerRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":900,"maximum":1200},"text":"Up to $1,200 rebate for cold-climate rated air source heat pumps. Rebate value depends on appliance efficiency.","source":{"cite":"DTE Air Conditioner Rebates","url":"https://www.dteenergy.com/us/en/residential/save-money-energy/rebates-and-offers/air-conditioners.html"}},
+{"id":"MI-113","in_force_from":null,"in_force_until":null,"program":"mi_upperPeninsulaPowerCompany_uPPCOHeatPumpRebates","items":["duct_sealing","efficiency_rebates","energy_audit","other_weatherization","other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy assessment, insulation, and duct sealing for income-qualified customers.","source":{"cite":"UPPCO Heat Pump Rebates","url":"https://ee.uppco.com/heatpump/"},"low_income":"mi-hear-her-low"},
+{"id":"MI-114","in_force_from":null,"in_force_until":null,"program":"mi_lansingBoardOfWaterAndLight_lansingBWLHeatingAndCoolingRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Lansing BWL Heating and Cooling Rebates","url":"https://www.lbwl.com/hvac"}}
+ ]
+}

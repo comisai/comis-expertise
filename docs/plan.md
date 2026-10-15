@@ -50,6 +50,14 @@ output; every import finding listed and explained.
 - The Harvey review.
 - The `health-appeals`, `small-business`, `tax-credits`, `benefits` and
   `grants` skills, the five the research ranked next.
+- The shared core (`core/`), copied into each new skill and checked for
+  drift, and a `LICENSE.md` in every skill folder generated from
+  `tools/notices.json`.
+- Fifteen more skills from the second and third research rounds:
+  `accounting-firm`, `consumer-debt`, `creator-office`, `trades-office`,
+  `legal-self-help`, `care`, `digital-safety`, `personal-finance`, `travel`,
+  `home-energy`, `freelance-contracts`, `estate`, `claims`, `homeowner` and
+  `real-estate`.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
@@ -92,64 +100,42 @@ Choose by three tests: the value is mostly knowledge; the data is public or
 comes through a connector Comis already has; the skill needs no new
 authority.
 
-Built, in the order the research ranked them: `health-appeals`,
-`small-business`, `tax-credits`, `benefits` and `grants`. Each has unit
-tests, a Comis import rehearsal and evaluation scenarios in `evals/` that
-have not been run yet.
-
-Next, the planned four stay first where other skills depend on them:
-personal finance and Social Security (Actual, Open Social Security), and
-legal self-help and data rights (docassemble, claude-for-legal,
-datenanfragen), which the debt, estate, claims and homeowner skills hand
-escalations to.
-
-The second research round
+Built: the five from the first research round, the ten from the second
 ([research/more-expertise-to-port.md](research/more-expertise-to-port.md))
-found that most remaining expertise is public rules and data rather than
-code. It ranks ten skills to build next, in this order:
+and the small-business packs from the third (accounting, trades, creators,
+real estate), plus `legal-self-help` and `personal-finance`. `dental-office`
+on Open Dental is deferred by the owner; it also needs a regulated-data mode
+in Comis first.
 
-| Order | Skill | Core sources | Import |
-| --- | --- | --- | --- |
-| 1 | `consumer-debt`: collection letters, credit-report disputes, payoff plans; student loans as a dated module | Regulation F, FCRA, CFPB letter templates (public domain) | `approve` for the offline core |
-| 2 | `care`: care brief, medication desk with quoted labels, finding care | RxNav, DailyMed, openFDA, NPPES, CMS, ClinicalTrials.gov (keyless); an MIT care-brief skill | `override` |
-| 3 | `digital-safety`: scam checks, breach checks, account and subscription cleanup | jdm, Phishing.Database, 2FA Directory (MIT); NIST SP 800-63B-4 | `approve` with bundled lists |
-| 4 | `travel`: entry rules, advisories, flight-delay rights | State Department data, 14 CFR 260 (public domain); FCDO (OGL) | `override` |
-| 5 | `home-energy`: incentives and heat-pump sizing | Rewiring America data (Apache-2.0); HEAT (MIT); ENERGY STAR | `override` |
-| 6 | `freelance-contracts`: contract and statement-of-work kit | Common Paper (CC BY 4.0) | `approve` |
-| 7 | `estate`: after a death, and one's own digital estate | digital-estate-inventory (MIT, CC BY 4.0); GOV.UK steps (OGL) | `approve` |
-| 8 | `claims`: home insurance claims and disaster recovery | NAIC model rule clocks (cite only); OpenFEMA, NWS (public domain) | `override` |
-| 9 | `homeowner`: mortgage papers and property-tax appeals | TRID, HMDA (public domain); CFPB amortization (CC0); MIT comps tools | `override` |
-| 10 | `college-aid`: the federal aid formula, net price | 2027-28 SAI guide (public domain, with a test vector) | `approve` for the formula |
+Next candidates: vehicle checks and recall watch, a study coach (py-fsrs,
+MIT), special-education rights, naturalization timing, civic contact and
+records requests, early childhood and school finder, nutrition, systematic
+literature review, employer-side recruiting and college aid.
 
-Folded into existing or planned skills instead of standing alone:
-retirement and investing basics into personal finance, accessibility and
-cookie checks into `small-business`, preventive care into `care`, pet travel
-into `travel`, and plain-language rules as data for every skill's letter
-lint. Later: vehicle checks, a study coach (py-fsrs, MIT), special-education
-rights, naturalization timing, civic contact, early childhood and nutrition.
-Systematic literature review and employer-side recruiting serve fewer owners
-than the first three above.
-
-Three helpers recur: a fact check against the owner's own sources (`jobs
-facts`, `grants check`, `appeal lint`), an outbound lint (`sales lint`, `biz
-lint`), and a deadline clock over a dated rule file (`appeal deadline`,
-`benefits due`). Each skill keeps its own copy, as the contract asks. Four of
-the next ten compute statutory clocks and all ten draft outward, so that is
-the point to promote one tested clock, one dated rule store with refusal,
-and one lint, reviewed once and pinned with the rest.
+Every skill that drafts outward messages uses the shared core's fact check
+and lint, and every rule with legal or money effect sits in a dated rule
+file that refuses dates outside its window.
 
 ### Data that expires
 
-Three skills carry dated figures and refuse dates outside them:
+Skills with dated figures refuse dates outside them. Each skill's
+`references/sources.md` names its sources and how to refresh them.
 
 | Skill | Covers | Refresh |
 | --- | --- | --- |
 | `benefits` | screens dated 2026-10-01 to 2026-12-31 | each January (poverty guidelines) and October (SNAP, SSI) |
-| `tax-credits` | tax years 2024 and 2025 | each year once the IRS publishes the year's figures and forms |
+| `home-energy` | incentive snapshot to 2026-12-31 | monthly from Rewiring America's data, then the state pages |
+| `digital-safety` | phishing snapshot of 2026-10-02 (stale after 45 days); rules to 2027-06-30 | phishing list monthly; 2FA and account lists twice a year |
+| `tax-credits` | tax years 2024 and 2025 | each year once the IRS publishes the figures and forms |
+| `accounting-firm` | tax years 2025 and 2026; 1099 thresholds for 2025 and 2026 payments | each January from Pub 509 and the form instructions |
+| `creator-office` | tax figures 2025 and 2026; disclosure rules to 2027-06-30 | each January |
+| `personal-finance` | Social Security rules 2026 and 2027 (earnings test 2026); CPI-U to 2026-09 | each autumn (SSA's notice); CPI-U monthly |
+| `consumer-debt` | student-loan rules to 2027-06-30; other rules to 2027-12-31 | on each Education Department or court action; yearly |
+| `legal-self-help` | rules to 2027-12-31; CCPA threshold for 2026 | each January (CCPA thresholds); small-claims limits yearly |
+| `homeowner` | conforming limits 2025 and 2026; HMDA years to 2025 | each November (FHFA); yearly (HMDA) |
+| `care` | endpoint list to 2027-10-31 | yearly: terms, limits and one call per endpoint |
 | `health-appeals` | notices dated 2026-01-01 to 2027-12-31 | each year (Medicare thresholds, new state laws) |
-
-Each skill's `references/sources.md` or data file names its sources; a
-refresh repeats the same checks against the official documents.
+| `travel`, `claims`, `estate`, `trades-office`, `real-estate`, `freelance-contracts` | to 2027-12-31 | yearly re-reading of the cited texts |
 
 ### 5. Releases
 
@@ -163,13 +149,17 @@ refresh repeats the same checks against the official documents.
 ## Decisions for the owner
 
 1. Whether to send the Phase 3 proposals to Comis now or after Phase 2.
-2. Whether to allow the narrow POST reads above for Workday, Grants.gov and
-   TED, and whether the Gate should ever inject keys into query strings
-   (SAM.gov, Adzuna and two email verifiers need it).
-3. Whether to add tax year 2023 (still open for amended returns) to
-   `tax-credits`, and when to add 2026.
-4. Whether to add one header-key service for api.data.gov to the Gate's
-   token services: one key would open College Scorecard, FoodData Central,
-   the national laboratory's solar and utility-rate APIs, EIA, Congress.gov
-   and FOIA.gov.
-5. Which of the ten above to build first.
+2. Whether to allow narrow POST reads for Workday, Grants.gov and TED, and
+   whether the Gate should ever inject keys into query strings.
+3. Whether to add one header-key service for api.data.gov to the Gate's
+   token services.
+4. Network reads that make an import need `override`: keep the optional
+   lookups in `small-business` (page check), `digital-safety` (Pwned
+   Passwords), `trades-office` (CPSC recalls) and `homeowner` (HMDA), or drop
+   them for a plain `approve`.
+5. Conservative defaults the builders chose, each documented in its skill:
+   quiet hours on every outbound text, written consent before any marketing
+   text, a literal reading of "a 30-day period beginning on receipt" (one
+   day earlier than "within 30 days"), and Juneteenth counted as a fixed-date
+   holiday in TRID's precise business-day count.
+6. Which candidates from the list above come next.

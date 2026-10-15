@@ -1,0 +1,170 @@
+{
+ "about": "Regulation Z timing and good-faith rules for the Loan Estimate and the Closing Disclosure (TRID, 12 CFR 1026.19(e) and (f)), with the business-day definitions in 12 CFR 1026.2(a)(6) and the APR accuracy rule in 12 CFR 1026.22. Read from the eCFR (current as of 2026-10-13) and the Bureau's official interpretations in Supplement I to Part 1026. The text of 1026.19 has been unchanged since 2018-06-01 (eCFR version history). Dates are the owner's application, delivery, receipt and closing dates; the precise business-day clock needs the US federal holiday table, which the core covers from 2021.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2021-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "biz-general",
+   "kind": "definition",
+   "in_force_from": null, "in_force_until": null,
+   "text": "Business day, general rule: a day the creditor's offices are open to the public for carrying on substantially all of its business functions. The command assumes Monday to Friday except federal holidays as observed; a lender open on Saturdays makes some dates earlier.",
+   "source": {"cite": "12 CFR 1026.2(a)(6); comment 2(a)(6)-1", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.2#p-1026.2(a)(6)"}
+  },
+  {
+   "id": "biz-precise",
+   "kind": "definition",
+   "in_force_from": null, "in_force_until": null,
+   "text": "Business day, precise rule for the waiting periods and the mailbox rule: every calendar day except Sundays and the legal public holidays in 5 U.S.C. 6103(a). Saturdays count. A fixed-date holiday counts on its own date; when it falls on a weekend, the weekday on which offices observe it is still a business day.",
+   "source": {"cite": "12 CFR 1026.2(a)(6); comment 2(a)(6)-2", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/appendix-Supplement%20I%20to%20Part%201026"}
+  },
+  {
+   "id": "le-delivery",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 3, "counting": "general",
+   "text": "The lender delivers or mails the Loan Estimate no later than the third business day after it receives the application (name, income, Social Security number, property address, estimated value and loan amount).",
+   "source": {"cite": "12 CFR 1026.19(e)(1)(iii)(A); 12 CFR 1026.2(a)(3)(ii); comment 19(e)(1)(iii)-1", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(1)(iii)(A)"}
+  },
+  {
+   "id": "le-waiting",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 7, "counting": "precise",
+   "text": "The Loan Estimate must be delivered or mailed no later than the seventh business day before consummation. The wait starts when it is delivered or mailed, not when it is received.",
+   "source": {"cite": "12 CFR 1026.19(e)(1)(iii)(B); comment 19(e)(1)(iii)-2", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(1)(iii)(B)"}
+  },
+  {
+   "id": "le-mailbox",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 3, "counting": "precise",
+   "text": "A Loan Estimate not handed over in person (mail or email) is treated as received three business days after it is sent, unless there is evidence of earlier receipt.",
+   "source": {"cite": "12 CFR 1026.19(e)(1)(iv); comment 19(e)(1)(iv)-1 and -2", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(1)(iv)"}
+  },
+  {
+   "id": "fee-before-le",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "No fee except a reasonable credit report fee may be charged before the owner has received the Loan Estimate and said they intend to proceed.",
+   "source": {"cite": "12 CFR 1026.19(e)(2)(i)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(2)(i)"}
+  },
+  {
+   "id": "revised-le-timing",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 3, "counting": "general",
+   "text": "A revised estimate used to reset the baseline must reach the owner in a revised Loan Estimate (or a Closing Disclosure) within three business days of the lender learning of the reason (a changed circumstance, an owner-requested change, an expired offer).",
+   "source": {"cite": "12 CFR 1026.19(e)(4)(i), (e)(3)(iv)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(4)(i)"}
+  },
+  {
+   "id": "rate-lock-le",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 3, "counting": "general",
+   "text": "When the rate was not locked on the first Loan Estimate, the lender gives a revised Loan Estimate with the locked rate, points and lender credits no later than three business days after the lock.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(iv)(D)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(3)(iv)(D)"}
+  },
+  {
+   "id": "le-expiration",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 10, "counting": "general",
+   "text": "If the owner says they intend to proceed more than 10 business days after the Loan Estimate was provided (or after any longer period the lender gave), the lender may issue revised estimates.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(iv)(E)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(3)(iv)(E)"}
+  },
+  {
+   "id": "revised-le-receipt",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 4, "counting": "precise",
+   "text": "The owner must receive any revised Loan Estimate no later than four business days before consummation, and no revised Loan Estimate may come on or after the day the Closing Disclosure is provided. A mailed or emailed one counts as received three business days after it is sent.",
+   "source": {"cite": "12 CFR 1026.19(e)(4)(ii)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(4)(ii)"}
+  },
+  {
+   "id": "cd-receipt",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 3, "counting": "precise",
+   "text": "The owner must receive the Closing Disclosure no later than three business days before consummation. Handed over on Monday, closing may happen Thursday.",
+   "source": {"cite": "12 CFR 1026.19(f)(1)(ii)(A); comment 19(f)(1)(ii)-1 and -2", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(f)(1)(ii)"}
+  },
+  {
+   "id": "cd-mailbox",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 3, "counting": "precise",
+   "text": "A Closing Disclosure not handed over in person (mail, email or courier) counts as received three business days after it is sent, unless the lender has evidence of earlier receipt.",
+   "source": {"cite": "12 CFR 1026.19(f)(1)(iii); comment 19(f)(1)(iii)-1 and -2", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(f)(1)(iii)"}
+  },
+  {
+   "id": "cd-new-wait",
+   "kind": "trigger",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "Only three changes after the Closing Disclosure start a new three-business-day wait: the APR becomes inaccurate under 12 CFR 1026.22, the loan product changes, or a prepayment penalty is added. Other changes need a corrected disclosure at or before closing, and the owner may inspect the disclosure during the business day before closing.",
+   "source": {"cite": "12 CFR 1026.19(f)(2)(i) and (ii)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(f)(2)(ii)"}
+  },
+  {
+   "id": "apr-tolerance",
+   "kind": "tolerance",
+   "in_force_from": null, "in_force_until": null,
+   "regular": 0.125, "irregular": 0.25,
+   "text": "A disclosed APR is accurate within 1/8 of a percentage point of the true APR (1/4 point in an irregular transaction: multiple advances, irregular payment periods or amounts). For a mortgage, an APR that results from a disclosed finance charge that is itself accurate also counts as accurate, so a drop in the APR caused by lower charges usually needs no new wait.",
+   "source": {"cite": "12 CFR 1026.22(a)(2), (a)(3) and (a)(4)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.22#p-1026.22(a)(2)"}
+  },
+  {
+   "id": "waiver",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "The owner may shorten or waive the seven-day or three-day wait only for a bona fide personal financial emergency, by a dated, signed statement in their own words (printed forms are not allowed), signed by everyone primarily liable.",
+   "source": {"cite": "12 CFR 1026.19(e)(1)(v), (f)(1)(iv)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(f)(1)(iv)"}
+  },
+  {
+   "id": "tol-zero",
+   "kind": "tolerance",
+   "category": "zero",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "Zero tolerance: what the owner pays may not exceed the Loan Estimate for fees paid to the lender, the broker or an affiliate of either; fees paid to an unaffiliated third party when the owner was not allowed to shop; and transfer taxes.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(i); comment 19(e)(3)(i)-1", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(3)(i)"}
+  },
+  {
+   "id": "tol-ten",
+   "kind": "tolerance",
+   "category": "ten",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "limit": 0.10,
+   "text": "Ten percent in aggregate: recording fees, and fees for third-party services the owner was allowed to shop for, paid to an unaffiliated provider on the lender's list (or when the owner did not choose one). The sum actually paid may not exceed the sum estimated by more than 10 percent, even if one fee rose more; a fee left off the estimate still counts in the sum; an estimated service that was never performed leaves the estimated sum.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(ii); comments 19(e)(3)(ii)-1 to -6", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(3)(ii)"}
+  },
+  {
+   "id": "tol-unlimited",
+   "kind": "tolerance",
+   "category": "unlimited",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "No fixed limit, if estimated in good faith from the best information the lender had: prepaid interest, property insurance premiums, escrow deposits, property taxes, services not required by the lender, and required services from a provider the owner chose who was not on the lender's list. An unreasonably low estimate, or a required item left off, is judged at zero tolerance.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(iii); comments 19(e)(3)(iii)-1 to -3", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(3)(iii)"}
+  },
+  {
+   "id": "tol-lender-credits",
+   "kind": "tolerance",
+   "category": "zero",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "Lender credits are negative charges: a total credit at closing smaller than the Loan Estimate's lender credits is an increased charge under zero tolerance, unless a valid revised estimate (such as a rate lock) changed it.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(i); comments 19(e)(3)(i)-5 and -6", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/appendix-Supplement%20I%20to%20Part%201026"}
+  },
+  {
+   "id": "tol-revised",
+   "kind": "tolerance",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "text": "A lender may compare against a revised estimate instead of the first Loan Estimate only for a listed reason: a changed circumstance (an extraordinary event, information that was wrong or changed, or new information), a change in eligibility, an owner-requested change, a rate lock, an expired offer, or a delayed new-construction closing, and only if it disclosed the revision in time.",
+   "source": {"cite": "12 CFR 1026.19(e)(3)(iv), (e)(4)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(e)(3)(iv)"}
+  },
+  {
+   "id": "cure-refund",
+   "kind": "timing",
+   "in_force_from": "2018-06-01", "in_force_until": null,
+   "days": 60, "counting": "calendar",
+   "text": "If the owner paid more than the zero or ten percent limits allow, the lender cures it by refunding the excess and sending a corrected Closing Disclosure no later than 60 days after consummation.",
+   "source": {"cite": "12 CFR 1026.19(f)(2)(v)", "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/section-1026.19#p-1026.19(f)(2)(v)"}
+  }
+ ]
+}
