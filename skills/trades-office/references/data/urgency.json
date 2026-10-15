@@ -1,0 +1,236 @@
+{
+  "about": "Words that sort an incoming lead (a voicemail transcript, a missed-call note, a form or a text) into emergency, urgent, routine or not a lead, and the first safety step an emergency reply starts with. Phrases are regular expressions matched as whole words, ignoring case. A match is a hint for the agent and the owner, never a diagnosis: the agent reads every message itself. Safety steps quote or follow the cited public guidance; where no official page could be read, the step says only to get out and call for help.",
+  "checked": "2026-10-15",
+  "levels": [
+    "emergency",
+    "urgent",
+    "routine",
+    "not-a-lead"
+  ],
+  "categories": [
+    {
+      "id": "gas",
+      "level": "emergency",
+      "label": "gas smell or leak",
+      "phrases": [
+        "smell(s|ing)? (of |like )?(natural )?gas",
+        "gas (smell|odor|odour|leak|leaking)",
+        "leaking gas",
+        "rotten eggs?",
+        "propane (smell|leak)"
+      ],
+      "safety": "Leave the building now, and from outside call 911 or your gas company's emergency number. Do not go back in until they say it is safe.",
+      "source": {
+        "cite": "No federal page on gas leaks could be read on the checked date; the step says only to get out and call for help. Re-entry follows CPSC's carbon monoxide guidance.",
+        "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+      }
+    },
+    {
+      "id": "carbon-monoxide",
+      "level": "emergency",
+      "label": "carbon monoxide alarm or symptoms",
+      "phrases": [
+        "carbon monoxide",
+        "co (alarm|detector|monitor)",
+        "co is going off",
+        "monoxide"
+      ],
+      "safety": "Move outside to fresh air now and call 911 or the fire department. Do not look for the source, and do not go back in until the responders say you may.",
+      "source": {
+        "cite": "CPSC, Carbon Monoxide Questions and Answers ('What should you do when the CO alarm sounds?')",
+        "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"
+      }
+    },
+    {
+      "id": "fire-electrical",
+      "level": "emergency",
+      "label": "burning smell, smoke, sparks or fire",
+      "phrases": [
+        "burning (smell|odor|odour)",
+        "smell(s|ing)? (of |like )?burning",
+        "smells? like (something )?burning",
+        "smoke",
+        "smoking",
+        "sparks?",
+        "sparking",
+        "on fire",
+        "fire",
+        "melted (outlet|wire|plug)",
+        "(outlet|panel|breaker box|switch) (is )?(hot|melting|buzzing)",
+        "flames? (coming )?(from|out of)"
+      ],
+      "safety": "If there is smoke, fire or a strong burning smell, get everyone out and call 911 from outside.",
+      "source": {
+        "cite": "Ready.gov, Home Fires ('leave the home and call 9-1-1 or the fire department'), page updated 2026",
+        "url": "https://www.ready.gov/home-fires"
+      }
+    },
+    {
+      "id": "flooding",
+      "level": "emergency",
+      "label": "flooding or a burst pipe",
+      "phrases": [
+        "flood(ed|ing)?",
+        "burst (pipe|line)",
+        "pipe (burst|broke|exploded)",
+        "water (is )?(pouring|gushing|everywhere|spraying)",
+        "ceiling (is )?(caving|collapsing|pouring)",
+        "standing water"
+      ],
+      "safety": "Stay out of the water if it is near outlets or appliances. Do not touch electrical equipment if it is wet or if you are standing in water. Turn off the electricity only if it is safe to do so. If you can reach the main water shut-off safely, close it.",
+      "source": {
+        "cite": "Ready.gov, Floods (page updated August 27, 2026); closing the main shut-off is trade practice",
+        "url": "https://www.ready.gov/floods"
+      }
+    },
+    {
+      "id": "no-heat-freezing",
+      "level": "emergency",
+      "label": "no heat in freezing weather or with someone vulnerable",
+      "phrases": [],
+      "safety": "Never heat the home with a gas stovetop or oven. If anyone is very cold, confused or drowsy, call 911.",
+      "source": {
+        "cite": "Ready.gov, Winter Weather ('never heat your home with a gas stovetop or oven'; hypothermia signs), page updated March 10, 2026",
+        "url": "https://www.ready.gov/winter-weather"
+      }
+    },
+    {
+      "id": "no-heat",
+      "level": "urgent",
+      "label": "no heat",
+      "phrases": [
+        "no heat",
+        "(furnace|boiler|heater|heat pump|heat) (is )?(out|down|dead|not working|isn'?t working|won'?t (start|turn on|light|come on)|stopped working|not heating|blowing cold)",
+        "pilot (light )?(is )?out"
+      ],
+      "safety": "",
+      "source": {
+        "cite": "trade triage",
+        "url": ""
+      }
+    },
+    {
+      "id": "sewage",
+      "level": "urgent",
+      "label": "sewage backup or overflowing toilet",
+      "phrases": [
+        "sewage",
+        "sewer (backup|backing up|smell)",
+        "backing up",
+        "toilet (is )?overflowing",
+        "overflow(ing)?"
+      ],
+      "safety": "",
+      "source": {
+        "cite": "trade triage",
+        "url": ""
+      }
+    },
+    {
+      "id": "no-cooling",
+      "level": "urgent",
+      "label": "no cooling",
+      "phrases": [
+        "no (ac|a/c|air|air conditioning|cooling|cold air)",
+        "(ac|a/c|air conditioner|air conditioning) (is )?(out|down|not working|isn'?t working|not cooling|won'?t (start|turn on)|blowing warm|blowing hot)"
+      ],
+      "safety": "",
+      "source": {
+        "cite": "trade triage",
+        "url": ""
+      }
+    },
+    {
+      "id": "leak",
+      "level": "urgent",
+      "label": "water leak or no hot water",
+      "phrases": [
+        "leak(ing|s)?",
+        "dripping",
+        "no hot water",
+        "water heater (is )?(leaking|out|not working|broken)",
+        "frozen pipes?",
+        "(breaker|power) (keeps )?(tripping|out)",
+        "no power"
+      ],
+      "safety": "",
+      "source": {
+        "cite": "trade triage",
+        "url": ""
+      }
+    },
+    {
+      "id": "routine",
+      "level": "routine",
+      "label": "estimate, install or maintenance",
+      "phrases": [
+        "estimate",
+        "quote",
+        "price",
+        "pricing",
+        "how much",
+        "install(ation)?",
+        "replace(ment)?",
+        "tune[- ]?up",
+        "maintenance",
+        "inspection",
+        "schedule",
+        "appointment",
+        "service call",
+        "new (unit|system|furnace|water heater)",
+        "upgrade",
+        "remodel"
+      ],
+      "safety": "",
+      "source": {
+        "cite": "trade triage",
+        "url": ""
+      }
+    },
+    {
+      "id": "not-a-lead",
+      "level": "not-a-lead",
+      "label": "sales pitch or robocall",
+      "phrases": [
+        "google (my )?business (listing|profile)",
+        "verify your (business|listing)",
+        "\\bseo\\b",
+        "rank(ing)? (you|your business) (higher|first)",
+        "merchant services",
+        "business (loan|funding)",
+        "extended (car|vehicle|auto) warranty",
+        "press (1|one)",
+        "this is a (recorded|courtesy|final) (message|call|notice)",
+        "final notice",
+        "lower your (rate|processing)"
+      ],
+      "safety": "",
+      "source": {
+        "cite": "trade triage",
+        "url": ""
+      }
+    }
+  ],
+  "freezing_words": [
+    "freezing",
+    "frozen",
+    "below zero",
+    "below freezing",
+    "pipes? (could|might|will|are going to) freeze",
+    "infant",
+    "baby",
+    "newborn",
+    "elderly",
+    "oxygen",
+    "medical",
+    "disabled",
+    "sick"
+  ],
+  "freezing_low_f": 32,
+  "ignore": [
+    "smoke (detector|alarm)s? (is |are |keeps )?(chirp|beep)\\w*",
+    "(?:(?<=install )|(?<=replace )|(?<=new )|(?<=add )|(?<=more )|(?<=extra ))(a |the |some |two |three )?(smoke|fire|co|carbon monoxide) (detector|alarm)s?",
+    "fire ?place",
+    "no fire"
+  ]
+}
