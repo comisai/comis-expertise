@@ -1,0 +1,699 @@
+{
+  "about": "Thresholds and plain-English rules for the benefits screener. Every number names its source and the dates it covers. The command refuses any date outside the covered window. All values are public facts from US government sources, read on the date in 'checked'.",
+  "checked": "2026-10-15",
+  "fpl": {
+    "2025": {
+      "name": "2025 HHS poverty guidelines",
+      "effective": "2025-01-15, unless a program sets its own date",
+      "covers": {"from": "2025-01-15", "through": "2026-01-12"},
+      "citation": "90 FR 5917 (January 17, 2025)",
+      "source": "https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines",
+      "48": {
+        "sizes": [15650, 21150, 26650, 32150, 37650, 43150, 48650, 54150],
+        "extra": 5500
+      },
+      "ak": {
+        "sizes": [19550, 26430, 33310, 40190, 47070, 53950, 60830, 67710],
+        "extra": 6880
+      },
+      "hi": {
+        "sizes": [17990, 24320, 30650, 36980, 43310, 49640, 55970, 62300],
+        "extra": 6330
+      }
+    },
+    "2026": {
+      "name": "2026 HHS poverty guidelines",
+      "effective": "2026-01-13, unless a program sets its own date",
+      "covers": {"from": "2026-01-13", "through": "2026-12-31"},
+      "covers_note": "HHS publishes new guidelines each January. The data stops at 2026-12-31 so the command never applies a table that may already be replaced; refresh it when the 2027 guidelines appear.",
+      "citation": "91 FR 1797 (January 15, 2026)",
+      "source": "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
+      "also": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+      "48": {
+        "sizes": [15960, 21640, 27320, 33000, 38680, 44360, 50040, 55720],
+        "extra": 5680
+      },
+      "ak": {
+        "sizes": [19950, 27050, 34150, 41250, 48350, 55450, 62550, 69650],
+        "extra": 7100
+      },
+      "hi": {
+        "sizes": [18360, 24890, 31420, 37950, 44480, 51010, 57540, 64070],
+        "extra": 6530
+      }
+    }
+  },
+  "snap": {
+    "FY2027": {
+      "name": "SNAP fiscal year 2027 standards",
+      "effective": "2026-10-01 through 2027-09-30",
+      "covers": {"from": "2026-10-01", "through": "2027-09-30"},
+      "fpl_year": "2026",
+      "source": "https://www.fna.usda.gov/snap/allotment/cola",
+      "also": [
+        "https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy27-incomeEligibilityStandards.pdf",
+        "https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy27maximumAllotments-deductions.pdf",
+        "https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy27MinimumAllotments.pdf",
+        "https://www.fna.usda.gov/snap/recipient/eligibility"
+      ],
+      "gross": {
+        "pct": 130,
+        "48": {
+          "sizes": [1729, 2345, 2960, 3575, 4191, 4806, 5421, 6037],
+          "extra": 616
+        },
+        "ak": {
+          "sizes": [2162, 2931, 3700, 4469, 5238, 6008, 6777, 7546],
+          "extra": 770
+        },
+        "hi": {
+          "sizes": [1989, 2697, 3404, 4112, 4819, 5527, 6234, 6941],
+          "extra": 708
+        }
+      },
+      "net": {
+        "pct": 100,
+        "48": {
+          "sizes": [1330, 1804, 2277, 2750, 3224, 3697, 4170, 4644],
+          "extra": 474
+        },
+        "ak": {
+          "sizes": [1663, 2255, 2846, 3438, 4030, 4621, 5213, 5805],
+          "extra": 592
+        },
+        "hi": {
+          "sizes": [1530, 2075, 2619, 3163, 3707, 4251, 4795, 5340],
+          "extra": 545
+        }
+      },
+      "max_allotment": {
+        "48": {
+          "sizes": [306, 562, 808, 1023, 1217, 1463, 1616, 1841],
+          "extra": 225
+        },
+        "ak": {
+          "sizes": [392, 718, 1032, 1306, 1555, 1868, 2064, 2352],
+          "extra": 287,
+          "note": "Alaska urban; rural areas have higher allotments"
+        },
+        "hi": {
+          "sizes": [496, 910, 1307, 1655, 1969, 2367, 2615, 2979],
+          "extra": 364
+        }
+      },
+      "min_benefit": {"48": 25, "ak": 31, "hi": 40, "sizes": "one- and two-person households"},
+      "standard_deduction": {
+        "48": [217, 217, 217, 229, 268, 308],
+        "ak": [371, 371, 371, 371, 371, 385],
+        "hi": [306, 306, 306, 306, 309, 354],
+        "note": "household sizes 1 to 5, then 6 or more"
+      },
+      "shelter_cap": {"48": 769, "ak": 1229, "hi": 1306},
+      "homeless_shelter_deduction": 205.66,
+      "assets": {"elderly_disabled": 4750, "other": 3000},
+      "earned_income_deduction_pct": 20,
+      "medical_threshold": 35,
+      "elderly_age": 60,
+      "max_household": 17
+    }
+  },
+  "wic": {
+    "2026-2027": {
+      "name": "WIC income eligibility guidelines, July 2026 to June 2027",
+      "effective": "2026-07-01 through 2027-06-30",
+      "covers": {"from": "2026-07-01", "through": "2027-06-30"},
+      "pct": 185,
+      "fpl_year": "2026",
+      "citation": "91 FR 23050 (April 29, 2026)",
+      "source": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income-eligibility-guidelines",
+      "method": "185 percent of the poverty guideline, rounded up to the next dollar; monthly is the annual figure divided by 12, rounded up",
+      "annual": {
+        "48": {
+          "sizes": [29526, 40034, 50542, 61050, 71558, 82066, 92574, 103082],
+          "extra": 10508
+        },
+        "ak": {
+          "sizes": [36908, 50043, 63178, 76313, 89448, 102583, 115718, 128853],
+          "extra": 13135
+        },
+        "hi": {
+          "sizes": [33966, 46047, 58127, 70208, 82288, 94369, 106449, 118530],
+          "extra": 12081
+        }
+      },
+      "monthly": {
+        "48": {
+          "sizes": [2461, 3337, 4212, 5088, 5964, 6839, 7715, 8591]
+        },
+        "ak": {
+          "sizes": [3076, 4171, 5265, 6360, 7454, 8549, 9644, 10738]
+        },
+        "hi": {
+          "sizes": [2831, 3838, 4844, 5851, 6858, 7865, 8871, 9878]
+        }
+      },
+      "adjunctive": ["snap", "medicaid", "tanf"],
+      "pregnancy_adds": 1
+    }
+  },
+  "school_meals": {
+    "2026-2027": {
+      "name": "Child nutrition income eligibility guidelines, July 2026 to June 2027",
+      "effective": "2026-07-01 through 2027-06-30",
+      "covers": {"from": "2026-07-01", "through": "2027-06-30"},
+      "free_pct": 130,
+      "reduced_pct": 185,
+      "fpl_year": "2026",
+      "citation": "91 FR 17932 (April 9, 2026)",
+      "source": "https://www.federalregister.gov/documents/2026/04/09/2026-06842/child-nutrition-programs-income-eligibility-guidelines",
+      "method": "The notice prints its table as an image; it states the method: the 2026 poverty guideline times 1.30 (free) or 1.85 (reduced price), rounded up to the next dollar, and monthly is the annual figure divided by 12, rounded up. The command applies that method.",
+      "categorical": ["snap", "tanf", "fdpir"]
+    }
+  },
+  "lifeline": {
+    "2026": {
+      "name": "Lifeline income limit, 135 percent of the 2026 poverty guidelines",
+      "effective": "USAC applies the 2026 guidelines from a date it sets; the table was on lifelinesupport.org on 2026-10-15",
+      "covers": {"from": "2026-10-01", "through": "2026-12-31"},
+      "pct": 135,
+      "fpl_year": "2026",
+      "source": "https://www.lifelinesupport.org/how-to-qualify/",
+      "rule": "47 CFR 54.409",
+      "rule_source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-54/subpart-E/section-54.409",
+      "annual": {
+        "48": {
+          "sizes": [21546, 29214, 36882, 44550, 52218, 59886, 67554, 75222],
+          "extra": 7668
+        },
+        "ak": {
+          "sizes": [26933, 36518, 46103, 55688, 65273, 74858, 84443, 94028],
+          "extra": 9585
+        },
+        "hi": {
+          "sizes": [24786, 33602, 42417, 51233, 60048, 68864, 77679, 86495],
+          "extra": 8816
+        }
+      },
+      "programs": ["snap", "medicaid", "ssi", "housing", "veterans-pension"],
+      "monthly_discount": 9.25,
+      "discount_source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-54/subpart-E/section-54.403"
+    }
+  },
+  "ssi": {
+    "2026": {
+      "name": "SSI amounts for 2026",
+      "effective": "payments for January through December 2026",
+      "covers": {"from": "2026-01-01", "through": "2026-12-31"},
+      "federal_benefit_rate": {"individual": 994, "couple": 1491},
+      "citation": "90 FR 49047 (November 3, 2025)",
+      "source": "https://www.federalregister.gov/documents/2025/11/03/2025-19763/cost-of-living-increase-and-other-determinations-for-2026",
+      "resources": {
+        "individual": 2000,
+        "couple": 3000,
+        "rule": "20 CFR 416.1205 (unchanged since 1989)",
+        "source": "https://www.ecfr.gov/current/title-20/chapter-III/part-416/subpart-L/section-416.1205"
+      },
+      "general_exclusion": 20,
+      "earned_exclusion": 65,
+      "exclusion_rules": "20 CFR 416.1124(c)(10) ($20 of any income) and 416.1112(c)(5) and (7) ($65 of earned income, then half of the rest)",
+      "exclusion_source": "https://www.ecfr.gov/current/title-20/chapter-III/part-416/subpart-K/subject-group-ECFR3529f3ce4370291/section-416.1112",
+      "age": 65
+    }
+  },
+  "aca": {
+    "2026": {
+      "name": "Premium tax credit, coverage year 2026",
+      "effective": "taxable years beginning in 2026",
+      "covers": {"from": "2026-01-01", "through": "2026-12-31"},
+      "fpl_year": "2025",
+      "fpl_rule": "The credit uses the poverty guidelines published before open enrollment for the year (26 CFR 1.36B-1(h)), so 2026 coverage uses the 2025 guidelines.",
+      "citation": "Rev. Proc. 2025-25",
+      "source": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf",
+      "table": [
+        [0, 133, 2.1, 2.1],
+        [133, 150, 3.14, 4.19],
+        [150, 200, 4.19, 6.6],
+        [200, 250, 6.6, 8.44],
+        [250, 300, 8.44, 9.96],
+        [300, 400, 9.96, 9.96]
+      ],
+      "required_contribution_pct": 9.96,
+      "min_pct": 100,
+      "max_pct": 400
+    },
+    "2027": {
+      "name": "Premium tax credit, coverage year 2027",
+      "effective": "taxable years beginning in 2027",
+      "covers": {"from": "2027-01-01", "through": "2027-12-31"},
+      "fpl_year": "2026",
+      "fpl_rule": "2027 coverage uses the 2026 guidelines, the ones published before open enrollment starts on November 1, 2026.",
+      "citation": "Rev. Proc. 2026-26",
+      "source": "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
+      "table": [
+        [0, 133, 2.15, 2.15],
+        [133, 150, 3.23, 4.3],
+        [150, 200, 4.3, 6.78],
+        [200, 250, 6.78, 8.66],
+        [250, 300, 8.66, 10.22],
+        [300, 400, 10.22, 10.22]
+      ],
+      "required_contribution_pct": 10.22,
+      "min_pct": 100,
+      "max_pct": 400
+    },
+    "interpolation": "Within a band the percentage rises in a straight line from the initial to the final figure, rounded to the nearest hundredth of a percent (26 CFR 1.36B-3(g)).",
+    "interpolation_source": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFRcb39f040b41b74b/section-1.36B-3"
+  },
+  "medicaid": {
+    "name": "Medicaid income rules and state expansion status",
+    "effective": "standing federal rules as in force on 2026-10-15; expansion status as of 2026-10-01",
+    "covers": {"from": "2026-10-01", "through": "2026-12-31"},
+    "covers_note": "Expansion status is as KFF reported it on 2026-10-01; states can change it.",
+    "adult_pct": 133,
+    "children_min_pct": 133,
+    "pregnancy_min_pct": 133,
+    "disregard_pct": 5,
+    "rules": "42 CFR 435.119 (adults 19 to 64 at or below 133 percent), 435.118 (children, at least 133 percent), 435.116 (pregnancy, at least 133 percent), 435.603(d)(4) (a 5-point disregard, so 138 percent in practice)",
+    "rules_source": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435",
+    "expansion_source": "https://www.kff.org/medicaid/status-of-state-medicaid-expansion-decisions/",
+    "expansion_as_of": "2026-10-01"
+  },
+  "liheap": {
+    "name": "LIHEAP federal income limits",
+    "effective": "standing federal law as in force on 2026-10-15; each state sets its own limit within it",
+    "floor_pct": 110,
+    "ceiling_pct": 150,
+    "smi_pct": 60,
+    "rule": "42 U.S.C. 8624(b)(2): a state may serve households that get TANF, SSI, SNAP or certain needs-tested veterans payments, or whose income is at or below the greater of 150 percent of the poverty guideline or 60 percent of state median income. It may not turn a household away for income alone below 110 percent.",
+    "source": "https://www.law.cornell.edu/uscode/text/42/8624",
+    "categorical": ["snap", "ssi", "tanf", "veterans-pension"]
+  },
+  "head_start": {
+    "name": "Head Start eligibility",
+    "effective": "standing federal rule as in force on 2026-10-15",
+    "income_pct": 100,
+    "extra_pct": 130,
+    "rule": "45 CFR 1302.12: income at or below the poverty guideline, or eligible for TANF or SSI, or homeless, or in foster care. Programs may fill up to 35 percent of places with families under 130 percent once those groups are served, and up to 10 percent with families above that.",
+    "source": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-XIII/subchapter-B/part-1302/subpart-A/section-1302.12",
+    "categorical": ["tanf", "ssi"]
+  },
+  "programs": {
+    "snap": {
+      "name": "SNAP (food benefits)",
+      "what": "Monthly money on an EBT card for groceries. States give it their own names, such as CalFresh or Basic Food.",
+      "who": "People who live together and buy and cook food together form one SNAP household. Spouses and most children under 22 count together even if they eat apart.",
+      "income": "Most households must pass two tests: gross income at or below 130 percent of the poverty guideline, and net income at or below 100 percent. A household with someone 60 or older or disabled skips the gross test. Net income subtracts 20 percent of earnings, a standard deduction, dependent care, child support paid, medical costs over $35 a month for older or disabled members, and shelter costs above half of what is left.",
+      "other": "Resources up to $3,000, or $4,750 with a member 60 or older or disabled; a home and most retirement accounts do not count. Most states use broad-based categorical eligibility, which raises the gross limit and often drops the asset test. Adults 18 to 64 without a child under 14 may get only 3 months in 3 years unless they work or train 80 hours a month. Students 18 to 49 in college half time need an exemption.",
+      "noncitizens": "Under the 2025 law the only noncitizens who can be members are green-card holders, Cuban and Haitian entrants and Compact of Free Association citizens, and green-card holders still face older waiting rules. Eligible members of a mixed household can still get SNAP.",
+      "apply": "Apply in the state where you live, online, by phone or at the local office. The filing date counts: an application with a name, address and signature starts the clock, so file first and send papers after.",
+      "after": "An interview, usually by phone, then proof of income and costs. The state must decide within 30 days. Households with very little money can get benefits within 7 days (expedited service). Benefits are paid from the filing date.",
+      "appeal": "You can ask for a fair hearing on any decision in the last 90 days, by phone, in writing or in person. Ask within the notice period to keep benefits while you wait.",
+      "sources": [
+        {
+          "what": "SNAP eligibility (FY2027 figures)",
+          "url": "https://www.fna.usda.gov/snap/recipient/eligibility"
+        },
+        {
+          "what": "SNAP cost-of-living tables FY2027",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola"
+        },
+        {
+          "what": "Broad-based categorical eligibility chart, June 2026",
+          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility"
+        },
+        {
+          "what": "Special rules for older and disabled members",
+          "url": "https://www.fna.usda.gov/snap/eligibility/elderly-disabled-special-rules"
+        },
+        {
+          "what": "Processing and hearings: 7 CFR 273.2 and 273.15",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273"
+        },
+        {
+          "what": "2025 law: Pub. L. 119-21, sections 10102 to 10108",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        }
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Proof of earnings for the last 30 days", "pay stubs, an employer letter, or self-employment records"],
+        ["Proof of other income", "Social Security, unemployment, child support received, pensions"],
+        ["Rent or mortgage statement and property tax", "for the shelter deduction"],
+        ["Utility bills (heat, electric, water, phone)", "or your state's standard utility allowance applies"],
+        ["Child or adult care bills", "for the dependent care deduction"],
+        ["Court order and proof of child support paid", "if anyone pays support"],
+        ["Medical bills and receipts", "only for members 60 or older or disabled, costs over $35 a month"],
+        ["Bank statements", "if your state has an asset test"],
+        ["Immigration papers", "for each noncitizen who is applying"]
+      ]
+    },
+    "medicaid": {
+      "name": "Medicaid for adults 19 to 64",
+      "what": "Free or low-cost health coverage run by each state.",
+      "who": "In the 41 states (with DC) that expanded Medicaid, adults 19 to 64 qualify on income alone. In the 10 states that did not, adults without children usually qualify only if pregnant, disabled or 65 or older, and parents face a lower limit the state sets.",
+      "income": "Expansion states: household income (modified adjusted gross income) at or below 133 percent of the poverty guideline, which is 138 percent with the standard 5-point disregard. Medicaid looks at current monthly income.",
+      "other": "No asset test for this group. From January 1, 2027 (earlier where a state has a waiver), most expansion adults must show 80 hours a month of work, community service, a work program or half-time school, or an exemption, and renew every 6 months.",
+      "noncitizens": "From October 1, 2026 federal Medicaid money covers, among noncitizens, only green-card holders, Cuban and Haitian entrants and Compact of Free Association citizens, apart from emergency care and a state option for lawfully residing children and pregnant people.",
+      "apply": "Apply any time through HealthCare.gov, your state's marketplace or your state Medicaid agency; one application checks Medicaid, CHIP and the premium tax credit.",
+      "after": "The state must decide within 45 days, or 90 days when disability is the basis. Coverage can reach back up to 3 months before the application month; for applications from January 2027 that becomes 1 month for expansion adults and 2 months for others.",
+      "appeal": "Every denial notice explains how to ask for a fair hearing. States set the deadline, up to 90 days from the notice. Ask before the change date to keep coverage during the appeal.",
+      "sources": [
+        {
+          "what": "Expansion status by state, as of 2026-10-01",
+          "url": "https://www.kff.org/medicaid/status-of-state-medicaid-expansion-decisions/"
+        },
+        {
+          "what": "Eligibility groups: 42 CFR 435.116, 435.118, 435.119, 435.603",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435"
+        },
+        {
+          "what": "Timeliness: 42 CFR 435.912; hearings: 42 CFR 431.221",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-E/subject-group-ECFR4e89d7b32b71f9d/section-431.221"
+        },
+        {"what": "Apply", "url": "https://www.healthcare.gov/medicaid-chip/"},
+        {
+          "what": "2025 law: Pub. L. 119-21, sections 71107, 71109, 71112, 71119",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        }
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Current monthly income", "recent pay stubs or an employer letter"],
+        ["Most recent federal tax return", "Medicaid counts income the way taxes do"],
+        ["Social Security numbers", "for each person applying"],
+        ["Immigration papers", "for each noncitizen applying"],
+        ["Current health insurance details", "policy numbers and any job-based coverage offer"],
+        ["Proof of work, school or volunteer hours, or an exemption", "for expansion adults once your state starts work rules"]
+      ]
+    },
+    "medicaid-children": {
+      "name": "Medicaid and CHIP for children",
+      "what": "Free or low-cost health coverage for children under 19 through Medicaid or the Children's Health Insurance Program.",
+      "who": "Children under 19, in every state, whether or not the state expanded Medicaid for adults.",
+      "income": "Every state must cover children at or below 133 percent of the poverty guideline (138 percent with the disregard). Every state goes higher through Medicaid or CHIP; the upper limit is the state's own.",
+      "other": "No asset test. CHIP may charge small premiums at higher incomes. A child can qualify even when the parents do not.",
+      "apply": "HealthCare.gov or your state's marketplace or Medicaid agency, any time of year. InsureKidsNow.gov lists state programs.",
+      "after": "A decision within 45 days. Once approved, a child under 19 keeps coverage for 12 months in most cases (continuous eligibility, 42 CFR 435.926).",
+      "appeal": "Same as Medicaid: the notice gives the state's deadline, up to 90 days.",
+      "sources": [
+        {
+          "what": "42 CFR 435.118 (children's minimum)",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-B/subject-group-ECFR5862e2658e2b5d6/section-435.118"
+        },
+        {"what": "Apply", "url": "https://www.healthcare.gov/medicaid-chip/"},
+        {"what": "State CHIP programs", "url": "https://www.insurekidsnow.gov/"}
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Each child's date of birth and Social Security number", "or proof one was applied for"],
+        ["Household income", "recent pay stubs and the latest tax return"],
+        ["Immigration papers", "for each noncitizen child applying"],
+        ["Current insurance details", "if the child has other coverage"]
+      ]
+    },
+    "medicaid-pregnancy": {
+      "name": "Medicaid or CHIP during pregnancy",
+      "what": "Coverage for prenatal care, delivery and at least 60 days after the pregnancy ends; many states extend it to 12 months.",
+      "who": "Pregnant people. The unborn child counts in the pregnant person's household size.",
+      "income": "Every state covers pregnancy at or below 133 percent of the poverty guideline (138 percent with the disregard); most go higher.",
+      "other": "No asset test. Some states cover pregnancy regardless of immigration status through CHIP.",
+      "apply": "HealthCare.gov, your state's marketplace or Medicaid agency, any time. In many states a clinic can grant temporary coverage on the spot (presumptive eligibility).",
+      "after": "A decision within 45 days; coverage often reaches back to earlier months.",
+      "appeal": "Same as Medicaid: the notice gives the state's deadline, up to 90 days.",
+      "sources": [
+        {
+          "what": "42 CFR 435.116 (pregnancy minimum)",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-B/subject-group-ECFRe8b37da39612951/section-435.116"
+        },
+        {"what": "Apply", "url": "https://www.healthcare.gov/medicaid-chip/"}
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Proof of pregnancy if asked", "many states accept your statement"],
+        ["Household income", "recent pay stubs"],
+        ["Social Security number", "for the person applying"],
+        ["Immigration papers", "if applicable"]
+      ]
+    },
+    "medicaid-disability": {
+      "name": "Medicaid for people 65 or older, blind or disabled",
+      "what": "Medicaid for older and disabled people, including long-term care, and Medicare Savings Programs that pay Medicare premiums.",
+      "who": "People 65 or older, blind or disabled.",
+      "income": "State rules, often tied to SSI. In most states people who get SSI get Medicaid with it.",
+      "other": "These groups usually have an asset test. Long-term care has its own rules on transfers of assets and home equity.",
+      "apply": "Your state Medicaid agency. SSI recipients in most states are enrolled with SSI.",
+      "after": "A decision within 90 days when disability is the basis, 45 days otherwise.",
+      "appeal": "The notice gives the state's deadline, up to 90 days.",
+      "sources": [
+        {
+          "what": "Timeliness: 42 CFR 435.912",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR2b847721e0bfa03/section-435.912"
+        },
+        {"what": "Apply", "url": "https://www.healthcare.gov/medicaid-chip/"}
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Medicare card", "if enrolled"],
+        ["Bank statements and asset records", "these groups usually have an asset test"],
+        ["Income records", "Social Security award letter, pensions"],
+        ["Medical records and doctors' contacts", "when disability is the basis"]
+      ]
+    },
+    "wic": {
+      "name": "WIC (food for pregnancy, babies and young children)",
+      "what": "Healthy foods, formula support, breastfeeding help and nutrition advice.",
+      "who": "People who are pregnant, up to 6 months after a pregnancy ends, or breastfeeding up to the baby's first birthday; infants; and children up to their fifth birthday.",
+      "income": "Household income before taxes at or below 185 percent of the poverty guideline. A pregnancy adds one person to the household for each expected baby. Anyone on SNAP, Medicaid or TANF already meets the income test.",
+      "other": "A free health check at the WIC office (nutrition risk).",
+      "apply": "Contact the WIC agency where you live, by phone or online, to book an appointment.",
+      "after": "An appointment, in person or by video, with a health check; then benefits on a card.",
+      "appeal": "You have at least 60 days from a denial notice to ask for a fair hearing.",
+      "sources": [
+        {
+          "what": "Income guidelines July 2026 to June 2027, 91 FR 23050",
+          "url": "https://www.federalregister.gov/documents/2026/04/29/2026-08323/special-supplemental-nutrition-program-for-women-infants-and-children-wic-20262027-income-eligibility-guidelines"
+        },
+        {"what": "Who can get WIC", "url": "https://www.fna.usda.gov/wic/eligibility"},
+        {
+          "what": "Hearings: 7 CFR 246.9",
+          "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.9"
+        },
+        {"what": "Apply", "url": "https://www.fna.usda.gov/wic/apply"}
+      ],
+      "common_documents": false,
+      "checklist": [
+        ["Each person enrolling", "including babies and children under 5"],
+        ["Identification for each person enrolling", "license, passport, birth certificate, crib card or health benefits card"],
+        ["Proof of address", "a recent bill"],
+        ["Proof of SNAP, Medicaid or TANF", "this replaces proof of income"],
+        ["Proof of income otherwise", "recent paychecks, the latest tax return or an employer letter"]
+      ]
+    },
+    "school-meals": {
+      "name": "Free and reduced-price school meals",
+      "what": "Free or reduced-price breakfast and lunch at school, and in many states Summer EBT for groceries in summer.",
+      "who": "Children in a school that runs the National School Lunch Program.",
+      "income": "Free meals at or below 130 percent of the poverty guideline, reduced price at or below 185 percent. Children in households on SNAP, TANF or the Food Distribution Program on Indian Reservations, and children who are homeless, runaway, migrant or in foster care, get free meals without an income check.",
+      "other": "Many schools serve free meals to every student under the community eligibility provision; then no application is needed.",
+      "apply": "One application per household, from the school or district, any time in the school year.",
+      "after": "The school tells you the result; eligibility lasts the school year and up to 30 school days into the next.",
+      "appeal": "Ask the school district for a hearing if you disagree.",
+      "sources": [
+        {
+          "what": "Income guidelines July 2026 to June 2027, 91 FR 17932",
+          "url": "https://www.federalregister.gov/documents/2026/04/09/2026-06842/child-nutrition-programs-income-eligibility-guidelines"
+        },
+        {
+          "what": "Applying for school meals",
+          "url": "https://www.fna.usda.gov/schoolmeals/model-application"
+        }
+      ],
+      "common_documents": false,
+      "checklist": [
+        ["SNAP, TANF or FDPIR case number", "if anyone has one; then no income is needed"],
+        ["Household income by source and how often it is paid", "for an income application"],
+        ["Last four digits of the signing adult's Social Security number", "or say there is none"]
+      ]
+    },
+    "head-start": {
+      "name": "Head Start and Early Head Start",
+      "what": "Free early education, meals and family support. Early Head Start serves pregnant people and children under 3; Head Start preschool serves children from 3 until school age.",
+      "who": "Pregnant people and children under school age.",
+      "income": "Income at or below the poverty guideline, or eligible for TANF or SSI, or a child who is homeless or in foster care. A program may lower counted income for housing costs above 30 percent of income.",
+      "other": "Programs may fill some places with families under 130 percent of the guideline, and a few with families above it, especially children with disabilities. Places are limited; ask for the waiting list.",
+      "apply": "Apply directly to a local program.",
+      "after": "An interview, in person or by phone, and proof of income or of TANF, SSI, homelessness or foster care.",
+      "appeal": "Ask the program to explain its decision and its written selection criteria.",
+      "sources": [
+        {
+          "what": "45 CFR 1302.12",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-XIII/subchapter-B/part-1302/subpart-A/section-1302.12"
+        },
+        {"what": "How to apply", "url": "https://www.headstart.gov/how-apply"}
+      ],
+      "common_documents": false,
+      "checklist": [
+        ["Tax forms or pay stubs", "for the income period the program uses"],
+        ["Proof of TANF or SSI", "if that is the basis"],
+        ["A statement from a shelter, school or agency", "if the child is homeless"],
+        ["Court order or caseworker letter", "if the child is in foster care"],
+        ["Rent and housing bills", "if the program adjusts for housing costs"]
+      ]
+    },
+    "lifeline": {
+      "name": "Lifeline (phone or internet discount)",
+      "what": "A discount of $9.25 a month on phone or internet service, more on Tribal lands. One per household.",
+      "who": "Households with income at or below 135 percent of the poverty guideline, or where someone gets SNAP, Medicaid, SSI, federal public housing help or the Veterans Pension and Survivors Benefit.",
+      "income": "Total household income before taxes, compared with 135 percent of the guideline for the year.",
+      "other": "Tribal programs also qualify people on Tribal lands. Recertify every year.",
+      "apply": "Online through the National Verifier, by mail, or through a participating phone or internet company. Oregon and Texas run their own applications.",
+      "after": "Once approved, choose a company that offers Lifeline and sign up with it.",
+      "appeal": "Contact the Lifeline Support Center at (800) 234-9473 about a denial.",
+      "sources": [
+        {"what": "Who qualifies (2026 table)", "url": "https://www.lifelinesupport.org/how-to-qualify/"},
+        {"what": "How to apply", "url": "https://www.lifelinesupport.org/how-to-apply/"},
+        {
+          "what": "47 CFR 54.403 and 54.409",
+          "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-54/subpart-E"
+        }
+      ],
+      "common_documents": false,
+      "checklist": [
+        ["Proof of a qualifying program", "a benefit letter or official document"],
+        ["Or proof of income", "a tax return or three consecutive months of pay stubs"],
+        ["Identification and address", "the application asks for both"]
+      ]
+    },
+    "liheap": {
+      "name": "LIHEAP (home energy help)",
+      "what": "Help with heating or cooling bills, energy crises and shutoffs, and sometimes weatherization.",
+      "who": "Households that pay for home energy directly or in rent.",
+      "income": "Each state sets its limit between 110 percent and the greater of 150 percent of the poverty guideline or 60 percent of state median income. States may also accept households on SNAP, SSI, TANF or certain veterans payments.",
+      "other": "Money runs out; many states open applications in the fall and close when funds are gone. Priority often goes to older and disabled people and families with young children.",
+      "apply": "Through your state or local energy assistance office. The National Energy Assistance Referral line is 1-866-674-6327.",
+      "after": "Payment usually goes straight to the utility.",
+      "appeal": "States must offer a hearing to anyone denied or not acted on promptly; ask the local office.",
+      "sources": [
+        {"what": "42 U.S.C. 8624", "url": "https://www.law.cornell.edu/uscode/text/42/8624"},
+        {"what": "Find where to apply", "url": "https://liheapch.acf.gov/search-tool"},
+        {"what": "LIHEAP program page", "url": "https://acf.gov/ocs/programs/liheap"}
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Recent heating and electric bills", "and any shutoff notice"],
+        ["Proof of income for every member", "the state sets the period"],
+        ["Proof of SNAP, SSI or TANF", "if the state accepts it instead"],
+        ["Social Security numbers or identification", "as the state requires"]
+      ]
+    },
+    "ssi": {
+      "name": "SSI (Supplemental Security Income)",
+      "what": "Monthly cash from Social Security for people with little income and few resources who are 65 or older, blind or disabled, including children.",
+      "who": "People 65 or older, blind or disabled who meet the income and resource limits.",
+      "income": "SSA ignores the first $20 of most income and the first $65 of earnings plus half of the rest. Countable income must be below the federal benefit rate ($994 a month for one person in 2026, $1,491 for a couple), and the payment is the rate minus countable income. Income of a spouse or of a child's parents is partly counted (deeming).",
+      "other": "Resources up to $2,000 for one person or $3,000 for a couple; a home and one car usually do not count. Some states add a supplement. Disability means a condition that prevents substantial work and lasts or is expected to last 12 months.",
+      "apply": "Online at ssa.gov for some applicants, by phone at 1-800-772-1213, or at a Social Security office.",
+      "after": "SSA checks income and resources and, for disability, a state agency reviews medical records; this often takes months.",
+      "appeal": "Ask for reconsideration within 60 days of receiving the notice (SSA assumes you got it 5 days after its date). Appeal within 10 days of receiving a notice that cuts or stops payments to keep them during the appeal.",
+      "sources": [
+        {
+          "what": "2026 amounts, 90 FR 49047",
+          "url": "https://www.federalregister.gov/documents/2025/11/03/2025-19763/cost-of-living-increase-and-other-determinations-for-2026"
+        },
+        {
+          "what": "Resource limits: 20 CFR 416.1205",
+          "url": "https://www.ecfr.gov/current/title-20/chapter-III/part-416/subpart-L/section-416.1205"
+        },
+        {
+          "what": "Income exclusions: 20 CFR 416.1112 and 416.1124",
+          "url": "https://www.ecfr.gov/current/title-20/chapter-III/part-416/subpart-K"
+        },
+        {
+          "what": "Appeals: 20 CFR 416.1409, 416.1401, 416.1336",
+          "url": "https://www.ecfr.gov/current/title-20/chapter-III/part-416/subpart-N"
+        }
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Birth certificate or other proof of age", "for applicants 65 or older"],
+        ["Social Security number", "and any Social Security award letter"],
+        ["Bank statements and records of other resources", "for the $2,000 or $3,000 limit"],
+        ["Lease or mortgage and household bills", "living arrangements change the payment"],
+        ["Pay stubs and records of other income", "including help with food or rent"],
+        ["Medical records, doctors and clinics, medicines", "when disability is the basis"],
+        ["Immigration papers", "for noncitizens"]
+      ]
+    },
+    "aca": {
+      "name": "Marketplace premium tax credit",
+      "what": "A tax credit that lowers monthly premiums for a plan bought on HealthCare.gov or a state marketplace, paid in advance to the insurer or claimed at tax time.",
+      "who": "People who buy a marketplace plan, are not eligible for Medicaid, CHIP, Medicare or affordable job-based coverage, and file taxes (jointly if married).",
+      "income": "Household income from 100 to 400 percent of the poverty guideline from the year before the coverage year. You pay a set share of income for the second-lowest-cost silver plan and the credit covers the rest. The extra credits of 2021 to 2025 ended after 2025, so above 400 percent there is no credit.",
+      "other": "Job-based coverage is affordable if the worker's own premium is under 9.96 percent of household income in 2026 (10.22 percent in 2027). From tax year 2026 there is no cap on paying back advance credit, so report income changes promptly.",
+      "noncitizens": "Lawfully present immigrants under 100 percent lost the credit in 2026. From 2027 only green-card holders, Cuban and Haitian entrants and Compact of Free Association citizens qualify among lawfully present immigrants.",
+      "apply": "HealthCare.gov or your state's marketplace during open enrollment (for 2027 it starts November 1, 2026) or within 60 days of a life change such as losing coverage.",
+      "after": "Pick a plan, pay the first premium, and reconcile the credit on Form 8962 at tax time.",
+      "appeal": "Appeal a marketplace eligibility decision within 90 days of the notice.",
+      "sources": [
+        {
+          "what": "2026 percentages, Rev. Proc. 2025-25",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf"
+        },
+        {
+          "what": "2027 percentages, Rev. Proc. 2026-26",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf"
+        },
+        {
+          "what": "The premium tax credit basics",
+          "url": "https://www.irs.gov/affordable-care-act/individuals-and-families/the-premium-tax-credit-the-basics"
+        },
+        {
+          "what": "Appeals: 45 CFR 155.520",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520"
+        },
+        {
+          "what": "2025 law: Pub. L. 119-21, sections 71301 to 71305",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+        }
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["An estimate of this year's household income", "pay stubs, last year's tax return, expected changes"],
+        ["Employer coverage details", "the cost of the lowest-cost plan offered to each worker"],
+        ["Social Security numbers and dates of birth", "for everyone applying"],
+        ["Immigration papers", "for lawfully present applicants"],
+        ["Current policy numbers", "for any coverage you have now"]
+      ]
+    },
+    "tanf": {
+      "name": "TANF (cash help for families)",
+      "what": "Monthly cash and services for families with children, run by each state under its own name.",
+      "who": "Families with children under 18 (19 in school); many states also serve pregnant people.",
+      "income": "Each state sets its own income limit, asset test and benefit amount; many limits are well below the poverty guideline.",
+      "other": "Work requirements, a federal 60-month lifetime limit (states may set shorter), and child support cooperation.",
+      "apply": "Your state's TANF program, often on the same application as SNAP and Medicaid.",
+      "after": "An interview, proof of income and family, and a work plan.",
+      "appeal": "Every state offers a fair hearing; the notice gives the deadline.",
+      "sources": [
+        {"what": "State TANF programs", "url": "https://acf.gov/ofa/data/map/about/help-for-families"}
+      ],
+      "common_documents": true,
+      "checklist": [
+        ["Children's birth certificates and Social Security numbers", "and school enrollment for older children"],
+        ["Proof of income and assets", "as the state requires"],
+        ["Information about absent parents", "for child support cooperation"],
+        ["Rent and utility bills", "some states count shelter costs"]
+      ]
+    }
+  },
+  "also": {
+    "tax-credits": "The earned income tax credit and the child tax credit are claimed on a federal tax return, not applied for at an agency. Use the tax-credits skill if it is installed, or IRS guidance at https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc."
+  },
+  "common_documents": [
+    ["Photo identification", "for the person applying"],
+    ["Social Security numbers", "for each person applying; people who are not applying do not need one"],
+    ["Proof of address", "a lease, a utility bill or official mail"],
+    ["Proof of all income for the last 30 days", "pay stubs, award letters, self-employment records"],
+    ["Immigration papers", "for each noncitizen who is applying"]
+  ]
+}

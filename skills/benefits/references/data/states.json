@@ -1,0 +1,939 @@
+{
+  "about": "Per-state facts for the benefits screener: which area's poverty table applies, Medicaid expansion status, the SNAP and TANF agencies, and the state's broad-based categorical eligibility rule for SNAP. Links are where the owner applies; the command never opens them.",
+  "checked": "2026-10-15",
+  "sources": {
+    "medicaid_expansion": {
+      "url": "https://www.kff.org/medicaid/status-of-state-medicaid-expansion-decisions/",
+      "as_of": "2026-10-01",
+      "note": "KFF tracking; 41 states including DC have adopted the expansion."
+    },
+    "snap": {
+      "url": "https://www.fna.usda.gov/snap/state-directory",
+      "read": "2026-10-15",
+      "note": "Program name, state website, application link and phone from each state's entry in the FNA SNAP State Directory."
+    },
+    "tanf": {
+      "url": "https://acf.gov/ofa/data/map/about/help-for-families",
+      "read": "2026-10-15",
+      "note": "State TANF program name and link from ACF's Help for Families page."
+    },
+    "bbce": {
+      "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
+      "as_of": "June 2026",
+      "print": "https://www.fna.usda.gov/sites/default/files/resource-files/BBCE-States-Chart-June2026.pdf",
+      "note": "Gross income limits are percentages of the poverty guideline. An empty list means the state does not use BBCE. Rows apply to: all households, elderly_disabled or not_elderly_disabled households, households with dependent_care costs, or households with earned_income."
+    }
+  },
+  "states": {
+    "AL": {
+      "name": "Alabama",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Food Assistance Program",
+        "website": "https://dhr.alabama.gov/food-assistance/",
+        "apply": "https://mydhr.alabama.gov/",
+        "phone": "334-242-1700"
+      },
+      "tanf": {
+        "program": "Alabama Family Assistance Program",
+        "url": "https://dhr.alabama.gov/family-assistance/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": null}
+      ]
+    },
+    "AK": {
+      "name": "Alaska",
+      "area": "ak",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Stamp Program",
+        "website": "http://dhss.alaska.gov/dpa/Pages/SNAP/default.aspx",
+        "apply": "https://alaskaconnect.ilinx.com/engage/dpa",
+        "phone": "907-465-3347"
+      },
+      "tanf": {
+        "program": "Alaska Public Assistance",
+        "url": "http://dhss.alaska.gov/dpa/Pages/atap/default.aspx"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "AZ": {
+      "name": "Arizona",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Nutrition Assistance",
+        "website": "https://des.az.gov/na",
+        "apply": "https://www.healthearizonaplus.gov/Default/Default.aspx",
+        "phone": "855-777-8590"
+      },
+      "tanf": {"program": "Arizona Cash Assistance", "url": "https://des.az.gov/ca"},
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "AR": {
+      "name": "Arkansas",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://humanservices.arkansas.gov/divisions-shared-services/county-operations/supplemental-nutrition-assistance-snap/",
+        "apply": "https://access.arkansas.gov/Learn/Home",
+        "phone": "1-855-372-1084"
+      },
+      "tanf": {
+        "program": "Arkansas Temporary Assistance for Needy Families",
+        "url": "https://humanservices.arkansas.gov/divisions-shared-services/temporary-assistance-for-needy-families/"
+      },
+      "bbce": [
+        {
+          "who": "elderly_disabled",
+          "gross_pct": 165,
+          "asset_limit": 5500,
+          "asset_note": "The $5,500 limit is allowed for 12 months in a row once every five years; after that the regular SNAP limits apply."
+        },
+        {
+          "who": "not_elderly_disabled",
+          "gross_pct": 130,
+          "asset_limit": 5500,
+          "asset_note": "The $5,500 limit is allowed for 12 months in a row once every five years; after that the regular SNAP limits apply."
+        }
+      ],
+      "medicaid_note": "Arkansas runs its expansion through the ARHOME waiver, which expires on 2026-12-31; KFF reported on 2026-10-01 that CMS indicated it would not extend it. Check the state's notices."
+    },
+    "CA": {
+      "name": "California",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "CalFresh",
+        "website": "https://cdss.ca.gov/inforesources/calfresh",
+        "apply": "https://benefitscal.com/",
+        "phone": "877-847-3663"
+      },
+      "tanf": {
+        "program": "California Work Opportunity and Responsibility to Kids",
+        "url": "http://www.cdss.ca.gov/Benefits-Services/Cash-Assistance"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "CO": {
+      "name": "Colorado",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.colorado.gov/pacific/cdhs/supplemental-nutrition-assistance-program-snap",
+        "apply": "https://peak.my.site.com/peak/s/benefit-information/benefit-detail?language=en_US&category=food-assistance-programs",
+        "phone": "800-536-5298"
+      },
+      "tanf": {"program": "Colorado Works", "url": "https://www.colorado.gov/pacific/cdhs/colorado-works-tanf"},
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "CT": {
+      "name": "Connecticut",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://portal.ct.gov/DSS/SNAP/Supplemental-Nutrition-Assistance-Program---SNAP",
+        "apply": "https://www.connect.ct.gov/access/jsp/access/Home.jsp",
+        "phone": "855-626-6632"
+      },
+      "tanf": {
+        "program": "Connecticut Cash Assistance",
+        "url": "https://portal.ct.gov/dss/find-benefits-and-support/cash-assistance?language=en_US"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "DE": {
+      "name": "Delaware",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Supplement Program",
+        "website": "https://dhss.delaware.gov/dss/division-of-social-services/snap/",
+        "apply": null,
+        "phone": "800-372-2022"
+      },
+      "tanf": {
+        "program": "Delaware TANF",
+        "url": "https://dhss.delaware.gov/dss/division-of-social-services/temporary-assistance-for-needy-families-tanf/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "DC": {
+      "name": "District of Columbia",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://dhs.dc.gov/snapinfo",
+        "apply": "https://districtdirect.dc.gov/ua/",
+        "phone": "202-724-5506"
+      },
+      "tanf": {"program": "DC TANF", "url": "https://dhs.dc.gov/service/tanf-district-families"},
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "FL": {
+      "name": "Florida",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Food Assistance Program",
+        "website": "https://www.myflfamilies.com/services/public-assistance",
+        "apply": null,
+        "phone": "866-762-2237"
+      },
+      "tanf": {
+        "program": "Florida Temporary Cash Assistance",
+        "url": "https://www.myflfamilies.com/services/public-assistance/temporary-cash-assistance"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "GA": {
+      "name": "Georgia",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Georgia Food Stamp Program",
+        "website": "https://dfcs.georgia.gov/snap-food-stamps",
+        "apply": "https://dfcs.georgia.gov/services/snap",
+        "phone": "877-423-4746"
+      },
+      "tanf": {
+        "program": "Georgia Temporary Assistance for Needy Families",
+        "url": "https://dfcs.georgia.gov/temporary-assistance-needy-families"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": null}
+      ],
+      "medicaid_note": "Georgia Pathways to Coverage covers parents and other adults up to 100 percent of the poverty guideline who meet a work requirement (KFF, 2026-10-01).",
+      "medicaid_waiver_pct": 100
+    },
+    "HI": {
+      "name": "Hawaii",
+      "area": "hi",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://humanservices.hawaii.gov/bessd/snap/",
+        "apply": "https://pais-benefits.dhs.hawaii.gov/",
+        "phone": "855-643-1643"
+      },
+      "tanf": {
+        "program": "Hawaii Temporary Assistance for Needy Families",
+        "url": "http://humanservices.hawaii.gov/bessd/tanf/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "ID": {
+      "name": "Idaho",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Stamps",
+        "website": "https://healthandwelfare.idaho.gov/services-programs/food-assistance/about-snap",
+        "apply": null,
+        "phone": "877-456-1233"
+      },
+      "tanf": {
+        "program": "Temporary Assistance for Families in Idaho",
+        "url": "https://healthandwelfare.idaho.gov/services-programs/financial-assistance/about-tafi"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": 5000}
+      ]
+    },
+    "IL": {
+      "name": "Illinois",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.dhs.state.il.us/page.aspx?item=30357",
+        "apply": "https://abe.illinois.gov/access/",
+        "phone": "800-843-6154"
+      },
+      "tanf": {
+        "program": "Illinois Temporary Assistance for Needy Families",
+        "url": "http://www.dhs.state.il.us/page.aspx?item=30358"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 165, "asset_limit": null}
+      ]
+    },
+    "IN": {
+      "name": "Indiana",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.in.gov/fssa/dfr/snap-food-assistance/",
+        "apply": "https://fssabenefits.in.gov/CitizenPortal/application.do",
+        "phone": "800-403-0864"
+      },
+      "tanf": {
+        "program": "Indiana Temporary Assistance for Needy Families",
+        "url": "https://www.in.gov/fssa/dfr/tanf-cash-assistance/about-tanf/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": 5000}
+      ]
+    },
+    "IA": {
+      "name": "Iowa",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Assistance",
+        "website": "https://hhs.iowa.gov/food-assistance/snap",
+        "apply": "https://hhsservices.iowa.gov/apspssp/ssp.portal",
+        "phone": "877-347-5678"
+      },
+      "tanf": {
+        "program": "Iowa Family Investment Program",
+        "url": "https://hhs.iowa.gov/programs/programs-and-services/cash-assistance/fip-tanf"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 160, "asset_limit": null}
+      ]
+    },
+    "KS": {
+      "name": "Kansas",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Food Assistance Program",
+        "website": "http://www.dcf.ks.gov/services/ees/Pages/Food/FoodAssistance.aspx",
+        "apply": null,
+        "phone": "888-369-4777"
+      },
+      "tanf": {
+        "program": "Kansas Successful Families Program",
+        "url": "http://www.dcf.ks.gov/services/ees/Pages/Cash/TANF.aspx"
+      },
+      "bbce": []
+    },
+    "KY": {
+      "name": "Kentucky",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://benefind.ky.gov/General/SnapOverview",
+        "apply": "https://benefind.ky.gov/",
+        "phone": "855-306-8959"
+      },
+      "tanf": {
+        "program": "Kentucky Transitional Assistance Program",
+        "url": "https://chfs.ky.gov/agencies/dcbs/dfs/fssb/Pages/ktap.aspx"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "LA": {
+      "name": "Louisiana",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://dcfs.louisiana.gov/page/snap-how-to-apply",
+        "apply": "https://cafe-cp.dcfs.la.gov/selfservice/",
+        "phone": "888-524-3578"
+      },
+      "tanf": {
+        "program": "Louisiana Family Independance Temporary Assistance (FITAP)",
+        "url": "https://ldh.la.gov/page/fitap"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "ME": {
+      "name": "Maine",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Supplement Program",
+        "website": "https://www.maine.gov/dhhs/ofi/programs-services/food-supplement",
+        "apply": "https://www.mymaineconnection.gov/benefits/s/?language=en_US",
+        "phone": "800-442-6003"
+      },
+      "tanf": {
+        "program": "Maine Temporary Assistance for Needy Families",
+        "url": "https://www.maine.gov/dhhs/ofi/programs-services/tanf"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "MD": {
+      "name": "Maryland",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Supplement Program",
+        "website": "http://dhr.maryland.gov/food-supplement-program/",
+        "apply": "https://mydhrbenefits.dhr.state.md.us/dashboardClient/#/register",
+        "phone": "800-332-6347"
+      },
+      "tanf": {
+        "program": "Maryland Temporary Cash Assistance",
+        "url": "https://dhs.maryland.gov/weathering-tough-times/temporary-cash-assistance/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "MA": {
+      "name": "Massachusetts",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.mass.gov/snap-benefits-food-stamps",
+        "apply": "https://dtaconnect.eohhs.mass.gov/apply",
+        "phone": "877-382-2363"
+      },
+      "tanf": {
+        "program": "Transitional Aid to Families with Dependent Children (TAFDC)",
+        "url": "https://www.mass.gov/service-details/check-tafdc-eligibility-and-how-to-apply"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "MI": {
+      "name": "Michigan",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Assistance Program",
+        "website": "http://www.michigan.gov/mdhhs/0,5885,7-339-71547_5527---,00.html",
+        "apply": "https://newmibridges.michigan.gov",
+        "phone": "844-464-3447"
+      },
+      "tanf": {
+        "program": "Michigan Cash Assistance",
+        "url": "https://www.michigan.gov/mdhhs/0,5885,7-339-71547_5526---,00.html"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "MN": {
+      "name": "Minnesota",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://mn.gov/dhs/mnfoodhelper/",
+        "apply": "https://mnbenefits.mn.gov/",
+        "phone": "800-657-3698"
+      },
+      "tanf": {
+        "program": "Minnesota Family Investment Program (MFIP)",
+        "url": "https://dcyf.mn.gov/programs-directory/minnesota-family-investment-program-mfip"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "MS": {
+      "name": "Mississippi",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.mdhs.ms.gov/economic-assistance/snap/",
+        "apply": "https://www.access.ms.gov/consumer/login",
+        "phone": "800-948-3050"
+      },
+      "tanf": {
+        "program": "Mississippi Temporary Assistance for Needy Families",
+        "url": "https://www.mdhs.ms.gov/help/tanf/"
+      },
+      "bbce": []
+    },
+    "MO": {
+      "name": "Missouri",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://mydss.mo.gov/food-assistance/apply-for-snap",
+        "apply": "https://formsportal.mo.gov/content/forms/af/moa/my-dss/family-support-division/FS-1/fs-1.html",
+        "phone": "855-373-4636"
+      },
+      "tanf": {
+        "program": "Missouri Temporary Assistance (TA)",
+        "url": "https://mydss.mo.gov/temporary-assistance"
+      },
+      "bbce": []
+    },
+    "MT": {
+      "name": "Montana",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://dphhs.mt.gov/hcsd/SNAP",
+        "apply": null,
+        "phone": "888-706-1535"
+      },
+      "tanf": {
+        "program": "Montana Temporary Assistance for Needy Families",
+        "url": "https://dphhs.mt.gov/hcsd/TANF"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "NE": {
+      "name": "Nebraska",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://dhhs.ne.gov/Pages/SNAP.aspx",
+        "apply": "http://accessnebraska.ne.gov/",
+        "phone": "800-383-4278"
+      },
+      "tanf": {
+        "program": "Nebraska Temporary Assistance for Needy Families",
+        "url": "https://dhhs.ne.gov/Pages/TANF.aspx"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 165, "asset_limit": 25000, "asset_note": "Counts liquid assets only."}
+      ]
+    },
+    "NV": {
+      "name": "Nevada",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.dss.nv.gov/programs/snap/",
+        "apply": "https://accessnevada.nv.gov/public/landing-page",
+        "phone": "800-992-0900"
+      },
+      "tanf": {
+        "program": "Nevada Temporary Assistance for Needy Families",
+        "url": "https://www.dss.nv.gov/programs/tanf/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "NH": {
+      "name": "New Hampshire",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.dhhs.nh.gov/programs-services/food-meals-assistance/supplemental-nutrition-assistance-program-snap",
+        "apply": "https://nheasy.nh.gov/",
+        "phone": "603-271-9700"
+      },
+      "tanf": {
+        "program": "New Hampshire Financial Assistance to Needy Families",
+        "url": "https://www.dhhs.nh.gov/financial-assistance-0/temporary-assistance-needy-families-tanf"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "NJ": {
+      "name": "New Jersey",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://www.nj.gov/humanservices/dfd/programs/njsnap/",
+        "apply": "https://mynjhelps.gov/home",
+        "phone": "800-792-9773"
+      },
+      "tanf": {
+        "program": "Work First New Jersey",
+        "url": "https://www.state.nj.us/humanservices/dfd/programs/workfirstnj/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 185, "asset_limit": null}
+      ]
+    },
+    "NM": {
+      "name": "New Mexico",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.hsd.state.nm.us/lookingforassistance/supplemental_nutrition_assistance_program__snap/",
+        "apply": "https://www.yes.state.nm.us/",
+        "phone": "855-309-3766"
+      },
+      "tanf": {
+        "program": "NM Works",
+        "url": "https://www.hsd.state.nm.us/lookingforassistance/temporary_assistance_for_needy_families/"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "NY": {
+      "name": "New York",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://otda.ny.gov/programs/snap/",
+        "apply": "https://mybenefits.ny.gov/",
+        "phone": "800-342-3009 (Upstate)"
+      },
+      "tanf": {
+        "program": "New York Temporary Assistance",
+        "url": "https://otda.ny.gov/programs/temporary-assistance/"
+      },
+      "bbce": [
+        {"who": "dependent_care", "gross_pct": 200, "asset_limit": null},
+        {"who": "earned_income", "gross_pct": 150, "asset_limit": null}
+      ]
+    },
+    "NC": {
+      "name": "North Carolina",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food and Nutrition Services",
+        "website": "https://www.ncdhhs.gov/assistance/low-income-services/food-nutrition-services-food-stamps",
+        "apply": null,
+        "phone": "866-719-0141"
+      },
+      "tanf": {
+        "program": "North Carolina Work First",
+        "url": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "ND": {
+      "name": "North Dakota",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.hhs.nd.gov/applyforhelp/snap",
+        "apply": "https://www.applyforhelp.nd.gov/",
+        "phone": "800-755-2716"
+      },
+      "tanf": {
+        "program": "North Dakota Temporary Assistance for Needy Families",
+        "url": "http://www.nd.gov/dhs/services/financialhelp/tanfjobs.html"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "OH": {
+      "name": "Ohio",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://benefits.ohio.gov/home/resources/assistance-programs/01-snap",
+        "apply": "https://ssp.benefits.ohio.gov/apspssp/ssp.portal",
+        "phone": "866-244-0071"
+      },
+      "tanf": {
+        "program": "Ohio Works First (OWF)",
+        "url": "https://benefits.ohio.gov/home/resources/assistance-programs/02-cash"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": null}
+      ]
+    },
+    "OK": {
+      "name": "Oklahoma",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://oklahoma.gov/okdhs/services/snap.html",
+        "apply": "https://www.okdhslive.org/",
+        "phone": "405-487-LIVE"
+      },
+      "tanf": {
+        "program": "Oklahoma Temporary Assistance for Needy Families",
+        "url": "https://oklahoma.gov/okdhs/services/tanf/tanfhome.html"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": null}
+      ]
+    },
+    "OR": {
+      "name": "Oregon",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.oregon.gov/odhs/food/Pages/snap.aspx",
+        "apply": "https://one.oregon.gov/",
+        "phone": "800-723-3638"
+      },
+      "tanf": {
+        "program": "Oregon Temporary Assistance for Needy Families",
+        "url": "https://www.oregon.gov/odhs/cash/Pages/tanf.aspx"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "PA": {
+      "name": "Pennsylvania",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.dhs.pa.gov/Services/Assistance/Pages/SNAP.aspx",
+        "apply": "https://www.compass.dhs.pa.gov/home/#/",
+        "phone": "800-692-7462"
+      },
+      "tanf": {
+        "program": "Pennsylvania Temporary Assistance for Needy Families",
+        "url": "https://www.pa.gov/agencies/dhs/resources/cash-assistance/tanf"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "RI": {
+      "name": "Rhode Island",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://www.dhs.ri.gov/Programs/SNAPApplyNow.php",
+        "apply": "https://healthyrhode.ri.gov/",
+        "phone": null
+      },
+      "tanf": {
+        "program": "Rhode Island Works",
+        "url": "https://dhs.ri.gov/programs-and-services/ri-works-program"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 185, "asset_limit": null}
+      ]
+    },
+    "SC": {
+      "name": "South Carolina",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://dss.sc.gov/assistance-programs/snap/",
+        "apply": "https://benefitsportal.dss.sc.gov/#/login",
+        "phone": "800-616-1309"
+      },
+      "tanf": {"program": "South Carolina TANF", "url": "https://dss.sc.gov/assistance-programs/tanf/"},
+      "bbce": [
+        {"who": "all", "gross_pct": 130, "asset_limit": null}
+      ]
+    },
+    "SD": {
+      "name": "South Dakota",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://dss.sd.gov/economicassistance/snap.aspx",
+        "apply": "https://eaportal.sd.gov/",
+        "phone": "877-999-5612"
+      },
+      "tanf": {
+        "program": "South Dakota Temporary Assistance for Needy Families",
+        "url": "https://dss.sd.gov/economicassistance/tanf.aspx"
+      },
+      "bbce": []
+    },
+    "TN": {
+      "name": "Tennessee",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://www.tennessee.gov/humanservices/topic/supplemental-nutrition-assistance-program-snap",
+        "apply": "https://onedhs.tn.gov/csp?id=start_snap_application",
+        "phone": "866-311-4287"
+      },
+      "tanf": {
+        "program": "Tennessee Families First",
+        "url": "https://www.tn.gov/humanservices/for-families/families-first-tanf.html"
+      },
+      "bbce": []
+    },
+    "TX": {
+      "name": "Texas",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://www.hhs.texas.gov/services/food/snap-food-benefits",
+        "apply": "https://www.yourtexasbenefits.com/Learn/Home#tab-apply",
+        "phone": "877-541-7905"
+      },
+      "tanf": {
+        "program": "Texas Temporary Assistance for Needy Families",
+        "url": "https://hhs.texas.gov/services/financial/cash/tanf-cash-help"
+      },
+      "bbce": [
+        {
+          "who": "all",
+          "gross_pct": 165,
+          "asset_limit": 5000,
+          "asset_note": "Excludes one vehicle up to $22,000 and counts the excess vehicle value."
+        }
+      ]
+    },
+    "UT": {
+      "name": "Utah",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Food Stamps",
+        "website": "https://jobs.utah.gov/customereducation/services/foodstamps/index.html",
+        "apply": "https://jobs.utah.gov/mycase-app/ui/home",
+        "phone": "866-526-3663"
+      },
+      "tanf": {
+        "program": "Utah Financial Assistance",
+        "url": "https://jobs.utah.gov/customereducation/services/financialhelp/index.html"
+      },
+      "bbce": []
+    },
+    "VT": {
+      "name": "Vermont",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "3SquaresVT",
+        "website": "https://dcf.vermont.gov/benefits/3SquaresVT",
+        "apply": null,
+        "phone": "800-479-6151"
+      },
+      "tanf": {"program": "Vermont Reach Up", "url": "https://dcf.vermont.gov/benefits/reachup"},
+      "bbce": [
+        {"who": "all", "gross_pct": 185, "asset_limit": null}
+      ]
+    },
+    "VA": {
+      "name": "Virginia",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://www.dss.virginia.gov/benefit/snap.cgi",
+        "apply": "https://commonhelp.virginia.gov/access/",
+        "phone": "800-552-3431"
+      },
+      "tanf": {
+        "program": "Virginia Temporary Assistance for Needy Families",
+        "url": "https://www.dss.virginia.gov/benefit/tanf/index.cgi"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "WA": {
+      "name": "Washington",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Basic Food",
+        "website": "https://www.dshs.wa.gov/esa/community-services-offices/basic-food",
+        "apply": "https://www.washingtonconnection.org",
+        "phone": "877-501-2233"
+      },
+      "tanf": {
+        "program": "Washington TANF Program",
+        "url": "https://www.dshs.wa.gov/esa/community-services-offices/temporary-assistance-needy-families"
+      },
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "WV": {
+      "name": "West Virginia",
+      "area": "48",
+      "medicaid_expansion": true,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "https://bfa.wv.gov/bfa-programs/snap",
+        "apply": "https://www.wvpath.wv.gov/",
+        "phone": "877-716-1212"
+      },
+      "tanf": {"program": "West Virginia Works", "url": "https://bfa.wv.gov/page/wv-works"},
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "WI": {
+      "name": "Wisconsin",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "FoodShare",
+        "website": "https://www.dhs.wisconsin.gov/foodshare/index.htm",
+        "apply": "https://www.dhs.wisconsin.gov/forwardhealth/apply.htm",
+        "phone": "800-362-3002"
+      },
+      "tanf": {"program": "Wisconsin Works (W-2)", "url": "https://dcf.wisconsin.gov/w2/parents/w2"},
+      "bbce": [
+        {"who": "all", "gross_pct": 200, "asset_limit": null}
+      ]
+    },
+    "WY": {
+      "name": "Wyoming",
+      "area": "48",
+      "medicaid_expansion": false,
+      "snap": {
+        "program": "Supplemental Nutrition Assistance Program (SNAP)",
+        "website": "http://dfsweb.wyo.gov/economic-assistance/snap",
+        "apply": "https://dfs.wyo.gov/assistance-programs/food-assistance/supplemental-nutrition-assistance-program-snap/snap-how-to-apply-and-frequently-used-forms/",
+        "phone": "307-777-7564"
+      },
+      "tanf": {
+        "program": "Wyoming Personal Opportunities with Employment Responsibilities (POWER)",
+        "url": "https://dfs.wyo.gov/assistance-programs/cash-assistance/"
+      },
+      "bbce": []
+    }
+  },
+  "not_covered": {
+    "PR": "Puerto Rico",
+    "GU": "Guam",
+    "VI": "U.S. Virgin Islands",
+    "AS": "American Samoa",
+    "MP": "Northern Mariana Islands"
+  }
+}
