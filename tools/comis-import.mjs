@@ -23,7 +23,7 @@ const repository = resolve(import.meta.dirname, '..');
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repository }).toString().trim();
 const dirty = execFileSync('git', ['status', '--porcelain', '--', `skills/${skill}`], { cwd: repository }).toString();
 if (dirty) console.log(`note: skills/${skill} has uncommitted changes; the import reads commit ${commit.slice(0, 12)}`);
-const { importSkill, listSkills, verifySkills } = await import(
+const { importSkill, listSkills } = await import(
   pathToFileURL(join(resolve(comis), 'packages/cli/src/skills.ts')).href
 );
 const source = `https://github.com/comisai/comis-expertise.git#${commit}:skills/${skill}`;
@@ -51,7 +51,9 @@ try {
     },
   });
   const [pin] = listSkills(directory);
-  const paths = verifySkills(directory);
+  // The launcher's start-of-session check: hashes and modes of each pinned copy.
+  const verifier = join(resolve(comis), 'images/workbench/session-file.mjs');
+  const paths = JSON.parse(execFileSync(process.execPath, [verifier, '--skills', directory], { encoding: 'utf8' }));
   console.log(`pinned: ${pin.name} ${pin.commit.slice(0, 12)} approval=${pin.approval} sha256=${pin.sha256.slice(0, 12)}`);
   console.log(`session check: ${paths.length} verified copy`);
 } catch (error) {

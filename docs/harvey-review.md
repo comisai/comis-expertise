@@ -77,9 +77,11 @@ plan proposes a fix for each.
 - Comis's own skill filter (`images/workbench/skill-filter.mjs`) selects
   `sales` for the main and reader roles, hides it from the chief of staff,
   and hides it when `python3` is missing.
-- `tools/comis-import.mjs` runs Comis's own importer on the committed skill:
-  fetch, tree checks, archive, validation, the review, sealing, the pin and
-  the session check.
+- `tools/comis-import.mjs` ran Comis's own importer on the committed skill:
+  12 files reviewed, the one expected finding, pinned with `override`, and
+  the launcher's session check verified the sealed copy.
+- The command's TOON output decodes with `@toon-format/toon` 4.1.1, the
+  version Comis pins, including values with commas, colons and quotes.
 - 24 unit tests, network faked.
 - One live run on 2026-10-15 from a laptop, not a workbench:
   `sales mx`, `sales discover plumber --near "Boulder, Colorado"` and
