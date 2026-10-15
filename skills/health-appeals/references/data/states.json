@@ -1,0 +1,2421 @@
+{
+ "about": "State insurance regulators and consumer help, from Fight Health Insurance's static/state_help.json (Apache-2.0), reshaped and corrected where noted. Phone numbers and pages change; the agency's own site wins.",
+ "source": {
+  "url": "https://github.com/fighthealthinsurance/fighthealthinsurance",
+  "file": "fighthealthinsurance/static/state_help.json",
+  "commit": "246a256c88623eb9d4b3c2346efc4a5a88fc39c5",
+  "license": "Apache-2.0"
+ },
+ "external_review_routes_source": "CMS, State external review processes table (updated 2024-07-09, page modified 2026-08-14), https://www.cms.gov/cciio/resources/files/external_appeals; Arizona's process applies from 2025-01-01. Self-funded employer plans use the federal process unless the state opens its process to them.",
+ "national": {
+  "federal": [
+   {
+    "name": "Medicare (CMS)",
+    "phone": "800-633-4227",
+    "url": "https://www.medicare.gov/",
+    "about": "Official Medicare information, enrollment, and claims assistance"
+   },
+   {
+    "name": "HealthCare.gov Marketplace",
+    "phone": "800-318-2596",
+    "url": "https://www.healthcare.gov/",
+    "about": "Federal health insurance marketplace for ACA plans"
+   },
+   {
+    "name": "Medicaid.gov",
+    "phone": "",
+    "url": "https://www.medicaid.gov/",
+    "about": "Federal Medicaid information and state program links"
+   }
+  ],
+  "advocacy": [
+   {
+    "name": "Patient Advocate Foundation",
+    "phone": "800-532-5274",
+    "url": "https://www.patientadvocate.org/",
+    "about": "Free case management for insurance denials and appeals"
+   },
+   {
+    "name": "Medicare Rights Center",
+    "phone": "800-333-4114",
+    "url": "https://www.medicarerights.org/",
+    "about": "Free Medicare counseling and advocacy"
+   },
+   {
+    "name": "Families USA",
+    "phone": "",
+    "url": "https://familiesusa.org/",
+    "about": "National health care consumer advocacy organization"
+   },
+   {
+    "name": "National Association of Insurance Commissioners",
+    "phone": "",
+    "url": "https://content.naic.org/consumer.htm",
+    "about": "Consumer insurance information and state regulator directory"
+   }
+  ],
+  "legal": [
+   {
+    "name": "National Health Law Program",
+    "phone": "",
+    "url": "https://healthlaw.org/",
+    "about": "Legal advocacy for health rights of low-income individuals"
+   },
+   {
+    "name": "LawHelp.org",
+    "phone": "",
+    "url": "https://www.lawhelp.org/",
+    "about": "Directory of free legal aid programs by state"
+   },
+   {
+    "name": "Legal Services Corporation",
+    "phone": "",
+    "url": "https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help",
+    "about": "Find local legal aid offices for low-income individuals"
+   }
+  ],
+  "specialized": [
+   {
+    "name": "SHIP National Technical Assistance Center",
+    "phone": "877-839-2675",
+    "url": "https://www.shiphelp.org/",
+    "about": "Find your state's Medicare counseling program"
+   },
+   {
+    "name": "Benefits.gov",
+    "phone": "",
+    "url": "https://www.benefits.gov/",
+    "about": "Federal benefit eligibility screening tool"
+   },
+   {
+    "name": "Social Security Administration",
+    "phone": "800-772-1213",
+    "url": "https://www.ssa.gov/",
+    "about": "Medicare enrollment and disability benefits"
+   }
+  ]
+ },
+ "states": {
+  "AK": {
+   "name": "Alaska",
+   "insurance_department": {
+    "name": "Alaska Division of Insurance",
+    "phone": "907-465-2515",
+    "url": "https://www.commerce.alaska.gov/web/ins/",
+    "consumer_line": "800-467-8725",
+    "complaint_url": "https://www.commerce.alaska.gov/web/ins/Consumers/FileaComplaint.aspx"
+   },
+   "consumer_help": {
+    "name": "Alaska Division of Insurance Consumer Services",
+    "phone": "800-467-8725",
+    "url": "https://www.commerce.alaska.gov/web/ins/Consumers.aspx"
+   },
+   "medicare_counseling": {
+    "name": "Alaska State Health Insurance Assistance Program",
+    "phone": "800-478-6065",
+    "url": "http://www.medicare.alaska.gov"
+   },
+   "medicaid": {
+    "name": "Alaska Department of Health - Division of Health Care Services",
+    "phone": "907-465-3347",
+    "url": "https://health.alaska.gov/dhcs/Pages/default.aspx"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.commerce.alaska.gov/web/ins/Consumers/ExternalReview.aspx",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Alaska Legal Services Corporation",
+     "phone": "",
+     "url": "https://alsc-law.org/",
+     "about": "Free civil legal services for low-income Alaskans"
+    }
+   ]
+  },
+  "AL": {
+   "name": "Alabama",
+   "insurance_department": {
+    "name": "Alabama Department of Insurance",
+    "phone": "334-269-3550",
+    "url": "https://www.aldoi.gov/",
+    "consumer_line": "800-433-3966",
+    "complaint_url": "https://aldoi.gov/consumers/filecomplaint.aspx"
+   },
+   "consumer_help": {
+    "name": "Alabama Department of Insurance Consumer Services",
+    "phone": "800-433-3966",
+    "url": "https://aldoi.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-243-5463",
+    "url": "https://www.alabamaageline.gov/ship/"
+   },
+   "medicaid": {
+    "name": "Alabama Medicaid Agency",
+    "phone": "800-362-1504",
+    "url": "https://medicaid.alabama.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://aldoi.gov/consumers/coveragetips.aspx",
+    "route": "CMS lists no qualifying state process: insurers use the HHS-administered federal process or contract with accredited reviewers; the state may still run a review for some plans"
+   },
+   "more": [
+    {
+     "name": "Alabama Legal Help",
+     "phone": "",
+     "url": "https://www.alabamalegalhelp.org/",
+     "about": "Free legal information and resources for Alabamians"
+    }
+   ]
+  },
+  "AR": {
+   "name": "Arkansas",
+   "insurance_department": {
+    "name": "Arkansas Insurance Department",
+    "phone": "501-371-2600",
+    "url": "https://insurance.arkansas.gov/",
+    "consumer_line": "800-282-9134",
+    "complaint_url": "https://insurance.arkansas.gov/consumer-assistance/consumer-services/file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "Arkansas Insurance Department Consumer Services",
+    "phone": "800-282-9134",
+    "url": "https://insurance.arkansas.gov/consumer-assistance/"
+   },
+   "medicare_counseling": {
+    "name": "Arkansas Senior Health Insurance Information Program",
+    "phone": "800-224-6330",
+    "url": "https://insurance.arkansas.gov/consumer-services/senior-health/"
+   },
+   "medicaid": {
+    "name": "Arkansas Department of Human Services - Division of Medical Services",
+    "phone": "800-482-8988",
+    "url": "https://humanservices.arkansas.gov/divisions/medical-services/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.arkansas.gov/consumer-assistance/consumer-services/external-review/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid of Arkansas",
+     "phone": "",
+     "url": "https://arlegalaid.org/",
+     "about": "Free legal help for eligible Arkansans"
+    }
+   ]
+  },
+  "AZ": {
+   "name": "Arizona",
+   "insurance_department": {
+    "name": "Arizona Department of Insurance and Financial Institutions",
+    "phone": "602-364-3100",
+    "url": "https://difi.az.gov/",
+    "consumer_line": "800-325-2548",
+    "complaint_url": "https://difi.az.gov/consumers/file-complaint"
+   },
+   "consumer_help": {
+    "name": "Arizona Department of Insurance Consumer Affairs",
+    "phone": "800-325-2548",
+    "url": "https://difi.az.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "Arizona State Health Insurance Assistance Program",
+    "phone": "800-432-4040",
+    "url": "https://des.az.gov/services/aging-and-adult/state-health-insurance-assistance-program-ship"
+   },
+   "medicaid": {
+    "name": "Arizona Health Care Cost Containment System (AHCCCS)",
+    "phone": "602-417-4000",
+    "url": "https://www.azahcccs.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "AHCCCS Office of the Ombudsman",
+    "phone": "602-364-4558",
+    "url": "https://www.azahcccs.gov/AHCCCS/healthcareadvocacy/ohr.html"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://difi.az.gov/consumers/health-insurance/external-review",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Community Legal Services",
+     "phone": "",
+     "url": "https://clsaz.org/",
+     "about": "Free legal help for low-income Arizonans"
+    }
+   ]
+  },
+  "CA": {
+   "name": "California",
+   "insurance_department": {
+    "name": "California Department of Insurance",
+    "phone": "916-492-3500",
+    "url": "https://www.insurance.ca.gov/",
+    "consumer_line": "800-927-4357",
+    "complaint_url": "https://www.insurance.ca.gov/01-consumers/101-help/"
+   },
+   "consumer_help": {
+    "name": "California Health Consumer Alliance",
+    "phone": "888-804-3536",
+    "url": "https://healthconsumer.org/"
+   },
+   "medicare_counseling": {
+    "name": "Health Insurance Counseling and Advocacy Program (HICAP)",
+    "phone": "800-434-0222",
+    "url": "https://www.aging.ca.gov/Programs_and_Services/Medicare_Counseling/"
+   },
+   "medicaid": {
+    "name": "California Department of Health Care Services (Medi-Cal)",
+    "phone": "800-541-5555",
+    "url": "https://www.dhcs.ca.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Medi-Cal Managed Care Office of the Ombudsman",
+    "phone": "888-452-8609",
+    "url": "https://www.dhcs.ca.gov/services/medi-cal/Pages/MMCDOmbudsman.aspx"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.insurance.ca.gov/01-consumers/101-help/15-imr/",
+    "phone": "888-466-2219",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "months": 6,
+     "source": "Cal. Health and Safety Code 1374.30(k); Cal. Insurance Code 10169(k)",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Health Consumer Alliance",
+     "phone": "",
+     "url": "https://healthconsumer.org/",
+     "about": "Free help with health coverage problems"
+    },
+    {
+     "name": "California Department of Managed Health Care",
+     "phone": "",
+     "url": "https://www.dmhc.ca.gov/",
+     "about": "Regulates HMO and managed care plans"
+    }
+   ],
+   "corrected": [
+    {
+     "field": "external_review.phone",
+     "checked_at": "https://www.dmhc.ca.gov/Portals/0/Docs/HC/IMRFactSheet-Accessible.pdf"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "CO": {
+   "name": "Colorado",
+   "insurance_department": {
+    "name": "Colorado Division of Insurance",
+    "phone": "303-894-7490",
+    "url": "https://doi.colorado.gov/",
+    "consumer_line": "800-930-3745",
+    "complaint_url": "https://doi.colorado.gov/for-consumers/file-a-complaint"
+   },
+   "consumer_help": {
+    "name": "Colorado Division of Insurance Consumer Services",
+    "phone": "800-930-3745",
+    "url": "https://doi.colorado.gov/for-consumers"
+   },
+   "medicare_counseling": {
+    "name": "Colorado State Health Insurance Assistance Program",
+    "phone": "888-696-7213",
+    "url": "https://doi.colorado.gov/insurance-products/health-insurance/senior-health-care-medicare"
+   },
+   "medicaid": {
+    "name": "Colorado Department of Health Care Policy & Financing",
+    "phone": "800-221-3943",
+    "url": "https://hcpf.colorado.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Health First Colorado Ombudsman",
+    "phone": "303-830-3560",
+    "url": "https://hcpf.colorado.gov/contact-hcpf"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://doi.colorado.gov/sites/doi/files/documents/When%20Your%20Health%20Insurance%20Company%20Says%20_No_.pdf",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Colorado Legal Services",
+     "phone": "",
+     "url": "https://www.coloradolegalservices.org/",
+     "about": "Free legal help for qualifying Coloradans"
+    }
+   ]
+  },
+  "CT": {
+   "name": "Connecticut",
+   "insurance_department": {
+    "name": "Connecticut Insurance Department",
+    "phone": "860-297-3900",
+    "url": "https://portal.ct.gov/CID",
+    "consumer_line": "800-203-3447",
+    "complaint_url": "https://portal.ct.gov/CID/Consumer/Consumer-Help-Request-Form"
+   },
+   "consumer_help": {
+    "name": "Office of the Healthcare Advocate",
+    "phone": "866-466-4446",
+    "url": "https://portal.ct.gov/OHA"
+   },
+   "medicare_counseling": {
+    "name": "Connecticut CHOICES Program",
+    "phone": "800-994-9422",
+    "url": "https://portal.ct.gov/AgingandDisability/Content-Pages/Programs/CHOICES"
+   },
+   "medicaid": {
+    "name": "Connecticut Department of Social Services (HUSKY Health)",
+    "phone": "800-842-1508",
+    "url": "https://portal.ct.gov/husky"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://portal.ct.gov/CID/Consumer/Consumer-Information/External-Review",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Connecticut Legal Services",
+     "phone": "",
+     "url": "https://ctlegal.org/",
+     "about": "Free legal assistance for low-income residents"
+    }
+   ]
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "insurance_department": {
+    "name": "Department of Insurance, Securities and Banking",
+    "phone": "202-727-8000",
+    "url": "https://disb.dc.gov/",
+    "consumer_line": "202-727-8000",
+    "complaint_url": "https://disb.dc.gov/complaints"
+   },
+   "consumer_help": {
+    "name": "DC Health Link Consumer Assistance",
+    "phone": "855-532-5465",
+    "url": "https://dchealthlink.com/"
+   },
+   "medicare_counseling": {
+    "name": "DC State Health Insurance Assistance Program",
+    "phone": "202-727-8370",
+    "url": "https://dcoa.dc.gov/service/dc-state-health-insurance-assistance-program-ship"
+   },
+   "medicaid": {
+    "name": "DC Department of Health Care Finance",
+    "phone": "202-442-5988",
+    "url": "https://dhcf.dc.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "DC Medicaid Ombudsman Program",
+    "phone": "202-724-7491",
+    "url": "https://healthcareombudsman.dc.gov/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://disb.dc.gov/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid DC",
+     "phone": "",
+     "url": "https://www.legalaiddc.org/",
+     "about": "Free legal services for low-income DC residents"
+    }
+   ]
+  },
+  "DE": {
+   "name": "Delaware",
+   "insurance_department": {
+    "name": "Delaware Department of Insurance",
+    "phone": "302-674-7300",
+    "url": "https://insurance.delaware.gov/",
+    "consumer_line": "800-282-8611",
+    "complaint_url": "https://insurance.delaware.gov/services/filecomplaint/"
+   },
+   "consumer_help": {
+    "name": "Delaware Department of Insurance Consumer Services",
+    "phone": "800-282-8611",
+    "url": "https://insurance.delaware.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Delaware Medicare Assistance Bureau",
+    "phone": "800-336-9500",
+    "url": "https://insurance.delaware.gov/divisions/dmab/"
+   },
+   "medicaid": {
+    "name": "Delaware Division of Medicaid and Medical Assistance",
+    "phone": "800-372-2022",
+    "url": "https://dhss.delaware.gov/dmma/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.delaware.gov/divisions/consumerhp/ihcap/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Delaware Community Legal Aid Society",
+     "phone": "",
+     "url": "https://www.declasi.org/",
+     "about": "Free civil legal services"
+    }
+   ]
+  },
+  "FL": {
+   "name": "Florida",
+   "insurance_department": {
+    "name": "Florida Office of Insurance Regulation",
+    "phone": "850-413-3140",
+    "url": "https://floir.gov/",
+    "consumer_line": "877-693-5236",
+    "complaint_url": "https://www.myfloridacfo.com/Division/Consumers/needourhelp.htm"
+   },
+   "consumer_help": {
+    "name": "Florida Department of Financial Services Consumer Helpline",
+    "phone": "877-693-5236",
+    "url": "https://www.myfloridacfo.com/Division/Consumers/"
+   },
+   "medicare_counseling": {
+    "name": "SHINE (Serving Health Insurance Needs of Elders)",
+    "phone": "800-963-5337",
+    "url": "https://www.floridashine.org/"
+   },
+   "medicaid": {
+    "name": "Agency for Health Care Administration (Florida Medicaid)",
+    "phone": "888-419-3456",
+    "url": "https://ahca.myflorida.com/medicaid"
+   },
+   "medicaid_ombudsman": {
+    "name": "Florida Medicaid Ombudsman Program",
+    "phone": "877-254-1055",
+    "url": "https://ahca.myflorida.com/medicaid/florida-medicaid-complaints.html"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://floir.gov/consumers",
+    "route": "CMS lists no qualifying state process: insurers use the HHS-administered federal process or contract with accredited reviewers; the state may still run a review for some plans"
+   },
+   "more": [
+    {
+     "name": "Florida Health Justice Project",
+     "phone": "",
+     "url": "https://floridahealthjustice.org/",
+     "about": "Free health care access legal help"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "GA": {
+   "name": "Georgia",
+   "insurance_department": {
+    "name": "Georgia Office of Insurance and Safety Fire Commissioner",
+    "phone": "404-656-2070",
+    "url": "https://oci.georgia.gov/",
+    "consumer_line": "800-656-2298",
+    "complaint_url": "https://oci.georgia.gov/file-consumer-insurance-complaint"
+   },
+   "consumer_help": {
+    "name": "Georgia Department of Insurance Consumer Services",
+    "phone": "800-656-2298",
+    "url": "https://oci.georgia.gov/insurance-resources/complaints-fraud"
+   },
+   "medicare_counseling": {
+    "name": "GeorgiaCares",
+    "phone": "866-552-4464",
+    "url": "https://mygeorgiacares.org/"
+   },
+   "medicaid": {
+    "name": "Georgia Department of Community Health (Georgia Medicaid)",
+    "phone": "866-211-0950",
+    "url": "https://medicaid.georgia.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Georgia Medicaid Member Services",
+    "phone": "866-211-0950",
+    "url": "https://medicaid.georgia.gov/contact-georgia-medicaid"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://oci.georgia.gov/insurance-resources/health",
+    "route": "CMS lists no qualifying state process: insurers use the HHS-administered federal process or contract with accredited reviewers; the state may still run a review for some plans"
+   },
+   "more": [
+    {
+     "name": "Georgia Legal Services Program",
+     "phone": "",
+     "url": "https://www.glsp.org/",
+     "about": "Free legal assistance for low-income Georgians"
+    },
+    {
+     "name": "Georgians for a Healthy Future",
+     "phone": "",
+     "url": "https://healthyfuturega.org/",
+     "about": "Consumer advocacy for health policy and insurance issues"
+    }
+   ]
+  },
+  "HI": {
+   "name": "Hawaii",
+   "insurance_department": {
+    "name": "Hawaii Insurance Division",
+    "phone": "808-586-2790",
+    "url": "https://cca.hawaii.gov/ins/",
+    "consumer_line": "808-586-2790",
+    "complaint_url": "https://cca.hawaii.gov/ins/complaint/"
+   },
+   "consumer_help": {
+    "name": "Hawaii Insurance Division Consumer Services",
+    "phone": "808-586-2790",
+    "url": "https://cca.hawaii.gov/ins/consumer/"
+   },
+   "medicare_counseling": {
+    "name": "Hawaii State Health Insurance Assistance Program",
+    "phone": "888-875-9229",
+    "url": "https://www.hawaiiship.org/"
+   },
+   "medicaid": {
+    "name": "Hawaii Med-QUEST Division",
+    "phone": "800-316-8005",
+    "url": "https://medquest.hawaii.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://cca.hawaii.gov/ins/faqs/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid Society of Hawaii",
+     "phone": "",
+     "url": "https://www.legalaidhawaii.org/",
+     "about": "Free legal services for qualifying residents"
+    }
+   ]
+  },
+  "IA": {
+   "name": "Iowa",
+   "insurance_department": {
+    "name": "Iowa Insurance Division",
+    "phone": "515-281-5705",
+    "url": "https://iid.iowa.gov/",
+    "consumer_line": "877-955-1212",
+    "complaint_url": "https://iid.iowa.gov/consumers/filing-complaints"
+   },
+   "consumer_help": {
+    "name": "Iowa Insurance Division Consumer Assistance",
+    "phone": "877-955-1212",
+    "url": "https://iid.iowa.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "Iowa Senior Health Insurance Information Program (SHIIP)",
+    "phone": "800-351-4664",
+    "url": "https://shiip.iowa.gov/"
+   },
+   "medicaid": {
+    "name": "Iowa Department of Health and Human Services (Iowa Medicaid)",
+    "phone": "800-338-8366",
+    "url": "https://hhs.iowa.gov/programs/welcome-iowa-medicaid"
+   },
+   "medicaid_ombudsman": {
+    "name": "Iowa Medicaid Member Services",
+    "phone": "800-338-8366",
+    "url": "https://hhs.iowa.gov/ime/members"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://iid.iowa.gov/external-review",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Iowa Legal Aid",
+     "phone": "",
+     "url": "https://www.iowalegalaid.org/",
+     "about": "Free civil legal services for qualifying Iowans"
+    }
+   ]
+  },
+  "ID": {
+   "name": "Idaho",
+   "insurance_department": {
+    "name": "Idaho Department of Insurance",
+    "phone": "208-334-4250",
+    "url": "https://doi.idaho.gov/",
+    "consumer_line": "800-721-3272",
+    "complaint_url": "https://doi.idaho.gov/consumer-resources/file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "Idaho Department of Insurance Consumer Assistance",
+    "phone": "800-721-3272",
+    "url": "https://doi.idaho.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Idaho Senior Health Insurance Benefits Advisors (SHIBA)",
+    "phone": "800-247-4422",
+    "url": "https://doi.idaho.gov/shiba/"
+   },
+   "medicaid": {
+    "name": "Idaho Department of Health and Welfare - Medicaid",
+    "phone": "877-456-1233",
+    "url": "https://healthandwelfare.idaho.gov/services-programs/medicaid-health"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://doi.idaho.gov/consumer-resources/health-insurance/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Idaho Legal Aid Services",
+     "phone": "",
+     "url": "https://www.idaholegalaid.org/",
+     "about": "Free legal help for low-income Idahoans"
+    }
+   ]
+  },
+  "IL": {
+   "name": "Illinois",
+   "insurance_department": {
+    "name": "Illinois Department of Insurance",
+    "phone": "217-782-4515",
+    "url": "https://idoi.illinois.gov/",
+    "consumer_line": "866-445-5364",
+    "complaint_url": "https://idoi.illinois.gov/consumers/file-a-complaint.html"
+   },
+   "consumer_help": {
+    "name": "Illinois Department of Insurance, Office of Consumer Health Insurance",
+    "phone": "877-527-9431",
+    "url": "https://idoi.illinois.gov/aboutus/contactus.html"
+   },
+   "medicare_counseling": {
+    "name": "Illinois Senior Health Insurance Program (SHIP)",
+    "phone": "800-252-8966",
+    "url": "https://ilaging.illinois.gov/ship.html"
+   },
+   "medicaid": {
+    "name": "Illinois Department of Healthcare and Family Services",
+    "phone": "877-782-5565",
+    "url": "https://hfs.illinois.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Illinois Medicaid Managed Care Ombudsman",
+    "phone": "877-912-8880",
+    "url": "https://ilaging.illinois.gov/programs/ltcombudsman/the-home-care-ombudsman-program.html"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://idoi.illinois.gov/consumers/file-an-external-review.html",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "months": 4,
+     "source": "https://idoi.illinois.gov/consumers/file-an-external-review.html",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Legal Aid Chicago",
+     "phone": "",
+     "url": "https://www.legalaidchicago.org/",
+     "about": "Free legal services in Chicago area"
+    },
+    {
+     "name": "Illinois Equal Justice Foundation",
+     "phone": "",
+     "url": "https://www.iejf.org/",
+     "about": "Statewide legal resources directory"
+    }
+   ],
+   "corrected": [
+    {
+     "field": "consumer_help",
+     "checked_at": "https://idoi.illinois.gov/aboutus/contactus.html"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "IN": {
+   "name": "Indiana",
+   "insurance_department": {
+    "name": "Indiana Department of Insurance",
+    "phone": "317-232-2385",
+    "url": "https://www.in.gov/idoi/",
+    "consumer_line": "800-622-4461",
+    "complaint_url": "https://www.in.gov/idoi/consumer-services/file-an-insurance-company-complaint"
+   },
+   "consumer_help": {
+    "name": "Indiana Department of Insurance Consumer Services",
+    "phone": "800-622-4461",
+    "url": "https://www.in.gov/idoi/consumer-services/types-of-insurance/health-insurance/"
+   },
+   "medicare_counseling": {
+    "name": "Indiana State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-452-4800",
+    "url": "https://www.in.gov/ship/"
+   },
+   "medicaid": {
+    "name": "Indiana Family and Social Services Administration",
+    "phone": "800-457-4584",
+    "url": "https://www.in.gov/fssa/ompp/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Indiana Medicaid Member Services",
+    "phone": "800-457-4584",
+    "url": "https://www.in.gov/medicaid/members/member-resources/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.in.gov/idoi/consumer-services/internal-and-external-grievance-procedures/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Indiana Legal Services",
+     "phone": "",
+     "url": "https://www.indianalegalservices.org/",
+     "about": "Free legal help for low-income Hoosiers"
+    }
+   ]
+  },
+  "KS": {
+   "name": "Kansas",
+   "insurance_department": {
+    "name": "Kansas Insurance Department",
+    "phone": "785-296-3071",
+    "url": "https://insurance.kansas.gov/",
+    "consumer_line": "800-432-2484",
+    "complaint_url": "https://insurance.kansas.gov/consumers/file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "Kansas Insurance Department Consumer Assistance",
+    "phone": "800-432-2484",
+    "url": "https://insurance.kansas.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Kansas Senior Health Insurance Counseling for Kansas (SHICK)",
+    "phone": "800-860-5260",
+    "url": "https://www.kdads.ks.gov/services-programs/aging/medicare-programs/senior-health-insurance-counseling-for-kansas-shick"
+   },
+   "medicaid": {
+    "name": "Kansas Department for Aging and Disability Services (KanCare)",
+    "phone": "800-792-4884",
+    "url": "https://www.kancare.ks.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Kansas KanCare Ombudsman",
+    "phone": "855-643-8180",
+    "url": "https://www.kancare.ks.gov/consumers/ombudsman"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.kansas.gov/consumers/health-insurance/external-review/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Kansas Legal Services",
+     "phone": "",
+     "url": "https://www.kansaslegalservices.org/",
+     "about": "Free civil legal services for low-income Kansans"
+    }
+   ]
+  },
+  "KY": {
+   "name": "Kentucky",
+   "insurance_department": {
+    "name": "Kentucky Department of Insurance",
+    "phone": "502-564-3630",
+    "url": "https://insurance.ky.gov/",
+    "consumer_line": "800-595-6053",
+    "complaint_url": "https://insurance.ky.gov/ppc/new_default.aspx"
+   },
+   "consumer_help": {
+    "name": "Kentucky Department of Insurance Consumer Protection",
+    "phone": "800-595-6053",
+    "url": "https://insurance.ky.gov/ppc/new_default.aspx"
+   },
+   "medicare_counseling": {
+    "name": "Kentucky State Health Insurance Assistance Program (SHIP)",
+    "phone": "877-293-7447",
+    "url": "https://chfs.ky.gov/agencies/dail/Pages/ship.aspx"
+   },
+   "medicaid": {
+    "name": "Kentucky Department for Medicaid Services",
+    "phone": "800-635-2570",
+    "url": "https://chfs.ky.gov/agencies/dms/Pages/default.aspx"
+   },
+   "medicaid_ombudsman": {
+    "name": "Kentucky Medicaid Member Services",
+    "phone": "800-635-2570",
+    "url": "https://www.chfs.ky.gov/agencies/dms/member/Pages/default.aspx"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.ky.gov/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Kentucky Legal Aid",
+     "phone": "",
+     "url": "https://klaid.org/",
+     "about": "Free legal help for low-income Kentuckians"
+    }
+   ]
+  },
+  "LA": {
+   "name": "Louisiana",
+   "insurance_department": {
+    "name": "Louisiana Department of Insurance",
+    "phone": "225-342-5900",
+    "url": "https://www.ldi.la.gov/",
+    "consumer_line": "800-259-5300",
+    "complaint_url": "https://www.ldi.la.gov/onlineservices/ConsumerComplaint"
+   },
+   "consumer_help": {
+    "name": "Louisiana Department of Insurance Consumer Services",
+    "phone": "800-259-5300",
+    "url": "https://www.ldi.la.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "Louisiana Senior Health Insurance Information Program (SHIIP)",
+    "phone": "800-259-5300",
+    "url": "https://www.ldi.la.gov/consumers/senior-health-insurance-information-program-shiip"
+   },
+   "medicaid": {
+    "name": "Louisiana Department of Health (Medicaid)",
+    "phone": "888-342-6207",
+    "url": "https://ldh.la.gov/medicaid"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.ldi.la.gov/consumers/health-insurance/external-review",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Southeast Louisiana Legal Services",
+     "phone": "",
+     "url": "https://www.slls.org/",
+     "about": "Free legal services for low-income residents"
+    }
+   ]
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "insurance_department": {
+    "name": "Massachusetts Division of Insurance",
+    "phone": "617-521-7794",
+    "url": "https://www.mass.gov/orgs/division-of-insurance",
+    "consumer_line": "877-563-4467",
+    "complaint_url": "https://www.mass.gov/how-to/file-a-complaint-with-the-division-of-insurance"
+   },
+   "consumer_help": {
+    "name": "Health Care For All Consumer Health Helpline",
+    "phone": "800-272-4232",
+    "url": "https://www.hcfama.org/"
+   },
+   "medicare_counseling": {
+    "name": "Serving the Health Insurance Needs of Everyone (SHINE)",
+    "phone": "800-243-4636",
+    "url": "https://www.mass.gov/health-insurance-counseling"
+   },
+   "medicaid": {
+    "name": "MassHealth",
+    "phone": "800-841-2900",
+    "url": "https://www.mass.gov/masshealth"
+   },
+   "medicaid_ombudsman": {
+    "name": "MassHealth Customer Service Center",
+    "phone": "800-841-2900",
+    "url": "https://www.mass.gov/masshealth-customer-service"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.mass.gov/how-to/file-an-external-appeal-of-a-health-insurance-denial",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Health Law Advocates",
+     "phone": "",
+     "url": "https://www.healthlawadvocates.org/",
+     "about": "Free legal help with health coverage issues"
+    },
+    {
+     "name": "Massachusetts Legal Aid",
+     "phone": "",
+     "url": "https://www.masslegalservices.org/",
+     "about": "Legal services directory"
+    }
+   ]
+  },
+  "MD": {
+   "name": "Maryland",
+   "insurance_department": {
+    "name": "Maryland Insurance Administration",
+    "phone": "410-468-2000",
+    "url": "https://insurance.maryland.gov/",
+    "consumer_line": "800-492-6116",
+    "complaint_url": "https://insurance.maryland.gov/Consumer/Pages/FileAComplaint.aspx"
+   },
+   "consumer_help": {
+    "name": "Maryland Health Connection Consumer Assistance",
+    "phone": "855-642-8572",
+    "url": "https://www.marylandhealthconnection.gov/"
+   },
+   "medicare_counseling": {
+    "name": "Maryland State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-243-3425",
+    "url": "https://aging.maryland.gov/pages/state-health-insurance-program.aspx"
+   },
+   "medicaid": {
+    "name": "Maryland Department of Health (Maryland Medicaid)",
+    "phone": "877-463-3464",
+    "url": "https://health.maryland.gov/mmcp/Pages/home.aspx"
+   },
+   "medicaid_ombudsman": {
+    "name": "Maryland HealthChoice Enrollee Helpline",
+    "phone": "800-284-4510",
+    "url": "https://health.maryland.gov/mmcp/Pages/home.aspx"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.maryland.gov/Consumer/Pages/AppealsAndGrievances.aspx",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Maryland Legal Aid",
+     "phone": "",
+     "url": "https://www.mdlab.org/",
+     "about": "Free civil legal services for eligible Marylanders"
+    }
+   ]
+  },
+  "ME": {
+   "name": "Maine",
+   "insurance_department": {
+    "name": "Maine Bureau of Insurance",
+    "phone": "207-624-8475",
+    "url": "https://www.maine.gov/pfr/insurance/",
+    "consumer_line": "800-300-5000",
+    "complaint_url": "https://www.maine.gov/pfr/insurance/consumers/file-a-complaint-dispute"
+   },
+   "consumer_help": {
+    "name": "Consumers for Affordable Health Care",
+    "phone": "800-965-7476",
+    "url": "https://www.mainecahc.org/"
+   },
+   "medicare_counseling": {
+    "name": "Maine State Health Insurance Assistance Program",
+    "phone": "877-353-3771",
+    "url": "https://www.maine.gov/dhhs/oads/get-support/older-adults-disabilities/older-adult-services/ship-medicare-assistance"
+   },
+   "medicaid": {
+    "name": "Maine Department of Health and Human Services (MaineCare)",
+    "phone": "855-797-4357",
+    "url": "https://www.maine.gov/dhhs/oms/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.maine.gov/pfr/insurance/consumers/health-insurance-for-individuals-and-families/complaints-appeals-external-reviews",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Pine Tree Legal Assistance",
+     "phone": "",
+     "url": "https://ptla.org/",
+     "about": "Free legal services for low-income Mainers"
+    }
+   ]
+  },
+  "MI": {
+   "name": "Michigan",
+   "insurance_department": {
+    "name": "Michigan Department of Insurance and Financial Services",
+    "phone": "517-284-8800",
+    "url": "https://www.michigan.gov/difs",
+    "consumer_line": "877-999-6442",
+    "complaint_url": "https://www.michigan.gov/difs/consumers/complaint"
+   },
+   "consumer_help": {
+    "name": "Michigan Department of Insurance Consumer Services",
+    "phone": "877-999-6442",
+    "url": "https://www.michigan.gov/difs/consumers"
+   },
+   "medicare_counseling": {
+    "name": "Michigan Medicare/Medicaid Assistance Program (MMAP)",
+    "phone": "800-803-7174",
+    "url": "https://www.michigan.gov/mdhhs/adult-child-serv/adults-and-seniors/acls/state-health-insurance-assistance-program"
+   },
+   "medicaid": {
+    "name": "Michigan Department of Health and Human Services (Medicaid)",
+    "phone": "844-799-9876",
+    "url": "https://www.michigan.gov/mdhhs/assistance-programs/healthcare"
+   },
+   "medicaid_ombudsman": {
+    "name": "MI Health Link Ombudsman",
+    "phone": "888-746-6456",
+    "url": "https://www.michigan.gov/mdhhs/assistance-programs/healthcare/beneficiary-support"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.michigan.gov/difs/consumers/insurance/health-insurance/individual/appealing",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "days": 127,
+     "source": "https://www.michigan.gov/difs/consumers/insurance/health-insurance/individual/appealing",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Michigan Legal Help",
+     "phone": "",
+     "url": "https://michiganlegalhelp.org/",
+     "about": "Self-help legal information and forms"
+    },
+    {
+     "name": "Michigan League for Public Policy",
+     "phone": "",
+     "url": "https://mlpp.org/",
+     "about": "Health policy research and consumer advocacy"
+    }
+   ]
+  },
+  "MN": {
+   "name": "Minnesota",
+   "insurance_department": {
+    "name": "Minnesota Department of Commerce",
+    "phone": "651-539-1500",
+    "url": "https://mn.gov/commerce/",
+    "consumer_line": "800-657-3602",
+    "complaint_url": "https://mn.gov/commerce/consumers/file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "Minnesota Department of Commerce Consumer Protection",
+    "phone": "800-657-3602",
+    "url": "https://mn.gov/commerce/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Minnesota State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-333-2433",
+    "url": "https://mn.gov/senior-linkage-line/"
+   },
+   "medicaid": {
+    "name": "Minnesota Department of Human Services (Medical Assistance)",
+    "phone": "800-657-3739",
+    "url": "https://mn.gov/dhs/people-we-serve/adults/health-care/health-care-programs/programs-and-services/medical-assistance.jsp"
+   },
+   "medicaid_ombudsman": {
+    "name": "Minnesota Ombudsman for Managed Care",
+    "phone": "800-657-3729",
+    "url": "https://mn.gov/dhs/people-we-serve/adults/health-care/health-care-programs/programs-and-services/ombudsperson-for-managed-care.jsp"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://mn.gov/commerce/consumers/your-insurance/health-insurance/external-review/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "LawHelpMN",
+     "phone": "",
+     "url": "https://www.lawhelpmn.org/",
+     "about": "Free legal information and referrals"
+    }
+   ]
+  },
+  "MO": {
+   "name": "Missouri",
+   "insurance_department": {
+    "name": "Missouri Department of Commerce and Insurance",
+    "phone": "573-751-4126",
+    "url": "https://insurance.mo.gov/",
+    "consumer_line": "800-726-7390",
+    "complaint_url": "https://insurance.mo.gov/consumer-complaints/insurance-complaints"
+   },
+   "consumer_help": {
+    "name": "Missouri Department of Insurance Consumer Services",
+    "phone": "800-726-7390",
+    "url": "https://insurance.mo.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Missouri CLAIM",
+    "phone": "800-390-3330",
+    "url": "https://missouriclaim.org/"
+   },
+   "medicaid": {
+    "name": "Missouri Department of Social Services (MO HealthNet)",
+    "phone": "800-392-2161",
+    "url": "https://dss.mo.gov/mhd/"
+   },
+   "medicaid_ombudsman": {
+    "name": "MO HealthNet Managed Care Helpline",
+    "phone": "800-392-2161",
+    "url": "https://dss.mo.gov/managed-care-participants-faq"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.mo.gov/health-insurance/external-review-process",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Services of Eastern Missouri",
+     "phone": "",
+     "url": "https://www.lsem.org/",
+     "about": "Free legal help for eligible Missourians"
+    }
+   ]
+  },
+  "MS": {
+   "name": "Mississippi",
+   "insurance_department": {
+    "name": "Mississippi Insurance Department",
+    "phone": "601-359-3569",
+    "url": "https://www.mid.ms.gov/",
+    "consumer_line": "800-562-2957",
+    "complaint_url": "https://www.mid.ms.gov/mississippi-insurance-department/consumers/file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "Mississippi Insurance Department Consumer Services",
+    "phone": "800-562-2957",
+    "url": "https://www.mid.ms.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Mississippi State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-948-3090",
+    "url": "https://www.mdhs.ms.gov/aging/finding-services-for-older-adults/"
+   },
+   "medicaid": {
+    "name": "Mississippi Division of Medicaid",
+    "phone": "800-421-2408",
+    "url": "https://medicaid.ms.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.mid.ms.gov/mississippi-insurance-department/healthcare/health-care-external-review/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Mississippi Center for Legal Services",
+     "phone": "",
+     "url": "https://mscenterforlegalservices.org/",
+     "about": "Free legal help for low-income Mississippians"
+    }
+   ]
+  },
+  "MT": {
+   "name": "Montana",
+   "insurance_department": {
+    "name": "Montana State Auditor, Commissioner of Securities and Insurance",
+    "phone": "406-444-2040",
+    "url": "https://csimt.gov/",
+    "consumer_line": "800-332-6148",
+    "complaint_url": "https://csimt.gov/insurance/consumers/file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "Montana Commissioner of Insurance Consumer Services",
+    "phone": "800-332-6148",
+    "url": "https://csimt.gov/insurance-complaints-fraud/"
+   },
+   "medicare_counseling": {
+    "name": "Montana State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-551-3191",
+    "url": "https://dphhs.mt.gov/sltc/aging/ship"
+   },
+   "medicaid": {
+    "name": "Montana Department of Public Health and Human Services (Medicaid)",
+    "phone": "800-362-8312",
+    "url": "https://dphhs.mt.gov/MontanaHealthcarePrograms/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://csimt.gov/insurance-complaints-fraud/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Montana Legal Services Association",
+     "phone": "",
+     "url": "https://www.mtlsa.org/",
+     "about": "Free civil legal services for eligible Montanans"
+    }
+   ]
+  },
+  "NC": {
+   "name": "North Carolina",
+   "insurance_department": {
+    "name": "North Carolina Department of Insurance",
+    "phone": "919-814-6300",
+    "url": "https://www.ncdoi.gov/",
+    "consumer_line": "855-408-1212",
+    "complaint_url": "https://www.ncdoi.gov/assistance-or-file-complaint"
+   },
+   "consumer_help": {
+    "name": "North Carolina Department of Insurance Consumer Services",
+    "phone": "855-408-1212",
+    "url": "https://www.ncdoi.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "NC Seniors' Health Insurance Information Program (SHIIP)",
+    "phone": "855-408-1212",
+    "url": "https://www.ncdoi.gov/consumers/medicare-and-seniors-health-insurance-information-program-shiip"
+   },
+   "medicaid": {
+    "name": "NC Department of Health and Human Services (NC Medicaid)",
+    "phone": "888-245-0179",
+    "url": "https://medicaid.ncdhhs.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "NC Medicaid Ombudsman",
+    "phone": "877-201-3750",
+    "url": "https://ncmedicaidombudsman.org/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.ncdoi.gov/consumers/health-insurance/health-claim-denied/request-external-review",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "days": 120,
+     "source": "https://www.ncdoi.gov/consumers/health-insurance/health-claim-denied/request-external-review",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Legal Aid of North Carolina",
+     "phone": "",
+     "url": "https://www.legalaidnc.org/",
+     "about": "Free legal services for eligible North Carolinians"
+    }
+   ]
+  },
+  "ND": {
+   "name": "North Dakota",
+   "insurance_department": {
+    "name": "North Dakota Insurance Department",
+    "phone": "701-328-2440",
+    "url": "https://www.insurance.nd.gov/",
+    "consumer_line": "800-247-0560",
+    "complaint_url": "https://www.insurance.nd.gov/consumers/complaints"
+   },
+   "consumer_help": {
+    "name": "North Dakota Insurance Department Consumer Assistance",
+    "phone": "800-247-0560",
+    "url": "https://www.insurance.nd.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "North Dakota State Health Insurance Assistance Program (SHIC)",
+    "phone": "888-575-6611",
+    "url": "https://www.insurance.nd.gov/shic-medicare"
+   },
+   "medicaid": {
+    "name": "North Dakota Department of Health and Human Services (ND Medicaid)",
+    "phone": "800-755-2604",
+    "url": "https://www.hhs.nd.gov/healthcare/medicaid"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.insurance.nd.gov/consumers/insurance/health",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Services of North Dakota",
+     "phone": "",
+     "url": "https://www.lsnd.org/",
+     "about": "Free civil legal services for eligible North Dakotans"
+    }
+   ]
+  },
+  "NE": {
+   "name": "Nebraska",
+   "insurance_department": {
+    "name": "Nebraska Department of Insurance",
+    "phone": "402-471-2201",
+    "url": "https://doi.nebraska.gov/",
+    "consumer_line": "877-564-7323",
+    "complaint_url": "https://doi.nebraska.gov/consumer/file-complaint"
+   },
+   "consumer_help": {
+    "name": "Nebraska Department of Insurance Consumer Affairs",
+    "phone": "877-564-7323",
+    "url": "https://doi.nebraska.gov/consumer/file-complaint"
+   },
+   "medicare_counseling": {
+    "name": "Nebraska State Health Insurance Assistance Program (SHIIP)",
+    "phone": "800-234-7119",
+    "url": "https://doi.nebraska.gov/consumer/senior-health"
+   },
+   "medicaid": {
+    "name": "Nebraska Department of Health and Human Services (Medicaid)",
+    "phone": "855-632-7633",
+    "url": "https://dhhs.ne.gov/Pages/Medicaid-and-Long-Term-Care.aspx"
+   },
+   "medicaid_ombudsman": {
+    "name": "Nebraska Medicaid Client Services",
+    "phone": "855-632-7633",
+    "url": "https://dhhs.ne.gov/Pages/Medicaid-and-Long-Term-Care.aspx"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://doi.nebraska.gov/consumer/appealing-denied-health-claim",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid of Nebraska",
+     "phone": "",
+     "url": "https://www.legalaidofnebraska.org/",
+     "about": "Free legal assistance for qualifying Nebraskans"
+    }
+   ]
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "insurance_department": {
+    "name": "New Hampshire Insurance Department",
+    "phone": "603-271-2261",
+    "url": "https://www.nh.gov/insurance/",
+    "consumer_line": "800-852-3416",
+    "complaint_url": "https://www.nh.gov/insurance/consumers/complaints.htm"
+   },
+   "consumer_help": {
+    "name": "New Hampshire Insurance Department Consumer Services",
+    "phone": "800-852-3416",
+    "url": "https://www.nh.gov/insurance/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "ServiceLink Aging and Disability Resource Center (SHIP)",
+    "phone": "866-634-9412",
+    "url": "https://www.servicelink.nh.gov/"
+   },
+   "medicaid": {
+    "name": "NH Department of Health and Human Services (NH Medicaid)",
+    "phone": "603-271-9700",
+    "url": "https://www.dhhs.nh.gov/programs-services/medicaid"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.nh.gov/insurance/consumers/external-review.htm",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "New Hampshire Legal Assistance",
+     "phone": "",
+     "url": "https://www.nhla.org/",
+     "about": "Free legal services for eligible New Hampshire residents"
+    }
+   ]
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "insurance_department": {
+    "name": "New Jersey Department of Banking and Insurance",
+    "phone": "609-292-7272",
+    "url": "https://www.nj.gov/dobi/",
+    "consumer_line": "800-446-7467",
+    "complaint_url": "https://www.nj.gov/dobi/consumer.htm"
+   },
+   "consumer_help": {
+    "name": "NJ Department of Banking and Insurance Consumer Services",
+    "phone": "800-446-7467",
+    "url": "https://www.nj.gov/dobi/consumer.htm"
+   },
+   "medicare_counseling": {
+    "name": "State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-792-8820",
+    "url": "https://nj.gov/humanservices/doas/services/q-z/ship/"
+   },
+   "medicaid": {
+    "name": "NJ Division of Medical Assistance and Health Services (NJ FamilyCare)",
+    "phone": "800-701-0710",
+    "url": "https://www.nj.gov/humanservices/dmahs/"
+   },
+   "medicaid_ombudsman": {
+    "name": "NJ FamilyCare Member Services",
+    "phone": "800-701-0710",
+    "url": "https://njfamilycare.dhs.state.nj.us/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.nj.gov/dobi/division_insurance/managedcare/ihcap.htm",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "months": 4,
+     "source": "https://www.nj.gov/dobi/division_insurance/managedcare/umappeal.htm",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Legal Services of New Jersey",
+     "phone": "",
+     "url": "https://www.lsnj.org/",
+     "about": "Free legal services for low-income New Jersey residents"
+    }
+   ]
+  },
+  "NM": {
+   "name": "New Mexico",
+   "insurance_department": {
+    "name": "New Mexico Office of Superintendent of Insurance",
+    "phone": "505-827-4601",
+    "url": "https://www.osi.state.nm.us/",
+    "consumer_line": "855-427-5674",
+    "complaint_url": "https://www.osi.state.nm.us/for-consumers/how-to-file-a-complaint/"
+   },
+   "consumer_help": {
+    "name": "New Mexico Office of Superintendent of Insurance Consumer Assistance",
+    "phone": "855-427-5674",
+    "url": "https://www.osi.state.nm.us/for-consumers/"
+   },
+   "medicare_counseling": {
+    "name": "New Mexico State Health Insurance Assistance Program",
+    "phone": "800-432-2080",
+    "url": "http://www.nmaging.state.nm.us/"
+   },
+   "medicaid": {
+    "name": "New Mexico Health Care Authority (Turquoise Care)",
+    "phone": "888-997-2583",
+    "url": "https://www.hca.nm.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Turquoise Care Member Services",
+    "phone": "888-997-2583",
+    "url": "https://www.hca.nm.gov/turquoise-care/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.osi.state.nm.us/for-consumers/health-insurance/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "New Mexico Legal Aid",
+     "phone": "",
+     "url": "https://www.newmexicolegalaid.org/",
+     "about": "Free civil legal services for eligible New Mexicans"
+    }
+   ]
+  },
+  "NV": {
+   "name": "Nevada",
+   "insurance_department": {
+    "name": "Nevada Division of Insurance",
+    "phone": "775-687-0700",
+    "url": "https://doi.nv.gov/",
+    "consumer_line": "888-872-3234",
+    "complaint_url": "https://doi.nv.gov/Consumers/File-A-Complaint/"
+   },
+   "consumer_help": {
+    "name": "Nevada Division of Insurance Consumer Services",
+    "phone": "888-872-3234",
+    "url": "https://doi.nv.gov/Consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Nevada State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-307-4444",
+    "url": "https://adsd.nv.gov/Programs/Seniors/SHIP/SHIP/"
+   },
+   "medicaid": {
+    "name": "Nevada Division of Health Care Financing and Policy (Medicaid)",
+    "phone": "800-992-0900",
+    "url": "https://dhcfp.nv.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://doi.nv.gov/Consumers/Health-Accident-Insurance/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Nevada Legal Services",
+     "phone": "",
+     "url": "https://nevadalegalservices.org/",
+     "about": "Free civil legal services for eligible Nevadans"
+    }
+   ]
+  },
+  "NY": {
+   "name": "New York",
+   "insurance_department": {
+    "name": "New York State Department of Financial Services",
+    "phone": "518-474-6600",
+    "url": "https://www.dfs.ny.gov/",
+    "consumer_line": "800-342-3736",
+    "complaint_url": "https://www.dfs.ny.gov/consumers/file_complaint"
+   },
+   "consumer_help": {
+    "name": "Community Health Advocates",
+    "phone": "888-614-5400",
+    "url": "https://www.cssny.org/programs/entry/community-health-advocates"
+   },
+   "medicare_counseling": {
+    "name": "NY State Health Insurance Assistance Program (HIICAP)",
+    "phone": "800-701-0501",
+    "url": "https://aging.ny.gov/health-insurance-information-counseling-and-assistance-program-hiicap"
+   },
+   "medicaid": {
+    "name": "New York State Department of Health (Medicaid)",
+    "phone": "800-541-2831",
+    "url": "https://www.health.ny.gov/health_care/medicaid/"
+   },
+   "medicaid_ombudsman": {
+    "name": "NY Medicaid Managed Care Hotline",
+    "phone": "800-206-8125",
+    "url": "https://www.health.ny.gov/health_care/managed_care/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.dfs.ny.gov/consumers/health_insurance/external_appeal",
+    "phone": "800-400-8882",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "months": 4,
+     "source": "https://www.dfs.ny.gov/complaints/file_external_appeal",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Legal Aid Society",
+     "phone": "",
+     "url": "https://legalaidnyc.org/",
+     "about": "Free legal services in New York City"
+    },
+    {
+     "name": "LawNY",
+     "phone": "",
+     "url": "https://www.lawny.org/",
+     "about": "Free legal services in Western New York"
+    },
+    {
+     "name": "Community Health Advocates",
+     "phone": "",
+     "url": "https://communityhealthadvocates.org/",
+     "about": "Free help navigating health insurance and resolving billing issues"
+    }
+   ],
+   "corrected": [
+    {
+     "field": "external_review.phone",
+     "checked_at": "https://www.dfs.ny.gov/complaints/file_external_appeal"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "OH": {
+   "name": "Ohio",
+   "insurance_department": {
+    "name": "Ohio Department of Insurance",
+    "phone": "614-644-2658",
+    "url": "https://insurance.ohio.gov/",
+    "consumer_line": "800-686-1526",
+    "complaint_url": "https://insurance.ohio.gov/about-us/complaint-center/submit-insurance-complaint"
+   },
+   "consumer_help": {
+    "name": "Ohio Department of Insurance Consumer Services",
+    "phone": "800-686-1526",
+    "url": "https://insurance.ohio.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "Ohio Senior Health Insurance Information Program (OSHIIP)",
+    "phone": "800-686-1578",
+    "url": "https://insurance.ohio.gov/about-us/divisions/oshiip"
+   },
+   "medicaid": {
+    "name": "Ohio Department of Medicaid",
+    "phone": "800-324-8680",
+    "url": "https://medicaid.ohio.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Ohio Medicaid Consumer Hotline",
+    "phone": "800-324-8680",
+    "url": "https://medicaid.ohio.gov/resources-for-individuals/member-support"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.ohio.gov/about-us/complaint-center/health-coverage-external-review-process",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "days": 180,
+     "source": "Ohio Department of Insurance, External Review Procedures Summary",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Legal Aid Society of Cleveland",
+     "phone": "",
+     "url": "https://lasclev.org/",
+     "about": "Free legal services in Northeast Ohio"
+    },
+    {
+     "name": "Ohio Legal Help",
+     "phone": "",
+     "url": "https://www.ohiolegalhelp.org/",
+     "about": "Statewide legal information and resources"
+    },
+    {
+     "name": "UHCAN Ohio",
+     "phone": "",
+     "url": "https://uhcanohio.org/",
+     "about": "Health care consumer advocacy and policy"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "insurance_department": {
+    "name": "Oklahoma Insurance Department",
+    "phone": "405-521-2828",
+    "url": "https://www.oid.ok.gov/",
+    "consumer_line": "800-522-0071",
+    "complaint_url": "https://www.oid.ok.gov/consumers/file-an-online-complaint/"
+   },
+   "consumer_help": {
+    "name": "Oklahoma Insurance Department Consumer Assistance",
+    "phone": "800-522-0071",
+    "url": "https://www.oid.ok.gov/consumers/"
+   },
+   "medicare_counseling": {
+    "name": "Oklahoma Senior Health Insurance Counseling Program (SHICP)",
+    "phone": "800-763-2828",
+    "url": "https://www.oid.ok.gov/consumers/senior-health-insurance-counseling-program/"
+   },
+   "medicaid": {
+    "name": "Oklahoma Health Care Authority (SoonerCare)",
+    "phone": "800-987-7767",
+    "url": "https://oklahoma.gov/ohca.html"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.oid.ok.gov/consumers/health-insurance/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid Services of Oklahoma",
+     "phone": "",
+     "url": "https://www.legalaidok.org/",
+     "about": "Free legal services for eligible Oklahomans"
+    }
+   ]
+  },
+  "OR": {
+   "name": "Oregon",
+   "insurance_department": {
+    "name": "Oregon Division of Financial Regulation",
+    "phone": "503-378-4140",
+    "url": "https://dfr.oregon.gov/",
+    "consumer_line": "888-877-4894",
+    "complaint_url": "https://dfr.oregon.gov/help/complaints-licenses/Pages/file-complaint.aspx"
+   },
+   "consumer_help": {
+    "name": "Oregon Division of Financial Regulation Consumer Services",
+    "phone": "888-877-4894",
+    "url": "https://dfr.oregon.gov/help/Pages/index.aspx"
+   },
+   "medicare_counseling": {
+    "name": "Oregon Senior Health Insurance Benefits Assistance (SHIBA)",
+    "phone": "800-722-4134",
+    "url": "https://shiba.oregon.gov/"
+   },
+   "medicaid": {
+    "name": "Oregon Health Authority (Oregon Health Plan)",
+    "phone": "800-699-9075",
+    "url": "https://www.oregon.gov/oha/HSD/OHP/Pages/index.aspx"
+   },
+   "medicaid_ombudsman": {
+    "name": "Oregon Health Plan Member Services",
+    "phone": "800-699-9075",
+    "url": "https://www.oregon.gov/oha/HSD/OHP/Pages/index.aspx"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://dfr.oregon.gov/insure/health/understand/coverage/Pages/if-your-claim-was-denied.aspx",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid Services of Oregon",
+     "phone": "",
+     "url": "https://lasoregon.org/",
+     "about": "Free civil legal services for eligible Oregonians"
+    },
+    {
+     "name": "Oregon Law Center",
+     "phone": "",
+     "url": "https://oregonlawcenter.org/",
+     "about": "Legal representation for low-income Oregonians"
+    }
+   ]
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "insurance_department": {
+    "name": "Pennsylvania Insurance Department",
+    "phone": "717-787-2317",
+    "url": "https://www.insurance.pa.gov/",
+    "consumer_line": "877-881-6388",
+    "complaint_url": "https://www.insurance.pa.gov/Consumers/pages/complaint.aspx"
+   },
+   "consumer_help": {
+    "name": "Pennsylvania Insurance Department Consumer Services",
+    "phone": "877-881-6388",
+    "url": "https://www.insurance.pa.gov/Consumers/pages/default.aspx"
+   },
+   "medicare_counseling": {
+    "name": "Pennsylvania Medicare Education and Decision Insight (MEDI)",
+    "phone": "800-783-7067",
+    "url": "https://www.aging.pa.gov/aging-services/medicare-counseling/Pages/default.aspx"
+   },
+   "medicaid": {
+    "name": "Pennsylvania Department of Human Services (Medical Assistance)",
+    "phone": "877-395-8930",
+    "url": "https://www.dhs.pa.gov/Services/Assistance/Pages/Medical-Assistance.aspx"
+   },
+   "medicaid_ombudsman": {
+    "name": "PA Health Law Project",
+    "phone": "800-274-3258",
+    "url": "https://www.phlp.org/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.insurance.pa.gov/Consumers/pages/externalreview.aspx",
+    "route": "state process for insured and individual plans",
+    "window": {
+     "months": 4,
+     "source": "https://www.pa.gov/services/insurance/request-a-review-if-your-health-insurance-denied-a-treatment-medication-or-service",
+     "checked": "2026-10-15"
+    }
+   },
+   "more": [
+    {
+     "name": "Pennsylvania Health Law Project",
+     "phone": "",
+     "url": "https://www.phlp.org/",
+     "about": "Free health coverage legal assistance"
+    },
+    {
+     "name": "Pennsylvania Legal Aid Network",
+     "phone": "",
+     "url": "https://palegalaid.net/",
+     "about": "Statewide legal aid resources"
+    },
+    {
+     "name": "Pennsylvania Health Access Network",
+     "phone": "",
+     "url": "https://www.pahealthaccess.org/",
+     "about": "Free health insurance enrollment assistance and advocacy"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "insurance_department": {
+    "name": "Rhode Island Department of Business Regulation - Insurance Division",
+    "phone": "401-462-9520",
+    "url": "https://dbr.ri.gov/insurance-overview",
+    "consumer_line": "401-462-9520",
+    "complaint_url": "https://dbr.ri.gov/insurance/consumers"
+   },
+   "consumer_help": {
+    "name": "Rhode Island Office of the Health Insurance Commissioner",
+    "phone": "401-462-9517",
+    "url": "https://ohic.ri.gov/"
+   },
+   "medicare_counseling": {
+    "name": "Rhode Island SHIP (Senior Health Insurance Program)",
+    "phone": "401-462-4510",
+    "url": "https://oha.ri.gov/Medicare"
+   },
+   "medicaid": {
+    "name": "Rhode Island Executive Office of Health and Human Services (RIte Care)",
+    "phone": "401-462-5300",
+    "url": "https://eohhs.ri.gov/consumer/healthcare"
+   },
+   "medicaid_ombudsman": {
+    "name": "RI Health Access Ombudsman",
+    "phone": "401-462-5274",
+    "url": "https://eohhs.ri.gov/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://ohic.ri.gov/consumers/external-appeals",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Rhode Island Legal Services",
+     "phone": "",
+     "url": "https://www.rils.org/",
+     "about": "Free legal services for eligible Rhode Islanders"
+    }
+   ]
+  },
+  "SC": {
+   "name": "South Carolina",
+   "insurance_department": {
+    "name": "South Carolina Department of Insurance",
+    "phone": "803-737-6160",
+    "url": "https://www.doi.sc.gov/",
+    "consumer_line": "800-768-3467",
+    "complaint_url": "https://www.doi.sc.gov/8/Consumers"
+   },
+   "consumer_help": {
+    "name": "South Carolina Department of Insurance Consumer Services",
+    "phone": "800-768-3467",
+    "url": "https://www.doi.sc.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "South Carolina Insurance Counseling Assistance and Referrals for Elders (I-CARE)",
+    "phone": "800-868-9095",
+    "url": "http://www.aging.sc.gov/"
+   },
+   "medicaid": {
+    "name": "South Carolina Department of Health and Human Services (SC Healthy Connections)",
+    "phone": "888-549-0820",
+    "url": "https://www.scdhhs.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.doi.sc.gov/638/Health-Insurance",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "South Carolina Legal Services",
+     "phone": "",
+     "url": "https://sclegal.org/",
+     "about": "Free civil legal services for eligible South Carolinians"
+    }
+   ]
+  },
+  "SD": {
+   "name": "South Dakota",
+   "insurance_department": {
+    "name": "South Dakota Division of Insurance",
+    "phone": "605-773-3563",
+    "url": "https://dlr.sd.gov/insurance/",
+    "consumer_line": "605-773-3563",
+    "complaint_url": "https://dlr.sd.gov/insurance/consumers/file_complaint.aspx"
+   },
+   "consumer_help": {
+    "name": "South Dakota Division of Insurance Consumer Services",
+    "phone": "605-773-3563",
+    "url": "https://dlr.sd.gov/insurance/consumers/default.aspx"
+   },
+   "medicare_counseling": {
+    "name": "South Dakota State Health Insurance Assistance Program (SHIINE)",
+    "phone": "800-536-8197",
+    "url": "http://www.shiine.net/"
+   },
+   "medicaid": {
+    "name": "South Dakota Department of Social Services (SD Medicaid)",
+    "phone": "800-597-1603",
+    "url": "https://dss.sd.gov/medicaid/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://dlr.sd.gov/insurance/consumers/default.aspx",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "East River Legal Services",
+     "phone": "",
+     "url": "https://www.erlservices.org/",
+     "about": "Free legal services in Eastern South Dakota"
+    }
+   ]
+  },
+  "TN": {
+   "name": "Tennessee",
+   "insurance_department": {
+    "name": "Tennessee Department of Commerce and Insurance",
+    "phone": "615-741-2241",
+    "url": "https://www.tn.gov/commerce/insurance.html",
+    "consumer_line": "800-342-4029",
+    "complaint_url": "https://www.tn.gov/commerce/insurance/consumer-resources/file-a-complaint.html"
+   },
+   "consumer_help": {
+    "name": "Tennessee Department of Commerce and Insurance Consumer Services",
+    "phone": "800-342-4029",
+    "url": "https://www.tn.gov/commerce/insurance/consumer-resources.html"
+   },
+   "medicare_counseling": {
+    "name": "Tennessee State Health Insurance Assistance Program (SHIP)",
+    "phone": "877-801-0044",
+    "url": "https://www.tn.gov/disability-and-aging/disability-aging-programs/tn-ship.html"
+   },
+   "medicaid": {
+    "name": "Tennessee Division of TennCare",
+    "phone": "800-342-3145",
+    "url": "https://www.tn.gov/tenncare.html"
+   },
+   "medicaid_ombudsman": {
+    "name": "TennCare Member Services",
+    "phone": "800-342-3145",
+    "url": "https://www.tn.gov/tenncare/members-applicants.html"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.tn.gov/commerce/insurance/consumer-resources.html",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid Society of Middle Tennessee and the Cumberlands",
+     "phone": "",
+     "url": "https://las.org/",
+     "about": "Free legal services for eligible Tennesseans"
+    },
+    {
+     "name": "Tennessee Justice Center",
+     "phone": "",
+     "url": "https://www.tnjustice.org/",
+     "about": "TennCare and health coverage advocacy"
+    }
+   ]
+  },
+  "TX": {
+   "name": "Texas",
+   "insurance_department": {
+    "name": "Texas Department of Insurance",
+    "phone": "512-676-6000",
+    "url": "https://www.tdi.texas.gov/",
+    "consumer_line": "800-252-3439",
+    "complaint_url": "https://www.tdi.texas.gov/consumer/complfrm.html"
+   },
+   "consumer_help": {
+    "name": "Texas Department of Insurance Consumer Help Line",
+    "phone": "800-252-3439",
+    "url": "https://www.tdi.texas.gov/consumer/index.html"
+   },
+   "medicare_counseling": {
+    "name": "Texas Health Information Counseling and Advocacy Program (HICAP)",
+    "phone": "800-252-9240",
+    "url": "https://hhs.texas.gov/services/health/medicare"
+   },
+   "medicaid": {
+    "name": "Texas Health and Human Services Commission (Texas Medicaid)",
+    "phone": "877-541-7905",
+    "url": "https://www.hhs.texas.gov/services/health/medicaid-chip"
+   },
+   "medicaid_ombudsman": {
+    "name": "Texas HHS Office of the Ombudsman - Managed Care Assistance",
+    "phone": "866-566-8989",
+    "url": "https://www.hhs.texas.gov/contact/complaints-appeals/hhs-office-ombudsman/ombudsman-managed-care-help"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.tdi.texas.gov/hmo/fileiroreq.html",
+    "route": "CMS lists no qualifying state process: insurers use the HHS-administered federal process or contract with accredited reviewers; the state may still run a review for some plans"
+   },
+   "more": [
+    {
+     "name": "Texas RioGrande Legal Aid",
+     "phone": "",
+     "url": "https://www.trla.org/",
+     "about": "Free legal services in South and West Texas"
+    },
+    {
+     "name": "Lone Star Legal Aid",
+     "phone": "",
+     "url": "https://www.lonestarlegal.org/",
+     "about": "Free legal services in East Texas"
+    },
+    {
+     "name": "Every Texan",
+     "phone": "",
+     "url": "https://everytexan.org/",
+     "about": "Health care policy research and consumer advocacy"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "UT": {
+   "name": "Utah",
+   "insurance_department": {
+    "name": "Utah Insurance Department",
+    "phone": "801-538-3800",
+    "url": "https://insurance.utah.gov/",
+    "consumer_line": "800-439-3805",
+    "complaint_url": "https://insurance.utah.gov/complaints/"
+   },
+   "consumer_help": {
+    "name": "Utah Insurance Department Consumer Services",
+    "phone": "800-439-3805",
+    "url": "https://insurance.utah.gov/consumer"
+   },
+   "medicare_counseling": {
+    "name": "Utah State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-541-7735",
+    "url": "https://daas.utah.gov/seniors/"
+   },
+   "medicaid": {
+    "name": "Utah Department of Health and Human Services (Utah Medicaid)",
+    "phone": "800-662-9651",
+    "url": "https://medicaid.utah.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://insurance.utah.gov/consumers/health-insurance/independent-review/",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Utah Legal Services",
+     "phone": "",
+     "url": "https://www.utahlegalservices.org/",
+     "about": "Free civil legal services for eligible Utahns"
+    }
+   ]
+  },
+  "VA": {
+   "name": "Virginia",
+   "insurance_department": {
+    "name": "Virginia State Corporation Commission - Bureau of Insurance",
+    "phone": "804-371-9741",
+    "url": "https://www.scc.virginia.gov/pages/Bureau-of-Insurance",
+    "consumer_line": "877-310-6560",
+    "complaint_url": "https://www.scc.virginia.gov/consumers/insurance/file-an-insurance-complaint/"
+   },
+   "consumer_help": {
+    "name": "Virginia Bureau of Insurance Consumer Services",
+    "phone": "877-310-6560",
+    "url": "https://www.scc.virginia.gov/pages/Consumer-Services"
+   },
+   "medicare_counseling": {
+    "name": "Virginia Insurance Counseling and Assistance Program (VICAP)",
+    "phone": "800-552-3402",
+    "url": "https://www.vda.virginia.gov/vicap.htm"
+   },
+   "medicaid": {
+    "name": "Virginia Department of Medical Assistance Services (Virginia Medicaid)",
+    "phone": "804-786-6145",
+    "url": "https://www.dmas.virginia.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Virginia Medicaid Member Services",
+    "phone": "800-643-2273",
+    "url": "https://www.dmas.virginia.gov/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.scc.virginia.gov/pages/External-Review",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid Justice Center",
+     "phone": "",
+     "url": "https://www.justice4all.org/",
+     "about": "Free legal services for low-income Virginians"
+    },
+    {
+     "name": "Virginia Poverty Law Center",
+     "phone": "",
+     "url": "https://vplc.org/",
+     "about": "Health coverage advocacy and resources"
+    }
+   ]
+  },
+  "VT": {
+   "name": "Vermont",
+   "insurance_department": {
+    "name": "Vermont Department of Financial Regulation - Insurance Division",
+    "phone": "802-828-3301",
+    "url": "https://dfr.vermont.gov/insurance",
+    "consumer_line": "800-964-1784",
+    "complaint_url": "https://dfr.vermont.gov/consumers/file-complaint/insurance/insurance-complaints"
+   },
+   "consumer_help": {
+    "name": "Vermont Health Care Advocate",
+    "phone": "800-917-7787",
+    "url": "https://vtlawhelp.org/health"
+   },
+   "medicare_counseling": {
+    "name": "Vermont State Health Insurance Assistance Program (SHIP)",
+    "phone": "800-642-5119",
+    "url": "https://asd.vermont.gov/services/ship"
+   },
+   "medicaid": {
+    "name": "Department of Vermont Health Access (Green Mountain Care/Vermont Medicaid)",
+    "phone": "800-250-8427",
+    "url": "https://dvha.vermont.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://dfr.vermont.gov/consumers/file-complaint/insurance/healthcare-external-appeal",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Vermont Legal Aid",
+     "phone": "",
+     "url": "https://www.vtlegalaid.org/",
+     "about": "Free legal services for eligible Vermonters"
+    },
+    {
+     "name": "Office of the Health Care Advocate",
+     "phone": "",
+     "url": "https://vtlawhelp.org/health",
+     "about": "Free help with health insurance issues"
+    }
+   ]
+  },
+  "WA": {
+   "name": "Washington",
+   "insurance_department": {
+    "name": "Washington State Office of the Insurance Commissioner",
+    "phone": "360-725-7000",
+    "url": "https://www.insurance.wa.gov/",
+    "consumer_line": "800-562-6900",
+    "complaint_url": "https://www.insurance.wa.gov/file-complaint-or-check-your-complaint-status"
+   },
+   "consumer_help": {
+    "name": "Washington Office of the Insurance Commissioner, Consumer Advocacy",
+    "phone": "800-562-6900",
+    "url": "https://www.insurance.wa.gov/ask-insurance-expert"
+   },
+   "medicare_counseling": {
+    "name": "Statewide Health Insurance Benefits Advisors (SHIBA)",
+    "phone": "800-562-6900",
+    "url": "https://www.insurance.wa.gov/get-help-medicare"
+   },
+   "medicaid": {
+    "name": "Washington Health Care Authority (Apple Health)",
+    "phone": "800-562-3022",
+    "url": "https://www.hca.wa.gov/"
+   },
+   "medicaid_ombudsman": {
+    "name": "Washington Apple Health Client Services",
+    "phone": "800-562-3022",
+    "url": "https://www.hca.wa.gov/health-care-services-supports/apple-health-medicaid-coverage"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.insurance.wa.gov/insurance-resources/health-insurance/appealing-health-insurance-denial/how-appeal-health-insurance-denial",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Northwest Justice Project",
+     "phone": "",
+     "url": "https://nwjustice.org/",
+     "about": "Free legal services for low-income Washingtonians"
+    },
+    {
+     "name": "CLEAR Hotline",
+     "phone": "",
+     "url": "https://nwjustice.org/get-legal-help",
+     "about": "Legal intake line: 888-201-1014"
+    }
+   ],
+   "confirmed": {
+    "field": "insurance_department.consumer_line",
+    "on": "2026-10-15"
+   }
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "insurance_department": {
+    "name": "Wisconsin Office of the Commissioner of Insurance",
+    "phone": "608-266-3585",
+    "url": "https://oci.wi.gov/",
+    "consumer_line": "800-236-8517",
+    "complaint_url": "https://oci.wi.gov/Pages/Consumers/Filing-a-Complaint.aspx"
+   },
+   "consumer_help": {
+    "name": "Wisconsin Office of the Commissioner of Insurance Consumer Services",
+    "phone": "800-236-8517",
+    "url": "https://oci.wi.gov/pages/consumershome.aspx"
+   },
+   "medicare_counseling": {
+    "name": "Wisconsin Board on Aging and Long-Term Care (BOALTC) - Medigap Helpline",
+    "phone": "800-242-1060",
+    "url": "https://longtermcare.wi.gov/"
+   },
+   "medicaid": {
+    "name": "Wisconsin Department of Health Services (BadgerCare Plus)",
+    "phone": "800-362-3002",
+    "url": "https://www.dhs.wisconsin.gov/forwardhealth/index.htm"
+   },
+   "medicaid_ombudsman": {
+    "name": "Wisconsin Board on Aging and Long-Term Care Ombudsman",
+    "phone": "800-815-0015",
+    "url": "https://longtermcare.wi.gov/"
+   },
+   "external_review": {
+    "state_program": true,
+    "url": "https://oci.wi.gov/Pages/Consumers/PI-203.aspx",
+    "route": "CMS lists no qualifying state process: insurers use the HHS-administered federal process or contract with accredited reviewers; the state may still run a review for some plans"
+   },
+   "more": [
+    {
+     "name": "Legal Action of Wisconsin",
+     "phone": "",
+     "url": "https://www.legalaction.org/",
+     "about": "Free legal services for low-income Wisconsinites"
+    },
+    {
+     "name": "ABC for Health",
+     "phone": "",
+     "url": "https://www.safetyweb.org/",
+     "about": "Health benefits counseling and advocacy"
+    }
+   ]
+  },
+  "WV": {
+   "name": "West Virginia",
+   "insurance_department": {
+    "name": "West Virginia Offices of the Insurance Commissioner",
+    "phone": "304-558-3386",
+    "url": "https://www.wvinsurance.gov/",
+    "consumer_line": "888-879-9842",
+    "complaint_url": "https://www.wvinsurance.gov/Consumer_Services"
+   },
+   "consumer_help": {
+    "name": "West Virginia Insurance Commission Consumer Services",
+    "phone": "888-879-9842",
+    "url": "https://www.wvinsurance.gov/Consumer_Services"
+   },
+   "medicare_counseling": {
+    "name": "West Virginia State Health Insurance Assistance Program (SHIP)",
+    "phone": "877-987-4463",
+    "url": "http://www.wvship.org/"
+   },
+   "medicaid": {
+    "name": "West Virginia Department of Human Services - Bureau for Medical Services",
+    "phone": "800-642-8589",
+    "url": "https://bms.wv.gov/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://www.wvinsurance.gov/Consumer_Services",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid of West Virginia",
+     "phone": "",
+     "url": "https://legalaidwv.org/",
+     "about": "Free civil legal services for eligible West Virginians"
+    }
+   ]
+  },
+  "WY": {
+   "name": "Wyoming",
+   "insurance_department": {
+    "name": "Wyoming Department of Insurance",
+    "phone": "307-777-7401",
+    "url": "https://doi.wyo.gov/",
+    "consumer_line": "800-438-5768",
+    "complaint_url": "https://doi.wyo.gov/consumers/information"
+   },
+   "consumer_help": {
+    "name": "Wyoming Department of Insurance Consumer Assistance",
+    "phone": "800-438-5768",
+    "url": "https://doi.wyo.gov/consumers"
+   },
+   "medicare_counseling": {
+    "name": "Wyoming State Health Insurance Information Program (WSHIP)",
+    "phone": "800-856-4398",
+    "url": "https://www.wyomingseniors.com/services/wyoming-state-health-insurance-information-program"
+   },
+   "medicaid": {
+    "name": "Wyoming Department of Health (Wyoming Medicaid)",
+    "phone": "866-571-0944",
+    "url": "https://health.wyo.gov/healthcarefin/medicaid/"
+   },
+   "medicaid_ombudsman": null,
+   "external_review": {
+    "state_program": true,
+    "url": "https://doi.wyo.gov/consumers/iro",
+    "route": "state process for insured and individual plans"
+   },
+   "more": [
+    {
+     "name": "Legal Aid of Wyoming",
+     "phone": "",
+     "url": "https://www.lawyoming.org/",
+     "about": "Free civil legal services for eligible Wyoming residents"
+    },
+    {
+     "name": "Equal Justice Wyoming",
+     "phone": "",
+     "url": "https://www.wyocourts.gov/legal-help/",
+     "about": "Legal resources and referrals"
+    }
+   ]
+  }
+ }
+}

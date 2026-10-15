@@ -1,0 +1,619 @@
+{
+ "about": "Laws an appeal or a bill dispute may cite, each with the date it took effect, the plans it reaches and whether it reaches self-funded employer (ERISA) plans. A law is listed as citable only on or after its in_force_from date. The idea of dated, plan-filtered citations and several entries come from Fight Health Insurance's regulatory_citations.py (Apache-2.0); every entry was rechecked at the primary source on 2026-10-15 and reworded. 'any' in plans means the law is not tied to a kind of coverage.",
+ "checked": "2026-10-15",
+ "framing": "Each law helps only where it applies to this plan and this denial. Cite it by the name and citation given, only where it fits, and never add section numbers, dates or quotations that are not here.",
+ "laws": [
+  {
+   "id": "erisa-claims",
+   "name": "ERISA claims procedure rule",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights",
+    "notice-content",
+    "records"
+   ],
+   "plans": [
+    "erisa"
+   ],
+   "self_funded_erisa": true,
+   "summary": "An employer or union plan must give the specific reason and the plan provision for a denial, free copies of the documents relevant to the claim, and a full and fair review by someone who did not make the first decision and who consults a qualified health professional.",
+   "ask": "the claim file, the criteria relied on, the identity of the medical experts consulted, and a review by a new decision maker",
+   "source": {
+    "cite": "29 CFR 2560.503-1(g), (h), (i)",
+    "url": "https://www.ecfr.gov/current/title-29/section-2560.503-1"
+   }
+  },
+  {
+   "id": "aca-appeals",
+   "name": "ACA internal appeal and external review rules",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights",
+    "external-review",
+    "notice-content"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": true,
+   "summary": "Plans that are not grandfathered must give a full and fair internal appeal, send any new evidence or rationale in time to answer it, list the claim's codes and the denial code, and offer independent external review for denials that turn on medical judgment, experimental treatment or a rescission. A plan that does not follow the rules can be bypassed straight to external review.",
+   "ask": "external review after the internal appeal, the codes and their meanings, and any new evidence before the decision",
+   "source": {
+    "cite": "45 CFR 147.136; 29 CFR 2590.715-2719",
+    "url": "https://www.ecfr.gov/current/title-45/section-147.136"
+   }
+  },
+  {
+   "id": "no-surprises",
+   "name": "No Surprises Act billing protections",
+   "jurisdiction": "US",
+   "in_force_from": "2022-01-01",
+   "topics": [
+    "surprise-billing",
+    "external-review"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": true,
+   "summary": "Emergency care, care from an out-of-network clinician at an in-network facility, and air ambulance are limited to in-network cost sharing; the consent form that would waive this is never valid for emergency medicine, anesthesiology, pathology, radiology, neonatology, assistant surgeons, hospitalists, intensivists or diagnostic services. Disputes about these protections can go to external review.",
+   "ask": "processing at in-network cost sharing and a corrected bill and EOB",
+   "source": {
+    "cite": "45 CFR 149.110-149.130, 149.420; 45 CFR 147.136(d)(1)(i)(B)",
+    "url": "https://www.ecfr.gov/current/title-45/part-149"
+   }
+  },
+  {
+   "id": "ppdr",
+   "name": "Good faith estimates and patient-provider dispute resolution",
+   "jurisdiction": "US",
+   "in_force_from": "2022-01-01",
+   "topics": [
+    "surprise-billing"
+   ],
+   "plans": [],
+   "self_funded_erisa": false,
+   "summary": "An uninsured or self-pay patient is owed a good faith estimate. If a provider's bill is at least 400 dollars over its estimate, the patient may start dispute resolution, postmarked within 120 days of receiving the first bill, and the bill may not go to collections meanwhile.",
+   "ask": "a corrected bill at the estimate, or the patient starts dispute resolution",
+   "source": {
+    "cite": "45 CFR 149.610, 149.620",
+    "url": "https://www.ecfr.gov/current/title-45/section-149.620"
+   }
+  },
+  {
+   "id": "preventive",
+   "name": "Preventive services without cost sharing",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "preventive"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": true,
+   "summary": "Plans that are not grandfathered must cover, with no copay, coinsurance or deductible, services rated A or B by the US Preventive Services Task Force, recommended immunizations, and HRSA-supported preventive care for children and women.",
+   "ask": "reprocessing of a preventive service with no cost sharing",
+   "source": {
+    "cite": "45 CFR 147.130; 29 CFR 2590.715-2713",
+    "url": "https://www.ecfr.gov/current/title-45/section-147.130"
+   }
+  },
+  {
+   "id": "formulary-exception",
+   "name": "Drug formulary exception process",
+   "jurisdiction": "US",
+   "in_force_from": "2016-01-01",
+   "topics": [
+    "drugs"
+   ],
+   "plans": [
+    "marketplace",
+    "erisa"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A plan that must cover essential health benefits (individual and insured small-group plans) must let the enrollee or prescriber ask for a drug not on its list, decide within 72 hours (24 hours in exigent circumstances), and offer an independent review of a refusal.",
+   "ask": "a standard or expedited formulary exception, and independent review if refused",
+   "source": {
+    "cite": "45 CFR 156.122(c)",
+    "url": "https://www.ecfr.gov/current/title-45/section-156.122"
+   }
+  },
+  {
+   "id": "hipaa-access",
+   "name": "HIPAA right of access",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "records"
+   ],
+   "plans": [
+    "any"
+   ],
+   "self_funded_erisa": true,
+   "summary": "A provider or plan must give a person their records, including billing records, within 30 days (one 30-day extension with written reasons), for a reasonable, cost-based fee.",
+   "ask": "the medical and billing records, including the itemized bill with codes",
+   "source": {
+    "cite": "45 CFR 164.524(b)(2), (c)(4); 164.501",
+    "url": "https://www.ecfr.gov/current/title-45/section-164.524"
+   }
+  },
+  {
+   "id": "charity-care",
+   "name": "Nonprofit hospital financial assistance rules (IRS section 501(r))",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "charity-care",
+    "debt"
+   ],
+   "plans": [
+    "any"
+   ],
+   "self_funded_erisa": true,
+   "summary": "A nonprofit hospital must publish a financial assistance policy, accept applications for at least 240 days after the first post-discharge bill, charge eligible patients no more than amounts generally billed to insured patients, and wait at least 120 days (with 30 days' notice) before extraordinary collection actions.",
+   "ask": "the policy and application, a hold on collections while the application is pending, and reversal of early collection actions",
+   "source": {
+    "cite": "26 CFR 1.501(r)-1(b)(3), 1.501(r)-4, 1.501(r)-5, 1.501(r)-6",
+    "url": "https://www.irs.gov/charities-non-profits/billing-and-collections-section-501r6"
+   }
+  },
+  {
+   "id": "debt-validation",
+   "name": "Debt validation under the FDCPA and Regulation F",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "debt"
+   ],
+   "plans": [
+    "any"
+   ],
+   "self_funded_erisa": true,
+   "summary": "A debt collector must send validation information; a written dispute within the validation period (30 days after receipt, presumed 5 business days after sending) stops collection until the collector sends verification.",
+   "ask": "verification of the debt and an itemized statement of the original charges",
+   "source": {
+    "cite": "12 CFR 1006.34(b)(5), 1006.38(d)(2); 15 U.S.C. 1692g(b)",
+    "url": "https://www.ecfr.gov/current/title-12/section-1006.34"
+   }
+  },
+  {
+   "id": "price-transparency",
+   "name": "Hospital price transparency rule",
+   "jurisdiction": "US",
+   "in_force_from": "2021-01-01",
+   "topics": [
+    "price-transparency"
+   ],
+   "plans": [
+    "any"
+   ],
+   "self_funded_erisa": true,
+   "summary": "Every hospital must publish a machine-readable file of its standard charges, including cash prices and negotiated rates, and a consumer-friendly display of shoppable services.",
+   "ask": "the hospital's own cash price and negotiated rates as the anchor for a fair price",
+   "source": {
+    "cite": "45 CFR 180.50, 180.60",
+    "url": "https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency"
+   }
+  },
+  {
+   "id": "ma-individual",
+   "name": "Medicare Advantage individualized medical-necessity rule",
+   "jurisdiction": "US",
+   "in_force_from": "2024-01-01",
+   "topics": [
+    "automated-review",
+    "medical-necessity"
+   ],
+   "plans": [
+    "medicare_advantage"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A Medicare Advantage plan must base medical-necessity decisions on the enrollee's own medical history, physician recommendations and clinical notes. CMS has said an algorithm that decides from a larger data set instead is not compliant.",
+   "ask": "confirmation that the decision rests on the individual record, and disclosure of any tool used",
+   "source": {
+    "cite": "42 CFR 422.101(c)(1)(i); CMS FAQ memo of 2024-02-06 on CMS-4201-F",
+    "url": "https://www.ecfr.gov/current/title-42/section-422.101"
+   }
+  },
+  {
+   "id": "ma-physician-review",
+   "name": "Medicare Advantage physician review of medical-necessity denials",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "automated-review",
+    "appeal-rights"
+   ],
+   "plans": [
+    "medicare_advantage"
+   ],
+   "self_funded_erisa": false,
+   "summary": "Before a Medicare Advantage plan denies care for lack of medical necessity, a physician or other professional with expertise in the field must review it.",
+   "ask": "the name, specialty and credentials of the reviewer",
+   "source": {
+    "cite": "42 CFR 422.566(d)",
+    "url": "https://www.ecfr.gov/current/title-42/section-422.566"
+   }
+  },
+  {
+   "id": "cms-0057-f",
+   "name": "CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)",
+   "jurisdiction": "US",
+   "in_force_from": "2026-01-01",
+   "topics": [
+    "prior-authorization"
+   ],
+   "plans": [
+    "medicare_advantage",
+    "medicaid",
+    "medicaid_ffs",
+    "marketplace"
+   ],
+   "self_funded_erisa": false,
+   "summary": "Medicare Advantage plans, Medicaid and CHIP programs and plans, and plans sold on HealthCare.gov must give a specific reason for a denied prior authorization. All but the HealthCare.gov plans must decide standard requests within 7 calendar days and expedited ones within 72 hours. It does not reach state marketplace plans, employer plans or drugs.",
+   "ask": "the specific reason for the prior authorization denial and the criteria applied",
+   "source": {
+    "cite": "89 FR 8758 (2024-02-08); 42 CFR 422.122, 422.568(b)(1)(ii)",
+    "url": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+   }
+  },
+  {
+   "id": "medicare-appeals",
+   "name": "Original Medicare appeal rules",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights"
+   ],
+   "plans": [
+    "medicare"
+   ],
+   "self_funded_erisa": false,
+   "summary": "Five levels: redetermination, reconsideration by an independent contractor, an ALJ hearing, the Medicare Appeals Council, and federal court, each with its own deadline counted from receipt.",
+   "ask": "redetermination, then reconsideration",
+   "source": {
+    "cite": "42 CFR Part 405, Subpart I",
+    "url": "https://www.ecfr.gov/current/title-42/part-405/subpart-I"
+   }
+  },
+  {
+   "id": "medicare-fast-appeals",
+   "name": "Medicare fast appeals for discharge and ending services",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "level-of-care",
+    "appeal-rights"
+   ],
+   "plans": [
+    "medicare",
+    "medicare_advantage"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A hospital patient may ask the Quality Improvement Organization for a fast review by the day of discharge; for services ending at a skilled nursing facility, home health agency, hospice or rehabilitation facility, by noon of the day after receiving the notice.",
+   "ask": "an immediate review before discharge or before services end",
+   "source": {
+    "cite": "42 CFR 405.1202(b)(1), 405.1206(b)(1)",
+    "url": "https://www.ecfr.gov/current/title-42/section-405.1206"
+   }
+  },
+  {
+   "id": "ma-appeals",
+   "name": "Medicare Advantage appeal rules",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights"
+   ],
+   "plans": [
+    "medicare_advantage"
+   ],
+   "self_funded_erisa": false,
+   "summary": "Reconsideration by the plan within 60 days of receiving its decision, automatic review by the independent review entity when the plan upholds a denial, then an ALJ, the Council and court.",
+   "ask": "reconsideration, expedited where health is at risk",
+   "source": {
+    "cite": "42 CFR Part 422, Subpart M",
+    "url": "https://www.ecfr.gov/current/title-42/part-422/subpart-M"
+   }
+  },
+  {
+   "id": "part-d-appeals",
+   "name": "Medicare Part D appeal rules",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights",
+    "drugs"
+   ],
+   "plans": [
+    "part_d"
+   ],
+   "self_funded_erisa": false,
+   "summary": "Coverage determinations and exceptions within 72 hours (24 expedited), redetermination by the plan within 7 days, then reconsideration by the independent review entity, which the enrollee or prescriber must request.",
+   "ask": "an exception or redetermination, expedited where health is at risk",
+   "source": {
+    "cite": "42 CFR Part 423, Subparts M and U",
+    "url": "https://www.ecfr.gov/current/title-42/part-423/subpart-M"
+   }
+  },
+  {
+   "id": "medicaid-managed-care",
+   "name": "Medicaid managed care appeal rules",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights",
+    "records"
+   ],
+   "plans": [
+    "medicaid"
+   ],
+   "self_funded_erisa": false,
+   "summary": "The plan must give the reasons with free copies of the records and criteria, decide appeals within 30 days (72 hours expedited), give the free case file in time, continue benefits on a timely request, and count a missed deadline as a decision so the enrollee can go to a state fair hearing.",
+   "ask": "the case file free of charge, continued benefits, and a state fair hearing",
+   "source": {
+    "cite": "42 CFR 438.402, 438.404, 438.406, 438.408, 438.420",
+    "url": "https://www.ecfr.gov/current/title-42/part-438/subpart-F"
+   }
+  },
+  {
+   "id": "medicaid-fair-hearing",
+   "name": "Medicaid state fair hearing rules",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights"
+   ],
+   "plans": [
+    "medicaid",
+    "medicaid_ffs"
+   ],
+   "self_funded_erisa": false,
+   "summary": "The state must allow a reasonable time, up to 90 days from the mailing of a notice, to ask for a hearing, give 10 days' notice before reducing a service, keep services going when the hearing is asked before the action date, and ordinarily decide within 90 days.",
+   "ask": "a fair hearing and continued services",
+   "source": {
+    "cite": "42 CFR 431.211, 431.221(d), 431.230, 431.244(f)",
+    "url": "https://www.ecfr.gov/current/title-42/part-431/subpart-E"
+   }
+  },
+  {
+   "id": "fehb-disputed-claims",
+   "name": "FEHB disputed claims rule",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights"
+   ],
+   "plans": [
+    "fehb"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A federal employee plan member has 6 months from the denial to ask the carrier to reconsider, and 90 days from the carrier's answer to ask OPM to review.",
+   "ask": "reconsideration by the carrier, then OPM review",
+   "source": {
+    "cite": "5 CFR 890.105",
+    "url": "https://www.ecfr.gov/current/title-5/section-890.105"
+   }
+  },
+  {
+   "id": "va-decision-reviews",
+   "name": "VA decision reviews",
+   "jurisdiction": "US",
+   "in_force_from": null,
+   "topics": [
+    "appeal-rights"
+   ],
+   "plans": [
+    "va"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A VA benefit decision, including community care and CHAMPVA payment decisions, may get a Higher-Level Review, a Supplemental Claim or a Board Appeal, started within one year of the decision.",
+   "ask": "the review option that fits: new evidence (Supplemental Claim), a senior reviewer (Higher-Level Review) or a judge (Board Appeal)",
+   "source": {
+    "cite": "38 U.S.C. 5104C; 38 CFR 20.203(b)",
+    "url": "https://www.va.gov/decision-reviews/"
+   }
+  },
+  {
+   "id": "ca-sb-1120",
+   "name": "California law on physician decisions and AI in utilization review (SB 1120)",
+   "jurisdiction": "CA",
+   "in_force_from": "2025-01-01",
+   "topics": [
+    "automated-review",
+    "medical-necessity"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government",
+    "medicaid"
+   ],
+   "self_funded_erisa": false,
+   "summary": "AI may not deny, delay or modify care based in whole or in part on medical necessity; only a licensed physician or a competent licensed health care professional decides medical necessity. It reaches state-licensed health plans, including Medi-Cal managed care plans, and disability insurers.",
+   "ask": "confirmation that a licensed physician or qualified professional made the decision, not an algorithm",
+   "source": {
+    "cite": "Cal. Stats. 2024, ch. 879 (SB 1120); Health and Safety Code 1367.01(k); Insurance Code 10123.135",
+    "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1120"
+   }
+  },
+  {
+   "id": "md-hb-820",
+   "name": "Maryland law on AI in utilization review (HB 820)",
+   "jurisdiction": "MD",
+   "in_force_from": "2025-10-01",
+   "topics": [
+    "automated-review"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "An AI tool may not deny, delay or modify health care services and does not replace a health care provider's role in the decision; insurers report to the Insurance Commissioner each quarter whether AI was used in adverse decisions.",
+   "ask": "confirmation that a health care provider, not an AI tool, made the decision, and whether AI was used",
+   "source": {
+    "cite": "Md. Laws 2025, ch. 747 (HB 820); Insurance Article 15-10A-06, 15-10B-05.1",
+    "url": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0820?ys=2025RS"
+   }
+  },
+  {
+   "id": "tx-sb-815",
+   "name": "Texas ban on automated decision systems in adverse determinations (SB 815)",
+   "jurisdiction": "TX",
+   "in_force_from": "2026-01-01",
+   "topics": [
+    "automated-review"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A utilization review agent may not use an automated decision system to make an adverse determination, wholly or partly. It applies to plans delivered, issued or renewed on or after 2026-01-01 (the law took effect 2025-09-01).",
+   "ask": "confirmation that no automated decision system made the determination, in whole or in part",
+   "source": {
+    "cite": "Tex. SB 815 (89th Leg., 2025); Insurance Code 4201.156",
+    "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00815F.htm"
+   }
+  },
+  {
+   "id": "ma-211-cmr-52",
+   "name": "Massachusetts prior authorization limits (211 CMR 52.00, amended 2026)",
+   "jurisdiction": "MA",
+   "in_force_from": "2026-06-05",
+   "topics": [
+    "prior-authorization"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "Insured plans issued or renewed in Massachusetts may not require prior authorization for emergency, urgent, primary, preventive and maternity care, imaging after a cancer diagnosis, outpatient substance use treatment, physical and occupational therapy, and drugs for serious mental illness and certain chronic conditions. Urgent requests are answered within 24 hours. Insurers were still filing implementation plans in September 2026.",
+   "ask": "processing without prior authorization for a service on the list",
+   "source": {
+    "cite": "211 CMR 52.00 (Division of Insurance, effective 2026-06-05)",
+    "url": "https://www.mass.gov/news/governor-healey-announces-final-regs-that-eliminate-prior-authorization-requirements-for-routine-and-essential-health-care"
+   }
+  },
+  {
+   "id": "wv-hb-4965",
+   "name": "West Virginia PEIA treatment-switch rule (HB 4965)",
+   "jurisdiction": "WV",
+   "in_force_from": "2026-06-10",
+   "topics": [
+    "prior-authorization"
+   ],
+   "plans": [
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "For members of the Public Employees Insurance Agency only: a member approved for a treatment may switch to another medically appropriate covered treatment for the same condition, at no higher allowed cost, without a new prior authorization when a provider documents it.",
+   "ask": "the switch without a new prior authorization",
+   "source": {
+    "cite": "W. Va. Acts 2026, ch. 195 (HB 4965); W. Va. Code 5-16-7h",
+    "url": "https://www.wvlegislature.gov/Bill_Status/Bills_history.cfm?input=4965&year=2026&sessiontype=RS&btype=bill"
+   }
+  },
+  {
+   "id": "wa-sb-5395",
+   "name": "Washington prior authorization and AI oversight law (E2SSB 5395)",
+   "jurisdiction": "WA",
+   "in_force_from": "2026-06-11",
+   "topics": [
+    "automated-review",
+    "prior-authorization"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "AI may not be the only basis to deny, delay or modify care; only a licensed provider may deny for medical necessity; a prior authorization denial must give the credentials, board certifications and specialty of the clinicians who oversaw it. It reaches state-regulated plans and public and school employee plans, not Medicaid. Two sections start 2027-01-01.",
+   "ask": "the reviewing clinician's credentials and specialty, and confirmation that AI was not the only basis",
+   "source": {
+    "cite": "Wash. Laws 2026, ch. 157 (E2SSB 5395)",
+    "url": "https://www.insurance.wa.gov/laws-rules/legislation-and-rulemaking/rulemaking/consolidated-health-care-rule-r-2026-02"
+   }
+  },
+  {
+   "id": "al-sb-63",
+   "name": "Alabama limits on AI in prior authorization (SB 63)",
+   "jurisdiction": "AL",
+   "in_force_from": "2026-10-01",
+   "topics": [
+    "automated-review",
+    "prior-authorization"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "A plan using AI for prior authorization must base medical-necessity decisions on the enrollee's own history and clinical circumstances, and a denial, delay or change must always be made by a licensed physician or other competent health care professional; insurers certify their AI use to the Department of Insurance each year.",
+   "ask": "confirmation that a licensed physician or professional made the decision on the enrollee's own record",
+   "source": {
+    "cite": "Ala. SB 63 (2026 Regular Session), enrolled act, effective 2026-10-01",
+    "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/SB63-enr.pdf"
+   }
+  },
+  {
+   "id": "ga-sb-444",
+   "name": "Georgia AI limits in utilization review (SB 444)",
+   "jurisdiction": "GA",
+   "in_force_from": "2027-01-01",
+   "topics": [
+    "automated-review"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "AI may not issue an adverse determination until a person conducts a utilization review with a clinical peer taking part, and AI may never override that clinical peer.",
+   "ask": "confirmation that a clinical peer reviewed the case and the AI did not override them",
+   "source": {
+    "cite": "Ga. Act 411 (2026), SB 444; O.C.G.A. 33-46-7.1",
+    "url": "https://www.legis.ga.gov/legislation/72666"
+   }
+  },
+  {
+   "id": "ut-sb-319",
+   "name": "Utah preauthorization amendments (SB 319)",
+   "jurisdiction": "UT",
+   "in_force_from": "2027-01-01",
+   "topics": [
+    "automated-review",
+    "prior-authorization"
+   ],
+   "plans": [
+    "erisa",
+    "marketplace",
+    "government"
+   ],
+   "self_funded_erisa": false,
+   "summary": "The person making an adverse medical-necessity preauthorization decision must use independent medical judgment and not rely solely on recommendations from any other source, and insurers must disclose whether they use AI in preauthorization.",
+   "ask": "confirmation that the reviewer used independent medical judgment, and whether AI was used",
+   "source": {
+    "cite": "Utah SB 319 (2026 General Session), enrolled; Utah Code 31A-22-650",
+    "url": "https://le.utah.gov/Session/2026/bills/enrolled/SB0319.pdf"
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "about": "Medical-bill rules the bill command and the tracker use. Each number names its source; all were read in the primary text on 2026-10-15. The checklist structure follows fairbill (MIT); the wording is this skill's.",
+ "checked": "2026-10-15",
+ "charity_care": {
+  "rule": "A nonprofit hospital must publish a financial assistance policy with an application and a plain-language summary, accept applications for at least 240 days after the first post-discharge bill, charge eligible patients no more than amounts generally billed to insured patients for emergency or medically necessary care, and wait at least 120 days after that bill, with 30 days' written notice, before collection actions such as credit reporting, selling the debt or suing.",
+  "application_days": {"value": 240, "cite": "26 CFR 1.501(r)-1(b)(3)", "url": "https://www.ecfr.gov/current/title-26/section-1.501(r)-1#p-1.501(r)-1(b)(3)"},
+  "eca_wait_days": {"value": 120, "cite": "26 CFR 1.501(r)-6(c)(3)(i)", "url": "https://www.ecfr.gov/current/title-26/section-1.501(r)-6"},
+  "eca_notice_days": {"value": 30, "cite": "26 CFR 1.501(r)-6(c)(4)(i)(A)", "url": "https://www.ecfr.gov/current/title-26/section-1.501(r)-6"},
+  "agb": {"cite": "26 CFR 1.501(r)-5(a)", "url": "https://www.ecfr.gov/current/title-26/section-1.501(r)-5"},
+  "publicity": {"cite": "26 CFR 1.501(r)-4(b)(5)", "url": "https://www.ecfr.gov/current/title-26/section-1.501(r)-4"},
+  "complaint": {"name": "IRS Form 13909, Tax-Exempt Organization Complaint (Referral)", "url": "https://www.irs.gov/dmaf/form/f13909"},
+  "ask": [
+   "Is the hospital a nonprofit? Check the IRS Tax Exempt Organization Search (apps.irs.gov/app/eos).",
+   "Ask for the financial assistance policy, the application and the plain-language summary.",
+   "What are the household's size and income? Compare them with the policy's limits; many policies reach well above the poverty line and some cover insured patients.",
+   "Apply before negotiating: a full write-off beats any discount.",
+   "Ask the hospital to hold collection activity while the application is pending."
+  ],
+  "source": {"cite": "26 CFR 1.501(r)-1 to -6", "url": "https://www.irs.gov/charities-non-profits/billing-and-collections-section-501r6"}
+ },
+ "no_surprises": {
+  "scope": "Emergency care, non-emergency care from an out-of-network clinician at an in-network hospital, outpatient department or surgery center, and air ambulance. Ground ambulance is not covered.",
+  "notice_hours": {"value": 72, "cite": "45 CFR 149.420(c)", "url": "https://www.ecfr.gov/current/title-45/section-149.420", "detail": "Notice and consent must come at least 72 hours before scheduled care; for care scheduled within 72 hours, on the day it is scheduled, and when given the day of the care, at least 3 hours before it."},
+  "never_waivable": {"cite": "45 CFR 149.420(b)", "detail": "Emergency medicine, anesthesiology, pathology, radiology and neonatology, assistant surgeons, hospitalists, intensivists, and diagnostic services including radiology and lab can never ask the patient to waive the protection."},
+  "gfe": {"cite": "45 CFR 149.610(b)(1)(vi)", "url": "https://www.ecfr.gov/current/title-45/section-149.610", "detail": "An uninsured or self-pay patient gets a good faith estimate within 1 business day of scheduling care at least 3 business days ahead, within 3 business days of scheduling care at least 10 business days ahead, and within 3 business days of asking."},
+  "ppdr_threshold": {"value": 400, "cite": "45 CFR 149.620(a)(2)(ii)", "url": "https://www.ecfr.gov/current/title-45/section-149.620"},
+  "ppdr_days": {"value": 120, "cite": "45 CFR 149.620(c)(1)", "url": "https://www.ecfr.gov/current/title-45/section-149.620", "detail": "postmarked within 120 calendar days of receiving the initial bill"},
+  "ppdr_fee": {"value": 25, "cite": "CMS dispute-a-bill page, modified 2026-10-02 (the amount is set by HHS guidance, not the regulation)", "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/dispute-bill"},
+  "no_collections": {"cite": "45 CFR 149.620(c)(5)", "detail": "While the dispute is pending the provider may not send the disputed bill to collections or threaten to, and must stop late fees."},
+  "help_desk": {"phone": "1-800-985-3059", "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/submit-complaint"},
+  "questions": [
+   "Was it emergency care? Then out-of-network cost sharing is limited to the in-network amount.",
+   "Was it at an in-network hospital or surgery center with an out-of-network clinician (anesthesia, radiology, pathology, lab, assistant surgeon)? Those clinicians may not balance bill.",
+   "Was it an air ambulance? Covered. A ground ambulance is not covered by the federal law; some states protect it.",
+   "Did the owner sign a notice-and-consent form? It is invalid for the never-waivable services and if given too late.",
+   "Uninsured or self-pay: was a good faith estimate given, and is this provider's bill 400 dollars or more over it?"
+  ],
+  "source": {"cite": "45 CFR Part 149; CMS medical bill rights", "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights"}
+ },
+ "debt": {
+  "validation_days": {"value": 30, "cite": "12 CFR 1006.34(b)(5)", "url": "https://www.ecfr.gov/current/title-12/section-1006.34#p-1006.34(b)(5)", "detail": "The validation period ends 30 days after the consumer receives the validation information; the collector may assume receipt 5 days after sending, not counting Saturdays, Sundays and legal public holidays."},
+  "stop_on_dispute": {"cite": "12 CFR 1006.38(d)(2); 15 U.S.C. 1692g(b)", "url": "https://www.ecfr.gov/current/title-12/section-1006.38", "detail": "A written dispute within the validation period stops collection until the collector sends verification."},
+  "credit_reports": {"detail": "The CFPB's 2025 rule removing medical debt from credit reports was vacated on 2025-07-11 (Cornerstone Credit Union League v. CFPB, E.D. Tex.). The three bureaus said in 2023 that paid medical collections and those first reported under 500 dollars are not reported, and unpaid ones wait a year; no 2026 bureau page confirming this was found.", "cite": "CFPB rule page; bureaus' joint release of 2023-04-11", "url": "https://www.consumerfinance.gov/rules-policy/final-rules/consumer-reporting-regulation-v/"}
+ },
+ "records": {
+  "response_days": {"value": 30, "cite": "45 CFR 164.524(b)(2)", "url": "https://www.ecfr.gov/current/title-45/section-164.524", "detail": "A provider must act on an access request within 30 days, with one extension of up to 30 days given in writing with reasons; the fee must be reasonable and cost-based, and billing records are part of the designated record set (45 CFR 164.501)."}
+ },
+ "price_benchmarks": {
+  "medicare_fee_schedule": "https://www.cms.gov/medicare/physician-fee-schedule/search",
+  "hospital_price_transparency": {"url": "https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency", "cite": "45 CFR 180.50 and 180.60", "detail": "Hospitals publish a machine-readable file of standard charges, including cash prices and payer-specific negotiated rates, and a consumer-friendly display of shoppable services."}
+ },
+ "ask_the_provider": [
+  "an itemized bill with the CPT or HCPCS code, revenue code, units, date and charge of every line",
+  "whether the claim went to insurance, on what date, and the explanation of benefits it produced",
+  "a note that the account is in dispute and a hold on collections while it is reviewed",
+  "the hospital's cash price and negotiated rates for the main codes, from its price-transparency file",
+  "the financial assistance policy and application",
+  "an interest-free payment plan, as a last step and never a medical credit card"
+ ]
+}
