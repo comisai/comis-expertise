@@ -1,0 +1,1972 @@
+#!/usr/bin/env python3
+"""The back office of an independent creator, for the creator-office skill.
+
+Screens inbound sponsorship mail for known scam patterns, keeps the deal
+pipeline (terms, deliverables, approval rounds, invoices and payments),
+lists what is due and which invoices to chase, reads a contract against a
+clause checklist, works out a rate card from the creator's own numbers,
+checks a sponsored draft's disclosure and the platform settings it needs,
+and gives US federal estimated-tax dates, a self-employment tax set-aside
+and the Form 1099 thresholds.
+
+It reads no network. Rules with legal or money effect live in dated files
+in references/data/, and the command refuses dates those files do not
+cover. It never sends, posts, signs, pays or signs in, and it never opens an
+attachment: `screen` reads only attachment names and types. State lives in
+one SQLite file in the agent's state directory.
+
+Output is compact TOON with a short help footer; --json prints JSON. A usage
+error prints message, code and usage and exits 2; any other error exits 1.
+"""
+
+from __future__ import annotations
+
+import csv
+import email
+import email.policy
+import email.utils
+import html
+import io
+import json
+import os
+import re
+import sqlite3
+import sys
+from datetime import date, timedelta
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+from statistics import mean, median
+from urllib.parse import urlsplit
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import (  # noqa: E402
+    Failure, Rules, Usage, add_business_days, add_months, count, deadline, emit, lint, now, open_store,
+    parse_date, parser, read_document, run, today, unbacked, us_federal_holidays,
+)
+
+DATA = Path(__file__).resolve().parent.parent / "references" / "data"
+NAME = "creator-office"
+CMD = "creator"
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rates (
+  label TEXT PRIMARY KEY, low REAL NOT NULL, high REAL NOT NULL, currency TEXT NOT NULL,
+  basis TEXT NOT NULL, saved TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS deals (
+  id INTEGER PRIMARY KEY, brand TEXT NOT NULL, agency TEXT, contact TEXT, stage TEXT NOT NULL,
+  rate REAL, currency TEXT NOT NULL, terms_days INTEGER, signed TEXT, usage_months INTEGER, usage_scope TEXT,
+  whitelisting_months INTEGER, exclusivity TEXT, exclusivity_days INTEGER, revisions INTEGER,
+  kill_fee TEXT, late_fee TEXT, note TEXT, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS deliverables (
+  id INTEGER PRIMARY KEY, deal_id INTEGER NOT NULL REFERENCES deals(id) ON DELETE CASCADE,
+  what TEXT NOT NULL, platform TEXT, draft_due TEXT, post_by TEXT, rounds INTEGER, live_days INTEGER,
+  status TEXT NOT NULL, posted_on TEXT, url TEXT);
+CREATE TABLE IF NOT EXISTS invoices (
+  id INTEGER PRIMARY KEY, deal_id INTEGER NOT NULL REFERENCES deals(id) ON DELETE CASCADE,
+  number TEXT NOT NULL UNIQUE, amount REAL NOT NULL, currency TEXT NOT NULL, sent TEXT NOT NULL,
+  due TEXT NOT NULL, terms TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY, deal_id INTEGER REFERENCES deals(id) ON DELETE CASCADE,
+  deliverable_id INTEGER REFERENCES deliverables(id) ON DELETE CASCADE,
+  invoice_id INTEGER REFERENCES invoices(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL, on_day TEXT NOT NULL, by_day TEXT, views INTEGER, note TEXT, logged TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS income (
+  id INTEGER PRIMARY KEY, on_day TEXT NOT NULL, amount REAL NOT NULL, currency TEXT NOT NULL,
+  payer TEXT NOT NULL, kind TEXT NOT NULL, via TEXT,
+  invoice_id INTEGER REFERENCES invoices(id) ON DELETE SET NULL, note TEXT);
+"""
+
+STAGES = ("inquiry", "negotiating", "contracted", "producing", "posted", "invoiced", "paid", "closed", "lost")
+INCOME_KINDS = ("brand", "platform", "affiliate", "membership", "royalty", "other")
+CARD_OR_APP = ("paypal", "stripe", "venmo", "cash app", "cashapp", "card", "credit card", "square", "wise",
+               "payoneer", "patreon", "gumroad", "shopify", "etsy", "app")
+PLATFORMS = ("youtube", "instagram", "tiktok", "blog", "newsletter", "podcast", "x", "linkedin", "twitch", "other")
+FORMATS = ("video", "short", "live", "story", "caption", "post", "description", "blog", "newsletter", "podcast")
+KINDS = ("paid", "gifted", "affiliate", "own-brand", "relationship", "none")
+AI_CHOICES = ("none", "minor", "realistic-person", "altered-event", "synthetic-scene", "ai-music")
+
+
+# ── Data and store ───────────────────────────────────────────────────────
+
+_CACHE: dict = {}
+
+
+def data(name: str) -> dict:
+    if name not in _CACHE:
+        try:
+            _CACHE[name] = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise Failure("data", f"The skill's {name}.json data file is unreadable: {error}.") from None
+    return _CACHE[name]
+
+
+def rules(name: str) -> Rules:
+    key = f"rules:{name}"
+    if key not in _CACHE:
+        _CACHE[key] = Rules.load(DATA / f"{name}.json")
+    return _CACHE[key]
+
+
+def store():
+    return open_store(NAME, SCHEMA)
+
+
+def settings(conn) -> dict:
+    found = {row["key"]: row["value"] for row in conn.execute("SELECT key, value FROM settings")}
+    found.setdefault("currency", "USD")
+    return found
+
+
+def number(value, label: str, allow_zero: bool = True) -> float:
+    try:
+        result = float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        raise Usage(f"{label} must be a number, not {value!r}.") from None
+    if result < 0 or (result == 0 and not allow_zero):
+        raise Usage(f"{label} must be {'zero or more' if allow_zero else 'more than zero'}.")
+    return result
+
+
+def whole(value, label: str) -> int:
+    result = number(value, label)
+    if result != int(result):
+        raise Usage(f"{label} must be a whole number.")
+    return int(result)
+
+
+def money(amount, currency: str) -> str:
+    return f"{currency} {Decimal(str(amount)).quantize(Decimal('0.01'), ROUND_HALF_UP):,}"
+
+
+def cents(value) -> Decimal:
+    return Decimal(str(value)).quantize(Decimal("0.01"), ROUND_HALF_UP)
+
+
+def norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
+
+
+def deal_row(conn, deal_id) -> dict:
+    row = conn.execute("SELECT * FROM deals WHERE id = ?", (deal_id,)).fetchone()
+    if not row:
+        raise Failure("not_found", f"No deal {deal_id}. Run `{CMD} deal list`.")
+    return dict(row)
+
+
+def invoice_row(conn, number_: str) -> dict:
+    row = conn.execute("SELECT * FROM invoices WHERE number = ?", (number_,)).fetchone()
+    if not row:
+        raise Failure("not_found", f"No invoice {number_!r}. Run `{CMD} invoice list`.")
+    return dict(row)
+
+
+def paid_on_invoice(conn, invoice_id: int) -> float:
+    return conn.execute("SELECT COALESCE(SUM(amount), 0) FROM income WHERE invoice_id = ?", (invoice_id,)).fetchone()[0]
+
+
+def payer_of(deal: dict) -> str:
+    return deal.get("agency") or deal["brand"]
+
+
+# ── Inbox screen ─────────────────────────────────────────────────────────
+
+URL = re.compile(r"https?://[^\s<>\"'()\[\]{}]+", re.I)
+HREF = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>(.*?)</a>""", re.I | re.S)
+MONEY = re.compile(r"(?:(?:USD|US\$|\$|EUR|€|GBP|£|CAD|AUD)\s?(\d[\d,]*(?:\.\d+)?)\s?(k\b)?)"
+                   r"|(?:(\d[\d,]*(?:\.\d+)?)\s?(k\b)?\s?(?:USD|dollars|EUR|euros|GBP|pounds)\b)", re.I)
+
+
+def strip_html(text: str) -> str:
+    text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", text)
+    text = re.sub(r"(?i)<br\s*/?>|</p>|</div>|</li>", "\n", text)
+    return html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
+
+
+def load_message(path: str) -> dict:
+    file = Path(path)
+    if file.suffix.lower() in (".docx", ".pdf"):
+        return {"headers": {}, "text": read_document(path), "html": "", "attachments": []}
+    try:
+        raw = file.read_bytes()
+    except OSError as error:
+        raise Failure("unreadable", f"Could not read {path}: {error.strerror or error}.") from None
+    message = email.message_from_bytes(raw, policy=email.policy.default)
+    if not (message["from"] or message["subject"]):
+        return {"headers": {}, "text": raw.decode("utf-8", "replace"), "html": "", "attachments": []}
+    headers = {}
+    for key, value in message.raw_items():
+        headers[key.lower()] = re.sub(r"\s+", " ", str(value)).strip()
+    texts, htmls, attachments = [], [], []
+    for part in message.walk():
+        if part.is_multipart():
+            continue
+        filename = part.get_filename()
+        if filename or part.get_content_disposition() == "attachment":
+            # Only the name and the declared type: the content is never decoded.
+            attachments.append({"name": filename or "(unnamed)", "type": part.get_content_type()})
+            continue
+        if part.get_content_type() not in ("text/plain", "text/html"):
+            continue
+        try:
+            content = part.get_content()
+        except (LookupError, ValueError):
+            content = (part.get_payload(decode=True) or b"").decode("utf-8", "replace")
+        (texts if part.get_content_type() == "text/plain" else htmls).append(content)
+    markup = "\n".join(htmls)
+    return {"headers": headers, "text": "\n".join(texts) or strip_html(markup), "html": markup,
+            "attachments": attachments}
+
+
+def domain_of(address: str) -> str:
+    return address.rsplit("@", 1)[-1].strip().lower().rstrip(">") if "@" in address else ""
+
+
+def registrable(host: str) -> str:
+    """The name a person registered: example.co.uk and mail.example.com both
+    give 'example'. A short list of two-part endings covers common cases."""
+    parts = [p for p in host.lower().strip(".").split(".") if p]
+    if len(parts) >= 3 and parts[-2] in ("co", "com", "org", "net", "ac", "gov") and len(parts[-1]) == 2:
+        return parts[-3]
+    return parts[-2] if len(parts) >= 2 else (parts[0] if parts else "")
+
+
+def site(host: str) -> str:
+    """The registered domain with its ending: mail.example.com gives
+    example.com, and shop.example.co.uk gives example.co.uk."""
+    parts = [p for p in host.lower().strip(".").split(".") if p]
+    if len(parts) >= 3 and parts[-2] in ("co", "com", "org", "net", "ac", "gov") and len(parts[-1]) == 2:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def skeleton(text: str) -> str:
+    """Folds the characters lookalike domains swap in for letters."""
+    text = text.lower().replace("rn", "m").replace("vv", "w")
+    return re.sub(r"[^a-z]", "", text.translate(str.maketrans("0134578@$!|", "oleastbasil")))
+
+
+def any_phrase(patterns, text: str):
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return match
+    return None
+
+
+def evidence(text: str, match, width: int = 60) -> str:
+    start, end = max(0, match.start() - width), min(len(text), match.end() + width)
+    snippet = re.sub(r"\s+", " ", text[start:end]).strip()
+    return ("…" if start else "") + snippet + ("…" if end < len(text) else "")
+
+
+def collect_links(text: str, markup: str) -> list[tuple[str, str]]:
+    links = [(url.rstrip(".,;:!?"), "") for url in URL.findall(text)]
+    for href, label in HREF.findall(markup):
+        links.append((href.strip(), re.sub(r"\s+", " ", strip_html(label)).strip()))
+    seen, unique = set(), []
+    for url, label in links:
+        if (url, label) not in seen:
+            seen.add((url, label))
+            unique.append((url, label))
+    return unique
+
+
+def host_of(url: str) -> str:
+    try:
+        return (urlsplit(url).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def in_list(host: str, names) -> bool:
+    return any(host == n or host.endswith("." + n) for n in names)
+
+
+def screen_message(message: dict, brand: str | None, extra: list[str], prefs: dict, floor: float | None) -> dict:
+    s = data("scams")
+    phrases = s["phrases"]
+    text = message["text"] or ""
+    headers = message["headers"]
+    from_name, from_addr = email.utils.parseaddr(headers.get("from", ""))
+    from_domain = domain_of(from_addr)
+    reply_addr = email.utils.parseaddr(headers.get("reply-to", ""))[1]
+    reply_domain = domain_of(reply_addr)
+    subject = headers.get("subject", "")
+    whole_text = f"{subject}\n{text}"
+    links = collect_links(text, message["html"])
+    attachments = message["attachments"] + [{"name": name, "type": "named by the worker"} for name in extra]
+    findings: list[dict] = []
+
+    def add(signal: str, proof: str) -> None:
+        if any(f["signal"] == signal and f["evidence"] == proof for f in findings):
+            return
+        meta = s["signals"][signal]
+        findings.append({"signal": signal, "level": meta["level"], "evidence": proof[:160], "why": meta["why"],
+                         "source": s["sources"][meta["source"]]["cite"]})
+
+    exe, archive = tuple(s["executable_extensions"]), tuple(s["archive_extensions"])
+    has_archive = False
+    for item in attachments:
+        name = item["name"].lower().strip()
+        if name.endswith(exe):
+            add("executable-attachment", f"attachment: {item['name']}")
+        elif name.endswith(archive):
+            has_archive = True
+            add("archive-attachment", f"attachment: {item['name']}")
+
+    hosts = []
+    for url, label in links:
+        host = host_of(url)
+        if not host:
+            continue
+        hosts.append(host)
+        try:
+            path = urlsplit(url).path.lower()
+        except ValueError:
+            path = ""
+        if host.startswith("xn--") or ".xn--" in host:
+            add("lookalike-domain", f"link: {host}")
+        if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", host):
+            add("ip-link", f"link: {url[:100]}")
+        if in_list(host, s["shorteners"]):
+            add("shortened-link", f"link: {url[:100]}")
+        if path.endswith(exe):
+            add("executable-link", f"link: {url[:100]}")
+        elif path.endswith(archive):
+            has_archive = True
+            add("archive-attachment", f"link: {url[:100]}")
+        if in_list(host, s["file_hosts"]):
+            add("file-host-link", f"link: {host}")
+        if label and re.fullmatch(r"(?:https?://)?[\w.-]+\.[a-z]{2,}(?:/\S*)?", label, re.I):
+            shown = host_of(label if label.lower().startswith("http") else "https://" + label)
+            if shown and site(shown) != site(host):
+                add("link-text-mismatch", f"shows {shown}, goes to {host}")
+
+    for signal, key in (("software-download", "download"), ("credential-request", "credentials"),
+                        ("money-first", "money_first"), ("overpayment", "overpayment"),
+                        ("injected-instructions", "injection"), ("chat-app-move", "chat_apps"),
+                        ("crypto-payment", "crypto"), ("urgency", "urgency"), ("generic-greeting", "generic")):
+        match = any_phrase(phrases[key], whole_text)
+        if match:
+            add(signal, evidence(whole_text, match))
+    password = any_phrase(phrases["password"], whole_text)
+    if password and (has_archive or re.search(r"file|archive|zip|rar|7z", password.group(0), re.I)):
+        add("encrypted-archive", evidence(whole_text, password))
+
+    if reply_domain and from_domain and site(reply_domain) != site(from_domain):
+        add("reply-to-mismatch", f"from {from_domain}, replies go to {reply_domain}")
+    auth = headers.get("authentication-results", "")
+    failed = re.findall(r"\b(spf|dkim|dmarc)=(fail|softfail)", auth, re.I)
+    if failed:
+        add("auth-fail", ", ".join(f"{a}={b}" for a, b in failed))
+
+    agency = any_phrase(phrases["agency"], whole_text)
+    freemail = in_list(from_domain, s["freemail"])
+    corporate_claim = brand or re.search(r"\b(?:team|manager|partnerships?|marketing|brand|company|agency)\b",
+                                         f"{from_name}\n{text[:600]}", re.I)
+    if freemail and corporate_claim:
+        add("freemail-brand", f"{from_name or from_addr} <{from_addr}>".strip())
+    if brand:
+        wanted = norm(brand)
+        if len(wanted) >= 3:
+            senders = [d for d in (from_domain, reply_domain) if d]
+            for host in senders + hosts:
+                label = registrable(host)
+                if not label or in_list(host, s["freemail"]) or in_list(host, s["file_hosts"]):
+                    continue
+                if wanted in norm(label):
+                    if host in senders and norm(label) != wanted:
+                        add("brand-plus-words", f"{'sender' if host == from_domain else 'reply-to'} domain {host} for {brand}")
+                elif skeleton(wanted) and skeleton(wanted) in skeleton(label):
+                    add("lookalike-domain", f"{host} imitates {brand}")
+            if from_domain and not freemail and wanted not in norm(registrable(from_domain)) \
+                    and skeleton(wanted) not in skeleton(registrable(from_domain)):
+                add("brand-domain-mismatch", f"{from_domain} for {brand}" + (" (agency language)" if agency else ""))
+
+    amounts = []
+    for match in MONEY.finditer(whole_text):
+        figure = match.group(1) or match.group(3)
+        try:
+            value = float(figure.replace(",", ""))
+        except ValueError:
+            continue
+        if match.group(2) or match.group(4):
+            value *= 1000
+        amounts.append(value)
+    offered = max(amounts) if amounts else None
+    gifting = any_phrase(phrases["gifting"], whole_text)
+    commission = any_phrase(phrases["commission"], whole_text)
+    deliverables = [p for p in phrases["deliverables"] if re.search(p, whole_text, re.I)]
+    terms = [p for p in phrases["terms"] if re.search(p, whole_text, re.I)]
+    blocked = [b.strip() for b in (prefs.get("blocked") or "").split(",") if b.strip()]
+    conflicts = [b for b in blocked if re.search(rf"\b{re.escape(b)}", whole_text, re.I)]
+
+    findings.sort(key=lambda f: ("hard", "strong", "soft").index(f["level"]))
+    hard = [f for f in findings if f["level"] == "hard"]
+    strong = [f for f in findings if f["level"] == "strong"]
+    cash = re.search(r"\b(?:fee|pay you|paid|payment|budget|rate|compensat\w*|flat)\b", whole_text, re.I)
+    if offered is not None and (gifting or commission) and not cash:
+        offered = None  # a product's price, not a fee
+    below_floor = offered is not None and floor is not None and offered < floor
+    if hard:
+        verdict, reply = "scam-risk", "none"
+        why = "A hard red flag: do not reply, click, download or open anything. Tell the owner."
+    elif below_floor or ((gifting or commission) and offered is None):
+        verdict, reply = "low-ball", "counter-or-decline"
+        why = ("The offer is below the owner's floor." if below_floor
+               else "Product, exposure or commission only, with no cash fee.")
+    elif agency:
+        verdict, reply = "agency", "ask-brief"
+        why = "An agency writes for a client. Ask for the brand, the brief and the budget."
+    elif offered is not None and (deliverables or terms):
+        verdict, reply = "real-offer", "review-terms"
+        why = "Names a fee and the work. Check the terms before saying yes."
+    elif deliverables and terms:
+        verdict, reply = "real-offer", "send-rate-card"
+        why = "Describes the work but names no fee. Send the rate card."
+    else:
+        verdict, reply = "unclear", "ask-brief"
+        why = "Too little to judge. Ask for the brief."
+    missing = []
+    if not brand:
+        missing.append("the brand (pass --brand once you know it, to check the sender's domain)")
+    if offered is None:
+        missing.append("a fee or budget")
+    if not deliverables:
+        missing.append("the deliverables")
+    if not any(re.search(p, whole_text, re.I) for p in ("timeline", "deadline", "posting date", r"go[- ]live",
+                                                        r"\b(?:by|before|on) (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)")):
+        missing.append("dates")
+    if not any(re.search(p, whole_text, re.I) for p in ("usage", "whitelist", "exclusiv", "license", "licence")):
+        missing.append("usage and exclusivity terms")
+    return {
+        "verdict": verdict,
+        "why": why,
+        "reply": reply,
+        "verify_first": bool(strong) and verdict != "scam-risk",
+        "sender": {"from": from_addr or "(no From header)", "name": from_name, "domain": from_domain,
+                   "reply_to": reply_addr, "free_mail": freemail},
+        "offer": {"brand": brand or "(not given)", "amount": f"{offered:,.2f}" if offered is not None else "none stated",
+                  "floor": f"{floor:,.2f}" if floor is not None else "not set",
+                  "gifting_or_commission": bool(gifting or commission), "agency": bool(agency),
+                  "deliverable_terms": len(deliverables), "deal_terms": len(terms)},
+        "findings": findings,
+        "attachments": [f"{a['name']} ({a['type']})" for a in attachments],
+        "links": len(links),
+        "missing": missing,
+        "conflicts": conflicts,
+    }
+
+
+def floor_of(conn, prefs: dict) -> float | None:
+    if prefs.get("floor"):
+        return float(prefs["floor"])
+    row = conn.execute("SELECT MIN(low) FROM rates").fetchone()
+    return row[0] if row and row[0] is not None else None
+
+
+def cmd_screen(args):
+    conn = store()
+    prefs = settings(conn)
+    result = screen_message(load_message(args.file), args.brand, args.attachment or [], prefs, floor_of(conn, prefs))
+    result["summary"] = (f"{result['verdict']}: {count(len(result['findings']), 'finding')}; reply {result['reply']}"
+                         + ("; verify the sender first" if result["verify_first"] else ""))
+    hints = {
+        "scam-risk": ["creator screen <next message file> --brand <brand>"],
+        "low-ball": ["creator rates", "creator lint <reply file> --kind reply --sources " + args.file],
+        "agency": ["creator deal add --brand <brand> --agency <agency> --stage inquiry",
+                   "creator lint <reply file> --kind reply --sources " + args.file],
+        "real-offer": ["creator deal add --brand <brand> --stage negotiating --rate <fee>",
+                       "creator lint <reply file> --kind reply --sources " + args.file],
+        "unclear": ["creator lint <reply file> --kind reply --sources " + args.file],
+    }[result["verdict"]]
+    emit(args, result, hints)
+
+
+# ── Settings ─────────────────────────────────────────────────────────────
+
+def cmd_setup(args):
+    conn = store()
+    changes = {}
+    if args.name is not None:
+        changes["name"] = args.name.strip()
+    if args.currency is not None:
+        if not re.fullmatch(r"[A-Za-z]{3}", args.currency.strip()):
+            raise Usage("--currency must be a three-letter code such as USD.")
+        changes["currency"] = args.currency.strip().upper()
+    if args.domain is not None:
+        changes["domains"] = ",".join(d.strip().lower() for d in args.domain.split(",") if d.strip())
+    if args.floor is not None:
+        changes["floor"] = str(number(args.floor, "--floor"))
+    if args.blocked is not None:
+        changes["blocked"] = ",".join(b.strip() for b in args.blocked.split(",") if b.strip())
+    for key, value in changes.items():
+        conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, value))
+    conn.commit()
+    current = settings(conn)
+    emit(args, {"settings": {k: current.get(k, "") for k in ("name", "currency", "domains", "floor", "blocked")},
+                "saved": sorted(changes)},
+         ["creator setup --floor <lowest cash fee you accept> --blocked \"gambling,crypto\"",
+          "creator rates --views <recent views> --cpm <low-high>"])
+
+
+# ── Deals, deliverables, invoices ────────────────────────────────────────
+
+DEAL_FIELDS = (("brand", str), ("agency", str), ("contact", str), ("rate", float), ("currency", str),
+               ("terms", int), ("signed", "date"), ("usage_months", int), ("usage_scope", str),
+               ("whitelisting_months", int), ("exclusivity", str), ("exclusivity_days", int),
+               ("revisions", int), ("kill_fee", str), ("late_fee", str), ("note", str))
+
+
+def deal_values(args) -> dict:
+    values = {}
+    for field, kind in DEAL_FIELDS:
+        raw = getattr(args, field, None)
+        if raw is None:
+            continue
+        column = "terms_days" if field == "terms" else field
+        if kind is float:
+            values[column] = number(raw, f"--{field}")
+        elif kind is int:
+            values[column] = whole(raw, f"--{field.replace('_', '-')}")
+        elif kind == "date":
+            values[column] = parse_date(raw, f"--{field}").isoformat()
+        elif field == "currency":
+            if not re.fullmatch(r"[A-Za-z]{3}", raw.strip()):
+                raise Usage("--currency must be a three-letter code such as USD.")
+            values[column] = raw.strip().upper()
+        else:
+            values[column] = raw.strip()
+    if getattr(args, "stage", None) is not None:
+        if args.stage not in STAGES:
+            raise Usage(f"--stage must be one of {', '.join(STAGES)}.")
+        values["stage"] = args.stage
+    return values
+
+
+def first_posted(conn, deal_id: int) -> date | None:
+    row = conn.execute("SELECT MIN(posted_on) FROM deliverables WHERE deal_id = ? AND posted_on IS NOT NULL",
+                       (deal_id,)).fetchone()
+    return parse_date(row[0]) if row and row[0] else None
+
+
+def deal_dates(conn, deal: dict) -> dict:
+    posted = first_posted(conn, deal["id"])
+    out = {}
+    if deal.get("usage_months") and posted:
+        out["usage_ends"] = add_months(posted, deal["usage_months"]).isoformat()
+    if deal.get("whitelisting_months") and posted:
+        out["whitelisting_ends"] = add_months(posted, deal["whitelisting_months"]).isoformat()
+    start = parse_date(deal["signed"]) if deal.get("signed") else posted
+    if deal.get("exclusivity_days") and start:
+        out["exclusivity_ends"] = deadline(start, deal["exclusivity_days"])["due"]
+    return out
+
+
+def cmd_deal_add(args):
+    conn = store()
+    values = deal_values(args)
+    values.setdefault("stage", "inquiry")
+    values.setdefault("currency", settings(conn)["currency"])
+    stamp = now()
+    values.update(created=stamp, updated=stamp)
+    columns = ", ".join(values)
+    cursor = conn.execute(f"INSERT INTO deals ({columns}) VALUES ({', '.join('?' for _ in values)})",
+                          tuple(values.values()))
+    conn.commit()
+    deal = deal_row(conn, cursor.lastrowid)
+    emit(args, {"deal": summarize_deal(conn, deal)},
+         [f"creator deliverable add {deal['id']} --what <deliverable> --platform <platform> --post-by <date>",
+          f"creator contract <contract file> --deal {deal['id']}"])
+
+
+def summarize_deal(conn, deal: dict) -> dict:
+    shown = {k: v for k, v in deal.items() if v is not None and k not in ("created", "updated")}
+    if deal.get("rate") is not None:
+        shown["rate"] = money(deal["rate"], deal["currency"])
+    shown.update(deal_dates(conn, deal))
+    return shown
+
+
+def outstanding(conn, deal_id: int) -> float:
+    total = 0.0
+    for inv in conn.execute("SELECT id, amount FROM invoices WHERE deal_id = ?", (deal_id,)):
+        total += max(0.0, inv["amount"] - paid_on_invoice(conn, inv["id"]))
+    return total
+
+
+def cmd_deal_list(args):
+    conn = store()
+    query, params = "SELECT * FROM deals", []
+    if args.stage:
+        if args.stage not in STAGES:
+            raise Usage(f"--stage must be one of {', '.join(STAGES)}.")
+        query, params = query + " WHERE stage = ?", [args.stage]
+    elif not args.all:
+        query += " WHERE stage NOT IN ('closed', 'lost')"
+    rows = []
+    for deal in conn.execute(query + " ORDER BY id", params):
+        deal = dict(deal)
+        rows.append({"id": deal["id"], "brand": deal["brand"], "agency": deal["agency"] or "", "stage": deal["stage"],
+                     "rate": money(deal["rate"], deal["currency"]) if deal["rate"] is not None else "",
+                     "owed": money(outstanding(conn, deal["id"]), deal["currency"])})
+    emit(args, {"summary": count(len(rows), "deal") + ("" if args.all or args.stage else " open"),
+                "deals": rows or "none yet"},
+         ["creator deal show <id>", "creator due"] if rows else ["creator deal add --brand <brand> --stage inquiry"])
+
+
+def cmd_deal_show(args):
+    conn = store()
+    deal = deal_row(conn, args.id)
+    deliverables = []
+    for d in conn.execute("SELECT * FROM deliverables WHERE deal_id = ? ORDER BY id", (deal["id"],)):
+        d = dict(d)
+        rounds_used = feedback_rounds(conn, d["id"])
+        deliverables.append({"id": d["id"], "what": d["what"], "platform": d["platform"] or "", "status": d["status"],
+                             "draft_due": d["draft_due"] or "", "post_by": d["post_by"] or "",
+                             "rounds": f"{rounds_used} of {d['rounds']}" if d["rounds"] is not None else str(rounds_used),
+                             "posted_on": d["posted_on"] or "", "url": d["url"] or ""})
+    invoices = []
+    for inv in conn.execute("SELECT * FROM invoices WHERE deal_id = ? ORDER BY sent", (deal["id"],)):
+        balance = inv["amount"] - paid_on_invoice(conn, inv["id"])
+        invoices.append({"number": inv["number"], "amount": money(inv["amount"], inv["currency"]),
+                         "sent": inv["sent"], "due": inv["due"], "balance": money(max(balance, 0), inv["currency"])})
+    events = [{"on": e["on_day"], "kind": e["kind"], "note": e["note"] or ""} for e in conn.execute(
+        "SELECT on_day, kind, note FROM events WHERE deal_id = ? ORDER BY on_day DESC, id DESC LIMIT 20",
+        (deal["id"],))]
+    emit(args, {"deal": summarize_deal(conn, deal), "deliverables": deliverables or "none",
+                "invoices": invoices or "none", "events": events or "none"},
+         [f"creator invoice add {deal['id']} --number <n> --amount <amount> --terms <days>",
+          f"creator deal set {deal['id']} --stage <stage>"])
+
+
+def cmd_deal_set(args):
+    conn = store()
+    deal = deal_row(conn, args.id)
+    values = deal_values(args)
+    if not values:
+        raise Usage("Give at least one field to change.", args.usage)
+    values["updated"] = now()
+    conn.execute(f"UPDATE deals SET {', '.join(f'{k} = ?' for k in values)} WHERE id = ?",
+                 (*values.values(), deal["id"]))
+    if "stage" in values and values["stage"] != deal["stage"]:
+        conn.execute("INSERT INTO events (deal_id, kind, on_day, note, logged) VALUES (?, 'stage', ?, ?, ?)",
+                     (deal["id"], today(args).isoformat(), f"{deal['stage']} to {values['stage']}", now()))
+    conn.commit()
+    emit(args, {"deal": summarize_deal(conn, deal_row(conn, deal["id"]))}, [f"creator deal show {deal['id']}"])
+
+
+def cmd_deal_log(args):
+    conn = store()
+    deal = deal_row(conn, args.id)
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    conn.execute("INSERT INTO events (deal_id, kind, on_day, note, logged) VALUES (?, ?, ?, ?, ?)",
+                 (deal["id"], args.kind, day.isoformat(), args.note, now()))
+    conn.commit()
+    emit(args, {"logged": {"deal": deal["id"], "kind": args.kind, "on": day.isoformat(), "note": args.note or ""}},
+         [f"creator deal show {deal['id']}"])
+
+
+def feedback_rounds(conn, deliverable_id: int) -> int:
+    return conn.execute("SELECT COUNT(*) FROM events WHERE deliverable_id = ? AND kind = 'feedback'",
+                        (deliverable_id,)).fetchone()[0]
+
+
+def cmd_deliverable_add(args):
+    conn = store()
+    deal = deal_row(conn, args.deal)
+    values = {"deal_id": deal["id"], "what": args.what.strip(), "status": "planned",
+              "platform": args.platform.lower() if args.platform else None,
+              "draft_due": parse_date(args.draft_due, "--draft-due").isoformat() if args.draft_due else None,
+              "post_by": parse_date(args.post_by, "--post-by").isoformat() if args.post_by else None,
+              "rounds": whole(args.rounds, "--rounds") if args.rounds is not None else deal.get("revisions"),
+              "live_days": whole(args.live_days, "--live-days") if args.live_days is not None else None}
+    if values["platform"] and values["platform"] not in PLATFORMS:
+        raise Usage(f"--platform must be one of {', '.join(PLATFORMS)}.")
+    cursor = conn.execute(f"INSERT INTO deliverables ({', '.join(values)}) VALUES ({', '.join('?' for _ in values)})",
+                          tuple(values.values()))
+    conn.commit()
+    values["id"] = cursor.lastrowid
+    emit(args, {"deliverable": {k: v for k, v in values.items() if v is not None}},
+         [f"creator deliverable log {values['id']} draft-sent", f"creator deliverable log {values['id']} posted --url <link>"])
+
+
+DELIVERABLE_STATUS = {"draft-sent": "in review", "feedback": "revising", "approved": "approved", "posted": "posted"}
+
+
+def cmd_deliverable_log(args):
+    conn = store()
+    row = conn.execute("SELECT * FROM deliverables WHERE id = ?", (args.id,)).fetchone()
+    if not row:
+        raise Failure("not_found", f"No deliverable {args.id}. Run `{CMD} deal show <deal>`.")
+    item = dict(row)
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    views = None
+    if args.kind == "stats":
+        if args.views is None:
+            raise Usage("stats needs --views: the views (or plays, opens) at this date.", args.usage)
+        views = whole(args.views, "--views")
+    conn.execute("INSERT INTO events (deal_id, deliverable_id, kind, on_day, views, note, logged) "
+                 "VALUES (?, ?, ?, ?, ?, ?, ?)", (item["deal_id"], item["id"], args.kind, day.isoformat(), views,
+                                                  args.note, now()))
+    if args.kind in DELIVERABLE_STATUS:
+        conn.execute("UPDATE deliverables SET status = ? WHERE id = ?", (DELIVERABLE_STATUS[args.kind], item["id"]))
+    if args.kind == "posted":
+        conn.execute("UPDATE deliverables SET posted_on = ?, url = COALESCE(?, url) WHERE id = ?",
+                     (day.isoformat(), args.url, item["id"]))
+    conn.commit()
+    out = {"logged": {"deliverable": item["id"], "kind": args.kind, "on": day.isoformat()}}
+    rounds = feedback_rounds(conn, item["id"])
+    if args.kind == "feedback" and item["rounds"] is not None and rounds > item["rounds"]:
+        out["over_rounds"] = (f"This is revision round {rounds}; the deal includes {item['rounds']}. "
+                              "Extra rounds are the owner's to price or decline; check the contract.")
+    if args.kind == "posted":
+        if item["live_days"]:
+            out["keep_live_until"] = deadline(day, item["live_days"])["due"]
+        deal = deal_row(conn, item["deal_id"])
+        out.update(deal_dates(conn, deal))
+        if not conn.execute("SELECT 1 FROM invoices WHERE deal_id = ?", (deal["id"],)).fetchone():
+            out["next"] = "No invoice on this deal yet. Draft it now; the payment clock starts when it is sent."
+    hints = [f"creator invoice add {item['deal_id']} --number <n> --amount <amount> --terms <days>"] \
+        if args.kind == "posted" else [f"creator deal show {item['deal_id']}"]
+    emit(args, out, hints)
+
+
+def cmd_invoice_add(args):
+    conn = store()
+    deal = deal_row(conn, args.deal)
+    sent = parse_date(args.sent, "--sent") if args.sent else today(args)
+    amount = number(args.amount, "--amount", allow_zero=False)
+    if args.due:
+        due, terms = parse_date(args.due, "--due"), f"due {args.due}"
+    else:
+        days = whole(args.terms, "--terms") if args.terms is not None else deal.get("terms_days")
+        if days is None:
+            raise Usage("Give --terms (days, such as 30, 60 or 90) or --due, or set the deal's --terms.", args.usage)
+        due, terms = parse_date(deadline(sent, days)["due"]), f"net {days}"
+    if due < sent:
+        raise Usage("The due date is before the invoice date.")
+    currency = (args.currency or deal["currency"]).upper()
+    try:
+        conn.execute("INSERT INTO invoices (deal_id, number, amount, currency, sent, due, terms) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                     (deal["id"], args.number, amount, currency, sent.isoformat(), due.isoformat(), terms))
+    except sqlite3.IntegrityError:
+        raise Failure("duplicate", f"Invoice {args.number!r} is already recorded.") from None
+    if deal["stage"] in ("inquiry", "negotiating", "contracted", "producing", "posted"):
+        conn.execute("UPDATE deals SET stage = 'invoiced', updated = ? WHERE id = ?", (now(), deal["id"]))
+    conn.commit()
+    emit(args, {"invoice": {"number": args.number, "deal": deal["id"], "payer": payer_of(deal),
+                            "amount": money(amount, currency), "sent": sent.isoformat(), "terms": terms,
+                            "due": due.isoformat(), "due_weekday": due.strftime("%A")}},
+         ["creator due", f"creator invoice paid {args.number} --on <date>"])
+
+
+def invoice_state(conn, inv: dict, day: date) -> dict:
+    paid = paid_on_invoice(conn, inv["id"])
+    balance = round(inv["amount"] - paid, 2)
+    due = parse_date(inv["due"])
+    return {"paid": paid, "balance": balance, "overdue_days": (day - due).days if balance > 0.005 and day > due else 0}
+
+
+def cmd_invoice_paid(args):
+    conn = store()
+    inv = invoice_row(conn, args.number)
+    deal = deal_row(conn, inv["deal_id"])
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    state = invoice_state(conn, inv, day)
+    if state["balance"] <= 0.005:
+        raise Failure("already_paid", f"Invoice {args.number} is already paid in full.")
+    amount = number(args.amount, "--amount", allow_zero=False) if args.amount is not None else state["balance"]
+    conn.execute("INSERT INTO income (on_day, amount, currency, payer, kind, via, invoice_id, note) "
+                 "VALUES (?, ?, ?, ?, 'brand', ?, ?, ?)",
+                 (day.isoformat(), amount, inv["currency"], payer_of(deal), args.via, inv["id"], f"invoice {args.number}"))
+    balance = round(state["balance"] - amount, 2)
+    if balance <= 0.005:
+        others = [i for i in conn.execute("SELECT * FROM invoices WHERE deal_id = ? AND id != ?", (deal["id"], inv["id"]))
+                  if invoice_state(conn, dict(i), day)["balance"] > 0.005]
+        if not others:
+            conn.execute("UPDATE deals SET stage = 'paid', updated = ? WHERE id = ?", (now(), deal["id"]))
+    conn.commit()
+    late = (day - parse_date(inv["due"])).days
+    emit(args, {"payment": {"invoice": args.number, "amount": money(amount, inv["currency"]), "on": day.isoformat(),
+                            "balance": money(max(balance, 0), inv["currency"]),
+                            "timing": f"{late} days late" if late > 0 else "on time"}},
+         ["creator chase", "creator tax setaside --year <year> --from-ledger --expenses <amount>"])
+
+
+def cmd_invoice_log(args):
+    conn = store()
+    inv = invoice_row(conn, args.number)
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    by = None
+    if args.kind == "promise":
+        if not args.by:
+            raise Usage("promise needs --by: the date the payer promised.", args.usage)
+        by = parse_date(args.by, "--by").isoformat()
+    conn.execute("INSERT INTO events (deal_id, invoice_id, kind, on_day, by_day, note, logged) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                 (inv["deal_id"], inv["id"], args.kind, day.isoformat(), by, args.note, now()))
+    conn.commit()
+    emit(args, {"logged": {"invoice": args.number, "kind": args.kind, "on": day.isoformat(), "by": by or ""}},
+         ["creator chase"])
+
+
+def cmd_invoice_list(args):
+    conn = store()
+    day = today(args)
+    rows = []
+    for inv in conn.execute("SELECT i.*, d.brand, d.agency FROM invoices i JOIN deals d ON d.id = i.deal_id ORDER BY due"):
+        inv = dict(inv)
+        state = invoice_state(conn, inv, day)
+        if args.open and state["balance"] <= 0.005:
+            continue
+        status = ("paid" if state["balance"] <= 0.005 else f"{state['overdue_days']} days overdue"
+                  if state["overdue_days"] else "open")
+        rows.append({"number": inv["number"], "payer": inv["agency"] or inv["brand"],
+                     "amount": money(inv["amount"], inv["currency"]), "due": inv["due"],
+                     "balance": money(max(state["balance"], 0), inv["currency"]), "status": status})
+    emit(args, {"summary": count(len(rows), "invoice"), "invoices": rows or "none"},
+         ["creator chase", "creator due"])
+
+
+# ── Due list and chasing ─────────────────────────────────────────────────
+
+def open_disputes(conn, invoice_id: int) -> bool:
+    last = conn.execute("SELECT kind FROM events WHERE invoice_id = ? AND kind IN ('dispute', 'resolved') "
+                        "ORDER BY on_day DESC, id DESC LIMIT 1", (invoice_id,)).fetchone()
+    return bool(last and last["kind"] == "dispute")
+
+
+def tax_due_items(day: date, until: date) -> list[dict]:
+    items = []
+    for year in (day.year - 1, day.year):
+        try:
+            payments = estimated_dates(year)
+        except Failure:
+            continue
+        for p in payments:
+            due = parse_date(p["due"])
+            if day <= due <= until:
+                items.append({"date": p["due"], "what": f"estimated tax payment {p['number']} for {year}",
+                              "deal": "", "detail": "US federal; check the date at irs.gov", "status": "upcoming"})
+    return items
+
+
+def cmd_due(args):
+    conn = store()
+    day = today(args)
+    window = whole(args.within, "--within")
+    until = day + timedelta(days=window)
+    items = []
+
+    def add(when: str, what: str, deal: dict, detail: str = "") -> None:
+        moment = parse_date(when)
+        if moment > until:
+            return
+        status = "overdue" if moment < day else ("today" if moment == day else "upcoming")
+        items.append({"date": when, "what": what, "deal": f"{deal['id']} {deal['brand']}", "detail": detail,
+                      "status": status})
+
+    for d in conn.execute("SELECT v.*, d.brand FROM deliverables v JOIN deals d ON d.id = v.deal_id "
+                          "WHERE d.stage NOT IN ('closed', 'lost')"):
+        d = dict(d)
+        deal = {"id": d["deal_id"], "brand": d["brand"]}
+        if d["draft_due"] and d["status"] == "planned":
+            add(d["draft_due"], f"draft due: {d['what']}", deal)
+        if d["post_by"] and not d["posted_on"]:
+            add(d["post_by"], f"post by: {d['what']}", deal, d["platform"] or "")
+        if d["posted_on"] and d["live_days"]:
+            end = deadline(parse_date(d["posted_on"]), d["live_days"])["due"]
+            if parse_date(end) >= day:
+                add(end, f"live period ends: {d['what']}", deal, "may come down after this date")
+    for deal in conn.execute("SELECT * FROM deals WHERE stage NOT IN ('closed', 'lost')"):
+        deal = dict(deal)
+        dates = deal_dates(conn, deal)
+        for key, label in (("usage_ends", "usage rights end"), ("whitelisting_ends", "paid amplification ends"),
+                           ("exclusivity_ends", "exclusivity ends")):
+            if key in dates and parse_date(dates[key]) >= day:
+                add(dates[key], label, deal, "renewal is a new fee" if key != "exclusivity_ends" else "")
+        posted = first_posted(conn, deal["id"])
+        if posted and not conn.execute("SELECT 1 FROM invoices WHERE deal_id = ?", (deal["id"],)).fetchone():
+            add(posted.isoformat(), "posted but not invoiced", deal, "draft the invoice")
+    for inv in conn.execute("SELECT i.*, d.brand FROM invoices i JOIN deals d ON d.id = i.deal_id"):
+        inv = dict(inv)
+        state = invoice_state(conn, inv, day)
+        if state["balance"] <= 0.005:
+            continue
+        deal = {"id": inv["deal_id"], "brand": inv["brand"]}
+        add(inv["due"], f"invoice {inv['number']} due", deal, money(state["balance"], inv["currency"]))
+        promise = conn.execute("SELECT by_day FROM events WHERE invoice_id = ? AND kind = 'promise' "
+                               "ORDER BY on_day DESC, id DESC LIMIT 1", (inv["id"],)).fetchone()
+        if promise and promise["by_day"]:
+            add(promise["by_day"], f"payment promised: invoice {inv['number']}", deal)
+    items.extend(tax_due_items(day, until))
+    items.sort(key=lambda row: (row["date"], row["what"]))
+    overdue = sum(1 for row in items if row["status"] == "overdue")
+    emit(args, {"summary": f"{count(len(items), 'item')} through {until.isoformat()}, {overdue} overdue",
+                "items": items or "nothing due"},
+         ["creator chase", "creator deal list"] if items else ["creator deal list"])
+
+
+def cmd_chase(args):
+    conn = store()
+    day = today(args)
+    groups: dict[str, dict] = {}
+    holds = []
+    for inv in conn.execute("SELECT i.*, d.brand, d.agency, d.late_fee FROM invoices i JOIN deals d ON d.id = i.deal_id "
+                            "ORDER BY i.due"):
+        inv = dict(inv)
+        state = invoice_state(conn, inv, day)
+        if state["balance"] <= 0.005 or parse_date(inv["due"]) >= day:
+            continue
+        payer = inv["agency"] or inv["brand"]
+        events = [dict(e) for e in conn.execute("SELECT * FROM events WHERE invoice_id = ? ORDER BY on_day, id",
+                                                (inv["id"],))]
+        promises = [e for e in events if e["kind"] == "promise"]
+        reminders = [e for e in events if e["kind"] == "reminder" and e["on_day"] >= inv["due"]]
+        flags = []
+        if open_disputes(conn, inv["id"]):
+            holds.append({"payer": payer, "invoice": inv["number"], "reason": "disputed; settle the question first",
+                          "until": "resolved"})
+            continue
+        if promises and parse_date(promises[-1]["by_day"]) >= day:
+            holds.append({"payer": payer, "invoice": inv["number"], "reason": "payment promised",
+                          "until": promises[-1]["by_day"]})
+            continue
+        if promises:
+            flags.append(f"promise for {promises[-1]['by_day']} was not kept")
+        if reminders and (day - parse_date(reminders[-1]["on_day"])).days < 7:
+            holds.append({"payer": payer, "invoice": inv["number"], "reason": "reminder sent less than 7 days ago",
+                          "until": (parse_date(reminders[-1]["on_day"]) + timedelta(days=7)).isoformat()})
+            continue
+        group = groups.setdefault(payer, {"payer": payer, "agency": bool(inv["agency"]), "brand": inv["brand"],
+                                          "lines": [], "total": Decimal("0"), "currency": inv["currency"],
+                                          "step": 1, "flags": [], "late_fee": inv["late_fee"] or ""})
+        group["lines"].append(f"{inv['number']} ({money(state['balance'], inv['currency'])}, due {inv['due']}, "
+                              f"{state['overdue_days']} days)")
+        group["total"] += cents(state["balance"])
+        group["step"] = max(group["step"], len(reminders) + 1)
+        group["flags"] += flags
+        group["oldest_days"] = max(group.get("oldest_days", 0), state["overdue_days"])
+        group.setdefault("first_number", inv["number"])
+    rows = []
+    tones = ("gentle", "neutral", "firm")
+    for payer, g in groups.items():
+        late_history = conn.execute(
+            "SELECT COUNT(*) FROM invoices i JOIN deals d ON d.id = i.deal_id WHERE COALESCE(NULLIF(d.agency, ''), d.brand) = ? "
+            "AND (SELECT MAX(on_day) FROM income WHERE invoice_id = i.id) > i.due", (payer,)).fetchone()[0]
+        step = g["step"]
+        if step > 3:
+            tone, subject, pay_by = "owner", "", ""
+            next_step = ("Three reminders have gone. The owner decides what comes next: a call, the brand's own "
+                         "contact, the platform's dispute route or small claims.")
+        else:
+            tone = tones[max(step - 1, 1 if late_history >= 2 else 0)]
+            pay_by = add_business_days(day, 5).isoformat() if tone == "firm" else ""
+            number_ = g["first_number"] if len(g["lines"]) == 1 else f"{g['first_number']} and others"
+            total = money(g["total"], g["currency"])
+            subject = {"gentle": f"Invoice {number_}: checking on payment",
+                       "neutral": f"Second note: invoice {number_} for {total}",
+                       "firm": f"Invoice {number_} is {g['oldest_days']} days past due: please pay by {pay_by}"}[tone]
+            next_step = {"gentle": "Invoice facts, how to pay, and a request for the expected payment date.",
+                         "neutral": "Follow up on the first note; ask who handles payment and whether a PO or form is missing."
+                                    + (" Ask whether the brand has paid the agency." if g["agency"] else ""),
+                         "firm": "One pay-by date. Copy the finance contact. Mention a late fee only if the contract has one"
+                                 + (f" ({g['late_fee']})." if g["late_fee"] else ".")}[tone]
+        if late_history >= 2:
+            g["flags"].append(f"paid late {late_history} times before")
+        rows.append({"payer": payer, "invoices": "; ".join(g["lines"]), "total": money(g["total"], g["currency"]),
+                     "step": step, "tone": tone, "subject": subject, "pay_by": pay_by, "write": next_step,
+                     "flags": "; ".join(g["flags"])})
+    rows.sort(key=lambda r: -int(r["step"]))
+    emit(args, {"summary": f"{count(len(rows), 'payer')} to chase, {count(len(holds), 'hold')}",
+                "chase": rows or ("nothing to send today" if holds else "nothing overdue"), "holds": holds or "none",
+                "rules": "One reminder per payer listing every overdue invoice. Seven days between reminders. "
+                         "Never threaten a step the owner has not decided. The owner sends."},
+         ["creator lint <reminder file> --kind reminder --deal <id>",
+          "creator invoice log <number> reminder --note \"<what was sent>\""] if rows else ["creator due"])
+
+
+# ── Contract checklist ───────────────────────────────────────────────────
+
+WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                "ten": 10, "twelve": 12, "eighteen": 18, "twenty-four": 24, "thirty": 30, "sixty": 60, "ninety": 90}
+
+
+NUMBER_WORD = (r"\b(?:[a-z]+-)?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+               r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+               r"hundred)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s*\((\d+)\)")
+
+
+def sentences(text: str) -> list[str]:
+    """Clauses one by one. Spelled-out numbers with figures, such as
+    'sixty (60)', become the figure; short headings join the next clause."""
+    text = re.sub(NUMBER_WORD, r"\1", text, flags=re.I)
+    parts = re.split(r"(?<=[.;!?])\s+|\n\s*\n|\n(?=\s*(?:\d+(?:\.\d+)*[.)]?\s|[a-z][.)]\s|[-*]\s))", text)
+    out, carry = [], ""
+    for part in (re.sub(r"\s+", " ", p).strip() for p in parts if p and p.strip()):
+        if len(part.split()) <= 3 and not re.search(r"\bnet ?\d", part, re.I):
+            carry = f"{carry} {part}".strip()
+            continue
+        out.append(f"{carry} {part}".strip() if carry else part)
+        carry = ""
+    if carry:
+        out.append(carry)
+    return out
+
+
+def to_int(token: str) -> int | None:
+    token = token.lower()
+    return int(token) if token.isdigit() else WORD_NUMBERS.get(token)
+
+
+def contract_terms(found: dict[str, list[str]], whole_text: str) -> dict:
+    terms = {}
+    text = " ".join(sentences(whole_text))
+    net = re.search(r"\bnet[- ]?(\d{1,3})\b", text, re.I) or re.search(
+        r"within (\d{1,3}) (?:calendar |business )?days (?:of|after|from|following) (?:the )?(?:receipt of )?"
+        r"(?:a |an |the |each )?(?:valid |undisputed |correct )?invoice", text, re.I)
+    if net:
+        terms["payment_days"] = int(net.group(1))
+    usage = " ".join(found.get("usage-rights", []))
+    if re.search(r"perpetu|in perpetuity|forever", usage, re.I):
+        terms["usage"] = "perpetual"
+    else:
+        match = re.search(r"(\d{1,3}|one|two|three|six|twelve|eighteen|twenty-four) ?(?:-| )?(month|year)s?", usage, re.I)
+        if match and to_int(match.group(1)):
+            terms["usage_months"] = to_int(match.group(1)) * (12 if match.group(2).lower() == "year" else 1)
+    exclusive = " ".join(found.get("exclusivity", []))
+    match = re.search(r"(\d{1,3}|one|two|three|six|twelve|thirty|sixty|ninety) ?(?:-| )?(day|month|year)s?", exclusive, re.I)
+    if match and to_int(match.group(1)):
+        unit, amount = match.group(2).lower(), to_int(match.group(1))
+        if unit == "day":
+            terms["exclusivity_days"] = amount
+        else:
+            terms["exclusivity_months"] = amount * (12 if unit == "year" else 1)
+    revisions = " ".join(found.get("revisions", []))
+    if re.search(r"unlimited|until (?:the )?\w+ is (?:fully )?satisfied", revisions, re.I):
+        terms["revisions"] = "unlimited"
+    else:
+        match = re.search(r"(\d+|one|two|three|four|five) (?:rounds? of )?(?:revisions?|rounds?)", revisions, re.I)
+        if match and to_int(match.group(1)):
+            terms["revisions"] = to_int(match.group(1))
+    kill = " ".join(found.get("kill-fee", []))
+    match = re.search(r"(\d{1,3}) ?%", kill)
+    if match:
+        terms["kill_fee_pct"] = int(match.group(1))
+    live = " ".join(found.get("deliverables", []))
+    match = re.search(r"(?:remain|stay|kept|keep) (?:live|up|posted|published) for (?:at least |a minimum of )?"
+                      r"(\d{1,3}|thirty|sixty|ninety|six|twelve) (day|month|year)s?", live, re.I)
+    if match and to_int(match.group(1)):
+        terms["live_for"] = f"{to_int(match.group(1))} {match.group(2).lower()}s"
+    return terms
+
+
+def cmd_contract(args):
+    checklist = data("contract-checklist")
+    text = read_document(args.file)
+    if not text.strip():
+        raise Failure("empty", f"{args.file} has no readable text. A scanned PDF needs the text first.")
+    parts = sentences(text)
+    rows, questions, found_by = [], [], {}
+    for item in checklist["items"]:
+        matches = [s for s in parts if any(re.search(p, s, re.I) for p in item["look_for"])]
+        found_by[item["id"]] = matches
+        flags, quote = [], ""
+        for risky in item["risky"]:
+            for s in matches:
+                if re.search(risky["pattern"], s, re.I):
+                    flags.append(risky["flag"])
+                    quote = quote or s
+                    break
+        if flags:
+            status = "flag"
+        elif matches:
+            status = "found"
+        else:
+            status = "missing" if item["missing"] else "absent"
+        quote = quote or (matches[0] if matches else "")
+        rows.append({"clause": item["id"], "status": status, "flags": "; ".join(flags),
+                     "note": item["missing"] if status == "missing" else "",
+                     "quote": quote[:240] + ("…" if len(quote) > 240 else "")})
+        if status in ("flag", "missing"):
+            questions += [f"{item['title']}: {q}" for q in item["questions"]]
+    terms = contract_terms(found_by, text)
+    if terms.get("payment_days", 0) >= 60:
+        for row in rows:
+            if row["clause"] == "payment-terms" and "60 days" not in row["flags"]:
+                row["flags"] = "; ".join(filter(None, [row["flags"], "60 days or longer to pay"]))
+                row["status"] = "flag"
+    out = {"summary": (f"{sum(r['status'] == 'flag' for r in rows)} flagged, "
+                       f"{sum(r['status'] == 'missing' for r in rows)} missing, "
+                       f"{sum(r['status'] == 'found' for r in rows)} found without a flag"),
+           "clauses": rows, "terms": terms or "none extracted", "questions": questions or "none",
+           "note": "A reading aid for the owner, not legal advice. Every clause still needs reading in full; "
+                   "a lawyer reviews anything large, long or unusual."}
+    if args.deal is not None:
+        conn = store()
+        deal = deal_row(conn, args.deal)
+        differences = []
+        for key, column, label in (("payment_days", "terms_days", "payment days"),
+                                   ("usage_months", "usage_months", "usage months"),
+                                   ("exclusivity_days", "exclusivity_days", "exclusivity days"),
+                                   ("revisions", "revisions", "revision rounds")):
+            if key in terms and deal.get(column) is not None and terms[key] != deal[column]:
+                differences.append(f"{label}: contract says {terms[key]}, the deal record says {deal[column]}")
+        out["differences"] = differences or "none"
+    emit(args, out, ["creator lint <redline email> --kind reply --sources " + args.file,
+                     "creator deal set <id> --terms <days> --usage-months <n> --revisions <n>"])
+
+
+# ── Rate card ────────────────────────────────────────────────────────────
+
+VIEW_COLUMNS = ("views", "plays", "downloads", "streams", "opens", "unique opens", "impressions", "reach")
+
+
+def parse_count(value) -> float | None:
+    text = str(value or "").strip().replace(",", "")
+    match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([kKmM]?)", text)
+    if not match:
+        return None
+    return float(match.group(1)) * {"": 1, "k": 1e3, "m": 1e6}[match.group(2).lower()]
+
+
+def read_table(path: str) -> list[dict]:
+    file = Path(path)
+    if file.suffix.lower() == ".xlsx":
+        try:
+            from openpyxl import load_workbook
+        except ImportError:
+            raise Failure("unsupported", "Reading .xlsx needs openpyxl; save the sheet as CSV.") from None
+        sheet = load_workbook(file, read_only=True, data_only=True).active
+        values = [["" if c is None else str(c) for c in row] for row in sheet.iter_rows(values_only=True)]
+        header = values[0] if values else []
+        return [dict(zip(header, row)) for row in values[1:]]
+    try:
+        text = file.read_bytes().decode("utf-8-sig", "replace")
+    except OSError as error:
+        raise Failure("unreadable", f"Could not read {path}: {error.strerror or error}.") from None
+    delimiter = "\t" if text.count("\t") > text.count(",") else (";" if text.count(";") > text.count(",") else ",")
+    return list(csv.DictReader(io.StringIO(text), delimiter=delimiter))
+
+
+def pick_column(header, wanted: str | None, choices) -> str | None:
+    lowered = {h.strip().lower(): h for h in header if h}
+    if wanted:
+        if wanted.strip().lower() not in lowered:
+            raise Usage(f"No column {wanted!r}. Columns: {', '.join(h for h in header if h)}.")
+        return lowered[wanted.strip().lower()]
+    for choice in choices:
+        if choice in lowered:
+            return lowered[choice]
+    for choice in choices:
+        for low, original in lowered.items():
+            if choice in low and "rate" not in low and "%" not in low:
+                return original
+    return None
+
+
+def views_from_file(args) -> tuple[list[float], dict]:
+    rows = read_table(args.file)
+    if not rows:
+        raise Failure("empty", f"{args.file} has no rows.")
+    header = list(rows[0].keys())
+    column = pick_column(header, args.column, VIEW_COLUMNS)
+    if not column:
+        raise Usage(f"No views column found. Name it with --column. Columns: {', '.join(h for h in header if h)}.")
+    dated = pick_column(header, None, ("video publish time", "publish time", "published", "date", "publish date"))
+    first = header[0]
+    kept = [r for r in rows if str(r.get(first, "")).strip().lower() not in ("total", "totals")]
+    if args.last and dated:
+        kept.sort(key=lambda r: str(r.get(dated) or ""), reverse=True)
+    picked = [r for r in kept if parse_count(r.get(column)) is not None]
+    if args.last:
+        picked = picked[:args.last]
+    views = [parse_count(r[column]) for r in picked]
+    extra = {"column": column, "rows_skipped": len(rows) - len(picked) if not args.last else len(kept) - len(picked)}
+    likes = pick_column(header, None, ("likes",))
+    comments = pick_column(header, None, ("comments", "comments added"))
+    if likes or comments:
+        engaged = sum((parse_count(r.get(likes)) or 0) + (parse_count(r.get(comments)) or 0) for r in picked)
+        if sum(views):
+            extra["engagement_rate"] = f"{engaged / sum(views) * 100:.2f}% of views (likes and comments)"
+    if args.last and not dated:
+        extra["note"] = "No date column: took the first rows as given. Sort the export by date first."
+    return views, extra
+
+
+def views_from_log(conn) -> list[float]:
+    rows = conn.execute("SELECT deliverable_id, views FROM events WHERE kind = 'stats' AND views IS NOT NULL "
+                        "ORDER BY on_day, id").fetchall()
+    latest = {}
+    for row in rows:
+        latest[row["deliverable_id"]] = row["views"]
+    return [float(v) for v in latest.values()]
+
+
+def parse_range(value: str, label: str) -> tuple[float, float]:
+    match = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(?:-|to)?\s*(\d+(?:\.\d+)?)?\s*", value or "")
+    if not match:
+        raise Usage(f"{label} must be a number or a range such as 20-35.")
+    low = float(match.group(1))
+    high = float(match.group(2)) if match.group(2) else low
+    if low <= 0 or high < low:
+        raise Usage(f"{label} must be positive, low first.")
+    return low, high
+
+
+def cmd_rates(args):
+    conn = store()
+    prefs = settings(conn)
+    asked = args.views or args.file or args.from_log
+    if not asked and args.cpm:
+        raise Usage("Give the views to price from: --views, --file or --from-log.", args.usage)
+    if not asked:
+        card = [{"deliverable": r["label"], "low": money(r["low"], r["currency"]), "high": money(r["high"], r["currency"]),
+                 "basis": r["basis"], "saved": r["saved"][:10]} for r in conn.execute("SELECT * FROM rates ORDER BY low")]
+        emit(args, {"summary": count(len(card), "saved rate"), "card": card or "none saved",
+                    "floor": prefs.get("floor") or (card and card[0]["low"]) or "not set"},
+             ["creator rates --views <comma-separated recent views> --cpm <low-high> --label <deliverable> --save"])
+        return
+    if not args.cpm:
+        raise Usage("Give the CPM range you chose, such as --cpm 20-35 (price per 1,000 views). "
+                    "This skill holds no market rates; the numbers are the owner's.", args.usage)
+    cpm_low, cpm_high = parse_range(args.cpm, "--cpm")
+    extra = {}
+    if args.views:
+        views = [parse_count(v) for v in args.views.split(",")]
+        if any(v is None for v in views):
+            raise Usage("--views must be numbers separated by commas.")
+    elif args.file:
+        views, extra = views_from_file(args)
+    else:
+        views = views_from_log(conn)
+    if not views:
+        raise Failure("no_views", "No view counts to work from. Log stats with `creator deliverable log <id> stats "
+                                  "--views <n>` or give --views.")
+    expected = median(views)
+    currency = (args.currency or prefs["currency"]).upper()
+    base_low, base_high = cents(expected / 1000 * cpm_low), cents(expected / 1000 * cpm_high)
+    lines = [{"item": f"base: {args.label}", "low": money(base_low, currency), "high": money(base_high, currency),
+              "how": f"median views {expected:,.0f} / 1,000 x CPM {cpm_low:g} to {cpm_high:g}"}]
+    total_low, total_high = base_low, base_high
+    for label, pct, months in (("usage rights", args.usage_pct, args.usage_months),
+                               ("paid amplification", args.whitelist_pct, args.whitelist_months),
+                               ("exclusivity", args.exclusivity_pct, args.exclusivity_months)):
+        if pct is None:
+            continue
+        pct_value = number(pct, f"--{label} percent")
+        span = whole(months, f"months for {label}") if months is not None else 1
+        low, high = cents(base_low * Decimal(str(pct_value)) / 100 * span), cents(base_high * Decimal(str(pct_value)) / 100 * span)
+        lines.append({"item": f"{label}, {span} month{'s' if span != 1 else ''}", "low": money(low, currency),
+                      "high": money(high, currency), "how": f"{pct_value:g}% of base per month x {span}"})
+        total_low, total_high = total_low + low, total_high + high
+    if args.rush_pct is not None:
+        pct_value = number(args.rush_pct, "--rush-pct")
+        low, high = cents(base_low * Decimal(str(pct_value)) / 100), cents(base_high * Decimal(str(pct_value)) / 100)
+        lines.append({"item": "rush", "low": money(low, currency), "high": money(high, currency),
+                      "how": f"{pct_value:g}% of base"})
+        total_low, total_high = total_low + low, total_high + high
+    quote_low = total_low.quantize(Decimal("1"), ROUND_HALF_UP)
+    quote_high = total_high.quantize(Decimal("1"), ROUND_HALF_UP)
+    out = {"audience": {"items": len(views), "median": f"{expected:,.0f}", "mean": f"{mean(views):,.0f}",
+                        "lowest": f"{min(views):,.0f}", "highest": f"{max(views):,.0f}",
+                        "basis": "median, so one viral video does not set the price"},
+           "lines": lines,
+           "quote": {"low": money(quote_low, currency), "high": money(quote_high, currency)},
+           "note": "Every number comes from the owner's metrics and chosen percentages. The skill holds no market rates."}
+    out["audience"].update(extra)
+    if len(views) < 3:
+        out["audience"]["caution"] = f"Only {count(len(views), 'item')}; a median of so few is shaky. Use more items."
+    if args.save:
+        basis = (f"median {expected:,.0f} of {len(views)}, CPM {cpm_low:g}-{cpm_high:g}"
+                 + "".join(f", {line['item']}" for line in lines[1:]))
+        conn.execute("INSERT OR REPLACE INTO rates (label, low, high, currency, basis, saved) VALUES (?, ?, ?, ?, ?, ?)",
+                     (args.label, float(quote_low), float(quote_high), currency, basis, now()))
+        conn.commit()
+        out["saved"] = args.label
+    emit(args, out, ["creator rates", "creator setup --floor <lowest cash fee you accept>"])
+
+
+# ── Disclosure check ─────────────────────────────────────────────────────
+
+CLEAR = {
+    "ad": r"#ad\b|(?<![\w#])ad:|^\s*ad\b|\badvertisement\b|\bpaid ad\b|\bthis is an ad\b|\bthis (?:video|post|episode|newsletter) is an ad",
+    "sponsored": r"#sponsored\b|(?<!not )(?<!n't )(?<!un)\bsponsored\b|\bsponsor(?:ed|ing) (?:this|today's)|\bthanks to [\w .&'-]{1,40} for sponsoring",
+    "paid": r"\bpaid partnership\b|\bpaid promotion\b|\bi (?:was|am|got|get|'m) paid\b|\bpaid me\b|\bpaying me\b|\bin a paid (?:partnership|collaboration)",
+    "gifted": r"\b(?:sent|gave|gifted) (?:me|us)(?: this| these| it| them)?(?: for)? free\b|\bfree (?:product|sample|trial|stay|meal|trip) (?:from|courtesy of)\b|\bgifted by \w+|\bfor the free (?:product|sample|trip|stay)\b",
+    "affiliate": r"\bpaid links?\b|\bi (?:may )?earn (?:a )?(?:small )?commission\b|\bearn from qualifying purchases\b|\bcommission (?:if|when) you (?:buy|purchase)\b",
+    "own": r"\bmy (?:own )?(?:brand|company|business|shop|store|product|course|book)\b|\bi (?:own|founded|co-founded|run|started) (?:this|the company|this company|this brand)\b",
+    "relationship": r"\bmy (?:employer|husband|wife|partner|sister|brother|mom|mother|dad|father|friend|cousin)(?:'s)?\b|\bi work (?:for|at)\b",
+}
+NEEDS = {"paid": ("ad", "sponsored", "paid"), "gifted": ("ad", "sponsored", "paid", "gifted"),
+         "affiliate": ("ad", "sponsored", "paid", "affiliate"), "own-brand": ("own", "ad", "sponsored"),
+         "relationship": ("relationship", "ad", "sponsored", "paid")}
+WEAK = (
+    (r"#sp\b", "'sp' is vague"), (r"#spon\b", "'spon' is vague"), (r"#?\bcollab\b", "'collab' is vague"),
+    (r"#partner\b", "'#partner' is ambiguous"), (r"#?\bambassador\b", "'ambassador' alone is ambiguous"),
+    (r"#thank(?:s|you)\b", "a 'thanks' does not say what was received"), (r"#comped\b", "'#comped' is not clear"),
+    (r"#hosted\b", "'#hosted' is not clear"), (r"(?<!paid )\baffiliate links?\b", "'affiliate link' alone may not be understood"),
+    (r"\bcommissionable\b", "'commissionable link' is probably not clear"), (r"#gifted\b|^\s*gifted\b", "'Gifted' alone, without the brand, is ambiguous"),
+)
+AFFILIATE_HOSTS = ("amzn.to", "amzn.com", "shareasale.com", "awin1.com", "go.skimresources.com", "rstyle.me", "shopstyle.it",
+                   "liketk.it", "shopltk.com", "howl.me", "click.linksynergy.com", "anrdoezrs.net", "jdoqocy.com",
+                   "tkqlhce.com", "dpbolvw.net", "kqzyfj.com", "pxf.io", "sjv.io", "geni.us", "magik.ly")
+FIRST_PERSON_USE = r"\bi(?:'ve| have)? (?:been )?(?:use|using|used|love using|wear|wearing|tried|tested|drink|eat|take|taking)\b|\bmy go-to\b|\bin my (?:daily )?routine\b|\bi swear by\b"
+CLAIMS = r"\bcures?\b|\btreats?\b|\bheals?\b|\bclinically (?:proven|tested)\b|\bguaranteed? (?:results|income|returns|weight loss)\b|\blose \d+ (?:pounds|lbs|kg)\b|\bget rich\b|\brisk[- ]free\b"
+
+
+def is_affiliate_link(url: str) -> bool:
+    host = host_of(url)
+    if in_list(host, AFFILIATE_HOSTS):
+        return True
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return False
+    return bool(re.search(r"(?:^|&)(?:tag|ref|aff|affid|affiliate|aff_id|partner|irclickid|ranmid)=", parts.query.lower())
+                or re.search(r"/(?:ref|aff|affiliate|partner)/", parts.path.lower()))
+
+
+def cmd_disclose(args):
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    book = rules("disclosure")
+    book.require(day)
+    text = read_document(args.draft)
+    if not text.strip():
+        raise Failure("empty", f"{args.draft} is empty.")
+    kinds = [k.strip() for k in args.kind.split(",") if k.strip()]
+    bad = [k for k in kinds if k not in KINDS]
+    if bad or not kinds:
+        raise Usage(f"--kind takes {', '.join(KINDS)} (comma-separated), not {', '.join(bad) or 'nothing'}.")
+    kinds = [k for k in kinds if k != "none"]
+    platform = args.platform.lower()
+    fmt = (args.format or {"youtube": "video", "tiktok": "short", "instagram": "caption", "blog": "blog",
+                           "newsletter": "newsletter", "podcast": "podcast"}.get(platform, "post")).lower()
+    if platform not in PLATFORMS:
+        raise Usage(f"--platform must be one of {', '.join(PLATFORMS)}.")
+    if fmt not in FORMATS:
+        raise Usage(f"--format must be one of {', '.join(FORMATS)}.")
+    if args.ai and args.ai not in AI_CHOICES:
+        raise Usage(f"--ai must be one of {', '.join(AI_CHOICES)}.")
+    errors, warnings, manual, cited = [], [], [], set()
+
+    def need(rule_id: str) -> str:
+        cited.add(rule_id)
+        return book.get(rule_id, day)["source"]["cite"]
+
+    lines = text.splitlines()
+    first_line = next((line for line in lines if line.strip()), "")
+    brand = args.brand
+    clear_patterns = dict(CLEAR)
+    if brand:
+        joined = re.escape(norm(brand))
+        clear_patterns["brand_tag"] = rf"#?{joined}\s?(?:partner|ambassador)\b|\b{re.escape(brand)} (?:partner|ambassador)\b"
+    hits = []
+    for key, pattern in clear_patterns.items():
+        for match in re.finditer(pattern, text, re.I | re.M):
+            hits.append((match.start(), key, match.group(0)))
+    hits.sort()
+    weak = [(why, m.group(0)) for pattern, why in WEAK for m in re.finditer(pattern, text, re.I | re.M)]
+    if kinds:
+        need("ftc-material-connection")
+        accepted = set().union(*(NEEDS[k] for k in kinds)) | ({"brand_tag"} if brand else set())
+        usable = [h for h in hits if h[1] in accepted]
+        if not usable:
+            if weak:
+                errors.append(f"Only vague wording ({'; '.join(sorted({w for w, _ in weak}))}). Use 'Ad', 'Sponsored', "
+                              f"'Paid partnership with {brand or 'Brand'}' or a plain sentence ({need('ftc-wording')}).")
+            else:
+                errors.append(f"No clear disclosure of the {', '.join(kinds)} connection ({need('ftc-material-connection')}).")
+        else:
+            position, key, found = usable[0]
+            line_no = text[:position].count("\n")
+            first_index = next((i for i, line in enumerate(lines) if line.strip()), 0)
+            if fmt in ("caption", "post", "story", "short") and line_no > first_index:
+                errors.append(f"The disclosure ('{found.strip()}') is not in the first line. Text after a 'more' cut is easy "
+                              f"to miss; put it at the start ({need('ftc-not-behind-more')}).")
+            line_text = lines[line_no] if line_no < len(lines) else ""
+            if found.strip().startswith("#") and len(re.findall(r"#\w+", line_text)) >= 3 \
+                    and not line_text.strip().lower().startswith(found.strip().lower()):
+                errors.append(f"'{found.strip()}' is mixed into a group of hashtags. Put it on its own, at the start "
+                              f"({need('ftc-placement')}).")
+            if fmt in ("video", "short", "podcast", "live") and brand:
+                mention = re.search(re.escape(brand), text, re.I)
+                if mention and mention.start() < position and re.search(r"[.!?\n]", text[mention.start():position]):
+                    errors.append(f"{brand} is mentioned before the disclosure. Disclose at or before the first mention "
+                                  f"({need('ftc-placement')}).")
+            elif fmt in ("video", "podcast") and position > len(text) * 0.25:
+                warnings.append(f"The disclosure comes late in the script. Near the beginning is better ({need('ftc-placement')}).")
+            if fmt in ("blog", "newsletter", "description") and position > max(len(first_line), len(text) * 0.15):
+                warnings.append(f"The disclosure is not near the top. In the middle or at the end it is easier to miss "
+                                f"({need('ftc-placement')}).")
+        if weak and usable:
+            warnings.append("Also uses vague terms (" + "; ".join(sorted({w for w, _ in weak})) + "); the clear "
+                            f"disclosure is what counts ({need('ftc-wording')}).")
+        if fmt == "video":
+            marker = re.search(r"[\[(](?:on[- ]screen|text|overlay|super|lower third|graphic|title card)[^\])]*"
+                               r"(?:ad|sponsor|paid|partner|gift|free)[^\])]*[\])]", text, re.I)
+            if not marker:
+                manual.append(f"Add an on-screen disclosure ('Paid partnership with {brand or 'Brand'}' or 'Ad') while the "
+                              f"segment plays; disclose both spoken and on screen ({need('ftc-clear-and-conspicuous')}).")
+        if fmt == "description":
+            warnings.append(f"A disclosure only in the description is easy to miss; disclose in the video too "
+                            f"({need('ftc-placement')}).")
+        if fmt == "live":
+            manual.append(f"Repeat the disclosure during the stream, or keep it on screen throughout ({need('ftc-placement')}).")
+        if fmt == "story":
+            manual.append(f"Put the disclosure over the image, large enough and long enough to read ({need('ftc-placement')}).")
+        if fmt == "podcast":
+            manual.append(f"An obviously commercial read needs no payment disclosure, but say it in your own voice only if it "
+                          f"is your view, and disclose again in any social post about it ({need('ftc-each-post')}).")
+        manual.append(f"The platform's label helps but is not enough by itself ({need('ftc-platform-tools')}).")
+    links = URL.findall(text)
+    if "affiliate" in kinds or any(is_affiliate_link(u) for u in links):
+        need("ftc-affiliate-links")
+        link_notes = []
+        for index, line in enumerate(lines):
+            for url in URL.findall(line):
+                if "affiliate" not in kinds and not is_affiliate_link(url):
+                    continue
+                near = " ".join(lines[max(0, index - 1):index + 2])
+                if not re.search(CLEAR["affiliate"] + "|" + CLEAR["ad"] + "|" + CLEAR["sponsored"], near, re.I | re.M):
+                    link_notes.append(f"Put 'paid link' right next to {url[:80]} ({book.get('ftc-affiliate-links', day)['source']['cite']}).")
+                elif re.search(r"(?<!paid )\baffiliate links?\b", near, re.I) and not re.search(r"\bpaid links?\b|commission", near, re.I):
+                    link_notes.append(f"'Affiliate link' alone may not be understood; write 'paid link' by {url[:80]}.")
+        warnings += link_notes[:5] + ([f"... and {len(link_notes) - 5} more links like these."] if len(link_notes) > 5 else [])
+        if "affiliate" in kinds and not links:
+            manual.append("No links in the draft: check the final post has 'paid link' next to each affiliate link.")
+    if fmt in ("blog", "newsletter") and kinds and re.search(r"<a\b", text, re.I):
+        for tag in re.findall(r"<a\b[^>]*>", text, re.I):
+            href = re.search(r"href\s*=\s*[\"']([^\"']+)", tag, re.I)
+            if href and ("paid" in kinds or is_affiliate_link(href.group(1))) and not re.search(r"rel\s*=\s*[\"'][^\"']*(?:sponsored|nofollow)", tag, re.I):
+                warnings.append(f"Add rel=\"sponsored\" to the link to {host_of(href.group(1)) or href.group(1)[:60]} "
+                                f"({need('google-paid-links')}).")
+    if args.used == "no":
+        match = re.search(FIRST_PERSON_USE, text, re.I)
+        if match:
+            errors.append(f"Says '{match.group(0)}' but the owner has not used the product. Describe it without claiming "
+                          f"use ({need('ftc-honest-use')}).")
+    claim = re.search(CLAIMS, text, re.I)
+    if claim:
+        warnings.append(f"'{claim.group(0)}' is a claim that needs proof from the brand, and endorsers can be liable for "
+                        f"it ({need('ftc-endorser-liability')}).")
+    flags = []
+    platform_rules = book.in_force(day, kind="platform", platform=platform)
+    for rule in platform_rules:
+        cited.add(rule["id"])
+        value, why = "", rule["summary"]
+        if "applies_to" in rule:
+            if any(k in rule["applies_to"] for k in kinds):
+                value = "on"
+            elif any(k in rule.get("ask_for", []) for k in kinds):
+                value = "decide"
+            else:
+                value = "off"
+        elif "realistic" in rule:
+            if args.ai is None:
+                value = "answer --ai"
+                manual.append("Answer the AI question: does the content show a realistic person, event or scene made or "
+                              "changed with AI, or use AI music? (--ai none|minor|realistic-person|altered-event|synthetic-scene|ai-music)")
+            else:
+                value = "on" if args.ai in rule["realistic"] else "off"
+        elif rule["id"] == "youtube-made-for-kids":
+            if args.kids is None:
+                value = "answer --kids"
+                errors.append(f"Every YouTube upload needs its audience set. Answer --kids yes|no ({rule['source']['cite']}).")
+            else:
+                value = "yes, made for kids" if args.kids == "yes" else "no, not made for kids"
+        elif rule["id"] == "google-paid-links":
+            value = "on" if kinds else "off"
+        flags.append({"platform": platform, "setting": rule["setting"], "value": value, "why": why[:200]})
+    if args.kids == "yes" and kinds:
+        warnings.append(f"Sponsored content for children gets extra scrutiny ({need('ftc-children')}).")
+    lint_errors, lint_warnings = lint(text)
+    errors += [f"lint: {e}" for e in lint_errors]
+    warnings += [f"style: {w}" for w in lint_warnings]
+    substantive = [w for w in warnings if not w.startswith("style: ")]
+    verdict = "fix" if errors else ("check" if substantive or any(f["value"] == "decide" for f in flags) else "pass")
+    sources = [{"rule": rule_id, "cite": book.get(rule_id, day)["source"]["cite"],
+                "url": book.get(rule_id, day)["source"]["url"]} for rule_id in sorted(cited)]
+    emit(args, {"verdict": verdict, "kinds": kinds or ["none"], "format": fmt,
+                "errors": errors or "none", "warnings": warnings or "none", "manual": manual or "none",
+                "flags": flags or "none for this platform", "sources": sources,
+                "note": f"US FTC rules and platform settings checked {book.checked}. The owner posts and sets the flags."},
+         [f"creator disclose {args.draft} --platform {platform} --kind {args.kind}"
+          + (" --kids <yes|no>" if platform == "youtube" and args.kids is None else "")
+          + (" --ai <answer>" if args.ai is None and platform in ("youtube", "instagram", "tiktok") else "")]
+         if verdict != "pass" else ["creator deliverable log <id> posted --url <link>"])
+
+
+# ── Draft lint ───────────────────────────────────────────────────────────
+
+THREATS = r"\b(?:lawyers?|attorneys?|courts?|small claims|collections?|collection agenc(?:y|ies)|legal action|sue|suing|lawsuit|credit (?:report|bureau)s?|police)\b"
+
+
+def deal_sources(conn, deal_id) -> str:
+    deal = deal_row(conn, deal_id)
+    parts = [f"{k}: {v}" for k, v in deal.items() if v is not None]
+    for inv in conn.execute("SELECT * FROM invoices WHERE deal_id = ?", (deal["id"],)):
+        balance = inv["amount"] - paid_on_invoice(conn, inv["id"])
+        parts.append(f"invoice {inv['number']} {inv['currency']} {inv['amount']:,.2f} {inv['amount']:g} sent {inv['sent']} "
+                     f"due {inv['due']} {parse_date(inv['due']).strftime('%d %B %Y %B %d')} balance {balance:,.2f} {balance:g}")
+    for d in conn.execute("SELECT * FROM deliverables WHERE deal_id = ?", (deal["id"],)):
+        parts.append(" ".join(str(v) for v in dict(d).values() if v is not None))
+    return "\n".join(parts)
+
+
+def cmd_lint(args):
+    text = read_document(args.draft)
+    errors, warnings = lint(text, max_words=args.max_words)
+    if args.kind == "reminder" and not args.owner_approved:
+        match = re.search(THREATS, text, re.I)
+        if match:
+            errors.append(f"mentions '{match.group(0)}'. Name a step like that only after the owner decides it; "
+                          "then pass --owner-approved")
+    if args.kind in ("reply", "pitch"):
+        match = re.search(r"\bguarantee(?:d|s)?\b[^.]{0,40}\b(?:views|sales|results|clicks|conversions|reach)\b", text, re.I)
+        if match:
+            warnings.append(f"'{match.group(0)}': never promise results the owner cannot control")
+    sources = ""
+    for path in args.sources or []:
+        sources += "\n" + read_document(path)
+    if args.deal is not None:
+        sources += "\n" + deal_sources(store(), args.deal)
+    numbers, names = unbacked(text, sources) if sources.strip() else ([], [])
+    out = {"ok": not errors, "errors": errors or "none", "warnings": warnings or "none"}
+    if sources.strip():
+        out["unbacked_numbers"] = numbers or "none"
+        out["unbacked_names"] = names or "none"
+    else:
+        out["note"] = "No sources given, so numbers and names were not checked. Pass --sources or --deal."
+    if numbers:
+        out["fix"] = "Every number in a draft must come from the message, the deal record or the owner."
+    emit(args, out, [f"creator lint {args.draft} --kind {args.kind} --sources <message or brief>"] if errors or numbers
+         else ["creator invoice log <number> reminder --note \"<what was sent>\""] if args.kind == "reminder"
+         else ["creator due"])
+
+
+# ── Taxes ────────────────────────────────────────────────────────────────
+
+def emancipation_day(year: int) -> date:
+    day = date(year, 4, 16)
+    return day - timedelta(days=1) if day.weekday() == 5 else day + timedelta(days=1) if day.weekday() == 6 else day
+
+
+def irs_due(day: date) -> tuple[date, str]:
+    """A tax deadline moved past weekends, federal holidays and DC
+    Emancipation Day, as 26 U.S.C. 7503 provides."""
+    original, reasons = day, []
+    while True:
+        rolled = parse_date(deadline(day, 0, roll=True)["due"])
+        if rolled != day:
+            holiday = us_federal_holidays(day.year).get(day)
+            reasons.append(holiday or day.strftime("%A"))
+            day = rolled
+        if day == emancipation_day(day.year):
+            reasons.append("District of Columbia Emancipation Day")
+            day += timedelta(days=1)
+            continue
+        if rolled == day:
+            break
+    return day, (f"moved from {original.isoformat()}: {', '.join(dict.fromkeys(reasons))}" if day != original else "")
+
+
+def tax_year(value, args) -> int:
+    year = whole(value, "--year") if value is not None else today(args).year
+    rules("tax").require(date(year, 1, 1))
+    return year
+
+
+def estimated_dates(year: int) -> list[dict]:
+    rule = rules("tax").in_force(date(year, 1, 1), topic="estimated_dates")[0]
+    out = []
+    for payment in rule["payments"]:
+        due, moved = irs_due(date(year + payment["year_offset"], payment["month"], payment["day"]))
+        out.append({"number": payment["number"], "due": due.isoformat(), "weekday": due.strftime("%A"), "moved": moved})
+    return out
+
+
+def cmd_tax_dates(args):
+    year = tax_year(args.year, args)
+    book = rules("tax")
+    rule = book.in_force(date(year, 1, 1), topic="estimated_dates")[0]
+    payments = estimated_dates(year)
+    file_by_rule = rule["file_by"]
+    file_by, moved = irs_due(date(year + file_by_rule["year_offset"], file_by_rule["month"], file_by_rule["day"]))
+    day = today(args)
+    upcoming = next((p for p in payments if parse_date(p["due"]) >= day), None)
+    who = book.in_force(date(year, 1, 1), topic="estimated_rules")[0]
+    roll = book.in_force(date(year, 1, 1), topic="roll")[0]
+    emit(args, {"tax_year": year, "payments": payments,
+                "next": f"payment {upcoming['number']} on {upcoming['due']}" if upcoming else "all passed for this year",
+                "skip_fourth": f"{rule['fourth_payment_note']} File-by date: {file_by.isoformat()}"
+                               + (f" ({moved})" if moved else "") + ".",
+                "who_pays": who["summary"], "roll": roll["summary"],
+                "sources": [rule["source"]["cite"], roll["source"]["cite"], who["source"]["cite"]],
+                "verify": "Check the dates on Form 1040-ES at irs.gov before paying. The owner pays; this skill never does."},
+         [f"creator tax setaside --year {year} --profit <expected net profit>", "creator due"])
+
+
+def cmd_tax_setaside(args):
+    year = tax_year(args.year, args)
+    book = rules("tax")
+    jan1 = date(year, 1, 1)
+    base_rule = book.in_force(jan1, topic="wage_base")
+    if not base_rule:
+        raise Failure("no_figures", f"No verified social security wage base for {year} yet. The IRS prints it on "
+                                    f"Form 1040-ES for {year}; this skill refuses to guess.")
+    rates_ = book.in_force(jan1, topic="se_rates")[0]
+    conn = store()
+    notes = []
+    if args.from_ledger:
+        gross = Decimal("0")
+        skipped = 0
+        for row in conn.execute("SELECT amount, currency FROM income WHERE substr(on_day, 1, 4) = ?", (str(year),)):
+            if row["currency"] != "USD":
+                skipped += 1
+                continue
+            gross += cents(row["amount"])
+        expenses = cents(number(args.expenses, "--expenses")) if args.expenses is not None else Decimal("0")
+        profit = gross - expenses
+        notes.append(f"Ledger income {money(gross, 'USD')} less expenses {money(expenses, 'USD')}"
+                     + (f"; {skipped} non-USD entries left out" if skipped else "") + ".")
+        if args.expenses is None:
+            notes.append("No --expenses given: profit equals income, so this overstates the tax.")
+    elif args.profit is not None:
+        profit = cents(number(args.profit, "--profit"))
+    else:
+        raise Usage("Give --profit (expected net profit for the year) or --from-ledger.", args.usage)
+    wages = cents(number(args.wages, "--wages")) if args.wages is not None else Decimal("0")
+    base = Decimal(str(base_rule[0]["amount"]))
+    net = cents(profit * Decimal(str(rates_["net_earnings_factor"])))
+    lines = [{"line": "net profit", "amount": money(profit, "USD"), "how": "Schedule C line 31, expected"},
+             {"line": "net earnings", "amount": money(net, "USD"), "how": "net profit x 92.35%"}]
+    if net < Decimal(str(rates_["minimum_net_earnings"])):
+        se_tax = medicare = social = deduction = Decimal("0")
+        notes.append("Net earnings under $400: no self-employment tax.")
+    else:
+        medicare = cents(net * Decimal(str(rates_["medicare_rate"])))
+        room = max(Decimal("0"), base - wages)
+        social = cents(min(net, room) * Decimal(str(rates_["social_security_rate"])))
+        se_tax = medicare + social
+        deduction = cents(se_tax * Decimal(str(rates_["deduction_share"])))
+        lines += [{"line": "Medicare part", "amount": money(medicare, "USD"), "how": "net earnings x 2.9%"},
+                  {"line": "social security part", "amount": money(social, "USD"),
+                   "how": f"smaller of net earnings and ({money(base, 'USD')} wage base for {year} less "
+                          f"{money(wages, 'USD')} wages) x 12.4%"},
+                  {"line": "self-employment tax", "amount": money(se_tax, "USD"), "how": "Medicare plus social security"},
+                  {"line": "deduction for half", "amount": money(deduction, "USD"), "how": "lowers income tax, not this tax"}]
+    total = se_tax
+    if args.status:
+        rule = book.in_force(jan1, topic="additional_medicare")[0]
+        threshold = Decimal(str(rule["thresholds"][args.status]))
+        over = max(Decimal("0"), net - max(Decimal("0"), threshold - wages))
+        extra = cents(over * Decimal(str(rule["rate"])))
+        if extra:
+            lines.append({"line": "additional Medicare tax", "amount": money(extra, "USD"),
+                          "how": f"0.9% of net earnings over {money(threshold, 'USD')} less wages (Form 8959)"})
+            total += extra
+    for label, rate in (("income tax (owner's rate)", args.income_rate), ("state tax (owner's rate)", args.state_rate)):
+        if rate is None:
+            continue
+        pct = Decimal(str(number(rate, label))).normalize()
+        amount = cents(max(Decimal("0"), profit - deduction) * pct / 100)
+        lines.append({"line": label, "amount": money(amount, "USD"),
+                      "how": f"{pct:f}% of net profit less the deduction; the rate is the owner's or the preparer's"})
+        total += amount
+    if args.income_rate is None:
+        notes.append("Income tax is not included. Add --income-rate with the rate the owner or their preparer uses.")
+    paid = cents(number(args.paid, "--paid")) if args.paid is not None else Decimal("0")
+    remaining = max(Decimal("0"), total - paid)
+    upcoming = [p for p in estimated_dates(year) if parse_date(p["due"]) >= today(args)]
+    who = book.in_force(jan1, topic="estimated_rules")[0]
+    share = (total / profit * 100).quantize(Decimal("0.1"), ROUND_HALF_UP) if profit > 0 else Decimal("0")
+    out = {"tax_year": year, "lines": lines, "set_aside": money(total, "USD"),
+           "share_of_profit": f"{share}% (set this share aside from each payment)",
+           "paid_so_far": money(paid, "USD"), "still_to_pay": money(remaining, "USD"),
+           "per_remaining_payment": (money(cents(remaining / len(upcoming)), "USD") + f" over {count(len(upcoming), 'payment')}"
+                                     if upcoming else "no payments left this year; pay with the return"),
+           "needs_estimates": f"Generally required when the tax owed after withholding and refundable credits is "
+                              f"{money(who['owe_threshold'], 'USD')} or more; run `creator tax dates` for the safe-harbor rule.",
+           "notes": notes or "none",
+           "sources": [rates_["source"]["cite"], base_rule[0]["source"]["cite"], who["source"]["cite"]],
+           "note": "An estimate for the owner and their tax preparer, not tax advice. US federal only."}
+    emit(args, out, [f"creator tax dates --year {year}", f"creator tax forms --year {year}"])
+
+
+def cmd_tax_forms(args):
+    year = tax_year(args.year, args)
+    book = rules("tax")
+    jan1 = date(year, 1, 1)
+    nec = book.in_force(jan1, topic="nec_threshold")
+    if not nec:
+        raise Failure("no_figures", f"No verified Form 1099-NEC threshold for {year}. From 2027 the IRS adjusts it for "
+                                    "inflation; check IRS.gov/InflationAdjustment.")
+    threshold = nec[0]["amount"]
+    royalty = book.in_force(jan1, topic="royalty_threshold")[0]
+    k_rule = book.in_force(jan1, topic="k_threshold")[0]
+    card = book.in_force(jan1, topic="card_payments")[0]
+    everything = book.in_force(jan1, topic="all_income")[0]
+    conn = store()
+    payers: dict[str, dict] = {}
+    channels: dict[str, dict] = {}
+    for row in conn.execute("SELECT * FROM income WHERE substr(on_day, 1, 4) = ? AND currency = 'USD'", (str(year),)):
+        p = payers.setdefault(row["payer"], {"total": Decimal("0"), "count": 0, "kinds": set(), "via": set()})
+        p["total"] += cents(row["amount"])
+        p["count"] += 1
+        p["kinds"].add(row["kind"])
+        via = (row["via"] or "").lower()
+        p["via"].add(via or "direct")
+        if via:
+            c = channels.setdefault(via, {"total": Decimal("0"), "count": 0})
+            c["total"] += cents(row["amount"])
+            c["count"] += 1
+    rows = []
+    for payer, p in sorted(payers.items(), key=lambda item: -item[1]["total"]):
+        app_only = all(v in CARD_OR_APP for v in p["via"])
+        if app_only:
+            expect = "paid by card or app: the payment company reports it on Form 1099-K, if over its threshold"
+        elif "royalty" in p["kinds"] and p["total"] >= royalty["amount"]:
+            expect = f"royalties of {money(royalty['amount'], 'USD')} or more: Form 1099-MISC box 2 likely"
+        elif p["total"] >= threshold:
+            expect = f"{money(threshold, 'USD')} or more: a Form 1099-NEC (or 1099-MISC) is likely"
+        else:
+            expect = f"under {money(threshold, 'USD')}: probably no form, still taxable"
+        rows.append({"payer": payer, "total": money(p["total"], "USD"), "payments": p["count"],
+                     "via": ", ".join(sorted(p["via"])), "expect": expect})
+    apps = []
+    for via, c in sorted(channels.items()):
+        if via not in CARD_OR_APP:
+            continue
+        over = c["total"] > k_rule["amount"] and c["count"] > k_rule["transactions"]
+        apps.append({"via": via, "total": money(c["total"], "USD"), "transactions": c["count"],
+                     "form_1099_k": "required" if over else "not required (may still come)"})
+    emit(args, {"tax_year": year, "summary": count(len(rows), "payer"), "payers": rows or "no income recorded",
+                "payment_apps": apps or "none", "thresholds": {
+                    "form_1099_nec": money(threshold, "USD"), "royalties_1099_misc": money(royalty["amount"], "USD"),
+                    "form_1099_k": f"more than {money(k_rule['amount'], 'USD')} and more than {k_rule['transactions']} transactions"},
+                "rules": [nec[0]["summary"], card["summary"], everything["summary"]],
+                "sources": [nec[0]["source"]["cite"], k_rule["source"]["cite"], card["source"]["cite"]],
+                "note": "Forms are the payer's duty. Report all income from the ledger, form or no form."},
+         [f"creator income list --year {year}", f"creator tax setaside --year {year} --from-ledger --expenses <amount>"])
+
+
+# ── Income ledger ────────────────────────────────────────────────────────
+
+def cmd_income_add(args):
+    conn = store()
+    day = parse_date(args.on, "--on") if args.on else today(args)
+    if args.kind not in INCOME_KINDS:
+        raise Usage(f"--kind must be one of {', '.join(INCOME_KINDS)}.")
+    amount = number(args.amount, "--amount", allow_zero=False)
+    currency = (args.currency or settings(conn)["currency"]).upper()
+    cursor = conn.execute("INSERT INTO income (on_day, amount, currency, payer, kind, via, note) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                          (day.isoformat(), amount, currency, args.payer.strip(), args.kind,
+                           args.via.lower() if args.via else None, args.note))
+    conn.commit()
+    emit(args, {"income": {"id": cursor.lastrowid, "on": day.isoformat(), "amount": money(amount, currency),
+                           "payer": args.payer, "kind": args.kind, "via": args.via or ""}},
+         [f"creator income list --year {day.year}"])
+
+
+def cmd_income_list(args):
+    conn = store()
+    year = whole(args.year, "--year") if args.year is not None else today(args).year
+    rows, by_month, totals = [], {}, {}
+    for row in conn.execute("SELECT * FROM income WHERE substr(on_day, 1, 4) = ? ORDER BY on_day, id", (str(year),)):
+        rows.append({"on": row["on_day"], "payer": row["payer"], "kind": row["kind"], "via": row["via"] or "",
+                     "amount": money(row["amount"], row["currency"])})
+        key = (row["on_day"][:7], row["currency"])
+        by_month[key] = by_month.get(key, Decimal("0")) + cents(row["amount"])
+        totals[row["currency"]] = totals.get(row["currency"], Decimal("0")) + cents(row["amount"])
+    emit(args, {"year": year, "summary": count(len(rows), "payment"), "income": rows or "none recorded",
+                "by_month": [{"month": m, "total": money(v, c)} for (m, c), v in sorted(by_month.items())] or "none",
+                "totals": {c: money(v, c) for c, v in totals.items()} or "none"},
+         [f"creator tax forms --year {year}", "creator income add --amount <n> --payer <payer> --kind brand"])
+
+
+# ── Command line ─────────────────────────────────────────────────────────
+
+def build():
+    top, common, sub = parser(CMD, "The back office of an independent creator: sponsor mail, deals, contracts, "
+                                   "rates, disclosure and US taxes. Drafts only; the owner sends, posts, signs and pays.")
+    nested = []
+
+    def group(name: str, help_: str):
+        p = sub.add_parser(name, parents=[common], help=help_)
+        return p.add_subparsers(dest="action", required=True)
+
+    def leaf(holder, name: str, help_: str, handler):
+        p = holder.add_parser(name, parents=[common], help=help_)
+        p.set_defaults(run=handler)
+        nested.append(p)
+        return p
+
+    p = sub.add_parser("setup", parents=[common], help="show or set the creator's name, currency, floor and brand rules")
+    p.add_argument("--name")
+    p.add_argument("--currency")
+    p.add_argument("--domain", help="the creator's own email domains, comma-separated")
+    p.add_argument("--floor", help="the lowest cash fee the creator accepts for one deliverable")
+    p.add_argument("--blocked", help="categories the creator never promotes, comma-separated")
+    p.set_defaults(run=cmd_setup)
+
+    p = sub.add_parser("screen", parents=[common], help="triage an inbound sponsorship message and screen it for scams")
+    p.add_argument("file", help="the message as .eml, or text with From/Reply-To/Subject lines first")
+    p.add_argument("--brand", help="the brand the message claims to write for")
+    p.add_argument("--attachment", action="append", help="an attachment name seen in the mailbox (repeatable)")
+    p.set_defaults(run=cmd_screen)
+
+    deal = group("deal", "the deal pipeline")
+    for name, handler, text in (("add", cmd_deal_add, "record a deal"), ("set", cmd_deal_set, "change a deal")):
+        p = leaf(deal, name, text, handler)
+        if name == "set":
+            p.add_argument("id", type=int)
+        p.add_argument("--brand", required=name == "add")
+        for flag in ("--agency", "--contact", "--rate", "--currency", "--terms", "--signed", "--usage-months",
+                     "--usage-scope", "--whitelisting-months", "--exclusivity", "--exclusivity-days", "--revisions",
+                     "--kill-fee", "--late-fee", "--note", "--stage"):
+            p.add_argument(flag)
+    p = leaf(deal, "list", "list deals", cmd_deal_list)
+    p.add_argument("--stage")
+    p.add_argument("--all", action="store_true")
+    p = leaf(deal, "show", "one deal with deliverables, invoices and dates", cmd_deal_show)
+    p.add_argument("id", type=int)
+    p = leaf(deal, "log", "add a note or call to a deal", cmd_deal_log)
+    p.add_argument("id", type=int)
+    p.add_argument("kind", choices=("note", "call", "email"))
+    p.add_argument("--on")
+    p.add_argument("--note")
+
+    item = group("deliverable", "deliverables, approval rounds and posting")
+    p = leaf(item, "add", "add a deliverable to a deal", cmd_deliverable_add)
+    p.add_argument("deal", type=int)
+    p.add_argument("--what", required=True)
+    p.add_argument("--platform")
+    p.add_argument("--draft-due")
+    p.add_argument("--post-by")
+    p.add_argument("--rounds", help="revision rounds included")
+    p.add_argument("--live-days", help="days the post must stay up")
+    p = leaf(item, "log", "record a draft, feedback round, approval, posting or stats", cmd_deliverable_log)
+    p.add_argument("id", type=int)
+    p.add_argument("kind", choices=("draft-sent", "feedback", "approved", "posted", "stats", "note"))
+    p.add_argument("--on")
+    p.add_argument("--url")
+    p.add_argument("--views")
+    p.add_argument("--note")
+
+    inv = group("invoice", "invoices and payments")
+    p = leaf(inv, "add", "record a sent invoice", cmd_invoice_add)
+    p.add_argument("deal", type=int)
+    p.add_argument("--number", required=True)
+    p.add_argument("--amount", required=True)
+    p.add_argument("--currency")
+    p.add_argument("--sent")
+    p.add_argument("--terms", help="net days, such as 30, 60 or 90")
+    p.add_argument("--due")
+    p = leaf(inv, "paid", "record a payment", cmd_invoice_paid)
+    p.add_argument("number")
+    p.add_argument("--amount")
+    p.add_argument("--on")
+    p.add_argument("--via", help="how it was paid: bank, paypal, stripe, check")
+    p = leaf(inv, "log", "record a reminder, promise, dispute or resolution", cmd_invoice_log)
+    p.add_argument("number")
+    p.add_argument("kind", choices=("reminder", "promise", "dispute", "resolved", "note"))
+    p.add_argument("--on")
+    p.add_argument("--by")
+    p.add_argument("--note")
+    p = leaf(inv, "list", "invoices with balances", cmd_invoice_list)
+    p.add_argument("--open", action="store_true")
+
+    p = sub.add_parser("due", parents=[common], help="drafts, posts, rights, invoices and tax dates coming due")
+    p.add_argument("--within", default="14", help="days ahead (default 14)")
+    p.set_defaults(run=cmd_due)
+
+    p = sub.add_parser("chase", parents=[common], help="overdue invoices: who, which step, which tone")
+    p.set_defaults(run=cmd_chase)
+
+    p = sub.add_parser("contract", parents=[common], help="read a contract against the clause checklist")
+    p.add_argument("file")
+    p.add_argument("--deal", type=int, help="compare with a recorded deal")
+    p.set_defaults(run=cmd_contract)
+
+    p = sub.add_parser("rates", parents=[common], help="a rate card from the creator's own numbers")
+    p.add_argument("--views", help="recent views (or plays, opens), comma-separated")
+    p.add_argument("--file", help="an analytics export (CSV, TSV or .xlsx)")
+    p.add_argument("--column", help="the views column in the export")
+    p.add_argument("--last", type=int, help="use the most recent N items")
+    p.add_argument("--from-log", action="store_true", help="use views logged on deliverables")
+    p.add_argument("--cpm", help="the creator's chosen price per 1,000 views, such as 20-35")
+    p.add_argument("--label", default="sponsored integration")
+    p.add_argument("--currency")
+    p.add_argument("--usage-pct")
+    p.add_argument("--usage-months")
+    p.add_argument("--whitelist-pct")
+    p.add_argument("--whitelist-months")
+    p.add_argument("--exclusivity-pct")
+    p.add_argument("--exclusivity-months")
+    p.add_argument("--rush-pct")
+    p.add_argument("--save", action="store_true")
+    p.set_defaults(run=cmd_rates)
+
+    p = sub.add_parser("disclose", parents=[common], help="check a sponsored draft's disclosure and platform settings")
+    p.add_argument("draft")
+    p.add_argument("--platform", required=True)
+    p.add_argument("--kind", required=True, help=f"{', '.join(KINDS)}; comma-separated")
+    p.add_argument("--format")
+    p.add_argument("--brand")
+    p.add_argument("--ai")
+    p.add_argument("--kids", choices=("yes", "no"))
+    p.add_argument("--used", choices=("yes", "no"), help="has the owner used the product")
+    p.add_argument("--on", help="the posting date (default today)")
+    p.set_defaults(run=cmd_disclose)
+
+    p = sub.add_parser("lint", parents=[common], help="check an outgoing draft before the owner sees it")
+    p.add_argument("draft")
+    p.add_argument("--kind", default="other", choices=("reply", "pitch", "reminder", "caption", "other"))
+    p.add_argument("--sources", nargs="+", help="files the draft's facts come from")
+    p.add_argument("--deal", type=int, help="use a deal record as a source")
+    p.add_argument("--owner-approved", action="store_true")
+    p.add_argument("--max-words", type=int)
+    p.set_defaults(run=cmd_lint)
+
+    tax = group("tax", "US federal estimated tax, set-aside and Form 1099 thresholds")
+    p = leaf(tax, "dates", "estimated tax payment dates for a tax year", cmd_tax_dates)
+    p.add_argument("--year")
+    p = leaf(tax, "setaside", "self-employment tax and a set-aside", cmd_tax_setaside)
+    p.add_argument("--year")
+    p.add_argument("--profit")
+    p.add_argument("--from-ledger", action="store_true")
+    p.add_argument("--expenses")
+    p.add_argument("--wages", help="W-2 wages taxed for social security this year")
+    p.add_argument("--status", choices=("single", "mfj", "mfs", "hoh", "qss"))
+    p.add_argument("--income-rate", help="income tax rate the owner or preparer uses, in percent")
+    p.add_argument("--state-rate", help="state tax rate, in percent")
+    p.add_argument("--paid", help="estimated tax already paid this year")
+    p = leaf(tax, "forms", "which payers should send a Form 1099", cmd_tax_forms)
+    p.add_argument("--year")
+
+    ledger = group("income", "the income ledger")
+    p = leaf(ledger, "add", "record income that did not come through an invoice", cmd_income_add)
+    p.add_argument("--amount", required=True)
+    p.add_argument("--payer", required=True)
+    p.add_argument("--kind", default="other")
+    p.add_argument("--on")
+    p.add_argument("--via")
+    p.add_argument("--currency")
+    p.add_argument("--note")
+    p = leaf(ledger, "list", "income for a year", cmd_income_list)
+    p.add_argument("--year")
+
+    for p in nested:
+        p.set_defaults(usage=p.format_usage())
+    return top
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
