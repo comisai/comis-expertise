@@ -490,7 +490,11 @@ def _number_key(token: str) -> str:
 
 
 # The same separator both times, so a ZIP+4 code (30348-5139) is not a match.
-_SSN = re.compile(r"\b(?!000|666|9\d\d)\d{3}([- ]?)(?!00)\d{2}\1(?!0000)\d{4}\b")
+# A bare nine-digit number counts only next to an SSN label, so a listing or
+# order number does not.
+_SSN = re.compile(r"\b(?!000|666|9\d\d)\d{3}([- ])(?!00)\d{2}\1(?!0000)\d{4}\b")
+_SSN_BARE = re.compile(r"(?:\bssn\b|social security(?: number)?|\bss#|\btin\b|tax(?:payer)? id)\D{0,20}"
+                       r"\b(?!000|666|9\d\d)\d{3}(?!00)\d{2}(?!0000)\d{4}\b", re.I)
 _CARD = re.compile(r"\b(?:\d[ -]?){13,19}\b")
 _PLACEHOLDER = re.compile(r"\{\{\s*[\w ]+\s*\}\}|\[(?:your|the|insert|enter|recipient|company|name|client|date|amount"
                           r"|address|title)\b[^\]]*\]", re.I)
@@ -525,7 +529,7 @@ def lint(text: str, max_words: int | None = None, max_chars: int | None = None,
     words = len(text.split())
     if _PLACEHOLDER.search(text) or _MARKER.search(text):
         errors.append("unfilled placeholders")
-    if _SSN.search(text):
+    if _SSN.search(text) or _SSN_BARE.search(text):
         errors.append("what looks like a Social Security number; leave it out of drafts")
     for match in _CARD.finditer(text):
         digits = re.sub(r"\D", "", match.group())
