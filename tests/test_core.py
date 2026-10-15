@@ -1,0 +1,182 @@
+"""Tests for the shared core in core/. Skills carry exact copies of these
+modules, so a fix here reaches them through tools/sync-core."""
+
+import contextlib
+import io
+import json
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "core"))
+
+import comis_core as core  # noqa: E402
+import comis_net as net  # noqa: E402
+
+
+class Holidays(unittest.TestCase):
+    # OPM's published federal holiday schedules for 2026 and 2027
+    # (opm.gov/policy-data-oversight/pay-leave/federal-holidays).
+    def test_2026_matches_opm(self):
+        days = core.us_federal_holidays(2026)
+        expected = ["2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19", "2026-07-03",
+                    "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"]
+        self.assertEqual(sorted(d.isoformat() for d in days), expected)
+
+    def test_weekend_holidays_shift_and_new_year_falls_back_a_year(self):
+        days = {d.isoformat() for d in core.us_federal_holidays(2027)}
+        self.assertIn("2027-07-05", days)  # 4 July 2027 is a Sunday
+        self.assertIn("2027-12-24", days)  # Christmas 2027 is a Saturday
+        self.assertIn("2027-12-31", days)  # 1 January 2028 is a Saturday
+        self.assertNotIn("2022-12-31", {d.isoformat() for d in core.us_federal_holidays(2022)})
+        self.assertIn("2021-12-31", {d.isoformat() for d in core.us_federal_holidays(2021)})
+
+    def test_years_outside_the_table_are_refused(self):
+        with self.assertRaises(core.Failure):
+            core.us_federal_holidays(2019)
+
+
+class Deadlines(unittest.TestCase):
+    def test_business_days_skip_weekends_and_holidays(self):
+        self.assertEqual(core.add_business_days(date(2026, 7, 2), 1), date(2026, 7, 6))
+        self.assertEqual(core.add_business_days(date(2026, 11, 25), 2), date(2026, 11, 30))
+
+    def test_calendar_deadlines_roll_only_when_asked(self):
+        plain = core.deadline(date(2026, 6, 6), 28)
+        self.assertEqual((plain["due"], plain["rolled_from"]), ("2026-07-04", ""))
+        rolled = core.deadline(date(2026, 6, 6), 28, roll=True)
+        self.assertEqual((rolled["due"], rolled["rolled_from"]), ("2026-07-06", "2026-07-04"))
+
+    def test_months_clamp_to_the_end_of_short_months(self):
+        self.assertEqual(core.add_months(date(2026, 1, 31), 1), date(2026, 2, 28))
+        self.assertEqual(core.add_months(date(2028, 1, 31), 1), date(2028, 2, 29))
+        self.assertEqual(core.add_months(date(2026, 12, 15), 2), date(2027, 2, 15))
+        self.assertEqual(core.deadline(date(2026, 10, 30), 4, "months")["due"], "2027-02-28")
+
+
+RULES = {
+    "about": "test rules", "checked": "2026-10-15",
+    "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+    "rules": [
+        {"id": "old", "in_force_until": "2026-06-30", "topics": ["a"], "source": {"cite": "Rule 1"}},
+        {"id": "new", "in_force_from": "2026-07-01", "topics": ["a", "b"], "source": {"cite": "Rule 2"}},
+    ],
+}
+
+
+class DatedRules(unittest.TestCase):
+    def test_rules_apply_only_while_in_force(self):
+        rules = core.Rules(RULES)
+        self.assertEqual([r["id"] for r in rules.in_force(date(2026, 3, 1), topics="a")], ["old"])
+        self.assertEqual([r["id"] for r in rules.in_force(date(2026, 9, 1), topics="a")], ["new"])
+        self.assertEqual(rules.in_force(date(2026, 3, 1), topics="b"), [])
+        with self.assertRaises(core.Failure) as caught:
+            rules.get("old", date(2026, 9, 1))
+        self.assertEqual(caught.exception.code, "not_in_force")
+
+    def test_dates_outside_the_data_are_refused(self):
+        with self.assertRaises(core.Failure) as caught:
+            core.Rules(RULES).in_force(date(2028, 1, 1))
+        self.assertEqual(caught.exception.code, "unsupported_date")
+
+    def test_every_rule_needs_an_id_and_a_source(self):
+        with self.assertRaises(core.Failure):
+            core.Rules({"rules": [{"id": "x"}]})
+        with self.assertRaises(core.Failure):
+            core.Rules({"rules": [{"id": "x", "source": {"cite": "c"}}, {"id": "x", "source": {"cite": "c"}}]})
+
+
+class Checks(unittest.TestCase):
+    def test_unbacked_numbers_and_names(self):
+        numbers, names = core.unbacked(
+            "At Acme I cut costs 30% and then 45% at Initech. The Bank of America deal closed.",
+            "Worked at Acme. Cut costs 30%.")
+        self.assertEqual(numbers, ["45%"])
+        self.assertEqual(names, ["Bank of America", "Initech"])
+
+    def test_lint_blocks_identifiers_and_placeholders(self):
+        errors, _ = core.lint("Dear {{name}}, SSN 123-45-6789, card 4111 1111 1111 1111.")
+        joined = " ".join(errors)
+        for needle in ("placeholders", "Social Security", "card"):
+            self.assertIn(needle, joined)
+        clean_errors, warnings = core.lint("Thanks for the call today! Just checking in — talk soon.")
+        self.assertEqual(clean_errors, [])
+        self.assertEqual(len(warnings), 3)
+
+    def test_lint_limits_and_banned_phrases(self):
+        errors, _ = core.lint("word " * 30, max_words=20, banned=("guaranteed",))
+        self.assertTrue(any("30 words" in e for e in errors))
+        errors, _ = core.lint("Results guaranteed.", banned=("guaranteed",), max_chars=10)
+        self.assertEqual(len(errors), 2)
+
+    def test_a_number_that_fails_luhn_is_not_a_card(self):
+        self.assertEqual(core.lint("Order 1234 5678 9012 3456 shipped.")[0], [])
+
+
+class Runner(unittest.TestCase):
+    def build(self):
+        top, common, sub = core.parser("demo", "A demo command.")
+        p = sub.add_parser("hello", parents=[common])
+        p.add_argument("name")
+        p.add_argument("--times", type=int, default=1)
+        p.set_defaults(run=lambda args: core.emit(args, {"greeting": f"hello {args.name}", "day": core.today(args).isoformat()},
+                                                   ["demo hello <name>"]))
+        q = sub.add_parser("fail", parents=[common])
+        q.set_defaults(run=lambda args: (_ for _ in ()).throw(core.Failure("nope", "It failed.")))
+        return top
+
+    def capture(self, argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = core.run(self.build(), argv)
+        return code, out.getvalue()
+
+    def test_output_flags_and_exit_codes(self):
+        code, out = self.capture(["--json", "--today", "2026-10-15", "hello", "user_a"])
+        self.assertEqual((code, json.loads(out)), (0, {"greeting": "hello user_a", "day": "2026-10-15"}))
+        code, out = self.capture(["hello", "user_a"])
+        self.assertIn("help[1]:\n  demo hello <name>", out)
+        code, out = self.capture(["fail"])
+        self.assertEqual(code, 1)
+        self.assertIn("code: nope", out)
+
+    def test_usage_errors_print_the_command_usage(self):
+        code, out = self.capture(["--json", "hello"])
+        self.assertEqual(code, 2)
+        self.assertIn("demo hello", json.loads(out)["usage"])
+        self.assertIn("--times TIMES", json.loads(out)["usage"])
+
+    def test_toon_quotes_ambiguous_values(self):
+        text = core.toon({"rows": [{"a": "x,y", "b": "true"}], "empty": []})
+        self.assertIn('rows[1]{a,b}:\n  "x,y","true"', text)
+        self.assertIn("empty[0]:", text)
+
+
+class Network(unittest.TestCase):
+    def test_only_https_and_gate_refusals_are_named(self):
+        with self.assertRaises(core.Failure) as caught:
+            net.get("http://example.com/")
+        self.assertEqual(caught.exception.code, "insecure_url")
+        import email.message
+        import urllib.error
+        headers = email.message.Message()
+        headers["Comis-Refusal"] = "policy_denied"
+
+        def refuse(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", headers, None)
+
+        saved = net.urllib.request.urlopen
+        net.urllib.request.urlopen = refuse
+        try:
+            with self.assertRaises(core.Failure) as caught:
+                net.get("https://example.com/data")
+        finally:
+            net.urllib.request.urlopen = saved
+        self.assertEqual(caught.exception.code, "refused")
+        self.assertIn("example.com", str(caught.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

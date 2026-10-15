@@ -67,7 +67,9 @@ against this repository's last commit, changing only the Git transport.
 | Path | Holds |
 | --- | --- |
 | `skills/<name>/` | One skill per discipline: `SKILL.md`, `references/`, `scripts/` |
+| `core/` | The shared core every new command copies: output, errors, store, dated rules, deadline clock, draft checks (`comis_core.py`) and network reads (`comis_net.py`) |
 | `tools/check`, `tools/findings.json` | The rule check and the findings each skill is expected to show |
+| `tools/sync-core` | Copies the core into skills; `tools/check` fails on a drifted copy |
 | `tools/comis-import.mjs` | A rehearsal of the real Comis import |
 | `tools/build-*.py` | Rebuild a skill's data files from a checkout of its public source; not imported into Comis |
 | `LICENSES/` | Licence texts that NOTICE refers to |

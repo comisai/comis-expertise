@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""An example command built on the shared core. Copy this file, rename it,
+then run `tools/sync-core --add <skill>` to put comis_core.py beside it."""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import Failure, deadline, emit, parse_date, parser, run  # noqa: E402
+
+
+def cmd_due(args):
+    start = parse_date(args.start, "--start")
+    if args.days <= 0:
+        raise Failure("bad_days", "Give a positive number of days.")
+    emit(args, deadline(start, args.days, "business_days" if args.business else "days", roll=args.roll),
+         ["example due --start <date> --days <n> --roll"])
+
+
+def build():
+    top, common, sub = parser("example", "An example command.")
+    p = sub.add_parser("due", parents=[common], help="a deadline counted from a date")
+    p.add_argument("--start", required=True)
+    p.add_argument("--days", type=int, required=True)
+    p.add_argument("--business", action="store_true", help="count business days")
+    p.add_argument("--roll", action="store_true", help="move a weekend or holiday deadline to the next business day")
+    p.set_defaults(run=cmd_due)
+    return top
+
+
+def main(argv=None) -> int:
+    return run(build(), argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

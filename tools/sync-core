@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Copies core/comis_core.py (and core/comis_net.py) into skills.
+
+  tools/sync-core                      refresh every skill that has copies
+  tools/sync-core --add <skill> [--net]   give a skill its first copies
+
+Skills carry exact copies because Comis imports and seals each skill on its
+own; tools/check fails when a copy has drifted.
+"""
+
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FILES = ("comis_core.py", "comis_net.py")
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["--add"] and len(argv) in (2, 3) and argv[2:] in ([], ["--net"]):
+        scripts = ROOT / "skills" / argv[1] / "scripts"
+        if not scripts.is_dir():
+            print(f"No folder {scripts.relative_to(ROOT)}.")
+            return 2
+        for name in FILES[: 2 if argv[2:] else 1]:
+            shutil.copyfile(ROOT / "core" / name, scripts / name)
+            print(f"added skills/{argv[1]}/scripts/{name}")
+        return 0
+    if argv:
+        print(__doc__.strip().splitlines()[2])
+        return 2
+    for name in FILES:
+        for copy in sorted((ROOT / "skills").glob(f"*/scripts/{name}")):
+            if copy.read_bytes() != (ROOT / "core" / name).read_bytes():
+                shutil.copyfile(ROOT / "core" / name, copy)
+                print(f"updated {copy.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

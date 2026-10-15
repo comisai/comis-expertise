@@ -33,6 +33,19 @@ program can check.
 8. State goes in `${XDG_STATE_HOME:-$HOME/.local/state}/<something>/`,
    which persists in the workbench. Never in the skill folder, which is
    read-only.
+8a. New commands build on the shared core: `core/comis_core.py` (output,
+    errors, the store, dated rules that refuse uncovered dates, a deadline
+    clock with US federal holidays, draft checks and a lint) and, only for a
+    command that reads the network, `core/comis_net.py`. Comis seals each
+    skill on its own, so a skill carries exact copies in its `scripts/`
+    folder: `tools/sync-core --add <skill> [--net]` adds them,
+    `tools/sync-core` refreshes them, and `tools/check` fails on a drifted
+    copy. Fix the core in `core/` with a test in `tests/test_core.py`, never
+    in a skill's copy. `templates/skill/scripts/example` shows the pattern.
+8b. Every rule with legal or money effect lives in a dated rule file: an
+    `id`, `in_force_from` and `in_force_until` where known, and a `source`
+    with `cite` and `url`, under a `covers` window and a `checked` date.
+    Commands refuse dates outside the window instead of guessing.
 9. Output follows the AXI style Comis's own commands use:
    - compact TOON by default and `--json` for JSON;
    - lists carry a count in `summary` and an explicit empty state;
