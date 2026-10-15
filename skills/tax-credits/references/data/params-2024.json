@@ -1,0 +1,491 @@
+{
+ "tax_year": 2024,
+ "about": "Federal credit figures for tax year 2024, written by tools/build-tax-credits-data.py. Each value names the IRS document that states it. Values Tax-Calculator also carries name its parameter; the two were compared and any disagreement is listed, with the IRS value used.",
+ "law": "Law in force for 2024 returns. IRS Direct File's fact dictionaries describe this year.",
+ "tax_calculator": {
+  "repository": "https://github.com/PSLmodels/Tax-Calculator",
+  "file": "taxcalc/policy_current_law.json",
+  "commit": "7e2ce3d45292e1030cf6c235f4572dd4a22f52cf",
+  "license": "Public domain in the US; CC0 1.0 elsewhere"
+ },
+ "documents": {
+  "rp-23-34": {
+   "title": "Rev. Proc. 2023-34, inflation adjustments for tax year 2024",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "n-23-75": {
+   "title": "Notice 2023-75, 2024 retirement plan limits (saver's credit AGI limits)",
+   "url": "https://www.irs.gov/pub/irs-drop/n-23-75.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "eitc-tables": {
+   "title": "IRS, Earned income and EITC tables (tax year 2024 table)",
+   "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/earned-income-and-earned-income-tax-credit-eitc-tables",
+   "retrieved": "2026-10-15"
+  },
+  "p596": {
+   "title": "Publication 596 (2024), Earned Income Credit, with the 2024 EIC Table",
+   "url": "https://www.irs.gov/pub/irs-prior/p596--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "f1040": {
+   "title": "Form 1040 (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "f1040s2": {
+   "title": "Schedule 2 (Form 1040) (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040s2--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "f1040s3": {
+   "title": "Schedule 3 (Form 1040) (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040s3--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "f1040s8": {
+   "title": "Schedule 8812 (Form 1040) (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040s8--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "i1040s8": {
+   "title": "Instructions for Schedule 8812 (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/i1040s8--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "f2441": {
+   "title": "Form 2441 (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/f2441--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "i2441": {
+   "title": "Instructions for Form 2441 (2024)",
+   "url": "https://www.irs.gov/pub/irs-prior/i2441--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "f8880": {
+   "title": "Form 8880 (2024), with its instructions",
+   "url": "https://www.irs.gov/pub/irs-prior/f8880--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "i8962": {
+   "title": "Instructions for Form 8962 (2024), premium tax credit",
+   "url": "https://www.irs.gov/pub/irs-prior/i8962--2024.pdf",
+   "retrieved": "2026-10-15"
+  },
+  "irc-32": {
+   "title": "26 U.S.C. 32(b)(1), EITC credit and phaseout percentages",
+   "url": "https://www.law.cornell.edu/uscode/text/26/32",
+   "retrieved": "2026-10-15"
+  }
+ },
+ "disagreements": [],
+ "values": {
+  "eitc.max_credit.0": {
+   "value": 632,
+   "irs": "rp-23-34: sec. 3.06(1), Maximum Amount of Credit",
+   "tax_calculator": "EITC_c[0kids]"
+  },
+  "eitc.earned_income_amount.0": {
+   "value": 8260,
+   "irs": "rp-23-34: sec. 3.06(1), Earned Income Amount"
+  },
+  "eitc.phase_out_start.other.0": {
+   "value": 10330,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (all other filing statuses)",
+   "tax_calculator": "EITC_ps[0kids]"
+  },
+  "eitc.phase_out_end.other.0": {
+   "value": 18591,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (all other filing statuses)"
+  },
+  "eitc.phase_out_start.mfj.0": {
+   "value": 17250,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (married filing jointly)",
+   "tax_calculator": "EITC_ps[0kids] + EITC_ps_addon_MarriedJ[0kids]"
+  },
+  "eitc.phase_out_end.mfj.0": {
+   "value": 25511,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (married filing jointly)"
+  },
+  "eitc.max_credit.1": {
+   "value": 4213,
+   "irs": "rp-23-34: sec. 3.06(1), Maximum Amount of Credit",
+   "tax_calculator": "EITC_c[1kid]"
+  },
+  "eitc.earned_income_amount.1": {
+   "value": 12390,
+   "irs": "rp-23-34: sec. 3.06(1), Earned Income Amount"
+  },
+  "eitc.phase_out_start.other.1": {
+   "value": 22720,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (all other filing statuses)",
+   "tax_calculator": "EITC_ps[1kid]"
+  },
+  "eitc.phase_out_end.other.1": {
+   "value": 49084,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (all other filing statuses)"
+  },
+  "eitc.phase_out_start.mfj.1": {
+   "value": 29640,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (married filing jointly)",
+   "tax_calculator": "EITC_ps[1kid] + EITC_ps_addon_MarriedJ[1kid]"
+  },
+  "eitc.phase_out_end.mfj.1": {
+   "value": 56004,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (married filing jointly)"
+  },
+  "eitc.max_credit.2": {
+   "value": 6960,
+   "irs": "rp-23-34: sec. 3.06(1), Maximum Amount of Credit",
+   "tax_calculator": "EITC_c[2kids]"
+  },
+  "eitc.earned_income_amount.2": {
+   "value": 17400,
+   "irs": "rp-23-34: sec. 3.06(1), Earned Income Amount"
+  },
+  "eitc.phase_out_start.other.2": {
+   "value": 22720,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (all other filing statuses)",
+   "tax_calculator": "EITC_ps[2kids]"
+  },
+  "eitc.phase_out_end.other.2": {
+   "value": 55768,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (all other filing statuses)"
+  },
+  "eitc.phase_out_start.mfj.2": {
+   "value": 29640,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (married filing jointly)",
+   "tax_calculator": "EITC_ps[2kids] + EITC_ps_addon_MarriedJ[2kids]"
+  },
+  "eitc.phase_out_end.mfj.2": {
+   "value": 62688,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (married filing jointly)"
+  },
+  "eitc.max_credit.3": {
+   "value": 7830,
+   "irs": "rp-23-34: sec. 3.06(1), Maximum Amount of Credit",
+   "tax_calculator": "EITC_c[3+kids]"
+  },
+  "eitc.earned_income_amount.3": {
+   "value": 17400,
+   "irs": "rp-23-34: sec. 3.06(1), Earned Income Amount"
+  },
+  "eitc.phase_out_start.other.3": {
+   "value": 22720,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (all other filing statuses)",
+   "tax_calculator": "EITC_ps[3+kids]"
+  },
+  "eitc.phase_out_end.other.3": {
+   "value": 59899,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (all other filing statuses)"
+  },
+  "eitc.phase_out_start.mfj.3": {
+   "value": 29640,
+   "irs": "rp-23-34: sec. 3.06(1), Threshold Phaseout Amount (married filing jointly)",
+   "tax_calculator": "EITC_ps[3+kids] + EITC_ps_addon_MarriedJ[3+kids]"
+  },
+  "eitc.phase_out_end.mfj.3": {
+   "value": 66819,
+   "irs": "rp-23-34: sec. 3.06(1), Completed Phaseout Amount (married filing jointly)"
+  },
+  "eitc.phase_in_rate.0": {
+   "value": 0.0765,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_rt[0kids]"
+  },
+  "eitc.phase_out_rate.0": {
+   "value": 0.0765,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_prt[0kids]"
+  },
+  "eitc.phase_in_rate.1": {
+   "value": 0.34,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_rt[1kid]"
+  },
+  "eitc.phase_out_rate.1": {
+   "value": 0.1598,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_prt[1kid]"
+  },
+  "eitc.phase_in_rate.2": {
+   "value": 0.4,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_rt[2kids]"
+  },
+  "eitc.phase_out_rate.2": {
+   "value": 0.2106,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_prt[2kids]"
+  },
+  "eitc.phase_in_rate.3": {
+   "value": 0.45,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_rt[3+kids]"
+  },
+  "eitc.phase_out_rate.3": {
+   "value": 0.2106,
+   "irs": "irc-32: sec. 32(b)(1); reproduces every row of the EIC Table in Pub. 596",
+   "tax_calculator": "EITC_prt[3+kids]"
+  },
+  "eitc.investment_income_limit": {
+   "value": 11600,
+   "irs": "rp-23-34: sec. 3.06(2), Excessive Investment Income",
+   "tax_calculator": "EITC_InvestIncome_c"
+  },
+  "eitc.min_age_no_children": {
+   "value": 25,
+   "irs": "p596: Rule 11, at least age 25 but under age 65",
+   "tax_calculator": "EITC_MinEligAge"
+  },
+  "eitc.max_age_no_children": {
+   "value": 64,
+   "irs": "p596: Rule 11, at least age 25 but under age 65",
+   "tax_calculator": "EITC_MaxEligAge"
+  },
+  "eitc.child_age_under": {
+   "value": 19,
+   "irs": "p596: Rule 8, Age Test"
+  },
+  "eitc.student_age_under": {
+   "value": 24,
+   "irs": "p596: Rule 8, Age Test"
+  },
+  "ctc.per_child": {
+   "value": 2000,
+   "irs": "f1040s8: line 5",
+   "tax_calculator": "CTC_c"
+  },
+  "ctc.per_other_dependent": {
+   "value": 500,
+   "irs": "f1040s8: line 7",
+   "tax_calculator": "ODC_c"
+  },
+  "ctc.refundable_per_child": {
+   "value": 1700,
+   "irs": "rp-23-34: sec. 3.05; Schedule 8812 line 16b",
+   "tax_calculator": "ACTC_c"
+  },
+  "ctc.phase_out_start.single": {
+   "value": 200000,
+   "irs": "f1040s8: line 9",
+   "tax_calculator": "CTC_ps[single]"
+  },
+  "ctc.phase_out_start.mfj": {
+   "value": 400000,
+   "irs": "f1040s8: line 9",
+   "tax_calculator": "CTC_ps[mjoint]"
+  },
+  "ctc.phase_out_start.mfs": {
+   "value": 200000,
+   "irs": "f1040s8: line 9",
+   "tax_calculator": "CTC_ps[mseparate]"
+  },
+  "ctc.phase_out_start.hoh": {
+   "value": 200000,
+   "irs": "f1040s8: line 9",
+   "tax_calculator": "CTC_ps[headhh]"
+  },
+  "ctc.phase_out_start.qss": {
+   "value": 200000,
+   "irs": "f1040s8: line 9",
+   "tax_calculator": "CTC_ps[widow]"
+  },
+  "ctc.phase_out_rate": {
+   "value": 0.05,
+   "irs": "f1040s8: line 11; the excess over line 9 is first raised to the next $1,000 (line 10)",
+   "tax_calculator": "CTC_prt"
+  },
+  "ctc.refundable_earned_income_floor": {
+   "value": 2500,
+   "irs": "f1040s8: line 19",
+   "tax_calculator": "ACTC_Income_thd"
+  },
+  "ctc.refundable_rate": {
+   "value": 0.15,
+   "irs": "f1040s8: line 20",
+   "tax_calculator": "ACTC_rt"
+  },
+  "ctc.three_child_rule_children": {
+   "value": 3,
+   "irs": "f1040s8: line 16b test of $5,100 or more, Part II-B",
+   "tax_calculator": "ACTC_ChildNum"
+  },
+  "ctc.child_age_under": {
+   "value": 17,
+   "irs": "i1040s8: Credits for Qualifying Children, under age 17 at the end of the year"
+  },
+  "ctc.filer_ssn_required": {
+   "value": false,
+   "irs": "i1040s8: no filer SSN requirement for the CTC in 2024; the child needs a valid SSN"
+  },
+  "cdcc.expense_limit.1": {
+   "value": 3000,
+   "irs": "f2441: line 3, one qualifying person",
+   "tax_calculator": "CDCC_c"
+  },
+  "cdcc.expense_limit.2": {
+   "value": 6000,
+   "irs": "f2441: line 3, two or more qualifying persons",
+   "tax_calculator": "CDCC_c x 2"
+  },
+  "cdcc.max_rate": {
+   "value": 0.35,
+   "irs": "f2441: line 8 table, AGI $0 to $15,000",
+   "tax_calculator": "CDCC_po1_rate_max"
+  },
+  "cdcc.min_rate": {
+   "value": 0.2,
+   "irs": "f2441: line 8 table, AGI over $43,000",
+   "tax_calculator": "CDCC_po1_rate_min"
+  },
+  "cdcc.phase_down_start": {
+   "value": 15000,
+   "irs": "f2441: line 8 table",
+   "tax_calculator": "CDCC_ps1"
+  },
+  "cdcc.phase_down_step": {
+   "value": 2000,
+   "irs": "f2441: line 8 table, one point per $2,000 or part of $2,000",
+   "tax_calculator": "CDCC_po1_step_size"
+  },
+  "cdcc.phase_down_rate_per_step": {
+   "value": 0.01,
+   "irs": "f2441: line 8 table",
+   "tax_calculator": "CDCC_po_rate_per_step"
+  },
+  "cdcc.benefit_exclusion_limit": {
+   "value": 5000,
+   "irs": "f2441: line 21"
+  },
+  "cdcc.benefit_exclusion_limit_mfs": {
+   "value": 2500,
+   "irs": "f2441: line 21"
+  },
+  "cdcc.deemed_monthly_income.1": {
+   "value": 250,
+   "irs": "i2441: If You or Your Spouse Was a Student or Disabled"
+  },
+  "cdcc.deemed_monthly_income.2": {
+   "value": 500,
+   "irs": "i2441: If You or Your Spouse Was a Student or Disabled"
+  },
+  "cdcc.child_age_under": {
+   "value": 13,
+   "irs": "i2441: Qualifying Person(s), item 1"
+  },
+  "saver.rate_50_max.mfj": {
+   "value": 46000,
+   "irs": "n-23-75: sec. 25B(b)(1)(A) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_20_max.mfj": {
+   "value": 50000,
+   "irs": "n-23-75: sec. 25B(b)(1)(B) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_10_max.mfj": {
+   "value": 76500,
+   "irs": "n-23-75: sec. 25B(b)(1)(C) and (D) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_50_max.hoh": {
+   "value": 34500,
+   "irs": "n-23-75: sec. 25B(b)(1)(A) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_20_max.hoh": {
+   "value": 37500,
+   "irs": "n-23-75: sec. 25B(b)(1)(B) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_10_max.hoh": {
+   "value": 57375,
+   "irs": "n-23-75: sec. 25B(b)(1)(C) and (D) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_50_max.other": {
+   "value": 23000,
+   "irs": "n-23-75: sec. 25B(b)(1)(A) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_20_max.other": {
+   "value": 25000,
+   "irs": "n-23-75: sec. 25B(b)(1)(B) limit; Form 8880 line 9 table"
+  },
+  "saver.rate_10_max.other": {
+   "value": 38250,
+   "irs": "n-23-75: sec. 25B(b)(1)(C) and (D) limit; Form 8880 line 9 table"
+  },
+  "saver.contribution_limit": {
+   "value": 2000,
+   "irs": "f8880: line 6"
+  },
+  "saver.min_age": {
+   "value": 18,
+   "irs": "f8880: born after January 1, 2007 cannot take the credit"
+  },
+  "std.single": {
+   "value": 14600,
+   "irs": "rp-23-34: sec. 3.15(1)",
+   "tax_calculator": "STD[single]"
+  },
+  "std.mfj": {
+   "value": 29200,
+   "irs": "rp-23-34: sec. 3.15(1)",
+   "tax_calculator": "STD[mjoint]"
+  },
+  "std.mfs": {
+   "value": 14600,
+   "irs": "rp-23-34: sec. 3.15(1)",
+   "tax_calculator": "STD[mseparate]"
+  },
+  "std.hoh": {
+   "value": 21900,
+   "irs": "rp-23-34: sec. 3.15(1)",
+   "tax_calculator": "STD[headhh]"
+  },
+  "std.qss": {
+   "value": 29200,
+   "irs": "rp-23-34: sec. 3.15(1)",
+   "tax_calculator": "STD[widow]"
+  },
+  "dependent.gross_income_limit": {
+   "value": 5050,
+   "irs": "rp-23-34: sec. 3.24"
+  }
+ },
+ "lines": {
+  "agi": {
+   "value": "Form 1040, line 11",
+   "irs": "f1040"
+  },
+  "tax": {
+   "value": "Form 1040, line 18",
+   "irs": "f1040"
+  },
+  "ctc_odc": {
+   "value": "Form 1040, line 19 (Schedule 8812, line 14)",
+   "irs": "f1040s8"
+  },
+  "eic": {
+   "value": "Form 1040, line 27 (Schedule EIC if you have a qualifying child)",
+   "irs": "f1040"
+  },
+  "actc": {
+   "value": "Form 1040, line 28 (Schedule 8812, line 27)",
+   "irs": "f1040s8"
+  },
+  "care_credit": {
+   "value": "Schedule 3, line 2 (Form 2441, line 11)",
+   "irs": "f1040s3"
+  },
+  "saver_credit": {
+   "value": "Schedule 3, line 4 (Form 8880, line 12)",
+   "irs": "f1040s3"
+  },
+  "net_ptc": {
+   "value": "Schedule 3, line 9 (Form 8962)",
+   "irs": "f1040s3"
+  },
+  "excess_aptc": {
+   "value": "Schedule 2, line 1a (Form 8962)",
+   "irs": "f1040s2"
+  }
+ }
+}
