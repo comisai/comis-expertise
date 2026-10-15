@@ -1,0 +1,18 @@
+{
+ "about": "Federal consumer rules that apply when the owner signs a home upgrade contract. State law may give more time or more rights; the contract's own cancellation notice should state the deadline.",
+ "checked": "2026-10-15",
+ "covers": {"from": "2026-01-01", "until": "2027-12-31"},
+ "rules": [
+  {
+   "id": "ftc-cooling-off",
+   "name": "FTC Cooling-Off Rule for door-to-door sales (16 CFR part 429)",
+   "in_force_from": null,
+   "in_force_until": null,
+   "applies": "A sale of consumer goods or services of $25 or more agreed at the buyer's home (or $130 or more at a temporary location such as a hotel, fair or restaurant), including when the buyer invited the seller. Not covered: deals negotiated at the seller's permanent store, sales entirely by mail or phone, real property, insurance, buyer-requested repairs or maintenance of the buyer's property (extra goods or services sold on that visit are covered), a bona fide emergency with the buyer's handwritten waiver, and transactions with a Truth in Lending right of rescission.",
+   "rule": "The buyer may cancel before midnight of the third business day after the date of the transaction. Business days are all calendar days except Sundays and federal holidays. The seller must give a completed contract or receipt with the cancellation statement and two copies of a Notice of Cancellation, and return payments within 10 business days of a cancellation.",
+   "cancel_business_days": 3,
+   "business_day_excludes": ["sunday", "federal_holiday"],
+   "source": {"cite": "16 CFR 429.0 and 429.1, eCFR as of 2026-10-01 (read 2026-10-15)", "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429"}
+  }
+ ]
+}

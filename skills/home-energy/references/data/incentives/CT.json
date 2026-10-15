@@ -1,0 +1,433 @@
+{
+ "about": "Rewiring America incentive data for Connecticut, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ct-bozrah-light-and-power-company": {
+   "name": "Bozrah Light & Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-bozrah-light-and-power-company"
+    ]
+   }
+  },
+  "ct-deep": {
+   "name": "CT Department of Energy & Environmental Protection",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ct-eversource": {
+   "name": "Eversource",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-eversource"
+    ]
+   }
+  },
+  "ct-groton-utilities": {
+   "name": "Groton Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-groton-utilities"
+    ]
+   }
+  },
+  "ct-jewett-city-public-utilities": {
+   "name": "Jewett City Department of Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-jewett-city-public-utilities"
+    ]
+   }
+  },
+  "ct-norwalk-third-taxing-district": {
+   "name": "Norwalk Third Taxing District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-norwalk-third-taxing-district"
+    ]
+   }
+  },
+  "ct-norwich-public-utilities": {
+   "name": "Norwich Public Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-norwich-public-utilities"
+    ]
+   }
+  },
+  "ct-quit-carbon-ct": {
+   "name": "QuitCarbon-CT",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ct-south-norwalk-electric-and-water": {
+   "name": "South Norwalk Electric and Water",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-south-norwalk-electric-and-water"
+    ]
+   }
+  },
+  "ct-town-of-wallingford": {
+   "name": "Town of Wallingford",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-town-of-wallingford"
+    ]
+   }
+  },
+  "ct-united-illuminating": {
+   "name": "United Illuminating",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ct-united-illuminating"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ct-bozrah-residential-rebates": {
+   "name": "Bozrah Residential Rebates",
+   "url": "https://www.grotonutilities.com/274/Rebates---Bozrah-LP-Residential",
+   "authority": "ct-bozrah-light-and-power-company",
+   "authority_type": "utility"
+  },
+  "ct-energy-storage-solutions": {
+   "name": "CT Energy Storage Solutions",
+   "url": "https://energystoragect.com/energy-storage-for-your-home/",
+   "authority": "ct-deep",
+   "authority_type": "state"
+  },
+  "ct-jewett-attic-basement-insulation-rebates": {
+   "name": "JCDPU Attic and Basement Ceiling Rebates",
+   "url": "http://www.jewettcitydpu.com/assets/[J-3]%20JCDPU%20RES%20Insulation%20Rebate%202023-10-Form.pdf",
+   "authority": "ct-jewett-city-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct-jewett-electric-heating-cooling-rebate": {
+   "name": "JCDPU Electric Heating and Cooling System Rebate",
+   "url": "http://www.jewettcitydpu.com/assets/[J-4]%20JCDPU%20RES%20Heat%20&%20Cool%20System%20Rebate%202023-10-Form.pdf",
+   "authority": "ct-jewett-city-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct-jewett-heat-pump-water-heater-rebate": {
+   "name": "JCDPU Heat Pump Water Heater Rebate",
+   "url": "http://www.jewettcitydpu.com/assets/[J-5]%20JCDPU%20RES%20Heat%20Pump%20Water%20Heater%20Rebate%202023-10-Form.pdf",
+   "authority": "ct-jewett-city-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct-norwalk-ttd-residential-rebates": {
+   "name": "TTD Residential Rebate Program",
+   "url": "https://ttd.gov/rebates-residential/",
+   "authority": "ct-norwalk-third-taxing-district",
+   "authority_type": "utility"
+  },
+  "ct-residential-insulation": {
+   "name": "Energize CT Residential Insulation Incentive",
+   "url": "https://energizect.com/rebates-incentives/insulation",
+   "authority": "ct-eversource",
+   "authority_type": "utility"
+  },
+  "ct-residential-thermostat-incentives": {
+   "name": "Energize CT Residential Thermostat Incentives",
+   "url": "https://energizect.com/rebates-incentives/residential-thermostat",
+   "authority": "ct-deep",
+   "authority_type": "state"
+  },
+  "ct-snew-residential-cool-choice-heatpump": {
+   "name": "SNEW Residential Rebates and Incentives",
+   "url": "https://www.snew.org/conservation/rebates-incentives/",
+   "authority": "ct-south-norwalk-electric-and-water",
+   "authority_type": "utility"
+  },
+  "ct_Norwich_Residential_HES": {
+   "name": "Norwich Public Utilities Residential Home Energy Savings Program",
+   "url": "https://norwichpublicutilities.com/residential/efficiency-programs-rebates/#nav-anchor-to-1",
+   "authority": "ct-norwich-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct_atticInsulationRebate": {
+   "name": "Groton Utilities Attic Insulation Rebate",
+   "url": "https://grotonutilities.com/240/Attic-Insulation-Rebate",
+   "authority": "ct-groton-utilities",
+   "authority_type": "utility"
+  },
+  "ct_cheapr": {
+   "name": "Connecticut Hydrogen and Electric Automobile Purchase Rebate",
+   "url": "https://portal.ct.gov/DEEP/Air/Mobile-Sources/CHEAPR/CHEAPR---Home",
+   "authority": "ct-deep",
+   "authority_type": "state"
+  },
+  "ct_coolChoiceProgram": {
+   "name": "Norwich Public Utilities Cool Choice Rebate Program",
+   "url": "https://norwichpublicutilities.com/residential/efficiency-programs-rebates/#nav-anchor-to-4",
+   "authority": "ct-norwich-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct_coolingAndHeatingIncentivePilotProgram": {
+   "name": "Norwich Public Utilities Cooling & Heating Incentive Pilot Program",
+   "url": "https://norwichpublicutilities.com/residential/chipp",
+   "authority": "ct-norwich-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct_electricApplianceRebateProgram": {
+   "name": "Norwich Public Utilities Electric Appliance Rebate Program",
+   "url": "https://norwichpublicutilities.com/residential/efficiency-programs-rebates/#nav-anchor-to-2",
+   "authority": "ct-norwich-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct_electricVehicleAndChargingRebateProgram": {
+   "name": "Electric Vehicle & Charging Rebate Program",
+   "url": "https://norwichpublicutilities.com/residential/electric-vehicle-charging-rebate-program",
+   "authority": "ct-norwich-public-utilities",
+   "authority_type": "utility"
+  },
+  "ct_eversource_energizeCtHomeEnergySolutions": {
+   "name": "Energize CT Home Energy Solutions",
+   "url": "https://energizect.com/energy-evaluations/income-eligible-options",
+   "authority": "ct-eversource",
+   "authority_type": "utility"
+  },
+  "ct_eversource_residentialAirSourceHeatPumpIncentive": {
+   "name": "Energize CT Residential Air Source Heat Pump Incentive",
+   "url": "https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/residential-air-source",
+   "authority": "ct-eversource",
+   "authority_type": "utility"
+  },
+  "ct_eversource_residentialGroundSourceHeatPumpIncentive": {
+   "name": "Energize CT Residential Ground Source Heat Pump Incentive",
+   "url": "https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/ground-source-residential",
+   "authority": "ct-eversource",
+   "authority_type": "utility"
+  },
+  "ct_eversource_residentialHeatPumpWaterHeaterIncentive": {
+   "name": "Energize CT Residential Heat Pump Water Heater Incentive",
+   "url": "https://energizect.com/rebates-incentives/residential-water-heater/heat-pump",
+   "authority": "ct-eversource",
+   "authority_type": "utility"
+  },
+  "ct_quitcarbon-Ct_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ct-quit-carbon-ct",
+   "authority_type": "other"
+  },
+  "ct_residentialACRebate": {
+   "name": "Groton Utilities Residential AC Rebate",
+   "url": "https://www.grotonutilities.com/242/Residential-AC-Rebate",
+   "authority": "ct-groton-utilities",
+   "authority_type": "utility"
+  },
+  "ct_residentialHeatPumpWaterHeaterRebate": {
+   "name": "Groton Utilities Residential Heat Pump Water Heater Rebate",
+   "url": "https://grotonutilities.com/243/Residential-Heat-Pump-Water-Heater-Rebat",
+   "authority": "ct-groton-utilities",
+   "authority_type": "utility"
+  },
+  "ct_residentialHomeEnergySavingsProgram": {
+   "name": "Groton Utilities Resident Home Energy Savings Program",
+   "url": "https://grotonutilities.com/237/Resident-Home-Energy-Savings-Program",
+   "authority": "ct-groton-utilities",
+   "authority_type": "utility"
+  },
+  "ct_unitedIlluminating_energizeCtHomeEnergySolutions": {
+   "name": "Energize CT Home Energy Solutions",
+   "url": "https://energizect.com/energy-evaluations/income-eligible-options",
+   "authority": "ct-united-illuminating",
+   "authority_type": "utility"
+  },
+  "ct_unitedIlluminating_residentialAirSourceHeatPumpIncentive": {
+   "name": "Energize CT Residential Air Source Heat Pump Incentive",
+   "url": "https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/residential-air-source",
+   "authority": "ct-united-illuminating",
+   "authority_type": "utility"
+  },
+  "ct_unitedIlluminating_residentialGroundSourceHeatPumpIncentive": {
+   "name": "Energize CT Residential Ground Source Heat Pump Incentive",
+   "url": "https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/ground-source-residential",
+   "authority": "ct-united-illuminating",
+   "authority_type": "utility"
+  },
+  "ct_unitedIlluminating_residentialHeatPumpWaterHeaterIncentive": {
+   "name": "Energize CT Residential Heat Pump Water Heater Incentive",
+   "url": "https://energizect.com/rebates-incentives/residential-water-heater/heat-pump",
+   "authority": "ct-united-illuminating",
+   "authority_type": "utility"
+  },
+  "ct_wallOrAtticInsulationProgram": {
+   "name": "Norwich Public Utilities Wall or Attic Insulation Program",
+   "url": "https://norwichpublicutilities.com/residential/efficiency-programs-rebates/#nav-anchor-to-3",
+   "authority": "ct-norwich-public-utilities",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "ct-cheapr": {
+   "type": "hhsize",
+   "source_url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+   "description": "",
+   "thresholds": {
+    "1": 46950,
+    "2": 63450,
+    "3": 79950,
+    "4": 96450,
+    "5": 112950,
+    "6": 129450,
+    "7": 145950,
+    "8": 162450
+   }
+  },
+  "ct-default": {
+   "type": "hhsize",
+   "source_url": "https://energizect.com/energy-evaluations/income-eligible-options",
+   "description": "2024-2025 heating season",
+   "thresholds": {
+    "1": 45505,
+    "2": 59507,
+    "3": 73509,
+    "4": 87511,
+    "5": 101512,
+    "6": 115514,
+    "7": 118139,
+    "8": 120765
+   }
+  },
+  "ct-energy-storage-solutions-low-incom": {
+   "type": "hhsize",
+   "source_url": "https://energystoragect.com/low-income-verification/",
+   "description": "Energy Storage Solutions Low Income Customers",
+   "thresholds": {
+    "1": 39761,
+    "2": 51996,
+    "3": 64230,
+    "4": 76465,
+    "5": 88699,
+    "6": 100933,
+    "7": 103227,
+    "8": 105521
+   }
+  }
+ },
+ "geo_groups": {
+  "ct-distressed-municipalities": {
+   "description": "CT 2024 Distressed Municipalities",
+   "area": {
+    "places": [
+     "Town of Ansonia",
+     "Town of Bridgeport",
+     "Town of Chaplin",
+     "Town of Derby",
+     "Town of East Hartford",
+     "Town of Griswold",
+     "Town of Hartford",
+     "Town of Lisbon",
+     "Town of Mansfield",
+     "Town of Meriden",
+     "Town of Montville",
+     "Town of Naugatuck",
+     "Town of New Britain",
+     "Town of New London",
+     "Town of Norwich",
+     "Town of Plainfield",
+     "Town of Plymouth",
+     "Town of Putnam",
+     "Town of Sprague",
+     "Town of Sterling",
+     "Town of Torrington",
+     "Town of Waterbury",
+     "Town of West Haven",
+     "Town of Winchester",
+     "Town of Windham"
+    ]
+   }
+  }
+ },
+ "counties": {
+  "Capitol Planning Region": "09110",
+  "Greater Bridgeport Planning Region": "09120",
+  "Lower Connecticut River Valley Planning Region": "09130",
+  "Naugatuck Valley Planning Region": "09140",
+  "Northeastern Connecticut Planning Region": "09150",
+  "Northwest Hills Planning Region": "09160",
+  "South Central Connecticut Planning Region": "09170",
+  "Southeastern Connecticut Planning Region": "09180",
+  "Western Connecticut Planning Region": "09190"
+ },
+ "relationships": {
+  "prerequisites": {
+   "CT-25": {
+    "allOf": [
+     "CT-2"
+    ]
+   },
+   "CT-26": {
+    "allOf": [
+     "CT-20"
+    ]
+   },
+   "CT-27": {
+    "allOf": [
+     "CT-15"
+    ]
+   },
+   "CT-28": {
+    "allOf": [
+     "CT-16"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"CT-1","in_force_from":null,"in_force_until":"2026-12-31","program":"ct_eversource_energizeCtHomeEnergySolutions","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Home Energy Solutions program provides income-eligible households with no-cost energy assessments and incentives for weatherization services.","source":{"cite":"Energize CT Home Energy Solutions","url":"https://energizect.com/energy-evaluations/income-eligible-options"},"low_income":"ct-default"},
+{"id":"CT-2","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_eversource_residentialGroundSourceHeatPumpIncentive","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","maximum":15000},"text":"$1,500 per ton after-purchase rebate for qualifying ground source heat pumps, up to $15,000.","source":{"cite":"Energize CT Residential Ground Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/ground-source-residential"}},
+{"id":"CT-3","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_eversource_residentialHeatPumpWaterHeaterIncentive","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 upfront rebate for eligible Energy Star certified heat pump water heaters.","source":{"cite":"Energize CT Residential Heat Pump Water Heater Incentive","url":"https://energizect.com/rebates-incentives/residential-water-heater/heat-pump"}},
+{"id":"CT-4","in_force_from":null,"in_force_until":"2026-12-31","program":"ct_unitedIlluminating_energizeCtHomeEnergySolutions","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"The Home Energy Solutions program provides income-eligible households with no-cost energy assessments and incentives for weatherization services.","source":{"cite":"Energize CT Home Energy Solutions","url":"https://energizect.com/energy-evaluations/income-eligible-options"},"low_income":"ct-default"},
+{"id":"CT-6","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"ct_residentialHeatPumpWaterHeaterRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"Rebate for the full cost up to $2,000 for a qualifying heat pump water heater. Apply within 30 days of installation and use a licensed contractor.","source":{"cite":"Groton Utilities Residential Heat Pump Water Heater Rebate","url":"https://grotonutilities.com/243/Residential-Heat-Pump-Water-Heater-Rebat"}},
+{"id":"CT-7","in_force_from":null,"in_force_until":null,"program":"ct_residentialHomeEnergySavingsProgram","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy assessment, with possible weatherization followups.","source":{"cite":"Groton Utilities Resident Home Energy Savings Program","url":"https://grotonutilities.com/237/Resident-Home-Energy-Savings-Program"}},
+{"id":"CT-15","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_unitedIlluminating_residentialAirSourceHeatPumpIncentive","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","maximum":15000},"text":"$250 per ton after-purchase rebate for qualifying air source heat pumps.","source":{"cite":"Energize CT Residential Air Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/residential-air-source"}},
+{"id":"CT-16","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_unitedIlluminating_residentialGroundSourceHeatPumpIncentive","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","maximum":15000},"text":"$1,500 per ton after-purchase rebate for qualifying ground source heat pumps, up to $15,000.","source":{"cite":"Energize CT Residential Ground Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/ground-source-residential"}},
+{"id":"CT-17","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_unitedIlluminating_residentialHeatPumpWaterHeaterIncentive","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":900},"text":"$900 off eligible Energy Star certified Heat Pump Water Heaters.","source":{"cite":"Energize CT Residential Heat Pump Water Heater Incentive","url":"https://energizect.com/rebates-incentives/residential-water-heater/heat-pump"}},
+{"id":"CT-20","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_eversource_residentialAirSourceHeatPumpIncentive","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":10000},"text":"$1000 per ton after-purchase rebate for qualifying air source heat pumps.","source":{"cite":"Energize CT Residential Air Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/residential-air-source"}},
+{"id":"CT-25","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_eversource_residentialGroundSourceHeatPumpIncentive","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","maximum":15000},"text":"$1,500 per ton up to $15,000 for qualifying ground source heat pumps.","source":{"cite":"Energize CT Residential Ground Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/ground-source-residential"}},
+{"id":"CT-26","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_eversource_residentialAirSourceHeatPumpIncentive","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","maximum":2500},"text":"$250/ton when replacing an air source heat pump or adding cooling only.","source":{"cite":"Energize CT Residential Air Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/residential-air-source"}},
+{"id":"CT-27","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_unitedIlluminating_residentialAirSourceHeatPumpIncentive","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","maximum":2500},"text":"$250/ton when replacing an air source heat pump or adding cooling only.","source":{"cite":"Energize CT Residential Air Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/residential-air-source"}},
+{"id":"CT-28","in_force_from":"2023-01-01","in_force_until":"2026-12-31","program":"ct_unitedIlluminating_residentialGroundSourceHeatPumpIncentive","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","maximum":15000},"text":"$1,500 per ton up to $15,000 for qualifying ground source heat pumps.","source":{"cite":"Energize CT Residential Ground Source Heat Pump Incentive","url":"https://energizect.com/rebates-incentives/heating-cooling/heat-pumps/ground-source-residential"}},
+{"id":"CT-35","in_force_from":"2024-01-20","in_force_until":"2026-12-31","program":"ct_eversource_energizeCtHomeEnergySolutions","items":["other_weatherization","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"$500 bonus rebate when you weatherize and install a heat pump, for income-qualified residents.","source":{"cite":"Energize CT Home Energy Solutions","url":"https://energizect.com/energy-evaluations/income-eligible-options"},"low_income":"ct-default"},
+{"id":"CT-36","in_force_from":"2025-01-01","in_force_until":null,"program":"ct_cheapr","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate for a qualifying new electric vehicle.","source":{"cite":"Connecticut Hydrogen and Electric Automobile Purchase Rebate","url":"https://portal.ct.gov/DEEP/Air/Mobile-Sources/CHEAPR/CHEAPR---Home"}},
+{"id":"CT-37","in_force_from":null,"in_force_until":null,"program":"ct-residential-thermostat-incentives","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":85,"maximum":85},"text":"Up to $85 upfront rebate on a smart thermostat.","source":{"cite":"Energize CT Residential Thermostat Incentives","url":"https://energizect.com/rebates-incentives/residential-thermostat"}},
+{"id":"CT-38","in_force_from":"2025-01-01","in_force_until":null,"program":"ct_cheapr","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":3000,"maximum":3000},"text":"Bonus $3,000 off a qualifying new electric vehicle for income-eligible individuals.","source":{"cite":"Connecticut Hydrogen and Electric Automobile Purchase Rebate","url":"https://portal.ct.gov/DEEP/Air/Mobile-Sources/CHEAPR/CHEAPR---Home"},"low_income":"ct-cheapr"},
+{"id":"CT-39","in_force_from":"2025-01-01","in_force_until":null,"program":"ct_cheapr","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":5000},"text":"$5,000 rebate for a qualifying used electric vehicle for income-qualifying individuals.","source":{"cite":"Connecticut Hydrogen and Electric Automobile Purchase Rebate","url":"https://portal.ct.gov/DEEP/Air/Mobile-Sources/CHEAPR/CHEAPR---Home"},"low_income":"ct-cheapr"},
+{"id":"CT-41","in_force_from":null,"in_force_until":null,"program":"ct-energy-storage-solutions","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":450,"unit":"kilowatt","minimum":450,"maximum":450},"text":"$450 rebate for 10MW-25MW installed battery capacity for homeowners in underserved communities. Additional performance incentives paid 2x yearly.","source":{"cite":"CT Energy Storage Solutions","url":"https://energystoragect.com/energy-storage-for-your-home/"},"eligible_geo_group":"ct-distressed-municipalities"},
+{"id":"CT-42","in_force_from":null,"in_force_until":null,"program":"ct-energy-storage-solutions","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":600,"maximum":600},"text":"$600 rebate for 10MW-25MW installed battery capacity for income-qualified households. Additional performance incentives paid 2x yearly.","source":{"cite":"CT Energy Storage Solutions","url":"https://energystoragect.com/energy-storage-for-your-home/"},"low_income":"ct-energy-storage-solutions-low-incom"},
+{"id":"CT-43","in_force_from":null,"in_force_until":"2026-12-31","program":"ct-residential-insulation","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2,"unit":"square_foot","maximum":10000},"text":"Up to $2.00 per square foot or 75% of total cost, up to $10,000 for approved insulation projects using participating installers.","source":{"cite":"Energize CT Residential Insulation Incentive","url":"https://energizect.com/rebates-incentives/insulation"}},
+{"id":"CT-44","in_force_from":null,"in_force_until":"2026-12-31","program":"ct_eversource_energizeCtHomeEnergySolutions","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1750,"minimum":1000,"maximum":1750},"text":"Up to $1,750 for advanced duct sealing for heating or heating & cooling systems. Limit is 2 systems.","source":{"cite":"Energize CT Home Energy Solutions","url":"https://energizect.com/energy-evaluations/income-eligible-options"}},
+{"id":"CT-51","in_force_from":null,"in_force_until":null,"program":"ct_residentialHomeEnergySavingsProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"Up to $200 for a smart thermostat or the total cost, whichever is lower. Maximum of 3.","source":{"cite":"Groton Utilities Resident Home Energy Savings Program","url":"https://grotonutilities.com/237/Resident-Home-Energy-Savings-Program"}},
+{"id":"CT-52","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"ct_residentialACRebate","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"Rebate for the full cost up to $4,000 for condenser equipment (installation not included) for HVAC mini-splits.","source":{"cite":"Groton Utilities Residential AC Rebate","url":"https://www.grotonutilities.com/242/Residential-AC-Rebate"}},
+{"id":"CT-64","in_force_from":null,"in_force_until":null,"program":"ct-norwalk-ttd-residential-rebates","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy assessment, with possible weatherization followups.","source":{"cite":"TTD Residential Rebate Program","url":"https://ttd.gov/rebates-residential/"}},
+{"id":"CT-66","in_force_from":"2022-01-01","in_force_until":"2026-12-31","program":"ct-bozrah-residential-rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"Rebate for the full cost up to $2,000 for a qualifying heat pump water heater. Apply within 30 days of installation and use a licensed contractor.","source":{"cite":"Bozrah Residential Rebates","url":"https://www.grotonutilities.com/274/Rebates---Bozrah-LP-Residential"}},
+{"id":"CT-67","in_force_from":null,"in_force_until":null,"program":"ct-bozrah-residential-rebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"Up to $200 for a smart thermostat or the total cost, whichever is lower. Maximum of 3.","source":{"cite":"Bozrah Residential Rebates","url":"https://www.grotonutilities.com/274/Rebates---Bozrah-LP-Residential"}}
+ ]
+}

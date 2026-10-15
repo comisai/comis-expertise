@@ -1,0 +1,134 @@
+{
+ "about": "Rewiring America incentive data for District of Columbia, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "dc-dc-department-of-energy-and-environment": {
+   "name": "DC Department of Energy and Environment",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "dc-dc-sustainable-energy-utility": {
+   "name": "DC Sustainable Energy Utility",
+   "type": "city",
+   "area": {
+    "statewide": true
+   }
+  },
+  "dc-pepco": {
+   "name": "Pepco",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "dc-pepco"
+    ]
+   }
+  },
+  "dc-quit-carbon-dc": {
+   "name": "QuitCarbon-DC",
+   "type": "other",
+   "area": {
+    "counties": [
+     "District of Columbia"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "dc_dCDepartmentOfEnergyAndEnvironment_weatherizationAssistanceProgram": {
+   "name": "Weatherization Assistance Program",
+   "url": "https://doee.dc.gov/service/wap",
+   "authority": "dc-dc-department-of-energy-and-environment",
+   "authority_type": "state"
+  },
+  "dc_dCSustainableEnergyUtility_affordableHomeElectrificationProgram": {
+   "name": "Affordable Home Electrification Program",
+   "url": "https://www.dcseu.com/affordable-home-electrification",
+   "authority": "dc-dc-sustainable-energy-utility",
+   "authority_type": "city"
+  },
+  "dc_dCSustainableEnergyUtility_dCResidentialRebates": {
+   "name": "DC Residential Rebates",
+   "url": "https://www.dcseu.com/homes/appliance-rebates",
+   "authority": "dc-dc-sustainable-energy-utility",
+   "authority_type": "city"
+  },
+  "dc_dCSustainableEnergyUtility_solarForAllSingle-FamilyProgram": {
+   "name": "Solar for All Single-Family Program",
+   "url": "https://www.dcseu.com/solar-for-all",
+   "authority": "dc-dc-sustainable-energy-utility",
+   "authority_type": "city"
+  },
+  "dc_pepco_eVsmart": {
+   "name": "EVsmart",
+   "url": "https://www.pepco.com/SmartEnergy/InnovationTechnology/Pages/ElectricVehicleProgramDC.aspx",
+   "authority": "dc-pepco",
+   "authority_type": "utility"
+  },
+  "dc_pepco_pepcoApplianceRebates": {
+   "name": "Pepco Appliance Rebates",
+   "url": "https://homeenergysavings.pepco.com/md/residential/appliance-rebate-program",
+   "authority": "dc-pepco",
+   "authority_type": "utility"
+  },
+  "dc_quitcarbon-Dc_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "dc-quit-carbon-dc",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {
+  "dc-dc-sustainable-energy-utility": {
+   "type": "hhsize",
+   "source_url": "https://www.dcseu.com/affordable-home-electrification",
+   "description": "",
+   "thresholds": {
+    "1": 86632,
+    "2": 99008,
+    "3": 111384,
+    "4": 123760,
+    "5": 136136,
+    "6": 148512,
+    "7": 160888,
+    "8": 173264
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "District of Columbia": "11001"
+ },
+ "relationships": {
+  "exclusions": {
+   "DC-28": {
+    "ids": [
+     "DC-29"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"DC-4","in_force_from":"2023-10-01","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for electric push lawn mowers.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}},
+{"id":"DC-5","in_force_from":"2023-10-01","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for electric riding lawn mowers.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}},
+{"id":"DC-16","in_force_from":"2023-10-01","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_affordableHomeElectrificationProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"100% of costs covered for switching to heat pump water heaters. Income-qualified residents only.","source":{"cite":"Affordable Home Electrification Program","url":"https://www.dcseu.com/affordable-home-electrification"},"low_income":"dc-dc-sustainable-energy-utility","paused":true},
+{"id":"DC-24","in_force_from":"2024-02-23","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_solarForAllSingle-FamilyProgram","items":["rooftop_solar_installation"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"100% of costs covered for income-qualified homeowners to have solar photovoltaic (PV) systems installed by local contractors.","source":{"cite":"Solar for All Single-Family Program","url":"https://www.dcseu.com/solar-for-all"},"low_income":"dc-dc-sustainable-energy-utility","paused":true},
+{"id":"DC-28","in_force_from":"2023-10-01","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_affordableHomeElectrificationProgram","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"100% of costs covered for switching to qualified ducted or ductless heating systems. Income-qualified residents only.","source":{"cite":"Affordable Home Electrification Program","url":"https://www.dcseu.com/affordable-home-electrification"},"low_income":"dc-dc-sustainable-energy-utility","paused":true},
+{"id":"DC-29","in_force_from":"2023-12-31","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":1000,"maximum":1500},"text":"$1000-$1500 rebate for qualified ducted or ductless heat pump systems.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}},
+{"id":"DC-30","in_force_from":"2024-10-28","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":400,"maximum":600},"text":"$400-$600 rebate for ENERGY STAR® or ENERGY STAR® Most Efficient qualified heat pump clothes dryers.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}},
+{"id":"DC-31","in_force_from":"2024-10-28","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":400,"maximum":800},"text":"Up to $800 rebate for electric and induction stoves, ranges, and ovens.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}},
+{"id":"DC-32","in_force_from":"2024-10-28","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":5000,"minimum":4000,"maximum":5000},"text":"$4000-$5000 rebate for qualified ducted or ductless heat pump systems when fuel switching.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}},
+{"id":"DC-33","in_force_from":"2024-10-28","in_force_until":null,"program":"dc_dCSustainableEnergyUtility_dCResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1600,"minimum":750,"maximum":1600},"text":"$750 to $1,600 rebate for a heat pump water heater.","source":{"cite":"DC Residential Rebates","url":"https://www.dcseu.com/homes/appliance-rebates"}}
+ ]
+}

@@ -1,0 +1,789 @@
+{
+ "about": "Rewiring America incentive data for Kansas, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ks-alfalfa-electric-cooperative": {
+   "name": "Alfalfa Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-alfalfa-electric-cooperative"
+    ]
+   }
+  },
+  "ks-ark-valley-electric-cooperative-association": {
+   "name": "Ark Valley Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-ark-valley-electric-cooperative-association"
+    ]
+   }
+  },
+  "ks-bluestem-electric-cooperative": {
+   "name": "Bluestem Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-bluestem-electric-cooperative"
+    ]
+   }
+  },
+  "ks-brown-atchison-eca": {
+   "name": "Brown-Atchison ECA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-brown-atchison-eca"
+    ]
+   }
+  },
+  "ks-butler-rural-electric-cooperative-association": {
+   "name": "Butler Rural Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-butler-rural-electric-cooperative-association"
+    ]
+   }
+  },
+  "ks-caney-valley-electric-cooperative-association": {
+   "name": "Caney Valley Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-caney-valley-electric-cooperative-association"
+    ]
+   }
+  },
+  "ks-city-of-augusta": {
+   "name": "City of Augusta",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-augusta"
+    ]
+   }
+  },
+  "ks-city-of-baldwin-city": {
+   "name": "City of Baldwin City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-baldwin-city"
+    ]
+   }
+  },
+  "ks-city-of-beloit": {
+   "name": "City of Beloit",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-beloit"
+    ]
+   }
+  },
+  "ks-city-of-burlington": {
+   "name": "City of Burlington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-burlington"
+    ]
+   }
+  },
+  "ks-city-of-chanute": {
+   "name": "City of Chanute",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-chanute"
+    ]
+   }
+  },
+  "ks-city-of-clay-center": {
+   "name": "City of Clay Center",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-clay-center"
+    ]
+   }
+  },
+  "ks-city-of-coffeyville": {
+   "name": "City of Coffeyville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-coffeyville"
+    ]
+   }
+  },
+  "ks-city-of-colby": {
+   "name": "City of Colby",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-colby"
+    ]
+   }
+  },
+  "ks-city-of-eudora": {
+   "name": "City of Eudora",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-eudora"
+    ]
+   }
+  },
+  "ks-city-of-garden-city": {
+   "name": "City of Garden City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-garden-city"
+    ]
+   }
+  },
+  "ks-city-of-gardner": {
+   "name": "City of Gardner",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-gardner"
+    ]
+   }
+  },
+  "ks-city-of-garnett": {
+   "name": "City of Garnett",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-garnett"
+    ]
+   }
+  },
+  "ks-city-of-girard": {
+   "name": "City of Girard",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-girard"
+    ]
+   }
+  },
+  "ks-city-of-goodland": {
+   "name": "City of Goodland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-goodland"
+    ]
+   }
+  },
+  "ks-city-of-holton": {
+   "name": "City of Holton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-holton"
+    ]
+   }
+  },
+  "ks-city-of-hugoton": {
+   "name": "City of Hugoton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-hugoton"
+    ]
+   }
+  },
+  "ks-city-of-iola": {
+   "name": "City of Iola",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-iola"
+    ]
+   }
+  },
+  "ks-city-of-kansas-city": {
+   "name": "City of Kansas City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-kansas-city"
+    ]
+   }
+  },
+  "ks-city-of-kingman": {
+   "name": "City of Kingman",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-kingman"
+    ]
+   }
+  },
+  "ks-city-of-larned": {
+   "name": "City of Larned",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-larned"
+    ]
+   }
+  },
+  "ks-city-of-mc-pherson": {
+   "name": "City of McPherson",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-mc-pherson"
+    ]
+   }
+  },
+  "ks-city-of-moundridge": {
+   "name": "City of Moundridge",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-moundridge"
+    ]
+   }
+  },
+  "ks-city-of-mulvane": {
+   "name": "City of Mulvane",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-mulvane"
+    ]
+   }
+  },
+  "ks-city-of-neodesha": {
+   "name": "City of Neodesha",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-neodesha"
+    ]
+   }
+  },
+  "ks-city-of-osage-city": {
+   "name": "City of Osage City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-osage-city"
+    ]
+   }
+  },
+  "ks-city-of-osawatomie": {
+   "name": "City of Osawatomie",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-osawatomie"
+    ]
+   }
+  },
+  "ks-city-of-ottawa": {
+   "name": "City of Ottawa",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-ottawa"
+    ]
+   }
+  },
+  "ks-city-of-pratt": {
+   "name": "City of Pratt",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-pratt"
+    ]
+   }
+  },
+  "ks-city-of-russell": {
+   "name": "City of Russell",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-russell"
+    ]
+   }
+  },
+  "ks-city-of-sabetha": {
+   "name": "City of Sabetha",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-sabetha"
+    ]
+   }
+  },
+  "ks-city-of-seneca": {
+   "name": "City of Seneca",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-seneca"
+    ]
+   }
+  },
+  "ks-city-of-wamego": {
+   "name": "City of Wamego",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-wamego"
+    ]
+   }
+  },
+  "ks-city-of-wellington": {
+   "name": "City of Wellington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-wellington"
+    ]
+   }
+  },
+  "ks-city-of-winfield": {
+   "name": "City of Winfield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-city-of-winfield"
+    ]
+   }
+  },
+  "ks-cms-electric-cooperative": {
+   "name": "CMS Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-cms-electric-cooperative"
+    ]
+   }
+  },
+  "ks-doniphan-electric-cooperative-association": {
+   "name": "Doniphan Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-doniphan-electric-cooperative-association"
+    ]
+   }
+  },
+  "ks-ds-and-o-electric-cooperative": {
+   "name": "DS&O Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-ds-and-o-electric-cooperative"
+    ]
+   }
+  },
+  "ks-empire-district-electric": {
+   "name": "Empire District Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-empire-district-electric"
+    ]
+   }
+  },
+  "ks-evergy-formerly-kcp-and-l": {
+   "name": "Evergy (formerly KCP&L)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-evergy-formerly-kcp-and-l"
+    ]
+   }
+  },
+  "ks-flint-hills-rural-eca": {
+   "name": "Flint Hills Rural ECA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-flint-hills-rural-eca"
+    ]
+   }
+  },
+  "ks-heartland-rural-electric-cooperative": {
+   "name": "Heartland Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-heartland-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ks-kansas-gas-and-electric": {
+   "name": "Kansas Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-kansas-gas-and-electric"
+    ]
+   }
+  },
+  "ks-kaw-valley-electric-cooperative": {
+   "name": "Kaw Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-kaw-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ks-lane-scott-electric-cooperative": {
+   "name": "Lane-Scott Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-lane-scott-electric-cooperative"
+    ]
+   }
+  },
+  "ks-leavenworth-jefferson-electric-cooperative": {
+   "name": "Leavenworth-Jefferson Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-leavenworth-jefferson-electric-cooperative"
+    ]
+   }
+  },
+  "ks-lyon-coffey-electric-cooperative": {
+   "name": "Lyon-Coffey Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-lyon-coffey-electric-cooperative"
+    ]
+   }
+  },
+  "ks-midwest-energy": {
+   "name": "Midwest Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-midwest-energy"
+    ]
+   }
+  },
+  "ks-nemaha-marshall-eca": {
+   "name": "Nemaha-Marshall ECA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-nemaha-marshall-eca"
+    ]
+   }
+  },
+  "ks-ninnescah-rural-eca": {
+   "name": "Ninnescah Rural ECA",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-ninnescah-rural-eca"
+    ]
+   }
+  },
+  "ks-pioneer-electric-cooperative": {
+   "name": "Pioneer Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-pioneer-electric-cooperative"
+    ]
+   }
+  },
+  "ks-prairie-land-electric-cooperative": {
+   "name": "Prairie Land Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-prairie-land-electric-cooperative"
+    ]
+   }
+  },
+  "ks-quit-carbon-ks": {
+   "name": "QuitCarbon-KS",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ks-radiant-electric-cooperative": {
+   "name": "Radiant Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-radiant-electric-cooperative"
+    ]
+   }
+  },
+  "ks-rolling-hills-electric-cooperative": {
+   "name": "Rolling Hills Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-rolling-hills-electric-cooperative"
+    ]
+   }
+  },
+  "ks-sedgwick-county-electric-cooperative-association": {
+   "name": "Sedgwick County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-sedgwick-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "ks-sumner-cowley-electric-cooperative": {
+   "name": "Sumner-Cowley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-sumner-cowley-electric-cooperative"
+    ]
+   }
+  },
+  "ks-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "ks-twin-valley-electric-cooperative": {
+   "name": "Twin Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-twin-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ks-victory-electric-cooperative-association": {
+   "name": "Victory Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-victory-electric-cooperative-association"
+    ]
+   }
+  },
+  "ks-westar-energy": {
+   "name": "Westar Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-westar-energy"
+    ]
+   }
+  },
+  "ks-western-cooperative-electric-association": {
+   "name": "Western Cooperative Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-western-cooperative-electric-association"
+    ]
+   }
+  },
+  "ks-wheatland-electric-cooperative": {
+   "name": "Wheatland Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ks-wheatland-electric-cooperative"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ks_alfalfaElectricCooperative_aECRebates": {
+   "name": "AEC Rebates",
+   "url": "https://www.aec.coop/other-services/#rebates",
+   "authority": "ks-alfalfa-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ks_cityOfKansasCity_kansasCityBoardOfPublicUtilitiesResidentialRebates": {
+   "name": "Kansas City Board of Public Utilities Residential Rebates",
+   "url": "https://www.bpu.com/ResourcesServices/ProgramsResources/ResidentialRebates.aspx",
+   "authority": "ks-city-of-kansas-city",
+   "authority_type": "utility"
+  },
+  "ks_evergyFormerlyKcpandl_evergyKansasResidentialHeatingAndCoolingRebates": {
+   "name": "Evergy Kansas Residential Heating and Cooling Rebates",
+   "url": "https://www.evergy.com/-/media/documents/ways-to-save/discounts/kansas-rebate-incentive-chart.pdf",
+   "authority": "ks-evergy-formerly-kcp-and-l",
+   "authority_type": "utility"
+  },
+  "ks_evergyFormerlyKcpandl_evergyRebates": {
+   "name": "Evergy Rebates",
+   "url": "https://www.evergy.com/ways-to-save/discounts",
+   "authority": "ks-evergy-formerly-kcp-and-l",
+   "authority_type": "utility"
+  },
+  "ks_midwestEnergy_midwestEnergyHow$MartProgram": {
+   "name": "Midwest Energy How$mart Program",
+   "url": "https://www.mwenergy.com/environmental/energy-efficiency/howsmart",
+   "authority": "ks-midwest-energy",
+   "authority_type": "utility"
+  },
+  "ks_midwestEnergy_midwestEnergyHow$MartRebates": {
+   "name": "Midwest Energy How$mart Rebates",
+   "url": "https://www.mwenergy.com/environmental/energy-efficiency/howsmart",
+   "authority": "ks-midwest-energy",
+   "authority_type": "utility"
+  },
+  "ks_quitcarbon-Ks_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ks-quit-carbon-ks",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Allen County": "20001",
+  "Anderson County": "20003",
+  "Atchison County": "20005",
+  "Barber County": "20007",
+  "Barton County": "20009",
+  "Bourbon County": "20011",
+  "Brown County": "20013",
+  "Butler County": "20015",
+  "Chase County": "20017",
+  "Chautauqua County": "20019",
+  "Cherokee County": "20021",
+  "Cheyenne County": "20023",
+  "Clark County": "20025",
+  "Clay County": "20027",
+  "Cloud County": "20029",
+  "Coffey County": "20031",
+  "Comanche County": "20033",
+  "Cowley County": "20035",
+  "Crawford County": "20037",
+  "Decatur County": "20039",
+  "Dickinson County": "20041",
+  "Doniphan County": "20043",
+  "Douglas County": "20045",
+  "Edwards County": "20047",
+  "Elk County": "20049",
+  "Ellis County": "20051",
+  "Ellsworth County": "20053",
+  "Finney County": "20055",
+  "Ford County": "20057",
+  "Franklin County": "20059",
+  "Geary County": "20061",
+  "Gove County": "20063",
+  "Graham County": "20065",
+  "Grant County": "20067",
+  "Gray County": "20069",
+  "Greeley County": "20071",
+  "Greenwood County": "20073",
+  "Hamilton County": "20075",
+  "Harper County": "20077",
+  "Harvey County": "20079",
+  "Haskell County": "20081",
+  "Hodgeman County": "20083",
+  "Jackson County": "20085",
+  "Jefferson County": "20087",
+  "Jewell County": "20089",
+  "Johnson County": "20091",
+  "Kearny County": "20093",
+  "Kingman County": "20095",
+  "Kiowa County": "20097",
+  "Labette County": "20099",
+  "Lane County": "20101",
+  "Leavenworth County": "20103",
+  "Lincoln County": "20105",
+  "Linn County": "20107",
+  "Logan County": "20109",
+  "Lyon County": "20111",
+  "Marion County": "20115",
+  "Marshall County": "20117",
+  "McPherson County": "20113",
+  "Meade County": "20119",
+  "Miami County": "20121",
+  "Mitchell County": "20123",
+  "Montgomery County": "20125",
+  "Morris County": "20127",
+  "Morton County": "20129",
+  "Nemaha County": "20131",
+  "Neosho County": "20133",
+  "Ness County": "20135",
+  "Norton County": "20137",
+  "Osage County": "20139",
+  "Osborne County": "20141",
+  "Ottawa County": "20143",
+  "Pawnee County": "20145",
+  "Phillips County": "20147",
+  "Pottawatomie County": "20149",
+  "Pratt County": "20151",
+  "Rawlins County": "20153",
+  "Reno County": "20155",
+  "Republic County": "20157",
+  "Rice County": "20159",
+  "Riley County": "20161",
+  "Rooks County": "20163",
+  "Rush County": "20165",
+  "Russell County": "20167",
+  "Saline County": "20169",
+  "Scott County": "20171",
+  "Sedgwick County": "20173",
+  "Seward County": "20175",
+  "Shawnee County": "20177",
+  "Sheridan County": "20179",
+  "Sherman County": "20181",
+  "Smith County": "20183",
+  "Stafford County": "20185",
+  "Stanton County": "20187",
+  "Stevens County": "20189",
+  "Sumner County": "20191",
+  "Thomas County": "20193",
+  "Trego County": "20195",
+  "Wabaunsee County": "20197",
+  "Wallace County": "20199",
+  "Washington County": "20201",
+  "Wichita County": "20203",
+  "Wilson County": "20205",
+  "Woodson County": "20207",
+  "Wyandotte County": "20209"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"KS-1","in_force_from":"2024-06-12","in_force_until":null,"program":"ks_evergyFormerlyKcpandl_evergyKansasResidentialHeatingAndCoolingRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate on a new mini-split heat pump replacing a failed unit, upgrading an operating system, or addition to an existing system.","source":{"cite":"Evergy Kansas Residential Heating and Cooling Rebates","url":"https://www.evergy.com/-/media/documents/ways-to-save/discounts/kansas-rebate-incentive-chart.pdf"}},
+{"id":"KS-2","in_force_from":"2024-06-12","in_force_until":null,"program":"ks_evergyFormerlyKcpandl_evergyKansasResidentialHeatingAndCoolingRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1,000 rebate when you install a new ground source heat pump to replace a failed air conditioner with electric heating, or failed heat pump.","source":{"cite":"Evergy Kansas Residential Heating and Cooling Rebates","url":"https://www.evergy.com/-/media/documents/ways-to-save/discounts/kansas-rebate-incentive-chart.pdf"}},
+{"id":"KS-3","in_force_from":"2024-06-12","in_force_until":null,"program":"ks_evergyFormerlyKcpandl_evergyKansasResidentialHeatingAndCoolingRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000,"minimum":500,"maximum":1000},"text":"Up to $1,000 rebate on a new air-source heat pump.","source":{"cite":"Evergy Kansas Residential Heating and Cooling Rebates","url":"https://www.evergy.com/-/media/documents/ways-to-save/discounts/kansas-rebate-incentive-chart.pdf"}},
+{"id":"KS-4","in_force_from":"2024-06-12","in_force_until":null,"program":"ks_evergyFormerlyKcpandl_evergyKansasResidentialHeatingAndCoolingRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 rebate when you install a new ground source heat pump to replace an operating air conditioner with electric heating, or operating heat pump.","source":{"cite":"Evergy Kansas Residential Heating and Cooling Rebates","url":"https://www.evergy.com/-/media/documents/ways-to-save/discounts/kansas-rebate-incentive-chart.pdf"}},
+{"id":"KS-5","in_force_from":null,"in_force_until":null,"program":"ks_evergyFormerlyKcpandl_evergyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate on an approved 240-volt outlet or hardwired charging station.","source":{"cite":"Evergy Rebates","url":"https://www.evergy.com/ways-to-save/discounts-link/ev-charging"}},
+{"id":"KS-6","in_force_from":null,"in_force_until":null,"program":"ks_evergyFormerlyKcpandl_evergyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate when you install an approved 240-volt outlet or hardwired charging station and sign up for the Nights & Weekends Plan.","source":{"cite":"Evergy Rebates","url":"https://www.evergy.com/ways-to-save/discounts-link/ev-charging"}},
+{"id":"KS-10","in_force_from":null,"in_force_until":null,"program":"ks_midwestEnergy_midwestEnergyHow$MartProgram","items":["ducted_heat_pump","ductless_heat_pump","air_sealing","attic_or_roof_insulation","basement_insulation","window_replacement"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"No upfront cost on insulation, sealing, HVAC, and lighting upgrades. Repay the cost over time through energy savings on your utility bill.","source":{"cite":"Midwest Energy How$mart Program","url":"https://www.mwenergy.com/environmental/energy-efficiency/howsmart"}}
+ ]
+}

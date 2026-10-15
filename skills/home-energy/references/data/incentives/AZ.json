@@ -1,0 +1,655 @@
+{
+ "about": "Rewiring America incentive data for Arizona, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "az-ajo-improvement": {
+   "name": "Ajo Improvement",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-ajo-improvement"
+    ]
+   }
+  },
+  "az-ak-chin-electric-utility-authority": {
+   "name": "Ak-Chin Electric Utility Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-ak-chin-electric-utility-authority"
+    ]
+   }
+  },
+  "az-arizona-public-service": {
+   "name": "Arizona Public Service",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-arizona-public-service"
+    ]
+   }
+  },
+  "az-city-of-mesa": {
+   "name": "City of Mesa",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-city-of-mesa"
+    ]
+   }
+  },
+  "az-columbus-electric-cooperative": {
+   "name": "Columbus Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-columbus-electric-cooperative"
+    ]
+   }
+  },
+  "az-dixie-power": {
+   "name": "DixiePower",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-dixie-power"
+    ]
+   }
+  },
+  "az-efficiency-arizona": {
+   "name": "Efficiency Arizona",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "az-electrical-district-no-2-pinal-county": {
+   "name": "Electrical District No 2 Pinal County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-electrical-district-no-2-pinal-county"
+    ]
+   }
+  },
+  "az-electrical-district-no-3-pinal-county": {
+   "name": "Electrical District No 3 Pinal County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-electrical-district-no-3-pinal-county"
+    ]
+   }
+  },
+  "az-electrical-district-no-4-pinal-county": {
+   "name": "Electrical District No 4 Pinal County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-electrical-district-no-4-pinal-county"
+    ]
+   }
+  },
+  "az-garkane-energy-cooperative": {
+   "name": "Garkane Energy Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-garkane-energy-cooperative"
+    ]
+   }
+  },
+  "az-graham-county-electric-cooperative": {
+   "name": "Graham County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-graham-county-electric-cooperative"
+    ]
+   }
+  },
+  "az-mohave-electric-cooperative": {
+   "name": "Mohave Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-mohave-electric-cooperative"
+    ]
+   }
+  },
+  "az-morenci-water-and-electric": {
+   "name": "Morenci Water and Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-morenci-water-and-electric"
+    ]
+   }
+  },
+  "az-navajo-tribal-utility-authority": {
+   "name": "Navajo Tribal Utility Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-navajo-tribal-utility-authority"
+    ]
+   }
+  },
+  "az-navopache-electric-cooperative": {
+   "name": "Navopache Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-navopache-electric-cooperative"
+    ]
+   }
+  },
+  "az-page-utility-enterprises": {
+   "name": "Page Utility Enterprises",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-page-utility-enterprises"
+    ]
+   }
+  },
+  "az-quit-carbon-az": {
+   "name": "QuitCarbon-AZ",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "az-salt-river-project": {
+   "name": "Salt River Project",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-salt-river-project"
+    ]
+   }
+  },
+  "az-state-of-arizona": {
+   "name": "State of Arizona",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "az-sulphur-springs-valley-electric-cooperative": {
+   "name": "Sulphur Springs Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-sulphur-springs-valley-electric-cooperative"
+    ]
+   }
+  },
+  "az-tohono-o-odham-utility-authority": {
+   "name": "Tohono O'odham Utility Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-tohono-o-odham-utility-authority"
+    ]
+   }
+  },
+  "az-trico-electric-cooperative": {
+   "name": "Trico Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-trico-electric-cooperative"
+    ]
+   }
+  },
+  "az-tucson-electric-power": {
+   "name": "Tucson Electric Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-tucson-electric-power"
+    ]
+   }
+  },
+  "az-uni-source-energy-services": {
+   "name": "UniSource Energy Services",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-uni-source-energy-services"
+    ]
+   }
+  },
+  "az-usbia-san-carlos-project": {
+   "name": "USBIA-San Carlos Project",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "az-usbia-san-carlos-project"
+    ]
+   }
+  },
+  "az-wildfire": {
+   "name": "Wildfire",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  }
+ },
+ "programs": {
+  "az_arizonaPublicService_homePerformanceProgram": {
+   "name": "Home Performance Program",
+   "url": "https://www.aps.com/en/Residential/Save-Money-and-Energy/Your-Energy-Your-Options/Rebates",
+   "authority": "az-arizona-public-service",
+   "authority_type": "utility"
+  },
+  "az_columbusElectricCooperative_applianceAndRecyclingRebates": {
+   "name": "Appliance and Recycling Rebates",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "az-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_columbusElectricCooperative_heatPumpRebates": {
+   "name": "Heat Pump Rebates",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "az-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_columbusElectricCooperative_incentiveForENERGYSTARRatedSplitSystemAir-Conditioners": {
+   "name": "Incentive for ENERGY STAR Rated Split System Air-Conditioners",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "az-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_columbusElectricCooperative_incentiveForEvaporativeCooler": {
+   "name": "Incentive for Evaporative Cooler",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "az-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_columbusElectricCooperative_incentiveForWholeHouseFans": {
+   "name": "Incentive for Whole House Fans",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "az-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_columbusElectricCooperative_outdoorPowerEqupimentElectrificationRebates": {
+   "name": "Outdoor Power Equpiment Electrification Rebates",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "az-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_dixiePower_heatPumpRebate": {
+   "name": "Heat Pump Rebate",
+   "url": "https://www.dixiepower.com/services/rebates/",
+   "authority": "az-dixie-power",
+   "authority_type": "utility"
+  },
+  "az_dixiePower_rebateFor400AmpServices": {
+   "name": "Rebate for 400 Amp Services",
+   "url": "https://www.dixiepower.com/services/rebates/",
+   "authority": "az-dixie-power",
+   "authority_type": "utility"
+  },
+  "az_dixiePower_smartThermostatRebate": {
+   "name": "Smart Thermostat Rebate",
+   "url": "https://www.dixiepower.com/services/rebates/",
+   "authority": "az-dixie-power",
+   "authority_type": "utility"
+  },
+  "az_efficiencyArizona_hEARProgram": {
+   "name": "HEAR Program",
+   "url": "https://efficiencyarizona.com/",
+   "authority": "az-efficiency-arizona",
+   "authority_type": "state"
+  },
+  "az_electricalDistrictNo3PinalCounty_residentialRebates": {
+   "name": "Residential Rebates",
+   "url": "https://www.ed3online.org/energy-services/residential-rebates",
+   "authority": "az-electrical-district-no-3-pinal-county",
+   "authority_type": "utility"
+  },
+  "az_garkaneEnergyCooperative_energyEfficientRebates": {
+   "name": "Energy Efficient Rebates",
+   "url": "https://www.garkaneenergy.com/energy-efficient-rebates",
+   "authority": "az-garkane-energy-cooperative",
+   "authority_type": "utility"
+  },
+  "az_mohaveElectricCooperative_mohaveHeatBatteryRebate": {
+   "name": "Mohave Heat Battery Rebate",
+   "url": "https://www.mohaveelectric.com/energy-solutions/rebates/mohave-charged-rebates/",
+   "authority": "az-mohave-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_mohaveElectricCooperative_mohaveHeatPumpRebate": {
+   "name": "Mohave Heat Pump Rebate",
+   "url": "https://www.mohaveelectric.com/energy-solutions/rebates/heat-pump-rebate/",
+   "authority": "az-mohave-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_mohaveElectricCooperative_sunWattsRenewableEnergyAndRebateProgram": {
+   "name": "SunWatts Renewable Energy and Rebate Program",
+   "url": "https://www.mohaveelectric.com/energy-solutions/renewable-energy/sunwatts-renewable-energy-program/",
+   "authority": "az-mohave-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_quitcarbon-Az_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "az-quit-carbon-az",
+   "authority_type": "other"
+  },
+  "az_saltRiverProject_air-ConditioningRebate": {
+   "name": "Air-conditioning Rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/air-conditioner",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_demandManagementSystemRebate": {
+   "name": "Demand Management System Rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/demand-management-solar",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_ductTestAndRepairRebate": {
+   "name": "Duct test and repair rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/duct-test-repair",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_heatPumpWaterHeaterRebate": {
+   "name": "Heat pump water heater rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/heat-pump-water-heater",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_homeElectricVehicleChargerRebate": {
+   "name": "Home electric vehicle charger rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/ev-charger",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_homeEnergyAudit": {
+   "name": "Home Energy Audit",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/home-energy-savings-audit",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_insulationRebate": {
+   "name": "Insulation Rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/insulation",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_sRPCoolRoofRebate": {
+   "name": "SRP Cool Roof Rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/cool-roof",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_shadeScreenAndWindowFilmRebate": {
+   "name": "Shade screen and window film rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/shade-screen",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_smartThermostatRebates": {
+   "name": "Smart thermostat rebates",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/smart-thermostat",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_saltRiverProject_windowReplacementRebate": {
+   "name": "Window replacement rebate",
+   "url": "https://www.srpnet.com/energy-savings-rebates/home/rebates/window-replacement",
+   "authority": "az-salt-river-project",
+   "authority_type": "utility"
+  },
+  "az_sulphurSpringsValleyElectricCooperative_heatPumpRebates": {
+   "name": "Heat Pump Rebates",
+   "url": "https://www.ssvec.org/programs/rebates.php",
+   "authority": "az-sulphur-springs-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_sulphurSpringsValleyElectricCooperative_hotWaterHeaterRebate": {
+   "name": "Hot Water Heater Rebate",
+   "url": "https://www.ssvec.org/programs/rebates.php",
+   "authority": "az-sulphur-springs-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "az_tucsonElectricPower_efficientHomeProgram": {
+   "name": "Efficient Home Program",
+   "url": "https://www.tep.com/efficient-home-program/",
+   "authority": "az-tucson-electric-power",
+   "authority_type": "utility"
+  },
+  "az_tucsonElectricPower_efficientHomeWaterHeating": {
+   "name": "Efficient Home Water Heating",
+   "url": "https://www.tep.com/efficient-home-water-heating/",
+   "authority": "az-tucson-electric-power",
+   "authority_type": "utility"
+  },
+  "az_tucsonElectricPower_smartThermostatRebate": {
+   "name": "Smart Thermostat Rebate",
+   "url": "https://www.tep.com/smart-thermostat-rebate/",
+   "authority": "az-tucson-electric-power",
+   "authority_type": "utility"
+  },
+  "az_tucsonElectricPower_weatherizationAssistance": {
+   "name": "Weatherization assistance",
+   "url": "https://www.tep.com/weatherization-assistance/",
+   "authority": "az-tucson-electric-power",
+   "authority_type": "utility"
+  },
+  "az_uniSourceEnergyServices_efficientHomeProgram": {
+   "name": "Efficient Home Program",
+   "url": "https://www.uesaz.com/efficient-home-program/",
+   "authority": "az-uni-source-energy-services",
+   "authority_type": "utility"
+  },
+  "az_uniSourceEnergyServices_weatherizationAssistance": {
+   "name": "Weatherization assistance",
+   "url": "https://www.uesaz.com/weatherization-assistance/",
+   "authority": "az-uni-source-energy-services",
+   "authority_type": "utility"
+  },
+  "az_wildfire_hEARProgram": {
+   "name": "HEAR Program",
+   "url": "https://efficiencyarizona.com/",
+   "authority": "az-wildfire",
+   "authority_type": "state"
+  }
+ },
+ "income_limits": {
+  "az-default": {
+   "type": "hhsize",
+   "source_url": "https://www.tep.com/weatherization-assistance",
+   "description": "",
+   "thresholds": {
+    "1": 31300,
+    "2": 42300,
+    "3": 53300,
+    "4": 64300,
+    "5": 75300,
+    "6": 86300,
+    "7": 97300,
+    "8": 108300
+   }
+  },
+  "az-hear-program-low": {
+   "type": "ami-percentage",
+   "source_url": "https://efficiencyarizona.com",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "az-hear-program-moderate": {
+   "type": "ami-percentage",
+   "source_url": "https://efficiencyarizona.com",
+   "thresholds": {
+    "percentage": 150
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Apache County": "04001",
+  "Cochise County": "04003",
+  "Coconino County": "04005",
+  "Gila County": "04007",
+  "Graham County": "04009",
+  "Greenlee County": "04011",
+  "La Paz County": "04012",
+  "Maricopa County": "04013",
+  "Mohave County": "04015",
+  "Navajo County": "04017",
+  "Pima County": "04019",
+  "Pinal County": "04021",
+  "Santa Cruz County": "04023",
+  "Yavapai County": "04025",
+  "Yuma County": "04027"
+ },
+ "relationships": {
+  "exclusions": {
+   "AZ-79": {
+    "ids": [
+     "AZ-80"
+    ]
+   },
+   "AZ-81": {
+    "ids": [
+     "AZ-82"
+    ]
+   },
+   "AZ-83": {
+    "ids": [
+     "AZ-84"
+    ]
+   },
+   "AZ-85": {
+    "ids": [
+     "AZ-86"
+    ]
+   },
+   "AZ-87": {
+    "ids": [
+     "AZ-88"
+    ]
+   },
+   "AZ-89": {
+    "ids": [
+     "AZ-90"
+    ]
+   },
+   "AZ-91": {
+    "ids": [
+     "AZ-92"
+    ]
+   },
+   "AZ-93": {
+    "ids": [
+     "AZ-94"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"AZ-2","in_force_from":null,"in_force_until":null,"program":"az_mohaveElectricCooperative_mohaveHeatPumpRebate","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":200,"maximum":2000},"text":"Rebate up to $2000 available based on heat pump SEER value.","source":{"cite":"Mohave Heat Pump Rebate","url":"https://www.mohaveelectric.com/energy-solutions/rebates/heat-pump-rebate/"}},
+{"id":"AZ-3","in_force_from":null,"in_force_until":null,"program":"az_mohaveElectricCooperative_mohaveHeatPumpRebate","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":200,"maximum":2000},"text":"Rebate up to $2000 available based on Heat Pump SEER value.","source":{"cite":"Mohave Heat Pump Rebate","url":"https://www.mohaveelectric.com/energy-solutions/rebates/heat-pump-rebate/"}},
+{"id":"AZ-5","in_force_from":null,"in_force_until":null,"program":"az_mohaveElectricCooperative_sunWattsRenewableEnergyAndRebateProgram","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.05,"unit":"watt","maximum":2500},"text":"Rebate up to $2500 for residential photovolatic and wind system installation.","source":{"cite":"SunWatts Renewable Energy and Rebate Program","url":"https://www.mohaveelectric.com/energy-solutions/renewable-energy/sunwatts-renewable-energy-program/"}},
+{"id":"AZ-6","in_force_from":"2022-01-09","in_force_until":null,"program":"az_mohaveElectricCooperative_mohaveHeatBatteryRebate","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Rebate of $500 for each minimum usable capacity battery unit of 5 kWh, installed on or after Jan 9, 2022.","source":{"cite":"Mohave Heat Battery Rebate","url":"https://www.mohaveelectric.com/energy-solutions/rebates/mohave-charged-rebates/"}},
+{"id":"AZ-7","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_insulationRebate","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for attic insulation installed by SRP insulation program contactor.","source":{"cite":"Insulation Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/insulation"}},
+{"id":"AZ-8","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_heatPumpWaterHeaterRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for at least 2.8 UEW HPWH installed by contractor licensed in Arizona between July 1, 2023 and April 30, 2025.","source":{"cite":"Heat pump water heater rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/heat-pump-water-heater"}},
+{"id":"AZ-9","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_homeElectricVehicleChargerRebate","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Save $250 on a new Level 2 smart charger by shopping SRP Marketplace.","source":{"cite":"Home electric vehicle charger rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/ev-charger"}},
+{"id":"AZ-10","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_homeElectricVehicleChargerRebate","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"Save $250 on a new Level 2 smart charger on or after Jan. 1, 2022, and submitted a rebate application within 90 days of purchase.","source":{"cite":"Home electric vehicle charger rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/ev-charger"}},
+{"id":"AZ-11","in_force_from":null,"in_force_until":null,"program":"az_sulphurSpringsValleyElectricCooperative_hotWaterHeaterRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 Rebate for Electric Storage Water Heater with a .93+ Uniform Energy Factor (UEF).","source":{"cite":"Hot Water Heater Rebate","url":"https://www.ssvec.org/programs/rebates.php"}},
+{"id":"AZ-12","in_force_from":null,"in_force_until":null,"program":"az_sulphurSpringsValleyElectricCooperative_heatPumpRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for all electric package heat pump with a 14.3 SEER2/6.7 HSPF2 minimum rating.","source":{"cite":"Heat Pump Rebates","url":"https://www.ssvec.org/programs/rebates.php"}},
+{"id":"AZ-13","in_force_from":null,"in_force_until":null,"program":"az_sulphurSpringsValleyElectricCooperative_heatPumpRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for all electric split system heat pump with a 15.2 SEER2/7.5 HSPF2 minimum rating.","source":{"cite":"Heat Pump Rebates","url":"https://www.ssvec.org/programs/rebates.php"}},
+{"id":"AZ-14","in_force_from":null,"in_force_until":null,"program":"az_sulphurSpringsValleyElectricCooperative_heatPumpRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for all electric ductless heat pump with a minimum 2 tons and must have 15.2 SEER2/7.5 HSPF2 minimum rating.","source":{"cite":"Heat Pump Rebates","url":"https://www.ssvec.org/programs/rebates.php"}},
+{"id":"AZ-15","in_force_from":null,"in_force_until":null,"program":"az_sulphurSpringsValleyElectricCooperative_heatPumpRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for an electric heat pump with a 15.2 SEER2/7.5 HSPF2 minimum rating paired with a gas furnace with minimum 81% efficiency.","source":{"cite":"Heat Pump Rebates","url":"https://www.ssvec.org/programs/rebates.php"}},
+{"id":"AZ-17","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_efficientHomeProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":720,"maximum":720},"text":"Up to $720 rebate for heat pump quality installation.","source":{"cite":"Efficient Home Program","url":"https://www.tep.com/efficient-home-program/"}},
+{"id":"AZ-18","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_weatherizationAssistance","items":["other_insulation"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Weatherization improvements for homes for limited-income customers.","source":{"cite":"Weatherization assistance","url":"https://www.tep.com/weatherization-assistance/"},"low_income":"az-default"},
+{"id":"AZ-21","in_force_from":null,"in_force_until":null,"program":"az_uniSourceEnergyServices_weatherizationAssistance","items":["other_insulation"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Assistance available for energy efficient retrofitting to homes of income-qualifying customers.","source":{"cite":"Weatherization assistance","url":"https://www.uesaz.com/weatherization-assistance/"},"low_income":"az-default"},
+{"id":"AZ-23","in_force_from":null,"in_force_until":null,"program":"az_uniSourceEnergyServices_efficientHomeProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":450},"text":"Up to $450 rebate for an Energy Star heat pump/AC purchase and installation through a qualified contractor.","source":{"cite":"Efficient Home Program","url":"https://www.uesaz.com/efficient-home-program/"}},
+{"id":"AZ-25","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_air-ConditioningRebate","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1125,"maximum":1125},"text":"Rebate of up to $1,125 back on initial investment for qualifying energy-efficient central AC units, heat pumps or heat pump mini splits.","source":{"cite":"Air-conditioning Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/air-conditioner"}},
+{"id":"AZ-26","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_smartThermostatRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"Up to $100 off your bill when you allow your thermostat to automatically adjust a few degress higher during periods of high demand.","source":{"cite":"Smart thermostat rebates","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/smart-thermostat"}},
+{"id":"AZ-27","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_ductTestAndRepairRebate","items":["duct_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"Up to $400 off of duct testing and qualified repair costs, or 75% of costs.","source":{"cite":"Duct test and repair rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/duct-test-repair"}},
+{"id":"AZ-28","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_sRPCoolRoofRebate","items":["cool_roof"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"A rebate of $0.30 / square foot (up to $600) on installed cool roofing material.","source":{"cite":"SRP Cool Roof Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/cool-roof"}},
+{"id":"AZ-29","in_force_from":null,"in_force_until":"2027-04-30","program":"az_saltRiverProject_shadeScreenAndWindowFilmRebate","items":["solar_screen_films"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1,"unit":"square_foot"},"text":"$1/square foot rebate on professionally installed shade screens or window film.","source":{"cite":"Shade screen and window film rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/shade-screen"}},
+{"id":"AZ-30","in_force_from":null,"in_force_until":"2027-04-30","program":"az_saltRiverProject_windowReplacementRebate","items":["window_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":3,"unit":"square_foot"},"text":"Rebate of $3/square foot on professionally installed ENERGY STAR rated replacement windows.","source":{"cite":"Window replacement rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/window-replacement"}},
+{"id":"AZ-31","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_homeEnergyAudit","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"Up to $100 rebate on an in-person Home Energy Audit by an independent Home Performance contractor.","source":{"cite":"Home Energy Audit","url":"https://www.srpnet.com/energy-savings-rebates/home/home-energy-savings-audit"}},
+{"id":"AZ-32","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_demandManagementSystemRebate","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 rebate on the purchase and installation of a demand installation system, available for SRP customers installing a new rooftop solar system.","source":{"cite":"Demand Management System Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/demand-management-solar"}},
+{"id":"AZ-33","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_efficientHomeProgram","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for air conditioner quality installation.","source":{"cite":"Efficient Home Program","url":"https://www.tep.com/efficient-home-program/"}},
+{"id":"AZ-34","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_efficientHomeProgram","items":["duct_sealing"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"Up to $300 rebate on duct sealing (varies based on actual leakage reduced).","source":{"cite":"Efficient Home Program","url":"https://www.tep.com/efficient-home-program/"}},
+{"id":"AZ-35","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_efficientHomeProgram","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollars_per_unit","number":100,"unit":"ton"},"text":"Up to $100/ton rebate on mini split heat pump or air conditioner.","source":{"cite":"Efficient Home Program","url":"https://www.tep.com/efficient-home-program/"}},
+{"id":"AZ-36","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_efficientHomeProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":160,"maximum":175},"text":"Up to $160 rebate on AC tuneup, including refrigerant charge repair, indoor coil cleaning, and outdoor coil cleaning.","source":{"cite":"Efficient Home Program","url":"https://www.tep.com/efficient-home-program/"}},
+{"id":"AZ-37","in_force_from":null,"in_force_until":null,"program":"az_tucsonElectricPower_smartThermostatRebate","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":35,"maximum":35},"text":"Up to $35 rebate for qualified smart thermostat.","source":{"cite":"Smart Thermostat Rebate","url":"https://www.tep.com/smart-thermostat-rebate/"}},
+{"id":"AZ-38","in_force_from":null,"in_force_until":null,"program":"az_uniSourceEnergyServices_efficientHomeProgram","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":375,"maximum":375},"text":"Up to $375 rebate for air conditioner quality installation.","source":{"cite":"Efficient Home Program","url":"https://www.uesaz.com/efficient-home-program/"}},
+{"id":"AZ-39","in_force_from":null,"in_force_until":null,"program":"az_uniSourceEnergyServices_efficientHomeProgram","items":["duct_sealing"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"Up to $150 rebate on duct sealing, varies based on actual leakage reduced.","source":{"cite":"Efficient Home Program","url":"https://www.uesaz.com/efficient-home-program/"}},
+{"id":"AZ-40","in_force_from":null,"in_force_until":null,"program":"az_uniSourceEnergyServices_efficientHomeProgram","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"Up to $200 on AC tuneup, including refrigerant charge repair, indoor coil cleaning, and outdoor coil cleaning.","source":{"cite":"Efficient Home Program","url":"https://www.uesaz.com/efficient-home-program/"}},
+{"id":"AZ-42","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_applianceAndRecyclingRebates","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":60},"text":"Rebate of 60% per unit for recycled refrigerators or freezers.","source":{"cite":"Appliance and Recycling Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-43","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_applianceAndRecyclingRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"minimum":30,"maximum":90},"text":"$30 rebate for non-heat pump clothes dryers, $90 rebate per unit for a vent-less heat pump clothes dryer.","source":{"cite":"Appliance and Recycling Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-44","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_applianceAndRecyclingRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"$100 rebate for electric-to-induction range replacements, $350 for gas-to-induction range replacement or new construction. Must be 30\" or larger.","source":{"cite":"Appliance and Recycling Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-45","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_applianceAndRecyclingRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for smart thermostats.","source":{"cite":"Appliance and Recycling Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-46","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_heatPumpRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"Rebate for $250/ton off ductless air-source heat pumps, up to 5 tons. Cannot exceed 50% of equipment cost.","source":{"cite":"Heat Pump Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-47","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_heatPumpRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Rebate for $500/ton off ductless air source cold-climate pumps, up to 5 tons. $250/ton for additional capacity. Cannot exceed 50% of equipment cost.","source":{"cite":"Heat Pump Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-48","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_heatPumpRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"Rebate for $250/ton off ducted air source cold-climate heat pumps, up to 5 tons. $125/ton for additional capacity. $500 bonus for propane dual-fuel.","source":{"cite":"Heat Pump Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-49","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_heatPumpRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Rebate for $500/ton off ducted cold-climate air source heat pumps, up to 5 tons. $250/ton for additional capacity. $500 bonus for propane dual-fuel.","source":{"cite":"Heat Pump Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-50","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_heatPumpRebates","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Rebate for $500/ton off of air to water heat pumps, up to 5 tons. $250/ton for additional capacity over 5 tons.","source":{"cite":"Heat Pump Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-51","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_heatPumpRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"Rebate for $500/ton off of new ground source heat pump systems. $250/ton for replacement systems. $100 per unit for hot water systems.","source":{"cite":"Heat Pump Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-52","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_incentiveForWholeHouseFans","items":["whole_house_fan"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for replacement or new installation of a whole house fan.","source":{"cite":"Incentive for Whole House Fans","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-53","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_incentiveForEvaporativeCooler","items":["evaporative_cooler"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for replacement or new installation of an evaporative cooler.","source":{"cite":"Incentive for Evaporative Cooler","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-54","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_incentiveForENERGYSTARRatedSplitSystemAir-Conditioners","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an ENERGY STAR rated split system air-conditioning unit.","source":{"cite":"Incentive for ENERGY STAR Rated Split System Air-Conditioners","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-55","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_outdoorPowerEqupimentElectrificationRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"minimum":25,"maximum":5000},"text":"25-50% rebate on electric outdoor power equipment with caps up to $5,000, dependent on the technology.,.","source":{"cite":"Outdoor Power Equpiment Electrification Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-56","in_force_from":null,"in_force_until":null,"program":"az_columbusElectricCooperative_outdoorPowerEqupimentElectrificationRebates","items":["ebike"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"Rebate of 25% of the cost of an electric bicycle, up to $150.","source":{"cite":"Outdoor Power Equpiment Electrification Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"AZ-57","in_force_from":null,"in_force_until":null,"program":"az_dixiePower_smartThermostatRebate","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":300},"text":"Rebate of $150 per smart thermostat, up to two units.","source":{"cite":"Smart Thermostat Rebate","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"AZ-58","in_force_from":null,"in_force_until":null,"program":"az_dixiePower_heatPumpRebate","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"ton"},"text":"Rebate of $200/ton for electric heat pumps with electric backup or dual fuel, and ground source heat pumps (with electric backup).","source":{"cite":"Heat Pump Rebate","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"AZ-59","in_force_from":null,"in_force_until":null,"program":"az_dixiePower_rebateFor400AmpServices","items":["electric_panel"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1475,"minimum":750,"maximum":1475},"text":"Rebate up to $1,475 for a 400 amp service. Available when providing the installation of an all-electric or hybrid heat pump necesitates the service.","source":{"cite":"Rebate for 400 Amp Services","url":"https://www.dixiepower.com/services/rebates/"}},
+{"id":"AZ-60","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["duct_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"Up to $300 rebate for air duct repair.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-61","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"Up to $150 rebate on an ENERGY STAR variable speed pool pump.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-62","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"Up to $250 rebate on a Level 2 EV charger.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-63","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.5,"maximum":300},"text":"Rebate of 50% of the cost of attic insulation, up to $300.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-64","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"Rebate of up to $250 for replacing current water heater with a heat pump water heater.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-65","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":250,"maximum":500},"text":"Rebate of up to $500 for an energy efficient HVAC unit. Rebate increases depending on SEER rating.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-66","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":50,"maximum":100},"text":"Up to $100 rebate for an ENERGY STAR certified induction cooktop/stove.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-67","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"Up to $50 rebate for a smart thermostat.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-68","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["solar_screen_films"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.8,"unit":"square_foot"},"text":"Up to $0.80/square foot rebate for solar shade screens.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-69","in_force_from":null,"in_force_until":null,"program":"az_electricalDistrictNo3PinalCounty_residentialRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"Up to $50 rebate for ENERGY STAR certified, electric washer/dryer.","source":{"cite":"Residential Rebates","url":"https://www.ed3online.org/energy-services/residential-rebates"}},
+{"id":"AZ-70","in_force_from":null,"in_force_until":null,"program":"az_garkaneEnergyCooperative_energyEfficientRebates","items":["geothermal_heating_installation","ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":400,"unit":"ton"},"text":"Up to $400/ton rebate for energy efficient heat pumps and ground source heat pumps.","source":{"cite":"Energy Efficient Rebates","url":"https://www.garkaneenergy.com/energy-efficient-rebates"}},
+{"id":"AZ-71","in_force_from":null,"in_force_until":null,"program":"az_garkaneEnergyCooperative_energyEfficientRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate on all qualified heat pump water heaters.","source":{"cite":"Energy Efficient Rebates","url":"https://www.garkaneenergy.com/energy-efficient-rebates"}},
+{"id":"AZ-79","in_force_from":null,"in_force_until":null,"program":"az_wildfire_hEARProgram","items":["central_air_conditioner","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1,"maximum":14000},"text":"Air-conditioning replacement program through Community Action Agencies across Arizona, 100% of project cost available for households under 80% AMI.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-80","in_force_from":null,"in_force_until":null,"program":"az_wildfire_hEARProgram","items":["central_air_conditioner","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":0.5,"maximum":14000},"text":"Air-conditioning replacement program through Community Action Agencies, 50% of project costs available for households between 80% and 150% AMI.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-81","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":1750},"text":"Rebate of 100% of ENERGY STAR heat pump water heater costs for households below 80% AMI, up to $1,750.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-82","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1750},"text":"Rebate of 50% of ENERGY STAR heat pump water heater costs for households between 80% and 150% AMI, up to $1,750.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-83","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":8000},"text":"Rebate of 100% of ENERGY STAR air source heat pump costs for households below 80% AMI, up to $8,000.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-84","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":8000},"text":"Rebate of 50% of ENERGY STAR air source heat pump costs for households between 80% and 150% AMI, up to $8,000.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-85","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":840},"text":"Rebate of 100% of ENERGY STAR heat pump clothes dryer costs for households under 80% AMI, up to $840.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-86","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":840},"text":"Rebate of 50% of ENERGY STAR heat pump clothes dryer costs for households between 80% and 150% AMI, up to $840.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-87","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":840},"text":"Rebate of 100% of ENERGY STAR electric stove, cooktop, range, or oven costs for households under 80% AMI, up to $840.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-88","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":840},"text":"Rebate of 50% of ENERGY STAR electric stove, cooktop, range, or oven costs for households between 80% and 150% AMI, up to $840.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-89","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":4000},"text":"Rebate of 100% of electrical load service center (electrical panel) costs for households under 80% AMI, up to $4,000.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-90","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":4000},"text":"Rebate of 50% of electrical load service center (electrical panel) costs for households between 80% and 150% AMI, up to $4,000.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-91","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":2500},"text":"Rebate of 100% of electrical wiring costs for households below 80% AMI, up to $2,500.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-92","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":2500},"text":"Rebate of 50% of electrical wiring costs for households between 80% and 150% AMI, up to $2,500.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-93","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":1600},"text":"Rebate of 100% of insulation, air sealing, and ventilation costs for households under 80% AMI, up to $1,600.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-low"},
+{"id":"AZ-94","in_force_from":null,"in_force_until":null,"program":"az_efficiencyArizona_hEARProgram","items":["other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1600},"text":"Rebate of 50% of insulation, air sealing, and ventilation costs for households between 80% and 150% AMI, up to $1,600.","source":{"cite":"HEAR Program","url":"https://efficiencyarizona.com/"},"low_income":"az-hear-program-moderate"},
+{"id":"AZ-95","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_insulationRebate","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for attic insulation installed by SRP insulation program contactor.","source":{"cite":"Insulation Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/insulation"}},
+{"id":"AZ-96","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_insulationRebate","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for attic insulation installed by SRP insulation program contactor.","source":{"cite":"Insulation Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/insulation"}},
+{"id":"AZ-97","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_insulationRebate","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for attic insulation installed by SRP insulation program contactor.","source":{"cite":"Insulation Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/insulation"}},
+{"id":"AZ-98","in_force_from":null,"in_force_until":null,"program":"az_mohaveElectricCooperative_sunWattsRenewableEnergyAndRebateProgram","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.05,"unit":"watt","maximum":2500},"text":"Rebate up to $2500 for residential photovolatic and wind system installation.","source":{"cite":"SunWatts Renewable Energy and Rebate Program","url":"https://www.mohaveelectric.com/energy-solutions/renewable-energy/sunwatts-renewable-energy-program/"}},
+{"id":"AZ-99","in_force_from":null,"in_force_until":null,"program":"az_saltRiverProject_insulationRebate","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for attic insulation installed by SRP insulation program contactor.","source":{"cite":"Insulation Rebate","url":"https://www.srpnet.com/energy-savings-rebates/home/rebates/insulation"}},
+{"id":"AZ-100","in_force_from":null,"in_force_until":null,"program":"az_mohaveElectricCooperative_mohaveHeatPumpRebate","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":200,"maximum":2000},"text":"Rebate up to $2000 available based on heat pump SEER value.","source":{"cite":"Mohave Heat Pump Rebate","url":"https://www.mohaveelectric.com/energy-solutions/rebates/heat-pump-rebate/"}}
+ ]
+}

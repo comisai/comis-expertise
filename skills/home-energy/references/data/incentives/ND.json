@@ -1,0 +1,324 @@
+{
+ "about": "Rewiring America incentive data for North Dakota, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "nd-burke-divide-electric-cooperative": {
+   "name": "Burke-Divide Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-burke-divide-electric-cooperative"
+    ]
+   }
+  },
+  "nd-capital-electric-cooperative": {
+   "name": "Capital Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-capital-electric-cooperative"
+    ]
+   }
+  },
+  "nd-cass-county-electric-cooperative": {
+   "name": "Cass County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-cass-county-electric-cooperative"
+    ]
+   }
+  },
+  "nd-cavalier-rural-electric-cooperative": {
+   "name": "Cavalier Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-cavalier-rural-electric-cooperative"
+    ]
+   }
+  },
+  "nd-city-of-lakota": {
+   "name": "City of Lakota",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-city-of-lakota"
+    ]
+   }
+  },
+  "nd-city-of-valley-city": {
+   "name": "City of Valley City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-city-of-valley-city"
+    ]
+   }
+  },
+  "nd-dakota-valley-electric-cooperative": {
+   "name": "Dakota Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-dakota-valley-electric-cooperative"
+    ]
+   }
+  },
+  "nd-kem-electric-cooperative": {
+   "name": "KEM Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-kem-electric-cooperative"
+    ]
+   }
+  },
+  "nd-lower-yellowstone-rural-electric-cooperative": {
+   "name": "Lower Yellowstone Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-lower-yellowstone-rural-electric-cooperative"
+    ]
+   }
+  },
+  "nd-mc-kenzie-electric-cooperative": {
+   "name": "McKenzie Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-mc-kenzie-electric-cooperative"
+    ]
+   }
+  },
+  "nd-mc-lean-electric-cooperative": {
+   "name": "McLean Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-mc-lean-electric-cooperative"
+    ]
+   }
+  },
+  "nd-montana-dakota-utilities": {
+   "name": "Montana-Dakota Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-montana-dakota-utilities"
+    ]
+   }
+  },
+  "nd-mor-gran-sou-electric-cooperative": {
+   "name": "Mor-Gran-Sou Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-mor-gran-sou-electric-cooperative"
+    ]
+   }
+  },
+  "nd-mountrail-williams-electric-cooperative": {
+   "name": "Mountrail-Williams Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-mountrail-williams-electric-cooperative"
+    ]
+   }
+  },
+  "nd-nodak-electric-cooperative": {
+   "name": "Nodak Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-nodak-electric-cooperative"
+    ]
+   }
+  },
+  "nd-north-central-electric-cooperative": {
+   "name": "North Central Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-north-central-electric-cooperative"
+    ]
+   }
+  },
+  "nd-northern-plains-electric-cooperative": {
+   "name": "Northern Plains Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-northern-plains-electric-cooperative"
+    ]
+   }
+  },
+  "nd-otter-tail-power": {
+   "name": "Otter Tail Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-otter-tail-power"
+    ]
+   }
+  },
+  "nd-quit-carbon-nd": {
+   "name": "QuitCarbon-ND",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nd-red-river-valley-cooperative-power-association": {
+   "name": "Red River Valley Cooperative Power Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-red-river-valley-cooperative-power-association"
+    ]
+   }
+  },
+  "nd-roughrider-electric-cooperative": {
+   "name": "Roughrider Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-roughrider-electric-cooperative"
+    ]
+   }
+  },
+  "nd-sheridan-electric-cooperative": {
+   "name": "Sheridan Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-sheridan-electric-cooperative"
+    ]
+   }
+  },
+  "nd-slope-electric-cooperative": {
+   "name": "Slope Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-slope-electric-cooperative"
+    ]
+   }
+  },
+  "nd-traverse-electric-cooperative": {
+   "name": "Traverse Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-traverse-electric-cooperative"
+    ]
+   }
+  },
+  "nd-verendrye-electric-cooperative": {
+   "name": "Verendrye Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-verendrye-electric-cooperative"
+    ]
+   }
+  },
+  "nd-xcel-energy": {
+   "name": "Xcel Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nd-xcel-energy"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "nd_otterTailPower_otterTailPowerRebatesAndSavings": {
+   "name": "Otter Tail Power Rebates and Savings",
+   "url": "https://www.otpco.com/ways-to-save/rebates-and-savings/",
+   "authority": "nd-otter-tail-power",
+   "authority_type": "utility"
+  },
+  "nd_quitcarbon-Nd_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "nd-quit-carbon-nd",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Adams County": "38001",
+  "Barnes County": "38003",
+  "Benson County": "38005",
+  "Billings County": "38007",
+  "Bottineau County": "38009",
+  "Bowman County": "38011",
+  "Burke County": "38013",
+  "Burleigh County": "38015",
+  "Cass County": "38017",
+  "Cavalier County": "38019",
+  "Dickey County": "38021",
+  "Divide County": "38023",
+  "Dunn County": "38025",
+  "Eddy County": "38027",
+  "Emmons County": "38029",
+  "Foster County": "38031",
+  "Golden Valley County": "38033",
+  "Grand Forks County": "38035",
+  "Grant County": "38037",
+  "Griggs County": "38039",
+  "Hettinger County": "38041",
+  "Kidder County": "38043",
+  "LaMoure County": "38045",
+  "Logan County": "38047",
+  "McHenry County": "38049",
+  "McIntosh County": "38051",
+  "McKenzie County": "38053",
+  "McLean County": "38055",
+  "Mercer County": "38057",
+  "Morton County": "38059",
+  "Mountrail County": "38061",
+  "Nelson County": "38063",
+  "Oliver County": "38065",
+  "Pembina County": "38067",
+  "Pierce County": "38069",
+  "Ramsey County": "38071",
+  "Ransom County": "38073",
+  "Renville County": "38075",
+  "Richland County": "38077",
+  "Rolette County": "38079",
+  "Sargent County": "38081",
+  "Sheridan County": "38083",
+  "Sioux County": "38085",
+  "Slope County": "38087",
+  "Stark County": "38089",
+  "Steele County": "38091",
+  "Stutsman County": "38093",
+  "Towner County": "38095",
+  "Traill County": "38097",
+  "Walsh County": "38099",
+  "Ward County": "38101",
+  "Wells County": "38103",
+  "Williams County": "38105"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"ND-1","in_force_from":null,"in_force_until":null,"program":"nd_otterTailPower_otterTailPowerRebatesAndSavings","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"Receive an up to $400 rebate when you install a qualifying, new electric water heater and enroll in off-peak services.","source":{"cite":"Otter Tail Power Rebates and Savings","url":"https://www.otpco.com/ways-to-save/programs/electric-heating-rebates/"}},
+{"id":"ND-2","in_force_from":null,"in_force_until":null,"program":"nd_otterTailPower_otterTailPowerRebatesAndSavings","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":100,"maximum":200},"text":"Receive an up to $200 rebate when you install replace an existing electric water heater enrolled in off-peak services.","source":{"cite":"Otter Tail Power Rebates and Savings","url":"https://www.otpco.com/ways-to-save/programs/electric-heating-rebates/"}}
+ ]
+}

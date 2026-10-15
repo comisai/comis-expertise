@@ -1,0 +1,1131 @@
+{
+ "about": "Rewiring America incentive data for New Mexico, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "nm-central-new-mexico-electric-cooperative": {
+   "name": "Central New Mexico Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-central-new-mexico-electric-cooperative"
+    ]
+   }
+  },
+  "nm-central-valley-electric-cooperative": {
+   "name": "Central Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-central-valley-electric-cooperative"
+    ]
+   }
+  },
+  "nm-city-of-farmington": {
+   "name": "City of Farmington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-city-of-farmington"
+    ]
+   }
+  },
+  "nm-city-of-gallup": {
+   "name": "City of Gallup",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-city-of-gallup"
+    ]
+   }
+  },
+  "nm-city-of-las-cruces": {
+   "name": "City of Las Cruces",
+   "type": "city",
+   "area": {
+    "places": [
+     "City of Las Cruces"
+    ]
+   }
+  },
+  "nm-city-of-lordsburg-gas": {
+   "name": "City of Lordsburg",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-city-of-lordsburg-gas"
+    ]
+   }
+  },
+  "nm-city-of-socorro-gas": {
+   "name": "City of Socorro",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-city-of-socorro-gas"
+    ]
+   }
+  },
+  "nm-columbus-electric-cooperative": {
+   "name": "Columbus Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-columbus-electric-cooperative"
+    ]
+   }
+  },
+  "nm-continental-divide-electric-cooperative": {
+   "name": "Continental Divide Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-continental-divide-electric-cooperative"
+    ]
+   }
+  },
+  "nm-deming-gas-system": {
+   "name": "Deming Gas System",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-deming-gas-system"
+    ]
+   }
+  },
+  "nm-duncan-valley-electric-cooperative": {
+   "name": "Duncan Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-duncan-valley-electric-cooperative"
+    ]
+   }
+  },
+  "nm-ecam": {
+   "name": "ECAM",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nm-el-paso-electric": {
+   "name": "El Paso Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-el-paso-electric"
+    ]
+   }
+  },
+  "nm-emw-gas-association": {
+   "name": "EMW Gas Association",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-emw-gas-association"
+    ]
+   }
+  },
+  "nm-farmers-electric-cooperative": {
+   "name": "Farmers Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-farmers-electric-cooperative"
+    ]
+   }
+  },
+  "nm-forth": {
+   "name": "Forth",
+   "type": "other",
+   "area": {
+    "places": [
+     "City of Albuquerque",
+     "City of Las Cruces",
+     "City of Santa Fe"
+    ]
+   }
+  },
+  "nm-housing-new-mexico-mfa": {
+   "name": "Housing New Mexico (MFA)",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nm-jemez-mountains-electric-cooperative": {
+   "name": "Jemez Mountains Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-jemez-mountains-electric-cooperative"
+    ]
+   }
+  },
+  "nm-kit-carson-electric-cooperative": {
+   "name": "Kit Carson Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-kit-carson-electric-cooperative"
+    ]
+   }
+  },
+  "nm-la-plata-electric-association": {
+   "name": "La Plata Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-la-plata-electric-association"
+    ]
+   }
+  },
+  "nm-las-cruces-municipal-gas": {
+   "name": "Las Cruces Municipal Gas",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-las-cruces-municipal-gas"
+    ]
+   }
+  },
+  "nm-lea-county-electric-cooperative": {
+   "name": "Lea County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-lea-county-electric-cooperative"
+    ]
+   }
+  },
+  "nm-los-alamos-county": {
+   "name": "Los Alamos County",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-los-alamos-county"
+    ]
+   }
+  },
+  "nm-los-alamos-county-gas": {
+   "name": "Los Alamos County",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-los-alamos-county-gas"
+    ]
+   }
+  },
+  "nm-mora-san-miguel-electric-cooperative": {
+   "name": "Mora-San Miguel Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-mora-san-miguel-electric-cooperative"
+    ]
+   }
+  },
+  "nm-navajo-nation-division-of-family-services": {
+   "name": "Navajo Nation  Division of Family Services",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nm-navajo-tribal-utility-authority": {
+   "name": "Navajo Tribal Utility Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-navajo-tribal-utility-authority"
+    ]
+   }
+  },
+  "nm-navopache-electric-cooperative": {
+   "name": "Navopache Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-navopache-electric-cooperative"
+    ]
+   }
+  },
+  "nm-new-mexico-gas-company": {
+   "name": "New Mexico Gas Company",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-new-mexico-gas-company"
+    ]
+   }
+  },
+  "nm-northern-rio-arriba-electric-cooperative": {
+   "name": "Northern Rio Arriba Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-northern-rio-arriba-electric-cooperative"
+    ]
+   }
+  },
+  "nm-otero-county-electric-cooperative": {
+   "name": "Otero County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-otero-county-electric-cooperative"
+    ]
+   }
+  },
+  "nm-pnm": {
+   "name": "PNM",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-pnm"
+    ]
+   }
+  },
+  "nm-prosperity-works": {
+   "name": "Prosperity Works",
+   "type": "other",
+   "area": {
+    "places": [
+     "City of Albuquerque",
+     "Town of Bernalillo"
+    ],
+    "counties": [
+     "Bernalillo County"
+    ]
+   }
+  },
+  "nm-quit-carbon-nm": {
+   "name": "QuitCarbon-NM",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "nm-rio-grande-electric-cooperative": {
+   "name": "Rio Grande Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-rio-grande-electric-cooperative"
+    ]
+   }
+  },
+  "nm-rio-rancho": {
+   "name": "Rio Rancho",
+   "type": "city",
+   "area": {
+    "places": [
+     "City of Rio Rancho"
+    ]
+   }
+  },
+  "nm-roosevelt-county-electric-cooperative": {
+   "name": "Roosevelt County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-roosevelt-county-electric-cooperative"
+    ]
+   }
+  },
+  "nm-santa-fe-county": {
+   "name": "Santa Fe County",
+   "type": "county",
+   "area": {
+    "counties": [
+     "Santa Fe County"
+    ]
+   }
+  },
+  "nm-sierra-electric-cooperative": {
+   "name": "Sierra Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-sierra-electric-cooperative"
+    ]
+   }
+  },
+  "nm-socorro-electric-cooperative": {
+   "name": "Socorro Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-socorro-electric-cooperative"
+    ]
+   }
+  },
+  "nm-southwestern-electric-cooperative": {
+   "name": "Southwestern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-southwestern-electric-cooperative"
+    ]
+   }
+  },
+  "nm-springer-electric-cooperative": {
+   "name": "Springer Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-springer-electric-cooperative"
+    ]
+   }
+  },
+  "nm-taos-county": {
+   "name": "Taos County",
+   "type": "county",
+   "area": {
+    "counties": [
+     "Taos County"
+    ]
+   }
+  },
+  "nm-town-of-mountainair": {
+   "name": "Town of Mountainair",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-town-of-mountainair"
+    ]
+   }
+  },
+  "nm-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "nm-wagon-mound-gas-system": {
+   "name": "Wagon Mound Gas System",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-wagon-mound-gas-system"
+    ]
+   }
+  },
+  "nm-xcel-energy": {
+   "name": "Xcel Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "nm-xcel-energy"
+    ]
+   }
+  },
+  "nm-zia-natural-gas-company": {
+   "name": "Zia Natural Gas Company",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "nm-zia-natural-gas-company"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "nm-el-paso-energy-efficiency": {
+   "name": "El Paso Electric Residential Comprehensive Rebates",
+   "url": "https://www.epesaver.com/residential-comprehensive/",
+   "authority": "nm-el-paso-electric",
+   "authority_type": "utility"
+  },
+  "nm-xcel-rebates": {
+   "name": "Xcel Home Rebates",
+   "url": "https://nm.my.xcelenergy.com/s/residential/home-rebates",
+   "authority": "nm-xcel-energy",
+   "authority_type": "utility"
+  },
+  "nm_centralNewMexicoElectricCooperative_cNMECMemberRebates": {
+   "name": "CNMEC Member Rebates",
+   "url": "https://cnmec.org/cnmec-member-rebates",
+   "authority": "nm-central-new-mexico-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates": {
+   "name": "CVEC Energy Efficiency Rebates",
+   "url": "https://www.cvecoop.org/energy-efficiency-rebates-and-programs",
+   "authority": "nm-central-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_columbusElectricCooperative_cECRebates": {
+   "name": "CEC Rebates",
+   "url": "https://www.columbusco-op.org/rebates",
+   "authority": "nm-columbus-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates": {
+   "name": "Continental Divide Residential Rebates",
+   "url": "https://www.cdec.coop/2025-energy-efficiency-rebates",
+   "authority": "nm-continental-divide-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_ecam_cleanCarAndChargingUnitTaxCredit": {
+   "name": "Clean Car and Charging Unit Tax Credit",
+   "url": "https://clean.energy.nm.gov/landing/clean-car/",
+   "authority": "nm-ecam",
+   "authority_type": "state"
+  },
+  "nm_ecam_homeElectrificationAndApplianceRebates": {
+   "name": "Home Electrification and Appliance Rebates",
+   "url": "https://clean.energy.nm.gov/programs/hear/",
+   "authority": "nm-ecam",
+   "authority_type": "state"
+  },
+  "nm_ecam_newSolarMarketDevelopmentTaxCredit": {
+   "name": "New Solar Market Development Tax Credit",
+   "url": "https://clean.energy.nm.gov/new-solar-market-development-tax-credit-nsmdtc/",
+   "authority": "nm-ecam",
+   "authority_type": "state"
+  },
+  "nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts": {
+   "name": "Sustainable Building Tax Credit for Energy Conserving Products",
+   "url": "https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/",
+   "authority": "nm-ecam",
+   "authority_type": "state"
+  },
+  "nm_elPasoElectric_elPasoElectricResidentialLowIncome": {
+   "name": "El Paso Electric Residential Low Income",
+   "url": "https://www.epesaver.com/service/residential-low-income/",
+   "authority": "nm-el-paso-electric",
+   "authority_type": "utility"
+  },
+  "nm_elPasoElectric_newMexicoCommunitySolarProgram": {
+   "name": "New Mexico Community Solar Program",
+   "url": "https://csnewmexico.com/",
+   "authority": "nm-el-paso-electric",
+   "authority_type": "utility"
+  },
+  "nm_energyConservationAndManagement_geothermalGroundCoupledHeatPumpTaxCredit": {
+   "name": "Geothermal Ground Coupled Heat Pump Tax Credit",
+   "url": "https://clean.energy.nm.gov/programs/geothermal-ground-coupled-heat-pump-tax-credit/",
+   "authority": "nm-ecam",
+   "authority_type": "state"
+  },
+  "nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram": {
+   "name": "FEC Energy Efficiency Rebate Program",
+   "url": "https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico",
+   "authority": "nm-farmers-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_housingNewMexicoMfa_nMEnergy$MartWeatherizationProgram": {
+   "name": "NM Energy$mart Weatherization Program",
+   "url": "https://housingnm.org/programs/home-rehabilitation-and-weatherization",
+   "authority": "nm-housing-new-mexico-mfa",
+   "authority_type": "state"
+  },
+  "nm_housingNewMexicoMfa_veteransHousingRehabilitationAndModificationProgram": {
+   "name": "Veterans Housing Rehabilitation and Modification Program",
+   "url": "https://housingnm.org/programs/home-rehabilitation-and-weatherization/home-rehabilitation/veterans-home-rehabilitation-and-modification",
+   "authority": "nm-housing-new-mexico-mfa",
+   "authority_type": "state"
+  },
+  "nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram": {
+   "name": "JMEC Energy Efficiency Rebate Program",
+   "url": "https://www.jemezcoop.org/rebates",
+   "authority": "nm-jemez-mountains-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram": {
+   "name": "LPEA Income-Qualified Rebate Program",
+   "url": "https://lpea.coop/rebates",
+   "authority": "nm-la-plata-electric-association",
+   "authority_type": "utility"
+  },
+  "nm_laPlataElectricAssociation_lPEARebatesProgram": {
+   "name": "LPEA Rebates Program",
+   "url": "https://lpea.coop/rebates",
+   "authority": "nm-la-plata-electric-association",
+   "authority_type": "utility"
+  },
+  "nm_leaCountyElectricCooperative_lCECEnergyConservationPrograms": {
+   "name": "LCEC Energy Conservation Programs",
+   "url": "https://lcecnet.com",
+   "authority": "nm-lea-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_mora-SanMiguelElectricCooperative_mSMECEnergyStarRebateProgram": {
+   "name": "MSMEC Energy Star Rebate Program",
+   "url": "https://www.morasanmiguel.coop/rebates",
+   "authority": "nm-mora-san-miguel-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_navajoNationDivisionOfFamilyServices_navajoNationLowIncomeHomeEnergyAssistanceProgram": {
+   "name": "Navajo Nation Low Income Home Energy Assistance Program",
+   "url": "https://ndcfs.org/low-income-home-energy-assistance-program-liheap/",
+   "authority": "nm-navajo-nation-division-of-family-services",
+   "authority_type": "other"
+  },
+  "nm_navopacheElectricCooperative_electricWaterHeaterTimerRebate": {
+   "name": "Electric Water Heater Timer Rebate",
+   "url": "https://navopache.org/electric-water-heater-timer-rebate/",
+   "authority": "nm-navopache-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_navopacheElectricCooperative_energyServices": {
+   "name": "Energy Services",
+   "url": "https://navopache.org/energy-services-new/",
+   "authority": "nm-navopache-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_navopacheElectricCooperative_nECEnergyServices": {
+   "name": "NEC Energy Services",
+   "url": "https://navopache.org/energy-services-new/",
+   "authority": "nm-navopache-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_navopacheElectricCooperative_nECTimeOfUsePlans": {
+   "name": "NEC Time of Use Plans",
+   "url": "https://navopache.org/service-rates-time-of-use/",
+   "authority": "nm-navopache-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_newMexicoGasCompany_nMGasEnergyEfficiencyProgram": {
+   "name": "NM Gas Energy Efficiency Program",
+   "url": "https://nmgcgetrebates.com",
+   "authority": "nm-new-mexico-gas-company",
+   "authority_type": "gas_utility"
+  },
+  "nm_northernRioArribaElectricCooperative_nORAEnergyEfficiency": {
+   "name": "NORA Energy Efficiency",
+   "url": "https://noraelectric.org",
+   "authority": "nm-northern-rio-arriba-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram": {
+   "name": "OCEC Energy Efficiency Program",
+   "url": "https://www.ocec-inc.com/energy-efficiency-program",
+   "authority": "nm-otero-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_pnm_newMexicoCommunitySolarProgram": {
+   "name": "New Mexico Community Solar Program",
+   "url": "https://csnewmexico.com/",
+   "authority": "nm-pnm",
+   "authority_type": "utility"
+  },
+  "nm_pnm_pNMHomeEnergyCheckup": {
+   "name": "PNM Home Energy Checkup",
+   "url": "https://www.pnmhomecheckup.com/additional",
+   "authority": "nm-pnm",
+   "authority_type": "utility"
+  },
+  "nm_pnm_pNMHomeRebates": {
+   "name": "PNM Home Rebates",
+   "url": "https://www.pnm.com/homerebates",
+   "authority": "nm-pnm",
+   "authority_type": "utility"
+  },
+  "nm_pnm_pNMResidentialMidstreamProgram": {
+   "name": "PNM Residential Midstream Program",
+   "url": "https://www.pnm.com/midstream",
+   "authority": "nm-pnm",
+   "authority_type": "utility"
+  },
+  "nm_pnm_pNMTransportationElectrificationProgram": {
+   "name": "PNM Transportation Electrification Program",
+   "url": "https://www.pnmdriveelectric.com/ev-purchase-rebates",
+   "authority": "nm-pnm",
+   "authority_type": "utility"
+  },
+  "nm_prosperityWorks_prosperityWorksCommunityEnergyEfficientUpgrade": {
+   "name": "Prosperity Works Community Energy Efficient Upgrade",
+   "url": "https://www.prosperityworks.net/community-energy-efficiency-upgrades.html",
+   "authority": "nm-prosperity-works",
+   "authority_type": "other"
+  },
+  "nm_quitcarbon-Nm_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "nm-quit-carbon-nm",
+   "authority_type": "other"
+  },
+  "nm_rioRancho_indoorRebateProgram": {
+   "name": "Indoor Rebate Program",
+   "url": "https://rrnm.gov/422/Indoor-Rebates",
+   "authority": "nm-rio-rancho",
+   "authority_type": "city"
+  },
+  "nm_rioRancho_indoorRebatesProgram": {
+   "name": "Indoor Rebates Program",
+   "url": "https://rrnm.gov/422/Indoor-Rebates",
+   "authority": "nm-rio-rancho",
+   "authority_type": "city"
+  },
+  "nm_rooseveltCountyElectricCooperative_rCECEVChargerProgram": {
+   "name": "RCEC EV charger program",
+   "url": "https://rcec.coop/electric-vehicle-rebate",
+   "authority": "nm-roosevelt-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_rooseveltCountyElectricCooperative_rCECEnergyEfficiencyMatchingFundsProgram": {
+   "name": "RCEC Energy Efficiency Matching Funds Program",
+   "url": "https://rcec.coop/energy-efficiency-matching-funds-program",
+   "authority": "nm-roosevelt-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates": {
+   "name": "Sierra Electric Coop Energy Efficiency Rebates",
+   "url": "https://www.sierraelectric.org/energy-efficiency-rebates",
+   "authority": "nm-sierra-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram": {
+   "name": "SEC Energy Efficiency Rebate Program",
+   "url": "https://www.socorroelectric.com/rebates",
+   "authority": "nm-socorro-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_taosCounty_taosCountyCEEDAuditProgram": {
+   "name": "Taos County CEED Audit Program",
+   "url": "https://kitcarson.com/apply-now-community-energy-efficiency-development-ceed-audit-sign-up/",
+   "authority": "nm-taos-county",
+   "authority_type": "county"
+  },
+  "nm_tri-CountyElectricCooperative_energyUseInquiry": {
+   "name": "Energy Use Inquiry",
+   "url": "https://www.tcec.coop/energy-inquiry-request/",
+   "authority": "nm-tri-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "nm_xcelEnergy_newMexicoCommunitySolarProgram": {
+   "name": "New Mexico Community Solar Program",
+   "url": "https://csnewmexico.com/",
+   "authority": "nm-xcel-energy",
+   "authority_type": "utility"
+  },
+  "nm_ziaNaturalGasCompany_ziaNaturalGasCompanyEnergyEfficiencyProgram": {
+   "name": "Zia Natural Gas  Company Energy Efficiency Program",
+   "url": "https://www.zngc.com/~zngc/?page_id=249",
+   "authority": "nm-zia-natural-gas-company",
+   "authority_type": "gas_utility"
+  }
+ },
+ "income_limits": {
+  "LPEA Income Qualification ": {
+   "type": "ami-percentage",
+   "source_url": "https://lpea.coop/rebates",
+   "description": "150% of Area Median Income",
+   "thresholds": {
+    "percentage": 150
+   }
+  },
+  "hi-200-fpl": {
+   "type": "hhsize",
+   "source_url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+   "description": "Hawaii 200% FPL for WAP eligibility",
+   "thresholds": {
+    "1": 31300,
+    "2": 42300,
+    "3": 53300,
+    "4": 64300,
+    "5": 75300,
+    "6": 86300,
+    "7": 97300,
+    "8": 108330
+   }
+  },
+  "nm-200fpl": {
+   "type": "fpl-percentage",
+   "source_url": "https://aspe.hhs.gov/sites/default/files/documents/b1bfa16b20ae9b89d525bc35de7c1643/detailed-guidelines-2026.pdf",
+   "description": "Household income less than or equal to 200% of the Federal Poverty Guidelines.",
+   "thresholds": {
+    "percentage": 200
+   }
+  },
+  "nm-80ami": {
+   "type": "ami-percentage",
+   "source_url": "https://clean.energy.nm.gov/programs/hear/",
+   "description": "Household income at or below 80% of Area Median Income",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "nm-pnm-income-qualified": {
+   "type": "hhsize",
+   "source_url": "https://ev.pnm.com/wp-content/uploads/2024-Residential-Poverty-Guidelines.pdf",
+   "description": "PNM Income Qualified - 200% of federal poverty level 2024",
+   "thresholds": {
+    "1": 30120,
+    "2": 40880,
+    "3": 51640,
+    "4": 62400,
+    "5": 73160,
+    "6": 83920,
+    "7": 94680,
+    "8": 105440
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Bernalillo County": "35001",
+  "Catron County": "35003",
+  "Chaves County": "35005",
+  "Cibola County": "35006",
+  "Colfax County": "35007",
+  "Curry County": "35009",
+  "De Baca County": "35011",
+  "Doña Ana County": "35013",
+  "Eddy County": "35015",
+  "Grant County": "35017",
+  "Guadalupe County": "35019",
+  "Harding County": "35021",
+  "Hidalgo County": "35023",
+  "Lea County": "35025",
+  "Lincoln County": "35027",
+  "Los Alamos County": "35028",
+  "Luna County": "35029",
+  "McKinley County": "35031",
+  "Mora County": "35033",
+  "Otero County": "35035",
+  "Quay County": "35037",
+  "Rio Arriba County": "35039",
+  "Roosevelt County": "35041",
+  "San Juan County": "35045",
+  "San Miguel County": "35047",
+  "Sandoval County": "35043",
+  "Santa Fe County": "35049",
+  "Sierra County": "35051",
+  "Socorro County": "35053",
+  "Taos County": "35055",
+  "Torrance County": "35057",
+  "Union County": "35059",
+  "Valencia County": "35061"
+ },
+ "relationships": {
+  "exclusions": {
+   "NM-14": {
+    "ids": [
+     "NM-13"
+    ]
+   },
+   "NM-27": {
+    "ids": [
+     "NM-26"
+    ]
+   },
+   "NM-30": {
+    "ids": [
+     "NM-31"
+    ]
+   },
+   "NM-32": {
+    "ids": [
+     "NM-33"
+    ]
+   },
+   "NM-34": {
+    "ids": [
+     "NM-35"
+    ]
+   },
+   "NM-36": {
+    "ids": [
+     "NM-37"
+    ]
+   },
+   "NM-201": {
+    "ids": [
+     "NM-200"
+    ]
+   },
+   "NM-204": {
+    "ids": [
+     "NM-203"
+    ]
+   },
+   "NM-206": {
+    "ids": [
+     "NM-205"
+    ]
+   }
+  },
+  "combinations": [
+   {
+    "ids": [
+     "NM-1",
+     "NM-2",
+     "NM-3",
+     "NM-263",
+     "NM-264",
+     "NM-265"
+    ],
+    "max_value": 14000,
+    "description": "NM HEAR"
+   }
+  ]
+ },
+ "rules": [
+{"id":"NM-1","in_force_from":"2024-12-01","in_force_until":null,"program":"nm_ecam_homeElectrificationAndApplianceRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":840,"maximum":840},"text":"Income-qualified New Mexicans can receive up to $840 off a qualifying ENERGY STAR heat pump clothes dryer.","source":{"cite":"Home Electrification and Appliance Rebates","url":"https://clean.energy.nm.gov/programs/hear/"},"low_income":"nm-80ami"},
+{"id":"NM-2","in_force_from":"2024-12-01","in_force_until":null,"program":"nm_ecam_homeElectrificationAndApplianceRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":840,"maximum":840},"text":"Income-qualified New Mexicans can receive up to $840 off a qualifying ENERGY STAR electric or induction cooktop, stove, range, or oven.","source":{"cite":"Home Electrification and Appliance Rebates","url":"https://clean.energy.nm.gov/programs/hear/"},"low_income":"nm-80ami"},
+{"id":"NM-3","in_force_from":"2024-12-01","in_force_until":null,"program":"nm_ecam_homeElectrificationAndApplianceRebates","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation","air_sealing","duct_sealing","other_weatherization"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":1600,"maximum":1600},"text":"Income-qualified New Mexicans can receive up to $1,600 off qualifying ENERGY STAR insulation products or air sealing upgrades.","source":{"cite":"Home Electrification and Appliance Rebates","url":"https://clean.energy.nm.gov/programs/hear/"},"low_income":"nm-80ami"},
+{"id":"NM-4","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":175,"unit":"ton","minimum":100,"maximum":945},"text":"El Paso Electric customers can save up to $175/ton on a qualifying air source heat pump.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-5","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"maximum":700},"text":"El Paso Electric customers can save up to $700 on a qualifying ground source heat pump.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-6","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"El Paso Electric customers can save $400 on an ENERGY STAR heat pump water heaters less than 55 gallons.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-7","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"El Paso Electric customers can save $50 on an ENERGY STAR smart thermostat in homes with air conditioning.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-8","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"El Paso Electric customers can save $50 on an ENERGY STAR induction cooktop.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-9","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["performance_rebate"],"amount":{"type":"dollars_per_unit","number":0.239,"unit":"cfm50"},"text":"El Paso Electric customers can get money back for reducing air leakage at home.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-10","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["performance_rebate"],"amount":{"type":"dollars_per_unit","number":200,"unit":"kilowatt"},"text":"El Paso Electric customers can get money back for reducing duct leakage at home.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-11","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["attic_or_roof_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1.5,"unit":"square_foot","maximum":1},"text":"El Paso Electric customers can save up to $1.50/sq ft on ceiling insulation.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-12","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["floor_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.3,"unit":"square_foot"},"text":"El Paso Electric customers can save up to $0.30/sq ft on floor insulation.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-13","in_force_from":"2024-06-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMTransportationElectrificationProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":500,"maximum":2000},"text":"PNM customers can save up to $500 on a qualifying EV charger, plus $1,500 on installation.","source":{"cite":"PNM Transportation Electrification Program","url":"https://ev.pnm.com/residential-ev-charger-rebates/"}},
+{"id":"NM-14","in_force_from":"2024-06-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMTransportationElectrificationProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":4250,"minimum":750,"maximum":4250},"text":"Income-qualified PNM customers can save up to $750 on a qualifying EV charger, plus $3,500 on installation.","source":{"cite":"PNM Transportation Electrification Program","url":"https://ev.pnm.com/income-qualified/"},"low_income":"nm-200fpl"},
+{"id":"NM-15","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"PNM customers can receive a free Home Energy Checkup and qualify for increased PNM rebates.","source":{"cite":"PNM Home Energy Checkup","url":"https://www.pnmhomecheckup.com/additional"}},
+{"id":"NM-17","in_force_from":"2025-01-01","in_force_until":null,"program":"nm-xcel-rebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Xcel Energy customers can save $500 on a high efficiency heat pump water heater.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/home-rebates/water-heaters"}},
+{"id":"NM-18","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":50},"text":"Xcel Energy customers can save $50 on an eligible smart thermostat.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/heating-cooling/thermostat-rewards"}},
+{"id":"NM-20","in_force_from":"2024-05-15","in_force_until":"2029-12-31","program":"nm_ecam_cleanCarAndChargingUnitTaxCredit","items":["new_plugin_hybrid_vehicle","new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":3000,"minimum":800,"maximum":3000},"text":"NM taxpayers can receive a refundable tax credit of up to $3,000 for purchase or lease of a new electric, plug-in hybrid, or fuel cell vehicle.","source":{"cite":"Clean Car and Charging Unit Tax Credit","url":"https://clean.energy.nm.gov/clean-car-state-tax-credit/"}},
+{"id":"NM-21","in_force_from":"2024-05-15","in_force_until":"2029-12-31","program":"nm_ecam_cleanCarAndChargingUnitTaxCredit","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":1,"maximum":400},"text":"NM taxpayers can receive a refundable tax credit of up to $400 for installation of a Level 1 or Level 2 EV charger.","source":{"cite":"Clean Car and Charging Unit Tax Credit","url":"https://clean.energy.nm.gov/programs/clean-car-charging-unit-state-tax-credit/"}},
+{"id":"NM-22","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["cool_roof"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.2,"unit":"square_foot"},"text":"El Paso Electric customers can save up to $0.20/sq ft on a qualifying cool roof.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-23","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["solar_screen_films"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1,"unit":"square_foot"},"text":"El Paso Electric customers can save $1/sq ft on solar screens for West and South facing single-pane windows. Must block minimum 80% of solar heat.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-24","in_force_from":null,"in_force_until":"2026-12-31","program":"nm-el-paso-energy-efficiency","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":3,"unit":"square_foot","minimum":1,"maximum":3},"text":"El Paso Electric customers can save up to $3/sq ft on ENERGY STAR windows.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epesaver.com/residential-comprehensive/"}},
+{"id":"NM-26","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["ducted_heat_pump","ductless_heat_pump","geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"NM taxpayers can receive a $1,000 tax credit for an ENERGY STAR heat pump.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"}},
+{"id":"NM-27","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["ducted_heat_pump","ductless_heat_pump","geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"Income-qualified NM taxpayers can receive a refundable $2,000 tax credit for an ENERGY STAR heat pump.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"},"low_income":"nm-200fpl"},
+{"id":"NM-30","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["window_replacement","door_replacement"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":1,"maximum":1000},"text":"Income-qualified NM taxpayers can receive a refundable tax credit for 100% of the cost of ENERGY STAR windows and doors, up to $1,000 per product.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"},"low_income":"nm-200fpl"},
+{"id":"NM-31","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["window_replacement","door_replacement"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"NM taxpayers can receive a tax credit for 50% of the cost of ENERGY STAR windows and doors, up to $500 per product.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"}},
+{"id":"NM-32","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":1,"maximum":2000},"text":"Income-qualified NM taxpayers can receive a refundable tax credit for 100% of the cost of qualifying insulation improvements, up to $2,000.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"},"low_income":"nm-200fpl"},
+{"id":"NM-33","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":0.5,"maximum":1000},"text":"NM taxpayers can receive a tax credit for 50% of the cost of qualifying insulation improvements, up to $1,000.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"}},
+{"id":"NM-34","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":700,"maximum":700},"text":"Income-qualified NM taxpayers can receive a refundable $700 tax credit for an ENERGY STAR heat pump water heater.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"},"low_income":"nm-200fpl"},
+{"id":"NM-35","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"NM taxpayers can receive a $350 tax credit for an ENERGY STAR heat pump water heater.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"}},
+{"id":"NM-36","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":1000,"maximum":1000},"text":"Income-qualified NM taxpayers can receive a refundable $1,000 tax credit for qualifying \"EV-ready\" electric vehicle charging upgrades.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"},"low_income":"nm-200fpl"},
+{"id":"NM-37","in_force_from":"2021-01-01","in_force_until":"2027-12-31","program":"nm_ecam_sustainableBuildingTaxCreditForEnergyConservingProducts","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"NM taxpayers can receive a $500 tax credit for qualifying \"EV-ready\" electric vehicle charging upgrades.","source":{"cite":"Sustainable Building Tax Credit for Energy Conserving Products","url":"https://clean.energy.nm.gov/sustainable-building-tax-credit-energy-conserving-products-ecp/"}},
+{"id":"NM-39","in_force_from":null,"in_force_until":"2031-12-31","program":"nm_ecam_newSolarMarketDevelopmentTaxCredit","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":0.1,"maximum":6000},"text":"NM taxpayers can receive a refundable tax credit for 10% of the cost of a solar photovoltaic or solar thermal system, up to $6,000.","source":{"cite":"New Solar Market Development Tax Credit","url":"https://clean.energy.nm.gov/new-solar-market-development-tax-credit-nsmdtc/"}},
+{"id":"NM-40","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":165,"maximum":165},"text":"PNM customers can save $165 on a qualifying ENERGY STAR heat pump clothes dryer, as either an upfront coupon or a mail-in or online rebate.","source":{"cite":"PNM Home Rebates","url":"https://www.checkwithpnm.com/washers-dryers"}},
+{"id":"NM-42","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":200},"text":"PNM customers can save $200 on a qualifying ENERGY STAR induction cooktops or range.","source":{"cite":"PNM Home Rebates","url":"https://www.checkwithpnm.com/kitchen-appliances"}},
+{"id":"NM-43","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"PNM customers can save $50 on select ENERGY STAR smart thermostats, as either an upfront discount or a mail-in or online rebate.","source":{"cite":"PNM Home Rebates","url":"https://www.checkwithpnm.com/thermostats"}},
+{"id":"NM-44","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"PNM customers who complete a Home Energy Checkup can save $300 on an ENERGY STAR heat pump water heater.","source":{"cite":"PNM Home Energy Checkup","url":"https://pnmhomecheckup.com/rebates"}},
+{"id":"NM-46","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":550},"text":"PNM customers who complete a Home Energy Checkup can get $550 back when replacing an evaporative cooler or AC with a qualifying air source heat pump.","source":{"cite":"PNM Home Energy Checkup","url":"https://pnmhomecheckup.com/rebates"}},
+{"id":"NM-47","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.1,"maximum":200},"text":"PNM customers who complete a Home Energy Checkup can save 5-10%, up to $200, on qualifying attic or ceiling insulation improvements.","source":{"cite":"PNM Home Energy Checkup","url":"https://pnmhomecheckup.com/rebates"}},
+{"id":"NM-48","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2500,"unit":"ton"},"text":"CVEC customers can save up to $2,500 per ton on qualifying ground source heat pump systems.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-49","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.45},"text":"CVEC customers can save up to 45% on a qualifying air source heat pump (equipment only).","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-50","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"CVEC customers can get a free home energy audit through Green Medal Energy.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-51","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"$500/ton for new ground-source electric heat pump. $250/ton for replacement units.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-52","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"minimum":30,"maximum":90},"text":"CNMEC customers can save $90 on an ENERGY STAR heat pump (ventless) clothes dryer or $30 on an ENERGY STAR electric dryer.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-53","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"CNMEC customers can save up to $150 on an e-bike.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-54","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"25% rebate up to $150 for snowblower ($250 for 2-stage) & walk-behind mower, $50 for trimmer, leaf blower & power washer, and $100 for chainsaw.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-55","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% rebate of cost up to $1000 for electric riding mower","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-56","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"CNMEC customers can save $200 on a qualifying evaporative cooler.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-57","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1000},"text":"50% rebate up to $125 for labor and $125 for a Level 2 charger.  For managed charger, maximums are $500 for labor and $500 for charger.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-58","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["electric_thermal_storage_and_slab"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"dollars_per_unit","number":16,"unit":"kilowatt","maximum":16},"text":"Up to $16/kW for electric thermal storage and slab units controlled by timers or master control system.  $12/kW fore controlled thermal slab.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-59","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":2000},"text":"50% rebate on qualified ducted air-source heat pump larger than 1.5 tons, up to $1,500.  Up to $500 for smaller system. $500 propane back-up bonus.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-60","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["air_to_water_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"50% of equipment cost up to $500/ton rebate for air-to-water heat pump radiant systems.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-61","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"CNMEC customers can save up to $350 on an induction cooktop or range (minimum 30\").","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-62","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":250},"text":"$50 rebate per ENERGY STAR thermostat if enrolled in managed demand/response or time of use program.  $25/thermostat if not.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-63","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"CNMEC customers can save $350 on a qualifying ENERGY STAR heat pump water heater (30-55 gallons).","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-64","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["whole_house_fan"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"CEC members can save $100 on a whole house fan.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-65","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":100,"maximum":500},"text":"CEC customers can save up to $500 per ton on ground source heat pump systems.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-66","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":500,"maximum":1500},"text":"CEC members can save up to $1,500 on a qualifying air source heat pump (ducted or ductless).","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-67","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["air_to_water_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"CEC customers can save $500 per ton on an air to water heat pump system.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-68","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"CEC customers can save $200 on a qualifying evaporative cooler.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-69","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"CEC customers can save up to $150 on an e-bike.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-70","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% of cost rebate up to $150 for walk-behind mowers, $50 for trimmer, pruner, leaf blower and power washer, and $100 for chainsaws.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-71","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% rebate off the cost up of riding mower to $1000","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-72","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"CEC customers can save up to $350 on a qualifying induction cooktop or range at least 30\".","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-73","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"minimum":30,"maximum":90},"text":"CEC customers can save $90 on a qualifying ENERGY STAR heat pump (ventless) clothes dryer, or $30 on an ENERGY STAR electric clothes dryer.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-74","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"CEC customers can save $25 on a qualifying smart thermostat.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-75","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["air_to_water_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"CDEC customers can save up to $500 per ton on an air-to-water heat pump.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-76","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"CDEC customers can save up to $350 on a new induction cooktop (minimum 30\").","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-78","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"CDEC customers can save $200 on a qualifying evaporative cooler.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-79","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"CDEC customers can save $25 on a qualifying ENERGY STAR smart thermostat.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-80","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"minimum":500,"maximum":1500},"text":"CDEC customers can save up to $1,500 on a qualifying air source heat pump (ducted or ductless).","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-82","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"OCEC customers can save $75 on an ENERGY STAR electric clothes dryer.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-83","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":100},"text":"OCEC customers can save 25%, up to $100, on a qualifying learning thermostat.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-86","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["door_replacement","window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":5000},"text":"OCEC customers can save 25% on material costs for qualifying ENERGY STAR windows and doors.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-87","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.3,"maximum":5000},"text":"OCEC customers can save 30% on qualifying insulation materials.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-88","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5},"text":"OCEC customers can save 50% on caulking and weather-stripping materials.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-89","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000},"text":"OCEC customers can save $2,000 on a closed loop geothermal heat pump.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-91","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":500,"maximum":5000},"text":"OCEC customers can save $500 per indoor unit for a qualified mini-split (ductless) air source heat pump (minimum 16 SEER).","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-92","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":1000},"text":"OCEC customers can save $1,000 on a qualifying ducted air source heat pump (16 SEER or higher).","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-93","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25},"text":"25% of cost up to $150 for snowblower, walk-behind mower; $100 for chainsaw; $50 for trimmer, blower, pruner, power washer.  50% extra battery to $25.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-94","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% of cost rebate for electric riding mower up to $1,000.  Maximum rebate limits.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-95","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125,"maximum":125},"text":"OCEC customers can save $125 on a qualifying electric water heater (UEF 0.93 or higher).","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-96","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"OCEC customers can save $500 on a qualifying ENERGY STAR heat pump water heater. (Must be on heat pump setting only).","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-99","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"OCEC customers can receive a free basic home energy audit.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-100","in_force_from":null,"in_force_until":null,"program":"nm_oteroCountyElectricCooperative_oCECEnergyEfficiencyProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"OCEC customers may be eligible for a free Level 2 electric vehicle charger provided by OCEC.","source":{"cite":"OCEC Energy Efficiency Program","url":"https://www.ocec-inc.com/energy-efficiency-program"}},
+{"id":"NM-102","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"maximum":90},"text":"$90 rebate for Energy Star heat pump (ventless) clothes dryer.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-103","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"$350 rebate for induction cooktop (minimum width 30\") if switch from gas or propane or put in new construction.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-104","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25,"maximum":250},"text":"$25 rebate for smart thermostat. $50 rebate if enrolled in managed program. Limit 2 for standard/low-voltage applications. Limit 5 for line-voltage.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-105","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["evaporative_cooler"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":400},"text":"$200 rebate for permanent evaporative cooling (minimum airflow of 2,500 CFM). Limit 2 per member account. Replacement or new.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-106","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":150},"text":"$50 rebate for electric water heater if replacing propane/gas, $50/unit for managed/demand-response or $30/unit new construction. 30 gallon or larger.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-107","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"maximum":350},"text":"$350 rebate for Energy Star air source heat pump water heater (30 gal. minimum)","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-108","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_thermal_storage_and_slab"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":16,"unit":"kilowatt"},"text":"$16/kW for electric thermal storage units and $12/kW for thermal slabs controlled by timers or master control systems. Min. load for ETS is 1kW.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-109","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1000},"text":"50% of Level 2 cost up to $125 for EV charger and $125 for labor. If managed system, the rebate is 50% of cost up to $500 for charger/$500 for labor.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-110","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"$500/ton for air-to-water heat pump e.g., for radiant floors) up to 50% of equipment cost. AHRI certificate required.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-111","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":2000},"text":"$1,500 for qualified air source heat pumps greater than 1.5 tons. $500 for smaller systems. Max rebate: 50% equipment cost. $500 for propane back-up.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-112","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"$500/ton for new ground source heat pumps. $250 for replacements. AHRI certificate required.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-113","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["ebike"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% of cost rebate up to $150 for e-bike plus 50% of cost of extra battery up to $25 at time of bike purchase. $300 max outdoor equipment rebate/yr.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-114","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% of cost up to $1000 for riding mower.  50% cost up to $25 for extra battery bought at time of mower purchase.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-115","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% cost up to $150 for walk-behind mower; $50 for trimmer, leaf blower, power washer; $100 for chainsaw. 50% ($25 max) extra battery","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-116","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["whole_house_fan"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"SEC customers can save $100 on a whole house fan.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-118","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"SEC customers can save up to $350 on an induction cooktop (at least 30\").","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-119","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"SEC customers can save $200 on a qualifying evaporative cooler.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-120","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"SEC customers can save $350 on a qualifying ENERGY STAR heat pump water heater (30 gallon or larger).","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-121","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":50,"maximum":100},"text":"SEC customers can save up to $100 on a qualifying electric resistance water heater when replacing a gas or propane water heater (minimum 30 gallons).","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-122","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["electric_thermal_storage_and_slab"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":16,"unit":"kilowatt","minimum":12,"maximum":16},"text":"SEC customers can save up to $16 per kW rebate electric thermal storage and slab (minimum load 1 kW).","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-123","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":250,"maximum":500},"text":"SEC customers can save up to $500 per ton on ground source heat pump systems.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-124","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["air_to_water_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"SEC customers can save up to $500 per ton on air-to-water radiant heat pump systems.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-127","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for induction cooktop/range (at least 30\" wide) if you switch from an electric stove.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-132","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"SEC customers can save $25 on an ENERGY STAR smart thermostat.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-133","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","minimum":500,"maximum":1500},"text":"SEC customers can save up to $1,500 per ton on qualifying air source cold climate heat pumps (ducted or ductless).","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-134","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for electric water heater replacing propane/gas, $50/unit for managed/demand-response or $30/unit new construction. 30 gallons or larger.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-135","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"SEC customers can save 50%, up to $250, on Level 2 electric vehicle charger.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-136","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% of cost up to $1,000 for an electric riding mower.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-137","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"SEC customers can save up to $150 on an e-bike.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-138","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% cost up to $150 for walk-behind mower; $50 for trimmer, leaf blower, power washer; $100 for chainsaw. $25 max for extra battery.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-139","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250,"maximum":250},"text":"Up to $250 rebate for professional home energy audit","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-140","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["electric_thermal_storage_and_slab"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":30,"unit":"kilowatt"},"text":"$30/kW for ETS heater controlled by timers or master control system. Separate rebates for timers.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-141","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"50% cost up to $75 rebate for eligible ENERGY STAR smart thermostat controlling electric load.  $30 per programmable thermostat/timer.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-142","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"maximum":100},"text":"$100 rebate for an induction cooktop/range (minimum 30\" width).","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-143","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["ebike"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":100},"text":"25% of cost of e-bike up to $100. Two bikes maximum per year.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-144","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":100},"text":"25% rebate of cost up to $100 for snowblower (single or 2-stage), lawn mower or riding mower.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-148","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate per ENERGY STAR heat pump dryer.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-149","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 rebate for a ENERGY STAR heat pump water heater, minimum 30 gallons capacity. Income qualified rebate is $700.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-150","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 for electric-resistance water heater if switching from propane/gas or if managed through wi-fi enabled smart thermostat or timer on Time of Use.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-151","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["ducted_heat_pump","ductless_heat_pump","other_weatherization","air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"50% of material costs up to $250/ton rebate for ducted/ductless air source heat pump (minimum HSPF2 8.5).  $200 extra for weatherization.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-153","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["other_weatherization","geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"50% of material costs up to $250/ton rebate for new ground-source heat pump (minimum 3/4 ton).  Extra $200 for weatherization.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-154","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of Level 2 charger cost and installation (pre-tax) up to $250.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-155","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"minimum":30,"maximum":90},"text":"SEC customers can save $90 on an ENERGY STAR heat pump (ventless) clothes dryer, or $30 on an ENERGY STAR electric clothes dryer.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-156","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":100,"maximum":350},"text":"JMEC customers can save up to $350 on an induction cooktop (30\" minimum).","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-158","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25},"text":"25% of cost up to $150 for walk-behind mower, $100 for chainsaw, $50 for trimmer, pruner, leaf blowers, power washer.  Up to $25 for extra battery.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-159","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% of cost up to $1,000 for electric riding mower.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-160","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25},"text":"25% of cost up to $250 for 2-stage snow blower and $150 for 1-stage snow blower. 50% of cost up to $25 for extra battery at time of blower purchase.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-161","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"JMEC customers can save up to $150 on an e-bike.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-162","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_thermal_storage_and_slab"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":16,"unit":"kilowatt","minimum":12,"maximum":16},"text":"JMEC customers can save up to $16 per kW on controlled electric thermal storage (minimum load 1 kW).","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-164","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"JMEC customers can save $350 on an ENERGY STAR heat pump water heater (at least 30 gallons).","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-165","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1500,"unit":"ton","minimum":500,"maximum":1500},"text":"JMEC customers can save up to $1,500 per ton on qualifying air source heat pumps (ducted or ductless).","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-166","in_force_from":null,"in_force_until":null,"program":"nm_rooseveltCountyElectricCooperative_rCECEVChargerProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":250},"text":"$250 account credit for qualified Level 2 EV charger.","source":{"cite":"RCEC EV charger program","url":"https://rcec.coop/electric-vehicle-rebate"}},
+{"id":"NM-167","in_force_from":null,"in_force_until":null,"program":"nm_rooseveltCountyElectricCooperative_rCECEnergyEfficiencyMatchingFundsProgram","items":["window_replacement","wall_insulation","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","floor_insulation","other_weatherization"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"Up to $1,500 in matching funds for energy-efficient upgrades including heat pumps (16 SEER+), smart water heaters, insulation, thermostats and more.","source":{"cite":"RCEC Energy Efficiency Matching Funds Program","url":"https://rcec.coop/energy-efficiency-matching-funds-program"}},
+{"id":"NM-171","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":80,"maximum":800},"text":"PNM customers can save $80 per window on up to 10 ENERGY STAR windows.","source":{"cite":"PNM Home Rebates","url":"https://www.checkwithpnm.com/insulation"}},
+{"id":"NM-173","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMResidentialMidstreamProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for smart thermostat through the PNM Midstream Program. Incentive availability subject to change due to program funding.","source":{"cite":"PNM Residential Midstream Program","url":"https://www.pnm.com/midstream"},"paused":true},
+{"id":"NM-174","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMTransportationElectrificationProgram","items":["new_electric_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"Income-qualified PNM customers can save up to $4,000 on purchasing or leasing a new or used electric vehicle.","source":{"cite":"PNM Transportation Electrification Program","url":"https://www.pnmdriveelectric.com/ev-purchase-rebates"},"low_income":"nm-200fpl"},
+{"id":"NM-181","in_force_from":null,"in_force_until":null,"program":"nm_mora-SanMiguelElectricCooperative_mSMECEnergyStarRebateProgram","items":["non_heat_pump_water_heater","heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":70},"text":"MSMEC customers can save up to $70 on an ENERGY STAR water heater (30 gallon minimum).","source":{"cite":"MSMEC Energy Star Rebate Program","url":"https://www.morasanmiguel.coop/rebates"}},
+{"id":"NM-182","in_force_from":null,"in_force_until":null,"program":"nm_mora-SanMiguelElectricCooperative_mSMECEnergyStarRebateProgram","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":60},"text":"MSMEC customers can save $60 on an ENERGY STAR electric clothes dryer.","source":{"cite":"MSMEC Energy Star Rebate Program","url":"https://www.morasanmiguel.coop/rebates"}},
+{"id":"NM-183","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":60},"text":"CEC members can save when purchasing an electric water heater from CEC: $50 for a 40 gallon unit, or $60 for a 50 gallon unit.","source":{"cite":"CEC Rebates","url":"https://columbusco-op.org/water-heaters-rebate-program"},"paused":true},
+{"id":"NM-185","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":30,"maximum":30},"text":"$30 rebate for Energy Star electric resistance dryer.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-188","in_force_from":null,"in_force_until":null,"program":"nm_leaCountyElectricCooperative_lCECEnergyConservationPrograms","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":5,"maximum":250},"text":"$5/gallon rebate on Marathon electric water heater purchased through Lea County Electric Cooperative.","source":{"cite":"LCEC Energy Conservation Programs","url":"https://lcecnet.com"}},
+{"id":"NM-189","in_force_from":null,"in_force_until":null,"program":"nm_leaCountyElectricCooperative_lCECEnergyConservationPrograms","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy audit including visual inspection of thermal qualities of home.","source":{"cite":"LCEC Energy Conservation Programs","url":"https://lcecnet.com"}},
+{"id":"NM-190","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"percent","number":0.6},"text":"CVEC members can save 60% on a Marathon electric water heater purchased through CVEC.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-193","in_force_from":null,"in_force_until":null,"program":"nm_tri-CountyElectricCooperative_energyUseInquiry","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home energy usage inquiry.","source":{"cite":"Energy Use Inquiry","url":"https://www.tcec.coop/energy-inquiry-request/"}},
+{"id":"NM-195","in_force_from":null,"in_force_until":null,"program":"nm_housingNewMexicoMfa_nMEnergy$MartWeatherizationProgram","items":["electric_stove","electric_panel","electric_wiring","energy_audit","evaporative_cooler","floor_insulation","window_replacement","wall_insulation","smart_thermostat","non_heat_pump_water_heater","heat_pump_water_heater","heat_pump_clothes_dryer","duct_sealing","door_replacement","crawlspace_insulation","basement_insulation","attic_or_roof_insulation","air_sealing","rooftop_solar_installation","duct_replacement","efficiency_rebates"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Provides energy-saving retrofits and home modifications at no charge to eligible low-income homeowners and renters.","source":{"cite":"NM Energy$mart Weatherization Program","url":"https://housingnm.org/programs/home-rehabilitation-and-weatherization"},"low_income":"nm-pnm-income-qualified"},
+{"id":"NM-196","in_force_from":null,"in_force_until":null,"program":"nm_housingNewMexicoMfa_veteransHousingRehabilitationAndModificationProgram","items":["door_replacement","duct_sealing","duct_replacement","evaporative_cooler","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","electric_panel","electric_stove","electric_wiring","energy_audit","floor_insulation","heat_pump_water_heater","smart_thermostat","wall_insulation","window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Provides energy-saving retrofits and home modifications at no charge to eligible low-income homeowners and renters.","source":{"cite":"Veterans Housing Rehabilitation and Modification Program","url":"https://housingnm.org/programs/home-rehabilitation-and-weatherization/home-rehabilitation/veterans-home-rehabilitation-and-modification"},"low_income":"nm-80ami"},
+{"id":"NM-199","in_force_from":null,"in_force_until":null,"program":"nm_elPasoElectric_elPasoElectricResidentialLowIncome","items":["evaporative_cooler","smart_thermostat","attic_or_roof_insulation","air_sealing","duct_sealing","energy_audit"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Provides no-cost energy efficiency services to income-qualified customers in all residential home types. Multifamily and rental may qualify.","source":{"cite":"El Paso Electric Residential Low Income","url":"https://www.epelectric.com/energy-efficiency/new-mexico-residential-energy-efficiency-programs/residential-low-income"},"low_income":"nm-200fpl"},
+{"id":"NM-200","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":900},"text":"El Paso Electric customers can save 50%, up to $900, on an electric bicycle or tricycle.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential"}},
+{"id":"NM-201","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.7,"maximum":1300},"text":"Income-qualified El Paso Electric customers can save 70%, up to $1,300, on an electric bicycle or tricycle.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential"},"low_income":"nm-200fpl"},
+{"id":"NM-202","in_force_from":"2024-03-29","in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["new_electric_vehicle","used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"Income-qualified El Paso Electric customers can save $4,000 on a new or used electric vehicle.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential"},"low_income":"nm-200fpl"},
+{"id":"NM-203","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["electric_wiring","electric_panel","electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3800,"minimum":1300,"maximum":3800},"text":"El Paso Electric customers who enroll in EV Smart Rewards can save up to $3,800 on a 240-volt EV charging outlet and electric panel upgrade.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential/charging-programs"}},
+{"id":"NM-204","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["electric_wiring","electric_panel","electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4300,"minimum":1800,"maximum":4300},"text":"Income-qualified El Paso Electric customers enrolled in EV Smart Rewards can save up to $4,300 on a 240-volt EV charger outlet and panel upgrade.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential/charging-programs"},"low_income":"nm-200fpl"},
+{"id":"NM-205","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"El Paso Electric customers who apply for the Smart Charging Program can save up to $500 on a qualifying Level 2 EV charging station.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential/charging-programs"}},
+{"id":"NM-206","in_force_from":null,"in_force_until":null,"program":"nm-el-paso-energy-efficiency","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Income-qualified El Paso Electric customers who apply for the Smart Charging Program can save up to $500 on a qualifying Level 2 EV charging station.","source":{"cite":"El Paso Electric Residential Comprehensive Rebates","url":"https://www.epelectric.com/new-mexico-ev/residential/charging-programs"},"low_income":"nm-200fpl"},
+{"id":"NM-211","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMResidentialMidstreamProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":860,"maximum":860},"text":"Up to $860 off the cost of a qualified heat pump depending on efficiency rating, subject to PNM Midstream program funding availability.","source":{"cite":"PNM Residential Midstream Program","url":"https://www.pnm.com/midstream"},"paused":true},
+{"id":"NM-212","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMResidentialMidstreamProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":650},"text":"Up to $650 off the cost of a qualified heat pump water heater depending on efficiency rating and size. Subject to program funding availability.","source":{"cite":"PNM Residential Midstream Program","url":"https://www.pnm.com/midstream"},"paused":true},
+{"id":"NM-213","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMResidentialMidstreamProgram","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":310,"maximum":310},"text":"Up to $310 off a qualified central refrigerated air conditioner depending on efficiency rating. Subject to Midstream Program funding availability.","source":{"cite":"PNM Residential Midstream Program","url":"https://www.pnm.com/midstream"},"paused":true},
+{"id":"NM-216","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750,"minimum":400,"maximum":750},"text":"Xcel Energy customers can save up to $750 on a qualifying air source heat pump, plus up to $500 bonus for replacing electric resistance heating.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/home-rebates"}},
+{"id":"NM-217","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":325,"minimum":275,"maximum":325},"text":"Xcel Energy customers can save up to $325 on a qualifying air source heat pump for new construction.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/home-rebates"}},
+{"id":"NM-218","in_force_from":"2025-01-01","in_force_until":null,"program":"nm-xcel-rebates","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":200,"maximum":300},"text":"Up to $300 rebate on qualified ductless heat pump, depending on efficiency and using participating contractor.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/home-rebates"}},
+{"id":"NM-219","in_force_from":"2025-01-01","in_force_until":null,"program":"nm-xcel-rebates","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"maximum":700},"text":"Xcel Energy customers can save up to $700 on an eligible evaporative cooling unit.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/heating-cooling/evaporative-cooling"}},
+{"id":"NM-220","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":100,"maximum":200},"text":"Xcel Energy customers can save up to $200 on a qualified central air conditioner.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/home-rebates"}},
+{"id":"NM-221","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["energy_audit","air_sealing","attic_or_roof_insulation","duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Xcel Energy customers can receive a free home energy assessment and energy-saving measures, such as insulation and sealing leaks.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/home-services/home-energy-services"}},
+{"id":"NM-222","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["electric_wiring","electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"maximum":800},"text":"Xcel Energy customers can save up to $800 on a Level 2 EV charger and/or 240-volt circuit wiring.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/ev-charging/incentives/charger-wiring-rebate"}},
+{"id":"NM-223","in_force_from":null,"in_force_until":null,"program":"nm-xcel-rebates","items":["electric_wiring","electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"maximum":2500},"text":"Income-qualified Xcel Energy customers or customers in an underserved community can save up to $2,500 on a Level 2 EV charger and/or 240-volt circuit.","source":{"cite":"Xcel Home Rebates","url":"https://nm.my.xcelenergy.com/s/residential/ev-charging/incentives/charger-wiring-rebate"},"low_income":"nm-200fpl"},
+{"id":"NM-225","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":250,"maximum":500},"text":"JMEC customers can save up to $500 per ton on qualifying ground source heat pump systems.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-227","in_force_from":null,"in_force_until":null,"program":"nm_prosperityWorks_prosperityWorksCommunityEnergyEfficientUpgrade","items":["smart_thermostat","energy_audit","duct_sealing","attic_or_roof_insulation","electric_wiring","electric_panel","air_sealing","ducted_heat_pump","ductless_heat_pump","efficiency_rebates","evaporative_cooler","wall_insulation","window_replacement","door_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"No-cost energy audit and efficiency upgrades to income-qualified households. Upgrades depend on grant funds availability. Community solar enrollment.","source":{"cite":"Prosperity Works Community Energy Efficient Upgrade","url":"https://www.prosperityworks.net/community-energy-efficiency-upgrades.html"},"low_income":"nm-200fpl"},
+{"id":"NM-228","in_force_from":null,"in_force_until":null,"program":"nm_ziaNaturalGasCompany_ziaNaturalGasCompanyEnergyEfficiencyProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25,"maximum":50},"text":"Zia Gas customers can save $50 on a smart thermostat or $25 on a programmable thermostat.","source":{"cite":"Zia Natural Gas  Company Energy Efficiency Program","url":"https://www.zngc.com/~zngc/?page_id=249"}},
+{"id":"NM-229","in_force_from":null,"in_force_until":null,"program":"nm_ziaNaturalGasCompany_ziaNaturalGasCompanyEnergyEfficiencyProgram","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation","wall_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"Zia Gas customers can save $300 on qualifying insulation improvements.","source":{"cite":"Zia Natural Gas  Company Energy Efficiency Program","url":"https://www.zngc.com/~zngc/?page_id=249"}},
+{"id":"NM-230","in_force_from":null,"in_force_until":null,"program":"nm_ziaNaturalGasCompany_ziaNaturalGasCompanyEnergyEfficiencyProgram","items":["energy_audit","duct_sealing","smart_thermostat","air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Income-qualified Zia Gas customers can receive a free home energy assessment, smart thermostat, air sealing, and other efficiency measures.","source":{"cite":"Zia Natural Gas  Company Energy Efficiency Program","url":"https://www.zngc.com/~zngc/?page_id=249"},"low_income":"nm-200fpl"},
+{"id":"NM-233","in_force_from":null,"in_force_until":"2027-03-31","program":"nm_newMexicoGasCompany_nMGasEnergyEfficiencyProgram","items":["attic_or_roof_insulation","crawlspace_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.4,"maximum":1000},"text":"New Mexico Gas Company customers can save 40% on qualifying attic, roof or crawl space insulation, up to $1,000.","source":{"cite":"NM Gas Energy Efficiency Program","url":"https://nmgcgetrebates.com/insulation-rebates"}},
+{"id":"NM-234","in_force_from":null,"in_force_until":"2027-03-31","program":"nm_newMexicoGasCompany_nMGasEnergyEfficiencyProgram","items":["duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"New Mexico Gas Company customers can save up to $200 on duct sealing.","source":{"cite":"NM Gas Energy Efficiency Program","url":"https://nmgcgetrebates.com/insulation-rebates"}},
+{"id":"NM-235","in_force_from":null,"in_force_until":"2027-03-31","program":"nm_newMexicoGasCompany_nMGasEnergyEfficiencyProgram","items":["air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"New Mexico Gas Company customers can save up to $200 on sealing air leaks at home.","source":{"cite":"NM Gas Energy Efficiency Program","url":"https://nmgcgetrebates.com/insulation-rebates"}},
+{"id":"NM-236","in_force_from":null,"in_force_until":"2027-03-31","program":"nm_newMexicoGasCompany_nMGasEnergyEfficiencyProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":50},"text":"New Mexico Gas Company customers can save $50 on an ENERGY STAR smart thermostat.","source":{"cite":"NM Gas Energy Efficiency Program","url":"https://nmgcgetrebates.com/smart-thermostat-rebates"}},
+{"id":"NM-237","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"JMEC customers can save $25 on a qualifying ENERGY STAR smart thermostat.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-238","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"minimum":30,"maximum":90},"text":"JMEC customers can save $90 on an ENERGY STAR heat pump (ventless) clothes dryer or $30 on an ENERGY STAR electric clothes dryer.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-240","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":90,"minimum":30,"maximum":90},"text":"CDEC customers can save $90 on an ENERGY STAR heat pump (ventless) clothes dryer or $30 on an ENERGY STAR electric clothes dryer.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-241","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"CDEC customers can save up to $250 on a Level 2 EV charger.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/electric-vehicles"}},
+{"id":"NM-243","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"CDEC customers can save up to $150 on an e-bike.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-244","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":1000},"text":"25% of the cost of an electric ride-on lawn mower up $1,000.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-245","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":150},"text":"25% of cost up to $150 for electric walk behind mower.  Extra battery at time of purchase 50% rebate up to $25.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-246","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% of cost up to $100 for chain saw; $50 for trimmer, pruner, power washer, or leaf blower. Extra battery at time of purchase - 50% rebate up to $25.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-247","in_force_from":null,"in_force_until":null,"program":"nm_centralNewMexicoElectricCooperative_cNMECMemberRebates","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"50% rebate on qualified ducted air-source heat pump larger than 1.5 tons, up to $1,500.  Up to $500 for smaller system.","source":{"cite":"CNMEC Member Rebates","url":"https://cnmec.org/cnmec-member-rebates"}},
+{"id":"NM-248","in_force_from":"2024-05-15","in_force_until":"2029-12-31","program":"nm_ecam_cleanCarAndChargingUnitTaxCredit","items":["used_electric_vehicle","used_plugin_hybrid_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["tax_credit"],"amount":{"type":"dollar_amount","number":2500,"minimum":640,"maximum":2500},"text":"NM taxpayers can receive a refundable tax credit of up to $2,500 for purchase or lease of a used electric, plug-in hybrid, or fuel cell vehicle.","source":{"cite":"Clean Car and Charging Unit Tax Credit","url":"https://clean.energy.nm.gov/clean-car-state-tax-credit/"}},
+{"id":"NM-249","in_force_from":null,"in_force_until":null,"program":"nm_northernRioArribaElectricCooperative_nORAEnergyEfficiency","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy use analysis.","source":{"cite":"NORA Energy Efficiency","url":"https://www.noraelectric.org/energy-audit"}},
+{"id":"NM-250","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"PNM customers who complete a Home Energy Checkup can save $50 select ENERGY STAR smart thermostats.","source":{"cite":"PNM Home Energy Checkup","url":"https://pnmhomecheckup.com/rebates"}},
+{"id":"NM-251","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["central_air_conditioner"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"PNM customers who complete a Home Energy Checkup can get $250 back when replacing an evaporative cooler or AC with a qualifying central AC.","source":{"cite":"PNM Home Energy Checkup","url":"https://pnmhomecheckup.com/rebates"}},
+{"id":"NM-252","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeEnergyCheckup","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"PNM customers who complete a Home Energy Checkup can get an additional $75 rebate when replacing an old clothes dryer with an ENERGY STAR dryer.","source":{"cite":"PNM Home Energy Checkup","url":"https://pnmhomecheckup.com/rebates"}},
+{"id":"NM-255","in_force_from":"2025-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate","rebate"],"amount":{"type":"dollar_amount","number":110},"text":"PNM customers can save $110 on a qualifying ENERGY STAR electric clothes dryer, as either an upfront coupon or a mail-in or online rebate.","source":{"cite":"PNM Home Rebates","url":"https://www.checkwithpnm.com/washers-dryers"}},
+{"id":"NM-256","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","pos_rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"PNM customers can save up to $400 on qualifying advanced evaporative coolers, as either an upfront discount or a mail-in or online rebate.","source":{"cite":"PNM Home Rebates","url":"https://www.checkwithpnm.com/heating-cooling"}},
+{"id":"NM-260","in_force_from":null,"in_force_until":"2026-12-31","program":"nm_pnm_pNMTransportationElectrificationProgram","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":250},"text":"PNM customers can save $250 on an electric bicycle at participating retailers.","source":{"cite":"PNM Transportation Electrification Program","url":"https://www.pnmdriveelectric.com/ev-purchase-rebates"}},
+{"id":"NM-261","in_force_from":null,"in_force_until":null,"program":"nm_rooseveltCountyElectricCooperative_rCECEnergyEfficiencyMatchingFundsProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"Up to $1,500 in matching funds for energy-efficient upgrades including heat pumps (16 SEER+), smart water heaters, insulation, thermostats and more.","source":{"cite":"RCEC Energy Efficiency Matching Funds Program","url":"https://rcec.coop/energy-efficiency-matching-funds-program"}},
+{"id":"NM-262","in_force_from":null,"in_force_until":null,"program":"nm_rooseveltCountyElectricCooperative_rCECEnergyEfficiencyMatchingFundsProgram","items":["ductless_heat_pump","ducted_heat_pump","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"maximum":1500},"text":"Up to $1,500 in matching funds for energy-efficient upgrades including heat pumps (16 SEER+), smart water heaters, insulation, thermostats and more.","source":{"cite":"RCEC Energy Efficiency Matching Funds Program","url":"https://rcec.coop/energy-efficiency-matching-funds-program"}},
+{"id":"NM-263","in_force_from":null,"in_force_until":null,"program":"nm_ecam_homeElectrificationAndApplianceRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":8000,"maximum":8000},"text":"Income-qualified New Mexicans can receive up to $8,000 off a qualifying ENERGY STAR air source heat pump.","source":{"cite":"Home Electrification and Appliance Rebates","url":"https://clean.energy.nm.gov/programs/hear/"},"low_income":"nm-80ami"},
+{"id":"NM-264","in_force_from":null,"in_force_until":null,"program":"nm_ecam_homeElectrificationAndApplianceRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":1750,"maximum":1750},"text":"Income-qualified New Mexicans can receive up to $1,750 off a qualifying ENERGY STAR heat pump water heater.","source":{"cite":"Home Electrification and Appliance Rebates","url":"https://clean.energy.nm.gov/programs/hear/"},"low_income":"nm-80ami"},
+{"id":"NM-265","in_force_from":null,"in_force_until":null,"program":"nm_ecam_homeElectrificationAndApplianceRebates","items":["electric_panel","electric_wiring"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":6500,"maximum":6500},"text":"Income-qualified New Mexicans can receive up to $4,000 off an electric panel upgrade and $2,500 off electrical wiring.","source":{"cite":"Home Electrification and Appliance Rebates","url":"https://clean.energy.nm.gov/programs/hear/"},"low_income":"nm-80ami"},
+{"id":"NM-267","in_force_from":"2026-01-01","in_force_until":"2026-12-31","program":"nm_pnm_pNMHomeRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":160,"maximum":700},"text":"PNM customers can save up to $700 on an eligible heat pump water heater at participating retailers","source":{"cite":"PNM Home Rebates","url":"https://pnm.clearesult.com/shop-products"}},
+{"id":"NM-271","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["other_weatherization","air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"50% of materials cost up to $250/ton rebate for Air-To-Water heat pump. $200 extra for weatherization.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-272","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000},"text":"Up to $3000 rebate for eligible battery system depending on size and interconnection zone. Must be scheduled to shave peak demand 4-9 pm.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-273","in_force_from":null,"in_force_until":null,"program":"nm_columbusElectricCooperative_cECRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":250},"text":"25% of cost rebate up to $150 for snow blower or $250 for 2-stage snow blower. Account limit for outdoor equipment is $300.","source":{"cite":"CEC Rebates","url":"https://www.columbusco-op.org/rebates"}},
+{"id":"NM-274","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton","minimum":250,"maximum":500},"text":"CDEC customers can save up to $500 per ton on a qualifying ground source heat pump system.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/energy-efficiency-rebates"}},
+{"id":"NM-275","in_force_from":null,"in_force_until":null,"program":"nm_continentalDivideElectricCooperative_continentalDivideResidentialRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% of cost up to $150 for snow blower or $250 for 2-stage snow blower. Extra battery at purchase 50% up to $25 rebate.","source":{"cite":"Continental Divide Residential Rebates","url":"https://www.cdec.coop/2026-energy-efficiency-rebates"}},
+{"id":"NM-277","in_force_from":null,"in_force_until":null,"program":"nm_socorroElectricCooperative_sECEnergyEfficiencyRebateProgram","items":["electric_outdoor_equipment"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% cost up to $250 for 2-stage snowblower or $150 for single-stage  snowblower  $25 max for extra battery.","source":{"cite":"SEC Energy Efficiency Rebate Program","url":"https://www.socorroelectric.com/rebates"}},
+{"id":"NM-278","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["electric_stove"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150,"maximum":150},"text":"$150 rebate for an induction cooktop/range (minimum 30\" width).","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-279","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"50% cost up to $50 rebate for eligible ENERGY STAR smart thermostat controlling electric load.  $20 per programmable thermostat/timer.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-280","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate per ENERGY STAR heat pump dryer.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-281","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for ENERGY STAR heat pump water heater, minimum 30 gallons. $250 rebate for Electric water heater with smart control or fuel switch.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-282","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 for electric-resistance water heater if switching from propane/gas or if managed through wi-fi enabled smart thermostat or timer on Time of Use.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-283","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["ducted_heat_pump","ductless_heat_pump","other_weatherization"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"50% material costs up to $500/ton rebate for ducted/ductless air source heat pump (minimum HSPF2 8.5). $400 extra for weatherization.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-284","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["other_weatherization","geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"50% material cost up to $500/ton rebate for new ground-source heat pump (minimum 3/4 ton).  Extra $400 for weatherization.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-285","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["other_weatherization","air_to_water_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":500,"unit":"ton"},"text":"50% material cost up to $500/ton rebate for Air-To-Water heat pump.  Extra $400 for weatherization.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-286","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEARebatesProgram","items":["electric_thermal_storage_and_slab"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":20,"unit":"kilowatt"},"text":"$20/kW for ETS heater controlled by timers or master control system. Separate rebates for timers.","source":{"cite":"LPEA Rebates Program","url":"https://lpea.coop/rebates"}},
+{"id":"NM-287","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"100% of Level 2 charger cost and installation (pre-tax) up to $500.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/rebates"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-288","in_force_from":null,"in_force_until":null,"program":"nm_laPlataElectricAssociation_lPEAIncome-QualifiedRebateProgram","items":["ducted_heat_pump","ductless_heat_pump","efficiency_rebates","electric_stove","electric_vehicle_charger","electric_wiring","geothermal_heating_installation","heat_pump_clothes_dryer","heat_pump_water_heater","non_heat_pump_clothes_dryer","non_heat_pump_water_heater","other"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 stackable bonus for income-qualified members who build a new all-electric home or complete a fully electric remodel conversion.","source":{"cite":"LPEA Income-Qualified Rebate Program","url":"https://lpea.coop/all-electric-residential-new-construction-or-remodel-bonus"},"low_income":"LPEA Income Qualification "},
+{"id":"NM-289","in_force_from":null,"in_force_until":null,"program":"nm_navopacheElectricCooperative_energyServices","items":["energy_audit"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free Home Energy Audit","source":{"cite":"Energy Services","url":"https://navopache.org/energy-services-new/"}},
+{"id":"NM-290","in_force_from":null,"in_force_until":null,"program":"nm_navopacheElectricCooperative_nECEnergyServices","items":["other","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":50},"text":"$50 bill credit when you participate in Time of Use program and install qualified  electric water heater timer.","source":{"cite":"NEC Energy Services","url":"https://navopache.org/energy-services-new/"}},
+{"id":"NM-292","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate","account_credit"],"amount":{"type":"percent","number":0.4},"text":"CVEC customers can save 40% on an ENERGY STAR electric clothes dryer.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-293","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.4},"text":"CVEC customers with AC and/or electric heating can save 40% on an ENERGY STAR smart thermostat.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-294","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["solar_screen_films"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1,"unit":"square_foot"},"text":"CVEC customers with AC and/or electric heating can save $1 per square foot, up to 40%, on qualifying solar screens for west and south-facing windows.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-295","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.4,"maximum":1000},"text":"CVEC customers with AC and/or electric heating can save 40%, up to $1,000, on qualifying attic insulation.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-296","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.4},"text":"CVEC customers with AC and/or electric heating can save 40% on ENERGY STAR windows (product only).","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-297","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["attic_or_roof_insulation","basement_insulation","crawlspace_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for bringing existing insulation R value to at least an\nR-30.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-298","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["window_replacement"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":750},"text":"25% rebate of materials costs for Energy Star windows or storm windows up to $750.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-299","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1000,"unit":"ton","maximum":5000},"text":"$1,000/ton up to $5,000 per home for geothermal heat pump.  EER of at least 14.1 for closed loop, 16.2 for open loop and 15 on direct expansion.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-300","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["heat_pump_water_heater"],"owner_status":["renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate to replace gas/propane or electric (with EF <.90 or older than 10 years) water heater with hybrid heat pump model with at least 2.0 EF.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-301","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$150 rebate to replace gas/propane or electric (10+ years old or EF< .9) water heater with an electric model having an  EF of at least .95.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-302","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for qualified ducted heat pump or upgrade existing heat pump with SEER rating of 12 or lower or more than 15 years old.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-303","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":125,"unit":"ton","maximum":500},"text":"$125/ton up to $500 for qualified ductless heat pump.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-304","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75,"maximum":100},"text":"$75 rebate for first Energy Star smart thermostat and $25 for a second one.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-305","in_force_from":null,"in_force_until":null,"program":"nm_farmersElectricCooperative_fECEnergyEfficiencyRebateProgram","items":["ducted_heat_pump","ductless_heat_pump","attic_or_roof_insulation","basement_insulation","crawlspace_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1250},"text":"$1,250 rebate for new homes with qualified heat pumps and insulation values.","source":{"cite":"FEC Energy Efficiency Rebate Program","url":"https://www.fecnm.org/farmers-electric-cooperative-of-new-mexico"}},
+{"id":"NM-306","in_force_from":null,"in_force_until":null,"program":"nm_rioRancho_indoorRebatesProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":30},"text":"$30 bill credit for programmable evaporative cooler thermostat.","source":{"cite":"Indoor Rebates Program","url":"https://rrnm.gov/422/Indoor-Rebates"}},
+{"id":"NM-307","in_force_from":null,"in_force_until":null,"program":"nm_rioRancho_indoorRebatesProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":1500},"text":"$1,500 bill credit for replacing evaporative cooler with refrigerated air after obtaining pre-approval.","source":{"cite":"Indoor Rebates Program","url":"https://rrnm.gov/422/Indoor-Rebates"}},
+{"id":"NM-308","in_force_from":null,"in_force_until":null,"program":"nm_sierraElectricCooperative_sierraElectricCoopEnergyEfficiencyRebates","items":["electric_outdoor_equipment"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.25,"maximum":300},"text":"25% cost up to $250 for 2-stage snowblower and $$150 for single state. 50% ($25 max) extra battery at time of purchase.","source":{"cite":"Sierra Electric Coop Energy Efficiency Rebates","url":"https://www.sierraelectric.org/energy-efficiency-rebates"}},
+{"id":"NM-309","in_force_from":null,"in_force_until":null,"program":"nm_housingNewMexicoMfa_nMEnergy$MartWeatherizationProgram","items":["electric_wiring","energy_audit","efficiency_rebates","electric_panel","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Provides energy-saving retrofits and home modifications at no charge to eligible low-income homeowners and renters.","source":{"cite":"NM Energy$mart Weatherization Program","url":"https://housingnm.org/programs/home-rehabilitation-and-weatherization"},"low_income":"nm-pnm-income-qualified"},
+{"id":"NM-310","in_force_from":null,"in_force_until":null,"program":"nm_housingNewMexicoMfa_veteransHousingRehabilitationAndModificationProgram","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Provides energy-saving retrofits and home modifications at no charge to eligible low-income homeowners and renters. May include heat pumps & AC.","source":{"cite":"Veterans Housing Rehabilitation and Modification Program","url":"https://housingnm.org/programs/home-rehabilitation-and-weatherization/home-rehabilitation/veterans-home-rehabilitation-and-modification"},"low_income":"nm-80ami"},
+{"id":"NM-311","in_force_from":null,"in_force_until":null,"program":"nm_taosCounty_taosCountyCEEDAuditProgram","items":["energy_audit","air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy audit with efficiency upgrades like weatherstripping, water heater blankets, pipe wrap, gap filler & new refrigerator if applicable.","source":{"cite":"Taos County CEED Audit Program","url":"https://kitcarson.com/apply-now-community-energy-efficiency-development-ceed-audit-sign-up/"},"low_income":"hi-200-fpl"},
+{"id":"NM-312","in_force_from":null,"in_force_until":"2034-12-31","program":"nm_energyConservationAndManagement_geothermalGroundCoupledHeatPumpTaxCredit","items":["geothermal_heating_installation","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["tax_credit"],"amount":{"type":"percent","number":0.3,"maximum":9000},"text":"NM taxpayers can receive a refundable tax credit for 30% of the cost of a geothermal ground coupled heat pump system, up to $9,000.","source":{"cite":"Geothermal Ground Coupled Heat Pump Tax Credit","url":"https://clean.energy.nm.gov/programs/geothermal-ground-coupled-heat-pump-tax-credit/"}},
+{"id":"NM-314","in_force_from":null,"in_force_until":null,"program":"nm_centralValleyElectricCooperative_cVECEnergyEfficiencyRebates","items":["crawlspace_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"CVEC customers with AC and/or electric heating can save up to $400 qualifying crawl space insulation.","source":{"cite":"CVEC Energy Efficiency Rebates","url":"https://www.cvecoop.org/energy-efficiency-rebates-and-programs"}},
+{"id":"NM-315","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":50,"maximum":100},"text":"JMEC customers can save up to $100 on a qualifying electric resistance water heater (at least 30 gallons) replacing a gas or propane water heater.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-316","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["whole_house_fan"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"JMEC customers can save $100 on a whole house fan.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-317","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"JMEC customers can save $200 on a qualifying evaporative cooler.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-318","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"JMEC customers can save 50%, up to $250 on a Level 2 electric vehicle charger.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
+{"id":"NM-319","in_force_from":null,"in_force_until":null,"program":"nm_elPasoElectric_newMexicoCommunitySolarProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.15},"text":"El Paso Electric customers can save on their electric bills by subscribing to community solar.","source":{"cite":"New Mexico Community Solar Program","url":"https://csnewmexico.com/"}},
+{"id":"NM-320","in_force_from":null,"in_force_until":null,"program":"nm_pnm_newMexicoCommunitySolarProgram","items":["other","rooftop_solar_installation"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.15},"text":"PNM customers can save on their electric bills by subscribing to community solar.","source":{"cite":"New Mexico Community Solar Program","url":"https://csnewmexico.com/"}},
+{"id":"NM-321","in_force_from":null,"in_force_until":null,"program":"nm_xcelEnergy_newMexicoCommunitySolarProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.15},"text":"Xcel Energy customers can save on their electric bills by subscribing to community solar.","source":{"cite":"New Mexico Community Solar Program","url":"https://csnewmexico.com/"}}
+ ]
+}

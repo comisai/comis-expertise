@@ -1,0 +1,221 @@
+{
+ "about": "Average residential electricity price by state, cents per kWh, from EIA Electric Power Monthly Table 5.6.B (year to date through July 2026; 'year_before' is the same months a year earlier). Preliminary EIA estimates. A default only: the owner's bill gives the real rate.",
+ "source": {
+  "cite": "EIA, Electric Power Monthly, Table 5.6.B. Average Price of Electricity to Ultimate Customers by End-Use Sector, by State, Year-to-Date through July 2026 and 2025 (Cents per Kilowatthour), released September 24, 2026",
+  "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_06_b"
+ },
+ "period": "year to date through July 2026",
+ "released": "September 24, 2026",
+ "checked": "2026-10-15",
+ "unit": "cents per kWh",
+ "us": {
+  "latest": 18.19,
+  "year_before": 17.01
+ },
+ "states": {
+  "AK": {
+   "latest": 27.09,
+   "year_before": 25.81
+  },
+  "AL": {
+   "latest": 16.54,
+   "year_before": 15.97
+  },
+  "AR": {
+   "latest": 13.61,
+   "year_before": 12.6
+  },
+  "AZ": {
+   "latest": 15.44,
+   "year_before": 15.3
+  },
+  "CA": {
+   "latest": 33.25,
+   "year_before": 32.45
+  },
+  "CO": {
+   "latest": 16.72,
+   "year_before": 15.48
+  },
+  "CT": {
+   "latest": 27.97,
+   "year_before": 30.29
+  },
+  "DC": {
+   "latest": 24.66,
+   "year_before": 20.93
+  },
+  "DE": {
+   "latest": 17.86,
+   "year_before": 16.76
+  },
+  "FL": {
+   "latest": 15.3,
+   "year_before": 15.03
+  },
+  "GA": {
+   "latest": 15.4,
+   "year_before": 14.74
+  },
+  "HI": {
+   "latest": 46.28,
+   "year_before": 41.08
+  },
+  "IA": {
+   "latest": 14.2,
+   "year_before": 13.52
+  },
+  "ID": {
+   "latest": 12.96,
+   "year_before": 11.57
+  },
+  "IL": {
+   "latest": 19.22,
+   "year_before": 17.36
+  },
+  "IN": {
+   "latest": 17.04,
+   "year_before": 15.86
+  },
+  "KS": {
+   "latest": 15.21,
+   "year_before": 14.32
+  },
+  "KY": {
+   "latest": 14.27,
+   "year_before": 13.12
+  },
+  "LA": {
+   "latest": 13.35,
+   "year_before": 12.61
+  },
+  "MA": {
+   "latest": 30.14,
+   "year_before": 30.22
+  },
+  "MD": {
+   "latest": 21.3,
+   "year_before": 18.75
+  },
+  "ME": {
+   "latest": 29.99,
+   "year_before": 27.46
+  },
+  "MI": {
+   "latest": 21.53,
+   "year_before": 19.78
+  },
+  "MN": {
+   "latest": 16.25,
+   "year_before": 15.59
+  },
+  "MO": {
+   "latest": 13.96,
+   "year_before": 13.18
+  },
+  "MS": {
+   "latest": 15.19,
+   "year_before": 13.92
+  },
+  "MT": {
+   "latest": 13.95,
+   "year_before": 12.53
+  },
+  "NC": {
+   "latest": 14.94,
+   "year_before": 13.71
+  },
+  "ND": {
+   "latest": 12.36,
+   "year_before": 11.51
+  },
+  "NE": {
+   "latest": 12.9,
+   "year_before": 12.03
+  },
+  "NH": {
+   "latest": 26.79,
+   "year_before": 23.26
+  },
+  "NJ": {
+   "latest": 23.98,
+   "year_before": 22.07
+  },
+  "NM": {
+   "latest": 15.08,
+   "year_before": 14.67
+  },
+  "NV": {
+   "latest": 13.53,
+   "year_before": 13.19
+  },
+  "NY": {
+   "latest": 29.38,
+   "year_before": 26.01
+  },
+  "OH": {
+   "latest": 18.7,
+   "year_before": 16.55
+  },
+  "OK": {
+   "latest": 13.58,
+   "year_before": 12.6
+  },
+  "OR": {
+   "latest": 15.4,
+   "year_before": 15.19
+  },
+  "PA": {
+   "latest": 21.04,
+   "year_before": 18.7
+  },
+  "RI": {
+   "latest": 29.22,
+   "year_before": 29.55
+  },
+  "SC": {
+   "latest": 15.93,
+   "year_before": 14.8
+  },
+  "SD": {
+   "latest": 14.5,
+   "year_before": 13.15
+  },
+  "TN": {
+   "latest": 13.87,
+   "year_before": 13.22
+  },
+  "TX": {
+   "latest": 16.06,
+   "year_before": 15.2
+  },
+  "UT": {
+   "latest": 13.16,
+   "year_before": 12.73
+  },
+  "VA": {
+   "latest": 16.83,
+   "year_before": 14.88
+  },
+  "VT": {
+   "latest": 23.95,
+   "year_before": 22.46
+  },
+  "WA": {
+   "latest": 14.4,
+   "year_before": 12.74
+  },
+  "WI": {
+   "latest": 19.0,
+   "year_before": 18.03
+  },
+  "WV": {
+   "latest": 15.47,
+   "year_before": 15.35
+  },
+  "WY": {
+   "latest": 13.95,
+   "year_before": 12.94
+  }
+ }
+}

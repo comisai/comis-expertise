@@ -1,0 +1,136 @@
+{
+ "about": "Rewiring America incentive data for Hawaii, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "hi-hawaii-office-of-community-services": {
+   "name": "Hawaii Office of Community Services",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "hi-hawaiian-electric": {
+   "name": "Hawaiian Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "hi-hawaiian-electric"
+    ]
+   }
+  },
+  "hi-kauai-island-utility-cooperative": {
+   "name": "Kauai Island Utility Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "hi-kauai-island-utility-cooperative"
+    ]
+   }
+  },
+  "hi-quit-carbon-hi": {
+   "name": "QuitCarbon-HI",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  }
+ },
+ "programs": {
+  "hi_hawaiiOfficeOfCommunityServices_hawai'IWeatherizationAssistanceProgram": {
+   "name": "Hawai'i Weatherization Assistance Program",
+   "url": "https://labor.hawaii.gov/ocs/service-programs-index/weatherization-assistance-program/",
+   "authority": "hi-hawaii-office-of-community-services",
+   "authority_type": "state"
+  },
+  "hi_hawaiianElectric_hawai'IEnergyRebates": {
+   "name": "Hawai'i Energy Rebates",
+   "url": "https://hawaiienergy.com/for-homes/rebates/",
+   "authority": "hi-hawaiian-electric",
+   "authority_type": "utility"
+  },
+  "hi_hawaiianElectric_hawaiianEnergyBatteryBonus": {
+   "name": "Hawaiian Energy Battery Bonus",
+   "url": "https://www.hawaiianelectric.com/products-and-services/customer-renewable-programs/rooftop-solar/battery-bonus",
+   "authority": "hi-hawaiian-electric",
+   "authority_type": "utility"
+  },
+  "hi_hawaiianElectric_saveMoneyWithHawaiiEnergy": {
+   "name": "Save Money with Hawaii Energy",
+   "url": "https://www.hawaiianelectric.com/products-and-services/save-energy-and-money",
+   "authority": "hi-hawaiian-electric",
+   "authority_type": "utility"
+  },
+  "hi_kauaiIslandUtilityCooperative_kIUCHeatPumpWaterHeaterRebate": {
+   "name": "KIUC Heat Pump Water Heater Rebate",
+   "url": "https://www.kiuc.coop/solar-water-heating-programs#:~:text=Heat%20Pump%20Water%20Heater%20Rebate,Star%20heat%20pump%20water%20heater.",
+   "authority": "hi-kauai-island-utility-cooperative",
+   "authority_type": "utility"
+  },
+  "hi_kauaiIslandUtilityCooperative_kauaiIslandAppliancePrograms": {
+   "name": "Kauai Island Appliance Programs",
+   "url": "https://kiuc.coop/appliance-programs",
+   "authority": "hi-kauai-island-utility-cooperative",
+   "authority_type": "utility"
+  },
+  "hi_kauaiIslandUtilityCooperative_kauaiIslandCoolingAndVentilationRebates": {
+   "name": "Kauai Island Cooling and Ventilation Rebates",
+   "url": "https://kiuc.coop/cooling",
+   "authority": "hi-kauai-island-utility-cooperative",
+   "authority_type": "utility"
+  },
+  "hi_quitcarbon-Hi_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "hi-quit-carbon-hi",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {
+  "hi-200-fpl": {
+   "type": "hhsize",
+   "source_url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+   "description": "Hawaii 200% FPL for WAP eligibility",
+   "thresholds": {
+    "1": 31300,
+    "2": 42300,
+    "3": 53300,
+    "4": 64300,
+    "5": 75300,
+    "6": 86300,
+    "7": 97300,
+    "8": 108330
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Hawaii County": "15001",
+  "Honolulu County": "15003",
+  "Kalawao County": "15005",
+  "Kauai County": "15007",
+  "Maui County": "15009"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"HI-1","in_force_from":null,"in_force_until":null,"program":"hi_kauaiIslandUtilityCooperative_kauaiIslandAppliancePrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 rebate for an ENERGY STAR heat pump water heater.","source":{"cite":"Kauai Island Appliance Programs","url":"https://kiuc.coop/appliance-programs"}},
+{"id":"HI-2","in_force_from":null,"in_force_until":null,"program":"hi_kauaiIslandUtilityCooperative_kauaiIslandAppliancePrograms","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for an electric clothes dryer.","source":{"cite":"Kauai Island Appliance Programs","url":"https://kiuc.coop/appliance-programs"}},
+{"id":"HI-3","in_force_from":null,"in_force_until":null,"program":"hi_kauaiIslandUtilityCooperative_kauaiIslandCoolingAndVentilationRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350,"minimum":250,"maximum":350},"text":"Up to $350 rebate for a mini split air source heat pump with a SEER of 18 or higher.","source":{"cite":"Kauai Island Cooling and Ventilation Rebates","url":"https://kiuc.coop/cooling-and-ventilation-programs"}},
+{"id":"HI-4","in_force_from":null,"in_force_until":null,"program":"hi_kauaiIslandUtilityCooperative_kauaiIslandAppliancePrograms","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"Up to $500 rebate for a level 2 electric vehicle charger.","source":{"cite":"Kauai Island Appliance Programs","url":"https://kiuc.coop/appliance-programs"}},
+{"id":"HI-5","in_force_from":null,"in_force_until":null,"program":"hi_hawaiianElectric_hawai'IEnergyRebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":1250},"text":"$1,250 instant rebate for a central air conditioner retrofit.","source":{"cite":"Hawai'i Energy Rebates","url":"https://hawaiienergy.com/for-homes/rebates/"}},
+{"id":"HI-6","in_force_from":null,"in_force_until":null,"program":"hi_hawaiianElectric_hawai'IEnergyRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":550,"minimum":400,"maximum":550},"text":"Up to $550 for a mini-split air source heat pump, depending on capacity and efficiency rating.","source":{"cite":"Hawai'i Energy Rebates","url":"https://hawaiienergy.com/for-homes/rebates/"}},
+{"id":"HI-7","in_force_from":null,"in_force_until":null,"program":"hi_hawaiianElectric_hawai'IEnergyRebates","items":["whole_house_fan"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate for a whole house fan.","source":{"cite":"Hawai'i Energy Rebates","url":"https://hawaiienergy.com/for-homes/rebates/"}},
+{"id":"HI-8","in_force_from":null,"in_force_until":null,"program":"hi_hawaiiOfficeOfCommunityServices_hawai'IWeatherizationAssistanceProgram","items":["efficiency_rebates","other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free weatherization services for income-qualified residents.","source":{"cite":"Hawai'i Weatherization Assistance Program","url":"https://labor.hawaii.gov/ocs/service-programs-index/weatherization-assistance-program/"},"low_income":"hi-200-fpl"},
+{"id":"HI-9","in_force_from":null,"in_force_until":null,"program":"hi_hawaiianElectric_hawai'IEnergyRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700,"minimum":500,"maximum":700},"text":"Up to $700 rebate for a heat pump water heater.","source":{"cite":"Hawai'i Energy Rebates","url":"https://hawaiienergy.com/for-homes/rebates/"}},
+{"id":"HI-10","in_force_from":null,"in_force_until":null,"program":"hi_hawaiianElectric_hawai'IEnergyRebates","items":["solar_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"$2,000 rebate for a solar hot water heater.","source":{"cite":"Hawai'i Energy Rebates","url":"https://hawaiienergy.com/for-homes/rebates/"}}
+ ]
+}

@@ -1,0 +1,1547 @@
+{
+ "about": "Rewiring America incentive data for Texas, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "tx-aep-texas-central": {
+   "name": "AEP Texas Central",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-aep-texas-central"
+    ]
+   }
+  },
+  "tx-aep-texas-north": {
+   "name": "AEP Texas North",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-aep-texas-north"
+    ]
+   }
+  },
+  "tx-austin-energy": {
+   "name": "Austin Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-austin-energy"
+    ]
+   }
+  },
+  "tx-bailey-county-electric-cooperative-association": {
+   "name": "Bailey County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-bailey-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-bandera-electric-cooperative": {
+   "name": "Bandera Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-bandera-electric-cooperative"
+    ]
+   }
+  },
+  "tx-bartlett-electric-cooperative": {
+   "name": "Bartlett Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-bartlett-electric-cooperative"
+    ]
+   }
+  },
+  "tx-big-country-electric-cooperative": {
+   "name": "Big Country Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-big-country-electric-cooperative"
+    ]
+   }
+  },
+  "tx-bluebonnet-electric-cooperative": {
+   "name": "Bluebonnet Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-bluebonnet-electric-cooperative"
+    ]
+   }
+  },
+  "tx-bowie-cass-electric-cooperative": {
+   "name": "Bowie-Cass Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-bowie-cass-electric-cooperative"
+    ]
+   }
+  },
+  "tx-brownsville-public-utilities-board": {
+   "name": "Brownsville Public Utilities Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-brownsville-public-utilities-board"
+    ]
+   }
+  },
+  "tx-center-point-energy-houston-electric-llc": {
+   "name": "CenterPoint Energy Houston Electric LLC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-center-point-energy-houston-electric-llc"
+    ]
+   }
+  },
+  "tx-central-texas-electric-cooperative": {
+   "name": "Central Texas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-central-texas-electric-cooperative"
+    ]
+   }
+  },
+  "tx-cherokee-county-electric-cooperative-association": {
+   "name": "Cherokee County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-cherokee-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-choctaw-electric-cooperative": {
+   "name": "Choctaw Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-choctaw-electric-cooperative"
+    ]
+   }
+  },
+  "tx-city-of-boerne": {
+   "name": "City of Boerne",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-boerne"
+    ]
+   }
+  },
+  "tx-city-of-brenham": {
+   "name": "City of Brenham",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-brenham"
+    ]
+   }
+  },
+  "tx-city-of-bryan": {
+   "name": "City of Bryan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-bryan"
+    ]
+   }
+  },
+  "tx-city-of-college-station": {
+   "name": "City of College Station",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-college-station"
+    ]
+   }
+  },
+  "tx-city-of-cuero": {
+   "name": "City of Cuero",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-cuero"
+    ]
+   }
+  },
+  "tx-city-of-denton": {
+   "name": "City of Denton",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-denton"
+    ]
+   }
+  },
+  "tx-city-of-floresville": {
+   "name": "City of Floresville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-floresville"
+    ]
+   }
+  },
+  "tx-city-of-fredericksburg": {
+   "name": "City of Fredericksburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-fredericksburg"
+    ]
+   }
+  },
+  "tx-city-of-garland": {
+   "name": "City of Garland",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-garland"
+    ]
+   }
+  },
+  "tx-city-of-georgetown": {
+   "name": "City of Georgetown",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-georgetown"
+    ]
+   }
+  },
+  "tx-city-of-greenville": {
+   "name": "City of Greenville",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-greenville"
+    ]
+   }
+  },
+  "tx-city-of-jasper": {
+   "name": "City of Jasper",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-jasper"
+    ]
+   }
+  },
+  "tx-city-of-lampasas": {
+   "name": "City of Lampasas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-lampasas"
+    ]
+   }
+  },
+  "tx-city-of-liberty": {
+   "name": "City of Liberty",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-liberty"
+    ]
+   }
+  },
+  "tx-city-of-lockhart": {
+   "name": "City of Lockhart",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-lockhart"
+    ]
+   }
+  },
+  "tx-city-of-lubbock": {
+   "name": "City of Lubbock",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-lubbock"
+    ]
+   }
+  },
+  "tx-city-of-new-braunfels": {
+   "name": "City of New Braunfels",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-new-braunfels"
+    ]
+   }
+  },
+  "tx-city-of-san-antonio": {
+   "name": "CPS Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-san-antonio"
+    ]
+   }
+  },
+  "tx-city-of-san-marcos": {
+   "name": "City of San Marcos",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-san-marcos"
+    ]
+   }
+  },
+  "tx-city-of-seguin": {
+   "name": "City of Seguin",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-city-of-seguin"
+    ]
+   }
+  },
+  "tx-coleman-county-electric-cooperative": {
+   "name": "Coleman County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-coleman-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-comanche-county-electric-cooperative-association": {
+   "name": "Comanche County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-comanche-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-concho-valley-electric-cooperative": {
+   "name": "Concho Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-concho-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tx-cooke-county-electric-cooperative-association": {
+   "name": "Cooke County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-cooke-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-cotton-electric-cooperative": {
+   "name": "Cotton Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-cotton-electric-cooperative"
+    ]
+   }
+  },
+  "tx-deaf-smith-electric-cooperative": {
+   "name": "Deaf Smith Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-deaf-smith-electric-cooperative"
+    ]
+   }
+  },
+  "tx-deep-east-texas-electric-cooperative": {
+   "name": "Deep East Texas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-deep-east-texas-electric-cooperative"
+    ]
+   }
+  },
+  "tx-denton-county-electric-cooperative": {
+   "name": "Denton County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-denton-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-el-paso-electric": {
+   "name": "El Paso Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-el-paso-electric"
+    ]
+   }
+  },
+  "tx-entergy-texas": {
+   "name": "Entergy Texas",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-entergy-texas"
+    ]
+   }
+  },
+  "tx-fannin-county-electric-cooperative": {
+   "name": "Fannin County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-fannin-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-farmers-electric-cooperative": {
+   "name": "Farmers Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-farmers-electric-cooperative"
+    ]
+   }
+  },
+  "tx-farmersville-tx-city-of": {
+   "name": "Farmersville TX (City of)",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-farmersville-tx-city-of"
+    ]
+   }
+  },
+  "tx-fayette-electric-cooperative": {
+   "name": "Fayette Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-fayette-electric-cooperative"
+    ]
+   }
+  },
+  "tx-fort-belknap-electric-cooperative": {
+   "name": "Fort Belknap Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-fort-belknap-electric-cooperative"
+    ]
+   }
+  },
+  "tx-grayson-collin-electric-cooperative": {
+   "name": "Grayson-Collin Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-grayson-collin-electric-cooperative"
+    ]
+   }
+  },
+  "tx-greenbelt-electric-cooperative": {
+   "name": "Greenbelt Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-greenbelt-electric-cooperative"
+    ]
+   }
+  },
+  "tx-guadalupe-valley-electric-cooperative": {
+   "name": "Guadalupe Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-guadalupe-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tx-hamilton-county-electric-cooperative-association": {
+   "name": "Hamilton County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-hamilton-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-heart-of-texas-electric-cooperative": {
+   "name": "Heart of Texas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-heart-of-texas-electric-cooperative"
+    ]
+   }
+  },
+  "tx-hilco-electric-cooperative": {
+   "name": "HILCO Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-hilco-electric-cooperative"
+    ]
+   }
+  },
+  "tx-houston-county-electric-cooperative": {
+   "name": "Houston County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-houston-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-j-a-c-electric-cooperative": {
+   "name": "J-A-C Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-j-a-c-electric-cooperative"
+    ]
+   }
+  },
+  "tx-jackson-electric-cooperative": {
+   "name": "Jackson Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-jackson-electric-cooperative"
+    ]
+   }
+  },
+  "tx-jasper-newton-electric-cooperative": {
+   "name": "Jasper-Newton Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-jasper-newton-electric-cooperative"
+    ]
+   }
+  },
+  "tx-karnes-electric-cooperative": {
+   "name": "Karnes Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-karnes-electric-cooperative"
+    ]
+   }
+  },
+  "tx-kerrville-public-utility-board": {
+   "name": "Kerrville Public Utility Board",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-kerrville-public-utility-board"
+    ]
+   }
+  },
+  "tx-lamar-county-electric-cooperative-association": {
+   "name": "Lamar County Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-lamar-county-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-lamb-county-electric-cooperative": {
+   "name": "Lamb County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-lamb-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-lea-county-electric-cooperative": {
+   "name": "Lea County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-lea-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-lighthouse-electric-cooperative": {
+   "name": "Lighthouse Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-lighthouse-electric-cooperative"
+    ]
+   }
+  },
+  "tx-lyntegar-electric-cooperative": {
+   "name": "Lyntegar Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-lyntegar-electric-cooperative"
+    ]
+   }
+  },
+  "tx-magic-valley-electric-cooperative": {
+   "name": "Magic Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-magic-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tx-medina-electric-cooperative": {
+   "name": "Medina Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-medina-electric-cooperative"
+    ]
+   }
+  },
+  "tx-mid-south-electric-cooperative-association": {
+   "name": "Mid-South Electric Cooperative Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-mid-south-electric-cooperative-association"
+    ]
+   }
+  },
+  "tx-navarro-county-electric-cooperative": {
+   "name": "Navarro County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-navarro-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-navasota-valley-electric-cooperative": {
+   "name": "Navasota Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-navasota-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tx-north-plains-electric-cooperative": {
+   "name": "North Plains Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-north-plains-electric-cooperative"
+    ]
+   }
+  },
+  "tx-nueces-electric-cooperative": {
+   "name": "Nueces Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-nueces-electric-cooperative"
+    ]
+   }
+  },
+  "tx-oncor-electric-delivery": {
+   "name": "Oncor Electric Delivery",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-oncor-electric-delivery"
+    ]
+   }
+  },
+  "tx-panola-harrison-electric-cooperative": {
+   "name": "Panola-Harrison Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-panola-harrison-electric-cooperative"
+    ]
+   }
+  },
+  "tx-pedernales-electric-cooperative": {
+   "name": "Pedernales Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-pedernales-electric-cooperative"
+    ]
+   }
+  },
+  "tx-quit-carbon-tx": {
+   "name": "QuitCarbon-TX",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "tx-rio-grande-electric-cooperative": {
+   "name": "Rio Grande Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-rio-grande-electric-cooperative"
+    ]
+   }
+  },
+  "tx-rita-blanca-electric-cooperative": {
+   "name": "Rita Blanca Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-rita-blanca-electric-cooperative"
+    ]
+   }
+  },
+  "tx-rusk-county-electric-cooperative": {
+   "name": "Rusk County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-rusk-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-sam-houston-electric-cooperative": {
+   "name": "Sam Houston Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-sam-houston-electric-cooperative"
+    ]
+   }
+  },
+  "tx-san-bernard-electric-cooperative": {
+   "name": "San Bernard Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-san-bernard-electric-cooperative"
+    ]
+   }
+  },
+  "tx-san-patricio-electric-cooperative": {
+   "name": "San Patricio Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-san-patricio-electric-cooperative"
+    ]
+   }
+  },
+  "tx-sharyland-utilities-lp": {
+   "name": "Sharyland Utilities LP",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-sharyland-utilities-lp"
+    ]
+   }
+  },
+  "tx-south-plains-electric-cooperative": {
+   "name": "South Plains Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-south-plains-electric-cooperative"
+    ]
+   }
+  },
+  "tx-southwest-arkansas-electric-cooperative": {
+   "name": "Southwest Arkansas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-southwest-arkansas-electric-cooperative"
+    ]
+   }
+  },
+  "tx-southwest-rural-electric-association": {
+   "name": "Southwest Rural Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-southwest-rural-electric-association"
+    ]
+   }
+  },
+  "tx-southwest-texas-electric-cooperative": {
+   "name": "Southwest Texas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-southwest-texas-electric-cooperative"
+    ]
+   }
+  },
+  "tx-southwestern-electric-cooperative": {
+   "name": "Southwestern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-southwestern-electric-cooperative"
+    ]
+   }
+  },
+  "tx-southwestern-electric-power": {
+   "name": "Southwestern Electric Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-southwestern-electric-power"
+    ]
+   }
+  },
+  "tx-swisher-electric-cooperative": {
+   "name": "Swisher Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-swisher-electric-cooperative"
+    ]
+   }
+  },
+  "tx-taylor-electric-cooperative": {
+   "name": "Taylor Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-taylor-electric-cooperative"
+    ]
+   }
+  },
+  "tx-texas-department-of-housing-and-community-affairs": {
+   "name": "Texas Department of Housing and Community Affairs",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "tx-texas-new-mexico-power": {
+   "name": "Texas New Mexico Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-texas-new-mexico-power"
+    ]
+   }
+  },
+  "tx-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-trinity-valley-electric-cooperative": {
+   "name": "Trinity Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-trinity-valley-electric-cooperative"
+    ]
+   }
+  },
+  "tx-united-electric-cooperative-service": {
+   "name": "United Cooperative Services",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-united-electric-cooperative-service"
+    ]
+   }
+  },
+  "tx-upshur-rural-electric-cooperative-corp": {
+   "name": "Upshur Rural Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-upshur-rural-electric-cooperative-corp"
+    ]
+   }
+  },
+  "tx-victoria-electric-cooperative": {
+   "name": "Victoria Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-victoria-electric-cooperative"
+    ]
+   }
+  },
+  "tx-weatherford-utility-department": {
+   "name": "Weatherford Utility Department",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-weatherford-utility-department"
+    ]
+   }
+  },
+  "tx-wharton-county-electric-cooperative": {
+   "name": "Wharton County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-wharton-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-wise-electric-cooperative": {
+   "name": "Wise Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-wise-electric-cooperative"
+    ]
+   }
+  },
+  "tx-wood-county-electric-cooperative": {
+   "name": "Wood County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-wood-county-electric-cooperative"
+    ]
+   }
+  },
+  "tx-xcel-energy": {
+   "name": "Xcel Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "tx-xcel-energy"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "tx_AustinEnergy_InstantSavingsForAustinEnergyCustomers": {
+   "name": "Austin Energy Instant Savings",
+   "url": "https://austinenergy.clearesult.com/",
+   "authority": "tx-austin-energy",
+   "authority_type": "utility"
+  },
+  "tx_AustinEnergy_RebatesAndIncentives": {
+   "name": "Austin Energy Rebates and Incentives",
+   "url": "https://savings.austinenergy.com/residential/offerings",
+   "authority": "tx-austin-energy",
+   "authority_type": "utility"
+  },
+  "tx_aepTexasNorth_sMARTSourceSolarPVProgram": {
+   "name": "SMART Source Solar PV Program",
+   "url": "http://www.txreincentives.com/",
+   "authority": "tx-aep-texas-north",
+   "authority_type": "utility"
+  },
+  "tx_austinEnergy_austinEnergyE-RideRebate": {
+   "name": "Austin Energy E-Ride Rebate",
+   "url": "https://austinenergy.com/green-power/plug-in-austin/more-ways-to-go-electric/e-ride-rebate",
+   "authority": "tx-austin-energy",
+   "authority_type": "utility"
+  },
+  "tx_austinEnergy_austinEnergyHomeEVChargerRebate": {
+   "name": "Austin Energy Home EV Charger Rebate",
+   "url": "https://austinenergy.com/green-power/plug-in-austin/home-charging",
+   "authority": "tx-austin-energy",
+   "authority_type": "utility"
+  },
+  "tx_bartlettElectricCooperative_bECB-GreenRebates": {
+   "name": "BEC B-Green Rebates",
+   "url": "https://bartlettec.coop/b-green-rebates",
+   "authority": "tx-bartlett-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_brownsvillePublicUtilitiesBoard_brownsvillePublicUtilitiesGoGreenRebates": {
+   "name": "Brownsville Public Utilities GoGreen Rebates",
+   "url": "https://www.brownsville-pub.com/gogreen/rebate-programs/hvac/",
+   "authority": "tx-brownsville-public-utilities-board",
+   "authority_type": "utility"
+  },
+  "tx_centerpointEnergyHoustonElectricLlc_centerPointWeatherizationAssistanceProgram": {
+   "name": "CenterPoint Weatherization Assistance Program",
+   "url": "https://www.centerpointenergy.com/en-us/SaveEnergyandMoney/Pages/agencies-in-action-program.aspx?sa=ho&au=res",
+   "authority": "tx-center-point-energy-houston-electric-llc",
+   "authority_type": "utility"
+  },
+  "tx_cityOfCollegeStation_cityOfCollegeStationEnergyBackIIRebate": {
+   "name": "City of College Station Energy Back II Rebate",
+   "url": "https://www.cstx.gov/cms/One.aspx?portalId=12410917&pageId=13471030",
+   "authority": "tx-city-of-college-station",
+   "authority_type": "utility"
+  },
+  "tx_cityOfDenton_cityOfDentonRebates": {
+   "name": "City of Denton Rebates",
+   "url": "https://www.cityofdenton.com/340/Rebates-Resources",
+   "authority": "tx-city-of-denton",
+   "authority_type": "utility"
+  },
+  "tx_cityOfNewBraunfels_nBURebates": {
+   "name": "NBU Rebates",
+   "url": "https://www.nbutexas.com/rebates/",
+   "authority": "tx-city-of-new-braunfels",
+   "authority_type": "utility"
+  },
+  "tx_cityOfSanAntonio_cPSEnergyRebates": {
+   "name": "CPS Energy Rebates",
+   "url": "https://resi-savenow.cpsenergy.com/cps-energy/en/savings/hvac-rebates/",
+   "authority": "tx-city-of-san-antonio",
+   "authority_type": "utility"
+  },
+  "tx_cityOfSanMarcos_sanMarcosEnergyRebatePrograms": {
+   "name": "San Marcos Energy Rebate Programs",
+   "url": "https://www.sanmarcostx.gov/3720/Energy-Rebate-Programs",
+   "authority": "tx-city-of-san-marcos",
+   "authority_type": "utility"
+  },
+  "tx_elPasoElectric_elPasoElectricTXIncomeQualifiedProgram": {
+   "name": "El Paso Electric TX Income Qualified Program",
+   "url": "https://www.epesavings.com/residential-lowincome.html",
+   "authority": "tx-el-paso-electric",
+   "authority_type": "utility"
+  },
+  "tx_elPasoElectric_elPasoElectricTXResidentialProgram": {
+   "name": "El Paso Electric TX Residential Program",
+   "url": "https://www.epesavings.com/upgrades-residential.html",
+   "authority": "tx-el-paso-electric",
+   "authority_type": "utility"
+  },
+  "tx_entergyTexas_entergySolutions": {
+   "name": "Entergy Solutions",
+   "url": "https://www.entergy-texas.com/your_home/save_money/ee/hvac/",
+   "authority": "tx-entergy-texas",
+   "authority_type": "utility"
+  },
+  "tx_entergyTexas_entergyTexasHomeEnergyEfficiencyProgramForLow-IncomeCustomers": {
+   "name": "Entergy Texas Home Energy Efficiency Program for Low-Income Customers",
+   "url": "https://www.entergy-texas.com/your_home/save_money/ee/home_hard_to_reach/",
+   "authority": "tx-entergy-texas",
+   "authority_type": "utility"
+  },
+  "tx_entergyTexas_hVACDistributorProgram": {
+   "name": "HVAC Distributor Program",
+   "url": "https://www.entergy-texas.com/your_home/save_money/ee/hvac/",
+   "authority": "tx-entergy-texas",
+   "authority_type": "utility"
+  },
+  "tx_entergyTexas_hard-To-ReachLow-IncomeProgram": {
+   "name": "Hard-to-Reach Low-Income Program",
+   "url": "https://www.entergy-texas.com/your_home/save_money/ee/home_hard_to_reach/",
+   "authority": "tx-entergy-texas",
+   "authority_type": "utility"
+  },
+  "tx_fayetteElectricCooperative_fECHVACRebates": {
+   "name": "FEC HVAC Rebates",
+   "url": "https://www.fayette.coop/hvac-rebates",
+   "authority": "tx-fayette-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_guadalupeValleyElectricCooperative_gVECResidentialRebates": {
+   "name": "GVEC Residential Rebates",
+   "url": "https://www.gvec.org/electric/rebates/",
+   "authority": "tx-guadalupe-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_heartOfTexasElectricCooperative_hOTECRebates": {
+   "name": "HOTEC Rebates",
+   "url": "https://www.hotec.coop/rebates",
+   "authority": "tx-heart-of-texas-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_hilcoElectricCooperative_hILCORebatePrograms": {
+   "name": "HILCO Rebate Programs",
+   "url": "https://hilco.coop/rebate-programs",
+   "authority": "tx-hilco-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_kerrvillePublicUtilityBoard_kPUBEnergySavingRebates": {
+   "name": "KPUB Energy Saving Rebates",
+   "url": "https://www.kpub.com/save-energy-money/",
+   "authority": "tx-kerrville-public-utility-board",
+   "authority_type": "utility"
+  },
+  "tx_leaCountyElectricCooperative_leaCountyElectricEnergyConservation": {
+   "name": "Lea County Electric Energy Conservation",
+   "url": "https://lcecnet.com/energy-conservation",
+   "authority": "tx-lea-county-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_magicValleyElectricCooperative_mVECRebates": {
+   "name": "MVEC Rebates",
+   "url": "https://magicvalley.coop/rebate/",
+   "authority": "tx-magic-valley-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_medinaElectricCooperative_medinaElectricRebates": {
+   "name": "Medina Electric Rebates",
+   "url": "https://www.medinaec.org/rebates",
+   "authority": "tx-medina-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_mid-SouthElectricCooperativeAssociation_midSouthRewards": {
+   "name": "MidSouth Rewards",
+   "url": "https://midsouthelectric.com/midsouthrewards/",
+   "authority": "tx-mid-south-electric-cooperative-association",
+   "authority_type": "utility"
+  },
+  "tx_oncorElectricDelivery_oncorLow-IncomeWeatherizationProgram": {
+   "name": "Oncor Low-Income Weatherization Program",
+   "url": "https://www.oncor.com/takealoadofftexas/pages/weatherization",
+   "authority": "tx-oncor-electric-delivery",
+   "authority_type": "utility"
+  },
+  "tx_oncorElectricDelivery_oncorResidentialRebates": {
+   "name": "Oncor Residential Rebates",
+   "url": "https://www.oncor.com/takealoadofftexas/pages/residential",
+   "authority": "tx-oncor-electric-delivery",
+   "authority_type": "utility"
+  },
+  "tx_quitcarbon-Tx_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "tx-quit-carbon-tx",
+   "authority_type": "other"
+  },
+  "tx_southwestRuralElectricAssociation_sWREProductsAndRebates": {
+   "name": "SWRE Products & Rebates",
+   "url": "https://swre.com/products-rebates",
+   "authority": "tx-southwest-rural-electric-association",
+   "authority_type": "utility"
+  },
+  "tx_southwesternElectricPower_efficientProductsRebates": {
+   "name": "Efficient Products Rebates",
+   "url": "https://www.swepco.com/savings/home/money/rebates/",
+   "authority": "tx-southwestern-electric-power",
+   "authority_type": "utility"
+  },
+  "tx_texasDepartmentOfHousingAndCommunityAffairs_texasWeatherizationAssistanceProgram": {
+   "name": "Texas Weatherization Assistance Program",
+   "url": "https://www.tdhca.texas.gov/ca/wap",
+   "authority": "tx-texas-department-of-housing-and-community-affairs",
+   "authority_type": "state"
+  },
+  "tx_unitedElectricCooperativeService_unitedEnergyInnovationRebateProgram": {
+   "name": "United Energy Innovation Rebate Program",
+   "url": "https://ucs.net/rebate-programs",
+   "authority": "tx-united-electric-cooperative-service",
+   "authority_type": "utility"
+  },
+  "tx_unitedElectricCooperativeService_unitedEnergyInnovationRebates": {
+   "name": "United Energy Innovation rebates",
+   "url": "https://ucs.net/sites/default/files/2025%20REBATE%20BROCHURE_2_Draft5.pdf",
+   "authority": "tx-united-electric-cooperative-service",
+   "authority_type": "utility"
+  },
+  "tx_victoriaElectricCooperative_victoriaElectricProducts": {
+   "name": "Victoria Electric Products",
+   "url": "https://victoriaelectric.coop/content/products",
+   "authority": "tx-victoria-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_wiseElectricCooperative_wiseElectricRebates": {
+   "name": "Wise Electric Rebates",
+   "url": "https://www.wiseec.com/energy-services/rebates-savings/",
+   "authority": "tx-wise-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "tx_xcelEnergy_xcelEnergyTXEnergyEfficiencyServiceProgram": {
+   "name": "Xcel Energy TX Energy Efficiency Service Program",
+   "url": "https://tx.my.xcelenergy.com/s/residential/home-rebates/efficiency-services",
+   "authority": "tx-xcel-energy",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "tx-200-fpl": {
+   "type": "hhsize",
+   "source_url": "https://www.epesavings.com/documents/2025/docs/Single-Family_Income_Eligibility_form_2025.pdf",
+   "description": "Texas 200% FPL used for WAP and other programs",
+   "thresholds": {
+    "1": 31300,
+    "2": 42300,
+    "3": 53300,
+    "4": 64300,
+    "5": 75300,
+    "6": 86300,
+    "7": 97300,
+    "8": 108300
+   }
+  },
+  "tx-austinenergy-80ami-threshold": {
+   "type": "ami-percentage",
+   "source_url": "https://savings.austinenergy.com/residential/offerings/home-improvements/weatherization",
+   "description": "80% AMI threshold to qualify for assistance programs through Austin Energy.",
+   "thresholds": {
+    "percentage": 80
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Anderson County": "48001",
+  "Andrews County": "48003",
+  "Angelina County": "48005",
+  "Aransas County": "48007",
+  "Archer County": "48009",
+  "Armstrong County": "48011",
+  "Atascosa County": "48013",
+  "Austin County": "48015",
+  "Bailey County": "48017",
+  "Bandera County": "48019",
+  "Bastrop County": "48021",
+  "Baylor County": "48023",
+  "Bee County": "48025",
+  "Bell County": "48027",
+  "Bexar County": "48029",
+  "Blanco County": "48031",
+  "Borden County": "48033",
+  "Bosque County": "48035",
+  "Bowie County": "48037",
+  "Brazoria County": "48039",
+  "Brazos County": "48041",
+  "Brewster County": "48043",
+  "Briscoe County": "48045",
+  "Brooks County": "48047",
+  "Brown County": "48049",
+  "Burleson County": "48051",
+  "Burnet County": "48053",
+  "Caldwell County": "48055",
+  "Calhoun County": "48057",
+  "Callahan County": "48059",
+  "Cameron County": "48061",
+  "Camp County": "48063",
+  "Carson County": "48065",
+  "Cass County": "48067",
+  "Castro County": "48069",
+  "Chambers County": "48071",
+  "Cherokee County": "48073",
+  "Childress County": "48075",
+  "Clay County": "48077",
+  "Cochran County": "48079",
+  "Coke County": "48081",
+  "Coleman County": "48083",
+  "Collin County": "48085",
+  "Collingsworth County": "48087",
+  "Colorado County": "48089",
+  "Comal County": "48091",
+  "Comanche County": "48093",
+  "Concho County": "48095",
+  "Cooke County": "48097",
+  "Coryell County": "48099",
+  "Cottle County": "48101",
+  "Crane County": "48103",
+  "Crockett County": "48105",
+  "Crosby County": "48107",
+  "Culberson County": "48109",
+  "Dallam County": "48111",
+  "Dallas County": "48113",
+  "Dawson County": "48115",
+  "DeWitt County": "48123",
+  "Deaf Smith County": "48117",
+  "Delta County": "48119",
+  "Denton County": "48121",
+  "Dickens County": "48125",
+  "Dimmit County": "48127",
+  "Donley County": "48129",
+  "Duval County": "48131",
+  "Eastland County": "48133",
+  "Ector County": "48135",
+  "Edwards County": "48137",
+  "El Paso County": "48141",
+  "Ellis County": "48139",
+  "Erath County": "48143",
+  "Falls County": "48145",
+  "Fannin County": "48147",
+  "Fayette County": "48149",
+  "Fisher County": "48151",
+  "Floyd County": "48153",
+  "Foard County": "48155",
+  "Fort Bend County": "48157",
+  "Franklin County": "48159",
+  "Freestone County": "48161",
+  "Frio County": "48163",
+  "Gaines County": "48165",
+  "Galveston County": "48167",
+  "Garza County": "48169",
+  "Gillespie County": "48171",
+  "Glasscock County": "48173",
+  "Goliad County": "48175",
+  "Gonzales County": "48177",
+  "Gray County": "48179",
+  "Grayson County": "48181",
+  "Gregg County": "48183",
+  "Grimes County": "48185",
+  "Guadalupe County": "48187",
+  "Hale County": "48189",
+  "Hall County": "48191",
+  "Hamilton County": "48193",
+  "Hansford County": "48195",
+  "Hardeman County": "48197",
+  "Hardin County": "48199",
+  "Harris County": "48201",
+  "Harrison County": "48203",
+  "Hartley County": "48205",
+  "Haskell County": "48207",
+  "Hays County": "48209",
+  "Hemphill County": "48211",
+  "Henderson County": "48213",
+  "Hidalgo County": "48215",
+  "Hill County": "48217",
+  "Hockley County": "48219",
+  "Hood County": "48221",
+  "Hopkins County": "48223",
+  "Houston County": "48225",
+  "Howard County": "48227",
+  "Hudspeth County": "48229",
+  "Hunt County": "48231",
+  "Hutchinson County": "48233",
+  "Irion County": "48235",
+  "Jack County": "48237",
+  "Jackson County": "48239",
+  "Jasper County": "48241",
+  "Jeff Davis County": "48243",
+  "Jefferson County": "48245",
+  "Jim Hogg County": "48247",
+  "Jim Wells County": "48249",
+  "Johnson County": "48251",
+  "Jones County": "48253",
+  "Karnes County": "48255",
+  "Kaufman County": "48257",
+  "Kendall County": "48259",
+  "Kenedy County": "48261",
+  "Kent County": "48263",
+  "Kerr County": "48265",
+  "Kimble County": "48267",
+  "King County": "48269",
+  "Kinney County": "48271",
+  "Kleberg County": "48273",
+  "Knox County": "48275",
+  "La Salle County": "48283",
+  "Lamar County": "48277",
+  "Lamb County": "48279",
+  "Lampasas County": "48281",
+  "Lavaca County": "48285",
+  "Lee County": "48287",
+  "Leon County": "48289",
+  "Liberty County": "48291",
+  "Limestone County": "48293",
+  "Lipscomb County": "48295",
+  "Live Oak County": "48297",
+  "Llano County": "48299",
+  "Loving County": "48301",
+  "Lubbock County": "48303",
+  "Lynn County": "48305",
+  "Madison County": "48313",
+  "Marion County": "48315",
+  "Martin County": "48317",
+  "Mason County": "48319",
+  "Matagorda County": "48321",
+  "Maverick County": "48323",
+  "McCulloch County": "48307",
+  "McLennan County": "48309",
+  "McMullen County": "48311",
+  "Medina County": "48325",
+  "Menard County": "48327",
+  "Midland County": "48329",
+  "Milam County": "48331",
+  "Mills County": "48333",
+  "Mitchell County": "48335",
+  "Montague County": "48337",
+  "Montgomery County": "48339",
+  "Moore County": "48341",
+  "Morris County": "48343",
+  "Motley County": "48345",
+  "Nacogdoches County": "48347",
+  "Navarro County": "48349",
+  "Newton County": "48351",
+  "Nolan County": "48353",
+  "Nueces County": "48355",
+  "Ochiltree County": "48357",
+  "Oldham County": "48359",
+  "Orange County": "48361",
+  "Palo Pinto County": "48363",
+  "Panola County": "48365",
+  "Parker County": "48367",
+  "Parmer County": "48369",
+  "Pecos County": "48371",
+  "Polk County": "48373",
+  "Potter County": "48375",
+  "Presidio County": "48377",
+  "Rains County": "48379",
+  "Randall County": "48381",
+  "Reagan County": "48383",
+  "Real County": "48385",
+  "Red River County": "48387",
+  "Reeves County": "48389",
+  "Refugio County": "48391",
+  "Roberts County": "48393",
+  "Robertson County": "48395",
+  "Rockwall County": "48397",
+  "Runnels County": "48399",
+  "Rusk County": "48401",
+  "Sabine County": "48403",
+  "San Augustine County": "48405",
+  "San Jacinto County": "48407",
+  "San Patricio County": "48409",
+  "San Saba County": "48411",
+  "Schleicher County": "48413",
+  "Scurry County": "48415",
+  "Shackelford County": "48417",
+  "Shelby County": "48419",
+  "Sherman County": "48421",
+  "Smith County": "48423",
+  "Somervell County": "48425",
+  "Starr County": "48427",
+  "Stephens County": "48429",
+  "Sterling County": "48431",
+  "Stonewall County": "48433",
+  "Sutton County": "48435",
+  "Swisher County": "48437",
+  "Tarrant County": "48439",
+  "Taylor County": "48441",
+  "Terrell County": "48443",
+  "Terry County": "48445",
+  "Throckmorton County": "48447",
+  "Titus County": "48449",
+  "Tom Green County": "48451",
+  "Travis County": "48453",
+  "Trinity County": "48455",
+  "Tyler County": "48457",
+  "Upshur County": "48459",
+  "Upton County": "48461",
+  "Uvalde County": "48463",
+  "Val Verde County": "48465",
+  "Van Zandt County": "48467",
+  "Victoria County": "48469",
+  "Walker County": "48471",
+  "Waller County": "48473",
+  "Ward County": "48475",
+  "Washington County": "48477",
+  "Webb County": "48479",
+  "Wharton County": "48481",
+  "Wheeler County": "48483",
+  "Wichita County": "48485",
+  "Wilbarger County": "48487",
+  "Willacy County": "48489",
+  "Williamson County": "48491",
+  "Wilson County": "48493",
+  "Winkler County": "48495",
+  "Wise County": "48497",
+  "Wood County": "48499",
+  "Yoakum County": "48501",
+  "Young County": "48503",
+  "Zapata County": "48505",
+  "Zavala County": "48507"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"TX-1","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 rebate for a qualifying ENERGY STAR heat pump water heater.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-2","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for qualifying ENERGY STAR variable-speed pool pumps.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-3","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["ductless_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":800,"minimum":600,"maximum":800},"text":"Up to $800 for installing an energy efficient central split or mini-split air conditioning system.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-4","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["other_heat_pump","ducted_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":950,"minimum":650,"maximum":950},"text":"Up to $950 rebate for heat pump and heat pump mini-split systems.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-5","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50,"maximum":125},"text":"$50 rebate for installing an eligible thermostat. Additional $75 bill credit available for enrolling a thermostat in the Power Partner program.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-6","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate for qualifying ENERGY STAR window air conditioners.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-7","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["solar_screen_films"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1,"unit":"square_foot"},"text":"Rebate of $1/square foot for eligible solar screen fabric.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-8","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["air_sealing","attic_or_roof_insulation","duct_sealing","smart_thermostat","efficiency_rebates","solar_screen_films"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free home weatherization assistance for qualifying customers with low to moderate incomes, including attic insulation, duct sealing, and more.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"},"low_income":"tx-austinenergy-80ami-threshold"},
+{"id":"TX-9","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_InstantSavingsForAustinEnergyCustomers","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 coupon for an ENERGY STAR refrigerator through participating retailers.","source":{"cite":"Austin Energy Instant Savings","url":"https://austinenergy.clearesult.com/"}},
+{"id":"TX-10","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_InstantSavingsForAustinEnergyCustomers","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 coupon for an ENERGY STAR electric clothes dryer purchased through a participating retailer.","source":{"cite":"Austin Energy Instant Savings","url":"https://austinenergy.clearesult.com/"}},
+{"id":"TX-11","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_InstantSavingsForAustinEnergyCustomers","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 coupon for an ENERGY STAR freezer purchased through a participating retailer.","source":{"cite":"Austin Energy Instant Savings","url":"https://austinenergy.clearesult.com/"}},
+{"id":"TX-12","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_InstantSavingsForAustinEnergyCustomers","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":800},"text":"$800 coupon for an ENERGY STAR heat pump water heater purchased through a participating retailer.","source":{"cite":"Austin Energy Instant Savings","url":"https://austinenergy.clearesult.com/"}},
+{"id":"TX-13","in_force_from":null,"in_force_until":null,"program":"tx_AustinEnergy_RebatesAndIncentives","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500},"text":"$2,500 rebate for completing a solar education course and installing a qualifying solar photovoltaic system on your home.","source":{"cite":"Austin Energy Rebates and Incentives","url":"https://savings.austinenergy.com/residential/offerings"}},
+{"id":"TX-14","in_force_from":null,"in_force_until":null,"program":"tx_austinEnergy_austinEnergyHomeEVChargerRebate","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":1200},"text":"Rebate for 50% of the purchase and installation cost of an approved Level 2 (240V) charging station, up to $1,200.","source":{"cite":"Austin Energy Home EV Charger Rebate","url":"https://austinenergy.com/green-power/plug-in-austin/home-charging"}},
+{"id":"TX-15","in_force_from":null,"in_force_until":null,"program":"tx_austinEnergy_austinEnergyE-RideRebate","items":["ebike","other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"maximum":600},"text":"Up to $600 rebate for E-Ride purchases, including e-bikes, scooters, mopeds, and motorcycles.","source":{"cite":"Austin Energy E-Ride Rebate","url":"https://austinenergy.com/green-power/plug-in-austin/more-ways-to-go-electric/e-ride-rebate"}},
+{"id":"TX-16","in_force_from":null,"in_force_until":null,"program":"tx_austinEnergy_austinEnergyE-RideRebate","items":["ebike","other"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1300,"maximum":1300},"text":"Up to $1,300 rebate for E-Ride purchases made by Customer Assistance Program customers, including e-bikes, scooters, mopeds, and motorcycles.","source":{"cite":"Austin Energy E-Ride Rebate","url":"https://austinenergy.com/green-power/plug-in-austin/more-ways-to-go-electric/e-ride-rebate"},"low_income":"tx-200-fpl"},
+{"id":"TX-17","in_force_from":null,"in_force_until":null,"program":"tx_victoriaElectricCooperative_victoriaElectricProducts","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 upfront rebate for an electric water heater when purchased through the coop.","source":{"cite":"Victoria Electric Products","url":"https://victoriaelectric.coop/content/products"}},
+{"id":"TX-18","in_force_from":null,"in_force_until":null,"program":"tx_mid-SouthElectricCooperativeAssociation_midSouthRewards","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"minimum":200,"maximum":400},"text":"Up to $400 rebate for qualifying air source heat pumps.","source":{"cite":"MidSouth Rewards","url":"https://midsouthelectric.com/midsouthrewards/"}},
+{"id":"TX-19","in_force_from":null,"in_force_until":null,"program":"tx_mid-SouthElectricCooperativeAssociation_midSouthRewards","items":["non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 upfront rebate for an electric water heater purchased through MidSouth.","source":{"cite":"MidSouth Rewards","url":"https://midsouthelectric.com/midsouthrewards/"}},
+{"id":"TX-20","in_force_from":null,"in_force_until":null,"program":"tx_medinaElectricCooperative_medinaElectricRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for a qualifying air source heat pump replacement.","source":{"cite":"Medina Electric Rebates","url":"https://www.medinaec.org/rebates"}},
+{"id":"TX-22","in_force_from":null,"in_force_until":null,"program":"tx_magicValleyElectricCooperative_mVECRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":400,"maximum":600},"text":"Up to $600 rebate for a qualifying ducted air source heat pump.","source":{"cite":"MVEC Rebates","url":"https://magicvalley.coop/rebate/"}},
+{"id":"TX-23","in_force_from":null,"in_force_until":null,"program":"tx_southwestRuralElectricAssociation_sWREProductsAndRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":25,"maximum":200},"text":"Up to $200 rebate for an electric water heater.","source":{"cite":"SWRE Products & Rebates","url":"https://swre.com/products-rebates"}},
+{"id":"TX-24","in_force_from":null,"in_force_until":null,"program":"tx_southwestRuralElectricAssociation_sWREProductsAndRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"Up to $200 rebate for an air source heat pump or mini split.","source":{"cite":"SWRE Products & Rebates","url":"https://swre.com/products-rebates"}},
+{"id":"TX-25","in_force_from":null,"in_force_until":null,"program":"tx_bartlettElectricCooperative_bECB-GreenRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":100,"maximum":200},"text":"Up to $200 rebate for a qualifying air source heat pump replacing an existing system.","source":{"cite":"BEC B-Green Rebates","url":"https://bartlettec.coop/b-green-rebates"}},
+{"id":"TX-26","in_force_from":null,"in_force_until":null,"program":"tx_bartlettElectricCooperative_bECB-GreenRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 rebate for a qualifying electric water heater.","source":{"cite":"BEC B-Green Rebates","url":"https://bartlettec.coop/b-green-rebates"}},
+{"id":"TX-27","in_force_from":null,"in_force_until":null,"program":"tx_brownsvillePublicUtilitiesBoard_brownsvillePublicUtilitiesGoGreenRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":450,"minimum":350,"maximum":450},"text":"Up to $450/unit account credit for a ducted air source heat pump, depending on SEER2 rating.","source":{"cite":"Brownsville Public Utilities GoGreen Rebates","url":"https://www.brownsville-pub.com/gogreen/rebate-programs/hvac/"}},
+{"id":"TX-28","in_force_from":null,"in_force_until":null,"program":"tx_brownsvillePublicUtilitiesBoard_brownsvillePublicUtilitiesGoGreenRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":100},"text":"Up to $100/unit account credit for a ductless mini split, based on Btu/hr rating.","source":{"cite":"Brownsville Public Utilities GoGreen Rebates","url":"https://www.brownsville-pub.com/gogreen/rebate-programs/hvac/"}},
+{"id":"TX-29","in_force_from":"2024-10-01","in_force_until":null,"program":"tx_cityOfDenton_cityOfDentonRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"minimum":1500,"maximum":2500},"text":"Up to $2,500 rebate for an air source heat pump.","source":{"cite":"City of Denton Rebates","url":"https://www.cityofdenton.com/340/Rebates-Resources"}},
+{"id":"TX-30","in_force_from":"2024-10-01","in_force_until":null,"program":"tx_cityOfDenton_cityOfDentonRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.3,"maximum":750},"text":"30% of project, up to $750 rebate for a ductless mini split.","source":{"cite":"City of Denton Rebates","url":"https://www.cityofdenton.com/340/Rebates-Resources"}},
+{"id":"TX-31","in_force_from":"2024-10-01","in_force_until":null,"program":"tx_cityOfDenton_cityOfDentonRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.3,"maximum":300},"text":"30% of project, up to $300 rebate for a heat pump water heater.","source":{"cite":"City of Denton Rebates","url":"https://www.cityofdenton.com/340/Rebates-Resources"}},
+{"id":"TX-32","in_force_from":null,"in_force_until":null,"program":"tx_cityOfNewBraunfels_nBURebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":1150,"minimum":550,"maximum":1150},"text":"Up to $1,150 rebate for a ducted air source heat pump, depending on SEER2 rating.","source":{"cite":"NBU Rebates","url":"https://www.nbutexas.com/rebates/"}},
+{"id":"TX-33","in_force_from":null,"in_force_until":null,"program":"tx_cityOfNewBraunfels_nBURebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for a ductless mini split heat pump.","source":{"cite":"NBU Rebates","url":"https://www.nbutexas.com/rebates/"}},
+{"id":"TX-34","in_force_from":null,"in_force_until":null,"program":"tx_cityOfNewBraunfels_nBURebates","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":0.5,"unit":"watt","maximum":3000},"text":"Up to $0.50/watt rebate up to $3,000 depending on azimuth and tilt for residential rooftop solar installations.","source":{"cite":"NBU Rebates","url":"https://www.nbutexas.com/rebates/"}},
+{"id":"TX-35","in_force_from":null,"in_force_until":null,"program":"tx_cityOfSanMarcos_sanMarcosEnergyRebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","minimum":175,"maximum":250},"text":"Up to $250/ton rebate for an air source heat pump. Not to exceed 50% of the installation cost.","source":{"cite":"San Marcos Energy Rebate Programs","url":"https://www.sanmarcostx.gov/3720/Energy-Rebate-Programs"}},
+{"id":"TX-36","in_force_from":null,"in_force_until":null,"program":"tx_cityOfSanMarcos_sanMarcosEnergyRebatePrograms","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1,"unit":"watt","maximum":2500},"text":"$1.00/watt up to $2,500 rebate for residential solar installation. May not exceed 50% of installation costs.","source":{"cite":"San Marcos Energy Rebate Programs","url":"https://www.sanmarcostx.gov/3720/Energy-Rebate-Programs"}},
+{"id":"TX-37","in_force_from":null,"in_force_until":null,"program":"tx_fayetteElectricCooperative_fECHVACRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for an air source heat pump.","source":{"cite":"FEC HVAC Rebates","url":"https://www.fayette.coop/hvac-rebates"}},
+{"id":"TX-38","in_force_from":null,"in_force_until":null,"program":"tx_hilcoElectricCooperative_hILCORebatePrograms","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for an air source heat pump.","source":{"cite":"HILCO Rebate Programs","url":"https://hilco.coop/rebate-programs"}},
+{"id":"TX-39","in_force_from":null,"in_force_until":null,"program":"tx_hilcoElectricCooperative_hILCORebatePrograms","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":100,"unit":"kilowatt","maximum":300},"text":"$100/kw rebate for residential solar installation, up to $300 total.","source":{"cite":"HILCO Rebate Programs","url":"https://hilco.coop/rebate-programs"}},
+{"id":"TX-40","in_force_from":null,"in_force_until":null,"program":"tx_kerrvillePublicUtilityBoard_kPUBEnergySavingRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900},"text":"Up to $900 rebate for a qualifying ducted or ductless air source heat pump.","source":{"cite":"KPUB Energy Saving Rebates","url":"https://www.kpub.com/save-energy-money/"}},
+{"id":"TX-41","in_force_from":null,"in_force_until":null,"program":"tx_kerrvillePublicUtilityBoard_kPUBEnergySavingRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"Up to $300 rebate per unit (max 2) for a qualifying heat pump water heater.","source":{"cite":"KPUB Energy Saving Rebates","url":"https://www.kpub.com/save-energy-money/"}},
+{"id":"TX-42","in_force_from":null,"in_force_until":null,"program":"tx_unitedElectricCooperativeService_unitedEnergyInnovationRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for a qualifying air source heat pump.","source":{"cite":"United Energy Innovation rebates","url":"https://ucs.net/sites/default/files/2025%20REBATE%20BROCHURE_2_Draft5.pdf"}},
+{"id":"TX-43","in_force_from":null,"in_force_until":null,"program":"tx_unitedElectricCooperativeService_unitedEnergyInnovationRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate for a qualifying ground source heat pump.","source":{"cite":"United Energy Innovation rebates","url":"https://ucs.net/sites/default/files/2025%20REBATE%20BROCHURE_2_Draft5.pdf"}},
+{"id":"TX-44","in_force_from":null,"in_force_until":null,"program":"tx_unitedElectricCooperativeService_unitedEnergyInnovationRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":150},"text":"$150 rebate for a qualifying heat pump water heater.","source":{"cite":"United Energy Innovation rebates","url":"https://ucs.net/sites/default/files/2025%20REBATE%20BROCHURE_2_Draft5.pdf"}},
+{"id":"TX-45","in_force_from":null,"in_force_until":null,"program":"tx_unitedElectricCooperativeService_unitedEnergyInnovationRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"Rebate for 50% of the purchase and installation cost of a Level 2 (240V) charging station, up to $250. Must enroll in \"Beat the Peak\" program.","source":{"cite":"United Energy Innovation rebates","url":"https://ucs.net/sites/default/files/2025%20REBATE%20BROCHURE_2_Draft5.pdf"}},
+{"id":"TX-46","in_force_from":null,"in_force_until":null,"program":"tx_heartOfTexasElectricCooperative_hOTECRebates","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200,"minimum":100,"maximum":200},"text":"Up to $200 rebate for a qualifying air source heat pump.","source":{"cite":"HOTEC Rebates","url":"https://www.hotec.coop/rebates"}},
+{"id":"TX-47","in_force_from":null,"in_force_until":null,"program":"tx_heartOfTexasElectricCooperative_hOTECRebates","items":["heat_pump_water_heater","non_heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate for a qualifying electric water heater.","source":{"cite":"HOTEC Rebates","url":"https://www.hotec.coop/rebates"}},
+{"id":"TX-48","in_force_from":null,"in_force_until":null,"program":"tx_heartOfTexasElectricCooperative_hOTECRebates","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.1,"unit":"watt","maximum":500},"text":"$0.10/watt up to $500 rebate for residential solar installation.","source":{"cite":"HOTEC Rebates","url":"https://www.hotec.coop/rebates"}},
+{"id":"TX-49","in_force_from":null,"in_force_until":null,"program":"tx_guadalupeValleyElectricCooperative_gVECResidentialRebates","items":["battery_storage_installation"],"owner_status":["homeowner"],"payment_methods":["account_credit","rebate"],"amount":{"type":"dollars_per_unit","number":220,"unit":"kilowatt"},"text":"$220/installed kw of rated capacity for a home battery storage system, enrolled in GVEC Peak Time Payback program.","source":{"cite":"GVEC Residential Rebates","url":"https://www.gvec.org/electric/rebates/"}},
+{"id":"TX-50","in_force_from":null,"in_force_until":null,"program":"tx_guadalupeValleyElectricCooperative_gVECResidentialRebates","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":600},"text":"Rebate for 50% of the purchase and installation cost of an approved Level 2 (240V) charging station, up to $600.","source":{"cite":"GVEC Residential Rebates","url":"https://www.gvec.org/electric/rebates/"}},
+{"id":"TX-51","in_force_from":null,"in_force_until":null,"program":"tx_guadalupeValleyElectricCooperative_gVECResidentialRebates","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate for qualifying ducted air source heat pumps.","source":{"cite":"GVEC Residential Rebates","url":"https://www.gvec.org/electric/rebates/"}},
+{"id":"TX-52","in_force_from":null,"in_force_until":null,"program":"tx_xcelEnergy_xcelEnergyTXEnergyEfficiencyServiceProgram","items":["efficiency_rebates","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["performance_rebate"],"amount":{"type":"percent","number":1},"text":"Up to 100% for weatherization and efficiency services provided by approved contractors. Coverage based on modeled performance savings.","source":{"cite":"Xcel Energy TX Energy Efficiency Service Program","url":"https://tx.my.xcelenergy.com/s/residential/home-rebates/efficiency-services"}},
+{"id":"TX-53","in_force_from":null,"in_force_until":null,"program":"tx_wiseElectricCooperative_wiseElectricRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":200,"maximum":600},"text":"Up to $600 rebate for an air source heat pump, depending on efficiency rating.","source":{"cite":"Wise Electric Rebates","url":"https://www.wiseec.com/energy-services/rebates-savings/"}},
+{"id":"TX-54","in_force_from":null,"in_force_until":null,"program":"tx_oncorElectricDelivery_oncorResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 upfront rebate for a heat pump water heater when reserved through Oncor Marketplace.","source":{"cite":"Oncor Residential Rebates","url":"https://www.oncor.com/takealoadofftexas/pages/residential"}},
+{"id":"TX-55","in_force_from":null,"in_force_until":null,"program":"tx_oncorElectricDelivery_oncorResidentialRebates","items":["non_heat_pump_clothes_dryer","heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 upfront rebate for an ENERGY STAR electric dryer when reserved through Oncor Marketplace.","source":{"cite":"Oncor Residential Rebates","url":"https://www.oncor.com/takealoadofftexas/pages/residential"}},
+{"id":"TX-56","in_force_from":null,"in_force_until":null,"program":"tx_oncorElectricDelivery_oncorResidentialRebates","items":["efficiency_rebates","ductless_heat_pump","ducted_heat_pump","attic_or_roof_insulation","air_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program","pos_rebate"],"amount":{"type":"percent","number":1,"maximum":3500},"text":"Up to 100% of project costs for efficiency projects and heating/cooling upgrades.","source":{"cite":"Oncor Residential Rebates","url":"https://www.oncor.com/takealoadofftexas/pages/residential"}},
+{"id":"TX-57","in_force_from":null,"in_force_until":null,"program":"tx_entergyTexas_entergySolutions","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":2700},"text":"Up to $2,700 upfront discount through qualified HVAC distributors for high efficiency air conditioners or air source heat pumps.","source":{"cite":"Entergy Solutions","url":"https://www.entergy-texas.com/your_home/save_money/ee/hvac/"}},
+{"id":"TX-58","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXResidentialProgram","items":["attic_or_roof_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.36,"unit":"square_foot"},"text":"Up to $0.36/sq ft rebate for ceiling and wall insulation, depending on current insulation and income qualification. Reserve rebate prior to project.","source":{"cite":"El Paso Electric TX Residential Program","url":"https://www.epesavings.com/upgrades-residential.html"}},
+{"id":"TX-59","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXResidentialProgram","items":["cool_roof"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.06,"unit":"square_foot"},"text":"Up to $0.06/sq ft rebate for cool roofs, depending on roof slope and income qualification. Reserve rebate prior to project.","source":{"cite":"El Paso Electric TX Residential Program","url":"https://www.epesavings.com/upgrades-residential.html"}},
+{"id":"TX-60","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXIncomeQualifiedProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate for a qualifying ENERGY STAR heat pump water heater for income-qualified customers. Reserve rebate in advance.","source":{"cite":"El Paso Electric TX Income Qualified Program","url":"https://www.epesavings.com/residential-lowincome.html"},"low_income":"tx-200-fpl"},
+{"id":"TX-61","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXResidentialProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300},"text":"$300 rebate for a qualifying ENERGY STAR heat pump water heater. Reserve rebate in advance.","source":{"cite":"El Paso Electric TX Residential Program","url":"https://www.epesavings.com/upgrades-residential.html"}},
+{"id":"TX-62","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXIncomeQualifiedProgram","items":["evaporative_cooler"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":700},"text":"$700 rebate for a qualifying evaporative cooler for income-qualified customers. Reserve rebate in advance.","source":{"cite":"El Paso Electric TX Income Qualified Program","url":"https://www.epesavings.com/residential-lowincome.html"},"low_income":"tx-200-fpl"},
+{"id":"TX-63","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXResidentialProgram","items":["evaporative_cooler"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate for a qualifying evaporative cooler. Reserve rebate in advance.","source":{"cite":"El Paso Electric TX Residential Program","url":"https://www.epesavings.com/upgrades-residential.html"}},
+{"id":"TX-64","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXResidentialProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":449},"text":"$449 rebate for a qualifying heat pump, mini split, or air conditioner. Reserve rebate in advance.","source":{"cite":"El Paso Electric TX Residential Program","url":"https://www.epesavings.com/upgrades-residential.html"}},
+{"id":"TX-65","in_force_from":null,"in_force_until":null,"program":"tx_cityOfSanAntonio_cPSEnergyRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.35,"unit":"square_foot"},"text":"Up to $0.35/sq ft rebate for attic insulation.","source":{"cite":"CPS Energy Rebates","url":"https://resi-savenow.cpsenergy.com/cps-energy/en/savings/hvac-rebates/"}},
+{"id":"TX-66","in_force_from":null,"in_force_until":null,"program":"tx_cityOfSanAntonio_cPSEnergyRebates","items":["cool_roof"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.2,"unit":"square_foot"},"text":"Up to $0.20/sq ft rebate for cool roofs, depending on roof slope and reflectance rating.","source":{"cite":"CPS Energy Rebates","url":"https://resi-savenow.cpsenergy.com/cps-energy/en/savings/hvac-rebates/"}},
+{"id":"TX-69","in_force_from":"2024-10-01","in_force_until":null,"program":"tx_cityOfDenton_cityOfDentonRebates","items":["solar_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.3,"maximum":300},"text":"30% up to $300 rebate for a solar hot water heater.","source":{"cite":"City of Denton Rebates","url":"https://www.cityofdenton.com/340/Rebates-Resources"}},
+{"id":"TX-70","in_force_from":"2024-10-01","in_force_until":null,"program":"tx_cityOfDenton_cityOfDentonRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":100},"text":"Up to $100 rebate for a smart thermostat.","source":{"cite":"City of Denton Rebates","url":"https://www.cityofdenton.com/340/Rebates-Resources"}},
+{"id":"TX-71","in_force_from":null,"in_force_until":null,"program":"tx_cityOfSanMarcos_sanMarcosEnergyRebatePrograms","items":["door_replacement","window_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1.5,"unit":"square_foot"},"text":"$1.50 per square foot for ENERGY STAR rated windows and doors.","source":{"cite":"San Marcos Energy Rebate Programs","url":"https://www.sanmarcostx.gov/3720/Energy-Rebate-Programs"}},
+{"id":"TX-72","in_force_from":null,"in_force_until":null,"program":"tx_cityOfSanMarcos_sanMarcosEnergyRebatePrograms","items":["solar_screen_films"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.3,"unit":"square_foot"},"text":"$0.30 per square foot for solar screen and window film installation.","source":{"cite":"San Marcos Energy Rebate Programs","url":"https://www.sanmarcostx.gov/3720/Energy-Rebate-Programs"}},
+{"id":"TX-73","in_force_from":null,"in_force_until":null,"program":"tx_texasDepartmentOfHousingAndCommunityAffairs_texasWeatherizationAssistanceProgram","items":["energy_audit","efficiency_rebates","air_sealing","attic_or_roof_insulation","basement_insulation","crawlspace_insulation","duct_sealing"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy audit and installation of weatherization measures to increase energy efficiency of a home.","source":{"cite":"Texas Weatherization Assistance Program","url":"https://www.tdhca.texas.gov/ca/wap"},"low_income":"tx-200-fpl"},
+{"id":"TX-74","in_force_from":null,"in_force_until":null,"program":"tx_hilcoElectricCooperative_hILCORebatePrograms","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":300,"maximum":300},"text":"$300 rebate for increasing attic insulation by 6 inches or more in homes heated/cooled by electricity.","source":{"cite":"HILCO Rebate Programs","url":"https://hilco.coop/rebate-programs"}},
+{"id":"TX-75","in_force_from":null,"in_force_until":null,"program":"tx_kerrvillePublicUtilityBoard_kPUBEnergySavingRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.2,"unit":"square_foot","maximum":300},"text":"$0.20 per sq ft rebate, up to $300 for attic insulation.","source":{"cite":"KPUB Energy Saving Rebates","url":"https://www.kpub.com/save-energy-money/"}},
+{"id":"TX-76","in_force_from":null,"in_force_until":null,"program":"tx_kerrvillePublicUtilityBoard_kPUBEnergySavingRebates","items":["window_replacement"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":2,"unit":"square_foot","maximum":500},"text":"$2.00 per sq ft rebate, up to $500 for qualifying windows.","source":{"cite":"KPUB Energy Saving Rebates","url":"https://www.kpub.com/save-energy-money/"}},
+{"id":"TX-77","in_force_from":null,"in_force_until":null,"program":"tx_heartOfTexasElectricCooperative_hOTECRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":275},"text":"$275 rebate for a upgrading attic insulation from R0-R8 to R38+ in air-conditioned homes.","source":{"cite":"HOTEC Rebates","url":"https://www.hotec.coop/rebates"}},
+{"id":"TX-78","in_force_from":null,"in_force_until":null,"program":"tx_oncorElectricDelivery_oncorResidentialRebates","items":["central_air_conditioner"],"owner_status":["homeowner"],"payment_methods":["pos_rebate"],"amount":{"type":"dollar_amount","number":3500,"maximum":3500},"text":"Up to $3,500 upfront discount for a new high efficiency A/C unit, based on equipment placement and geographic location.","source":{"cite":"Oncor Residential Rebates","url":"https://www.oncor.com/takealoadofftexas/pages/residential"}},
+{"id":"TX-79","in_force_from":null,"in_force_until":null,"program":"tx_entergyTexas_entergySolutions","items":["efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy efficiency upgrades including air sealing, duct sealing, and insulation, based on funding availability.","source":{"cite":"Entergy Solutions","url":"https://www.entergy-texas.com/your_home/save_money/ee/hvac/"}},
+{"id":"TX-80","in_force_from":null,"in_force_until":null,"program":"tx_entergyTexas_entergyTexasHomeEnergyEfficiencyProgramForLow-IncomeCustomers","items":["efficiency_rebates"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Free energy efficiency measures including duct sealing, weather stripping, and attic insulation, for income-qualified customers.","source":{"cite":"Entergy Texas Home Energy Efficiency Program for Low-Income Customers","url":"https://www.entergy-texas.com/your_home/save_money/ee/home_hard_to_reach/"},"low_income":"tx-200-fpl"},
+{"id":"TX-81","in_force_from":null,"in_force_until":"2026-12-31","program":"tx_elPasoElectric_elPasoElectricTXResidentialProgram","items":["window_replacement","solar_screen_films"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":1.35,"unit":"square_foot"},"text":"Up to $1.35/sq ft rebate for ENERGY STAR windows or solar screens. Reserve rebate in advance.","source":{"cite":"El Paso Electric TX Residential Program","url":"https://www.epesavings.com/upgrades-residential.html"}}
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "about": "Rewiring America incentive data for Wyoming, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "wy-beartooth-electric-cooperative": {
+   "name": "Beartooth Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-beartooth-electric-cooperative"
+    ]
+   }
+  },
+  "wy-big-horn-county-electric-cooperative": {
+   "name": "Big Horn County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-big-horn-county-electric-cooperative"
+    ]
+   }
+  },
+  "wy-big-horn-rural-electric": {
+   "name": "Big Horn Rural Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-big-horn-rural-electric"
+    ]
+   }
+  },
+  "wy-black-hills-energy": {
+   "name": "Black Hills Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-black-hills-energy"
+    ]
+   }
+  },
+  "wy-black-hills-power": {
+   "name": "Black Hills Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-black-hills-power"
+    ]
+   }
+  },
+  "wy-bridger-valley-electric-association": {
+   "name": "Bridger Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-bridger-valley-electric-association"
+    ]
+   }
+  },
+  "wy-carbon-power-and-light": {
+   "name": "Carbon Power & Light",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-carbon-power-and-light"
+    ]
+   }
+  },
+  "wy-city-of-cody": {
+   "name": "City of Cody",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-city-of-cody"
+    ]
+   }
+  },
+  "wy-city-of-gillette": {
+   "name": "City of Gillette",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-city-of-gillette"
+    ]
+   }
+  },
+  "wy-city-of-torrington": {
+   "name": "City of Torrington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-city-of-torrington"
+    ]
+   }
+  },
+  "wy-fall-river-rural-electric-cooperative": {
+   "name": "Fall River Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-fall-river-rural-electric-cooperative"
+    ]
+   }
+  },
+  "wy-garland-light-and-power-company": {
+   "name": "Garland Light & Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-garland-light-and-power-company"
+    ]
+   }
+  },
+  "wy-high-plains-power": {
+   "name": "High Plains Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-high-plains-power"
+    ]
+   }
+  },
+  "wy-high-west-energy": {
+   "name": "High West Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-high-west-energy"
+    ]
+   }
+  },
+  "wy-lower-valley-energy": {
+   "name": "Lower Valley Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-lower-valley-energy"
+    ]
+   }
+  },
+  "wy-montana-dakota-utilities": {
+   "name": "Montana-Dakota Utilities",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-montana-dakota-utilities"
+    ]
+   }
+  },
+  "wy-niobrara-electric-association": {
+   "name": "Niobrara Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-niobrara-electric-association"
+    ]
+   }
+  },
+  "wy-north-western-energy-llc": {
+   "name": "NorthWestern Energy LLC",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-north-western-energy-llc"
+    ]
+   }
+  },
+  "wy-powder-river-energy-corp": {
+   "name": "Powder River Energy Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-powder-river-energy-corp"
+    ]
+   }
+  },
+  "wy-quit-carbon-wy": {
+   "name": "QuitCarbon-WY",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "wy-rocky-mountain-power": {
+   "name": "Rocky Mountain Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-rocky-mountain-power"
+    ]
+   }
+  },
+  "wy-wyrulec-company": {
+   "name": "Wyrulec Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-wyrulec-company"
+    ]
+   }
+  },
+  "wy-yampa-valley-electric-association": {
+   "name": "Yampa Valley Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "wy-yampa-valley-electric-association"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "wy_blackHillsEnergy_bHECheyenneResidentialRebates": {
+   "name": "BHE Cheyenne Residential Rebates",
+   "url": "https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/cheyenne-electric-laramie-county-residential-rebates",
+   "authority": "wy-black-hills-energy",
+   "authority_type": "utility"
+  },
+  "wy_blackHillsEnergy_bHEWyomingGasResidentialRebates": {
+   "name": "BHE Wyoming Gas Residential Rebates",
+   "url": "https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-gas-llc-residential-rebates-0",
+   "authority": "wy-black-hills-energy",
+   "authority_type": "utility"
+  },
+  "wy_blackHillsEnergy_blackHillsEnergy": {
+   "name": "Black Hills Energy",
+   "url": "https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-electric-residential-rebates-weston-county",
+   "authority": "wy-black-hills-energy",
+   "authority_type": "utility"
+  },
+  "wy_lowerValleyEnergy_lVEConservationPrograms": {
+   "name": "LVE Conservation Programs",
+   "url": "https://www.lvenergy.com/energy-efficiency/conservation-residential/",
+   "authority": "wy-lower-valley-energy",
+   "authority_type": "utility"
+  },
+  "wy_quitcarbon-Wy_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "wy-quit-carbon-wy",
+   "authority_type": "other"
+  },
+  "wy_rockyMountainPower_wattSmartHomes": {
+   "name": "WattSmart Homes",
+   "url": "https://wattsmarthomes.com",
+   "authority": "wy-rocky-mountain-power",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Albany County": "56001",
+  "Big Horn County": "56003",
+  "Campbell County": "56005",
+  "Carbon County": "56007",
+  "Converse County": "56009",
+  "Crook County": "56011",
+  "Fremont County": "56013",
+  "Goshen County": "56015",
+  "Hot Springs County": "56017",
+  "Johnson County": "56019",
+  "Laramie County": "56021",
+  "Lincoln County": "56023",
+  "Natrona County": "56025",
+  "Niobrara County": "56027",
+  "Park County": "56029",
+  "Platte County": "56031",
+  "Sheridan County": "56033",
+  "Sublette County": "56035",
+  "Sweetwater County": "56037",
+  "Teton County": "56039",
+  "Uinta County": "56041",
+  "Washakie County": "56043",
+  "Weston County": "56045"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"WY-1","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["duct_sealing","other_insulation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":200,"maximum":600},"text":"Up to $600 rebate for duct sealing and insulation.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-2","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"minimum":250,"maximum":500},"text":"Up to $500 rebate on a qualifying air-source heat pump upgrade.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-3","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1700,"minimum":250,"maximum":1700},"text":"Up to $1,700 rebate on a qualifying air-source heat pump conversion from electric resistance heat.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-4","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1700,"minimum":1200,"maximum":1700},"text":"Up to $1,700 rebate on a qualifying cold climate air-source heat pump conversion from electric resistance heat.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-5","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":500,"maximum":2000},"text":"Up to $2,000 rebate on for a qualifying ductless heat pump.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-6","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["ductless_heat_pump","ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"minimum":1000,"maximum":2000},"text":"Up to $2,000 rebate on for a qualifying dual fuel heat pump.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-7","in_force_from":null,"in_force_until":null,"program":"wy_rockyMountainPower_wattSmartHomes","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600,"minimum":300,"maximum":600},"text":"Up to $600 rebate on a heat pump water heater.","source":{"cite":"WattSmart Homes","url":"https://wattsmarthomes.com"}},
+{"id":"WY-8","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHECheyenneResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$350 per unit rebate on a qualifying air-source heat pump.","source":{"cite":"BHE Cheyenne Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/cheyenne-electric-laramie-county-residential-rebates"},"paused":true},
+{"id":"WY-9","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHECheyenneResidentialRebates","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":350},"text":"$200 per unit rebate on a qualifying ductless mini split (outdoor unit).","source":{"cite":"BHE Cheyenne Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/cheyenne-electric-laramie-county-residential-rebates"},"paused":true},
+{"id":"WY-10","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHECheyenneResidentialRebates","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 per unit rebate on a qualifying ENERGY STAR heat pump water heater.","source":{"cite":"BHE Cheyenne Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/cheyenne-electric-laramie-county-residential-rebates"},"paused":true},
+{"id":"WY-11","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_blackHillsEnergy","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"Up to $75 per unit rebate on a qualifying ENERGY STAR smart thermostat. Limit 2 per year.","source":{"cite":"Black Hills Energy","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-electric-residential-rebates-weston-county"},"paused":true},
+{"id":"WY-12","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHEWyomingGasResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"Up to $125 per unit rebate on a qualifying ENERGY STAR smart thermostat.","source":{"cite":"BHE Wyoming Gas Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-gas-llc-residential-rebates-0"},"paused":true},
+{"id":"WY-14","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHEWyomingGasResidentialRebates","items":["attic_or_roof_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.5,"unit":"square_foot","maximum":750},"text":"$0.50/sq.ft up to $750 rebate for ceiling insulation.","source":{"cite":"BHE Wyoming Gas Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-gas-llc-residential-rebates-0"},"paused":true},
+{"id":"WY-15","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHEWyomingGasResidentialRebates","items":["wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.5,"unit":"square_foot","maximum":750},"text":"$0.50/sq.ft up to $750 rebate for wall insulation.","source":{"cite":"BHE Wyoming Gas Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-gas-llc-residential-rebates-0"},"paused":true},
+{"id":"WY-16","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHEWyomingGasResidentialRebates","items":["floor_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.5,"unit":"square_foot","maximum":750},"text":"$0.50/sq.ft up to $750 rebate for floor insulation.","source":{"cite":"BHE Wyoming Gas Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-gas-llc-residential-rebates-0"},"paused":true},
+{"id":"WY-17","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHEWyomingGasResidentialRebates","items":["crawlspace_insulation","floor_insulation","wall_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.5,"unit":"square_foot","maximum":750},"text":"$0.50/sq.ft up to $750 rebate for foundation and exterior insulation.","source":{"cite":"BHE Wyoming Gas Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-gas-llc-residential-rebates-0"},"paused":true},
+{"id":"WY-18","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHECheyenneResidentialRebates","items":["non_heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 per unit rebate on an ENERGY STAR certified clothes dryer.","source":{"cite":"BHE Cheyenne Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/cheyenne-electric-laramie-county-residential-rebates"},"paused":true},
+{"id":"WY-19","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_bHECheyenneResidentialRebates","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":125},"text":"Up to $125 per unit rebate on an ENERGY STAR certified smart thermostat. Limit 2 per customer.","source":{"cite":"BHE Cheyenne Residential Rebates","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/cheyenne-electric-laramie-county-residential-rebates"},"paused":true},
+{"id":"WY-20","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_blackHillsEnergy","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 per unit rebate on an ENERGY STAR certified heat pump water heater.","source":{"cite":"Black Hills Energy","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-electric-residential-rebates-weston-county"},"paused":true},
+{"id":"WY-21","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_blackHillsEnergy","items":["ducted_heat_pump","ductless_heat_pump","other_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":250},"text":"$250 per unit on a qualifying heat pump.","source":{"cite":"Black Hills Energy","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-electric-residential-rebates-weston-county"},"paused":true},
+{"id":"WY-22","in_force_from":null,"in_force_until":null,"program":"wy_blackHillsEnergy_blackHillsEnergy","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500,"maximum":500},"text":"Up to $500 rebate on a ChargePoint Home Flex electric vehicle charger.","source":{"cite":"Black Hills Energy","url":"https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/wyoming-electric-residential-rebates-weston-county"},"paused":true},
+{"id":"WY-23","in_force_from":null,"in_force_until":null,"program":"wy_lowerValleyEnergy_lVEConservationPrograms","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900,"minimum":550,"maximum":900},"text":"$550 to $900 rebate on a qualifying heat pump water heater replacing electric resistance water heater.","source":{"cite":"LVE Conservation Programs","url":"https://www.lvenergy.com/energy-efficiency/conservation-residential/"}},
+{"id":"WY-24","in_force_from":null,"in_force_until":null,"program":"wy_lowerValleyEnergy_lVEConservationPrograms","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate on a qualifying ductless heat pump retrofit.","source":{"cite":"LVE Conservation Programs","url":"https://www.lvenergy.com/energy-efficiency/conservation-residential/"}},
+{"id":"WY-25","in_force_from":null,"in_force_until":null,"program":"wy_lowerValleyEnergy_lVEConservationPrograms","items":["ducted_heat_pump","ductless_heat_pump","other_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":900},"text":"Up to $900 rebate on a qualifying air source heat pump replacing an electric forced air furnace.","source":{"cite":"LVE Conservation Programs","url":"https://www.lvenergy.com/energy-efficiency/conservation-residential/"}},
+{"id":"WY-26","in_force_from":null,"in_force_until":null,"program":"wy_lowerValleyEnergy_lVEConservationPrograms","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":115},"text":"$115 per unit rebate on a low voltage smart thermostat. Limit 2 per household.","source":{"cite":"LVE Conservation Programs","url":"https://www.lvenergy.com/energy-efficiency/conservation-residential/"}},
+{"id":"WY-27","in_force_from":null,"in_force_until":null,"program":"wy_lowerValleyEnergy_lVEConservationPrograms","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2800,"minimum":400,"maximum":2800},"text":"Up to $2,800 rebate for a ground source heat pump.","source":{"cite":"LVE Conservation Programs","url":"https://www.lvenergy.com/energy-efficiency/conservation-residential/"}}
+ ]
+}

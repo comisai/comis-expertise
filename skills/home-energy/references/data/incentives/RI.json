@@ -1,0 +1,330 @@
+{
+ "about": "Rewiring America incentive data for Rhode Island, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ri-block-island-power-company": {
+   "name": "Block Island Power Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ri-block-island-power-company"
+    ]
+   }
+  },
+  "ri-commerce-corp": {
+   "name": "Rhode Island Commerce Corporation",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ri-dhs": {
+   "name": "Rhode Island Department of Human Services",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ri-oer": {
+   "name": "Rhode Island Office of Energy Resources",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ri-pascoag-utility-district": {
+   "name": "Clear River Electric and Water District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ri-pascoag-utility-district"
+    ]
+   }
+  },
+  "ri-quit-carbon-ri": {
+   "name": "QuitCarbon-RI",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ri-rewiring-america": {
+   "name": "Rewiring America",
+   "type": "state",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ri-rhode-island-energy": {
+   "name": "Rhode Island Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ri-rhode-island-energy"
+    ]
+   }
+  },
+  "ri-rhode-island-energy-gas": {
+   "name": "Rhode Island Energy",
+   "type": "gas_utility",
+   "area": {
+    "gas_utilities": [
+     "ri-rhode-island-energy-gas"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ri_blockIslandPowerCompany_blockIslandUtilityDistrictEnergyEfficiencyProgram": {
+   "name": "Block Island Utility District Energy Efficiency Program",
+   "url": "https://blockislandpowercompany.com/efficiency-program/",
+   "authority": "ri-block-island-power-company",
+   "authority_type": "utility"
+  },
+  "ri_commerceCorp_smallScaleSolarProgram": {
+   "name": "Rhode Island Commerce Corp. Small-Scale Solar Program",
+   "url": "https://energy.ri.gov/sites/g/files/xkgbur741/files/2023-03/REF-Small-Scale-Flyer-1.18.22.pdf",
+   "authority": "ri-commerce-corp",
+   "authority_type": "state"
+  },
+  "ri_dHS_weatherizationAssistanceProgram": {
+   "name": "RI Department of Human Services Weatherization Assistance Program",
+   "url": "https://dhs.ri.gov/programs-and-services/energy-assistance-programs/weatherization-assistance-program-wap",
+   "authority": "ri-dhs",
+   "authority_type": "state"
+  },
+  "ri_oER_cleanHeatRhodeIslandResidentialIncentive": {
+   "name": "RI Office of Energy Resources Clean Heat RI",
+   "url": "https://cleanheatri.com/",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_oER_cleanHeatRhodeIslandResidentialIncome-EligibleIncentive": {
+   "name": "RI Office of Energy Resources Clean Heat RI Income-Eligible Incentive",
+   "url": "https://cleanheatri.com/",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_oER_dRIVE": {
+   "name": "RI Office of Energy Resources DRIVE EV",
+   "url": "https://drive.ri.gov/ev-programs/drive-ev",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_oER_dRIVE+": {
+   "name": "RI Office of Energy Resources DRIVE+",
+   "url": "https://drive.ri.gov/ev-programs/drive-plus",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_oER_erikaNiedowskiMemorialElectricBicycleRebateProgram": {
+   "name": "Erika Niedowski Memorial Electric Bicycle Rebate Program",
+   "url": "https://drive.ri.gov/erika-niedowski-memorial-electric-bicycle-rebate-program",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_oER_powerUpRI": {
+   "name": "PowerUpRI",
+   "url": "https://drive.ri.gov/powerupri",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram": {
+   "name": "Rhode Island Home Electrification and Appliance Rebate Program",
+   "url": "https://energy.ri.gov/energy-incentives/home-energy-rebate-program",
+   "authority": "ri-oer",
+   "authority_type": "state"
+  },
+  "ri_pascoagUtilityDistrict_hVAC&WaterHeaterIncentives": {
+   "name": "Pascoag Utility District HVAC & Water Heater Incentives",
+   "url": "https://pud-ri.org/conservation/download-rebate-forms",
+   "authority": "ri-pascoag-utility-district",
+   "authority_type": "utility"
+  },
+  "ri_pascoagUtilityDistrict_residentialEnergyAudit-WeatherizationIncentives": {
+   "name": "Pascoag Utility District Residential Energy Audit-Weatherization Incentives",
+   "url": "https://pud-ri.org/conservation/download-rebate-forms",
+   "authority": "ri-pascoag-utility-district",
+   "authority_type": "utility"
+  },
+  "ri_pascoagUtilityDistrict_residentialEnergyStarOfferings": {
+   "name": "Pascoag Utility District Residential Energy Star Offerings",
+   "url": "https://pud-ri.org/conservation/download-rebate-forms",
+   "authority": "ri-pascoag-utility-district",
+   "authority_type": "utility"
+  },
+  "ri_quitcarbon-Ri_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ri-quit-carbon-ri",
+   "authority_type": "other"
+  },
+  "ri_rewiringAmerica_rhodeIslandHeatPumpProgram": {
+   "name": "Rhode Island Heat Pump Program",
+   "url": "https://homes.rewiringamerica.org/ri",
+   "authority": "ri-rewiring-america",
+   "authority_type": "state"
+  },
+  "ri_rhodeIslandEnergy_electricHeatingAndCoolingRebates": {
+   "name": "Rhode Island Energy Electric Heating and Cooling Rebates",
+   "url": "https://www.rienergy.com/site/ways-to-save/save-money-with-rebates-and-incentives/electric-heating-and-cooling",
+   "authority": "ri-rhode-island-energy",
+   "authority_type": "utility"
+  },
+  "ri_rhodeIslandEnergy_incomeEligibleEnergySavingsProgram": {
+   "name": "Rhode Island Energy Income-Eligible Energy Savings Program",
+   "url": "https://www.rienergy.com/site/ways-to-save/assistance-programs/income-eligibility-energy-savings-program",
+   "authority": "ri-rhode-island-energy",
+   "authority_type": "utility"
+  },
+  "ri_rhodeIslandEnergy_residentialHeatPumpWaterHeaterRebate": {
+   "name": "Rhode Island Energy Water Heating Rebates",
+   "url": "https://www.rienergy.com/site/ways-to-save/save-money-with-rebates-and-incentives/gas-electric-water-heating",
+   "authority": "ri-rhode-island-energy",
+   "authority_type": "utility"
+  },
+  "ri_rhodeIslandEnergy_rhodeIslandENERGYSTAR®CertifiedElectricClothesDryerRebate": {
+   "name": "Rhode Island Energy Appliance and Electronics Incentives",
+   "url": "https://www.rienergy.com/site/ways-to-save/save-money-with-rebates-and-incentives/appliance-and-electronics-incentives",
+   "authority": "ri-rhode-island-energy",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "ri-default": {
+   "type": "hhsize",
+   "source_url": "https://dhs.ri.gov/programs-and-services/energy-assistance-programs-heating/ffy-2025-low-income-guidelines",
+   "description": "2025 guidelines",
+   "thresholds": {
+    "1": 39101,
+    "2": 51133,
+    "3": 63164,
+    "4": 75196,
+    "5": 87227,
+    "6": 99258,
+    "7": 101514,
+    "8": 103770,
+    "9": 106026,
+    "10": 108282,
+    "11": 110538,
+    "12": 112794
+   }
+  },
+  "ri-hear-program-low": {
+   "type": "ami-percentage",
+   "source_url": "https://energy.ri.gov/energy-incentives/home-energy-rebate-program",
+   "thresholds": {
+    "percentage": 80
+   }
+  },
+  "ri-hear-program-moderate": {
+   "type": "ami-percentage",
+   "source_url": "https://energy.ri.gov/energy-incentives/home-energy-rebate-program",
+   "thresholds": {
+    "percentage": 150
+   }
+  },
+  "ri-rhode-island-energy": {
+   "type": "hhsize",
+   "source_url": "https://www.rienergy.com/site/ways-to-save/assistance-programs/income-eligibility-energy-savings-program",
+   "description": "",
+   "thresholds": {
+    "1": 32265,
+    "2": 42193,
+    "3": 52120,
+    "4": 62048,
+    "5": 71976,
+    "6": 81903,
+    "7": 83765,
+    "8": 85626,
+    "9": 87488,
+    "10": 89349
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Bristol County": "44001",
+  "Kent County": "44003",
+  "Newport County": "44005",
+  "Providence County": "44007",
+  "Washington County": "44009"
+ },
+ "relationships": {
+  "exclusions": {
+   "RI-43": {
+    "ids": [
+     "RI-13"
+    ]
+   },
+   "RI-49": {
+    "ids": [
+     "RI-50"
+    ]
+   },
+   "RI-51": {
+    "ids": [
+     "RI-52"
+    ]
+   },
+   "RI-53": {
+    "ids": [
+     "RI-54"
+    ]
+   }
+  },
+  "prerequisites": {
+   "RI-41": {
+    "allOf": [
+     "RI-4"
+    ]
+   },
+   "RI-42": {
+    "allOf": [
+     "RI-4"
+    ]
+   }
+  }
+ },
+ "rules": [
+{"id":"RI-1","in_force_from":null,"in_force_until":null,"program":"ri_pascoagUtilityDistrict_hVAC&WaterHeaterIncentives","items":["geothermal_heating_installation","ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollars_per_unit","number":350,"unit":"ton","maximum":700},"text":"Up to $700 applied to your PUD account for purchase and installation of qualifying heat pumps and mini-splits.","source":{"cite":"Pascoag Utility District HVAC & Water Heater Incentives","url":"https://pud-ri.org/conservation/download-rebate-forms"}},
+{"id":"RI-2","in_force_from":null,"in_force_until":null,"program":"ri_pascoagUtilityDistrict_hVAC&WaterHeaterIncentives","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":450,"minimum":150,"maximum":450},"text":"Up to $450 applied to your PUD account for purchase and installation of a qualifying heat pump water heater, depending on the size of the heater.","source":{"cite":"Pascoag Utility District HVAC & Water Heater Incentives","url":"https://pud-ri.org/conservation/download-rebate-forms"}},
+{"id":"RI-3","in_force_from":null,"in_force_until":null,"program":"ri_pascoagUtilityDistrict_residentialEnergyStarOfferings","items":["heat_pump_clothes_dryer"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"dollar_amount","number":75},"text":"$75 applied to your PUD account for qualifying heat pump clothes dryers.","source":{"cite":"Pascoag Utility District Residential Energy Star Offerings","url":"https://pud-ri.org/conservation/download-rebate-forms"}},
+{"id":"RI-4","in_force_from":null,"in_force_until":null,"program":"ri_pascoagUtilityDistrict_residentialEnergyAudit-WeatherizationIncentives","items":["air_sealing","other_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":2250},"text":"Up to $2,250 back on insulation and air sealing your home. Must be recommended in a home energy audit and installed by a BPI certified contractor.","source":{"cite":"Pascoag Utility District Residential Energy Audit-Weatherization Incentives","url":"https://pud-ri.org/conservation/download-rebate-forms"}},
+{"id":"RI-5","in_force_from":null,"in_force_until":null,"program":"ri_blockIslandPowerCompany_blockIslandUtilityDistrictEnergyEfficiencyProgram","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton","maximum":750},"text":"Up to $750 rebate for installation of qualifying ducted heat pumps and mini-splits.","source":{"cite":"Block Island Utility District Energy Efficiency Program","url":"https://blockislandpowercompany.com/efficiency-program/"}},
+{"id":"RI-6","in_force_from":null,"in_force_until":null,"program":"ri_blockIslandPowerCompany_blockIslandUtilityDistrictEnergyEfficiencyProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":300,"minimum":150,"maximum":300},"text":"Up to $300 rebate for installation of qualifying heat pump water heaters, depending on the size of the heater.","source":{"cite":"Block Island Utility District Energy Efficiency Program","url":"https://blockislandpowercompany.com/efficiency-program/"}},
+{"id":"RI-7","in_force_from":null,"in_force_until":null,"program":"ri_blockIslandPowerCompany_blockIslandUtilityDistrictEnergyEfficiencyProgram","items":["air_sealing","duct_sealing","other_insulation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":2000},"text":"100% of weatherization costs, including air/duct sealing and insulation, up to $2,000, after a home audit.","source":{"cite":"Block Island Utility District Energy Efficiency Program","url":"https://blockislandpowercompany.com/efficiency-program/"}},
+{"id":"RI-9","in_force_from":null,"in_force_until":null,"program":"ri_oER_dRIVE","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000,"maximum":3000},"text":"Up to $3,000 rebate for purchase or lease of a new EV from a licensed Rhode Island or qualified out-of-state dealership. First-come, first-served.","source":{"cite":"RI Office of Energy Resources DRIVE EV","url":"https://drive.ri.gov/ev-programs/drive-ev"}},
+{"id":"RI-10","in_force_from":null,"in_force_until":null,"program":"ri_oER_dRIVE","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"maximum":2500},"text":"Up to $2,500 rebate for purchase or lease of a used EV from a licensed Rhode Island or qualified out-of-state dealership. First-come, first-served.","source":{"cite":"RI Office of Energy Resources DRIVE EV","url":"https://drive.ri.gov/ev-programs/drive-ev"}},
+{"id":"RI-11","in_force_from":null,"in_force_until":null,"program":"ri_oER_dRIVE+","items":["new_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":1000,"maximum":1500},"text":"Additional $1,500 back after purchase or lease of a new EV from a licensed Rhode Island or qualified out-of-state dealership for LIHEAP-qualifiers.","source":{"cite":"RI Office of Energy Resources DRIVE+","url":"https://drive.ri.gov/ev-programs/drive-plus"},"low_income":"ri-default"},
+{"id":"RI-12","in_force_from":null,"in_force_until":null,"program":"ri_oER_dRIVE+","items":["used_electric_vehicle"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1500,"minimum":750,"maximum":1500},"text":"Additional $1,500 towards a used EV from a licensed Rhode Island or qualified out-of-state dealership for LIHEAP-qualifiers.","source":{"cite":"RI Office of Energy Resources DRIVE+","url":"https://drive.ri.gov/ev-programs/drive-plus"},"low_income":"ri-default"},
+{"id":"RI-13","in_force_from":"2022-10-24","in_force_until":null,"program":"ri_oER_erikaNiedowskiMemorialElectricBicycleRebateProgram","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.3,"maximum":350},"text":"30% rebate up to $350 on the purchase of an e-bike or e-cargo bike from local RI bike shops.","source":{"cite":"Erika Niedowski Memorial Electric Bicycle Rebate Program","url":"https://drive.ri.gov/erika-niedowski-memorial-electric-bicycle-rebate-program"}},
+{"id":"RI-14","in_force_from":null,"in_force_until":null,"program":"ri_dHS_weatherizationAssistanceProgram","items":["other_weatherization"],"owner_status":["homeowner","renter"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Weatherization Assistance Program reduces energy costs for households that meet LIHEAP criteria. If you qualify, there's no cost to you.","source":{"cite":"RI Department of Human Services Weatherization Assistance Program","url":"https://dhs.ri.gov/programs-and-services/energy-assistance-programs/weatherization-assistance-program-wap"},"low_income":"ri-default"},
+{"id":"RI-20","in_force_from":"2024-01-01","in_force_until":"2026-12-31","program":"ri_rhodeIslandEnergy_residentialHeatPumpWaterHeaterRebate","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":625,"minimum":150,"maximum":625},"text":"Up to $625 back on a qualifying electric heat pump water heater when replacing an existing electric water heater or installing in a new home.","source":{"cite":"Rhode Island Energy Water Heating Rebates","url":"https://www.rienergy.com/site/ways-to-save/save-money-with-rebates-and-incentives/gas-electric-water-heating"}},
+{"id":"RI-21","in_force_from":null,"in_force_until":null,"program":"ri_commerceCorp_smallScaleSolarProgram","items":["rooftop_solar_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":0.65,"unit":"watt","maximum":5000},"text":"$0.65/watt installation costs up to $5,000 for solar. Includes electricity-generating solar panels and solar domestic hot water technologies.","source":{"cite":"Rhode Island Commerce Corp. Small-Scale Solar Program","url":"https://energy.ri.gov/sites/g/files/xkgbur741/files/2023-03/REF-Small-Scale-Flyer-1.18.22.pdf"}},
+{"id":"RI-27","in_force_from":null,"in_force_until":null,"program":"ri_rhodeIslandEnergy_incomeEligibleEnergySavingsProgram","items":["other_weatherization"],"owner_status":["homeowner"],"payment_methods":["assistance_program"],"amount":{"type":"percent","number":1},"text":"Income-Eligible Energy Savings Program makes your home healthier, more comfortable and more affordable. If you qualify, there's no cost to you.","source":{"cite":"Rhode Island Energy Income-Eligible Energy Savings Program","url":"https://www.rienergy.com/site/ways-to-save/assistance-programs/income-eligibility-energy-savings-program"},"low_income":"ri-rhode-island-energy"},
+{"id":"RI-41","in_force_from":null,"in_force_until":null,"program":"ri_pascoagUtilityDistrict_residentialEnergyAudit-WeatherizationIncentives","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 back on programmable wireless connection enabled thermostat.","source":{"cite":"Pascoag Utility District Residential Energy Audit-Weatherization Incentives","url":"https://pud-ri.org/conservation/download-rebate-forms"}},
+{"id":"RI-42","in_force_from":null,"in_force_until":null,"program":"ri_pascoagUtilityDistrict_residentialEnergyAudit-WeatherizationIncentives","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":25},"text":"$25 back on programmable non-wireless thermostat.","source":{"cite":"Pascoag Utility District Residential Energy Audit-Weatherization Incentives","url":"https://pud-ri.org/conservation/download-rebate-forms"}},
+{"id":"RI-43","in_force_from":"2022-10-24","in_force_until":null,"program":"ri_oER_erikaNiedowskiMemorialElectricBicycleRebateProgram","items":["ebike"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"maximum":750},"text":"75% rebate up to $750 on the purchase of an e-bike or e-cargo bike for income-qualified residents.","source":{"cite":"Erika Niedowski Memorial Electric Bicycle Rebate Program","url":"https://drive.ri.gov/erika-niedowski-memorial-electric-bicycle-rebate-program"},"low_income":"ri-default"},
+{"id":"RI-45","in_force_from":"2024-08-01","in_force_until":null,"program":"ri_oER_powerUpRI","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"minimum":800,"maximum":1000},"text":"Rebate for full cost for a Level 2 EV charger, up to $800, or 75% of cost up to $1,000 if an electrical upgrade is needed.","source":{"cite":"PowerUpRI","url":"https://drive.ri.gov/powerupri"}},
+{"id":"RI-47","in_force_from":"2024-08-01","in_force_until":null,"program":"ri_oER_powerUpRI","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.75,"minimum":800,"maximum":1500},"text":"Rebate for full cost for a Level 2 EV charger, up to $800, or 75% up to $1,500 where electrical upgrade needed for income qualified residents.","source":{"cite":"PowerUpRI","url":"https://drive.ri.gov/powerupri"},"low_income":"ri-default"},
+{"id":"RI-49","in_force_from":null,"in_force_until":null,"program":"ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000,"maximum":4000},"text":"Up to $4,000 rebate for electrical load service center. Available for low-income residents.","source":{"cite":"Rhode Island Home Electrification and Appliance Rebate Program","url":"https://energy.ri.gov/energy-incentives/home-energy-rebate-program"},"low_income":"ri-hear-program-low"},
+{"id":"RI-50","in_force_from":null,"in_force_until":null,"program":"ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2000,"maximum":2000},"text":"Up to $2,000 rebate for electrical load service center. Available for moderate-income residents.","source":{"cite":"Rhode Island Home Electrification and Appliance Rebate Program","url":"https://energy.ri.gov/energy-incentives/home-energy-rebate-program"},"low_income":"ri-hear-program-moderate"},
+{"id":"RI-51","in_force_from":null,"in_force_until":null,"program":"ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"maximum":2500},"text":"Up to $2,500 rebate for electric wiring. Available for low-income residents.","source":{"cite":"Rhode Island Home Electrification and Appliance Rebate Program","url":"https://energy.ri.gov/energy-incentives/home-energy-rebate-program"},"low_income":"ri-hear-program-low"},
+{"id":"RI-52","in_force_from":null,"in_force_until":null,"program":"ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram","items":["electric_panel"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1250,"maximum":1250},"text":"Up to $1,250 rebate for electric wiring. Available for moderate-income residents.","source":{"cite":"Rhode Island Home Electrification and Appliance Rebate Program","url":"https://energy.ri.gov/energy-incentives/home-energy-rebate-program"},"low_income":"ri-hear-program-moderate"},
+{"id":"RI-53","in_force_from":null,"in_force_until":null,"program":"ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram","items":["heat_pump_clothes_dryer","electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1840,"maximum":1840},"text":"Up to $1,840 rebate for ENERGY STAR certified heat pump clothes dryer, electric stove, induction cooktop, range, or oven for low-income residents.","source":{"cite":"Rhode Island Home Electrification and Appliance Rebate Program","url":"https://energy.ri.gov/energy-incentives/home-energy-rebate-program"},"low_income":"ri-hear-program-low"},
+{"id":"RI-54","in_force_from":null,"in_force_until":null,"program":"ri_oER_rhodeIslandHomeElectrificationAndApplianceRebateProgram","items":["heat_pump_clothes_dryer","electric_stove"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":420,"maximum":420},"text":"Up to $420 rebate for ENERGY STAR certified heat pump clothes dryer, electric stove, induction cooktop, range, or oven for moderate-income residents.","source":{"cite":"Rhode Island Home Electrification and Appliance Rebate Program","url":"https://energy.ri.gov/energy-incentives/home-energy-rebate-program"},"low_income":"ri-hear-program-moderate"},
+{"id":"RI-56","in_force_from":"2025-07-21","in_force_until":null,"program":"ri_oER_cleanHeatRhodeIslandResidentialIncentive","items":["ducted_heat_pump","ductless_heat_pump","geothermal_heating_installation"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.6,"maximum":11500},"text":"60% rebate for a heat pump system, up to $11,500, for income-qualified customers currently using natural gas, propane, or oil.","source":{"cite":"RI Office of Energy Resources Clean Heat RI","url":"https://cleanheatri.com/resources/incentives/"},"low_income":"ri-hear-program-moderate"},
+{"id":"RI-57","in_force_from":"2025-07-21","in_force_until":null,"program":"ri_oER_cleanHeatRhodeIslandResidentialIncentive","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":2500,"maximum":2500},"text":"$2,500 rebate for an ENERGY STAR rated heat pump water heater, for income-qualified customers.","source":{"cite":"RI Office of Energy Resources Clean Heat RI","url":"https://cleanheatri.com/resources/incentives/"},"low_income":"ri-hear-program-moderate"}
+ ]
+}

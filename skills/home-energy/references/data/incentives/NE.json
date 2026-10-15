@@ -1,0 +1,960 @@
+{
+ "about": "Rewiring America incentive data for Nebraska, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ne-auburn-board-of-public-works": {
+   "name": "Auburn Board of Public Works",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-auburn-board-of-public-works"
+    ]
+   }
+  },
+  "ne-burt-county-public-power-district": {
+   "name": "Burt County Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-burt-county-public-power-district"
+    ]
+   }
+  },
+  "ne-butler-public-power-district": {
+   "name": "Butler Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-butler-public-power-district"
+    ]
+   }
+  },
+  "ne-cedar-knox-public-power-district": {
+   "name": "Cedar-Knox Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-cedar-knox-public-power-district"
+    ]
+   }
+  },
+  "ne-cherry-todd-electric-cooperative": {
+   "name": "Cherry-Todd Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-cherry-todd-electric-cooperative"
+    ]
+   }
+  },
+  "ne-chimney-rock-public-power-district": {
+   "name": "Chimney Rock Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-chimney-rock-public-power-district"
+    ]
+   }
+  },
+  "ne-city-of-alliance": {
+   "name": "City of Alliance",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-alliance"
+    ]
+   }
+  },
+  "ne-city-of-beatrice": {
+   "name": "City of Beatrice",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-beatrice"
+    ]
+   }
+  },
+  "ne-city-of-broken-bow": {
+   "name": "City of Broken Bow",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-broken-bow"
+    ]
+   }
+  },
+  "ne-city-of-cambridge": {
+   "name": "City of Cambridge",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-cambridge"
+    ]
+   }
+  },
+  "ne-city-of-central-city": {
+   "name": "City of Central City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-central-city"
+    ]
+   }
+  },
+  "ne-city-of-crete": {
+   "name": "City of Crete",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-crete"
+    ]
+   }
+  },
+  "ne-city-of-david-city": {
+   "name": "City of David City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-david-city"
+    ]
+   }
+  },
+  "ne-city-of-fairbury": {
+   "name": "City of Fairbury",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-fairbury"
+    ]
+   }
+  },
+  "ne-city-of-falls-city": {
+   "name": "City of Falls City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-falls-city"
+    ]
+   }
+  },
+  "ne-city-of-fremont": {
+   "name": "City of Fremont",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-fremont"
+    ]
+   }
+  },
+  "ne-city-of-gering": {
+   "name": "City of Gering",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-gering"
+    ]
+   }
+  },
+  "ne-city-of-gothenburg": {
+   "name": "City of Gothenburg",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-gothenburg"
+    ]
+   }
+  },
+  "ne-city-of-grand-island": {
+   "name": "City of Grand Island",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-grand-island"
+    ]
+   }
+  },
+  "ne-city-of-hastings": {
+   "name": "City of Hastings",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-hastings"
+    ]
+   }
+  },
+  "ne-city-of-hebron": {
+   "name": "City of Hebron",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-hebron"
+    ]
+   }
+  },
+  "ne-city-of-holdrege": {
+   "name": "City of Holdrege",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-holdrege"
+    ]
+   }
+  },
+  "ne-city-of-imperial": {
+   "name": "City of Imperial",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-imperial"
+    ]
+   }
+  },
+  "ne-city-of-kimball": {
+   "name": "City of Kimball",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-kimball"
+    ]
+   }
+  },
+  "ne-city-of-lexington": {
+   "name": "City of Lexington",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-lexington"
+    ]
+   }
+  },
+  "ne-city-of-madison": {
+   "name": "City of Madison",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-madison"
+    ]
+   }
+  },
+  "ne-city-of-minden": {
+   "name": "City of Minden",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-minden"
+    ]
+   }
+  },
+  "ne-city-of-nebraska-city": {
+   "name": "City of Nebraska City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-nebraska-city"
+    ]
+   }
+  },
+  "ne-city-of-neligh": {
+   "name": "City of Neligh",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-neligh"
+    ]
+   }
+  },
+  "ne-city-of-north-platte": {
+   "name": "City of North Platte",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-north-platte"
+    ]
+   }
+  },
+  "ne-city-of-ord": {
+   "name": "City of Ord",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-ord"
+    ]
+   }
+  },
+  "ne-city-of-pierce": {
+   "name": "City of Pierce",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-pierce"
+    ]
+   }
+  },
+  "ne-city-of-schuyler": {
+   "name": "City of Schuyler",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-schuyler"
+    ]
+   }
+  },
+  "ne-city-of-seward": {
+   "name": "City of Seward",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-seward"
+    ]
+   }
+  },
+  "ne-city-of-sidney": {
+   "name": "City of Sidney",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-sidney"
+    ]
+   }
+  },
+  "ne-city-of-south-sioux-city": {
+   "name": "City of South Sioux City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-south-sioux-city"
+    ]
+   }
+  },
+  "ne-city-of-st-paul": {
+   "name": "City of St Paul",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-st-paul"
+    ]
+   }
+  },
+  "ne-city-of-superior": {
+   "name": "City of Superior",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-superior"
+    ]
+   }
+  },
+  "ne-city-of-syracuse": {
+   "name": "City of Syracuse",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-syracuse"
+    ]
+   }
+  },
+  "ne-city-of-tecumseh": {
+   "name": "City of Tecumseh",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-tecumseh"
+    ]
+   }
+  },
+  "ne-city-of-wahoo": {
+   "name": "City of Wahoo",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-wahoo"
+    ]
+   }
+  },
+  "ne-city-of-wakefield": {
+   "name": "City of Wakefield",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-wakefield"
+    ]
+   }
+  },
+  "ne-city-of-wayne": {
+   "name": "City of Wayne",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-wayne"
+    ]
+   }
+  },
+  "ne-city-of-west-point": {
+   "name": "City of West Point",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-city-of-west-point"
+    ]
+   }
+  },
+  "ne-cornhusker-public-power-district": {
+   "name": "Cornhusker Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-cornhusker-public-power-district"
+    ]
+   }
+  },
+  "ne-cozad-board-of-public-works": {
+   "name": "Cozad Board of Public Works",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-cozad-board-of-public-works"
+    ]
+   }
+  },
+  "ne-cuming-county-public-power-district": {
+   "name": "Cuming County Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-cuming-county-public-power-district"
+    ]
+   }
+  },
+  "ne-custer-public-power-district": {
+   "name": "Custer Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-custer-public-power-district"
+    ]
+   }
+  },
+  "ne-dawson-power-district": {
+   "name": "Dawson Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-dawson-power-district"
+    ]
+   }
+  },
+  "ne-elkhorn-rural-public-power-district": {
+   "name": "Elkhorn Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-elkhorn-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-high-west-energy": {
+   "name": "High West Energy",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-high-west-energy"
+    ]
+   }
+  },
+  "ne-highline-electric-association": {
+   "name": "Highline Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-highline-electric-association"
+    ]
+   }
+  },
+  "ne-howard-greeley-rural-public-power-district": {
+   "name": "Howard Greeley Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-howard-greeley-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-kbr-rural-public-power-district": {
+   "name": "KBR Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-kbr-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-la-creek-electric-association": {
+   "name": "LaCreek Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-la-creek-electric-association"
+    ]
+   }
+  },
+  "ne-lincoln-electric-system": {
+   "name": "Lincoln Electric System",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-lincoln-electric-system"
+    ]
+   }
+  },
+  "ne-loup-river-public-power-district": {
+   "name": "Loup River Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-loup-river-public-power-district"
+    ]
+   }
+  },
+  "ne-loup-valleys-rural-public-power-district": {
+   "name": "Loup Valleys Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-loup-valleys-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-mc-cook-public-power-district": {
+   "name": "McCook Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-mc-cook-public-power-district"
+    ]
+   }
+  },
+  "ne-midwest-electric-member-corp": {
+   "name": "Midwest Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-midwest-electric-member-corp"
+    ]
+   }
+  },
+  "ne-nebraska-public-power-district": {
+   "name": "Nebraska Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-nebraska-public-power-district"
+    ]
+   }
+  },
+  "ne-niobrara-valley-electric-member-corp": {
+   "name": "Niobrara Valley Electric Member Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-niobrara-valley-electric-member-corp"
+    ]
+   }
+  },
+  "ne-norris-public-power-district": {
+   "name": "Norris Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-norris-public-power-district"
+    ]
+   }
+  },
+  "ne-north-central-public-power-district": {
+   "name": "North Central Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-north-central-public-power-district"
+    ]
+   }
+  },
+  "ne-northeast-power": {
+   "name": "Northeast Power",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-northeast-power"
+    ]
+   }
+  },
+  "ne-northwest-rural-public-power-district": {
+   "name": "Northwest Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-northwest-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-omaha-public-power-district": {
+   "name": "Omaha Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-omaha-public-power-district"
+    ]
+   }
+  },
+  "ne-panhandle-rural-electric-member-association": {
+   "name": "Panhandle Rural Electric Member Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-panhandle-rural-electric-member-association"
+    ]
+   }
+  },
+  "ne-perennial-public-power-district": {
+   "name": "Perennial Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-perennial-public-power-district"
+    ]
+   }
+  },
+  "ne-polk-county-rural-public-power-district": {
+   "name": "Polk County Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-polk-county-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-quit-carbon-ne": {
+   "name": "QuitCarbon-NE",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ne-roosevelt-public-power-district": {
+   "name": "Roosevelt Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-roosevelt-public-power-district"
+    ]
+   }
+  },
+  "ne-seward-county-rural-public-power-district": {
+   "name": "Seward County Rural Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-seward-county-rural-public-power-district"
+    ]
+   }
+  },
+  "ne-south-central-public-power-district": {
+   "name": "South Central Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-south-central-public-power-district"
+    ]
+   }
+  },
+  "ne-southern-public-power-district": {
+   "name": "Southern Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-southern-public-power-district"
+    ]
+   }
+  },
+  "ne-southwest-public-power-district": {
+   "name": "Southwest Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-southwest-public-power-district"
+    ]
+   }
+  },
+  "ne-stanton-county-public-power-district": {
+   "name": "Stanton County Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-stanton-county-public-power-district"
+    ]
+   }
+  },
+  "ne-twin-valleys-public-power-district": {
+   "name": "Twin Valleys Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-twin-valleys-public-power-district"
+    ]
+   }
+  },
+  "ne-wheat-belt-public-power-district": {
+   "name": "Wheat Belt Public Power District",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-wheat-belt-public-power-district"
+    ]
+   }
+  },
+  "ne-wyrulec-company": {
+   "name": "Wyrulec Company",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-wyrulec-company"
+    ]
+   }
+  },
+  "ne-y-w-electric-association": {
+   "name": "Y-W Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ne-y-w-electric-association"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ne_cityOfHastings_hastingsIncentivePrograms": {
+   "name": "Hastings Incentive Programs",
+   "url": "https://www.cityofhastings.org/departments/utilities/service-connection/rebates-and-incentives/incentives/",
+   "authority": "ne-city-of-hastings",
+   "authority_type": "utility"
+  },
+  "ne_highlineElectricAssociation_highlineElectricRebates": {
+   "name": "Highline Electric Rebates",
+   "url": "https://www.hea.coop/rebates",
+   "authority": "ne-highline-electric-association",
+   "authority_type": "utility"
+  },
+  "ne_lacreekElectricAssociation_laCreekCreditsAndRebates": {
+   "name": "LaCreek Credits and Rebates",
+   "url": "https://www.lacreek.com/credits-and-rebates",
+   "authority": "ne-la-creek-electric-association",
+   "authority_type": "utility"
+  },
+  "ne_lincolnElectricSystem_lincolnElectricSustainableEnergyProgram": {
+   "name": "Lincoln Electric Sustainable Energy Program",
+   "url": "https://www.les.com/sustainability/sustainable-energy-program",
+   "authority": "ne-lincoln-electric-system",
+   "authority_type": "utility"
+  },
+  "ne_nebraskaPublicPowerDistrict_goEV": {
+   "name": "GoEV",
+   "url": "https://nppd.energywisenebraskagoev.com/residential-incentives/",
+   "authority": "ne-nebraska-public-power-district",
+   "authority_type": "utility"
+  },
+  "ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise": {
+   "name": "Nebraska Public Power EnergyWise",
+   "url": "https://nppd.energywisenebraska.com/residential/",
+   "authority": "ne-nebraska-public-power-district",
+   "authority_type": "utility"
+  },
+  "ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise": {
+   "name": "Norris Public Power Energy Wise",
+   "url": "https://norrisppd.energywisenebraska.com/residential/",
+   "authority": "ne-norris-public-power-district",
+   "authority_type": "utility"
+  },
+  "ne_omahaPublicPowerDistrict_omahaPublicPowerEnergyEfficiencyRebates": {
+   "name": "Omaha Public Power Energy Efficiency Rebates",
+   "url": "https://www.oppd.com/residential/products-services/save-money-save-energy/smart-thermostat-program/smart-thermostat-professional-installation-rebate/",
+   "authority": "ne-omaha-public-power-district",
+   "authority_type": "utility"
+  },
+  "ne_quitcarbon-Ne_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ne-quit-carbon-ne",
+   "authority_type": "other"
+  },
+  "ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise": {
+   "name": "Southern Public Power Energy Wise",
+   "url": "https://southernpd.energywisenebraska.com/residential/",
+   "authority": "ne-southern-public-power-district",
+   "authority_type": "utility"
+  }
+ },
+ "income_limits": {
+  "ks-city-of-lincoln-li-threshold": {
+   "type": "hhsize",
+   "source_url": "https://www.les.com/sustainability/sustainable-energy-program",
+   "description": "Lincoln residents who are low- and moderate- income may qualify for the $3,000 low- and moderate-income incentive from the City of Lincoln if income is equivalent to or below 80% of the Lincoln Area Median Income.",
+   "thresholds": {
+    "1": 4475,
+    "2": 5116,
+    "3": 5754,
+    "4": 6391,
+    "5": 6904,
+    "6": 7416,
+    "7": 7929,
+    "8": 8437
+   }
+  }
+ },
+ "geo_groups": {},
+ "counties": {
+  "Adams County": "31001",
+  "Antelope County": "31003",
+  "Arthur County": "31005",
+  "Banner County": "31007",
+  "Blaine County": "31009",
+  "Boone County": "31011",
+  "Box Butte County": "31013",
+  "Boyd County": "31015",
+  "Brown County": "31017",
+  "Buffalo County": "31019",
+  "Burt County": "31021",
+  "Butler County": "31023",
+  "Cass County": "31025",
+  "Cedar County": "31027",
+  "Chase County": "31029",
+  "Cherry County": "31031",
+  "Cheyenne County": "31033",
+  "Clay County": "31035",
+  "Colfax County": "31037",
+  "Cuming County": "31039",
+  "Custer County": "31041",
+  "Dakota County": "31043",
+  "Dawes County": "31045",
+  "Dawson County": "31047",
+  "Deuel County": "31049",
+  "Dixon County": "31051",
+  "Dodge County": "31053",
+  "Douglas County": "31055",
+  "Dundy County": "31057",
+  "Fillmore County": "31059",
+  "Franklin County": "31061",
+  "Frontier County": "31063",
+  "Furnas County": "31065",
+  "Gage County": "31067",
+  "Garden County": "31069",
+  "Garfield County": "31071",
+  "Gosper County": "31073",
+  "Grant County": "31075",
+  "Greeley County": "31077",
+  "Hall County": "31079",
+  "Hamilton County": "31081",
+  "Harlan County": "31083",
+  "Hayes County": "31085",
+  "Hitchcock County": "31087",
+  "Holt County": "31089",
+  "Hooker County": "31091",
+  "Howard County": "31093",
+  "Jefferson County": "31095",
+  "Johnson County": "31097",
+  "Kearney County": "31099",
+  "Keith County": "31101",
+  "Keya Paha County": "31103",
+  "Kimball County": "31105",
+  "Knox County": "31107",
+  "Lancaster County": "31109",
+  "Lincoln County": "31111",
+  "Logan County": "31113",
+  "Loup County": "31115",
+  "Madison County": "31119",
+  "McPherson County": "31117",
+  "Merrick County": "31121",
+  "Morrill County": "31123",
+  "Nance County": "31125",
+  "Nemaha County": "31127",
+  "Nuckolls County": "31129",
+  "Otoe County": "31131",
+  "Pawnee County": "31133",
+  "Perkins County": "31135",
+  "Phelps County": "31137",
+  "Pierce County": "31139",
+  "Platte County": "31141",
+  "Polk County": "31143",
+  "Red Willow County": "31145",
+  "Richardson County": "31147",
+  "Rock County": "31149",
+  "Saline County": "31151",
+  "Sarpy County": "31153",
+  "Saunders County": "31155",
+  "Scotts Bluff County": "31157",
+  "Seward County": "31159",
+  "Sheridan County": "31161",
+  "Sherman County": "31163",
+  "Sioux County": "31165",
+  "Stanton County": "31167",
+  "Thayer County": "31169",
+  "Thomas County": "31171",
+  "Thurston County": "31173",
+  "Valley County": "31175",
+  "Washington County": "31177",
+  "Wayne County": "31179",
+  "Webster County": "31181",
+  "Wheeler County": "31183",
+  "York County": "31185"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"NE-1","in_force_from":null,"in_force_until":null,"program":"ne_lincolnElectricSystem_lincolnElectricSustainableEnergyProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1000},"text":"$1000 rebate on qualifying ducted and ductless heat pumps.","source":{"cite":"Lincoln Electric Sustainable Energy Program","url":"http://les.com/sustainability/sustainable-energy-program"}},
+{"id":"NE-2","in_force_from":null,"in_force_until":null,"program":"ne_lincolnElectricSystem_lincolnElectricSustainableEnergyProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1800,"minimum":1400,"maximum":1800},"text":"$1,400-$1,800 rebate on ground-source heat pump system with Desuperheater (new installation only). Rebate amount varies by system efficiency.","source":{"cite":"Lincoln Electric Sustainable Energy Program","url":"http://les.com/sustainability/sustainable-energy-program"}},
+{"id":"NE-3","in_force_from":null,"in_force_until":null,"program":"ne_lincolnElectricSystem_lincolnElectricSustainableEnergyProgram","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1400,"minimum":1000,"maximum":1400},"text":"$1,000-$1,400 rebate on ground-source heat pump system (new installation only). Rebate amount varies by system efficiency.","source":{"cite":"Lincoln Electric Sustainable Energy Program","url":"http://les.com/sustainability/sustainable-energy-program"}},
+{"id":"NE-6","in_force_from":null,"in_force_until":null,"program":"ne_lincolnElectricSystem_lincolnElectricSustainableEnergyProgram","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":500},"text":"$500 incentive for qualifying heat pump water heaters.","source":{"cite":"Lincoln Electric Sustainable Energy Program","url":"http://les.com/sustainability/sustainable-energy-program"}},
+{"id":"NE-7","in_force_from":null,"in_force_until":null,"program":"ne_lincolnElectricSystem_lincolnElectricSustainableEnergyProgram","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":4000},"text":"$4,000 rebate on qualifying ducted and ductless heat pumps for income-qualifying households.","source":{"cite":"Lincoln Electric Sustainable Energy Program","url":"http://les.com/sustainability/sustainable-energy-program"},"low_income":"ks-city-of-lincoln-li-threshold"},
+{"id":"NE-8","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a variable capacity ductless mini-split heat pump.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-9","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on a ductless mini-split heat pump.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-10","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate on a multi head, variable capacity ductless mini-split heat pump.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-11","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":400,"maximum":1200},"text":"$400-$1,200 incentive for qualifying air-source heat pump. Rebate amount varies on system efficiency.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-12","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 incentive for qualifying variable capacity air-source heat pump.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-13","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3300,"minimum":2400,"maximum":3300},"text":"Up to $3,300 incentive for qualifying ground-source heat pump system.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-14","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an air-source heat pump water heater.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-15","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate on a water or ground-source heat pump water heater.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-16","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.2},"text":"20% discount on a qualifying induction cooktop purchase.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-17","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_nebraskaPublicPowerEnergyWise","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on a qualifying smart thermostat if you have a home Wi-Fi connection and a central air-conditioning or heat pump system.","source":{"cite":"Nebraska Public Power EnergyWise","url":"https://nppd.energywisenebraska.com/residential/"}},
+{"id":"NE-18","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_goEV","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":500},"text":"50% incentive of the cost of a home charging station with a maximum of $500 for the installation of a residential vehicle charging station.","source":{"cite":"GoEV","url":"https://nppd.energywisenebraskagoev.com/residential-incentives/"}},
+{"id":"NE-19","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_goEV","items":["electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400,"maximum":400},"text":"$400 incentive for new construction for in-home pre-wiring for the installation of a 240-volt, 32-amp (minimum) circuit.","source":{"cite":"GoEV","url":"https://nppd.energywisenebraskagoev.com/residential-incentives/"}},
+{"id":"NE-20","in_force_from":null,"in_force_until":null,"program":"ne_nebraskaPublicPowerDistrict_goEV","items":["electric_wiring"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":1,"maximum":600},"text":"100% of cost, up to $600, for existing homes for in-home pre-wiring for a 240-volt, 32-amp (minimum) circuit for an electric vehicle charging station.","source":{"cite":"GoEV","url":"https://nppd.energywisenebraskagoev.com/residential-incentives/"}},
+{"id":"NE-21","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a variable capacity ductless mini-split heat pump.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-22","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on a ductless mini-split heat pump.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-23","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate on a multi head, variable capacity ductless mini-split heat pump.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-24","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":400,"maximum":1200},"text":"$400-$1,200 incentive for qualifying air-source heat pump. Rebate amount varies on system efficiency.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-25","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 incentive for qualifying variable capacity air-source heat pump.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-26","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3300,"minimum":2400,"maximum":3300},"text":"Up to $3,300 incentive for qualifying ground-source heat pump system.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-27","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an air-source heat pump water heater.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-28","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate on a water or ground-source heat pump water heater.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-29","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.2},"text":"20% discount on a qualifying induction cooktop purchase.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-30","in_force_from":null,"in_force_until":null,"program":"ne_southernPublicPowerDistrict_southernPublicPowerEnergyWise","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on a qualifying smart thermostat if you have a home Wi-Fi connection and a central air-conditioning or heat pump system.","source":{"cite":"Southern Public Power Energy Wise","url":"https://southernpd.energywisenebraska.com/residential/"}},
+{"id":"NE-31","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on a variable capacity ductless mini-split heat pump.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-32","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on a ductless mini-split heat pump.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-33","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 rebate on a multi head, variable capacity ductless mini-split heat pump.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-34","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200,"minimum":400,"maximum":1200},"text":"$400-$1,200 incentive for qualifying air-source heat pump. Rebate amount varies on system efficiency.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-35","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1200},"text":"$1,200 incentive for qualifying variable capacity air-source heat pump.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-36","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3300,"minimum":2400,"maximum":3300},"text":"Up to $3,300 incentive for qualifying ground-source heat pump system.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-37","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":400},"text":"$400 rebate on an air-source heat pump water heater.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-38","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":650},"text":"$650 rebate on a water or ground-source heat pump water heater.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-39","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.2},"text":"20% discount on a qualifying induction cooktop purchase.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-40","in_force_from":null,"in_force_until":null,"program":"ne_norrisPublicPowerDistrict_norrisPublicPowerEnergyWise","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"$100 rebate on a qualifying smart thermostat if you have a home Wi-Fi connection and a central air-conditioning or heat pump system.","source":{"cite":"Norris Public Power Energy Wise","url":"https://norrisppd.energywisenebraska.com/residential/"}},
+{"id":"NE-41","in_force_from":null,"in_force_until":null,"program":"ne_omahaPublicPowerDistrict_omahaPublicPowerEnergyEfficiencyRebates","items":["smart_thermostat"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":75},"text":"$75 rebate on qualifying smart thermostats when installed by a contractor.","source":{"cite":"Omaha Public Power Energy Efficiency Rebates","url":"https://www.oppd.com/residential/products-services/save-money-save-energy/smart-thermostat-program/smart-thermostat-professional-installation-rebate/"}}
+ ]
+}

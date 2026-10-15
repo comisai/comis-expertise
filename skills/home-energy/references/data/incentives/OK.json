@@ -1,0 +1,614 @@
+{
+ "about": "Rewiring America incentive data for Oklahoma, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-10-15",
+ "covers": {
+  "from": "2026-10-13",
+  "until": "2026-12-31"
+ },
+ "snapshot": {
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
+  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
+  "date": "2026-10-13",
+  "license": "Apache-2.0"
+ },
+ "authorities": {
+  "ok-alfalfa-electric-cooperative": {
+   "name": "Alfalfa Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-alfalfa-electric-cooperative"
+    ]
+   }
+  },
+  "ok-arkansas-valley-electric-cooperative-corp": {
+   "name": "Arkansas Valley Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-arkansas-valley-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ok-caddo-electric-cooperative": {
+   "name": "Caddo Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-caddo-electric-cooperative"
+    ]
+   }
+  },
+  "ok-canadian-valley-electric-cooperative": {
+   "name": "Canadian Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-canadian-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ok-central-rural-electric-cooperative": {
+   "name": "Central Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-central-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ok-choctaw-electric-cooperative": {
+   "name": "Choctaw Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-choctaw-electric-cooperative"
+    ]
+   }
+  },
+  "ok-cimarron-electric-cooperative": {
+   "name": "Cimarron Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-cimarron-electric-cooperative"
+    ]
+   }
+  },
+  "ok-city-of-altus": {
+   "name": "City of Altus",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-altus"
+    ]
+   }
+  },
+  "ok-city-of-claremore": {
+   "name": "City of Claremore",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-claremore"
+    ]
+   }
+  },
+  "ok-city-of-cushing": {
+   "name": "City of Cushing",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-cushing"
+    ]
+   }
+  },
+  "ok-city-of-duncan": {
+   "name": "City of Duncan",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-duncan"
+    ]
+   }
+  },
+  "ok-city-of-edmond": {
+   "name": "City of Edmond",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-edmond"
+    ]
+   }
+  },
+  "ok-city-of-mangum": {
+   "name": "City of Mangum",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-mangum"
+    ]
+   }
+  },
+  "ok-city-of-miami": {
+   "name": "City of Miami",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-miami"
+    ]
+   }
+  },
+  "ok-city-of-pawhuska": {
+   "name": "City of Pawhuska",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-pawhuska"
+    ]
+   }
+  },
+  "ok-city-of-ponca-city": {
+   "name": "City of Ponca City",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-ponca-city"
+    ]
+   }
+  },
+  "ok-city-of-pryor": {
+   "name": "City of Pryor",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-pryor"
+    ]
+   }
+  },
+  "ok-city-of-sallisaw": {
+   "name": "City of Sallisaw",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-sallisaw"
+    ]
+   }
+  },
+  "ok-city-of-stilwell": {
+   "name": "City of Stilwell",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-city-of-stilwell"
+    ]
+   }
+  },
+  "ok-cookson-hills-electric-cooperative": {
+   "name": "Cookson Hills Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-cookson-hills-electric-cooperative"
+    ]
+   }
+  },
+  "ok-cotton-electric-cooperative": {
+   "name": "Cotton Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-cotton-electric-cooperative"
+    ]
+   }
+  },
+  "ok-east-central-oklahoma-electric-cooperative": {
+   "name": "East Central Oklahoma Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-east-central-oklahoma-electric-cooperative"
+    ]
+   }
+  },
+  "ok-empire-district-electric": {
+   "name": "Empire District Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-empire-district-electric"
+    ]
+   }
+  },
+  "ok-harmon-electric-association": {
+   "name": "Harmon Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-harmon-electric-association"
+    ]
+   }
+  },
+  "ok-indian-electric-cooperative": {
+   "name": "Indian Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-indian-electric-cooperative"
+    ]
+   }
+  },
+  "ok-kay-electric-cooperative": {
+   "name": "Kay Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-kay-electric-cooperative"
+    ]
+   }
+  },
+  "ok-kiamichi-electric-cooperative": {
+   "name": "Kiamichi Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-kiamichi-electric-cooperative"
+    ]
+   }
+  },
+  "ok-lake-region-electric-cooperative": {
+   "name": "Lake Region Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-lake-region-electric-cooperative"
+    ]
+   }
+  },
+  "ok-northeast-oklahoma-electric": {
+   "name": "Northeast Oklahoma Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-northeast-oklahoma-electric"
+    ]
+   }
+  },
+  "ok-northfork-electric-cooperative": {
+   "name": "Northfork Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-northfork-electric-cooperative"
+    ]
+   }
+  },
+  "ok-northwestern-electric-cooperative": {
+   "name": "Northwestern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-northwestern-electric-cooperative"
+    ]
+   }
+  },
+  "ok-oklahoma-electric-cooperative": {
+   "name": "Oklahoma Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-oklahoma-electric-cooperative"
+    ]
+   }
+  },
+  "ok-oklahoma-gas-and-electric": {
+   "name": "Oklahoma Gas & Electric",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-oklahoma-gas-and-electric"
+    ]
+   }
+  },
+  "ok-ozarks-electric-cooperative-corp": {
+   "name": "Ozarks Electric Cooperative Corp",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-ozarks-electric-cooperative-corp"
+    ]
+   }
+  },
+  "ok-people-s-electric-cooperative": {
+   "name": "People's Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-people-s-electric-cooperative"
+    ]
+   }
+  },
+  "ok-prague-public-works-authority": {
+   "name": "Prague Public Works Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-prague-public-works-authority"
+    ]
+   }
+  },
+  "ok-public-service-co-of-oklahoma": {
+   "name": "Public Service Co of Oklahoma",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-public-service-co-of-oklahoma"
+    ]
+   }
+  },
+  "ok-public-service-company-of-oklahoma": {
+   "name": "Public Service Company of Oklahoma",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-public-service-company-of-oklahoma"
+    ]
+   }
+  },
+  "ok-quit-carbon-ok": {
+   "name": "QuitCarbon-OK",
+   "type": "other",
+   "area": {
+    "statewide": true
+   }
+  },
+  "ok-red-river-valley-rural-electric-association": {
+   "name": "Red River Valley Rural Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-red-river-valley-rural-electric-association"
+    ]
+   }
+  },
+  "ok-rich-mountain-electric-cooperative": {
+   "name": "Rich Mountain Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-rich-mountain-electric-cooperative"
+    ]
+   }
+  },
+  "ok-rural-electric-cooperative": {
+   "name": "Rural Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-rural-electric-cooperative"
+    ]
+   }
+  },
+  "ok-southeastern-electric-cooperative": {
+   "name": "Southeastern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-southeastern-electric-cooperative"
+    ]
+   }
+  },
+  "ok-southwest-arkansas-electric-cooperative": {
+   "name": "Southwest Arkansas Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-southwest-arkansas-electric-cooperative"
+    ]
+   }
+  },
+  "ok-southwest-rural-electric-association": {
+   "name": "Southwest Rural Electric Association",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-southwest-rural-electric-association"
+    ]
+   }
+  },
+  "ok-southwestern-electric-cooperative": {
+   "name": "Southwestern Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-southwestern-electric-cooperative"
+    ]
+   }
+  },
+  "ok-stillwater-utilities-authority": {
+   "name": "Stillwater Utilities Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-stillwater-utilities-authority"
+    ]
+   }
+  },
+  "ok-tahlequah-public-works-authority": {
+   "name": "Tahlequah Public Works Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-tahlequah-public-works-authority"
+    ]
+   }
+  },
+  "ok-tri-county-electric-cooperative": {
+   "name": "Tri-County Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-tri-county-electric-cooperative"
+    ]
+   }
+  },
+  "ok-verdigris-valley-electric-cooperative": {
+   "name": "Verdigris Valley Electric Cooperative",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-verdigris-valley-electric-cooperative"
+    ]
+   }
+  },
+  "ok-wagoner-public-works-authority": {
+   "name": "Wagoner Public Works Authority",
+   "type": "utility",
+   "area": {
+    "utilities": [
+     "ok-wagoner-public-works-authority"
+    ]
+   }
+  }
+ },
+ "programs": {
+  "ok_alfalfaElectricCooperative_aECRebates": {
+   "name": "AEC Rebates",
+   "url": "https://www.aec.coop/other-services/#rebates",
+   "authority": "ok-alfalfa-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ok_cityOfEdmond_edmondElectricResidentialRebates": {
+   "name": "Edmond Electric Residential Rebates",
+   "url": "https://www.edmondok.gov/1271/Rebates-Programs",
+   "authority": "ok-city-of-edmond",
+   "authority_type": "utility"
+  },
+  "ok_northeastOklahomaElectric_northeastOklahomaTakeControlAndSave": {
+   "name": "Northeast Oklahoma Take Control and Save",
+   "url": "https://www.noec.coop/energy-services/rebates/",
+   "authority": "ok-northeast-oklahoma-electric",
+   "authority_type": "utility"
+  },
+  "ok_oklahomaElectricCooperative_oklahomaElectricEnergyEfficiencyRebates": {
+   "name": "Oklahoma Electric Energy Efficiency Rebates",
+   "url": "https://okcoop.org/rebates/",
+   "authority": "ok-oklahoma-electric-cooperative",
+   "authority_type": "utility"
+  },
+  "ok_oklahomaGasAndElectric_oGandEEfficiencyPrograms": {
+   "name": "OG&E EfficiencyPrograms",
+   "url": "https://www.oge.com/wps/portal/ord/energy-solutions/efficiency-programs/!ut/p/z1/lZFNC4JAEIZ_SwevzuCaWbcFQ7NAg_xoL2Fhq6CuqOXfb6HTkn3NbYbnnZd3BhikwJrsXvJsKEWTVbI_MutkeI7l-S4Gdkwd3BPLCjbL0EBiQKICQUzXEjDtRbg7ILoLYH_p3f12LgFc09g0CSL5TY9viuKf_q8A-7w-AaZaTFxABSYifjPxgfFKnJ__oM2Z2BxYl1_zLu_0WyfHxTC0_UpDDcdx1LkQvMr1i6g1nJIUoh8gVUlo6yiKUizDOrF7Ops9ABtjwYA!/dz/d5/L2dBISEvZ0FBIS9nQSEh/",
+   "authority": "ok-oklahoma-gas-and-electric",
+   "authority_type": "utility"
+  },
+  "ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO": {
+   "name": "Power Forward with PSO",
+   "url": "https://powerforwardwithpso.com/rebates/",
+   "authority": "ok-public-service-company-of-oklahoma",
+   "authority_type": "utility"
+  },
+  "ok_quitcarbon-Ok_quitCarbonRebate": {
+   "name": "QuitCarbon Rebate",
+   "url": "https://www.quitcarbon.com/blog/quitcarbonrebate",
+   "authority": "ok-quit-carbon-ok",
+   "authority_type": "other"
+  }
+ },
+ "income_limits": {},
+ "geo_groups": {},
+ "counties": {
+  "Adair County": "40001",
+  "Alfalfa County": "40003",
+  "Atoka County": "40005",
+  "Beaver County": "40007",
+  "Beckham County": "40009",
+  "Blaine County": "40011",
+  "Bryan County": "40013",
+  "Caddo County": "40015",
+  "Canadian County": "40017",
+  "Carter County": "40019",
+  "Cherokee County": "40021",
+  "Choctaw County": "40023",
+  "Cimarron County": "40025",
+  "Cleveland County": "40027",
+  "Coal County": "40029",
+  "Comanche County": "40031",
+  "Cotton County": "40033",
+  "Craig County": "40035",
+  "Creek County": "40037",
+  "Custer County": "40039",
+  "Delaware County": "40041",
+  "Dewey County": "40043",
+  "Ellis County": "40045",
+  "Garfield County": "40047",
+  "Garvin County": "40049",
+  "Grady County": "40051",
+  "Grant County": "40053",
+  "Greer County": "40055",
+  "Harmon County": "40057",
+  "Harper County": "40059",
+  "Haskell County": "40061",
+  "Hughes County": "40063",
+  "Jackson County": "40065",
+  "Jefferson County": "40067",
+  "Johnston County": "40069",
+  "Kay County": "40071",
+  "Kingfisher County": "40073",
+  "Kiowa County": "40075",
+  "Latimer County": "40077",
+  "Le Flore County": "40079",
+  "Lincoln County": "40081",
+  "Logan County": "40083",
+  "Love County": "40085",
+  "Major County": "40093",
+  "Marshall County": "40095",
+  "Mayes County": "40097",
+  "McClain County": "40087",
+  "McCurtain County": "40089",
+  "McIntosh County": "40091",
+  "Murray County": "40099",
+  "Muskogee County": "40101",
+  "Noble County": "40103",
+  "Nowata County": "40105",
+  "Okfuskee County": "40107",
+  "Oklahoma County": "40109",
+  "Okmulgee County": "40111",
+  "Osage County": "40113",
+  "Ottawa County": "40115",
+  "Pawnee County": "40117",
+  "Payne County": "40119",
+  "Pittsburg County": "40121",
+  "Pontotoc County": "40123",
+  "Pottawatomie County": "40125",
+  "Pushmataha County": "40127",
+  "Roger Mills County": "40129",
+  "Rogers County": "40131",
+  "Seminole County": "40133",
+  "Sequoyah County": "40135",
+  "Stephens County": "40137",
+  "Texas County": "40139",
+  "Tillman County": "40141",
+  "Tulsa County": "40143",
+  "Wagoner County": "40145",
+  "Washington County": "40147",
+  "Washita County": "40149",
+  "Woods County": "40151",
+  "Woodward County": "40153"
+ },
+ "relationships": {},
+ "rules": [
+{"id":"OK-1","in_force_from":null,"in_force_until":null,"program":"ok_oklahomaGasAndElectric_oGandEEfficiencyPrograms","items":["ducted_heat_pump","ductless_heat_pump","other_heat_pump"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":3000},"text":"Save up to $3,000 on a replacement heat pump system.","source":{"cite":"OG&E EfficiencyPrograms","url":"https://www.oge.com/wps/portal/ord/energy-solutions/efficiency-programs/rebates/!ut/p/z1/lZFNb4MwDIZ_yw4chz1C07BbJirSDwmqFcp8mWCiKRIlFaVD-_dDQju0olvnm63ntf3aQJAC1dlnqbO2NHVW9fkb8XcHVaA84TxFG-Ej99Srt3xxmVAMtgOgfK4WAYZhIme4Zq6YRqsNYjAF-pc-WC8nvR5nMnFdhsju0-ONkHjn_NsA_d5-CzSM-HEgEun3DjgP517kIHOugZETXQIjN_hriwWQrkw-PEzWORMaqCl2RVM09rnpy_u2PZ6eLbSw6zpbG6Orwv4wBwvHJHtzaiG9JOF4iOM4xXL-SPlXJx--Ac1K2IE!/dz/d5/L2dBISEvZ0FBIS9nQSEh/"}},
+{"id":"OK-2","in_force_from":null,"in_force_until":null,"program":"ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO","items":["heat_pump_clothes_dryer","non_heat_pump_clothes_dryer"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":35},"text":"$35 rebate on ENERGY STAR-certified clothes dryer.","source":{"cite":"Power Forward with PSO","url":"https://powerforwardwithpso.com/rebate/energy-star-certified-electric-clothes-dryer/?category=Appliances+%26amp%3B+Equipment&link=appliances-equipment"}},
+{"id":"OK-3","in_force_from":null,"in_force_until":null,"program":"ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO","items":["heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":750},"text":"$750 rebate on ENERGY STAR-certified heat pump water heater.","source":{"cite":"Power Forward with PSO","url":"https://powerforwardwithpso.com/rebate/energy-star-certified-heat-pump-water-heater/?category=Appliances+%26amp%3B+Equipment&link=appliances-equipment"}},
+{"id":"OK-4","in_force_from":null,"in_force_until":null,"program":"ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"$200 rebate on ENERGY STAR-certified Level 2 electric vehicle (EV) charger.","source":{"cite":"Power Forward with PSO","url":"https://powerforwardwithpso.com/rebate/energy-star-certified-electric-vehicle-ev-level-2-charger/?category=Appliances+%26amp%3B+Equipment&link=appliances-equipment"}},
+{"id":"OK-5","in_force_from":null,"in_force_until":null,"program":"ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO","items":["ducted_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1400,"minimum":600,"maximum":1400},"text":"Up to $1,400 rebate on qualifying air-source heat pumps, depending on efficiency level.","source":{"cite":"Power Forward with PSO","url":"https://powerforwardwithpso.com/rebate/air-source-heat-pump-15-2-17-1-seer2/?category=Heating%2C+Cooling+%26amp%3B+Ventilation&link=heating-cooling-ventilation"}},
+{"id":"OK-6","in_force_from":null,"in_force_until":null,"program":"ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO","items":["ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":600},"text":"$600 rebate on qualifying ductless heat pumps.","source":{"cite":"Power Forward with PSO","url":"https://powerforwardwithpso.com/rebate/air-source-heat-pump-15-2-17-1-seer2/?category=Heating%2C+Cooling+%26amp%3B+Ventilation&link=heating-cooling-ventilation"}},
+{"id":"OK-7","in_force_from":null,"in_force_until":null,"program":"ok_publicServiceCompanyOfOklahoma_powerForwardWithPSO","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":1400,"minimum":1400,"maximum":3400},"text":"$1,400 rebate plus $500/ton rebate on a geothermal heat pump system.","source":{"cite":"Power Forward with PSO","url":"https://powerforwardwithpso.com/rebate/geothermal-ground-source-heat-pump-2/?category=Heating%2C+Cooling+%26amp%3B+Ventilation&link=heating-cooling-ventilation"}},
+{"id":"OK-8","in_force_from":null,"in_force_until":null,"program":"ok_northeastOklahomaElectric_northeastOklahomaTakeControlAndSave","items":["electric_vehicle_charger"],"owner_status":["homeowner"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"50% of the total cost of an electric vehicle (EV) up to $250.","source":{"cite":"Northeast Oklahoma Take Control and Save","url":"https://www.noec.coop/energy-services/rebates/"}},
+{"id":"OK-9","in_force_from":null,"in_force_until":null,"program":"ok_oklahomaElectricCooperative_oklahomaElectricEnergyEfficiencyRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":750,"unit":"ton","minimum":750,"maximum":3500},"text":"$750/ton rebate on ground-source heat pumps.","source":{"cite":"Oklahoma Electric Energy Efficiency Rebates","url":"https://okcoop.org/rebates/"}},
+{"id":"OK-10","in_force_from":null,"in_force_until":null,"program":"ok_cityOfEdmond_edmondElectricResidentialRebates","items":["ducted_heat_pump","ductless_heat_pump"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":300,"unit":"ton"},"text":"Up to $300/ton rebate on air-source heat pumps. Rebate amount varies based on energy efficiency.","source":{"cite":"Edmond Electric Residential Rebates","url":"https://www.edmondok.gov/1278/Heat-Pump-Rebates"}},
+{"id":"OK-11","in_force_from":null,"in_force_until":null,"program":"ok_cityOfEdmond_edmondElectricResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":800,"unit":"ton"},"text":"Up to $800/ton rebate on ground source heat pump heating system. Rebate amount varies based on energy efficiency.","source":{"cite":"Edmond Electric Residential Rebates","url":"https://www.edmondok.gov/1278/Heat-Pump-Rebates"}},
+{"id":"OK-12","in_force_from":null,"in_force_until":null,"program":"ok_cityOfEdmond_edmondElectricResidentialRebates","items":["geothermal_heating_installation"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollars_per_unit","number":250,"unit":"ton"},"text":"$250/ton rebate on ground source heat pump heating system replacing an existing ground-source heat pump system.","source":{"cite":"Edmond Electric Residential Rebates","url":"https://www.edmondok.gov/1278/Heat-Pump-Rebates"}},
+{"id":"OK-13","in_force_from":null,"in_force_until":null,"program":"ok_oklahomaGasAndElectric_oGandEEfficiencyPrograms","items":["smart_thermostat"],"owner_status":["homeowner"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":50},"text":"$50 rebate on qulifying ENERGy STAR-certified smart thermostats. Limit three per household.","source":{"cite":"OG&E EfficiencyPrograms","url":"https://www.oge.com/web/portal/label_ord/energy-solutions/efficiency-programs/rebates"}}
+ ]
+}
