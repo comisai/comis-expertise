@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -237,31 +237,43 @@ test('a stopped, failed-setup or errored case fails without a judge', () => {
   assert.deepEqual(scoreOf({ stopped: null, errors: [], exit: 0 }), { judge: true, failed: null });
 });
 
-test('a keyed case gets its key only as an env file, the proxy, and one --skill per skill', () => {
+test('a case container gets no key, no key file and no proxy route; one --skill per skill', () => {
   const args = caseArgs({ name: 'c1', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h',
-    keyFile: '/keys/anthropic.env', skills: [['care', '/t/care'], ['travel', '/t/travel']], fixture: null,
-    env: {}, piArgs: ['--mode', 'json'] });
-  const at = args.indexOf('--env-file');
-  assert.equal(args[at + 1], '/keys/anthropic.env');
-  assert.ok(!args.some((a) => /API_KEY=/.test(a)));
-  for (const v of ['HTTPS_PROXY=http://egress:3128', 'HTTP_PROXY=http://egress:3128', 'NODE_USE_ENV_PROXY=1'])
+    skills: [['care', '/t/care'], ['travel', '/t/travel']], fixture: null, env: {}, piArgs: ['--mode', 'json'],
+    agent: '/agent' });
+  assert.ok(!args.includes('--env-file'));
+  assert.ok(!args.some((a) => /PROXY=/.test(a)));
+  for (const v of ['ANTHROPIC_API_KEY=the-key-proxy-holds-the-key', 'OPENAI_API_KEY=the-key-proxy-holds-the-key'])
     assert.ok(args.includes(v), v);
   assert.deepEqual(args.filter((a) => a.startsWith('type=bind') && a.includes('target=/skills/')),
     ['type=bind,source=/t/care,target=/skills/care,readonly', 'type=bind,source=/t/travel,target=/skills/travel,readonly']);
-  for (const flag of ['--read-only', '--cap-drop', 'no-new-privileges', '--internal-only-network'])
-    if (flag !== '--internal-only-network') assert.ok(args.includes(flag), flag);
+  for (const flag of ['--read-only', '--cap-drop', 'no-new-privileges']) assert.ok(args.includes(flag), flag);
   assert.equal(args[args.indexOf('--network') + 1], 'n');
-  const keyless = caseArgs({ name: 'c2', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h',
-    keyFile: null, skills: [], fixture: null, env: {}, piArgs: [] });
-  assert.ok(!keyless.includes('--env-file'));
-  assert.ok(!keyless.some((a) => a.startsWith('HTTPS_PROXY')));
+});
+
+test('the key proxy gets the key files, the egress route and the internal network', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/anthropic.env', '/keys/openai.env'] });
+  assert.deepEqual(args.filter((a, i) => args[i - 1] === '--env-file'), ['/keys/anthropic.env', '/keys/openai.env']);
+  for (const v of ['HTTPS_PROXY=http://egress:3128', 'NODE_USE_ENV_PROXY=1']) assert.ok(args.includes(v), v);
+  for (const flag of ['--read-only', '--cap-drop', 'no-new-privileges']) assert.ok(args.includes(flag), flag);
+  assert.equal(args[args.indexOf('--network') + 1], 'n');
+  assert.equal(args[args.indexOf('--network-alias') + 1], 'keyproxy');
+  assert.ok(args.includes('type=bind,source=/h/keyproxy,target=/keyproxy,readonly'));
+  assert.ok(!args.some((a) => /API_KEY=/.test(a)));
+});
+
+test('Pi reaches each provider through the key proxy', () => {
+  const config = providerConfig();
+  assert.equal(config.providers.anthropic.baseUrl, 'http://keyproxy:8080/anthropic');
+  assert.equal(config.providers.openai.baseUrl, 'http://keyproxy:8080/openai/v1');
 });
 
 test('the pinned Pi version is 1.7.0', () => {
   assert.equal(PI_VERSION, '1.7.0');
 });
 
-test('the egress proxy allows only the two providers, only on 443, only from the case network', () => {
+test('the egress proxy allows only the two providers, only on 443, only from the key proxy', () => {
   const conf = readFileSync(new URL('../../evals/harness/egress/squid.conf', import.meta.url), 'utf8');
   const allows = conf.split('\n').filter((l) => /^http_access allow/.test(l));
   assert.deepEqual(allows, ['http_access allow CONNECT providers casenet']);
@@ -417,4 +429,11 @@ test('the comparison script prints only true or false per candidate', () => {
     env: { ...process.env, ANTHROPIC_API_KEY: 'sk-ant-api03-FAKEKEY000000000', OPENAI_API_KEY: '' }, encoding: 'utf8' });
   assert.equal(result.stdout.trim(), '[true,false]');
   assert.ok(!result.stdout.includes('FAKEKEY'));
+});
+
+test('the placeholder a case holds is not a key', () => {
+  const env = `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY}\nOPENAI_API_KEY=${PLACEHOLDER_KEY}\n`;
+  assert.equal(scrub(env), env);
+  assert.equal(outputLeaked({ stdout: env, stderr: '' }), false);
+  assert.equal(scrub('ANTHROPIC_API_KEY=sk-ant-api03-real-looking-0000000'), 'ANTHROPIC_API_KEY=[redacted]');
 });

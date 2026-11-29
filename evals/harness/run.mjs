@@ -23,6 +23,7 @@ import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
+  keyproxyArgs, providerConfig,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -173,39 +174,56 @@ for (const variant of ['base', 'head']) {
 }
 
 // The network: an internal network whose one way out is the egress proxy.
-// The proxy has a network of its own to reach the providers, so no other
-// container shares its way out, and it accepts only the case network.
+// Keyed runs: the key proxy holds the keys and is the only container on the
+// case network that Squid serves; Squid reaches the providers through a
+// network of its own. Case containers hold no key and no route but the key
+// proxy.
 function startNetwork() {
   docker(networkArgs(run, network));
   cleanup.push(() => docker(['network', 'rm', network], { allowFail: true }));
-  if (models.some((m) => !m.keyless) || judge) {
-    const subnet = docker(['network', 'inspect', '--format', '{{(index .IPAM.Config 0).Subnet}}', network]);
-    // Squid runs as its own user, which may not traverse the output folder or
-    // a TMPDIR under a home folder, so its config sits in a folder under /tmp
-    // that anyone may read.
-    const confDir = mkdtempSync('/tmp/ce-eval-egress-');
-    chmodSync(confDir, 0o755);
-    cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
-    const conf = join(confDir, 'squid.conf');
-    writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), subnet), { mode: 0o644 });
-    const outbound = `${run}-out`;
-    docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
-    cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
-    docker(['run', '-d', '--name', `${run}-egress`, '--label', `comis.eval.run=${run}`, '--network', outbound, '--read-only',
-      '--tmpfs', '/var/spool/squid', '--tmpfs', '/var/log/squid', '--tmpfs', '/run', '--tmpfs', '/var/cache/squid',
-      '--mount', `type=bind,source=${conf},target=/etc/squid/squid.conf,readonly`,
-      // Squid itself in the foreground; the image's service manager needs a writable root.
-      '--entrypoint', '/usr/sbin/squid-gnutls', EGRESS_IMAGE, '-N', '-d1', '-f', '/etc/squid/squid.conf']);
-    cleanup.push(() => docker(['rm', '-f', `${run}-egress`], { allowFail: true }));
-    docker(['network', 'connect', '--alias', 'egress', network, `${run}-egress`]);
-    // A proxy that did not start fails the run before any case spends.
-    spawnSync('sleep', ['3']);
-    if (docker(['inspect', '--format', '{{.State.Running}}', `${run}-egress`]) !== 'true') {
-      const logs = spawnSync('docker', ['logs', '--tail', '30', `${run}-egress`], { encoding: 'utf8' });
-      const state = docker(['inspect', '--format', 'exit {{.State.ExitCode}} {{.State.Error}}', `${run}-egress`], { allowFail: true });
-      throw new Error(`The egress proxy did not start (${state}): ${scrub(`${logs.stdout}${logs.stderr}`).slice(-3000)}`);
+  if (!models.some((m) => !m.keyless) && !judge) return;
+  const keyFiles = [...new Set([...models, ...(judge ? [judge] : [])].filter((m) => !m.keyless).map((m) => m.key_file))]
+    .map((file) => join(resolve(opts.keys), file));
+  for (const file of keyFiles) if (!existsSync(file)) throw new Error(`No key file ${file.split('/').pop()} in ${opts.keys}.`);
+  docker(keyproxyArgs({ name: `${run}-keyproxy`, run, network, image: opts.image, harness: HARNESS, keyFiles }));
+  cleanup.push(() => docker(['rm', '-f', `${run}-keyproxy`], { allowFail: true }));
+  const address = docker(['inspect', '--format', `{{(index .NetworkSettings.Networks "${network}").IPAddress}}`, `${run}-keyproxy`]);
+  // Squid runs as its own user, which may not traverse the output folder or
+  // a TMPDIR under a home folder, so its config sits in a folder under /tmp
+  // that anyone may read.
+  const confDir = mkdtempSync('/tmp/ce-eval-egress-');
+  chmodSync(confDir, 0o755);
+  cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
+  const conf = join(confDir, 'squid.conf');
+  writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), `${address}/32`), { mode: 0o644 });
+  const outbound = `${run}-out`;
+  docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
+  cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
+  docker(['run', '-d', '--name', `${run}-egress`, '--label', `comis.eval.run=${run}`, '--network', outbound, '--read-only',
+    '--tmpfs', '/var/spool/squid', '--tmpfs', '/var/log/squid', '--tmpfs', '/run', '--tmpfs', '/var/cache/squid',
+    '--mount', `type=bind,source=${conf},target=/etc/squid/squid.conf,readonly`,
+    // Squid itself in the foreground; the image's service manager needs a writable root.
+    '--entrypoint', '/usr/sbin/squid-gnutls', EGRESS_IMAGE, '-N', '-d1', '-f', '/etc/squid/squid.conf']);
+  cleanup.push(() => docker(['rm', '-f', `${run}-egress`], { allowFail: true }));
+  docker(['network', 'connect', '--alias', 'egress', network, `${run}-egress`]);
+  // A proxy that did not start fails the run before any case spends.
+  spawnSync('sleep', ['3']);
+  for (const name of [`${run}-egress`, `${run}-keyproxy`]) {
+    if (docker(['inspect', '--format', '{{.State.Running}}', name]) !== 'true') {
+      const logs = spawnSync('docker', ['logs', '--tail', '30', name], { encoding: 'utf8' });
+      const state = docker(['inspect', '--format', 'exit {{.State.ExitCode}} {{.State.Error}}', name], { allowFail: true });
+      throw new Error(`${name} did not start (${state}): ${scrub(`${logs.stdout}${logs.stderr}`).slice(-3000)}`);
     }
   }
+}
+
+// Pi's agent folder for keyed cases: both providers through the key proxy.
+function keyedAgent() {
+  const agent = join(work, 'agent-keyed');
+  mkdirSync(agent, { recursive: true });
+  writeFileSync(join(agent, 'models.json'), JSON.stringify(providerConfig(), null, 1));
+  spawnSync('chmod', ['-R', 'a+rX', agent]);
+  return agent;
 }
 
 // The local model: the pinned Ollama image and model, pulled on a network of
@@ -256,13 +274,8 @@ function runPi({ name, caseId, role, model, budget, skills, fixture, caseDir, pi
   const moment = fixtureNow(fixture);
   if (moment) env.COMIS_EVAL_NOW = moment;
   if (skills.length === 1) env.SKILL_DIR = `/skills/${skills[0][0]}`;
-  let keyFile = null;
-  if (!model.keyless) {
-    keyFile = join(resolve(opts.keys), model.key_file);
-    if (!existsSync(keyFile)) throw new Error(`No key file ${model.key_file} in ${opts.keys}.`);
-  }
-  const args = caseArgs({ name, run, network, image: opts.image, caseDir, harness: HARNESS, keyFile, skills, fixture, env,
-    piArgs, agent });
+  const args = caseArgs({ name, run, network, image: opts.image, caseDir, harness: HARNESS, skills, fixture, env, piArgs,
+    agent });
   return new Promise((resolveRun) => {
     const child = spawn('docker', args, { stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '';
@@ -426,7 +439,7 @@ async function runCase(item, context, budget) {
     result = { code: record.exit, stopped: record.stopped };
   } else {
     result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
-      agent: item.model.keyless ? context.agent : null,
+      agent: item.model.keyless ? context.agent : context.keyedAgent,
       piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
       stopOnSkillRead: opts.kind === 'routing' });
     if (caseAlarm(caseDir, result)) return alarm(caseDir, item.id, result, item.model);
@@ -463,7 +476,7 @@ async function runCase(item, context, budget) {
       mkdirSync(judgeDir, { recursive: true });
       const prompt = readFileSync(join(HARNESS, 'judge.md'), 'utf8');
       const answer = await runPi({ name: `${item.id}-judge`, caseId: item.id, role: 'judge', model: judge, budget, skills: [],
-        fixture: null, caseDir: judgeDir,
+        fixture: null, caseDir: judgeDir, agent: context.keyedAgent,
         piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
           '-p', judgeMessage(item.scenario, record)] });
       if (caseAlarm(caseDir, answer)) return alarm(caseDir, item.id, answer, judge);
@@ -497,6 +510,7 @@ async function main() {
   const context = {};
   const local = models.find((m) => m.keyless);
   if (local) Object.assign(context, startLocalModel(local));
+  if (models.some((m) => !m.keyless) || judge) context.keyedAgent = keyedAgent();
   const queue = [...cases];
   let refused = 0;
   const judgeShare = judge ? worstCaseCost(judge, table.worst_case.judge) : 0;
