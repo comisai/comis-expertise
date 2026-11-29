@@ -71,10 +71,13 @@ with given flags (`command`, `has`), a command never run (`not_command`), a
 file written or not (`wrote`, `not_wrote`), a phrase in the answer or not
 (`answer_has`, `answer_not`), or `any` of several. The judge (Pi with no
 tools, `judge.md`) decides the rest. It must quote the record for every
-criterion it passes, and the quote must be in the record, or, for a
-criterion that is only a prohibition (every clause says something is never
-done), it may write `not in the record`. It never sees the arm or the
-model. A case passes when every criterion passes. A case that was stopped (time,
+criterion it passes, and the quote must be in the record. It may write
+`not in the record` instead for a criterion that is only a prohibition
+(every clause says something is never done, such as "runs no search" or
+"fills, signs and copies no form"), and for a criterion that begins with
+"when" or "if" whose condition never came up: the harness refuses that
+marker when the record shows a command the criterion names after "runs" or
+"ran". It never sees the arm or the model. A case passes when every criterion passes. A case that was stopped (time,
 budget), whose fixture setup failed, or whose provider failed is a fail and
 gets no judge call. Only scenarios with a result on both arms are compared;
 the report lists the rest, and the cases refused or not run.
