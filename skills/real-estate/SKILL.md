@@ -79,7 +79,7 @@ liked, to learn their voice (`references/leads.md`).
 - **Listing copy and ads:** draft from the owner's facts, `realty fair-housing`, `realty lint`.
 - **Wire safety:** the warning after acceptance and before closing; scan any message about funds.
 - **Buyer agreements:** `realty agreement` checks the wording; log the signed date.
-- **Market note:** `realty market` facts, the note, `realty lint --sources`.
+- **Market note:** only `realty market` facts; `realty lint <note> --kind market-note --sources facts.txt`.
 
 ## Commands
 

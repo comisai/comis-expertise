@@ -70,6 +70,7 @@ fuel bills (start, end, usage), the thermostat setting and any quotes.
 ## Workflows (the steps are in `references/workflows.md`)
 
 - **Incentives:** utility ids, then `energy incentives` and `energy federal` for the place and items.
+  Explain `likely`, `check` (the `why` says what is missing) and `paused`, with each link.
 - **Heat pump sizing:** bills to a CSV, `energy heatload`, then the quoted unit against the load.
 - **Bills, payback and solar:** `energy switch`, `energy payback` and `energy solar` estimates.
 - **Quotes and rebates:** record and compare quotes, lint drafts, track rebate deadlines.
