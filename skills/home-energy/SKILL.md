@@ -22,8 +22,8 @@ tax preparer handles any credit for work done in 2025 or earlier.
 The command is `scripts/energy` in this skill's folder, the folder that
 holds this file. Run it by that full path. It prints compact TOON with a
 `help` footer; add `--json` for JSON. Its data ships in `references/data/`:
-a Rewiring America incentive snapshot dated 2026-10-13 covering dates to
-2026-12-31, federal credit rules, state program status read 2026-10-15,
+a Rewiring America incentive snapshot dated 2026-11-16 covering dates to
+2027-01-15, federal credit rules, state program status read 2026-11-29,
 ENERGY STAR county design temperatures and EIA electricity prices. It
 refuses dates and places the data does not cover. Quotes, rebate deadlines
 and a saved heat load live in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-home-energy/`.

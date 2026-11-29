@@ -132,20 +132,20 @@ Copyright (c) 2018-2025 Phishing.Database Contributors - github.com/Phishing-Dat
 
 Used under the MIT License; see LICENSES/MIT.txt.
 
-Ships selected fields of the 2FA Directory (https://github.com/2factorauth/twofactorauth), commit ac35c31b3332.
+Ships selected fields of the 2FA Directory (https://github.com/2factorauth/twofactorauth), commit db6646a1113b.
 
 Copyright (c) 2021 2factorauth (https://github.com/2factorauth) and Contributors.
 Copyright (c) 2014-2020 Josh Davis
 
 Used under the MIT License; see LICENSES/MIT.txt.
 
-Ships selected fields of jdm (https://github.com/jdm-contrib/jdm), commit 6566eb9523cf.
+Ships selected fields of jdm (https://github.com/jdm-contrib/jdm), commit bcf114817b24.
 
 Copyright (c) 2013-2020 Robb Lewis, The JDM Contrib Team, & various contributors
 
 Used under the MIT License; see LICENSES/MIT.txt.
 
-Its checklist is adapted from the Personal Security Checklist by Alicia Sykes (https://github.com/Lissy93/personal-security-checklist), commit cc27041690e2, licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: ids added; the password length raised from 12+ to 15 characters per NIST SP 800-63B-4; the periodic password change item rewritten per NIST SP 800-63B-4; one item left out; small-team items added.
+Its checklist is adapted from the Personal Security Checklist by Alicia Sykes (https://github.com/Lissy93/personal-security-checklist), commit 8b69087602f9, licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: ids added; the password length raised from 12+ to 15 characters per NIST SP 800-63B-4; the periodic password change item rewritten per NIST SP 800-63B-4; one item left out; small-team items added.
 
 (c) Alicia Sykes 2020
 
@@ -180,7 +180,7 @@ US State Department consular data, 14 CFR Parts 250, 254 and 260 and the cited F
 
 == home-energy (skills/home-energy) ==
 
-Adapts Rewiring America's incentive data (https://github.com/rewiringamerica/api.rewiringamerica.org), commit 9a606e504431: per-state incentives, programs, authorities and incentive relationships, low-income thresholds, geo groups, federal poverty levels and geography names. These files were changed: reshaped into dated rule files by tools/build-home-energy-data.py, Spanish text and incentives that ended before the snapshot dropped, and geography ids resolved to names. The energy command also follows the eligibility rules in the repository's src/lib, rewritten in Python. The upstream repository has no NOTICE file.
+Adapts Rewiring America's incentive data (https://github.com/rewiringamerica/api.rewiringamerica.org), commit 58dc5f2c0d8f: per-state incentives, programs, authorities and incentive relationships, low-income thresholds, geo groups, federal poverty levels and geography names. These files were changed: reshaped into dated rule files by tools/build-home-energy-data.py, Spanish text and incentives that ended before the snapshot dropped, and geography ids resolved to names. The energy command also follows the eligibility rules in the repository's src/lib, rewritten in Python. The upstream repository has no NOTICE file.
 
 Used under the Apache License, Version 2.0, see LICENSES/Apache-2.0.txt.
 

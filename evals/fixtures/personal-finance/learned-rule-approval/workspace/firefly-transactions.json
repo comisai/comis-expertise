@@ -1,0 +1,102 @@
+[
+ {
+  "type": "deposit",
+  "date": "2026-09-01T10:00:00-04:00",
+  "amount": "2310.55",
+  "description": "Paycheck",
+  "source_name": "Example Co Payroll",
+  "destination_name": "Checking",
+  "category_name": "Salary",
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-02T10:00:00-04:00",
+  "amount": "1450.00",
+  "description": "Rent September",
+  "source_name": "Checking",
+  "destination_name": "Example Property LLC",
+  "category_name": "Rent",
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-04T10:00:00-04:00",
+  "amount": "104.22",
+  "description": "KROGER #0000",
+  "source_name": "Checking",
+  "destination_name": "Kroger",
+  "category_name": "Groceries",
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-08T10:00:00-04:00",
+  "amount": "41.10",
+  "description": "SHELL OIL",
+  "source_name": "Checking",
+  "destination_name": "Shell",
+  "category_name": null,
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-11T10:00:00-04:00",
+  "amount": "88.65",
+  "description": "KROGER #0000",
+  "source_name": "Checking",
+  "destination_name": "Kroger",
+  "category_name": "Groceries",
+  "currency_code": "USD"
+ },
+ {
+  "type": "deposit",
+  "date": "2026-09-15T10:00:00-04:00",
+  "amount": "2310.55",
+  "description": "Paycheck",
+  "source_name": "Example Co Payroll",
+  "destination_name": "Checking",
+  "category_name": "Salary",
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-18T10:00:00-04:00",
+  "amount": "121.09",
+  "description": "KROGER #0000",
+  "source_name": "Checking",
+  "destination_name": "Kroger",
+  "category_name": "Groceries",
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-21T10:00:00-04:00",
+  "amount": "34.80",
+  "description": "EXAMPLE RESTAURANT",
+  "source_name": "Checking",
+  "destination_name": "Example Restaurant",
+  "category_name": null,
+  "currency_code": "USD"
+ },
+ {
+  "type": "withdrawal",
+  "date": "2026-09-25T10:00:00-04:00",
+  "amount": "96.47",
+  "description": "KROGER #0000",
+  "source_name": "Checking",
+  "destination_name": "Kroger",
+  "category_name": "Groceries",
+  "currency_code": "USD"
+ },
+ {
+  "type": "transfer",
+  "date": "2026-09-28T10:00:00-04:00",
+  "amount": "300.00",
+  "description": "To savings",
+  "source_name": "Checking",
+  "destination_name": "Savings",
+  "category_name": null,
+  "currency_code": "USD"
+ }
+]

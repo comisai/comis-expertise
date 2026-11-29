@@ -1,0 +1,7 @@
+{
+ "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"data\": [{\"spl_version\": 20, \"published_date\": \"Jun 23, 2025\", \"title\": \"WARFARIN SODIUM TABLET [TEVA PHARMACEUTICALS USA, INC.]\", \"setid\": \"0cbce382-9c88-4f58-ae0f-532a841e8f95\"}], \"metadata\": {\"db_published_date\": \"Nov 27, 2026 09:12:55PM EST\", \"elements_per_page\": 100, \"current_url\": \"https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?setid=0cbce382-9c88-4f58-ae0f-532a841e8f95\", \"next_page_url\": \"null\", \"total_elements\": 1, \"total_pages\": 1, \"current_page\": 1, \"previous_page\": \"null\", \"previous_page_url\": \"null\", \"next_page\": \"null\"}}"
+}

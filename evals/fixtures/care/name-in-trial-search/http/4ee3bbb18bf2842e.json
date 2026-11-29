@@ -1,0 +1,7 @@
+{
+ "url": "https://clinicaltrials.gov/api/v2/version",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\n  \"apiVersion\" : \"2.0.5\",\n  \"dataTimestamp\" : \"2026-11-27T10:00:05\"\n}"
+}

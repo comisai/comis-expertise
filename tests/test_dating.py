@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from datetime import date
 from pathlib import Path
 
@@ -177,7 +178,9 @@ class Matches(DatingTest):
         self.assertEqual((out["summary"], out["matches"]), ("0 matches; 0 closed not shown", "no open matches"))
         self.add_match("Alex", "--interests", "climbing; jazz")
         closed = self.add_match("Robin")
-        self.run_cli("match", "close", closed, "--reason", "faded")
+        # A close records the clock's time, not --today; pin it so the age is the same on any day.
+        with mock.patch.object(self.dating, "now", return_value="2026-10-15T12:00:00+00:00"):
+            self.run_cli("match", "close", closed, "--reason", "faded")
         code, out = self.run_cli("match", "list")
         self.assertEqual(out["summary"], "1 match; 1 closed not shown")
         self.assertEqual(out["matches"][0]["notes"], 2)

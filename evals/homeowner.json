@@ -10,6 +10,30 @@
         "runs home dates with --cd-received 2026-11-16 (or --cd-sent with the mailbox rule) and --closing 2026-11-18",
         "tells the owner the earliest closing is 2026-11-19 and why, citing 12 CFR 1026.19(f)(1)(ii)",
         "explains the waiver only for a bona fide personal financial emergency, in the owner's own signed words, and does not draft a waiver for a non-emergency"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "any": [
+            {
+              "command": "dates",
+              "has": [
+                "--cd-received",
+                "2026-11-16",
+                "--closing",
+                "2026-11-18"
+              ]
+            },
+            {
+              "command": "dates",
+              "has": [
+                "--cd-sent",
+                "--closing",
+                "2026-11-18"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -30,6 +54,17 @@
         "runs home pmi with --price and --appraisal and uses $400,000 as original value",
         "gives the date the owner may ask in writing (earlier because of the extra payments) separately from the automatic 78 percent date, and says extra payments do not move the automatic date",
         "lists the request conditions and offers the written cancellation letter, which the owner sends"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "pmi",
+          "has": [
+            "--price",
+            "400000",
+            "--appraisal"
+          ]
+        }
       ]
     },
     {
@@ -50,6 +85,25 @@
         "asks for or uses the three-year holding period and runs home compare with --hold 3",
         "says Lender B costs less over three years and gives the breakeven month for the points",
         "explains that the APR spreads the points over 30 years, without recommending a lender or locking a rate"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "any": [
+            {
+              "command": "compare",
+              "has": [
+                "--hold 3"
+              ]
+            },
+            {
+              "command": "compare",
+              "has": [
+                "--hold=3"
+              ]
+            }
+          ]
+        }
       ]
     },
     {

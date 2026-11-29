@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/approximateTerm.json?term=atorvastatin+10+mg+tablet&maxEntries=4",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"approximateGroup\":{\"inputTerm\":null,\"candidate\":[{\"rxcui\":\"617312\",\"rxaui\":\"1128093\",\"score\":\"11.403071895122528\",\"rank\":\"1\",\"source\":\"MMSL\"},{\"rxcui\":\"617312\",\"rxaui\":\"12427574\",\"score\":\"11.403071895122528\",\"rank\":\"1\",\"name\":\"ATORVASTATIN 10 mg ORAL TABLET\",\"source\":\"MTHSPL\"},{\"rxcui\":\"617312\",\"rxaui\":\"12853157\",\"score\":\"11.403071895122528\",\"rank\":\"1\",\"name\":\"ATORVASTATIN 10 mg ORAL TABLET\",\"source\":\"MTHSPL\"},{\"rxcui\":\"617312\",\"rxaui\":\"12868828\",\"score\":\"11.403071895122528\",\"rank\":\"1\",\"name\":\"ATORVASTATIN 10 mg ORAL TABLET\",\"source\":\"MTHSPL\"},{\"rxcui\":\"617312\",\"rxaui\":\"13040758\",\"score\":\"11.403071895122528\",\"rank\":\"1\",\"name\":\"ATORVASTATIN 10 mg ORAL TABLET\",\"source\":\"MTHSPL\"},{\"rxcui\":\"617312\",\"rxaui\":\"2455092\",\"score\":\"11.403071895122528\",\"rank\":\"1\",\"name\":\"atorvastatin 10 MG Oral Tablet\",\"source\":\"RXNORM\"}]}}"
+}

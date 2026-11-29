@@ -55,7 +55,10 @@ Fannie Mae and Freddie Mac buy only loans at or under the conforming limit
 for the county and number of units. Larger loans are "jumbo" loans, often
 priced differently. The 2026 one-unit baseline is $832,750 and the ceiling
 in high-cost areas is $1,249,125; Alaska, Hawaii, Guam and the US Virgin
-Islands have a baseline of $1,249,125 (FHFA, announced 2025-11-25). The
+Islands have a baseline of $1,249,125 (FHFA, announced 2025-11-25). For
+2027 the baseline is $855,400 and the ceiling $1,283,100; in Alaska,
+Hawaii, Guam and the US Virgin Islands the baseline is $1,283,100 and the
+ceiling $1,924,650 (FHFA, announced 2026-11-24). The
 county table in `data/loan-limits.json` comes from FHFA's list for each
 year. FHFA announces the next year's limits in late November; until the
 file is refreshed, the command refuses a year it does not have. FHA and VA

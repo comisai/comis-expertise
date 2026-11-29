@@ -1,6 +1,6 @@
 {
  "about": "Brands scammers often imitate. A link that uses a brand's name on a domain not listed here is a reason for caution, never proof. Domains come from the named 2FA Directory and jdm entries; 'hand' lists domains added from general knowledge of the brand's own sites.",
- "source": {"repository": "github.com/2factorauth/twofactorauth and github.com/jdm-contrib/jdm", "commit": "ac35c31b3332 and 6566eb9523cf", "date": "2026-10-15", "license": "MIT (both)"},
+ "source": {"repository": "github.com/2factorauth/twofactorauth and github.com/jdm-contrib/jdm", "commit": "db6646a1113b and bcf114817b24", "date": "2026-11-27", "license": "MIT (both)"},
  "brands": [
   {"name": "PayPal", "tokens": ["paypal"], "labels": ["paypal"], "domains": ["paypal-search.com", "paypal.com", "paypal.me", "paypalobjects.com"], "from": {"2fa_directory": ["PayPal"], "jdm": ["PayPal"], "hand": ["paypal.me", "paypalobjects.com"]}},
   {"name": "Apple", "tokens": ["apple", "icloud", "itunes"], "labels": ["apple", "icloud", "itunes"], "domains": ["apple.com", "icloud.com", "mac.com", "me.com"], "not_in": ["pineapple", "snapple"], "from": {"2fa_directory": ["Apple", "Apple iCloud"], "jdm": ["Apple Account / iTunes"], "hand": ["me.com", "mac.com"]}},

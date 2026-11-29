@@ -1,14 +1,14 @@
 {
- "about": "Rewiring America incentive data for New Mexico, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
- "checked": "2026-10-15",
+ "about": "Rewiring America incentive data for New Mexico, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 58dc5f2c0d8f (2026-11-16). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-11-29",
  "covers": {
-  "from": "2026-10-13",
-  "until": "2026-12-31"
+  "from": "2026-11-16",
+  "until": "2027-01-15"
  },
  "snapshot": {
   "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
-  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
-  "date": "2026-10-13",
+  "commit": "58dc5f2c0d8ffd8d68043495c1dfeed35e74317b",
+  "date": "2026-11-16",
   "license": "Apache-2.0"
  },
  "authorities": {
@@ -510,12 +510,6 @@
    "authority": "nm-el-paso-electric",
    "authority_type": "utility"
   },
-  "nm_elPasoElectric_newMexicoCommunitySolarProgram": {
-   "name": "New Mexico Community Solar Program",
-   "url": "https://csnewmexico.com/",
-   "authority": "nm-el-paso-electric",
-   "authority_type": "utility"
-  },
   "nm_energyConservationAndManagement_geothermalGroundCoupledHeatPumpTaxCredit": {
    "name": "Geothermal Ground Coupled Heat Pump Tax Credit",
    "url": "https://clean.energy.nm.gov/programs/geothermal-ground-coupled-heat-pump-tax-credit/",
@@ -618,12 +612,6 @@
    "authority": "nm-otero-county-electric-cooperative",
    "authority_type": "utility"
   },
-  "nm_pnm_newMexicoCommunitySolarProgram": {
-   "name": "New Mexico Community Solar Program",
-   "url": "https://csnewmexico.com/",
-   "authority": "nm-pnm",
-   "authority_type": "utility"
-  },
   "nm_pnm_pNMHomeEnergyCheckup": {
    "name": "PNM Home Energy Checkup",
    "url": "https://www.pnmhomecheckup.com/additional",
@@ -706,12 +694,6 @@
    "name": "Energy Use Inquiry",
    "url": "https://www.tcec.coop/energy-inquiry-request/",
    "authority": "nm-tri-county-electric-cooperative",
-   "authority_type": "utility"
-  },
-  "nm_xcelEnergy_newMexicoCommunitySolarProgram": {
-   "name": "New Mexico Community Solar Program",
-   "url": "https://csnewmexico.com/",
-   "authority": "nm-xcel-energy",
    "authority_type": "utility"
   },
   "nm_ziaNaturalGasCompany_ziaNaturalGasCompanyEnergyEfficiencyProgram": {
@@ -1123,9 +1105,6 @@
 {"id":"NM-315","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["non_heat_pump_water_heater"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100,"minimum":50,"maximum":100},"text":"JMEC customers can save up to $100 on a qualifying electric resistance water heater (at least 30 gallons) replacing a gas or propane water heater.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
 {"id":"NM-316","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["whole_house_fan"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":100},"text":"JMEC customers can save $100 on a whole house fan.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
 {"id":"NM-317","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["evaporative_cooler"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"dollar_amount","number":200},"text":"JMEC customers can save $200 on a qualifying evaporative cooler.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
-{"id":"NM-318","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"JMEC customers can save 50%, up to $250 on a Level 2 electric vehicle charger.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}},
-{"id":"NM-319","in_force_from":null,"in_force_until":null,"program":"nm_elPasoElectric_newMexicoCommunitySolarProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.15},"text":"El Paso Electric customers can save on their electric bills by subscribing to community solar.","source":{"cite":"New Mexico Community Solar Program","url":"https://csnewmexico.com/"}},
-{"id":"NM-320","in_force_from":null,"in_force_until":null,"program":"nm_pnm_newMexicoCommunitySolarProgram","items":["other","rooftop_solar_installation"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.15},"text":"PNM customers can save on their electric bills by subscribing to community solar.","source":{"cite":"New Mexico Community Solar Program","url":"https://csnewmexico.com/"}},
-{"id":"NM-321","in_force_from":null,"in_force_until":null,"program":"nm_xcelEnergy_newMexicoCommunitySolarProgram","items":["other"],"owner_status":["homeowner","renter"],"payment_methods":["account_credit"],"amount":{"type":"percent","number":0.15},"text":"Xcel Energy customers can save on their electric bills by subscribing to community solar.","source":{"cite":"New Mexico Community Solar Program","url":"https://csnewmexico.com/"}}
+{"id":"NM-318","in_force_from":null,"in_force_until":null,"program":"nm_jemezMountainsElectricCooperative_jMECEnergyEfficiencyRebateProgram","items":["electric_vehicle_charger"],"owner_status":["homeowner","renter"],"payment_methods":["rebate"],"amount":{"type":"percent","number":0.5,"maximum":250},"text":"JMEC customers can save 50%, up to $250 on a Level 2 electric vehicle charger.","source":{"cite":"JMEC Energy Efficiency Rebate Program","url":"https://www.jemezcoop.org/rebates"}}
  ]
 }

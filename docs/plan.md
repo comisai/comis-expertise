@@ -68,6 +68,10 @@ output; every import finding listed and explained.
   the right skill (`docs/evals/2026-11-29-routing.md`).
 - A duplicate check in `tools/check`: a skill that shares 40% of its
   eight-word runs with another fails, and 20% warns.
+- An evaluation harness in `evals/harness/`: paired base and head runs in
+  containers that reach only the model providers, deterministic checks and
+  a judge that must quote the record, and a spend ledger that refuses to
+  pass a ceiling.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
@@ -134,15 +138,15 @@ Skills with dated figures refuse dates outside them. Each skill's
 | Skill | Covers | Refresh |
 | --- | --- | --- |
 | `benefits` | screens dated 2026-10-01 to 2026-12-31 | each January (poverty guidelines) and October (SNAP, SSI) |
-| `home-energy` | incentive snapshot to 2026-12-31 | monthly from Rewiring America's data, then the state pages |
-| `digital-safety` | phishing snapshot of 2026-10-02 (stale after 45 days); rules to 2027-06-30 | phishing list monthly; 2FA and account lists twice a year |
+| `home-energy` | incentive snapshot of 2026-11-16, to 2027-01-15 | monthly from Rewiring America's data, then the state pages |
+| `digital-safety` | phishing snapshot of 2026-10-02 (stale after 45 days; its source stopped publishing then, so it waits for a new source); 2FA, jdm and checklist of 2026-11; rules to 2027-06-30 | phishing list monthly; 2FA and account lists twice a year |
 | `tax-credits` | tax years 2024 and 2025 | each year once the IRS publishes the figures and forms |
 | `accounting-firm` | tax years 2025 and 2026; 1099 thresholds for 2025 and 2026 payments | each January from Pub 509 and the form instructions |
 | `creator-office` | tax figures 2025 and 2026; disclosure rules to 2027-06-30 | each January |
-| `personal-finance` | Social Security rules 2026 and 2027 (earnings test 2026); CPI-U to 2026-09 | each autumn (SSA's notice); CPI-U monthly |
+| `personal-finance` | Social Security rules 2026 and 2027 (earnings test 2026); CPI-U to 2026-10 | each autumn (SSA's notice); CPI-U monthly |
 | `consumer-debt` | student-loan rules to 2027-06-30; other rules to 2027-12-31 | on each Education Department or court action; yearly |
 | `legal-self-help` | rules to 2027-12-31; CCPA threshold for 2026 | each January (CCPA thresholds); small-claims limits yearly |
-| `homeowner` | conforming limits 2025 and 2026; HMDA years to 2025 | each November (FHFA); yearly (HMDA) |
+| `homeowner` | conforming limits 2025 to 2027; HMDA years to 2025 | each November (FHFA); yearly (HMDA) |
 | `care` | endpoint list to 2027-10-31 | yearly: terms, limits and one call per endpoint |
 | `health-appeals` | notices dated 2026-01-01 to 2027-12-31 | each year (Medicare thresholds, new state laws) |
 | `travel`, `claims`, `estate`, `trades-office`, `real-estate`, `freelance-contracts` | to 2027-12-31 | yearly re-reading of the cited texts |

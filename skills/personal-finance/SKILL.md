@@ -21,9 +21,9 @@ decisions, not financial, tax or legal advice. Say so once, plainly.
 The command is `scripts/money` in this skill's folder, the folder that
 holds this file. Run it by that full path. It prints compact TOON with a
 `help` footer; add `--json` for JSON. It reads no network. Its dated rules
-ship in `references/data/` (checked 2026-10-15): Social Security rules
-cover 2026-01-01 to 2027-12-31, the earnings test only 2026, and CPI-U runs
-to September 2026. It refuses dates outside them. It keeps rules, category
+ship in `references/data/` (checked 2026-10-15; CPI-U 2026-11-29): Social
+Security rules cover 2026-01-01 to 2027-12-31, the earnings test only 2026,
+and CPI-U runs to October 2026. It refuses dates outside them. It keeps rules, category
 kinds and budgets in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-personal-finance/`
 and never stores transactions.
 

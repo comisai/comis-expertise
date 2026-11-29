@@ -1,0 +1,10 @@
+Example Air - Booking confirmation
+
+Booking reference: EXQ7KD
+Passenger: user_a
+
+Flight   Date        From                    Departs  To                       Arrives
+EX10     2026-09-10  Frankfurt (FRA)         08:40    London Heathrow (LHR)    10:00
+
+Fare: EUR 186.40, paid by card
+Baggage: 1 cabin bag

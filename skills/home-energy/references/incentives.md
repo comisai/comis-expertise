@@ -5,7 +5,7 @@
 `references/data/incentives/<ST>.json` holds Rewiring America's incentive
 data for each of the 50 states and DC, taken from
 https://github.com/rewiringamerica/api.rewiringamerica.org at commit
-9a606e504431 (2026-10-13), Apache License 2.0. It lists utility, state,
+58dc5f2c0d8f (2026-11-16), Apache License 2.0. It lists utility, state,
 city, county and program-area incentives for heat pumps, heat pump water
 heaters, insulation and air sealing, panels and wiring, stoves and dryers,
 solar, batteries, EV chargers and vehicles, e-bikes and more. Incentives that
@@ -16,7 +16,7 @@ Coverage is uneven. Massachusetts has hundreds of entries; some states have
 a handful. An empty answer means "not in the snapshot", never "none exist":
 send the owner to their utility's rebate page and the state energy office.
 
-The command answers only for dates from 2026-10-13 to 2026-12-31 and
+The command answers only for dates from 2026-11-16 to 2027-01-15 and
 refuses others. Upstream data changes weekly, so every answer carries the
 snapshot's age and each incentive's link. The owner confirms the amount and
 terms on the program's page before buying; contractors and programs often
@@ -104,8 +104,11 @@ States set their own rules within these limits, and status changes often.
 DOE says rebates are available "in select states" and sends people to their
 state energy office. `energy federal --state <ST>` shows the status read on
 the state's own page for California, Georgia, New Mexico, Oregon and
-Wisconsin (2026-10-15), and any HOMES or HEEHR entries in the snapshot for
-other states. For any other state, the status is unknown here.
+Wisconsin (2026-11-29), and any HOMES or HEEHR entries in the snapshot for
+other states. For any other state, the status is unknown here. When a
+state's page opens a program only for some items (Georgia's HEAR: wiring
+and panels with a Home Efficiency Rebates project), `energy incentives`
+shows the program's other items as paused.
 
 ## Live data
 

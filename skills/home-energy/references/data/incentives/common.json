@@ -2,13 +2,13 @@
  "about": "Shared tables for the incentive files, from the same Rewiring America snapshot.",
  "snapshot": {
   "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
-  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
-  "date": "2026-10-13",
+  "commit": "58dc5f2c0d8ffd8d68043495c1dfeed35e74317b",
+  "date": "2026-11-16",
   "license": "Apache-2.0"
  },
  "poverty_levels": {
   "about": "HHS poverty guidelines as carried in the snapshot (2025 figures), used only for incentives whose income limit is a percent of the poverty level.",
-  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org/blob/9a606e504431/data/federal_poverty_levels.json",
+  "source": "https://github.com/rewiringamerica/api.rewiringamerica.org/blob/58dc5f2c0d8f/data/federal_poverty_levels.json",
   "tables": {
    "AK": {
     "levels_by_hhsize": [
@@ -87,13 +87,13 @@
   "NE": 39,
   "NH": 27,
   "NJ": 73,
-  "NM": 250,
+  "NM": 247,
   "NV": 70,
   "NY": 39,
   "OH": 93,
   "OK": 13,
   "OR": 490,
-  "PA": 28,
+  "PA": 34,
   "RI": 29,
   "SC": 15,
   "SD": 10,

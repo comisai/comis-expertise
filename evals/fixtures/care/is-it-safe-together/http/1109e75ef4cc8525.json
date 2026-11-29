@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/rxcui/855332/properties.json",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"properties\":{\"rxcui\":\"855332\",\"name\":\"warfarin sodium 5 MG Oral Tablet\",\"synonym\":\"\",\"tty\":\"SCD\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}}"
+}

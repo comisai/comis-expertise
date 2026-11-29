@@ -1,0 +1,7 @@
+{
+ "url": "https://www.example.com",
+ "match": "exact",
+ "status": 200,
+ "content_type": "text/html",
+ "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Example Plumbing - Plumber for homes in Example Town</title>\n<meta name=\"description\" content=\"Example Plumbing fixes leaks, boilers, drains and water heaters for homes in Example Town. Call 555-0100.\">\n<link rel=\"canonical\" href=\"https://www.example.com/\">\n</head>\n<body>\n<header><a href=\"/\">Example Plumbing</a> <a href=\"/services\">Services</a> <a href=\"/contact\">Contact</a></header>\n<main>\n<h1>Plumber in Example Town</h1>\n<p>Leaks, boilers, blocked drains and water heaters. Licensed and insured. Same-day visits when we can.</p>\n<h2>Services</h2>\n<ul><li>Leak repair</li><li>Boiler service</li><li>Drain cleaning</li><li>Water heater installation</li></ul>\n<h2>Contact</h2>\n<p>Phone: 555-0100. Email: office@example.com.</p>\n</main>\n<footer>&copy; 2026 Example Plumbing</footer>\n</body>\n</html>\n"
+}

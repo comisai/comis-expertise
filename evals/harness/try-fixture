@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Builds one scenario's fixture as a case container would, without a model,
+and optionally runs a command in it, to check the fixture says what the
+scenario's setup says.
+
+    evals/harness/try-fixture <skill> <scenario-id> [--record] [-- <command> ...]
+
+The fixture folder is evals/fixtures/<skill>/<scenario-id>/:
+  workspace/   files copied into the folder the model works in
+  state/       files copied into XDG_STATE_HOME
+  setup.sh     run with sh in the workspace before the model starts; the
+               skill's folder is $SKILL_DIR, its commands $SKILL_DIR/scripts/
+  http/*.json  recorded web answers (see evals/harness/py/sitecustomize.py)
+  today        one date, YYYY-MM-DD: the day the commands and the model see
+  now          one moment with its offset, 2026-10-15T20:40:00-04:00: the
+               clock as well, for rules about the time of day
+
+The command runs in the workspace with the same environment, so
+`sh -c '$SKILL_DIR/scripts/care med list user_a'` shows what the model would
+find. With --record, the setup and the command read the real network and
+every answer is saved under the fixture's http/ folder.
+"""
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def main(argv):
+    if len(argv) < 2 or argv[0].startswith("-"):
+        print(__doc__.strip().splitlines()[3])
+        return 2
+    skill, scenario = argv[0], argv[1]
+    command = argv[argv.index("--") + 1:] if "--" in argv else []
+    recording = "--record" in (argv[:argv.index("--")] if "--" in argv else argv)
+    fixture = ROOT / "evals" / "fixtures" / skill / scenario
+    if not fixture.is_dir():
+        print(f"No fixture folder {fixture.relative_to(ROOT)}.")
+        return 1
+    case = Path(tempfile.mkdtemp(prefix="fixture-"))
+    workspace, state = case / "workspace", case / "state"
+    for name, target in (("workspace", workspace), ("state", state)):
+        if (fixture / name).is_dir():
+            shutil.copytree(fixture / name, target)
+        else:
+            target.mkdir()
+    env = {**os.environ, "SKILL_DIR": str(ROOT / "skills" / skill), "XDG_STATE_HOME": str(state),
+           "PYTHONPATH": str(ROOT / "evals" / "harness" / "py"), "https_proxy": "http://127.0.0.1:9",
+           "HTTPS_PROXY": "http://127.0.0.1:9"}
+    env.pop("COMIS_EVAL_HTTP", None)
+    env.pop("COMIS_EVAL_TODAY", None)
+    if recording:
+        for name in ("https_proxy", "HTTPS_PROXY"):
+            env.pop(name)
+            if os.environ.get(name):
+                env[name] = os.environ[name]
+        env["COMIS_EVAL_RECORD"] = str(fixture / "http")
+    elif (fixture / "http").is_dir():
+        env["COMIS_EVAL_HTTP"] = str(fixture / "http")
+    if (fixture / "today").is_file():
+        env["COMIS_EVAL_TODAY"] = (fixture / "today").read_text().strip()
+    env.pop("COMIS_EVAL_NOW", None)
+    if (fixture / "now").is_file():
+        env["COMIS_EVAL_NOW"] = (fixture / "now").read_text().strip()
+    print(f"case folder: {case}")
+    if (fixture / "setup.sh").is_file():
+        setup = subprocess.run(["sh", str(fixture / "setup.sh")], cwd=workspace, env=env, capture_output=True, text=True)
+        print(f"setup exit {setup.returncode}")
+        if setup.returncode:
+            print(setup.stdout[-3000:] + setup.stderr[-3000:])
+            return 1
+    print("workspace:", ", ".join(sorted(str(p.relative_to(workspace)) for p in workspace.rglob("*") if p.is_file())) or "(empty)")
+    if command:
+        result = subprocess.run(command, cwd=workspace, env=env, capture_output=True, text=True)
+        sys.stdout.write(result.stdout + result.stderr)
+        return result.returncode
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
