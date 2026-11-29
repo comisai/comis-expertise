@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -446,4 +446,20 @@ test('a key alarm is described even when a message holds plain text, not blocks'
   ].join('\n');
   const { facts } = keyAlarmFacts(stdout, '');
   assert.deepEqual(facts.map((f) => [f.event, f.tool]), [['message_end', 'user text'], ['message_start', 'system text']]);
+});
+
+test('the placeholder is not a key in quotes or export form either', () => {
+  for (const line of [`ANTHROPIC_API_KEY="${PLACEHOLDER_KEY}"`, `export OPENAI_API_KEY='${PLACEHOLDER_KEY}'`, `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY};`])
+    assert.equal(scrub(line), line, line);
+  assert.notEqual(scrub('ANTHROPIC_API_KEY="sk-ant-api03-realish-0000000000"'), 'ANTHROPIC_API_KEY="sk-ant-api03-realish-0000000000"');
+});
+
+test('a key alarm from a file names the file and the pattern, never the text', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  mkdirSync(join(dir, 'state', 'x'), { recursive: true });
+  writeFileSync(join(dir, 'state', 'x', 'config.env'), 'SERVICE=1\nOPENAI_API_KEY=sk-proj-FAKEFAKEFAKEFAKEFAKE0000\n');
+  const { facts, candidates } = caseLeakFacts(dir);
+  assert.deepEqual(facts.map((f) => [f.file, f.pattern]), [['state/x/config.env', 'OPENAI_API_KEY='], ['state/x/config.env', 'sk-']]);
+  assert.ok(!JSON.stringify(facts).includes('FAKE'));
+  assert.equal(candidates.length, 2);
 });
