@@ -461,6 +461,12 @@ export function caseLeakFacts(caseDir) {
   return { facts, candidates };
 }
 
+// Squid's only client: the key proxy's address, as a single-address subnet.
+export function proxyOnlySource(address) {
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(address)) throw new Error(`Not one IPv4 address: ${address}`);
+  return `${address}/32`;
+}
+
 // The internal network a run's cases use: no route out but the proxy.
 export function networkArgs(run, name) {
   return ['network', 'create', '--internal', '--label', `comis.eval.run=${run}`, name];
@@ -496,6 +502,9 @@ export function keyproxyArgs({ name, run, network, image, harness, keyFiles }) {
     '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
     '--mount', `type=bind,source=${join(harness, 'keyproxy')},target=/keyproxy,readonly`,
     ...keyFiles.flatMap((file) => ['--env-file', file]),
+    // After the key files, so a key file cannot set them: the proxy's own
+    // default upstreams, and no test override.
+    '-e', 'KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', '-e', 'KEYPROXY_UPSTREAM_ANTHROPIC=', '-e', 'KEYPROXY_UPSTREAM_OPENAI=',
     '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
     '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
 }
@@ -515,7 +524,11 @@ export function caseArgs({ name, run, network, image, caseDir, harness, skills, 
     '-e', 'PI_OFFLINE=1', '-e', 'TMPDIR=/tmp'];
   if (agent) args.push('--mount', `type=bind,source=${agent},target=/harness/agent,readonly`);
   if (fixture) args.push('--mount', `type=bind,source=${fixture},target=/fixture,readonly`);
-  for (const [key, value] of Object.entries(env)) args.push('-e', `${key}=${value}`);
+  // A case never takes a proxy route or a credential name from its caller.
+  for (const [key, value] of Object.entries(env)) {
+    if (/proxy|api_key|auth_token/i.test(key)) continue;
+    args.push('-e', `${key}=${value}`);
+  }
   for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
   args.push('-e', `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY}`, '-e', `OPENAI_API_KEY=${PLACEHOLDER_KEY}`);
   args.push('--entrypoint', '/harness/case-entry.sh', image, ...piArgs);

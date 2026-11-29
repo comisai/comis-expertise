@@ -23,7 +23,7 @@ import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
-  keyproxyArgs, providerConfig, caseLeakFacts,
+  keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -195,7 +195,7 @@ function startNetwork() {
   chmodSync(confDir, 0o755);
   cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
   const conf = join(confDir, 'squid.conf');
-  writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), `${address}/32`), { mode: 0o644 });
+  writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), proxyOnlySource(address)), { mode: 0o644 });
   const outbound = `${run}-out`;
   docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
   cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
@@ -255,8 +255,8 @@ function startLocalModel(model) {
   return { digest, agent };
 }
 
-// One container run of Pi. The key file goes to docker as --env-file and is
-// never read here. Every model call goes in the ledger as it ends, and the
+// One container run of Pi. The case holds only a placeholder key; the key
+// files stay with the key proxy, and this runner never reads them. Every model call goes in the ledger as it ends, and the
 // container is stopped when the next call could pass the case's budget.
 // Routing runs stop after the first SKILL.md read.
 function runPi({ name, caseId, role, model, budget, skills, fixture, caseDir, piArgs, stopOnSkillRead = false, agent }) {
