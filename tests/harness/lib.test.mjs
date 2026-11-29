@@ -383,3 +383,10 @@ test('a case that does not fit waits while others run, and is refused only when 
   assert.equal(admit(189.5, 0, 0.61, 190), 'refuse');
   assert.equal(admit(189.5, 0.61, 0.61, 190), 'refuse');  // would not fit even with nothing in flight
 });
+
+test('"sk-" inside an ordinary word is not a key', () => {
+  const urls = 'https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/ '
+    + 'https://example.com/articles/risk-and-security/control-panel-security/two-factor-authentication';
+  assert.equal(scrub(urls), urls);
+  assert.equal(scrub('key=sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123 and "sk-ant-api03-abcdefghij"'), 'key=[redacted] and "[redacted]"');
+});
