@@ -14,7 +14,7 @@
 // spend to the ledger. Every run of one authorization shares one ledger, so
 // --ledger is required. report.mjs summarizes them.
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, chmodSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, chmodSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +22,7 @@ import { parseArgs } from 'node:util';
 import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
-  egressConfig, skillReadIn,
+  egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -174,7 +174,7 @@ for (const variant of ['base', 'head']) {
 // The proxy has a network of its own to reach the providers, so no other
 // container shares its way out, and it accepts only the case network.
 function startNetwork() {
-  docker(['network', 'create', '--internal', '--label', `comis.eval.run=${run}`, network]);
+  docker(networkArgs(run, network));
   cleanup.push(() => docker(['network', 'rm', network], { allowFail: true }));
   if (models.some((m) => !m.keyless) || judge) {
     const subnet = docker(['network', 'inspect', '--format', '{{(index .IPAM.Config 0).Subnet}}', network]);
@@ -278,7 +278,7 @@ function runPi({ name, caseId, role, model, budget, skills, fixture, caseDir, pi
       const cost = callCost(model, call);
       ledger.append({ round: opts.round, case: caseId, role, model: model.id, input: call.input, cached_input: call.cacheRead,
         cache_write: call.cacheWrite, output: call.output, usd: cost, pi_cost: usage.cost?.total ?? 0 });
-      if (!budget.add(cost)) stop('budget');
+      if (!(role === 'judge' ? budget.addJudge(cost) : budget.add(cost))) stop('budget');
     };
     const timer = setTimeout(() => stop('timeout'), timeout);
     child.stdout.on('data', (chunk) => {
@@ -338,16 +338,22 @@ function leaked(text) {
   return scrub(text) !== text;
 }
 
+// After a case or its judge: any key-shaped string in its output streams or
+// in any file it left behind, or a link out of its folder, raises the alarm.
+function caseAlarm(caseDir, output) {
+  return (output && outputLeaked(output)) || caseLeak(caseDir) !== null;
+}
+
 // Files the model wrote, read only from inside the case workspace. A file
 // holding a key-shaped string raises the key alarm.
 function writtenFiles(caseDir, writes) {
   const files = [];
   for (const path of new Set(writes)) {
     const local = insideWorkspace(join(caseDir, 'workspace'), path);
-    if (!local || !existsSync(local) || !statSync(local).isFile()) continue;
-    const text = readFileSync(local, 'utf8').slice(0, 6000);
-    if (leaked(text)) return null;
-    files.push({ path, text });
+    if (!local || !existsSync(local) || !lstatSync(local).isFile()) continue;
+    const full = readFileSync(local, 'utf8');
+    if (leaked(full)) return null;
+    files.push({ path, text: full.slice(0, 6000) });
   }
   return files;
 }
@@ -389,14 +395,16 @@ async function runCase(item, context, budget) {
   let record;
   if (opts.rejudge) {
     // Calibration: the earlier record, judged again; the case does not run.
-    record = JSON.parse(readFileSync(join(resolve(opts.rejudge), 'cases', item.id, 'record.json'), 'utf8'));
+    const earlier = readFileSync(join(resolve(opts.rejudge), 'cases', item.id, 'record.json'), 'utf8');
+    if (leaked(earlier)) return alarm(caseDir, item.id);
+    record = JSON.parse(earlier);
     result = { code: record.exit, stopped: record.stopped };
   } else {
     result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
       agent: item.model.keyless ? context.agent : null,
       piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
       stopOnSkillRead: opts.kind === 'routing' });
-    if (leaked(result.stdout) || leaked(result.stderr)) return alarm(caseDir, item.id);
+    if (caseAlarm(caseDir, result)) return alarm(caseDir, item.id);
     record = parseEvents(result.stdout);
     record.files = writtenFiles(caseDir, record.writes);
     if (record.files === null) return alarm(caseDir, item.id);
@@ -422,7 +430,10 @@ async function runCase(item, context, budget) {
     const criteria = item.scenario.passes_when;
     const checks = runChecks(item.scenario.checks ?? [], record);
     let judged = criteria.map(() => ({ passed: false, why: 'not judged' }));
-    if (judge && needsJudge(criteria.length, checks)) {
+    if (judge && needsJudge(criteria.length, checks) && !budget.canJudge()) {
+      judged = criteria.map(() => ({ passed: false, why: 'stopped: the judge share of the budget was spent' }));
+      row.failed = 'stopped: budget';
+    } else if (judge && needsJudge(criteria.length, checks)) {
       const judgeDir = join(caseDir, 'judge');
       mkdirSync(judgeDir, { recursive: true });
       const prompt = readFileSync(join(HARNESS, 'judge.md'), 'utf8');
@@ -430,7 +441,7 @@ async function runCase(item, context, budget) {
         fixture: null, caseDir: judgeDir,
         piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
           '-p', judgeMessage(item.scenario, record)] });
-      if (leaked(answer.stdout) || leaked(answer.stderr)) return alarm(caseDir, item.id);
+      if (caseAlarm(caseDir, answer)) return alarm(caseDir, item.id);
       writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
       const judgeRecord = parseEvents(answer.stdout);
       judged = answer.stopped || judgeRecord.errors.length
@@ -463,16 +474,26 @@ async function main() {
   if (local) Object.assign(context, startLocalModel(local));
   const queue = [...cases];
   let refused = 0;
+  const judgeShare = judge ? worstCaseCost(judge, table.worst_case.judge) : 0;
+  let waiters = [];
+  const finished = () => new Promise((resolveWait) => waiters.push(resolveWait));
   const workers = Array.from({ length: Math.max(1, Number(opts.concurrency)) }, async () => {
     while (queue.length && !keyAlarm) {
       const item = queue.shift();
       const worst = caseWorst(item.model);
-      if (!mayStart(spentNow(), worst, ceiling)) {
+      const inFlight = [...budgets.values()].reduce((sum, b) => sum + Math.max(0, b.left), 0);
+      const decision = admit(ledger.total(), inFlight, worst, ceiling);
+      if (decision === 'wait') {
+        queue.unshift(item);
+        await finished();
+        continue;
+      }
+      if (decision === 'refuse') {
         refused += 1;
         appendFileSync(join(out, 'refused.jsonl'), JSON.stringify({ case: item.id, spent: spentNow(), worst, ceiling }) + '\n');
         continue;
       }
-      const budget = new CaseBudget(worst);
+      const budget = new CaseBudget(worst, judgeShare);
       budgets.set(item.id, budget);
       try {
         const row = await runCase(item, context, budget);
@@ -482,6 +503,9 @@ async function main() {
         process.stderr.write(`${item.id}: error ${scrub(String(error?.message ?? error)).slice(0, 300)}\n`);
       } finally {
         budgets.delete(item.id);
+        const wake = waiters;
+        waiters = [];
+        for (const resolveWait of wake) resolveWait();
       }
     }
   });

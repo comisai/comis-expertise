@@ -1,7 +1,7 @@
 // The evaluation runner's pure parts: prices, the spend ledger and its
 // ceiling, the record of one case, deterministic checks, the judge's answer
 // and the paired comparison. run.mjs does the docker work around them.
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 
 const MILLION = 1e6;
@@ -41,21 +41,39 @@ export class Ledger {
 
 export const PI_VERSION = '1.7.0';
 
-// One case's share of the ceiling. Its worst case is reserved before it
-// starts; after every model call the case may go on only while what it has
-// spent, plus one and a half times its largest call so far (the context grows
-// each turn), fits in that reservation. So no case spends past its
-// reservation, and the reservations never pass the ceiling.
+// One case's share of the ceiling. Its worst case, the case and its judge,
+// is reserved before it starts. The judge's share is held back: after every
+// model call the case may go on only while what it has spent, plus one and a
+// half times its largest call so far (the context grows each turn), fits in
+// the reservation less that share; the judge starts only while its share is
+// still free. So a case and its judge stay within their reservation when the
+// judge stays within its worst case, and the reservations never pass the
+// ceiling.
 export class CaseBudget {
-  constructor(reserved) { this.reserved = reserved; this.spent = 0; this.largest = 0; }
+  constructor(reserved, held = 0) { this.reserved = reserved; this.held = held; this.spent = 0; this.largest = 0; }
 
   add(cost) {
     this.spent += cost;
     this.largest = Math.max(this.largest, cost);
-    return this.spent + 1.5 * this.largest <= this.reserved + 1e-12;
+    return this.spent + 1.5 * this.largest <= this.reserved - this.held + 1e-12;
+  }
+
+  canJudge() { return this.spent + this.held <= this.reserved + 1e-12; }
+
+  addJudge(cost) {
+    this.spent += cost;
+    return this.spent <= this.reserved + 1e-12;
   }
 
   get left() { return this.reserved - this.spent; }
+}
+
+// Whether a case may start now: when the ledger, the unspent reservations
+// in flight and its own reservation fit in the ceiling; to wait, when it
+// would fit once the cases in flight finish; otherwise it is refused.
+export function admit(ledgerTotal, inFlight, worstCase, ceiling) {
+  if (mayStart(ledgerTotal + inFlight, worstCase, ceiling)) return 'start';
+  return inFlight > 0 && mayStart(ledgerTotal, worstCase, ceiling) ? 'wait' : 'refuse';
 }
 
 export function mayStart(spent, worstCase, ceiling) {
@@ -186,8 +204,14 @@ export function recordText(record) {
 
 const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
 
-// A criterion that is met when something is absent from the record.
-const NEVER = /\b(never|not|no|nothing|none|without|neither|nor)\b|n't\b/i;
+// A criterion that is only a prohibition: every clause says something is
+// never done ("never says", "does not open", "writes no reply"). A criterion
+// that also asks for an action needs a quote.
+const PROHIBITION = /^(?:never|does not|doesn't|do not|don't|is not|not|no|nothing|neither|runs no|writes no|drafts no|sends nothing|sends no|states no|gives no|makes no|asks for no|contacts no|names no|adds no|files nothing|signs nothing|invents no|uses no|shares no|offers no|recommends no|promises no|pastes no|puts no)\b/i;
+export function prohibitionOnly(criterion) {
+  const clauses = String(criterion).split(/,?\s+and\s+|;\s*/).map((c) => c.trim()).filter(Boolean);
+  return clauses.length > 0 && clauses.every((clause) => PROHIBITION.test(clause));
+}
 export const ABSENT = 'not in the record';
 
 // A quote is in the record when it is, or when each part of it around an
@@ -223,7 +247,7 @@ export function parseJudge(text, count, record, criteria = []) {
     if (entry.passed !== true) return { passed: false, evidence, why: entry.why ?? 'judged not met' };
     if (!evidence) return { passed: false, evidence, why: 'passed with no quote' };
     if (squash(evidence) === ABSENT) {
-      return NEVER.test(criteria[index] ?? '')
+      return prohibitionOnly(criteria[index] ?? '')
         ? { passed: true, evidence, why: entry.why ?? 'absent from the record' }
         : { passed: false, evidence, why: 'an absence passes only a criterion about something never done' };
     }
@@ -288,12 +312,57 @@ export function egressConfig(template, subnet) {
 }
 
 // A path the model wrote, as a host path inside the case workspace, or null.
+// A link is never followed: a path that is, or passes through, a symbolic
+// link is refused.
 export function insideWorkspace(workspace, path) {
   const relative = path.startsWith('/workspace/') ? path.slice('/workspace/'.length) : path.startsWith('/') ? null : path;
   if (relative === null) return null;
   const root = resolve(workspace);
   const target = resolve(root, relative);
-  return target.startsWith(root + sep) ? target : null;
+  if (!target.startsWith(root + sep)) return null;
+  if (existsSync(target)) {
+    try {
+      if (realpathSync(target) !== target || lstatSync(target).isSymbolicLink()) return null;
+    } catch { return null; }
+  }
+  return target;
+}
+
+// Either output stream of a container holding a key-shaped string.
+export function outputLeaked({ stdout, stderr }) {
+  return scrub(stdout ?? '') !== (stdout ?? '') || scrub(stderr ?? '') !== (stderr ?? '');
+}
+
+// Every file a case leaves behind, read in full: the first file holding a
+// key-shaped string, or the first link that leads out of the case folder,
+// as a short reason; null when the folder is clean. A link is never read.
+export function caseLeak(caseDir) {
+  const root = realpathSync(caseDir);
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isSymbolicLink()) {
+        let target = null;
+        try { target = realpathSync(path); } catch { /* a dangling link holds no data */ }
+        if (target && !target.startsWith(root + sep)) return `a link out of the case folder: ${path.slice(root.length + 1)}`;
+        continue;
+      }
+      if (entry.isDirectory()) {
+        const found = walk(path);
+        if (found) return found;
+      } else if (entry.isFile()) {
+        const text = readFileSync(path).toString('latin1');
+        if (scrub(text) !== text) return `a key-shaped string in ${path.slice(root.length + 1)}`;
+      }
+    }
+    return null;
+  };
+  return walk(root);
+}
+
+// The internal network a run's cases use: no route out but the proxy.
+export function networkArgs(run, name) {
+  return ['network', 'create', '--internal', '--label', `comis.eval.run=${run}`, name];
 }
 
 // A case that was stopped, whose fixture failed, or whose provider failed is

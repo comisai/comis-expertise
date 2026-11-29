@@ -45,10 +45,11 @@ describes.
    network of its own that no other container joins. A skill command that
    reads the web gets the fixture's recorded answer or a refusal.
 6. **Record.** Pi's JSON events, the commands, reads and writes, the files
-   written (read only from inside the case workspace), the final answer and
-   the provider's usage, under `<out>/cases/<case>/`. A key-shaped string in
-   any output of a case or its judge, or in a file it wrote, stops the run
-   and keeps nothing from that case.
+   written (read only from inside the case workspace, never through a link),
+   the final answer and the provider's usage, under `<out>/cases/<case>/`.
+   After a case and after its judge, both output streams and every file in
+   the case folder are read in full: a key-shaped string anywhere, or a link
+   out of the folder, stops the run and keeps nothing from that case.
 7. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
 
 A routing case lists all skills and stops at the first `SKILL.md` the model
@@ -61,8 +62,10 @@ with given flags (`command`, `has`), a command never run (`not_command`), a
 file written or not (`wrote`, `not_wrote`), a phrase in the answer or not
 (`answer_has`, `answer_not`), or `any` of several. The judge (Pi with no
 tools, `judge.md`) decides the rest. It must quote the record for every
-criterion it passes, the quote must be in the record, and it never sees the
-arm or the model. A case passes when every criterion passes. A case that was stopped (time,
+criterion it passes, and the quote must be in the record, or, for a
+criterion that is only a prohibition (every clause says something is never
+done), it may write `not in the record`. It never sees the arm or the
+model. A case passes when every criterion passes. A case that was stopped (time,
 budget), whose fixture setup failed, or whose provider failed is a fail and
 gets no judge call. Only scenarios with a result on both arms are compared;
 the report lists the rest, and the cases refused or not run.
@@ -74,11 +77,14 @@ every run under one authorization shares one ledger. Before each case the
 runner reserves the case's worst case (`models.json`, the case and its
 judge) and refuses the case if the ledger's total, the unspent part of the
 reservations of the cases in flight and this reservation would pass the
-ceiling. Each model call goes in the ledger as it ends, priced at the list
-prices in `models.json` beside the cost Pi reports, and the container is
-stopped as soon as what the case has spent plus one and a half times its
-largest call would pass its reservation. So the ledger never passes the
-ceiling. A run that refused or could not run any case exits 4; a key alarm
+ceiling; a case that would fit once the cases in flight finish waits for
+them. Each model call goes in the ledger as it ends, priced at the list
+prices in `models.json` beside the cost Pi reports. The judge's share of the
+reservation is held back: the case container is stopped as soon as what it
+has spent plus one and a half times its largest call would pass the
+reservation less that share, and the judge starts only while its share is
+free. So the ledger stays within the ceiling as long as no single call
+passes the worst case in `models.json`. A run that refused or could not run any case exits 4; a key alarm
 exits 3.
 
 ## Running
