@@ -1,6 +1,6 @@
 ---
 name: small-business
-description: "Small business back office: unpaid invoices, customer messages, reviews, local search."
+description: "Small business: unpaid invoices, customer messages, replying to reviews, local search."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

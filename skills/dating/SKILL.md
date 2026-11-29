@@ -1,6 +1,6 @@
 ---
 name: dating
-description: "Consent-first dating help: profiles, respectful drafts, scam checks, date safety."
+description: "Consent-first dating: first messages, profiles, scam checks, first-date safety plans."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

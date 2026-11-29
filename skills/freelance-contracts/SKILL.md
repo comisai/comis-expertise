@@ -1,6 +1,6 @@
 ---
 name: freelance-contracts
-description: "Freelance agreements and SOWs, risky clauses, rates and late invoices."
+description: "Freelance agreements and SOWs, risky clauses, rates, chasing late client invoices."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"
