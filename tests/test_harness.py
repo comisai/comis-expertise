@@ -69,6 +69,18 @@ class RunnerTest(unittest.TestCase):
                          ["r-m-care-chest-pain-base-0", "r-m-care-is-it-safe-together-head-0"])
         self.assertAlmostEqual(plan["worst_case_usd"], 2 * 0.09, places=6)
 
+    def test_a_large_dry_run_prints_all_of_its_plan(self):
+        out = tempfile.mkdtemp()
+        result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "big",
+                                 "--out", out, "--image", "none",
+                                 "--models", "claude-haiku-5-5,claude-sonnet-5-5,gpt-6-luna,claude-opus-5-5",
+                                 "--base", "HEAD", "--head", "HEAD", "--ceiling", "190", "--judge", "claude-sonnet-5-5",
+                                 "--ledger", str(Path(out) / "ledger.jsonl"), "--dry-run"],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertGreater(len(plan["cases"]), 1000)
+
     def test_a_dry_run_lists_cases_and_their_worst_case_cost(self):
         out = tempfile.mkdtemp()
         result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "t",
