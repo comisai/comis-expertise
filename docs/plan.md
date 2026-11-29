@@ -136,7 +136,7 @@ Skills with dated figures refuse dates outside them. Each skill's
 | `personal-finance` | Social Security rules 2026 and 2027 (earnings test 2026); CPI-U to 2026-09 | each autumn (SSA's notice); CPI-U monthly |
 | `consumer-debt` | student-loan rules to 2027-06-30; other rules to 2027-12-31 | on each Education Department or court action; yearly |
 | `legal-self-help` | rules to 2027-12-31; CCPA threshold for 2026 | each January (CCPA thresholds); small-claims limits yearly |
-| `homeowner` | conforming limits 2025 and 2026; HMDA years to 2025 | each November (FHFA); yearly (HMDA) |
+| `homeowner` | conforming limits 2025 to 2027; HMDA years to 2025 | each November (FHFA); yearly (HMDA) |
 | `care` | endpoint list to 2027-10-31 | yearly: terms, limits and one call per endpoint |
 | `health-appeals` | notices dated 2026-01-01 to 2027-12-31 | each year (Medicare thresholds, new state laws) |
 | `travel`, `claims`, `estate`, `trades-office`, `real-estate`, `freelance-contracts` | to 2027-12-31 | yearly re-reading of the cited texts |
