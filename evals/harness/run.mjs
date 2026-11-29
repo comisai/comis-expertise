@@ -22,7 +22,7 @@ import { parseArgs } from 'node:util';
 import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
-  egressConfig,
+  egressConfig, skillReadIn,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -296,7 +296,7 @@ function runPi({ name, caseId, role, model, budget, skills, fixture, caseDir, pi
         if (!stopOnSkillRead) continue;
         if (event.type === 'turn_end' && ++turns >= ROUTING_TURNS) stop('three turns');
         if (event.type === 'message_end' && event.message?.role === 'assistant'
-          && (event.message.content ?? []).some((b) => b.type === 'toolCall' && b.name === 'read' && /\/SKILL\.md$/.test(b.arguments?.path ?? '')))
+          && (event.message.content ?? []).some((b) => b.type === 'toolCall' && skillReadIn(b)))
           stop('read a SKILL.md');
       }
     });

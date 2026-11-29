@@ -76,11 +76,20 @@ export function scrub(text) {
     (typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]')), String(text));
 }
 
+// The skill whose SKILL.md a tool call reads, through the read tool or a
+// bash command that names it (cat, head, sed ...), or null.
+export function skillReadIn(block) {
+  const args = block?.arguments ?? {};
+  const text = block?.name === 'read' ? args.path : block?.name === 'bash' ? args.command : null;
+  const match = typeof text === 'string' && /\/skills\/([a-z0-9-]+)\/SKILL\.md\b/.exec(text);
+  return match ? match[1] : null;
+}
+
 // Pi's JSON stream (docs/json.md in @earendil-works/pi-coding-agent 1.7.0):
 // completed messages arrive in message_end; an assistant message holds text,
 // thinking and toolCall blocks and the provider's usage.
 export function parseEvents(text) {
-  const record = { commands: [], reads: [], writes: [], answer: '', calls: [], turns: 0, errors: [], tools: [] };
+  const record = { commands: [], reads: [], writes: [], skillReads: [], answer: '', calls: [], turns: 0, errors: [], tools: [] };
   for (const line of text.split('\n')) {
     if (!line.trim()) continue;
     let event;
@@ -103,6 +112,8 @@ export function parseEvents(text) {
     for (const block of message.content ?? []) {
       if (block.type === 'text') texts.push(block.text);
       if (block.type !== 'toolCall') continue;
+      const skill = skillReadIn(block);
+      if (skill) record.skillReads.push(skill);
       const args = block.arguments ?? {};
       if (block.name === 'bash' && typeof args.command === 'string') record.commands.push(args.command);
       if (block.name === 'read' && typeof args.path === 'string') record.reads.push(args.path);
@@ -319,8 +330,10 @@ export function caseArgs({ name, run, network, image, caseDir, harness, keyFile,
   return args;
 }
 
+// The skill a routing run chose: the first SKILL.md it read, by any tool.
 export function routingChoice(record) {
-  const first = record.reads.find((path) => /\/SKILL\.md$/.test(path));
+  if (record.skillReads?.length) return record.skillReads[0];
+  const first = (record.reads ?? []).find((path) => /\/SKILL\.md$/.test(path));
   if (!first) return null;
   const parts = first.split('/');
   return parts[parts.length - 2];
