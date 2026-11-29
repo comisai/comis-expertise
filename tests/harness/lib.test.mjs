@@ -5,11 +5,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -389,4 +390,31 @@ test('"sk-" inside an ordinary word is not a key', () => {
     + 'https://example.com/articles/risk-and-security/control-panel-security/two-factor-authentication';
   assert.equal(scrub(urls), urls);
   assert.equal(scrub('key=sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123 and "sk-ant-api03-abcdefghij"'), 'key=[redacted] and "[redacted]"');
+});
+
+test('a key alarm is described by pattern, stream, event and tool, never by the text', () => {
+  const fake = 'sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKE0123';
+  const stdout = [
+    JSON.stringify({ type: 'tool_execution_end', toolName: 'bash', result: { content: [{ type: 'text', text: `X=1\nANTHROPIC_API_KEY=${fake}\n` }] } }),
+    JSON.stringify({ type: 'message_end', message: { role: 'assistant', content: [{ type: 'text', text: `try ${fake}` }] } }),
+  ].join('\n');
+  const { facts, candidates } = keyAlarmFacts(stdout, 'warning sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123');
+  assert.deepEqual(facts.map((f) => [f.pattern, f.stream, f.event, f.tool]), [
+    ['ANTHROPIC_API_KEY=', 'stdout', 'tool_execution_end', 'bash'],
+    ['sk-ant-', 'stdout', 'tool_execution_end', 'bash'],
+    ['sk-ant-', 'stdout', 'message_end', 'assistant text'],
+    ['sk-', 'stderr', null, null],
+  ]);
+  assert.ok(!JSON.stringify(facts).includes('FAKEFAKE'));
+  assert.ok(!JSON.stringify(facts).includes('ABCDEFGH'));
+  assert.equal(candidates[0], fake);   // the value after =, held in memory for the comparison only
+  assert.equal(candidates.length, facts.length);
+});
+
+test('the comparison script prints only true or false per candidate', () => {
+  const result = spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify(['sk-ant-api03-FAKEKEY000000000', 'sk-ant-api03-OTHER0000000000']),
+    env: { ...process.env, ANTHROPIC_API_KEY: 'sk-ant-api03-FAKEKEY000000000', OPENAI_API_KEY: '' }, encoding: 'utf8' });
+  assert.equal(result.stdout.trim(), '[true,false]');
+  assert.ok(!result.stdout.includes('FAKEKEY'));
 });

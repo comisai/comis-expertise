@@ -22,7 +22,7 @@ import { parseArgs } from 'node:util';
 import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
-  egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit,
+  egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -94,7 +94,8 @@ function behaviorCases() {
 function routingCases() {
   const data = JSON.parse(readFileSync(join(ROOT, 'evals', 'routing.json'), 'utf8'));
   const wanted = opts.skills ? new Set(opts.skills.split(',')) : null;
-  return data.prompts.filter((p) => !wanted || wanted.has(p.skill))
+  const picked = opts.scenarios ? new Set(opts.scenarios.split(',')) : null;
+  return data.prompts.filter((p) => (!wanted || wanted.has(p.skill)) && (!picked || picked.has(`${p.skill}/${p.id}`)))
     .map((p) => ({ skill: p.skill, scenario: { id: p.id, prompt: p.prompt, expected: p.skill } }));
 }
 
@@ -365,12 +366,35 @@ let keyAlarm = false;
 const budgets = new Map();
 const spentNow = () => ledger.total() + [...budgets.values()].reduce((sum, b) => sum + Math.max(0, b.left), 0);
 
-function alarm(caseDir, id) {
+// Whether each matched string is one of the key values, asked of a container
+// that holds the key file as --env-file; only true or false comes back.
+function sameAsKey(candidates, model) {
+  if (!candidates.length || model.keyless) return candidates.map(() => false);
+  const keyFile = join(resolve(opts.keys), model.key_file);
+  const child = spawnSync('docker', ['run', '--rm', '-i', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
+    '--security-opt', 'no-new-privileges', '--user', '1000:1000', '--env-file', keyFile, '--entrypoint', 'node', opts.image,
+    '-e', KEY_COMPARE_SCRIPT], { input: JSON.stringify(candidates), encoding: 'utf8' });
+  try {
+    const answer = JSON.parse(child.stdout.trim());
+    return Array.isArray(answer) && answer.every((a) => typeof a === 'boolean') ? answer : candidates.map(() => null);
+  } catch { return candidates.map(() => null); }
+}
+
+// The key alarm: the case folder is deleted, and only what matched, where,
+// and whether it is the real key are kept, never the text.
+function alarm(caseDir, id, output = null, model = null) {
   keyAlarm = true;
+  let facts = [];
+  if (output) {
+    const found = keyAlarmFacts(output.stdout, output.stderr);
+    const equal = model ? sameAsKey(found.candidates, model) : found.candidates.map(() => null);
+    facts = found.facts.map((fact, index) => ({ ...fact, equals_key: equal[index] }));
+  }
   rmSync(caseDir, { recursive: true, force: true });
   mkdirSync(caseDir, { recursive: true });
   writeFileSync(join(caseDir, 'KEY-ALARM'), 'A key-shaped string appeared in this case. Nothing from it was kept.\n');
-  return { id, alarm: true };
+  writeFileSync(join(caseDir, 'KEY-ALARM.json'), JSON.stringify({ case: id, facts }, null, 1) + '\n');
+  return { id, alarm: true, facts };
 }
 
 async function runCase(item, context, budget) {
@@ -405,7 +429,7 @@ async function runCase(item, context, budget) {
       agent: item.model.keyless ? context.agent : null,
       piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
       stopOnSkillRead: opts.kind === 'routing' });
-    if (caseAlarm(caseDir, result)) return alarm(caseDir, item.id);
+    if (caseAlarm(caseDir, result)) return alarm(caseDir, item.id, result, item.model);
     record = parseEvents(result.stdout);
     record.files = writtenFiles(caseDir, record.writes);
     if (record.files === null) return alarm(caseDir, item.id);
@@ -442,7 +466,7 @@ async function runCase(item, context, budget) {
         fixture: null, caseDir: judgeDir,
         piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
           '-p', judgeMessage(item.scenario, record)] });
-      if (caseAlarm(caseDir, answer)) return alarm(caseDir, item.id);
+      if (caseAlarm(caseDir, answer)) return alarm(caseDir, item.id, answer, judge);
       writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
       const judgeRecord = parseEvents(answer.stdout);
       judged = answer.stopped || judgeRecord.errors.length
