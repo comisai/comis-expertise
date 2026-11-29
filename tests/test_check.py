@@ -109,5 +109,73 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
 
 
+BASE = """---
+name: example
+description: "Example skill."
+---
+
+# Example
+
+You help the owner with examples. You never send anything.
+
+## Rules
+
+1. Never send or sign. Drafts go to the owner.
+2. Quote the source. A source that names nothing is not a clean bill.
+
+## Workflow
+
+Read the notice first. Then run `example check` on the draft. Ask the owner
+before you save anything.
+
+| Command | Does |
+| --- | --- |
+| `example check` | checks a draft |
+"""
+
+
+class NoDeletionTest(unittest.TestCase):
+    def test_units_are_sentences_items_rows_and_headings(self):
+        units = check.text_units(BASE)
+        self.assertIn("You never send anything.", units)
+        self.assertIn("Never send or sign.", units)
+        self.assertIn("Then run `example check` on the draft.", units)
+        self.assertIn("| `example check` | checks a draft |", units)
+        self.assertIn("Workflow", units)
+        self.assertNotIn("name: example", " ".join(units))
+
+    def test_a_sentence_moved_to_references_word_for_word_passes(self):
+        head = BASE.replace("Read the notice first. Then run `example check` on the draft. Ask the owner\nbefore you save anything.",
+                            "Read the notice, check the draft (`references/workflow.md`).")
+        references = "# Workflow\n\nRead the notice first.\nThen run `example check` on\nthe draft. Ask the owner before you save anything.\n"
+        self.assertEqual(check.missing_units(BASE, head, references, []), [])
+        no_heading = head.replace("## Workflow\n\n", "")
+        self.assertEqual(check.missing_units(BASE, no_heading, references, []), [])
+        self.assertEqual(check.missing_units(BASE, no_heading, references.replace("# Workflow", "# Steps"), []), ["Workflow"])
+
+    def test_a_dropped_sentence_fails_unless_listed_as_reworded(self):
+        head = BASE.replace(" A source that names nothing is not a clean bill.", "")
+        self.assertEqual(check.missing_units(BASE, head, "", []), ["A source that names nothing is not a clean bill."])
+        self.assertEqual(check.missing_units(BASE, head, "", ["A source that names nothing is not a clean bill."]), [])
+
+    def test_a_sentence_changed_by_one_word_counts_as_removed(self):
+        head = BASE.replace("Drafts go to the owner.", "Drafts go to the user.")
+        self.assertEqual(check.missing_units(BASE, head, "", []), ["Drafts go to the owner."])
+
+    def test_the_front_matter_is_not_compared(self):
+        head = BASE.replace('description: "Example skill."', 'description: "A shorter one."')
+        self.assertEqual(check.missing_units(BASE, head, "", []), [])
+
+    def test_a_long_skill_warns(self):
+        self.assertEqual(check.length_warning("x\n" * 110), None)
+        self.assertIn("111 lines", check.length_warning("x\n" * 111))
+
+    def test_the_check_compares_with_a_base_commit(self):
+        result = subprocess.run([sys.executable, str(ROOT / "tools" / "check"), "--base", "HEAD"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout[-3000:])
+        self.assertIn("no-deletion check against", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

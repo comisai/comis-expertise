@@ -12,8 +12,10 @@ importer shows the owner, who must then type `override` instead of
 reason the owner reads in the README, and every listed finding must still
 occur, so the README never promises a review that differs from the real one.
 
-Usage: tools/check [--comis <path to a Comis checkout>]
+Usage: tools/check [--comis <path to a Comis checkout>] [--base <git ref>]
 With --comis, a skill whose name a shipped Comis skill already uses fails.
+With --base, every sentence a SKILL.md had at that commit must still be in
+it, or word for word under its references/, or listed in tools/reworded.json.
 """
 
 from __future__ import annotations
@@ -193,18 +195,99 @@ def check_skill(directory: Path, builtins: set[str]) -> tuple[list[str], list[st
     return errors, findings, meta
 
 
+# A SKILL.md keeps rules, the workflow in brief and an index; depth moves to
+# references/. Nothing is deleted on the way: every sentence removed from a
+# SKILL.md must appear word for word under references/, or be listed as
+# deliberately reworded in tools/reworded.json.
+SKILL_LINES = 110
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9`\"(\[*])")
+
+
+def squash(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def text_units(markdown: str) -> list[str]:
+    """The body's headings, table rows, list items and sentences, with
+    whitespace collapsed. The front matter is left out."""
+    body = re.sub(r"^---\r?\n.*?\r?\n---\r?\n", "", markdown, count=1, flags=re.S)
+    units: list[str] = []
+    items: list[str] = []
+
+    def flush():
+        for item in items:
+            units.extend(part for part in (squash(p) for p in SENTENCE_END.split(squash(item))) if part)
+        items.clear()
+
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("```"):
+            flush()
+        elif stripped.startswith("#"):
+            # A heading may move down a level in a reference file; its words must stay.
+            flush()
+            units.append(squash(stripped.lstrip("#")))
+        elif stripped.startswith("|"):
+            flush()
+            if not re.fullmatch(r"[|:\-\s]+", stripped):
+                units.append(squash(stripped))
+        elif LIST_ITEM.match(line):
+            flush()
+            items.append(LIST_ITEM.sub("", line))
+        elif items:
+            items[-1] += " " + stripped
+        else:
+            items.append(stripped)
+    flush()
+    return units
+
+
+def missing_units(base: str, head: str, references: str, reworded: list[str]) -> list[str]:
+    """Units of the base SKILL.md found neither in the head SKILL.md nor,
+    word for word, in its references, nor in the reworded list."""
+    head_text = squash(re.sub(r"^---\r?\n.*?\r?\n---\r?\n", "", head, count=1, flags=re.S))
+    elsewhere = squash(references)
+    allowed = {squash(r) for r in reworded}
+    missing = []
+    for unit in text_units(base):
+        if unit in head_text or unit in elsewhere or unit in allowed or unit in missing:
+            continue
+        missing.append(unit)
+    return missing
+
+
+def length_warning(text: str) -> str | None:
+    lines = len(text.splitlines())
+    return f"SKILL.md is {lines} lines; keep it at {SKILL_LINES} or fewer" if lines > SKILL_LINES else None
+
+
+def base_text(ref: str, path: str) -> str | None:
+    shown = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True)
+    return shown.stdout.decode("utf-8") if shown.returncode == 0 else None
+
+
 def main(argv: list[str]) -> int:
     builtins: set[str] = set()
-    if argv[:1] == ["--comis"] and len(argv) == 2:
-        for path in Path(argv[1], "skills").glob("*/SKILL.md"):
+    options = dict(zip(argv[::2], argv[1::2]))
+    if len(argv) % 2 or not set(options) <= {"--comis", "--base"}:
+        print(__doc__.strip().splitlines()[-5])
+        return 2
+    if "--comis" in options:
+        for path in Path(options["--comis"], "skills").glob("*/SKILL.md"):
             data = front_matter(path.read_text(encoding="utf-8")) or {}
             builtins.add(data.get("name") or path.parent.name)
         if not builtins:
-            print(f"No shipped skills under {argv[1]}/skills.")
+            print(f"No shipped skills under {options['--comis']}/skills.")
             return 2
-    elif argv:
-        print(__doc__.strip().splitlines()[-2])
+    base = options.get("--base")
+    if base and subprocess.run(["git", "rev-parse", "--verify", f"{base}^{{commit}}"], cwd=ROOT,
+                               capture_output=True).returncode:
+        print(f"--base {base} is not a commit.")
         return 2
+    reworded_file = ROOT / "tools" / "reworded.json"
+    reworded = json.loads(reworded_file.read_text(encoding="utf-8")) if reworded_file.exists() else {}
+    changed = moved = 0
     expected = json.loads((ROOT / "tools" / "findings.json").read_text(encoding="utf-8"))
     cores = {name: (ROOT / "core" / name).read_bytes() for name in ("comis_core.py", "comis_net.py")}
     failed = False
@@ -222,6 +305,15 @@ def main(argv: list[str]) -> int:
             errors.append("no LICENSE.md; add the skill to tools/notices.json and run tools/build-notices")
         if (directory / "scripts" / "comis_net.py").exists() and not (directory / "scripts" / "comis_core.py").exists():
             errors.append("scripts/comis_net.py needs scripts/comis_core.py beside it")
+        text = (directory / "SKILL.md").read_text(encoding="utf-8") if (directory / "SKILL.md").is_file() else ""
+        warnings = [w for w in [length_warning(text)] if w]
+        old = base_text(base, f"skills/{directory.name}/SKILL.md") if base else None
+        if old is not None and old != text:
+            changed += 1
+            references = "\n".join(p.read_text(encoding="utf-8") for p in sorted((directory / "references").rglob("*.md")))
+            gone = missing_units(old, text, references, reworded.get(directory.name, []))
+            moved += sum(1 for u in text_units(old) if squash(u) not in squash(text)) - len(gone)
+            errors += [f"removed from SKILL.md and not under references/ word for word: {u}" for u in gone]
         allowed = expected.get(directory.name, {})
         errors += [f"unexpected finding, which makes the owner type override: {f}" for f in findings if f not in allowed]
         errors += [f"tools/findings.json lists a finding that no longer occurs: {f}" for f in allowed if f not in findings]
@@ -230,9 +322,13 @@ def main(argv: list[str]) -> int:
               f"roles {meta.get('roles', '?')}, about {meta.get('list_characters', 0)} skill-list characters")
         for finding in findings:
             print(f"  finding: {finding}")
+        for warning in warnings:
+            print(f"  warning: {warning}")
         for error in errors:
             print(f"  error: {error}")
         failed = failed or bool(errors)
+    if base:
+        print(f"no-deletion check against {base}: {changed} SKILL.md changed, {moved} sentences moved or kept elsewhere")
     stale = subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
                            capture_output=True, text=True)
     if stale.returncode:
