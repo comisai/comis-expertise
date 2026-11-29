@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1125 >>
+stream
+BT /F1 10 Tf 12 TL 50 770 Td
+(Department of the Treasury) '
+(Internal Revenue Service) '
+(Example City, EX 00000) '
+() '
+(Notice: CP3219A) '
+(Notice date: October 1, 2026) '
+(Tax year: 2024) '
+(Taxpayer ID number: XXX-XX-4321) '
+(Last day to file a petition with the United States Tax Court: December 30, 2026) '
+() '
+(USER B) '
+(2 Sample Street) '
+(Example City, EX 00000) '
+() '
+(Notice of Deficiency) '
+(We have determined that there is a deficiency \(increase\) in your income tax for 2024 of) '
+($3,210.00 because of information we received from third parties that you did not report on your) '
+(return.) '
+() '
+(If you want to contest this determination in court before making any payment, you have until) '
+(the last day to file a petition \(shown above\) to file a petition with the United States Tax) '
+(Court.) '
+() '
+(We'll work with you to resolve your issues during the 90-day period, but this won't extend the) '
+(time you have to file a petition in Tax Court.) '
+() '
+(If you agree, sign and return the enclosed Form 5564, Notice of Deficiency - Waiver.) '
+() '
+(Enclosures: Form 5564, Publication 3498-A) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001389 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1515
+%%EOF

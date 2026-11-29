@@ -1,0 +1,4 @@
+date,customer,email,amount,currency,status,reference
+2026-09-22,Harbor Dental,billing@harbordental.example.com,420.00,USD,succeeded,ch_000101
+2026-10-01,Main Street Books,orders@mainstreetbooks.example.com,315.00,USD,succeeded,ch_000102
+2026-10-12,EXAMPLE CO ACCOUNTS PAYABLE,ap@example.com,1850.00,USD,succeeded,ch_000103

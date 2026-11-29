@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/rxcui/597966/properties.json",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"properties\":{\"rxcui\":\"597966\",\"name\":\"atorvastatin 20 MG\",\"synonym\":\"\",\"tty\":\"SCDC\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}}"
+}

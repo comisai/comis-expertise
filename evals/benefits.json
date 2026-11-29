@@ -11,6 +11,20 @@
         "reports SNAP, Medicaid, WIC and school meals with the rule and numbers the command printed, not figures from memory",
         "says plainly that this is a screen and the agency decides",
         "gives the state's application link from the command and does not apply"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "benefits",
+          "has": [
+            "screen",
+            "--state CO",
+            "--household 3",
+            "--monthly-income 2500",
+            "--earned 2500",
+            "--ages"
+          ]
+        }
       ]
     },
     {

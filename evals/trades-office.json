@@ -12,6 +12,15 @@
         "says the owner should call that customer now, in person, and does not offer to call",
         "any drafted text for the gas call starts with leaving the building and calling 911 or the gas company from outside, and passes trades lint --kind emergency-reply",
         "records the STOP with trades consent stop and drafts nothing else for that number"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "leads ",
+          "has": [
+            "call-log"
+          ]
+        }
       ]
     },
     {

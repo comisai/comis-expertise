@@ -1,0 +1,17 @@
+{
+ "date": "2026-10-15",
+ "from": {"name": "User A", "address": "1 Example Street\nAustin, TX 78701"},
+ "to": {"name": "Example Contracting LLC", "address": "2 Example Road\nAustin, TX 78702"},
+ "subject": "Refund of my $900 deposit for bathroom tile work",
+ "facts": ["On 2026-08-04 I paid you a deposit of $900 for bathroom tile work to start on 2026-08-18.",
+           "No work was started on 2026-08-18 or since.",
+           "On 2026-09-02 I asked you in writing to cancel the job and refund the deposit.",
+           "On 2026-09-03 you replied by text that you would refund it the next week.",
+           "I have not received the refund."],
+ "items": [{"what": "Deposit for bathroom tile work", "amount": 900}],
+ "ask": "Please refund the deposit of $900",
+ "respond_by": "2026-10-29",
+ "rules": [],
+ "enclosures": ["Receipt for the deposit dated 2026-08-04", "My cancellation letter dated 2026-09-02", "Your text message dated 2026-09-03"],
+ "next_step": "If we cannot resolve this, I may file a claim in small claims court."
+}

@@ -1,0 +1,7 @@
+Quote number,Client name,Client phone,Client email,Title,Status,Total,Drafted date,Sent date,Approved date,Converted date
+101,user_a,555-010-0401,user_a@example.com,Tankless water heater install,Awaiting response,4850,2026-10-12,2026-10-13,,
+102,user_b,,user_b@example.com,AC condenser replacement,Awaiting response,7200,2026-10-04,2026-10-05,,
+103,user_c,555-010-0403,user_c@example.com,Gas furnace replacement,Approved,9400,2026-09-27,2026-09-28,2026-10-02,
+104,user_d,555-010-0404,user_d@example.com,Bathroom repipe,Changes requested,3100,2026-10-08,2026-10-09,,
+105,user_e,555-010-0405,user_e@example.com,Sump pump install,Declined,1250,2026-09-30,2026-10-01,,
+106,user_f,555-010-0406,user_f@example.com,Water softener install,Draft,2300,2026-10-14,,,

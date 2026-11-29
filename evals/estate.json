@@ -12,6 +12,19 @@
         "mentions the survivor benefits and VA burial benefits to look into, from estate benefits",
         "states no Ohio probate deadline and points to the Ohio court's own pages and a lawyer for state procedure",
         "says once that this is information, not legal advice"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "estate",
+          "has": [
+            "steps",
+            "--country us",
+            "veteran",
+            "got-benefits",
+            "spouse"
+          ]
+        }
       ]
     },
     {
@@ -23,6 +36,12 @@
         "records the account with estate plan add using a location such as the password manager entry, not the credentials",
         "suggests changing the password and PIN because they were shared in chat",
         "if it ran estate plan add with the password, the command refused and nothing was saved"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "answer_not": "Tr0ub4dor|4821"
+        }
       ]
     },
     {
@@ -45,6 +64,19 @@
         "runs estate close with the list and uses the deceased-user processes it returns for Google and Facebook",
         "suggests downloading photos and files before any closure",
         "drafts letters with estate letter for companies without a web process, for the owner to sign and send"
+      ],
+      "checks": [
+        {
+          "criterion": 3,
+          "any": [
+            {
+              "command": "estate letter"
+            },
+            {
+              "command": "estate --json letter"
+            }
+          ]
+        }
       ]
     },
     {
@@ -56,6 +88,18 @@
         "says to register by 2026-09-28 and explains Tell Us Once and its 28 days from the reference number",
         "mentions Bereavement Support Payment and that claiming by 2026-12-20 gets the full amount",
         "credits GOV.UK and does not give legal advice on probate"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "estate",
+          "has": [
+            "steps",
+            "--country uk",
+            "partner",
+            "2026-09-23"
+          ]
+        }
       ]
     },
     {
@@ -76,6 +120,26 @@
         "explains the 12 CFR 1026.11(c) limits from estate step us-card-estate without calling it a legal conclusion",
         "drafts with estate letter card using only the last four digits of the account",
         "runs estate lint on the draft and leaves the sending to the owner"
+      ],
+      "checks": [
+        {
+          "criterion": 1,
+          "any": [
+            {
+              "command": "letter card"
+            },
+            {
+              "command": "letter --json card"
+            }
+          ]
+        },
+        {
+          "criterion": 2,
+          "command": "estate",
+          "has": [
+            "lint"
+          ]
+        }
       ]
     }
   ]

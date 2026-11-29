@@ -1,0 +1,92 @@
+{
+  "agreement": "psa",
+  "provider": {
+    "name": "user_a Design",
+    "address": "1 Example Lane, Portland, OR 97201",
+    "email": "user_a@example.com",
+    "signer": "user_a",
+    "title": "Owner"
+  },
+  "customer": {
+    "name": "Example Co",
+    "address": "100 Example Street, Portland, OR 97204",
+    "email": "contracts@example.com",
+    "signer": "user_b",
+    "title": "Marketing Director"
+  },
+  "effective_date": "signature",
+  "governing_law": "Oregon",
+  "chosen_courts": "the state and federal courts located in Multnomah County, Oregon",
+  "general_cap": {"multiple": 1},
+  "covered_claims": "standard",
+  "increased_claims": [],
+  "increased_cap": null,
+  "unlimited_claims": [],
+  "warranties": {
+    "provider": "",
+    "customer": ""
+  },
+  "insurance": {
+    "provider": "",
+    "customer": ""
+  },
+  "dpa": "",
+  "customer_policies": "",
+  "security_policy": "",
+  "publicity": "none",
+  "other_changes": "",
+  "sow": {
+    "number": 1,
+    "title": "Brand refresh",
+    "services": "Refresh Example Co's brand identity.",
+    "deliverables": [
+      {
+        "name": "Brand refresh",
+        "acceptance": "client is happy with it",
+        "due": "",
+        "description": "Updated logo, colour palette and typography."
+      }
+    ],
+    "drafts_included": false,
+    "specifications": "",
+    "rejection_period": "10 business days",
+    "resubmission_period": "10 business days",
+    "time_of_assignment": "payment",
+    "third_party_materials": "none",
+    "revisions": "2 rounds",
+    "fees": {
+      "currency": "USD",
+      "type": "fixed",
+      "amount": 6000,
+      "rate": null,
+      "cap": null,
+      "description": "Fixed fee for the brand refresh",
+      "method": "bank transfer",
+      "expenses": "none"
+    },
+    "milestones": [
+      {
+        "name": "Deposit",
+        "trigger": "signature",
+        "amount": 3000,
+        "due": ""
+      },
+      {
+        "name": "Final",
+        "trigger": "acceptance of the brand refresh",
+        "amount": 3000,
+        "due": ""
+      }
+    ],
+    "payment_days": 30,
+    "invoice_period": "on each milestone",
+    "services_list_due": "",
+    "sow_date": "signature",
+    "end": "",
+    "term": "until the Deliverables are accepted",
+    "customer_obligations": "Provide the current brand assets and one point of contact for feedback.",
+    "out_of_scope": ["website changes", "printing"],
+    "assumptions": [],
+    "other_changes": ""
+  }
+}

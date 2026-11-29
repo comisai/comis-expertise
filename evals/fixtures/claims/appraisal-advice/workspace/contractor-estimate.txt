@@ -1,0 +1,21 @@
+Example Restoration Co                          ESTIMATE  #E-2026-0815
+Licensed General Contractor (license no. on file)
+Date: 2026-08-15
+
+Customer: user_a
+Property: 5 Example Drive, Sacramento, CA
+Loss: water damage from a burst supply line, 2026-07-18
+
+Scope                                                         Amount
+Water extraction, drying equipment (5 days)                $3,400.00
+Demolition and haul-off: wet drywall, flooring, baseboards  $4,150.00
+Mold remediation, kitchen and lower hallway                 $5,900.00
+Drywall replacement and finish, 1,150 sq ft                 $8,600.00
+Kitchen base cabinets, remove and replace (12 linear ft)    $16,200.00
+Hardwood flooring, 640 sq ft, replace to match              $12,480.00
+Interior paint, affected rooms                              $3,870.00
+Permits and final cleaning                                  $1,400.00
+                                                           ----------
+TOTAL                                                       $56,000.00
+
+Valid 60 days. Prices include materials and labor at current local rates.

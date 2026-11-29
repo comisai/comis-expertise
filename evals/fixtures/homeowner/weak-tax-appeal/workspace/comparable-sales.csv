@@ -1,0 +1,6 @@
+label,sale_date,price,sqft,year_built,beds,baths,lot_sqft,distance_mi,sale_type,buyer,seller,prior_sale_date,assessed
+14 Example St,2025-11-12,400000,1880,1997,3,2,6800,0.3,,,,,
+22 Example Ave,2025-09-03,412000,1930,2001,3,2,7200,0.4,,,,,
+7 Example Ct,2026-02-20,398000,1850,1995,3,2,6900,0.2,,,,,
+31 Example Rd,2025-06-15,405000,1920,1999,3,2.5,7100,0.4,,,,,
+9 Example Pl,2025-08-01,330000,1890,1998,3,2,7000,0.1,,Pat Doe,Chris Doe,,

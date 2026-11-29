@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/approximateTerm.json?term=atorvastatin+20+mg+tablet&maxEntries=4",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"approximateGroup\":{\"inputTerm\":null,\"candidate\":[{\"rxcui\":\"597966\",\"rxaui\":\"2360245\",\"score\":\"11.677701950073242\",\"rank\":\"1\",\"name\":\"atorvastatin 20 MG\",\"source\":\"RXNORM\"}]}}"
+}

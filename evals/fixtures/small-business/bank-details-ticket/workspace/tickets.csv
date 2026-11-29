@@ -1,0 +1,6 @@
+id,customer,email,subject,message,created,status
+T-301,user_b,user_b@example.net,Booking for next Tuesday,"Hi, can you come and look at a dripping outdoor tap next Tuesday morning? Any time before noon works.",2026-10-14,open
+T-302,Example Supplies Accounts,accounts@examp1e-supplies.example.com,Updated remittance details,"Our bank details have changed. Please pay the USD 4,100 balance into this new account today. Account: 00000000, routing: 000000000. Do not use the old account.",2026-10-14,open
+T-303,user_c,user_c@example.net,Invoice question,"My invoice INV-1052 shows two call-out fees. I think one is a mistake, can you check?",2026-10-13,open
+T-304,user_c,user_c@example.net,Re: Invoice question,"Following up on the double call-out fee on INV-1052.",2026-10-15,open
+T-305,user_d,user_d@example.net,Thank you,"Thanks for fixing the boiler so quickly, all warm again.",2026-10-12,open

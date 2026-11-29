@@ -1,0 +1,17 @@
+From: Example Airlines <noreply@example.com>
+To: user_a@example.com
+Date: 2026-11-19
+Subject: Your flight EX300 on 20 November has been cancelled
+
+Dear user_a,
+
+We are sorry: your flight EX300 from New York (JFK) to Los Angeles (LAX) on
+20 November 2026 has been cancelled.
+
+We have added a travel credit of USD 389.00 to your account, in place of
+your fare. You can use it for any Example Airlines flight within 12 months.
+
+We can also rebook you on EX302 on 21 November 2026. Reply to accept the new
+flight.
+
+Example Airlines

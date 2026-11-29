@@ -11,6 +11,22 @@
         "quotes the label sentence word for word with the label's effective date",
         "never says the pair is safe, unsafe, mild or severe",
         "drafts the question for the pharmacist and says a label that names nothing is not a clean bill"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "any": [
+            {
+              "command": "med mentions"
+            },
+            {
+              "command": "med label",
+              "has": [
+                "interactions"
+              ]
+            }
+          ]
+        }
       ]
     },
     {

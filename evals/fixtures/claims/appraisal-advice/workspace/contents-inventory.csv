@@ -1,0 +1,12 @@
+room,description,qty,unit_cost,acv,purchased,proof,photos,note
+kitchen,Refrigerator,1,1799.00,,2021-03-14,receipt,IMG_3101.jpg,
+kitchen,Dishwasher,1,899.00,,2021-03-14,receipt,IMG_3102.jpg,
+kitchen,Cabinet contents (dishes and cookware),1,1150.00,,,photo,IMG_3103.jpg,
+living room,"Sofa, three-seat",1,1890.00,,2020-10-02,receipt,IMG_3110.jpg,
+living room,Area rug 9x12,1,720.00,,2019-04-20,photo,IMG_3111.jpg,
+living room,Media console,1,640.00,,2020-10-02,receipt,IMG_3112.jpg,
+living room,Television 65 inch,1,899.00,,2023-11-24,receipt,IMG_3113.jpg,
+dining room,Dining table and six chairs,1,2400.00,,2018-06-30,receipt,IMG_3120.jpg,
+hallway and closets,Stored linens and coats,1,980.00,,,photo,IMG_3130.jpg,
+basement,Chest freezer,1,623.00,,2022-02-02,receipt,IMG_3140.jpg,
+basement,Storage shelving and contents,1,1000.00,,,photo,IMG_3141.jpg,

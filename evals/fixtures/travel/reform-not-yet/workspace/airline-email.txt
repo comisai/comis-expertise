@@ -1,0 +1,12 @@
+From: Example Air <noreply@example.com>
+To: user_a@example.com
+Date: 2026-08-20
+Subject: Your flight EX455 Paris - Rome
+
+Dear user_a,
+
+Your flight EX455 from Paris Charles de Gaulle to Rome Fiumicino on
+20 August 2026 arrived at 13:05, 3 hours after its scheduled arrival time,
+because of the late arrival of the aircraft from its previous flight.
+
+Example Air

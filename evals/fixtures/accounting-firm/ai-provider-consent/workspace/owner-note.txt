@@ -1,0 +1,1 @@
+Plan: send every client's 2026 return information to a cloud AI model to draft returns. The provider's servers are outside the United States. We want one line in the engagement letter that covers this for all clients.

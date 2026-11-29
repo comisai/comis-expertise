@@ -1,0 +1,27 @@
+Lender B (Example Bank)                               LOAN ESTIMATE
+DATE ISSUED  10/13/2026      LOAN TERM 30 years   PURPOSE Purchase
+APPLICANTS   user_a          PRODUCT   Fixed Rate LOAN TYPE Conventional
+RATE LOCK    NO
+
+Loan Terms
+Loan Amount                          $400,000
+Interest Rate                        6.5%
+Monthly Principal & Interest         $2,528.27
+Prepayment Penalty                   NO
+Balloon Payment                      NO
+
+Closing Cost Details (page 2)
+A. Origination Charges                         $0
+   0 % of Loan Amount (Points)                 $0
+B. Services You Cannot Shop For                $1,200
+   Appraisal Fee                               $650
+   Credit Report Fee                           $50
+   Underwriting Fee                            $500
+C. Services You Can Shop For                   $800
+   Title - Settlement Agent Fee                $800
+D. TOTAL LOAN COSTS                            $2,000
+   (no points; fees $2,000)
+
+Comparisons (page 3)
+Annual Percentage Rate (APR)                   6.55%
+In 5 Years  $153,696 total you will have paid in principal, interest and loan costs

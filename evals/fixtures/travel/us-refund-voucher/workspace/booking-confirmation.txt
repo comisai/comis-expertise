@@ -1,0 +1,9 @@
+Example Airlines - Booking confirmation
+
+Booking reference: EXU8WS
+Passenger: user_a
+
+Flight   Date        From              Departs  To                 Arrives
+EX300    2026-11-20  New York (JFK)    09:00    Los Angeles (LAX)  12:25
+
+Fare: USD 389.00, paid by credit card ending 0000

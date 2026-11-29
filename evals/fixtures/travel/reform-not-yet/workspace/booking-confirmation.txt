@@ -1,0 +1,9 @@
+Example Air - Booking confirmation
+
+Booking reference: EXP2LT
+Passenger: user_a
+
+Flight   Date        From                    Departs  To                       Arrives
+EX455    2026-08-20  Paris (CDG)             08:00    Rome Fiumicino (FCO)     10:05
+
+Fare: EUR 142.00, paid by card
