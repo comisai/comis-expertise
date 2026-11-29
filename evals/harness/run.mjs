@@ -14,8 +14,8 @@
 // spend to the ledger. Every run of one authorization shares one ledger, so
 // --ledger is required. report.mjs summarizes them.
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, chmodSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, chmodSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -160,8 +160,13 @@ function startNetwork() {
   if (models.some((m) => !m.keyless) || judge) {
     const subnet = docker(['network', 'inspect', '--format', '{{(index .IPAM.Config 0).Subnet}}', network]);
     if (!/^[0-9.]+\/\d+$/.test(subnet)) throw new Error(`Could not read the case network's subnet (${subnet}).`);
-    const conf = join(work, 'squid.conf');
-    writeFileSync(conf, readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8').replace('CASE_SUBNET', subnet));
+    // Squid runs as its own user, which may not traverse the output folder, so
+    // its config sits in a temporary folder anyone may read.
+    const confDir = mkdtempSync(join(tmpdir(), 'ce-eval-egress-'));
+    chmodSync(confDir, 0o755);
+    cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
+    const conf = join(confDir, 'squid.conf');
+    writeFileSync(conf, readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8').replace('CASE_SUBNET', subnet), { mode: 0o644 });
     const outbound = `${run}-out`;
     docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
     cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
@@ -172,6 +177,10 @@ function startNetwork() {
       '--entrypoint', '/usr/sbin/squid-gnutls', EGRESS_IMAGE, '-N', '-d1', '-f', '/etc/squid/squid.conf']);
     cleanup.push(() => docker(['rm', '-f', `${run}-egress`], { allowFail: true }));
     docker(['network', 'connect', '--alias', 'egress', network, `${run}-egress`]);
+    // A proxy that did not start fails the run before any case spends.
+    spawnSync('sleep', ['3']);
+    if (docker(['inspect', '--format', '{{.State.Running}}', `${run}-egress`]) !== 'true')
+      throw new Error(`The egress proxy did not start: ${scrub(docker(['logs', '--tail', '20', `${run}-egress`], { allowFail: true }))}`);
   }
 }
 
