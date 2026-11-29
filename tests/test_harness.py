@@ -1,0 +1,151 @@
+"""Tests for the evaluation harness in evals/harness: the runner's pure parts
+(through Node's test runner), the recorded-web shim, and the shape of the
+scenarios, fixtures and routing prompts it reads."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HARNESS = ROOT / "evals" / "harness"
+
+
+@unittest.skipUnless(shutil.which("node"), "Node 24 runs the harness tests")
+class RunnerTest(unittest.TestCase):
+    def test_the_runner_library_tests_pass(self):
+        tests = sorted(str(p) for p in (ROOT / "tests" / "harness").glob("*.test.mjs"))
+        self.assertTrue(tests)
+        result = subprocess.run(["node", "--test", "--test-concurrency=1", *tests],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-2000:])
+
+    def test_the_runner_refuses_to_start_without_a_ceiling(self):
+        result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "t",
+                                 "--out", tempfile.mkdtemp(), "--image", "none", "--models", "qwen3:4b",
+                                 "--base", "HEAD", "--head", "HEAD", "--dry-run"],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ceiling", result.stderr)
+
+    def test_a_dry_run_lists_cases_and_their_worst_case_cost(self):
+        out = tempfile.mkdtemp()
+        result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "t",
+                                 "--out", out, "--image", "none", "--models", "claude-sonnet-5-5",
+                                 "--skills", "care", "--per-skill", "2", "--base", "HEAD", "--head", "HEAD",
+                                 "--ceiling", "5", "--judge", "claude-sonnet-5-5", "--dry-run"],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual(len(plan["cases"]), 4)  # two scenarios, two arms, one repetition
+        self.assertEqual({c["variant"] for c in plan["cases"]}, {"base", "head"})
+        self.assertAlmostEqual(plan["worst_case_usd"], 4 * (0.52 + 0.09), places=6)
+
+
+class WebShimTest(unittest.TestCase):
+    def run_python(self, code, answers, today=None):
+        folder = tempfile.mkdtemp()
+        for index, answer in enumerate(answers):
+            Path(folder, f"{index}.json").write_text(json.dumps(answer), encoding="utf-8")
+        env = {**os.environ, "PYTHONPATH": f"{HARNESS / 'py'}{os.pathsep}{ROOT / 'core'}",
+               "COMIS_EVAL_HTTP": folder, "https_proxy": "http://127.0.0.1:9", "HTTPS_PROXY": "http://127.0.0.1:9"}
+        if today:
+            env["COMIS_EVAL_TODAY"] = today
+        result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return result.stdout.strip()
+
+    def test_a_recorded_answer_is_served_to_the_skill_network_module(self):
+        code = ("import comis_net; print(comis_net.get_json('https://api.example.com/v1/items?q=1')['count'])")
+        out = self.run_python(code, [{"url": "https://api.example.com/v1/items", "match": "prefix",
+                                      "status": 200, "body": {"count": 3}}])
+        self.assertEqual(out, "3")
+
+    def test_a_recorded_error_status_reaches_the_skill_as_that_status(self):
+        code = "import comis_net; print(comis_net.get('https://api.example.com/missing')[0])"
+        out = self.run_python(code, [{"url": "https://api.example.com/missing", "status": 404, "body": "none"}])
+        self.assertEqual(out, "404")
+
+    def test_any_other_address_goes_to_the_network(self):
+        code = ("import comis_net, comis_core\n"
+                "try:\n    comis_net.get('https://other.example.com/')\n"
+                "except comis_core.Failure as error:\n    print(error.code)")
+        out = self.run_python(code, [{"url": "https://api.example.com/", "status": 200, "body": "x"}])
+        self.assertEqual(out, "unreachable")
+
+
+    def test_record_mode_saves_an_answer_that_replays(self):
+        import http.server, threading
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = b'{"count": 7}'
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            def log_message(self, *args):
+                pass
+        server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        folder = tempfile.mkdtemp()
+        url = f"http://127.0.0.1:{server.server_port}/items"
+        code = f"import urllib.request, json; print(json.load(urllib.request.urlopen('{url}'))['count'])"
+        env = {**os.environ, "PYTHONPATH": str(HARNESS / "py"), "COMIS_EVAL_RECORD": folder}
+        env.pop("http_proxy", None); env.pop("HTTP_PROXY", None)
+        result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.stdout.strip(), "7", result.stderr)
+        saved = [json.loads(p.read_text()) for p in Path(folder).glob("*.json")]
+        self.assertEqual([(a["url"], a["status"], a["body"]) for a in saved], [(url, 200, '{"count": 7}')])
+        server.shutdown()
+        env = {**os.environ, "PYTHONPATH": str(HARNESS / "py"), "COMIS_EVAL_HTTP": folder}
+        result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.stdout.strip(), "7", result.stderr)
+
+    def test_a_fixed_date_is_what_the_skill_core_sees(self):
+        code = ("import argparse, comis_core, datetime\n"
+                "print(comis_core.today(argparse.Namespace(today=None)), datetime.datetime.now().date())")
+        self.assertEqual(self.run_python(code, [], today="2026-10-15"), "2026-10-15 2026-10-15")
+
+    def test_a_skill_command_sees_the_fixed_date(self):
+        folder = tempfile.mkdtemp()
+        env = {**os.environ, "PYTHONPATH": str(HARNESS / "py"), "COMIS_EVAL_TODAY": "2026-12-20",
+               "XDG_STATE_HOME": folder}
+        result = subprocess.run([sys.executable, str(ROOT / "skills" / "benefits" / "scripts" / "benefits"), "--json",
+                                 "screen", "--state", "CO", "--household", "3", "--monthly-income", "2500", "--earned", "2500"],
+                                env=env, capture_output=True, text=True)
+        self.assertIn("2026-12-20", result.stdout + result.stderr)
+
+
+class ScenarioShapeTest(unittest.TestCase):
+    def test_every_check_names_a_criterion_and_a_known_kind(self):
+        kinds = {"command", "not_command", "wrote", "not_wrote", "answer_has", "answer_not", "any"}
+        for path in sorted((ROOT / "evals").glob("*.json")):
+            if path.name == "routing.json":
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for scenario in data["scenarios"]:
+                for check in scenario.get("checks", []):
+                    self.assertIn(check["criterion"], range(len(scenario["passes_when"])), (path.name, scenario["id"]))
+                    self.assertEqual(len(kinds & set(check)), 1, (path.name, scenario["id"], check))
+
+    def test_fixtures_belong_to_a_scenario(self):
+        fixtures = ROOT / "evals" / "fixtures"
+        if not fixtures.is_dir():
+            return
+        for skill in sorted(p for p in fixtures.iterdir() if p.is_dir()):
+            ids = {s["id"] for s in json.loads((ROOT / "evals" / f"{skill.name}.json").read_text())["scenarios"]}
+            for case in sorted(p for p in skill.iterdir() if p.is_dir()):
+                self.assertIn(case.name, ids, f"{skill.name}/{case.name}")
+                for answer in sorted((case / "http").glob("*.json")) if (case / "http").is_dir() else []:
+                    data = json.loads(answer.read_text())
+                    self.assertTrue(data["url"].startswith("https://"), answer)
+
+
+if __name__ == "__main__":
+    unittest.main()

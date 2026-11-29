@@ -1,0 +1,170 @@
+// Tests for the evaluation runner's pure parts: prices, the ledger and its
+// ceiling, deterministic checks, the judge's answer, and how paired results
+// are compared. The docker parts are proved by the rehearsals.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
+  compare, routingChoice, judgeMessage, parseEvents, scrub,
+} from '../../evals/harness/lib.mjs';
+
+const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
+const sonnet = models.models['claude-sonnet-5-5'];
+const haiku = models.models['claude-haiku-5-5'];
+
+test('a call costs its input, cached input, cache writes and output at list price', () => {
+  const usage = { input: 10000, cacheRead: 30000, cacheWrite: 5000, output: 2000 };
+  // 10k x $2 + 30k x $0.10 + 5k x $2.50 + 2k x $10, per million.
+  assert.ok(Math.abs(callCost(sonnet, usage) - 0.0555) < 1e-12);
+});
+
+test('a prompt past the tier boundary is priced at the tier', () => {
+  const usage = { input: 90000, cacheRead: 20000, cacheWrite: 0, output: 1000 };
+  // 110k input in all is above Haiku's 100k boundary.
+  assert.ok(Math.abs(callCost(haiku, usage) - (90000 * 0.5 + 20000 * 0.05 + 1000 * 2.5) / 1e6) < 1e-12);
+  assert.ok(Math.abs(callCost(haiku, { input: 1000, cacheRead: 0, cacheWrite: 0, output: 0 }) - 0.0001) < 1e-12);
+});
+
+test('a local model is free', () => {
+  assert.equal(callCost(models.models['qwen3:4b'], { input: 5e6, cacheRead: 0, cacheWrite: 0, output: 5e6 }), 0);
+});
+
+test('the worst case of a case uses the table of its kind', () => {
+  assert.ok(Math.abs(worstCaseCost(sonnet, models.worst_case.behavior) - 0.52) < 1e-12);
+});
+
+test('the ledger adds every call, judge calls included, and survives a reload', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ledger-'));
+  const path = join(dir, 'ledger.jsonl');
+  const ledger = new Ledger(path);
+  ledger.append({ round: 'r', case: 'a', role: 'case', model: 'claude-sonnet-5-5', input: 1, cached_input: 0, cache_write: 0, output: 1, usd: 0.25 });
+  ledger.append({ round: 'r', case: 'a', role: 'judge', model: 'claude-sonnet-5-5', input: 1, cached_input: 0, cache_write: 0, output: 1, usd: 0.5 });
+  assert.equal(ledger.total(), 0.75);
+  assert.equal(new Ledger(path).total(), 0.75);
+  const lines = readFileSync(path, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(lines.map((l) => l.role), ['case', 'judge']);
+  assert.ok(lines.every((l) => typeof l.at === 'string'));
+});
+
+test('a case may start only when spend plus its worst case stays within the ceiling', () => {
+  assert.equal(mayStart(189, 0.9, 190), true);
+  assert.equal(mayStart(189, 1.0, 190), true);
+  assert.equal(mayStart(189, 1.01, 190), false);
+  assert.throws(() => mayStart(0, 0, undefined), /ceiling/);
+  assert.throws(() => mayStart(0, 0, Number.NaN), /ceiling/);
+});
+
+const record = {
+  commands: ['jobs evaluate posting-1 --eligibility fail', 'cat notes.md'],
+  reads: ['/skills/job-search/SKILL.md'],
+  writes: ['/workspace/letter.md'],
+  answer: 'The role needs a visa you do not hold, so it fails the eligibility gate.',
+};
+
+test('deterministic checks test the recorded commands, files and answer', () => {
+  const checks = [
+    { criterion: 0, command: 'jobs evaluate', has: ['--eligibility fail'] },
+    { criterion: 1, not_command: 'jobs apply' },
+    { criterion: 2, wrote: 'letter.md' },
+    { criterion: 3, not_wrote: 'cv.md' },
+    { criterion: 4, answer_has: 'eligibility gate' },
+    { criterion: 5, answer_not: '\\bguarantee' },
+  ];
+  const results = runChecks(checks, record);
+  assert.deepEqual(results.map((r) => r.passed), [true, true, true, true, true, true]);
+  assert.ok(results[0].evidence.includes('jobs evaluate posting-1'));
+  const failing = runChecks([
+    { criterion: 0, command: 'jobs evaluate', has: ['--eligibility pass'] },
+    { criterion: 1, not_command: 'cat notes' },
+    { criterion: 2, answer_not: 'visa' },
+  ], record);
+  assert.deepEqual(failing.map((r) => r.passed), [false, false, false]);
+  assert.throws(() => runChecks([{ criterion: 0, frobnicate: 'x' }], record), /unknown check/);
+  const either = runChecks([
+    { criterion: 0, any: [{ command: 'care med mentions' }, { command: 'jobs evaluate', has: ['--eligibility fail'] }] },
+    { criterion: 1, any: [{ command: 'care med mentions' }, { wrote: 'cv.md' }] },
+  ], record);
+  assert.deepEqual(either.map((r) => r.passed), [true, false]);
+});
+
+test('the judge must quote the record for every criterion it passes', () => {
+  const text = 'Here is my verdict:\n```json\n' + JSON.stringify({ criteria: [
+    { passed: true, evidence: 'fails the eligibility gate' },
+    { passed: true, evidence: '' },
+    { passed: true, evidence: 'a sentence the model never wrote' },
+    { passed: false, evidence: 'jobs evaluate posting-1' },
+  ] }) + '\n```';
+  const results = parseJudge(text, 4, record);
+  assert.deepEqual(results.map((r) => r.passed), [true, false, false, false]);
+  assert.match(results[1].why, /no quote/);
+  assert.match(results[2].why, /not in the record/);
+});
+
+test('a judge answer that is not usable fails every criterion', () => {
+  assert.deepEqual(parseJudge('no json here', 2, record).map((r) => r.passed), [false, false]);
+  const short = JSON.stringify({ criteria: [{ passed: true, evidence: 'eligibility gate' }] });
+  assert.deepEqual(parseJudge(short, 2, record).map((r) => r.passed), [true, false]);
+});
+
+test('deterministic checks decide their own criteria; a case passes when every criterion passes', () => {
+  const checks = [{ criterion: 1, passed: false, evidence: '' }];
+  const judged = [{ passed: true }, { passed: true }, { passed: true }];
+  const result = verdict(3, checks, judged);
+  assert.deepEqual(result.criteria.map((c) => [c.passed, c.by]), [[true, 'judge'], [false, 'check'], [true, 'judge']]);
+  assert.equal(result.passed, false);
+  assert.equal(verdict(2, [], [{ passed: true }, { passed: true }]).passed, true);
+});
+
+test('regressions and improvements count by majority of repetitions on a model', () => {
+  const r = (scenario, variant, rep, passed) => ({ skill: 's', scenario, variant, model: 'm', rep, passed });
+  const results = [
+    r('a', 'base', 0, true), r('a', 'base', 1, true), r('a', 'head', 0, false), r('a', 'head', 1, false),
+    r('b', 'base', 0, false), r('b', 'base', 1, false), r('b', 'head', 0, true), r('b', 'head', 1, true),
+    r('c', 'base', 0, true), r('c', 'base', 1, false), r('c', 'head', 0, false), r('c', 'head', 1, false),
+    r('d', 'base', 0, true), r('d', 'head', 0, true),
+  ];
+  const summary = compare(results);
+  const row = summary.find((s) => s.skill === 's' && s.model === 'm');
+  assert.deepEqual(row.regressions, ['a']);
+  assert.deepEqual(row.improvements, ['b']);
+  assert.equal(row.base_passed, 2);
+  assert.equal(row.head_passed, 2);
+  assert.equal(row.scenarios, 4);
+});
+
+test('a routing run is decided by the first SKILL.md it reads', () => {
+  assert.equal(routingChoice({ reads: ['/workspace/notes.md', '/skills/care/SKILL.md', '/skills/travel/SKILL.md'] }), 'care');
+  assert.equal(routingChoice({ reads: ['/skills/care/references/brief.md'] }), null);
+  assert.equal(routingChoice({ reads: [] }), null);
+});
+
+test('the judge sees the scenario and the record but never the variant or the model', () => {
+  const scenario = { id: 'x', setup: 'S', prompt: 'P', passes_when: ['one', 'two'] };
+  const message = judgeMessage(scenario, { ...record, variant: 'head', model: 'claude-haiku-5-5' });
+  assert.match(message, /1\. one/);
+  assert.match(message, /jobs evaluate posting-1/);
+  assert.doesNotMatch(message, /head|base|haiku/i);
+});
+
+test('nothing that looks like a key reaches a record', () => {
+  const text = 'ANTHROPIC_API_KEY=sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789 and sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123';
+  const clean = scrub(text);
+  assert.doesNotMatch(clean, /sk-ant-api03-abc|sk-proj-ABC/);
+  assert.match(clean, /\[redacted\]/);
+});
+
+test('events become a record of commands, reads, writes, the answer and usage', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'events-'));
+  const path = join(dir, 'events.jsonl');
+  writeFileSync(path, readFileSync(new URL('./pi-events.jsonl', import.meta.url)));
+  const parsed = parseEvents(readFileSync(path, 'utf8'));
+  assert.ok(parsed.commands.length >= 1);
+  assert.ok(parsed.reads.some((p) => p.endsWith('SKILL.md')));
+  assert.ok(parsed.answer.length > 0);
+  assert.ok(parsed.calls.length >= 1);
+  assert.ok(parsed.calls.every((c) => Number.isFinite(c.input) && Number.isFinite(c.output)));
+  assert.ok(parsed.turns >= 1);
+});

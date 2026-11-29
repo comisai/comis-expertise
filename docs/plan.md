@@ -62,6 +62,10 @@ output; every import finding listed and explained.
   match chose to share, with scam checks and date-safety plans. A version
   that profiles strangers from their public posts was rejected: no consent,
   stalking risk, and the platforms' terms forbid the scraping it needs.
+- An evaluation harness in `evals/harness/`: paired base and head runs in
+  containers that reach only the model providers, deterministic checks and
+  a judge that must quote the record, and a spend ledger that refuses to
+  pass a ceiling.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,

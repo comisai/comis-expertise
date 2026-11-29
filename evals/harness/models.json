@@ -1,0 +1,58 @@
+{
+  "about": "Models the evaluation runner may use. Prices are USD per million tokens, list prices for prompts under the first tier boundary, with the tier above it. worst_case is the most tokens one case of each kind is expected to use; the runner refuses to start a case whose worst-case cost would take the spend past the ceiling.",
+  "models": {
+    "qwen3:4b": {
+      "provider": "ollama",
+      "pi_provider": "ollama",
+      "keyless": true,
+      "server": {
+        "image": "ollama/ollama:0.34.4@sha256:8262851b2846b87c649eddf3e76beb270c52f4d1bc94559f47efde16b0841551",
+        "manifest_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "source": "comisai/comis tests/integration/self-driving/live.mjs, liveModels['local-lane']"
+      },
+      "prices": {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0},
+      "price_source": "local model, no charge",
+      "system_prompt_note": "/no_think",
+      "repetitions": 1
+    },
+    "claude-haiku-5-5": {
+      "provider": "anthropic",
+      "pi_provider": "anthropic",
+      "key_file": "anthropic.env",
+      "prices": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125,
+                 "tier": {"above_input_tokens": 100000, "input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_write": 0.625}},
+      "price_source": "Anthropic list price as checked 2026-11-03 (design plan 9.6); matches Pi 1.7.0's catalog, rechecked 2026-11-29",
+      "repetitions": 2
+    },
+    "claude-sonnet-5-5": {
+      "provider": "anthropic",
+      "pi_provider": "anthropic",
+      "key_file": "anthropic.env",
+      "prices": {"input": 2, "output": 10, "cache_read": 0.10, "cache_write": 2.50},
+      "price_source": "Anthropic list price as checked 2026-11-03 (design plan 9.6); matches Pi 1.7.0's catalog, rechecked 2026-11-29",
+      "repetitions": 1
+    },
+    "claude-opus-5-5": {
+      "provider": "anthropic",
+      "pi_provider": "anthropic",
+      "key_file": "anthropic.env",
+      "prices": {"input": 4, "output": 20, "cache_read": 0.20, "cache_write": 5},
+      "price_source": "Anthropic list price as checked 2026-11-03 (design plan 9.6); matches Pi 1.7.0's catalog, rechecked 2026-11-29",
+      "repetitions": 1
+    },
+    "gpt-6-luna": {
+      "provider": "openai",
+      "pi_provider": "openai",
+      "key_file": "openai.env",
+      "prices": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125,
+                 "tier": {"above_input_tokens": 272000, "input": 0.20, "output": 0.75, "cache_read": 0.02, "cache_write": 0.25}},
+      "price_source": "genai-prices 0.2.4, the Gate's pinned price data in comisai/comis packages/gate/uv.lock, read 2026-11-29 (Pi 1.7.0's catalog lists output at 0, which is wrong)",
+      "repetitions": 1
+    }
+  },
+  "worst_case": {
+    "behavior": {"input": 200000, "output": 12000},
+    "routing": {"input": 60000, "output": 3000},
+    "judge": {"input": 30000, "output": 3000}
+  }
+}
