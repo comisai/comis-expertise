@@ -384,7 +384,8 @@ test('a case folder with a key in any file, or a link out of the folder, raises 
 test('either output stream with a key is a leak, and the case network is internal', () => {
   assert.equal(outputLeaked({ stdout: 'ok', stderr: 'ok' }), false);
   assert.equal(outputLeaked({ stdout: 'ok', stderr: 'error sk-ant-api03-abcdefghijklmnopqrstuvwxyz01 at x' }), true);
-  assert.equal(outputLeaked({ stdout: 'OPENAI_API_KEY=abc', stderr: '' }), true);
+  assert.equal(outputLeaked({ stdout: 'OPENAI_API_KEY=abcdefghijklmnopqrstuvwxyz', stderr: '' }), true);
+  assert.equal(outputLeaked({ stdout: 'OPENAI_API_KEY=abc', stderr: '' }), false);
   const args = networkArgs('run-1', 'run-1-net');
   assert.deepEqual(args.slice(0, 3), ['network', 'create', '--internal']);
   assert.equal(args[args.length - 1], 'run-1-net');
@@ -462,4 +463,17 @@ test('a key alarm from a file names the file and the pattern, never the text', (
   assert.deepEqual(facts.map((f) => [f.file, f.pattern]), [['state/x/config.env', 'OPENAI_API_KEY='], ['state/x/config.env', 'sk-']]);
   assert.ok(!JSON.stringify(facts).includes('FAKE'));
   assert.equal(candidates.length, 2);
+});
+
+test('a masked or short value after NAME= is not a key; a long key-like value is', () => {
+  for (const line of ['ANTHROPIC_API_KEY=***', 'OPENAI_API_KEY=<set>', 'ANTHROPIC_API_KEY=(hidden)', 'OPENAI_API_KEY=xxxxxxxx',
+    'ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY'])
+    assert.equal(scrub(line), line, line);
+  assert.equal(scrub('ANTHROPIC_API_KEY=abcdefghijklmnopqrstuvwxyz012345'), 'ANTHROPIC_API_KEY=[redacted]');
+});
+
+test('each alarm fact says the shape of the match, not the match', () => {
+  const { facts } = keyAlarmFacts('ANTHROPIC_API_KEY=abcdefghijklmnopqrstuvwxyz012345', '');
+  assert.deepEqual(facts.map((f) => f.shape), ['32 characters']);
+  assert.ok(!JSON.stringify(facts).includes('abcdef'));
 });
