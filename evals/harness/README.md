@@ -13,6 +13,8 @@ skill, and no skill import carries it.
 | `models.json` | Models, their providers, list prices with source and date, repetitions, and the worst case per kind of call |
 | `judge.md` | The judge's pinned instructions |
 | `egress/squid.conf` | The egress proxy's allowlist |
+| `keyproxy/proxy.mjs` | The key proxy: the only container that holds the provider keys |
+| `keyproxy-proof.mjs` | A keyless proof, with fake keys, that a case container holds no key and the key proxy adds it |
 | `case-entry.sh` | Runs in each case container: Pi's agent folder, the fixture's setup, then Pi |
 | `py/sitecustomize.py` | Serves a case's recorded web answers and fixed date to the skill's commands |
 | `try-fixture` | Builds one fixture without a model, records its web answers, and runs a command in it |
@@ -37,20 +39,27 @@ describes.
 4. **Model.** Pi 1.7.0 as the workbench pins it: `--mode json --no-session
    --no-context-files --no-extensions --no-prompt-templates --no-themes
    --offline --no-approve --no-skills --skill /skills/<name> --tools
-   read,bash,edit,write`. The key reaches the container only as `docker run
-   --env-file`; this harness never reads it.
-5. **Egress.** A Squid container pinned by digest allows CONNECT to
-   `api.anthropic.com` and `api.openai.com` on 443, only from the run's
-   case network, and nothing else. It reaches the providers through a
-   network of its own that no other container joins. A skill command that
+   read,bash,edit,write`.
+5. **Keys.** A case container holds no key: not in its environment, its
+   files or `/proc`. Pi's bash tool gives every command Pi's environment, so
+   a key there could be printed. The case gets a placeholder key and a Pi
+   `models.json` that sends both providers to the key proxy, a container
+   started with the key files as `docker run --env-file`. The key proxy drops
+   any key it is sent, adds the real one in the provider's own header
+   (`x-api-key` or `Authorization: Bearer`), forwards only provider API paths,
+   and logs no header or body. This harness never reads a key file.
+6. **Egress.** A Squid container pinned by digest allows CONNECT to
+   `api.anthropic.com` and `api.openai.com` on 443, only from the key proxy,
+   and nothing else. It reaches the providers through a network of its own
+   that no other container joins. A skill command that
    reads the web gets the fixture's recorded answer or a refusal.
-6. **Record.** Pi's JSON events, the commands, reads and writes, the files
+7. **Record.** Pi's JSON events, the commands, reads and writes, the files
    written (read only from inside the case workspace, never through a link),
    the final answer and the provider's usage, under `<out>/cases/<case>/`.
    After a case and after its judge, both output streams and every file in
    the case folder are read in full: a key-shaped string anywhere, or a link
    out of the folder, stops the run and keeps nothing from that case.
-7. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
+8. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
 
 A routing case lists all skills and stops at the first `SKILL.md` the model
 reads, or after three turns.
