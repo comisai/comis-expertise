@@ -172,5 +172,107 @@ class BudgetTest(unittest.TestCase):
         self.assertIsNone(check.comis_cap(Path(root.name)))
 
 
+def words(prefix, count):
+    """Distinct made-up words, so no 8-word run repeats by chance."""
+    return [f"{prefix}{index}" for index in range(count)]
+
+
+class DuplicateTest(unittest.TestCase):
+    def skills(self, texts):
+        """texts maps a skill name to {relative path: text}."""
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        folders = []
+        for name, files in texts.items():
+            directory = Path(root.name) / name
+            for path, content in files.items():
+                (directory / path).parent.mkdir(parents=True, exist_ok=True)
+                (directory / path).write_text(content, encoding="utf-8")
+            folders.append(directory)
+        return folders
+
+    def pair(self, results, candidate, other):
+        return next((r for r in results if (r["skill"], r["other"]) == (candidate, other)), None)
+
+    def test_a_renamed_copy_with_its_nouns_swapped_fails(self):
+        body = (ROOT / "skills" / "care" / "SKILL.md").read_text(encoding="utf-8")
+        copy = body.replace("care", "pets").replace("Care", "Pets")
+        for old, new in (("medicine", "treatment"), ("clinician", "vet"), ("owner", "keeper"),
+                         ("family member", "household animal")):
+            copy = copy.replace(old, new)
+        self.assertNotEqual(copy, body)
+        results = check.duplicates(self.skills({"care": {"SKILL.md": body}, "pets": {"SKILL.md": copy}}))
+        found = self.pair(results, "pets", "care")
+        self.assertIsNotNone(found, results)
+        self.assertEqual(found["level"], "fail")
+        self.assertGreaterEqual(found["share"], 0.40)
+        self.assertTrue(found["passages"])
+        self.assertLessEqual(len(found["passages"]), 5)
+
+    def test_two_distinct_skills_pass(self):
+        results = check.duplicates([ROOT / "skills" / "care", ROOT / "skills" / "travel"])
+        self.assertEqual(results, [])
+
+    def test_each_threshold_edge(self):
+        # The candidate has 107 words, so 100 runs of 8; the other skill holds the
+        # first k + 7 of them, so exactly k runs are shared.
+        candidate = words("w", 107)
+        for shared, level in ((40, "fail"), (39, "warn"), (20, "warn"), (19, None)):
+            other = candidate[: shared + 7] + words("x", 50)
+            results = check.duplicates(self.skills({
+                "alpha": {"SKILL.md": " ".join(candidate)},
+                "bravo": {"SKILL.md": " ".join(other)},
+            }))
+            found = self.pair(results, "alpha", "bravo")
+            if level is None:
+                self.assertIsNone(found, (shared, results))
+            else:
+                self.assertEqual((found["level"], round(found["share"], 2)), (level, shared / 100), shared)
+
+    def test_the_skill_name_and_its_words_are_neutral(self):
+        text = " ".join(words("w", 30))
+        results = check.duplicates(self.skills({
+            "home-energy": {"SKILL.md": f"home-energy {text} home energy"},
+            "lawn-care": {"SKILL.md": f"lawn-care {text} lawn care"},
+        }))
+        self.assertEqual(self.pair(results, "home-energy", "lawn-care")["share"], 1.0)
+
+    def test_a_name_inside_a_longer_word_is_not_neutral(self):
+        # "alphaonly3" is its own word, not the skill name "alpha" followed by "only3".
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": " ".join(words("alphaonly", 40))},
+            "bravo": {"SKILL.md": " ".join(words("bravoonly", 40))},
+        }))
+        self.assertEqual(results, [])
+
+    def test_nested_references_count_too(self):
+        shared = " ".join(words("w", 200))
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": " ".join(words("a", 200)), "references/terms/psa.md": shared},
+            "bravo": {"SKILL.md": " ".join(words("b", 200)), "references/terms/psa.md": shared},
+        }))
+        self.assertEqual(self.pair(results, "alpha", "bravo")["level"], "fail")
+
+    def test_references_count_but_excluded_files_are_ignored(self):
+        shared = " ".join(words("w", 200))
+        own = lambda prefix: " ".join(words(prefix, 200))
+        excluded = {"references/sources.md": shared, "LICENSE.md": shared, "scripts/tool": shared,
+                    "references/data/notes.md": shared}
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": own("a"), **excluded},
+            "bravo": {"SKILL.md": own("b"), **excluded},
+        }))
+        self.assertEqual(results, [])
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": own("a"), "references/guide.md": shared},
+            "bravo": {"SKILL.md": own("b"), "references/guide.md": shared},
+        }))
+        self.assertEqual(self.pair(results, "alpha", "bravo")["level"], "fail")
+
+    def test_the_repository_check_prints_its_duplicate_summary(self):
+        result = subprocess.run([sys.executable, str(ROOT / "tools" / "check")], capture_output=True, text=True)
+        self.assertIn("duplicate check:", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -65,6 +65,8 @@ output; every import finding listed and explained.
 - Descriptions under 90 characters, and a skill-list budget in
   `tools/check`: the 23 skills cost 6,367 characters of an 11,500-character
   allowance.
+- A duplicate check in `tools/check`: a skill that shares 40% of its
+  eight-word runs with another fails, and 20% warns.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
