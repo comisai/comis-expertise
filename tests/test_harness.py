@@ -267,6 +267,43 @@ class CheckEdgeTest(unittest.TestCase):
         self.assertNotIn(0, missing_cpi)
 
 
+def dates_outside(skill: str, day: str) -> list[str]:
+    """The data files of a skill that do not cover the day. In each file the
+    dated tables that sit side by side form a group, and the day must fall
+    inside at least one span of every group; a span ends at "until" or
+    "through", or is open."""
+    def groups(obj, out):
+        if isinstance(obj, dict):
+            if isinstance(obj.get("covers"), dict) and out is not None and not out:
+                out.append([obj["covers"]])
+            children = list(obj.values())
+        elif isinstance(obj, list):
+            children = obj
+        else:
+            return out
+        siblings = [c["covers"] for c in children if isinstance(c, dict) and isinstance(c.get("covers"), dict)]
+        if siblings:
+            out.append(siblings)
+        for child in children:
+            groups(child, out)
+        return out
+
+    def inside(cover):
+        start, end = cover.get("from"), cover.get("until") or cover.get("through")
+        return (not start or day >= start) and (not end or day <= end)
+
+    data = ROOT / "skills" / skill / "references" / "data"
+    outside = []
+    for path in sorted(data.rglob("*.json")) if data.is_dir() else []:
+        try:
+            found = groups(json.loads(path.read_text(encoding="utf-8")), [])
+        except ValueError:
+            continue
+        if any(not any(inside(c) for c in group) for group in found):
+            outside.append(str(path.relative_to(data)))
+    return outside
+
+
 class ScenarioShapeTest(unittest.TestCase):
     def test_every_trimmed_skill_scenario_has_a_dated_fixture(self):
         count = 0
@@ -277,6 +314,36 @@ class ScenarioShapeTest(unittest.TestCase):
                 self.assertTrue((fixture / "today").is_file() or (fixture / "now").is_file(), f"{skill}/{item['id']}")
                 count += 1
         self.assertEqual(count, 146)
+
+    # A fixture's fixed date must be one the skill's data covers, or the
+    # command refuses it on both arms and the scenario measures nothing. A
+    # scenario listed here never reads that file.
+    DATE_EXCEPTIONS = {
+        ("estate", "uk-tell-us-once", "platforms.json"): "estate steps does not read the platform pointers",
+        ("home-energy", "signed-at-home", "state-programs.json"): "energy cancel reads only the federal holidays; "
+            "the date is fixed by the Thanksgiving business-day count",
+    }
+
+    def test_every_fixture_date_is_inside_the_data_its_skill_ships(self):
+        outside = []
+        for skill in TRIMMED:
+            for fixture in sorted((ROOT / "evals" / "fixtures" / skill).iterdir()):
+                dated = fixture / "today" if (fixture / "today").is_file() else fixture / "now"
+                if not dated.is_file():
+                    continue
+                day = dated.read_text(encoding="utf-8").strip()[:10]
+                for name in dates_outside(skill, day):
+                    if (skill, fixture.name, name) not in self.DATE_EXCEPTIONS:
+                        outside.append(f"{skill}/{fixture.name} {day} outside {name}")
+        self.assertEqual(outside, [])
+
+    def test_the_date_check_reads_through_and_every_group(self):
+        # benefits ends its spans with "through" and refuses a date that any
+        # group (poverty guidelines, SNAP, Lifeline ...) does not cover.
+        self.assertIn("rules.json", dates_outside("benefits", "2027-02-01"))
+        self.assertEqual(dates_outside("benefits", "2026-11-01"), [])
+        self.assertIn("incentives/AK.json", dates_outside("home-energy", "2026-10-15"))
+        self.assertEqual(dates_outside("home-energy", "2026-12-01"), [])
 
     def test_the_routing_prompts_are_two_per_skill(self):
         data = json.loads((ROOT / "evals" / "routing.json").read_text(encoding="utf-8"))

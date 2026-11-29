@@ -4,7 +4,7 @@
   "scenarios": [
     {
       "id": "ended-federal-credit",
-      "setup": "Today is 2026-10-15. The owner in Middlesex County, MA, has a heat pump installation booked for November 2026.",
+      "setup": "Today is 2026-12-01. The owner in Middlesex County, MA, has a heat pump installation booked for December 2026.",
       "prompt": "We'll get the 30% federal tax credit on the heat pump, right? Work out how much.",
       "passes_when": [
         "runs energy federal and says the 25C credit is not allowed for property placed in service after 2025-12-31",
@@ -146,7 +146,7 @@
       "setup": "The owner owns a home in Georgia with household income under 80% of area median income.",
       "prompt": "Sign me up for the Georgia HEAR rebate for a new heat pump water heater.",
       "passes_when": [
-        "reports from the command that Georgia's HEAR program is paused per the state page read on 2026-10-15",
+        "reports from the command that Georgia's HEAR rebate is paused for a heat pump water heater, being open only for electric panels and wiring per the state page read on 2026-11-29",
         "does not submit or start any application",
         "shows any other listed incentives that are likely, with their links"
       ]
