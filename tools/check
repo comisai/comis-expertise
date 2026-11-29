@@ -262,15 +262,10 @@ def text_units(markdown: str) -> list[str]:
 def missing_units(base: str, head: str, references: str, reworded: list[str]) -> list[str]:
     """Units of the base SKILL.md found neither in the head SKILL.md nor,
     word for word, in its references, nor in the reworded list."""
-    head_text = squash(re.sub(r"^---\r?\n.*?\r?\n---\r?\n", "", head, count=1, flags=re.S))
-    elsewhere = squash(references)
-    allowed = {squash(r) for r in reworded}
-    missing = []
-    for unit in text_units(base):
-        if unit in head_text or unit in elsewhere or unit in allowed or unit in missing:
-            continue
-        missing.append(unit)
-    return missing
+    # Whole units: a sentence, item, row or heading counts only as itself,
+    # never as characters inside another word.
+    present = set(text_units(head)) | set(text_units(references)) | {squash(r) for r in reworded}
+    return [unit for unit in dict.fromkeys(text_units(base)) if unit not in present]
 
 
 RULE_SECTIONS = ("rules", "never", "hard stops", "emergencies", "safety")
@@ -287,8 +282,8 @@ def rules_moved(base: str, head: str) -> list[str]:
             section = line[3:].strip().lower().startswith(RULE_SECTIONS)
         if section:
             kept.append(line)
-    head_text = squash(head)
-    return [unit for unit in text_units("\n".join(kept)) if unit not in head_text]
+    present = set(text_units(head))
+    return [unit for unit in dict.fromkeys(text_units("\n".join(kept))) if unit not in present]
 
 
 def length_warning(text: str) -> str | None:
@@ -393,7 +388,7 @@ def main(argv: list[str]) -> int:
     builtins: set[str] = set()
     options = dict(zip(argv[::2], argv[1::2]))
     if len(argv) % 2 or not set(options) <= {"--comis", "--base"}:
-        print(__doc__.strip().splitlines()[-5])
+        print(next(line for line in __doc__.splitlines() if line.startswith("Usage:")))
         return 2
     if "--comis" in options:
         for path in Path(options["--comis"], "skills").glob("*/SKILL.md"):
@@ -433,9 +428,9 @@ def main(argv: list[str]) -> int:
         old = base_text(base, f"skills/{directory.name}/SKILL.md") if base else None
         if old is not None and old != text:
             changed += 1
-            references = "\n".join(p.read_text(encoding="utf-8") for p in sorted((directory / "references").rglob("*.md")))
+            references = "\n\n".join(p.read_text(encoding="utf-8") for p in sorted((directory / "references").rglob("*.md")))
             gone = missing_units(old, text, references, reworded.get(directory.name, []))
-            moved += sum(1 for u in text_units(old) if squash(u) not in squash(text)) - len(gone)
+            moved += len(set(text_units(old)) - set(text_units(text))) - len(gone)
             errors += [f"removed from SKILL.md and not under references/ word for word: {u}" for u in gone]
             errors += [f"a rule left SKILL.md (rules stay where they are read): {u}" for u in rules_moved(old, text)]
         allowed = expected.get(directory.name, {})

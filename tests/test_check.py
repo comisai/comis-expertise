@@ -150,6 +150,18 @@ class NoDeletionTest(unittest.TestCase):
         self.assertIn("Workflow", units)
         self.assertNotIn("name: example", " ".join(units))
 
+    def test_a_unit_found_only_inside_another_word_is_missing(self):
+        # Whole units are compared, not characters: "Daily" inside "DailyMed" is not the heading.
+        base = BASE.replace("## Workflow", "## Daily")
+        head = BASE.replace("## Workflow\n", "")
+        references = "DailyMed publishes labels. Read the notice first. Then run `example check` on the draft. " \
+                     "Ask the owner\nbefore you save anything."
+        self.assertEqual(check.missing_units(base, head, references, []), ["Daily"])
+        rules = BASE.replace("2. Quote the source.", "2. Quote the sources.")
+        self.assertEqual(check.rules_moved(BASE, rules.replace(" A source that names nothing is not a clean bill.", "")
+                                           + "\nA source that names nothing is not a clean bill-of-health.\n"),
+                         ["Quote the source.", "A source that names nothing is not a clean bill."])
+
     def test_a_rule_sentence_must_stay_in_skill_md(self):
         # A rule moved to references is not deleted, but a worker that never
         # opens the reference loses it, so rules stay where they are read.
