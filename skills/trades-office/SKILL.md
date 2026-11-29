@@ -17,18 +17,9 @@ and sends each one. This skill never sends, calls, posts, registers, pays or
 signs in anywhere.
 
 Everything here is information and drafts for the owner's review, not legal
-or financial advice. Say so once, plainly. A business attorney licensed in
-the owner's state is the next step for a dispute, a cancelled sale or a
-licensing problem; the state licensing board answers license questions.
+or financial advice. Say so once, plainly. Who answers what: `references/workflows.md`.
 
-The command is `scripts/trades` in this skill's folder, the folder that holds
-this file. Run it by that full path. It prints compact TOON with a `help`
-footer naming likely next commands; add `--json` for JSON. Its rules ship in
-`references/data/`, checked on 2026-10-15; it refuses dates those files do
-not cover. It keeps settings, consent, follow-ups, units and deadlines in
-`${XDG_STATE_HOME:-$HOME/.local/state}/comis-trades-office/trades-office.db`.
-Only `trades recalls` reads the network: one GET of CPSC's public recall
-service through the Gate.
+The command is `scripts/trades`; how it runs and what it stores: `references/data.md`.
 
 ## Rules
 
@@ -78,34 +69,6 @@ address for campaign emails, and the phone number drafts may give. Then ask:
 - the follow-up cadence the owner wants (default days 2, 7 and 21, then a
   close-out at day 30), and whether the shop offers financing or tiers.
 
-## Workflow
-
-1. **Every morning.** Ask for last night's call log, voicemail transcripts,
-   form leads and texts. Run `trades leads <file> [--low <tonight's low in F>]`
-   and give the owner the morning list, emergencies first
-   (`references/leads.md`). Then `trades due` for warranty registrations and
-   deadlines coming up.
-2. **Unsold estimates.** Ask for the open estimates export. Run
-   `trades estimates <file>`: today's follow-ups, the step, the channel and
-   the value at stake, plus approved estimates never scheduled. Draft each
-   follow-up with `references/estimates.md`, run `presend` and `lint`, and
-   when the owner says it went, `trades log estimate <id> <step>`.
-3. **Every week.** `trades agreements <file>` for renewals and seasonal
-   tune-ups (`references/renewals.md`); `trades reviews <completed jobs>`
-   for review requests (`references/reviews.md`); `trades prices <old>
-   <new> --book <price book>` when a supplier sends a new list
-   (`references/prices.md`).
-4. **When it happens.** After an install, `trades warranty add` and remind
-   the owner of the registration date (`references/warranty.md`). For a new
-   license, policy, permit or certification, `trades deadlines add`
-   (`references/compliance-calendar.md`). At intake of an appliance,
-   `trades recalls <product> --model <model>` (`references/recalls.md`).
-   When an in-home sale goes beyond the repair the customer asked for,
-   `trades cooling-off` (`references/cooling-off.md`).
-
-Offer the owner a schedule for the morning and weekly runs; the chief of
-staff sets it.
-
 ## Commands
 
 | Command | Does |
@@ -127,14 +90,11 @@ staff sets it.
 | `trades recalls <product> [--model M]` | CPSC recalls for a product name (network) |
 | `trades lint <draft> --kind K [--channel C] [--sources F]` | checks a draft before the owner sees it |
 
-Table commands read CSV, TSV or `.xlsx`, find columns by common names,
-take `--map field=Header` for others, and `--dates dmy|mdy` for dates such
-as 03/04/2026.
-
 ## References
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow: every morning, unsold estimates, every week, when it happens |
 | `references/data.md` | finding exports, columns, consent records, personal data |
 | `references/estimates.md` | following up unsold estimates |
 | `references/leads.md` | triaging the night's calls and messages, emergencies |

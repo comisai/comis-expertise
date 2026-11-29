@@ -59,3 +59,10 @@ purchase loans (median total loan costs $4,046.15 on 2,998 loans).
   investor policy, not law, and not verified here.
 - FHA mortgage insurance premiums and FHA and VA loan limits.
 - Income-tax treatment of mortgage interest, points and property tax.
+
+## Where the data and tracker live
+
+Only `home bench` reads the network:
+keyless GETs to the HMDA Data Browser (`ffiec.cfpb.gov`, which redirects to
+`files.ffiec.cfpb.gov`). The tracker and saved decisions live in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-homeowner/homeowner.db`.

@@ -71,3 +71,18 @@ Customer names, phone numbers and addresses are the owner's data. Keep them
 in the owner's files and this skill's store. Never paste them into a web
 search, a public reply or another task. License and policy numbers: the last
 four digits are enough for the tracker. Never store card or bank numbers.
+
+## How the command runs and what it stores
+
+The command is `scripts/trades` in this skill's folder, the folder that holds
+this file. Run it by that full path. It prints compact TOON with a `help`
+footer naming likely next commands; add `--json` for JSON. Its rules ship in
+`references/data/`, checked on 2026-10-15; it refuses dates those files do
+not cover. It keeps settings, consent, follow-ups, units and deadlines in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-trades-office/trades-office.db`.
+Only `trades recalls` reads the network: one GET of CPSC's public recall
+service through the Gate.
+
+Table commands read CSV, TSV or `.xlsx`, find columns by common names,
+take `--map field=Header` for others, and `--dates dmy|mdy` for dates such
+as 03/04/2026.

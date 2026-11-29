@@ -50,3 +50,14 @@ copyrighted; this skill uses none of their text.
 5. If OpenFEMA reports deprecation metadata for the declarations endpoint,
    `claim fema check` says so: move `data/endpoints.json` to the new version
    and recheck the field names.
+
+## Where the claims live
+
+Claims live in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-claims/claims.db`.
+
+## Data coverage
+
+Its rules ship in
+`references/data/`, checked on 2026-10-15 and covering dates from 2024-07-01
+to 2027-12-31; it refuses dates outside that span.
