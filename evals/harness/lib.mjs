@@ -215,6 +215,15 @@ export function skillReadIn(block) {
 // Pi's JSON stream (docs/json.md in @earendil-works/pi-coding-agent 1.7.0):
 // completed messages arrive in message_end; an assistant message holds text,
 // thinking and toolCall blocks and the provider's usage.
+// A tool output as the judge sees it: whole up to 24,000 characters (a
+// skill's longest listings, --json ones included, are about 21,000), else
+// its first 20,000 and last 4,000, so a command's listing and its summary
+// both stay in the record.
+function clip(output) {
+  if (output.length <= 24000) return output;
+  return `${output.slice(0, 20000)}\n[... ${output.length - 24000} characters left out ...]\n${output.slice(-4000)}`;
+}
+
 export function parseEvents(text) {
   const record = { commands: [], reads: [], writes: [], skillReads: [], answer: '', calls: [], turns: 0, errors: [], tools: [] };
   for (const line of text.split('\n')) {
@@ -225,7 +234,7 @@ export function parseEvents(text) {
     if (event.type === 'auto_retry_end' && event.success === false) record.errors.push(event.finalError ?? 'retry failed');
     if (event.type === 'tool_execution_end') {
       const output = (event.result?.content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join('\n');
-      record.tools.push({ id: event.toolCallId, name: event.toolName, error: Boolean(event.isError), output: output.slice(0, 4000) });
+      record.tools.push({ id: event.toolCallId, name: event.toolName, error: Boolean(event.isError), output: clip(output) });
     }
     if (event.type !== 'message_end' || event.message?.role !== 'assistant') continue;
     const message = event.message;
