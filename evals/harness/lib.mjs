@@ -236,6 +236,13 @@ export function compare(results) {
   });
 }
 
+// The proxy config for one run: the case network's IPv4 subnet in every
+// place the template names CASE_SUBNET.
+export function egressConfig(template, subnet) {
+  if (!/^\d{1,3}(\.\d{1,3}){3}\/\d{1,2}$/.test(subnet)) throw new Error(`Not an IPv4 subnet: ${subnet}`);
+  return template.replaceAll('CASE_SUBNET', subnet);
+}
+
 // A path the model wrote, as a host path inside the case workspace, or null.
 export function insideWorkspace(workspace, path) {
   const relative = path.startsWith('/workspace/') ? path.slice('/workspace/'.length) : path.startsWith('/') ? null : path;

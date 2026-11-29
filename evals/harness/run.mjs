@@ -159,7 +159,6 @@ function startNetwork() {
   cleanup.push(() => docker(['network', 'rm', network], { allowFail: true }));
   if (models.some((m) => !m.keyless) || judge) {
     const subnet = docker(['network', 'inspect', '--format', '{{(index .IPAM.Config 0).Subnet}}', network]);
-    if (!/^[0-9.]+\/\d+$/.test(subnet)) throw new Error(`Could not read the case network's subnet (${subnet}).`);
     // Squid runs as its own user, which may not traverse the output folder or
     // a TMPDIR under a home folder, so its config sits in a folder under /tmp
     // that anyone may read.
@@ -167,7 +166,7 @@ function startNetwork() {
     chmodSync(confDir, 0o755);
     cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
     const conf = join(confDir, 'squid.conf');
-    writeFileSync(conf, readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8').replace('CASE_SUBNET', subnet), { mode: 0o644 });
+    writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), subnet), { mode: 0o644 });
     const outbound = `${run}-out`;
     docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
     cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
