@@ -1,6 +1,6 @@
 ---
 name: legal-self-help
-description: Legal information, never advice - triage with hard stops and legal aid, dated deadlines, GDPR and CCPA requests, demand letters, small claims and a case tracker. The owner sends.
+description: "Legal information, not advice: triage, deadlines, privacy requests, small claims."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

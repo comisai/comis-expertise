@@ -1,6 +1,6 @@
 ---
 name: travel
-description: Travel admin for the owner - advisories (US, UK, Canada), passport and entry checks, EU261, UK261 and US flight-disruption rights, claim letters and trip checklists. The owner sends.
+description: "Travel admin: advisories, passports and entry, flight-disruption rights, claim letters."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

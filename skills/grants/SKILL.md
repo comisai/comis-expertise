@@ -1,6 +1,6 @@
 ---
 name: grants
-description: Finds grants and public funding, runs a fast go/no-go, tracks deadlines and drafts applications whose every claim is backed by evidence. The owner registers, signs and submits.
+description: "Finds grants, decides go or no-go, tracks deadlines, drafts evidence-backed applications."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

@@ -1,6 +1,6 @@
 ---
 name: creator-office
-description: Back office for an independent creator - screens sponsor mail for scams, tracks deals, deliverables and payments, checks contracts, rate cards, disclosure and US taxes. Drafts only.
+description: "Creator back office: sponsor scams, deals, payments, contracts, disclosure, taxes."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

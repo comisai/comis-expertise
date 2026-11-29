@@ -1,6 +1,6 @@
 ---
 name: trades-office
-description: Back office for a home-service trades shop - estimate follow-up, after-hours lead triage, renewals, warranty registration, deadlines, reviews and price changes. Drafts only; the owner sends.
+description: "Trades shop back office: estimates, after-hours leads, renewals, warranties, reviews."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

@@ -1,6 +1,6 @@
 ---
 name: digital-safety
-description: Keeps the owner safe online - checks messages and links for scams, runs a security checkup, lists breach steps and drafts cancellations of unwanted accounts and subscriptions. Never signs in.
+description: "Scam and link checks, security checkup, breach steps, account cancellations."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

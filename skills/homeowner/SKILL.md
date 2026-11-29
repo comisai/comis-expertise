@@ -1,6 +1,6 @@
 ---
 name: homeowner
-description: Checks a US home loan's papers (Loan Estimate against Closing Disclosure), PMI removal dates, loan offers and closing costs, and whether a property-tax appeal is worth filing.
+description: "US home loans: Loan Estimate against Closing Disclosure, PMI, offers, tax appeals."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

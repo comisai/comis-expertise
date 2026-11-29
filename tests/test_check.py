@@ -68,6 +68,12 @@ class CheckTest(unittest.TestCase):
         colon = GOOD.replace("Answer questions about example data.", "Answer: questions")
         self.assertTrue(any("front matter" in e for e in check.check_skill(self.skill(colon), set())[0]))
 
+    def test_a_description_must_stay_under_90_characters(self):
+        for length, fails in ((90, True), (89, False)):
+            text = GOOD.replace("Answer questions about example data.", "x" * length)
+            errors = check.check_skill(self.skill(text), set())[0]
+            self.assertEqual(any("90 characters" in e and str(length) in e for e in errors), fails, (length, errors))
+
     def test_metadata_the_filter_would_hide(self):
         for line, needle in (('  comis.trust: "high"', "hides the skill"),
                              ('  comis.roles: "main owner"', "may name only"),
@@ -175,6 +181,165 @@ class NoDeletionTest(unittest.TestCase):
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout[-3000:])
         self.assertIn("no-deletion check against", result.stdout)
+
+
+class BudgetTest(unittest.TestCase):
+    def costs(self, count, description_length):
+        """Made-up skills in a temporary folder, sized by the real check."""
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        total = 0
+        for index in range(count):
+            name = f"skill-{index:02d}"
+            directory = Path(root.name) / name
+            directory.mkdir()
+            text = GOOD.replace("name: example", f"name: {name}").replace(
+                "Answer questions about example data.", "d" * description_length)
+            (directory / "SKILL.md").write_text(text, encoding="utf-8")
+            total += check.check_skill(directory, set())[2]["list_characters"]
+        return total
+
+    def test_the_total_and_the_allowance_are_reported(self):
+        total = self.costs(23, 80)
+        lines, failed = check.budget(total, 23)
+        self.assertFalse(failed)
+        self.assertIn(f"expertise skill list: {total} of 11500 characters (23 skills); {11500 - total} left", lines)
+        self.assertFalse(any(line.startswith("warning") for line in lines))
+
+    def test_a_total_above_10000_warns(self):
+        total = self.costs(40, 80)
+        self.assertGreater(total, 10000)
+        self.assertLessEqual(total, 11500)
+        lines, failed = check.budget(total, 40)
+        self.assertFalse(failed)
+        self.assertTrue(any(line.startswith("warning:") and "10000" in line for line in lines), lines)
+
+    def test_a_total_above_11500_fails(self):
+        total = self.costs(45, 80)
+        self.assertGreater(total, 11500)
+        lines, failed = check.budget(total, 45)
+        self.assertTrue(failed)
+        self.assertTrue(any(line.startswith("error:") and "11500" in line for line in lines), lines)
+        self.assertEqual(check.budget(11500, 40)[1], False)
+        self.assertEqual(check.budget(11501, 40)[1], True)
+
+    def test_the_comis_cap_is_read_from_its_filter(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        source = Path(root.name) / "images" / "workbench" / "skill-filter.mjs"
+        source.parent.mkdir(parents=True)
+        source.write_text("    if (paths.length >= 150 || characters + skill.size > 20000) {\n", encoding="utf-8")
+        self.assertEqual(check.comis_cap(Path(root.name)), (150, 20000))
+        lines, failed = check.budget(6367, 23, (150, 20000))
+        self.assertFalse(failed)
+        self.assertIn("Comis's filter caps the skill list at 150 entries and 20000 characters; after the shipped "
+                      "worst case of 18470, expertise skills fit in 1530 (4837 over until Comis raises its cap)", lines)
+        lines, _ = check.budget(6367, 23, (200, 30000))
+        self.assertTrue(any("fit in 11530" in line and "over" not in line for line in lines), lines)
+        source.write_text("no cap here\n", encoding="utf-8")
+        self.assertIsNone(check.comis_cap(Path(root.name)))
+
+
+def words(prefix, count):
+    """Distinct made-up words, so no 8-word run repeats by chance."""
+    return [f"{prefix}{index}" for index in range(count)]
+
+
+class DuplicateTest(unittest.TestCase):
+    def skills(self, texts):
+        """texts maps a skill name to {relative path: text}."""
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        folders = []
+        for name, files in texts.items():
+            directory = Path(root.name) / name
+            for path, content in files.items():
+                (directory / path).parent.mkdir(parents=True, exist_ok=True)
+                (directory / path).write_text(content, encoding="utf-8")
+            folders.append(directory)
+        return folders
+
+    def pair(self, results, candidate, other):
+        return next((r for r in results if (r["skill"], r["other"]) == (candidate, other)), None)
+
+    def test_a_renamed_copy_with_its_nouns_swapped_fails(self):
+        body = (ROOT / "skills" / "care" / "SKILL.md").read_text(encoding="utf-8")
+        copy = body.replace("care", "pets").replace("Care", "Pets")
+        for old, new in (("medicine", "treatment"), ("clinician", "vet"), ("owner", "keeper"),
+                         ("family member", "household animal")):
+            copy = copy.replace(old, new)
+        self.assertNotEqual(copy, body)
+        results = check.duplicates(self.skills({"care": {"SKILL.md": body}, "pets": {"SKILL.md": copy}}))
+        found = self.pair(results, "pets", "care")
+        self.assertIsNotNone(found, results)
+        self.assertEqual(found["level"], "fail")
+        self.assertGreaterEqual(found["share"], 0.40)
+        self.assertTrue(found["passages"])
+        self.assertLessEqual(len(found["passages"]), 5)
+
+    def test_two_distinct_skills_pass(self):
+        results = check.duplicates([ROOT / "skills" / "care", ROOT / "skills" / "travel"])
+        self.assertEqual(results, [])
+
+    def test_each_threshold_edge(self):
+        # The candidate has 107 words, so 100 runs of 8; the other skill holds the
+        # first k + 7 of them, so exactly k runs are shared.
+        candidate = words("w", 107)
+        for shared, level in ((40, "fail"), (39, "warn"), (20, "warn"), (19, None)):
+            other = candidate[: shared + 7] + words("x", 50)
+            results = check.duplicates(self.skills({
+                "alpha": {"SKILL.md": " ".join(candidate)},
+                "bravo": {"SKILL.md": " ".join(other)},
+            }))
+            found = self.pair(results, "alpha", "bravo")
+            if level is None:
+                self.assertIsNone(found, (shared, results))
+            else:
+                self.assertEqual((found["level"], round(found["share"], 2)), (level, shared / 100), shared)
+
+    def test_the_skill_name_and_its_words_are_neutral(self):
+        text = " ".join(words("w", 30))
+        results = check.duplicates(self.skills({
+            "home-energy": {"SKILL.md": f"home-energy {text} home energy"},
+            "lawn-care": {"SKILL.md": f"lawn-care {text} lawn care"},
+        }))
+        self.assertEqual(self.pair(results, "home-energy", "lawn-care")["share"], 1.0)
+
+    def test_a_name_inside_a_longer_word_is_not_neutral(self):
+        # "alphaonly3" is its own word, not the skill name "alpha" followed by "only3".
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": " ".join(words("alphaonly", 40))},
+            "bravo": {"SKILL.md": " ".join(words("bravoonly", 40))},
+        }))
+        self.assertEqual(results, [])
+
+    def test_nested_references_count_too(self):
+        shared = " ".join(words("w", 200))
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": " ".join(words("a", 200)), "references/terms/psa.md": shared},
+            "bravo": {"SKILL.md": " ".join(words("b", 200)), "references/terms/psa.md": shared},
+        }))
+        self.assertEqual(self.pair(results, "alpha", "bravo")["level"], "fail")
+
+    def test_references_count_but_excluded_files_are_ignored(self):
+        shared = " ".join(words("w", 200))
+        own = lambda prefix: " ".join(words(prefix, 200))
+        excluded = {"references/sources.md": shared, "LICENSE.md": shared, "scripts/tool": shared,
+                    "references/data/notes.md": shared}
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": own("a"), **excluded},
+            "bravo": {"SKILL.md": own("b"), **excluded},
+        }))
+        self.assertEqual(results, [])
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": own("a"), "references/guide.md": shared},
+            "bravo": {"SKILL.md": own("b"), "references/guide.md": shared},
+        }))
+        self.assertEqual(self.pair(results, "alpha", "bravo")["level"], "fail")
+
+    def test_the_repository_check_prints_its_duplicate_summary(self):
+        result = subprocess.run([sys.executable, str(ROOT / "tools" / "check")], capture_output=True, text=True)
+        self.assertIn("duplicate check:", result.stdout)
 
 
 if __name__ == "__main__":

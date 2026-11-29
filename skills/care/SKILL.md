@@ -1,6 +1,6 @@
 ---
 name: care
-description: Coordinates care for the owner or a family member - a dated care brief, medicine list with FDA label quotes, recall and refill watch, clinician, facility and trial lookups.
+description: "Care coordination: care brief, medicines, refills, recalls, clinician lookups."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

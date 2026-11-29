@@ -62,6 +62,12 @@ output; every import finding listed and explained.
   match chose to share, with scam checks and date-safety plans. A version
   that profiles strangers from their public posts was rejected: no consent,
   stalking risk, and the platforms' terms forbid the scraping it needs.
+- Descriptions under 90 characters, and a skill-list budget in
+  `tools/check`: the 23 skills cost 6,383 characters of an 11,500-character
+  allowance. A routing evaluation on four models found workers still pick
+  the right skill (`docs/evals/2026-11-29-routing.md`).
+- A duplicate check in `tools/check`: a skill that shares 40% of its
+  eight-word runs with another fails, and 20% warns.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,

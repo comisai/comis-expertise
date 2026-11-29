@@ -1,6 +1,6 @@
 ---
 name: estate
-description: Helps after a death (dated US and UK checklists, benefits, account closing, letters, a tracker) and plans the owner's own digital estate without ever storing a password.
+description: "After a death: checklists, benefits, closing accounts. Plans the owner's digital estate."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

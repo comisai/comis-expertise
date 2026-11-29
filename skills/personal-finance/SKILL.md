@@ -1,6 +1,6 @@
 ---
 name: personal-finance
-description: Helps a US owner run their money - rule-based categorizing, spending and budgets, emergency fund, FIRE and withdrawal math, rebalancing, Social Security claiming ages, inflation. Not advice.
+description: "US personal finance: budgets, emergency fund, retirement math, Social Security."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"
