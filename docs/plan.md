@@ -62,6 +62,8 @@ output; every import finding listed and explained.
   match chose to share, with scam checks and date-safety plans. A version
   that profiles strangers from their public posts was rejected: no consent,
   stalking risk, and the platforms' terms forbid the scraping it needs.
+- A duplicate check in `tools/check`: a skill that shares 40% of its
+  eight-word runs with another fails, and 20% warns.
 - An evaluation harness in `evals/harness/`: paired base and head runs in
   containers that reach only the model providers, deterministic checks and
   a judge that must quote the record, and a spend ledger that refuses to
