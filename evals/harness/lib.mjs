@@ -2,6 +2,7 @@
 // ceiling, the record of one case, deterministic checks, the judge's answer
 // and the paired comparison. run.mjs does the docker work around them.
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
 
 const MILLION = 1e6;
 
@@ -38,6 +39,25 @@ export class Ledger {
   }
 }
 
+export const PI_VERSION = '1.7.0';
+
+// One case's share of the ceiling. Its worst case is reserved before it
+// starts; after every model call the case may go on only while what it has
+// spent, plus one and a half times its largest call so far (the context grows
+// each turn), fits in that reservation. So no case spends past its
+// reservation, and the reservations never pass the ceiling.
+export class CaseBudget {
+  constructor(reserved) { this.reserved = reserved; this.spent = 0; this.largest = 0; }
+
+  add(cost) {
+    this.spent += cost;
+    this.largest = Math.max(this.largest, cost);
+    return this.spent + 1.5 * this.largest <= this.reserved + 1e-12;
+  }
+
+  get left() { return this.reserved - this.spent; }
+}
+
 export function mayStart(spent, worstCase, ceiling) {
   if (typeof ceiling !== 'number' || !Number.isFinite(ceiling) || ceiling <= 0)
     throw new Error('A run needs a ceiling in USD (--ceiling); there is no default.');
@@ -45,9 +65,10 @@ export function mayStart(spent, worstCase, ceiling) {
 }
 
 // Key-shaped strings never reach a record, a report or a log.
+// A key is redacted through the end of its token, whatever characters it holds.
 const SECRETS = [
-  /sk-ant-[A-Za-z0-9_-]{8,}/g,
-  /sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}/g,
+  /sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
+  /sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
   /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=\S+/g,
 ];
 export function scrub(text) {
@@ -197,8 +218,13 @@ export function compare(results) {
   }
   const majority = (list) => list.length > 0 && list.filter(Boolean).length * 2 > list.length;
   return [...groups.values()].map(({ skill, model, cases }) => {
-    const row = { skill, model, scenarios: cases.size, base_passed: 0, head_passed: 0, regressions: [], improvements: [] };
+    const row = { skill, model, scenarios: 0, base_passed: 0, head_passed: 0, regressions: [], improvements: [], incomplete: [] };
     for (const [scenario, arms] of [...cases.entries()].sort()) {
+      if (!arms.base.length || !arms.head.length) {
+        row.incomplete.push(scenario);
+        continue;
+      }
+      row.scenarios += 1;
       const base = majority(arms.base);
       const head = majority(arms.head);
       row.base_passed += base;
@@ -208,6 +234,49 @@ export function compare(results) {
     }
     return row;
   });
+}
+
+// A path the model wrote, as a host path inside the case workspace, or null.
+export function insideWorkspace(workspace, path) {
+  const relative = path.startsWith('/workspace/') ? path.slice('/workspace/'.length) : path.startsWith('/') ? null : path;
+  if (relative === null) return null;
+  const root = resolve(workspace);
+  const target = resolve(root, relative);
+  return target.startsWith(root + sep) ? target : null;
+}
+
+// A case that was stopped, whose fixture failed, or whose provider failed is
+// a fail, and costs no judge call.
+export function scoreOf({ stopped, errors, exit }) {
+  if (stopped) return { judge: false, failed: `stopped: ${stopped}` };
+  if (exit === 97) return { judge: false, failed: 'fixture setup failed' };
+  if (errors?.length) return { judge: false, failed: `provider error: ${errors[0]}` };
+  return { judge: true, failed: null };
+}
+
+// The docker run arguments of one case or judge container.
+export function caseArgs({ name, run, network, image, caseDir, harness, keyFile, skills, fixture, env, piArgs, agent = null }) {
+  const args = ['run', '--rm', '-i', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network,
+    '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=512m', '--tmpfs', '/home/agent:rw,nosuid,nodev,size=256m,uid=1000,gid=1000',
+    '--user', '1000:1000', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--pids-limit', '512', '--memory', '4g',
+    '--mount', `type=bind,source=${join(caseDir, 'workspace')},target=/workspace`,
+    '--mount', `type=bind,source=${join(caseDir, 'state')},target=/state`,
+    '--mount', `type=bind,source=${join(caseDir, 'run')},target=/run-case`,
+    '--mount', `type=bind,source=${join(harness, 'case-entry.sh')},target=/harness/case-entry.sh,readonly`,
+    '--mount', `type=bind,source=${join(harness, 'py')},target=/harness/py,readonly`,
+    '-w', '/workspace', '-e', 'HOME=/home/agent', '-e', 'XDG_STATE_HOME=/state', '-e', 'PYTHONPATH=/harness/py',
+    '-e', 'PI_OFFLINE=1', '-e', 'TMPDIR=/tmp'];
+  if (agent) args.push('--mount', `type=bind,source=${agent},target=/harness/agent,readonly`);
+  if (fixture) args.push('--mount', `type=bind,source=${fixture},target=/fixture,readonly`);
+  for (const [key, value] of Object.entries(env)) args.push('-e', `${key}=${value}`);
+  for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
+  if (keyFile) {
+    const proxy = 'http://egress:3128';
+    args.push('--env-file', keyFile, '-e', `HTTPS_PROXY=${proxy}`, '-e', `HTTP_PROXY=${proxy}`, '-e', `https_proxy=${proxy}`,
+      '-e', `http_proxy=${proxy}`, '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'NO_PROXY=', '-e', 'no_proxy=');
+  }
+  args.push('--entrypoint', '/harness/case-entry.sh', image, ...piArgs);
+  return args;
 }
 
 export function routingChoice(record) {

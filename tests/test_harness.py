@@ -32,12 +32,21 @@ class RunnerTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ceiling", result.stderr)
 
+    def test_the_runner_refuses_to_start_without_one_shared_ledger(self):
+        result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "t",
+                                 "--out", tempfile.mkdtemp(), "--image", "none", "--models", "qwen3:4b",
+                                 "--base", "HEAD", "--head", "HEAD", "--ceiling", "1", "--dry-run"],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("--ledger", result.stderr)
+
     def test_a_dry_run_lists_cases_and_their_worst_case_cost(self):
         out = tempfile.mkdtemp()
         result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "t",
                                  "--out", out, "--image", "none", "--models", "claude-sonnet-5-5",
                                  "--skills", "care", "--per-skill", "2", "--base", "HEAD", "--head", "HEAD",
-                                 "--ceiling", "5", "--judge", "claude-sonnet-5-5", "--dry-run"],
+                                 "--ceiling", "5", "--judge", "claude-sonnet-5-5", "--dry-run",
+                                 "--ledger", str(Path(out) / "ledger.jsonl")],
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         plan = json.loads(result.stdout)

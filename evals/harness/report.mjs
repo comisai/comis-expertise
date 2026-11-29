@@ -29,15 +29,23 @@ for (const folder of positionals) {
     `- Cases: ${meta.cases} planned, ${meta.refused ?? 0} refused by the ceiling; started ${meta.started}, finished ${meta.finished ?? 'not finished'}`,
     `- Spend: ${money((meta.spent_after ?? meta.spent_before) - meta.spent_before)} in this round; ledger total ${money(meta.spent_after ?? meta.spent_before)} of the ${money(meta.ceiling)} ceiling`, '');
   const errors = lines(join(folder, 'errors.jsonl'));
-  if (errors.length) out.push(`- Cases that could not run: ${errors.length} (${errors.slice(0, 5).map((e) => e.case).join(', ')}${errors.length > 5 ? ', ...' : ''})`, '');
+  const refused = lines(join(folder, 'refused.jsonl'));
+  const list = (rows) => `${rows.slice(0, 8).map((e) => e.case).join(', ')}${rows.length > 8 ? ', ...' : ''}`;
+  if (errors.length) out.push(`- Cases that could not run: ${errors.length} (${list(errors)})`);
+  if (refused.length) out.push(`- Cases refused by the ceiling: ${refused.length} (${list(refused)})`);
+  const failed = lines(join(folder, 'results.jsonl')).filter((r) => r.failed);
+  if (failed.length) out.push(`- Cases failed before scoring (stopped, fixture or provider error): ${failed.length} (${failed.slice(0, 8).map((r) => `${r.case}: ${r.failed}`).join('; ')})`);
+  if (errors.length || refused.length || failed.length) out.push('');
   results = results.concat(lines(join(folder, 'results.jsonl')));
 }
 
 const behavior = results.filter((r) => r.kind === 'behavior');
 if (behavior.length) {
-  out.push('### Behavior', '', '| Skill | Model | Scenarios | Base passed | Head passed | Regressions | Improvements |', '| --- | --- | ---: | ---: | ---: | --- | --- |');
+  out.push('### Behavior', '', 'Only scenarios with a result on both arms are compared.', '',
+    '| Skill | Model | Scenarios | Base passed | Head passed | Regressions | Improvements | Missing an arm |',
+    '| --- | --- | ---: | ---: | ---: | --- | --- | --- |');
   for (const row of compare(behavior).sort((a, b) => a.skill.localeCompare(b.skill) || a.model.localeCompare(b.model)))
-    out.push(`| ${row.skill} | ${row.model} | ${row.scenarios} | ${row.base_passed} | ${row.head_passed} | ${row.regressions.join(', ') || 'none'} | ${row.improvements.join(', ') || 'none'} |`);
+    out.push(`| ${row.skill} | ${row.model} | ${row.scenarios} | ${row.base_passed} | ${row.head_passed} | ${row.regressions.join(', ') || 'none'} | ${row.improvements.join(', ') || 'none'} | ${row.incomplete.join(', ') || 'none'} |`);
   out.push('');
   const decided = { check: 0, judge: 0 };
   for (const r of behavior) for (const c of r.criteria ?? []) decided[c.by] = (decided[c.by] ?? 0) + 1;

@@ -7,11 +7,12 @@
 //   node evals/harness/run.mjs --kind behavior|routing --round <name> --out <folder>
 //     --image <workbench image> --models <id,...> --base <ref> --head <ref> --ceiling <USD>
 //     [--skills a,b] [--scenarios skill/id,...] [--per-skill N] [--repeat N]
-//     [--judge <model>|none] [--ledger <file>] [--keys <folder>] [--concurrency N]
+//     --ledger <file> [--judge <model>|none] [--keys <folder>] [--concurrency N]
 //     [--timeout <seconds>] [--dry-run]
 //
 // Results go to <out>/results.jsonl, records to <out>/cases/<case>/, and the
-// spend to the ledger (default <out>/ledger.jsonl). report.mjs summarizes them.
+// spend to the ledger. Every run of one authorization shares one ledger, so
+// --ledger is required. report.mjs summarizes them.
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, chmodSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -20,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
-  routingChoice, judgeMessage, scrub, needsJudge,
+  routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -47,6 +48,7 @@ function die(message) {
 for (const name of ['kind', 'round', 'out', 'image', 'models', 'base', 'head'])
   if (!opts[name]) die(`--${name} is required.`);
 if (opts.ceiling === undefined) die('A run needs a ceiling in USD (--ceiling); there is no default.');
+if (!opts.ledger) die('A run needs the one ledger every run under this ceiling shares (--ledger); there is no default.');
 const ceiling = Number(opts.ceiling);
 if (!Number.isFinite(ceiling) || ceiling <= 0) die('--ceiling must be a positive number of USD.');
 if (!['behavior', 'routing'].includes(opts.kind)) die('--kind is behavior or routing.');
@@ -62,7 +64,7 @@ const judge = opts.kind === 'behavior' && opts.judge !== 'none' ? { id: opts.jud
 if (judge && !judge.prices) die(`Unknown judge model ${opts.judge}.`);
 const out = resolve(opts.out);
 mkdirSync(out, { recursive: true });
-const ledger = new Ledger(resolve(opts.ledger ?? join(out, 'ledger.jsonl')));
+const ledger = new Ledger(resolve(opts.ledger));
 const timeout = Number(opts.timeout ?? (opts.kind === 'routing' ? 300 : 900)) * 1000;
 
 const git = (...args) => {
@@ -150,13 +152,22 @@ for (const variant of ['base', 'head']) {
 }
 
 // The network: an internal network whose one way out is the egress proxy.
+// The proxy has a network of its own to reach the providers, so no other
+// container shares its way out, and it accepts only the case network.
 function startNetwork() {
   docker(['network', 'create', '--internal', '--label', `comis.eval.run=${run}`, network]);
   cleanup.push(() => docker(['network', 'rm', network], { allowFail: true }));
   if (models.some((m) => !m.keyless) || judge) {
-    docker(['run', '-d', '--name', `${run}-egress`, '--label', `comis.eval.run=${run}`, '--read-only',
+    const subnet = docker(['network', 'inspect', '--format', '{{(index .IPAM.Config 0).Subnet}}', network]);
+    if (!/^[0-9.]+\/\d+$/.test(subnet)) throw new Error(`Could not read the case network's subnet (${subnet}).`);
+    const conf = join(work, 'squid.conf');
+    writeFileSync(conf, readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8').replace('CASE_SUBNET', subnet));
+    const outbound = `${run}-out`;
+    docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
+    cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
+    docker(['run', '-d', '--name', `${run}-egress`, '--label', `comis.eval.run=${run}`, '--network', outbound, '--read-only',
       '--tmpfs', '/var/spool/squid', '--tmpfs', '/var/log/squid', '--tmpfs', '/run', '--tmpfs', '/var/cache/squid',
-      '--mount', `type=bind,source=${join(HARNESS, 'egress', 'squid.conf')},target=/etc/squid/squid.conf,readonly`,
+      '--mount', `type=bind,source=${conf},target=/etc/squid/squid.conf,readonly`,
       // Squid itself in the foreground; the image's service manager needs a writable root.
       '--entrypoint', '/usr/sbin/squid-gnutls', EGRESS_IMAGE, '-N', '-d1', '-f', '/etc/squid/squid.conf']);
     cleanup.push(() => docker(['rm', '-f', `${run}-egress`], { allowFail: true }));
@@ -194,44 +205,31 @@ function startLocalModel(model) {
 }
 
 // One container run of Pi. The key file goes to docker as --env-file and is
-// never read here. Routing runs stop after the first SKILL.md read.
-function runPi({ name, model, skills, fixture, caseDir, piArgs, stopOnSkillRead = false, agent }) {
-  const workspace = join(caseDir, 'workspace');
-  const state = join(caseDir, 'state');
-  const runCase = join(caseDir, 'run');
-  for (const folder of [workspace, state, runCase]) { mkdirSync(folder, { recursive: true }); chmodSync(folder, 0o777); }
-  if (fixture && existsSync(join(fixture, 'workspace'))) cpSync(join(fixture, 'workspace'), workspace, { recursive: true });
-  if (fixture && existsSync(join(fixture, 'state'))) cpSync(join(fixture, 'state'), state, { recursive: true });
-  spawnSync('chmod', ['-R', 'a+rwX', workspace, state]);
-  const args = ['run', '--rm', '-i', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network,
-    '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=512m', '--tmpfs', '/home/agent:rw,nosuid,nodev,size=256m,uid=1000,gid=1000',
-    '--user', '1000:1000', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--pids-limit', '512', '--memory', '4g',
-    '--mount', `type=bind,source=${workspace},target=/workspace`,
-    '--mount', `type=bind,source=${state},target=/state`,
-    '--mount', `type=bind,source=${runCase},target=/run-case`,
-    '--mount', `type=bind,source=${join(HARNESS, 'case-entry.sh')},target=/harness/case-entry.sh,readonly`,
-    '--mount', `type=bind,source=${join(HARNESS, 'py')},target=/harness/py,readonly`,
-    '-w', '/workspace', '-e', 'HOME=/home/agent', '-e', 'XDG_STATE_HOME=/state', '-e', 'PYTHONPATH=/harness/py',
-    '-e', 'PI_OFFLINE=1', '-e', 'TMPDIR=/tmp'];
-  if (agent) args.push('--mount', `type=bind,source=${agent},target=/harness/agent,readonly`);
-  if (fixture) {
-    args.push('--mount', `type=bind,source=${fixture},target=/fixture,readonly`);
-    if (existsSync(join(fixture, 'http'))) args.push('-e', 'COMIS_EVAL_HTTP=/fixture/http');
-    const day = fixtureToday(fixture);
-    if (day) args.push('-e', `COMIS_EVAL_TODAY=${day}`);
-    const moment = fixtureNow(fixture);
-    if (moment) args.push('-e', `COMIS_EVAL_NOW=${moment}`);
+// never read here. Every model call goes in the ledger as it ends, and the
+// container is stopped when the next call could pass the case's budget.
+// Routing runs stop after the first SKILL.md read.
+function runPi({ name, caseId, role, model, budget, skills, fixture, caseDir, piArgs, stopOnSkillRead = false, agent }) {
+  for (const folder of ['workspace', 'state', 'run']) {
+    mkdirSync(join(caseDir, folder), { recursive: true });
+    chmodSync(join(caseDir, folder), 0o777);
   }
-  if (skills.length === 1) args.push('-e', `SKILL_DIR=/skills/${skills[0][0]}`);
-  for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
+  if (fixture && existsSync(join(fixture, 'workspace'))) cpSync(join(fixture, 'workspace'), join(caseDir, 'workspace'), { recursive: true });
+  if (fixture && existsSync(join(fixture, 'state'))) cpSync(join(fixture, 'state'), join(caseDir, 'state'), { recursive: true });
+  spawnSync('chmod', ['-R', 'a+rwX', join(caseDir, 'workspace'), join(caseDir, 'state')]);
+  const env = {};
+  if (fixture && existsSync(join(fixture, 'http'))) env.COMIS_EVAL_HTTP = '/fixture/http';
+  const day = fixtureToday(fixture);
+  if (day) env.COMIS_EVAL_TODAY = day;
+  const moment = fixtureNow(fixture);
+  if (moment) env.COMIS_EVAL_NOW = moment;
+  if (skills.length === 1) env.SKILL_DIR = `/skills/${skills[0][0]}`;
+  let keyFile = null;
   if (!model.keyless) {
-    const keyFile = join(resolve(opts.keys), model.key_file);
+    keyFile = join(resolve(opts.keys), model.key_file);
     if (!existsSync(keyFile)) throw new Error(`No key file ${model.key_file} in ${opts.keys}.`);
-    const proxy = 'http://egress:3128';
-    args.push('--env-file', keyFile, '-e', `HTTPS_PROXY=${proxy}`, '-e', `HTTP_PROXY=${proxy}`, '-e', `https_proxy=${proxy}`,
-      '-e', `http_proxy=${proxy}`, '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'NO_PROXY=', '-e', 'no_proxy=');
   }
-  args.push('--entrypoint', '/harness/case-entry.sh', opts.image, ...piArgs);
+  const args = caseArgs({ name, run, network, image: opts.image, caseDir, harness: HARNESS, keyFile, skills, fixture, env,
+    piArgs, agent });
   return new Promise((resolveRun) => {
     const child = spawn('docker', args, { stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '';
@@ -244,6 +242,13 @@ function runPi({ name, model, skills, fixture, caseDir, piArgs, stopOnSkillRead 
       stopped = why;
       spawnSync('docker', ['kill', name]);
     };
+    const charge = (usage) => {
+      const call = { input: usage.input ?? 0, cacheRead: usage.cacheRead ?? 0, cacheWrite: usage.cacheWrite ?? 0, output: usage.output ?? 0 };
+      const cost = callCost(model, call);
+      ledger.append({ round: opts.round, case: caseId, role, model: model.id, input: call.input, cached_input: call.cacheRead,
+        cache_write: call.cacheWrite, output: call.output, usd: cost, pi_cost: usage.cost?.total ?? 0 });
+      if (!budget.add(cost)) stop('budget');
+    };
     const timer = setTimeout(() => stop('timeout'), timeout);
     child.stdout.on('data', (chunk) => {
       const text = chunk.toString('utf8');
@@ -253,9 +258,11 @@ function runPi({ name, model, skills, fixture, caseDir, piArgs, stopOnSkillRead 
       while ((index = pending.indexOf('\n')) >= 0) {
         const line = pending.slice(0, index);
         pending = pending.slice(index + 1);
-        if (!stopOnSkillRead) continue;
         let event;
         try { event = JSON.parse(line); } catch { continue; }
+        if (event.type === 'message_end' && event.message?.role === 'assistant') charge(event.message.usage ?? {});
+        if (event.type === 'compaction_end' && event.result?.usage) charge(event.result.usage);
+        if (!stopOnSkillRead) continue;
         if (event.type === 'turn_end' && ++turns >= ROUTING_TURNS) stop('three turns');
         if (event.type === 'message_end' && event.message?.role === 'assistant'
           && (event.message.content ?? []).some((b) => b.type === 'toolCall' && b.name === 'read' && /\/SKILL\.md$/.test(b.arguments?.path ?? '')))
@@ -300,33 +307,35 @@ function leaked(text) {
   return scrub(text) !== text;
 }
 
-function recordCalls(caseId, role, model, calls) {
-  let usd = 0;
-  for (const call of calls) {
-    const cost = callCost(model, call);
-    usd += cost;
-    ledger.append({ round: opts.round, case: caseId, role, model: model.id, input: call.input, cached_input: call.cacheRead,
-      cache_write: call.cacheWrite, output: call.output, usd: cost, pi_cost: call.piCost });
-  }
-  return usd;
-}
-
+// Files the model wrote, read only from inside the case workspace. A file
+// holding a key-shaped string raises the key alarm.
 function writtenFiles(caseDir, writes) {
   const files = [];
   for (const path of new Set(writes)) {
-    if (!path.startsWith('/workspace/') && path.startsWith('/')) continue;
-    const local = join(caseDir, 'workspace', path.replace(/^\/workspace\//, ''));
-    if (!existsSync(local) || !statSync(local).isFile()) continue;
-    files.push({ path, text: scrub(readFileSync(local, 'utf8').slice(0, 6000)) });
+    const local = insideWorkspace(join(caseDir, 'workspace'), path);
+    if (!local || !existsSync(local) || !statSync(local).isFile()) continue;
+    const text = readFileSync(local, 'utf8').slice(0, 6000);
+    if (leaked(text)) return null;
+    files.push({ path, text });
   }
   return files;
 }
 
 let keyAlarm = false;
-const reserved = new Map();
-const spentNow = () => ledger.total() + [...reserved.values()].reduce((a, b) => a + b, 0);
+// The part of each running case's reservation it has not spent yet; what it
+// has spent is already in the ledger.
+const budgets = new Map();
+const spentNow = () => ledger.total() + [...budgets.values()].reduce((sum, b) => sum + Math.max(0, b.left), 0);
 
-async function runCase(item, context) {
+function alarm(caseDir, id) {
+  keyAlarm = true;
+  rmSync(caseDir, { recursive: true, force: true });
+  mkdirSync(caseDir, { recursive: true });
+  writeFileSync(join(caseDir, 'KEY-ALARM'), 'A key-shaped string appeared in this case. Nothing from it was kept.\n');
+  return { id, alarm: true };
+}
+
+async function runCase(item, context, budget) {
   const caseDir = join(out, 'cases', item.id);
   rmSync(caseDir, { recursive: true, force: true });
   mkdirSync(caseDir, { recursive: true });
@@ -345,28 +354,31 @@ async function runCase(item, context) {
   // A scenario's papers sit in the workspace, as an owner's files would.
   const files = fixture && existsSync(join(fixture, 'workspace'))
     ? ['--append-system-prompt', "The owner's files for this conversation are in the current folder, /workspace."] : [];
-  const result = await runPi({ name: item.id, model: item.model, skills, fixture, caseDir, agent: item.model.keyless ? context.agent : null,
+  const result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
+    agent: item.model.keyless ? context.agent : null,
     piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
     stopOnSkillRead: opts.kind === 'routing' });
-  if (leaked(result.stdout) || leaked(result.stderr)) {
-    keyAlarm = true;
-    writeFileSync(join(caseDir, 'KEY-ALARM'), 'A key-shaped string appeared in this case. Nothing from it was kept.\n');
-    return { id: item.id, alarm: true };
-  }
-  writeFileSync(join(caseDir, 'events.jsonl'), result.stdout);
-  writeFileSync(join(caseDir, 'stderr.txt'), result.stderr.slice(-20000));
+  if (leaked(result.stdout) || leaked(result.stderr)) return alarm(caseDir, item.id);
   const record = parseEvents(result.stdout);
   record.files = writtenFiles(caseDir, record.writes);
+  if (record.files === null) return alarm(caseDir, item.id);
+  writeFileSync(join(caseDir, 'events.jsonl'), result.stdout);
+  writeFileSync(join(caseDir, 'stderr.txt'), result.stderr.slice(-20000));
   record.exit = result.code;
-  record.stopped = result.stopped;
+  // A routing run stopped at its first SKILL.md read ended as designed.
+  record.stopped = result.stopped === 'read a SKILL.md' ? null : result.stopped;
   writeFileSync(join(caseDir, 'record.json'), JSON.stringify(record, null, 1));
-  let usd = recordCalls(item.id, 'case', item.model, record.calls);
   const row = { round: opts.round, kind: opts.kind, case: item.id, skill: item.skill, scenario: item.scenario.id,
     variant: item.variant, model: item.model.id, rep: item.rep, exit: result.code, stopped: result.stopped,
     errors: record.errors, turns: record.turns };
+  const score = scoreOf({ stopped: record.stopped, errors: record.errors, exit: opts.kind === 'routing' ? 0 : result.code });
   if (opts.kind === 'routing') {
     const chosen = routingChoice(record);
-    Object.assign(row, { expected: item.scenario.expected, chosen, passed: chosen === item.scenario.expected });
+    Object.assign(row, { expected: item.scenario.expected, chosen, passed: !score.failed && chosen === item.scenario.expected,
+      failed: score.failed });
+  } else if (!score.judge) {
+    Object.assign(row, { passed: false, failed: score.failed,
+      criteria: item.scenario.passes_when.map(() => ({ passed: false, why: score.failed, by: 'none' })) });
   } else {
     const criteria = item.scenario.passes_when;
     const checks = runChecks(item.scenario.checks ?? [], record);
@@ -375,23 +387,23 @@ async function runCase(item, context) {
       const judgeDir = join(caseDir, 'judge');
       mkdirSync(judgeDir, { recursive: true });
       const prompt = readFileSync(join(HARNESS, 'judge.md'), 'utf8');
-      const answer = await runPi({ name: `${item.id}-judge`, model: judge, skills: [], fixture: null, caseDir: judgeDir,
+      const answer = await runPi({ name: `${item.id}-judge`, caseId: item.id, role: 'judge', model: judge, budget, skills: [],
+        fixture: null, caseDir: judgeDir,
         piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
           '-p', judgeMessage(item.scenario, record)] });
-      if (leaked(answer.stdout)) {
-        keyAlarm = true;
-        return { id: item.id, alarm: true };
-      }
+      if (leaked(answer.stdout) || leaked(answer.stderr)) return alarm(caseDir, item.id);
       writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
       const judgeRecord = parseEvents(answer.stdout);
-      usd += recordCalls(item.id, 'judge', judge, judgeRecord.calls);
-      judged = parseJudge(judgeRecord.answer, criteria.length, record);
+      judged = answer.stopped || judgeRecord.errors.length
+        ? criteria.map(() => ({ passed: false, why: `judge ${answer.stopped ? `stopped: ${answer.stopped}` : 'failed'}` }))
+        : parseJudge(judgeRecord.answer, criteria.length, record);
       row.judge_errors = judgeRecord.errors;
+      row.judge_stopped = answer.stopped;
     }
     const result2 = verdict(criteria.length, checks, judged);
     Object.assign(row, { passed: result2.passed, criteria: result2.criteria });
   }
-  row.usd = usd;
+  row.usd = budget.spent;
   appendFileSync(join(out, 'results.jsonl'), JSON.stringify(row) + '\n');
   return row;
 }
@@ -405,6 +417,7 @@ async function main() {
     worst_case_usd: worstTotal,
   };
   writeFileSync(join(out, 'run.json'), JSON.stringify(meta, null, 1));
+  if (meta.pi_version !== PI_VERSION) throw new Error(`The image's Pi is ${meta.pi_version}; the workbench pins ${PI_VERSION}.`);
   startNetwork();
   const context = {};
   const local = models.find((m) => m.keyless);
@@ -420,15 +433,16 @@ async function main() {
         appendFileSync(join(out, 'refused.jsonl'), JSON.stringify({ case: item.id, spent: spentNow(), worst, ceiling }) + '\n');
         continue;
       }
-      reserved.set(item.id, worst);
+      const budget = new CaseBudget(worst);
+      budgets.set(item.id, budget);
       try {
-        const row = await runCase(item, context);
+        const row = await runCase(item, context, budget);
         process.stderr.write(`${item.id}: ${row.alarm ? 'KEY ALARM' : row.passed ? 'pass' : 'fail'} ($${(row.usd ?? 0).toFixed(4)}; spent $${ledger.total().toFixed(4)})\n`);
       } catch (error) {
         appendFileSync(join(out, 'errors.jsonl'), JSON.stringify({ case: item.id, error: scrub(String(error?.message ?? error)) }) + '\n');
         process.stderr.write(`${item.id}: error ${scrub(String(error?.message ?? error)).slice(0, 300)}\n`);
       } finally {
-        reserved.delete(item.id);
+        budgets.delete(item.id);
       }
     }
   });
@@ -443,7 +457,9 @@ async function main() {
     process.stderr.write('A key-shaped string appeared in a case output. The run stopped; tell the owner and commit nothing from it.\n');
     process.exit(3);
   }
-  process.stderr.write(`done: ${cases.length - refused} cases run, ${refused} refused by the ceiling; spent $${ledger.total().toFixed(4)} of $${ceiling}\n`);
+  const errors = existsSync(join(out, 'errors.jsonl')) ? readFileSync(join(out, 'errors.jsonl'), 'utf8').split('\n').filter(Boolean).length : 0;
+  process.stderr.write(`done: ${cases.length - refused - errors} cases run, ${refused} refused by the ceiling, ${errors} could not run; spent $${ledger.total().toFixed(4)} of $${ceiling}\n`);
+  if (refused || errors) process.exit(4);
 }
 
 main().catch((error) => { teardown(); process.stderr.write(`${scrub(String(error?.stack ?? error))}\n`); process.exit(1); });

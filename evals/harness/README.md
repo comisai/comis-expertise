@@ -40,12 +40,16 @@ describes.
    read,bash,edit,write`. The key reaches the container only as `docker run
    --env-file`; this harness never reads it.
 5. **Egress.** A Squid container pinned by digest allows CONNECT to
-   `api.anthropic.com` and `api.openai.com` on 443 and nothing else. A
-   skill command that reads the web gets the fixture's recorded answer or a
-   refusal.
+   `api.anthropic.com` and `api.openai.com` on 443, only from the run's
+   case network, and nothing else. It reaches the providers through a
+   network of its own that no other container joins. A skill command that
+   reads the web gets the fixture's recorded answer or a refusal.
 6. **Record.** Pi's JSON events, the commands, reads and writes, the files
-   written, the final answer and the provider's usage, under
-   `<out>/cases/<case>/`. A key-shaped string in any output stops the run.
+   written (read only from inside the case workspace), the final answer and
+   the provider's usage, under `<out>/cases/<case>/`. A key-shaped string in
+   any output of a case or its judge, or in a file it wrote, stops the run
+   and keeps nothing from that case.
+7. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
 
 A routing case lists all skills and stops at the first `SKILL.md` the model
 reads, or after three turns.
@@ -58,16 +62,24 @@ file written or not (`wrote`, `not_wrote`), a phrase in the answer or not
 (`answer_has`, `answer_not`), or `any` of several. The judge (Pi with no
 tools, `judge.md`) decides the rest. It must quote the record for every
 criterion it passes, the quote must be in the record, and it never sees the
-arm or the model. A case passes when every criterion passes.
+arm or the model. A case passes when every criterion passes. A case that was stopped (time,
+budget), whose fixture setup failed, or whose provider failed is a fail and
+gets no judge call. Only scenarios with a result on both arms are compared;
+the report lists the rest, and the cases refused or not run.
 
 ## Spend
 
-`--ceiling <USD>` is required and has no default. Before each case the
-runner adds the ledger's total, the worst case of the cases in flight and
-the case's own worst case (`models.json`), and refuses the case if that
-passes the ceiling. The ledger (`<out>/ledger.jsonl`, or `--ledger`) holds
-one line per model call, judge calls included, priced at the list prices in
-`models.json`, beside the cost Pi reports.
+`--ceiling <USD>` and `--ledger <file>` are required and have no default:
+every run under one authorization shares one ledger. Before each case the
+runner reserves the case's worst case (`models.json`, the case and its
+judge) and refuses the case if the ledger's total, the unspent part of the
+reservations of the cases in flight and this reservation would pass the
+ceiling. Each model call goes in the ledger as it ends, priced at the list
+prices in `models.json` beside the cost Pi reports, and the container is
+stopped as soon as what the case has spent plus one and a half times its
+largest call would pass its reservation. So the ledger never passes the
+ceiling. A run that refused or could not run any case exits 4; a key alarm
+exits 3.
 
 ## Running
 
@@ -78,7 +90,7 @@ files:
 node evals/harness/run.mjs --kind behavior --round pilot --out /path/out \
   --image comis-eval-workbench:<comis sha> --models claude-haiku-5-5 \
   --base <ref> --head <ref> --skills care --per-skill 1 --ceiling 190 \
-  --ledger /path/ledger.jsonl --keys ~/.comis-keys
+  --ledger /path/shared-ledger.jsonl --keys ~/.comis-keys
 node evals/harness/report.mjs /path/out
 ```
 

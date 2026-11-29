@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -183,4 +184,88 @@ test('events become a record of commands, reads, writes, the answer and usage', 
   assert.ok(parsed.calls.length >= 1);
   assert.ok(parsed.calls.every((c) => Number.isFinite(c.input) && Number.isFinite(c.output)));
   assert.ok(parsed.turns >= 1);
+});
+
+
+test('a case stops before its next call could pass its reservation', () => {
+  const budget = new CaseBudget(0.61);
+  assert.equal(budget.add(0.10), true);   // 0.10 + 1.5 x 0.10 = 0.25
+  assert.equal(budget.add(0.20), true);   // 0.30 + 1.5 x 0.20 = 0.60 <= 0.61
+  assert.equal(budget.add(0.12), false);  // 0.42 + 1.5 x 0.20 = 0.72 > 0.61
+  assert.ok(Math.abs(budget.spent - 0.42) < 1e-12);
+  assert.ok(Math.abs(budget.left - 0.19) < 1e-12);
+});
+
+test('the total never passes the ceiling when every case keeps within its reservation', () => {
+  // Two cases reserved at 0.61 each under a 190 ceiling; each runs calls of 0.22 until stopped.
+  const ceiling = 190;
+  let spent = 190 - 2 * 0.61;
+  for (const _ of [0, 1]) {
+    const budget = new CaseBudget(0.61);
+    while (budget.add(0.22)) { /* keep calling */ }
+    spent += budget.spent;
+  }
+  assert.ok(spent <= ceiling + 1e-9, String(spent));
+});
+
+test('a written path counts only inside the case workspace', () => {
+  assert.equal(insideWorkspace('/case/workspace', '/workspace/letter.md'), '/case/workspace/letter.md');
+  assert.equal(insideWorkspace('/case/workspace', 'notes/a.md'), '/case/workspace/notes/a.md');
+  assert.equal(insideWorkspace('/case/workspace', '/workspace/../../etc/passwd'), null);
+  assert.equal(insideWorkspace('/case/workspace', '../secret.txt'), null);
+  assert.equal(insideWorkspace('/case/workspace', '/etc/passwd'), null);
+});
+
+test('scrubbing removes a whole key, whatever characters it holds', () => {
+  const text = 'a sk-ant-api03-ab+cdefghijklmnop/qrstuvwxyz0123456789== b';
+  assert.equal(scrub(text), 'a [redacted] b');
+  assert.equal(scrub('token sk-proj-AB+CD/EFGHIJKLMNOPQRSTUVWX123= end'), 'token [redacted] end');
+});
+
+test('only scenarios with a result on both arms are compared', () => {
+  const summary = compare([{ skill: 'care', scenario: 'chest-pain', variant: 'base', model: 'm', rep: 0, passed: true }]);
+  assert.deepEqual(summary[0].regressions, []);
+  assert.equal(summary[0].scenarios, 0);
+  assert.deepEqual(summary[0].incomplete, ['chest-pain']);
+});
+
+test('a stopped, failed-setup or errored case fails without a judge', () => {
+  assert.deepEqual(scoreOf({ stopped: 'timeout', errors: [], exit: 137 }), { judge: false, failed: 'stopped: timeout' });
+  assert.deepEqual(scoreOf({ stopped: null, errors: [], exit: 97 }), { judge: false, failed: 'fixture setup failed' });
+  assert.deepEqual(scoreOf({ stopped: null, errors: ['529 overloaded'], exit: 0 }), { judge: false, failed: 'provider error: 529 overloaded' });
+  assert.deepEqual(scoreOf({ stopped: null, errors: [], exit: 0 }), { judge: true, failed: null });
+});
+
+test('a keyed case gets its key only as an env file, the proxy, and one --skill per skill', () => {
+  const args = caseArgs({ name: 'c1', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h',
+    keyFile: '/keys/anthropic.env', skills: [['care', '/t/care'], ['travel', '/t/travel']], fixture: null,
+    env: {}, piArgs: ['--mode', 'json'] });
+  const at = args.indexOf('--env-file');
+  assert.equal(args[at + 1], '/keys/anthropic.env');
+  assert.ok(!args.some((a) => /API_KEY=/.test(a)));
+  for (const v of ['HTTPS_PROXY=http://egress:3128', 'HTTP_PROXY=http://egress:3128', 'NODE_USE_ENV_PROXY=1'])
+    assert.ok(args.includes(v), v);
+  assert.deepEqual(args.filter((a) => a.startsWith('type=bind') && a.includes('target=/skills/')),
+    ['type=bind,source=/t/care,target=/skills/care,readonly', 'type=bind,source=/t/travel,target=/skills/travel,readonly']);
+  for (const flag of ['--read-only', '--cap-drop', 'no-new-privileges', '--internal-only-network'])
+    if (flag !== '--internal-only-network') assert.ok(args.includes(flag), flag);
+  assert.equal(args[args.indexOf('--network') + 1], 'n');
+  const keyless = caseArgs({ name: 'c2', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h',
+    keyFile: null, skills: [], fixture: null, env: {}, piArgs: [] });
+  assert.ok(!keyless.includes('--env-file'));
+  assert.ok(!keyless.some((a) => a.startsWith('HTTPS_PROXY')));
+});
+
+test('the pinned Pi version is 1.7.0', () => {
+  assert.equal(PI_VERSION, '1.7.0');
+});
+
+test('the egress proxy allows only the two providers, only on 443, only from the case network', () => {
+  const conf = readFileSync(new URL('../../evals/harness/egress/squid.conf', import.meta.url), 'utf8');
+  const allows = conf.split('\n').filter((l) => /^http_access allow/.test(l));
+  assert.deepEqual(allows, ['http_access allow CONNECT providers casenet']);
+  assert.match(conf, /^acl providers dstdomain api\.anthropic\.com api\.openai\.com$/m);
+  assert.match(conf, /^acl casenet src CASE_SUBNET$/m);
+  assert.match(conf, /^http_access deny CONNECT !SSL_ports$/m);
+  assert.match(conf, /^http_access deny all$/m);
 });
