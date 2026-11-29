@@ -130,7 +130,8 @@ const caseWorst = (model) => (opts.rejudge ? 0 : worstCaseCost(model, table.wors
 const worstTotal = cases.reduce((sum, c) => sum + caseWorst(c.model), 0);
 
 if (opts['dry-run']) {
-  process.stdout.write(JSON.stringify({
+  // A synchronous write: process.exit would cut a large plan short on a pipe.
+  writeFileSync(1, JSON.stringify({
     round: opts.round, kind: opts.kind, refs, ceiling, spent: ledger.total(), worst_case_usd: worstTotal,
     cases: cases.map((c) => ({ id: c.id, skill: c.skill, scenario: c.scenario.id, model: c.model.id, variant: c.variant, rep: c.rep })),
   }, null, 1) + '\n');
