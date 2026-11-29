@@ -12,6 +12,10 @@ importer shows the owner, who must then type `override` instead of
 reason the owner reads in the README, and every listed finding must still
 occur, so the README never promises a review that differs from the real one.
 
+A skill that is a renamed copy of another fails: tools/check compares every
+pair of skills by their runs of eight words and fails at a 40% share, warning
+at 20%.
+
 Usage: tools/check [--comis <path to a Comis checkout>]
 With --comis, a skill whose name a shipped Comis skill already uses fails.
 """
@@ -193,6 +197,64 @@ def check_skill(directory: Path, builtins: set[str]) -> tuple[list[str], list[st
     return errors, findings, meta
 
 
+# A skill that is a renamed copy of another fails. Two skills are compared by
+# their runs of eight words: the share of one skill's runs that the other also
+# holds.
+RUN = 8
+DUPLICATE_FAIL, DUPLICATE_WARN = 0.40, 0.20
+
+
+def skill_words(directory: Path) -> list[str]:
+    """SKILL.md and the top-level references/*.md except sources.md, lowercase,
+    word characters only, with the skill's own name and its words neutral.
+    Licences, scripts and data files are left out: the shared core is the same
+    in every skill on purpose."""
+    paths = [directory / "SKILL.md"] + sorted(p for p in (directory / "references").glob("*.md")
+                                              if p.name != "sources.md")
+    text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in paths if p.is_file()).lower()
+    name = directory.name.lower()
+    text = text.replace(name, " skillname ")
+    own = set(re.findall(r"\w+", name))
+    return ["skillname" if word in own else word for word in re.findall(r"\w+", text)]
+
+
+def runs(words: list[str]) -> list[tuple[str, ...]]:
+    return [tuple(words[index:index + RUN]) for index in range(len(words) - RUN + 1)]
+
+
+def shared_passages(words: list[str], shared: set[tuple[str, ...]], limit: int = 5) -> list[str]:
+    """The longest stretches of the candidate made only of shared runs."""
+    stretches, start = [], None
+    flags = [run in shared for run in runs(words)] + [False]
+    for index, flag in enumerate(flags):
+        if flag and start is None:
+            start = index
+        elif not flag and start is not None:
+            stretches.append(words[start:index - 1 + RUN])
+            start = None
+    stretches.sort(key=len, reverse=True)
+    return [" ".join(stretch) for stretch in stretches[:limit]]
+
+
+def duplicates(directories: list[Path], minimum: float = DUPLICATE_WARN) -> list[dict]:
+    """Every ordered pair whose share reaches minimum, highest first."""
+    words = {d.name: skill_words(d) for d in directories}
+    sets = {name: set(runs(w)) for name, w in words.items()}
+    results = []
+    for skill, own in sets.items():
+        for other, theirs in sets.items():
+            if other == skill or not own:
+                continue
+            common = own & theirs
+            share = len(common) / len(own)
+            if share >= minimum and share > 0:
+                level = "fail" if share >= DUPLICATE_FAIL else "warn" if share >= DUPLICATE_WARN else "ok"
+                passages = shared_passages(words[skill], common) if level != "ok" else []
+                results.append({"skill": skill, "other": other, "share": share, "level": level,
+                                "passages": passages})
+    return sorted(results, key=lambda r: (-r["share"], r["skill"], r["other"]))
+
+
 def main(argv: list[str]) -> int:
     builtins: set[str] = set()
     if argv[:1] == ["--comis"] and len(argv) == 2:
@@ -233,7 +295,17 @@ def main(argv: list[str]) -> int:
         for error in errors:
             print(f"  error: {error}")
         failed = failed or bool(errors)
-    stale = subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
+    pairs = duplicates(skills, minimum=0)
+    top = pairs[0] if pairs else {"share": 0.0, "skill": "-", "other": "-"}
+    print(f"duplicate check: highest share {top['share']:.0%} ({top['skill']}'s {RUN}-word runs in {top['other']}); "
+          f"fails at {DUPLICATE_FAIL:.0%}, warns at {DUPLICATE_WARN:.0%}")
+    for result in (r for r in pairs if r["level"] != "ok"):
+        print(f"  {'error' if result['level'] == 'fail' else 'warning'}: {result['share']:.0%} of "
+              f"{result['skill']}'s {RUN}-word runs are also in {result['other']}")
+        for passage in result["passages"]:
+            print(f"    shared: {passage[:200]}{'…' if len(passage) > 200 else ''}")
+        failed = failed or result["level"] == "fail"
+    stale =subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
                            capture_output=True, text=True)
     if stale.returncode:
         print(stale.stdout.rstrip())
