@@ -7,10 +7,11 @@ import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -527,4 +528,93 @@ test('Squid serves only the key proxy: its source is one address', () => {
   assert.equal(proxyOnlySource('172.21.0.3'), '172.21.0.3/32');
   assert.throws(() => proxyOnlySource('172.21.0.0/16'), /address/);
   assert.throws(() => proxyOnlySource(''), /address/);
+});
+
+test('a key-shaped string longer than 200 characters, or inside a thinkingSignature, does not stop the run by itself', () => {
+  const sig = (value) => JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinking: 'plan', thinkingSignature: value }] } });
+  // gpt-6-luna's signature: opaque URL-safe base64 that can hold "sk-" after "/" by chance.
+  const blob = 'Ab3/sk-' + 'x9_Q-'.repeat(97) + 'Zz';
+  assert.deepEqual(keyAlarmFacts(sig(blob), '').facts, []);
+  assert.equal(outputLeaked({ stdout: sig(blob), stderr: '' }), false);
+  assert.deepEqual(softKeyCandidates({ stdout: sig(blob), stderr: '' }), []);
+  // Longer than 200 characters anywhere: not key-shaped.
+  const long = 'sk-proj-' + 'A'.repeat(250);
+  assert.equal(outputLeaked({ stdout: `echo ${long}`, stderr: '' }), false);
+  // A short key-shaped string inside a signature is soft: it goes to the key comparison.
+  const short = 'sk-proj-' + 'B7c8D9e0F1'.repeat(3);
+  const soft = keyAlarmFacts(sig(`Zq/${short}`), '');
+  assert.equal(soft.facts.length, 1);
+  assert.equal(soft.facts[0].soft, true);
+  assert.equal(outputLeaked({ stdout: sig(`Zq/${short}`), stderr: '' }), false);
+  assert.deepEqual(softKeyCandidates({ stdout: sig(`Zq/${short}`), stderr: '' }), [short]);
+  // The same string anywhere else stops the run.
+  const tool = JSON.stringify({ type: 'tool_execution_end', toolName: 'bash', result: `X=${short}` });
+  assert.equal(keyAlarmFacts(tool, '').facts[0].soft, false);
+  assert.equal(outputLeaked({ stdout: tool, stderr: '' }), true);
+  // Real-length provider keys are still caught.
+  for (const key of ['sk-proj-' + 'A1b2C3d4E5'.repeat(15) + 'Q', 'sk-ant-api03-' + 'k9L8m7N6p5'.repeat(9) + '-AA']) {
+    const line = JSON.stringify({ type: 'tool_execution_end', toolName: 'bash', result: `export X="${key}"` });
+    assert.equal(outputLeaked({ stdout: line, stderr: '' }), true, key.slice(0, 8));
+    assert.equal(scrub(`a ${key}\n`).includes(key), false);
+    assert.equal(scrub(`${'log line\n'.repeat(60)}a ${key}\n${'more\n'.repeat(60)}`).includes(key), false);
+  }
+});
+
+test('the key comparison is the backstop: a soft string equal to a key, or an unanswered comparison, stops the run', () => {
+  assert.equal(stopsRun([]), false);
+  assert.equal(stopsRun([false, false]), false);
+  assert.equal(stopsRun([false, true]), true);
+  assert.equal(stopsRun([null]), true);
+});
+
+test('a case file holding a signature is soft; the same string in any other file is an alarm', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  const short = 'sk-proj-' + 'B7c8D9e0F1'.repeat(3);
+  writeFileSync(join(dir, 'events.jsonl'), JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinkingSignature: `Zq/${short}` }] } }) + '\n');
+  assert.equal(caseLeak(dir), null);
+  assert.deepEqual(softKeyCandidates({ caseDir: dir }), [short]);
+  assert.equal(caseLeakFacts(dir).facts[0].soft, true);
+  writeFileSync(join(dir, 'notes.md'), `the key is ${short}\n`);
+  assert.match(caseLeak(dir), /notes\.md/);
+});
+
+test('the real-key search finds a key inside any longer string, in every stream and file, and prints only booleans', () => {
+  const key = 'sk-proj-' + 'FaKe01'.repeat(26);   // invented, 164 characters
+  const other = 'sk-ant-api03-' + 'OtHeR9'.repeat(16);
+  const signature = JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinkingSignature: 'Zm9v'.repeat(30) + key + 'YmFy'.repeat(30) }] } });
+  const plain = `log ${'Qw9x'.repeat(20)}${key}${'Qw9x'.repeat(20)} end`;
+  const clean = 'Zm9v'.repeat(80);
+  // The exemption still holds: the long blob is not key-shaped.
+  assert.equal(outputLeaked({ stdout: signature, stderr: '' }), false);
+  const search = (texts, env) => spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify(texts), env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+  // Both key files' values are searched, as the runner passes every key file.
+  const both = search([signature, plain, clean, `x${other}y`], { OPENAI_API_KEY: key, ANTHROPIC_API_KEY: other });
+  assert.equal(both.stdout.trim(), '[true,true,false,true]');
+  for (const secret of [key, other, createHash('sha256').update(key).digest('hex')]) {
+    assert.ok(!both.stdout.includes(secret) && !both.stderr.includes(secret));
+  }
+  // A container that sees no key value cannot say, which stops the run.
+  assert.equal(search([plain], {}).stdout.trim(), '[null]');
+  assert.equal(stopsRun(JSON.parse(search([plain], {}).stdout)), true);
+});
+
+test('every file of a case folder is in the real-key search, and links are not followed', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  mkdirSync(join(dir, 'workspace'));
+  writeFileSync(join(dir, 'events.jsonl'), 'one');
+  writeFileSync(join(dir, 'workspace', 'draft.md'), 'two');
+  symlinkSync('/etc/hostname', join(dir, 'workspace', 'out'));
+  assert.deepEqual(caseTexts(dir).map((t) => `${t.file}=${t.text}`).sort(), ['events.jsonl=one', 'workspace/draft.md=two']);
+});
+
+test('a file the model wrote alarms on a hard key-shaped string, not on a signature', () => {
+  const short = 'sk-proj-' + 'B7c8D9e0F1'.repeat(3);
+  const sig = JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinkingSignature: `Zq/${short}` }] } });
+  assert.equal(hardKeyShaped(sig), false);
+  assert.equal(hardKeyShaped(`token ${short}\n`), true);
 });
