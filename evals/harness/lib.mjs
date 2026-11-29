@@ -105,9 +105,11 @@ function where(line) {
   try { event = JSON.parse(line); } catch { return { event: null, tool: null }; }
   if (event.type === 'tool_execution_end' || event.type === 'tool_execution_start' || event.type === 'tool_execution_update')
     return { event: event.type, tool: event.toolName ?? null };
-  if (event.type === 'message_end' || event.type === 'message_update') {
-    const blocks = event.message?.content ?? [];
-    const kinds = [...new Set(blocks.map((b) => (b.type === 'toolCall' ? `toolCall ${b.name}` : b.type)))];
+  if (['message_start', 'message_end', 'message_update'].includes(event.type)) {
+    const content = event.message?.content;
+    const kinds = Array.isArray(content)
+      ? [...new Set(content.map((b) => (b?.type === 'toolCall' ? `toolCall ${b.name}` : b?.type ?? 'part')))]
+      : ['text'];
     return { event: event.type, tool: `${event.message?.role ?? 'assistant'} ${kinds.join(', ') || 'delta'}` };
   }
   return { event: event.type ?? null, tool: null };

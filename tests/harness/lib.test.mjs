@@ -437,3 +437,13 @@ test('the placeholder a case holds is not a key', () => {
   assert.equal(outputLeaked({ stdout: env, stderr: '' }), false);
   assert.equal(scrub('ANTHROPIC_API_KEY=sk-ant-api03-real-looking-0000000'), 'ANTHROPIC_API_KEY=[redacted]');
 });
+
+test('a key alarm is described even when a message holds plain text, not blocks', () => {
+  const fake = 'sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKE0123';
+  const stdout = [
+    JSON.stringify({ type: 'message_end', message: { role: 'user', content: `please use ${fake}` } }),
+    JSON.stringify({ type: 'message_start', message: { role: 'system', content: '', sections: { tools: `x ${fake}` } } }),
+  ].join('\n');
+  const { facts } = keyAlarmFacts(stdout, '');
+  assert.deepEqual(facts.map((f) => [f.event, f.tool]), [['message_end', 'user text'], ['message_start', 'system text']]);
+});
