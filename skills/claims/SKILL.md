@@ -1,6 +1,6 @@
 ---
 name: claims
-description: Helps a homeowner or renter through a property insurance claim and disaster recovery - inventory, insurer deadlines by state, FEMA help, dispute letters. The owner files and signs.
+description: "Property insurance claims and disaster recovery: inventory, deadlines, FEMA, disputes."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

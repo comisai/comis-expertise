@@ -1,6 +1,6 @@
 ---
 name: job-search
-description: Run the owner's job search end to end - find openings on employers' own boards, score fit, tailor CVs and cover letters, track applications and follow-ups, prepare interviews and offers. The owner applies.
+description: "Job search: openings, fit, tailored CVs and letters, applications, interviews, offers."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

@@ -1,6 +1,6 @@
 ---
 name: accounting-firm
-description: Back office for a small US tax or bookkeeping firm - document chasing, federal deadlines, IRS notice triage, WISP, 7216 consents, month-end close. Drafts only; the preparer signs.
+description: "Small US tax or bookkeeping firm: client documents, deadlines, IRS notices, month-end."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

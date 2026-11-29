@@ -1,6 +1,6 @@
 ---
 name: dating
-description: Consent-first dating help for adults - profile checks, notes on what matches shared, respectful drafts, romance-scam checks and first-date safety plans. Never looks anyone up.
+description: "Consent-first dating help: profiles, respectful drafts, scam checks, date safety."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

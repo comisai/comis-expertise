@@ -1,6 +1,6 @@
 ---
 name: home-energy
-description: Helps a US homeowner or renter cut energy costs - incentives by state, heat-pump sizing from fuel bills, bill and payback math, solar estimates and contractor quote checks. The owner signs.
+description: "US home energy savings: incentives, heat-pump sizing, payback, solar, contractor quotes."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

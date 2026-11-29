@@ -1,6 +1,6 @@
 ---
 name: benefits
-description: Screens a US household for federal and state benefits such as SNAP, Medicaid, WIC and SSI, explains each rule, lists papers to gather and where to apply, and tracks deadlines. The owner applies.
+description: "Screens a US household for SNAP, Medicaid, WIC, SSI and other benefits."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

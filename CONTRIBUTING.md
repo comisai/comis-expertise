@@ -14,9 +14,19 @@ program can check.
    a nested map or a non-string value hides the skill.
 3. Workers only. Use `comis.roles: "main reader"`. The chief of staff's
    prompt has no room for more skills.
-4. Keep the description under about 200 characters: each skill costs its
-   name, description and location in an 18,000-character skill list shared
-   by every installed skill. `tools/check` prints the cost.
+4. Keep the description under 90 characters, on one line, in double
+   quotes. It names the domain and its key nouns so a worker picks the
+   right skill; rules such as "the owner sends" belong in the body. Every
+   installed skill shares one rendered skill list, and each costs its name,
+   its description and an 87-character location. Comis caps that list at
+   the number of characters `images/workbench/skill-filter.mjs` states. The
+   expertise skills together get an allowance of 11,500 characters: what a
+   30,000-character cap leaves after the shipped skills' worst case of
+   18,470. Comis has decided on that cap; until its filter states it,
+   `tools/check --comis` also prints how far the total is over the cap the
+   filter does state. `tools/check` prints each skill's cost and the total, warns
+   past 10,000 and fails past the allowance or at a 90-character
+   description.
 5. Keep `SKILL.md` short: rules, the workflow and an index. Put depth in
    `references/`, which the agent reads only when needed.
 

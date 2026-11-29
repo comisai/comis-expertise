@@ -1,6 +1,6 @@
 ---
 name: sales
-description: Find and research business prospects, build contact lists, and draft cold emails and replies for the owner to send. Use for prospecting, lead lists, outreach copy and sales replies.
+description: "Prospecting: find businesses, build lead lists, draft cold emails and replies."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"
