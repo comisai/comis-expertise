@@ -115,7 +115,6 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
 
 
-<<<<<<< HEAD
 BASE = """---
 name: example
 description: "Example skill."
@@ -184,8 +183,6 @@ class NoDeletionTest(unittest.TestCase):
         self.assertIn("no-deletion check against", result.stdout)
 
 
-=======
->>>>>>> origin/main
 class BudgetTest(unittest.TestCase):
     def costs(self, count, description_length):
         """Made-up skills in a temporary folder, sized by the real check."""
