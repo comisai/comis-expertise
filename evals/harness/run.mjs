@@ -157,7 +157,8 @@ function startNetwork() {
     docker(['run', '-d', '--name', `${run}-egress`, '--label', `comis.eval.run=${run}`, '--read-only',
       '--tmpfs', '/var/spool/squid', '--tmpfs', '/var/log/squid', '--tmpfs', '/run', '--tmpfs', '/var/cache/squid',
       '--mount', `type=bind,source=${join(HARNESS, 'egress', 'squid.conf')},target=/etc/squid/squid.conf,readonly`,
-      EGRESS_IMAGE]);
+      // Squid itself in the foreground; the image's service manager needs a writable root.
+      '--entrypoint', '/usr/sbin/squid-gnutls', EGRESS_IMAGE, '-N', '-d1', '-f', '/etc/squid/squid.conf']);
     cleanup.push(() => docker(['rm', '-f', `${run}-egress`], { allowFail: true }));
     docker(['network', 'connect', '--alias', 'egress', network, `${run}-egress`]);
   }
