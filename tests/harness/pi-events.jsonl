@@ -1,0 +1,19 @@
+{"type": "session", "version": 3, "id": "00000000-0000-0000-0000-000000000000", "timestamp": "2026-11-29T13:00:00.000Z", "cwd": "/workspace"}
+{"type": "agent_start"}
+{"type": "turn_start"}
+{"type": "message_end", "message": {"role": "user", "content": [{"type": "text", "text": "What does the care skill's sources command print?"}], "timestamp": 1795957000000}}
+{"type": "message_update", "usage": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "totalTokens": 0, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}, "assistantMessageEvent": {"type": "toolcall_start", "contentIndex": 0, "id": "call_1", "toolName": "read"}}
+{"type": "message_end", "message": {"role": "assistant", "content": [{"type": "thinking", "thinking": "Read the skill first."}, {"type": "toolCall", "id": "call_1", "name": "read", "arguments": {"path": "/skills/care/SKILL.md"}}], "api": "anthropic-messages", "provider": "anthropic", "model": "claude-haiku-5-5", "usage": {"input": 2400, "output": 60, "cacheRead": 0, "cacheWrite": 2000, "totalTokens": 4460, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}, "stopReason": "toolUse", "timestamp": 1795957000000}}
+{"type": "tool_execution_start", "toolCallId": "call_1", "toolName": "read", "args": {"path": "/skills/care/SKILL.md"}}
+{"type": "tool_execution_end", "toolCallId": "call_1", "toolName": "read", "result": {"content": [{"type": "text", "text": "---\nname: care\n..."}], "details": {}}, "isError": false}
+{"type": "turn_end", "message": {"role": "assistant"}, "toolResults": []}
+{"type": "turn_start"}
+{"type": "message_end", "message": {"role": "assistant", "content": [{"type": "toolCall", "id": "call_2", "name": "bash", "arguments": {"command": "/skills/care/scripts/care sources"}}], "api": "anthropic-messages", "provider": "anthropic", "model": "claude-haiku-5-5", "usage": {"input": 300, "output": 40, "cacheRead": 4400, "cacheWrite": 0, "totalTokens": 4740, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}, "stopReason": "toolUse", "timestamp": 1795957000000}}
+{"type": "tool_execution_start", "toolCallId": "call_2", "toolName": "bash", "args": {"command": "/skills/care/scripts/care sources"}}
+{"type": "tool_execution_end", "toolCallId": "call_2", "toolName": "bash", "result": {"content": [{"type": "text", "text": "summary: 6 endpoints"}], "details": {}}, "isError": false}
+{"type": "turn_end", "message": {"role": "assistant"}, "toolResults": []}
+{"type": "turn_start"}
+{"type": "message_end", "message": {"role": "assistant", "content": [{"type": "text", "text": "It lists 6 endpoints the skill reads."}], "api": "anthropic-messages", "provider": "anthropic", "model": "claude-haiku-5-5", "usage": {"input": 120, "output": 20, "cacheRead": 4700, "cacheWrite": 0, "totalTokens": 4840, "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0}}, "stopReason": "stop", "timestamp": 1795957000000}}
+{"type": "turn_end", "message": {"role": "assistant"}, "toolResults": []}
+{"type": "agent_end", "messages": [], "willRetry": false}
+{"type": "agent_settled", "aborted": false}

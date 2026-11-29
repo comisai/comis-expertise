@@ -68,6 +68,10 @@ output; every import finding listed and explained.
   the right skill (`docs/evals/2026-11-29-routing.md`).
 - A duplicate check in `tools/check`: a skill that shares 40% of its
   eight-word runs with another fails, and 20% warns.
+- An evaluation harness in `evals/harness/`: paired base and head runs in
+  containers that reach only the model providers, deterministic checks and
+  a judge that must quote the record, and a spend ledger that refuses to
+  pass a ceiling.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,

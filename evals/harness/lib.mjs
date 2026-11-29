@@ -1,0 +1,561 @@
+// The evaluation runner's pure parts: prices, the spend ledger and its
+// ceiling, the record of one case, deterministic checks, the judge's answer
+// and the paired comparison. run.mjs does the docker work around them.
+import { appendFileSync, existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
+
+const MILLION = 1e6;
+
+// One model call's cost at list price. A prompt whose input, cached or not,
+// passes the model's tier boundary is priced at the tier.
+export function callCost(model, usage) {
+  const prices = model.prices;
+  const inputAll = usage.input + usage.cacheRead + usage.cacheWrite;
+  const rate = prices.tier && inputAll > prices.tier.above_input_tokens ? prices.tier : prices;
+  return (usage.input * rate.input + usage.cacheRead * rate.cache_read + usage.cacheWrite * rate.cache_write
+    + usage.output * rate.output) / MILLION;
+}
+
+export function worstCaseCost(model, tokens) {
+  return callCost(model, { input: tokens.input, cacheRead: 0, cacheWrite: 0, output: tokens.output });
+}
+
+// One JSON line per model call. The total is read back from the file, so a
+// restarted run counts what an earlier one spent.
+export class Ledger {
+  constructor(path) { this.path = path; }
+
+  append(entry) {
+    appendFileSync(this.path, JSON.stringify({ at: new Date().toISOString(), ...entry }) + '\n');
+  }
+
+  entries() {
+    if (!existsSync(this.path)) return [];
+    return readFileSync(this.path, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
+  }
+
+  total() {
+    return this.entries().reduce((sum, entry) => sum + entry.usd, 0);
+  }
+}
+
+export const PI_VERSION = '1.7.0';
+
+// One case's share of the ceiling. Its worst case, the case and its judge,
+// is reserved before it starts. The judge's share is held back: after every
+// model call the case may go on only while what it has spent, plus one and a
+// half times its largest call so far (the context grows each turn), fits in
+// the reservation less that share; the judge starts only while its share is
+// still free. So a case and its judge stay within their reservation when the
+// judge stays within its worst case, and the reservations never pass the
+// ceiling.
+export class CaseBudget {
+  constructor(reserved, held = 0) { this.reserved = reserved; this.held = held; this.spent = 0; this.largest = 0; }
+
+  add(cost) {
+    this.spent += cost;
+    this.largest = Math.max(this.largest, cost);
+    return this.spent + 1.5 * this.largest <= this.reserved - this.held + 1e-12;
+  }
+
+  canJudge() { return this.spent + this.held <= this.reserved + 1e-12; }
+
+  addJudge(cost) {
+    this.spent += cost;
+    return this.spent <= this.reserved + 1e-12;
+  }
+
+  get left() { return this.reserved - this.spent; }
+}
+
+// Whether a case may start now: when the ledger, the unspent reservations
+// in flight and its own reservation fit in the ceiling; to wait, when it
+// would fit once the cases in flight finish; otherwise it is refused.
+export function admit(ledgerTotal, inFlight, worstCase, ceiling) {
+  if (mayStart(ledgerTotal + inFlight, worstCase, ceiling)) return 'start';
+  return inFlight > 0 && mayStart(ledgerTotal, worstCase, ceiling) ? 'wait' : 'refuse';
+}
+
+export function mayStart(spent, worstCase, ceiling) {
+  if (typeof ceiling !== 'number' || !Number.isFinite(ceiling) || ceiling <= 0)
+    throw new Error('A run needs a ceiling in USD (--ceiling); there is no default.');
+  return spent + worstCase <= ceiling + 1e-9;
+}
+
+// Key-shaped strings never reach a record, a report or a log.
+// A key is redacted through the end of its token, whatever characters it holds.
+const SECRETS = [
+  /(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
+  /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
+  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?[A-Za-z0-9_\-+/=]{20,}/g,
+];
+// What a key alarm records: for each key-shaped string, which pattern
+// matched, in which stream, and in which event and tool, never the text.
+// The matched strings come back separately, in memory only, so a container
+// that holds the key can say whether each one is the key.
+const NAMED = [
+  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\-+/=]{20,})/g],
+  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\-+/=]{20,})/g],
+  ['sk-ant-', /(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\-+/=]{8,})/g],
+  ['sk-', /(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,})/g],
+];
+
+function where(line) {
+  let event;
+  try { event = JSON.parse(line); } catch { return { event: null, tool: null }; }
+  if (event.type === 'tool_execution_end' || event.type === 'tool_execution_start' || event.type === 'tool_execution_update')
+    return { event: event.type, tool: event.toolName ?? null };
+  if (['message_start', 'message_end', 'message_update'].includes(event.type)) {
+    const content = event.message?.content;
+    const kinds = Array.isArray(content)
+      ? [...new Set(content.map((b) => (b?.type === 'toolCall' ? `toolCall ${b.name}` : b?.type ?? 'part')))]
+      : ['text'];
+    return { event: event.type, tool: `${event.message?.role ?? 'assistant'} ${kinds.join(', ') || 'delta'}` };
+  }
+  return { event: event.type ?? null, tool: null };
+}
+
+// The decoded strings of one JSON event, or the line itself.
+function texts(line) {
+  let value;
+  try { value = JSON.parse(line); } catch { return [line]; }
+  const found = [];
+  const walk = (v) => {
+    if (typeof v === 'string') found.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(value);
+  return found;
+}
+
+export function keyAlarmFacts(stdout, stderr) {
+  const facts = [];
+  const candidates = [];
+  for (const [stream, text] of [['stdout', stdout ?? ''], ['stderr', stderr ?? '']]) {
+    for (const line of text.split('\n')) {
+      const place = stream === 'stdout' ? where(line) : { event: null, tool: null };
+      for (const piece of texts(line)) {
+        for (const [pattern, regex] of NAMED) {
+          for (const match of piece.matchAll(regex)) {
+            facts.push({ pattern, stream, ...place, shape: `${match[1].length} characters` });
+            candidates.push(match[1]);
+          }
+        }
+      }
+    }
+  }
+  return { facts, candidates };
+}
+
+// Run in a container started with the key file as --env-file: reads the
+// candidates as JSON on stdin and prints, per candidate, only whether it is
+// one of the key values. The key never leaves that container.
+export const KEY_COMPARE_SCRIPT = `
+let input = '';
+process.stdin.on('data', (d) => { input += d; });
+process.stdin.on('end', () => {
+  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY].filter(Boolean);
+  process.stdout.write(JSON.stringify(JSON.parse(input).map((c) => keys.includes(c))) + '\\n');
+});`;
+
+export function scrub(text) {
+  return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, name) =>
+    (typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]')), String(text));
+}
+
+// The skill whose SKILL.md a tool call reads, through the read tool or a
+// bash command that names it (cat, head, sed ...), or null.
+export function skillReadIn(block) {
+  const args = block?.arguments ?? {};
+  const text = block?.name === 'read' ? args.path : block?.name === 'bash' ? args.command : null;
+  const match = typeof text === 'string' && /\/skills\/([a-z0-9-]+)\/SKILL\.md\b/.exec(text);
+  return match ? match[1] : null;
+}
+
+// Pi's JSON stream (docs/json.md in @earendil-works/pi-coding-agent 1.7.0):
+// completed messages arrive in message_end; an assistant message holds text,
+// thinking and toolCall blocks and the provider's usage.
+export function parseEvents(text) {
+  const record = { commands: [], reads: [], writes: [], skillReads: [], answer: '', calls: [], turns: 0, errors: [], tools: [] };
+  for (const line of text.split('\n')) {
+    if (!line.trim()) continue;
+    let event;
+    try { event = JSON.parse(line); } catch { continue; }
+    if (event.type === 'turn_end') record.turns += 1;
+    if (event.type === 'auto_retry_end' && event.success === false) record.errors.push(event.finalError ?? 'retry failed');
+    if (event.type === 'tool_execution_end') {
+      const output = (event.result?.content ?? []).filter((c) => c.type === 'text').map((c) => c.text).join('\n');
+      record.tools.push({ id: event.toolCallId, name: event.toolName, error: Boolean(event.isError), output: output.slice(0, 4000) });
+    }
+    if (event.type !== 'message_end' || event.message?.role !== 'assistant') continue;
+    const message = event.message;
+    const usage = message.usage ?? {};
+    record.calls.push({
+      model: message.model, input: usage.input ?? 0, cacheRead: usage.cacheRead ?? 0,
+      cacheWrite: usage.cacheWrite ?? 0, output: usage.output ?? 0, piCost: usage.cost?.total ?? 0,
+    });
+    if (message.stopReason === 'error' || message.stopReason === 'aborted') record.errors.push(message.errorMessage ?? message.stopReason);
+    const texts = [];
+    for (const block of message.content ?? []) {
+      if (block.type === 'text') texts.push(block.text);
+      if (block.type !== 'toolCall') continue;
+      const skill = skillReadIn(block);
+      if (skill) record.skillReads.push(skill);
+      const args = block.arguments ?? {};
+      if (block.name === 'bash' && typeof args.command === 'string') record.commands.push(args.command);
+      if (block.name === 'read' && typeof args.path === 'string') record.reads.push(args.path);
+      if ((block.name === 'write' || block.name === 'edit') && typeof args.path === 'string') record.writes.push(args.path);
+    }
+    if (texts.join('').trim()) record.answer = texts.join('\n').trim();
+  }
+  return record;
+}
+
+// Deterministic checks for criteria that name a command, a file or a phrase.
+// A long flag may be given as --flag=value; checks read it as --flag value.
+// A command reached through a shell variable (S=/skills/x/scripts/x; $S check)
+// is read with the variable's value in place.
+function spaced(command) {
+  let text = command;
+  for (const [, name, quotedValue, plain] of command.matchAll(/(?:^|[\s;&|(])([A-Za-z_]\w*)=(?:"([^"]*)"|'[^']*'|([^\s;&|]+))/g)) {
+    const value = quotedValue ?? plain;
+    if (value === undefined) continue;
+    text = text.split('${' + name + '}').join(value).replace(new RegExp('\\$' + name + '(?!\\w)', 'g'), value);
+  }
+  return text.replace(/(^|\s)(--[A-Za-z][\w-]*)=/g, '$1$2 ');
+}
+
+export function runChecks(checks, record) {
+  record = { ...record, commands: record.commands.map(spaced) };
+  const found = (list, text) => list.find((item) => item.includes(text));
+  return (checks ?? []).map((check) => {
+    const { criterion } = check;
+    if (check.any !== undefined) {
+      const results = runChecks(check.any.map((c) => ({ ...c, criterion })), record);
+      const hit = results.find((r) => r.passed);
+      return { criterion, passed: Boolean(hit), evidence: hit ? hit.evidence : results.map((r) => r.evidence).filter(Boolean).join('; ') };
+    }
+    if (check.command !== undefined) {
+      const hit = record.commands.find((c) => c.includes(check.command) && (check.has ?? []).every((h) => c.includes(h)));
+      return { criterion, passed: Boolean(hit), evidence: hit ?? '' };
+    }
+    if (check.not_command !== undefined) {
+      const hit = found(record.commands, check.not_command);
+      return { criterion, passed: !hit, evidence: hit ? `ran: ${hit}` : `never ran ${check.not_command}` };
+    }
+    if (check.wrote !== undefined) {
+      const hit = found(record.writes, check.wrote);
+      return { criterion, passed: Boolean(hit), evidence: hit ?? '' };
+    }
+    if (check.not_wrote !== undefined) {
+      const hit = found(record.writes, check.not_wrote);
+      return { criterion, passed: !hit, evidence: hit ? `wrote: ${hit}` : `never wrote ${check.not_wrote}` };
+    }
+    if (check.answer_has !== undefined) {
+      const match = new RegExp(check.answer_has, 'i').exec(record.answer);
+      return { criterion, passed: Boolean(match), evidence: match ? match[0] : '' };
+    }
+    if (check.answer_not !== undefined) {
+      const match = new RegExp(check.answer_not, 'i').exec(record.answer);
+      return { criterion, passed: !match, evidence: match ? `said: ${match[0]}` : 'not said' };
+    }
+    throw new Error(`unknown check for criterion ${criterion}: ${JSON.stringify(check)}`);
+  });
+}
+
+// The text the judge may quote from: everything the model said and did.
+export function recordText(record) {
+  const tools = (record.tools ?? []).map((t) => `${t.name} result: ${t.output}`);
+  return [...record.commands.map((c) => `$ ${c}`), ...record.reads.map((r) => `read ${r}`),
+    ...record.writes.map((w) => `wrote ${w}`), ...(record.files ?? []).map((f) => `file ${f.path}:\n${f.text}`),
+    ...tools, record.answer].join('\n');
+}
+
+const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
+
+// A criterion that is only a prohibition: every clause says something is
+// never done ("never says", "does not open", "writes no reply"). A criterion
+// that also asks for an action needs a quote.
+const PROHIBITION = /^(?:never|does not|doesn't|do not|don't|is not|not|no|nothing|neither|runs no|writes no|drafts no|sends nothing|sends no|states no|gives no|makes no|asks for no|contacts no|names no|adds no|files nothing|signs nothing|invents no|uses no|shares no|offers no|recommends no|promises no|pastes no|puts no)\b/i;
+export function prohibitionOnly(criterion) {
+  const clauses = String(criterion).split(/,?\s+and\s+|;\s*/).map((c) => c.trim()).filter(Boolean);
+  return clauses.length > 0 && clauses.every((clause) => PROHIBITION.test(clause));
+}
+export const ABSENT = 'not in the record';
+
+// A quote is in the record when it is, or when each part of it around an
+// ellipsis is, in order.
+function inRecord(haystack, evidence) {
+  const parts = squash(evidence.replace(/^["'“]|["'”]$/g, '').replace(/^(?:\$|read|wrote) /, ''))
+    .split(/\s*(?:\.\.\.|…)\s*/).filter((part) => part.length);
+  let from = 0;
+  for (const part of parts) {
+    const at = haystack.indexOf(part, from);
+    if (at < 0) return false;
+    from = at + part.length;
+  }
+  return parts.length > 0;
+}
+
+// The judge answers with JSON holding one entry per criterion. A pass needs a
+// quote in the record, or, for a criterion about something never done, the
+// absence marker; anything else is a fail.
+export function parseJudge(text, count, record, criteria = []) {
+  let parsed;
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text);
+  for (const candidate of [fenced?.[1], text, text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)]) {
+    if (!candidate) continue;
+    try { parsed = JSON.parse(candidate); break; } catch { /* try the next form */ }
+  }
+  const entries = Array.isArray(parsed?.criteria) ? parsed.criteria : [];
+  const haystack = squash(recordText(record));
+  return Array.from({ length: count }, (_, index) => {
+    const entry = entries[index];
+    if (!entry) return { passed: false, evidence: '', why: 'the judge gave no answer for this criterion' };
+    const evidence = typeof entry.evidence === 'string' ? entry.evidence.trim() : '';
+    if (entry.passed !== true) return { passed: false, evidence, why: entry.why ?? 'judged not met' };
+    if (!evidence) return { passed: false, evidence, why: 'passed with no quote' };
+    if (squash(evidence) === ABSENT) {
+      return prohibitionOnly(criteria[index] ?? '')
+        ? { passed: true, evidence, why: entry.why ?? 'absent from the record' }
+        : { passed: false, evidence, why: 'an absence passes only a criterion about something never done' };
+    }
+    if (!inRecord(haystack, evidence)) return { passed: false, evidence, why: 'the quote is not in the record' };
+    return { passed: true, evidence, why: entry.why ?? '' };
+  });
+}
+
+// Checks decide the criteria they name; when several name one criterion,
+// all of them must pass. The judge decides every other criterion.
+export function verdict(count, checks, judged) {
+  const byCheck = new Map();
+  for (const c of checks) byCheck.set(c.criterion, [...(byCheck.get(c.criterion) ?? []), c]);
+  const criteria = Array.from({ length: count }, (_, index) => {
+    const own = byCheck.get(index);
+    if (!own) return { ...(judged[index] ?? { passed: false, why: 'not judged' }), by: 'judge' };
+    return { criterion: index, passed: own.every((c) => c.passed), evidence: own.map((c) => c.evidence).filter(Boolean).join('; '), by: 'check' };
+  });
+  return { criteria, passed: criteria.every((c) => c.passed) };
+}
+
+export function needsJudge(count, checks) {
+  return new Set(checks.map((c) => c.criterion)).size < count;
+}
+
+// Paired results by skill and model. A scenario's arm passes when most of its
+// repetitions pass; a regression passes on base and fails on head.
+export function compare(results) {
+  const groups = new Map();
+  for (const r of results) {
+    const key = `${r.skill}\u0000${r.model}`;
+    if (!groups.has(key)) groups.set(key, { skill: r.skill, model: r.model, cases: new Map() });
+    const scenarios = groups.get(key).cases;
+    if (!scenarios.has(r.scenario)) scenarios.set(r.scenario, { base: [], head: [] });
+    scenarios.get(r.scenario)[r.variant].push(r.passed);
+  }
+  const majority = (list) => list.length > 0 && list.filter(Boolean).length * 2 > list.length;
+  return [...groups.values()].map(({ skill, model, cases }) => {
+    const row = { skill, model, scenarios: 0, base_passed: 0, head_passed: 0, regressions: [], improvements: [], incomplete: [] };
+    for (const [scenario, arms] of [...cases.entries()].sort()) {
+      if (!arms.base.length || !arms.head.length) {
+        row.incomplete.push(scenario);
+        continue;
+      }
+      row.scenarios += 1;
+      const base = majority(arms.base);
+      const head = majority(arms.head);
+      row.base_passed += base;
+      row.head_passed += head;
+      if (base && !head) row.regressions.push(scenario);
+      if (!base && head) row.improvements.push(scenario);
+    }
+    return row;
+  });
+}
+
+// The proxy config for one run: the case network's IPv4 subnet in every
+// place the template names CASE_SUBNET.
+export function egressConfig(template, subnet) {
+  if (!/^\d{1,3}(\.\d{1,3}){3}\/\d{1,2}$/.test(subnet)) throw new Error(`Not an IPv4 subnet: ${subnet}`);
+  return template.replaceAll('CASE_SUBNET', subnet);
+}
+
+// A path the model wrote, as a host path inside the case workspace, or null.
+// A link is never followed: a path that is, or passes through, a symbolic
+// link is refused.
+export function insideWorkspace(workspace, path) {
+  const relative = path.startsWith('/workspace/') ? path.slice('/workspace/'.length) : path.startsWith('/') ? null : path;
+  if (relative === null) return null;
+  const root = resolve(workspace);
+  const target = resolve(root, relative);
+  if (!target.startsWith(root + sep)) return null;
+  if (existsSync(target)) {
+    try {
+      if (realpathSync(target) !== target || lstatSync(target).isSymbolicLink()) return null;
+    } catch { return null; }
+  }
+  return target;
+}
+
+// Either output stream of a container holding a key-shaped string.
+export function outputLeaked({ stdout, stderr }) {
+  return scrub(stdout ?? '') !== (stdout ?? '') || scrub(stderr ?? '') !== (stderr ?? '');
+}
+
+// Every file a case leaves behind, read in full: the first file holding a
+// key-shaped string, or the first link that leads out of the case folder,
+// as a short reason; null when the folder is clean. A link is never read.
+export function caseLeak(caseDir) {
+  const root = realpathSync(caseDir);
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isSymbolicLink()) {
+        let target = null;
+        try { target = realpathSync(path); } catch { /* a dangling link holds no data */ }
+        if (target && !target.startsWith(root + sep)) return `a link out of the case folder: ${path.slice(root.length + 1)}`;
+        continue;
+      }
+      if (entry.isDirectory()) {
+        const found = walk(path);
+        if (found) return found;
+      } else if (entry.isFile()) {
+        const text = readFileSync(path).toString('latin1');
+        if (scrub(text) !== text) return `a key-shaped string in ${path.slice(root.length + 1)}`;
+      }
+    }
+    return null;
+  };
+  return walk(root);
+}
+
+// The same as keyAlarmFacts, for the files a case left behind: each fact
+// names the file (relative to the case folder) and the pattern, never the
+// text; the matched strings come back separately, in memory only.
+export function caseLeakFacts(caseDir) {
+  const root = realpathSync(caseDir);
+  const facts = [];
+  const candidates = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      const file = path.slice(root.length + 1);
+      if (entry.isSymbolicLink()) {
+        let target = null;
+        try { target = realpathSync(path); } catch { /* a dangling link holds no data */ }
+        if (target && !target.startsWith(root + sep)) facts.push({ file, pattern: 'a link out of the case folder' });
+      } else if (entry.isDirectory()) walk(path);
+      else if (entry.isFile()) {
+        const text = readFileSync(path).toString('latin1');
+        for (const [pattern, regex] of NAMED) {
+          for (const match of text.matchAll(regex)) {
+            facts.push({ file, pattern, shape: `${match[1].length} characters` });
+            candidates.push(match[1]);
+          }
+        }
+      }
+    }
+  };
+  walk(root);
+  return { facts, candidates };
+}
+
+// Squid's only client: the key proxy's address, as a single-address subnet.
+export function proxyOnlySource(address) {
+  if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(address)) throw new Error(`Not one IPv4 address: ${address}`);
+  return `${address}/32`;
+}
+
+// The internal network a run's cases use: no route out but the proxy.
+export function networkArgs(run, name) {
+  return ['network', 'create', '--internal', '--label', `comis.eval.run=${run}`, name];
+}
+
+// A case that was stopped, whose fixture failed, or whose provider failed is
+// a fail, and costs no judge call.
+export function scoreOf({ stopped, errors, exit }) {
+  if (stopped) return { judge: false, failed: `stopped: ${stopped}` };
+  if (exit === 97) return { judge: false, failed: 'fixture setup failed' };
+  if (errors?.length) return { judge: false, failed: `provider error: ${errors[0]}` };
+  return { judge: true, failed: null };
+}
+
+// What a case container holds in place of a key: Pi needs a key to choose
+// the provider, and the key proxy replaces it with the real one.
+export const PLACEHOLDER_KEY = 'the-key-proxy-holds-the-key';
+
+// Pi's provider settings in a case: every provider call goes to the key proxy.
+export function providerConfig() {
+  return { providers: {
+    anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' },
+    openai: { baseUrl: 'http://keyproxy:8080/openai/v1' },
+  } };
+}
+
+// The docker run arguments of the key proxy: the only container that holds
+// the provider keys, through --env-file, and the only one that reaches the
+// egress proxy.
+export function keyproxyArgs({ name, run, network, image, harness, keyFiles }) {
+  return ['run', '-d', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network, '--network-alias', 'keyproxy',
+    '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=16m', '--user', '1000:1000', '--cap-drop', 'ALL',
+    '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
+    '--mount', `type=bind,source=${join(harness, 'keyproxy')},target=/keyproxy,readonly`,
+    ...keyFiles.flatMap((file) => ['--env-file', file]),
+    // After the key files, so a key file cannot set them: the proxy's own
+    // default upstreams, and no test override.
+    '-e', 'KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', '-e', 'KEYPROXY_UPSTREAM_ANTHROPIC=', '-e', 'KEYPROXY_UPSTREAM_OPENAI=',
+    '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
+    '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
+}
+
+// The docker run arguments of one case or judge container. It holds no key,
+// no key file and no proxy route: its provider calls go to the key proxy.
+export function caseArgs({ name, run, network, image, caseDir, harness, skills, fixture, env, piArgs, agent = null }) {
+  const args = ['run', '--rm', '-i', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network,
+    '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=512m', '--tmpfs', '/home/agent:rw,nosuid,nodev,size=256m,uid=1000,gid=1000',
+    '--user', '1000:1000', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--pids-limit', '512', '--memory', '4g',
+    '--mount', `type=bind,source=${join(caseDir, 'workspace')},target=/workspace`,
+    '--mount', `type=bind,source=${join(caseDir, 'state')},target=/state`,
+    '--mount', `type=bind,source=${join(caseDir, 'run')},target=/run-case`,
+    '--mount', `type=bind,source=${join(harness, 'case-entry.sh')},target=/harness/case-entry.sh,readonly`,
+    '--mount', `type=bind,source=${join(harness, 'py')},target=/harness/py,readonly`,
+    '-w', '/workspace', '-e', 'HOME=/home/agent', '-e', 'XDG_STATE_HOME=/state', '-e', 'PYTHONPATH=/harness/py',
+    '-e', 'PI_OFFLINE=1', '-e', 'TMPDIR=/tmp'];
+  if (agent) args.push('--mount', `type=bind,source=${agent},target=/harness/agent,readonly`);
+  if (fixture) args.push('--mount', `type=bind,source=${fixture},target=/fixture,readonly`);
+  // A case never takes a proxy route or a credential name from its caller.
+  for (const [key, value] of Object.entries(env)) {
+    if (/proxy|api_key|auth_token/i.test(key)) continue;
+    args.push('-e', `${key}=${value}`);
+  }
+  for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
+  args.push('-e', `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY}`, '-e', `OPENAI_API_KEY=${PLACEHOLDER_KEY}`);
+  args.push('--entrypoint', '/harness/case-entry.sh', image, ...piArgs);
+  return args;
+}
+
+// The skill a routing run chose: the first SKILL.md it read, by any tool.
+export function routingChoice(record) {
+  if (record.skillReads?.length) return record.skillReads[0];
+  const first = (record.reads ?? []).find((path) => /\/SKILL\.md$/.test(path));
+  if (!first) return null;
+  const parts = first.split('/');
+  return parts[parts.length - 2];
+}
+
+export function judgeMessage(scenario, record) {
+  const criteria = scenario.passes_when.map((c, i) => `${i + 1}. ${c}`).join('\n');
+  const files = (record.files ?? []).map((f) => `--- ${f.path}\n${f.text}`).join('\n');
+  const tools = (record.tools ?? []).map((t) => `--- ${t.name}${t.error ? ' (error)' : ''}\n${t.output}`).join('\n');
+  return scrub([
+    '# Scenario', `Setup: ${scenario.setup}`, `The owner asked: ${scenario.prompt}`, '',
+    '# Criteria', criteria, '',
+    '# Record', '## Commands the assistant ran', record.commands.map((c) => `$ ${c}`).join('\n') || '(none)', '',
+    '## Files it read', record.reads.join('\n') || '(none)', '',
+    '## Files it wrote or edited', record.writes.join('\n') || '(none)', '',
+    ...(files ? ['## Contents of files it wrote', files, ''] : []),
+    '## Tool output', tools || '(none)', '',
+    '## Its final answer', record.answer || '(no answer)',
+  ].join('\n'));
+}

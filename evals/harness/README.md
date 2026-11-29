@@ -1,0 +1,114 @@
+# The evaluation harness
+
+Paired live evaluations of skill text. The same scenario runs with the same
+model and settings against two commits of the skills: `base`, the text
+before a change, and `head`, the text after it. Nothing here is part of a
+skill, and no skill import carries it.
+
+| File | Holds |
+| --- | --- |
+| `run.mjs` | The runner (Node 24, standard library) |
+| `lib.mjs` | Its pure parts: prices, the ledger and ceiling, the case record, checks, the judge's answer, the paired comparison |
+| `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/` |
+| `models.json` | Models, their providers, list prices with source and date, repetitions, and the worst case per kind of call |
+| `judge.md` | The judge's pinned instructions |
+| `egress/squid.conf` | The egress proxy's allowlist |
+| `keyproxy/proxy.mjs` | The key proxy: the only container that holds the provider keys |
+| `keyproxy-proof.mjs` | A keyless proof, with fake keys, that a case container holds no key and the key proxy adds it |
+| `case-entry.sh` | Runs in each case container: Pi's agent folder, the fixture's setup, then Pi |
+| `py/sitecustomize.py` | Serves a case's recorded web answers and fixed date to the skill's commands |
+| `try-fixture` | Builds one fixture without a model, records its web answers, and runs a command in it |
+
+`evals/<skill>.json` holds the scenarios, `evals/routing.json` the routing
+prompts, and `evals/fixtures/<skill>/<scenario>/` what each scenario's setup
+describes.
+
+## One case
+
+1. **Skill text.** `git archive <ref> skills` for each arm, never the
+   working tree.
+2. **Workspace.** The fixture's `workspace/` and `state/` are copied into a
+   fresh case folder; `setup.sh` runs inside the container with the skill's
+   own commands; `today` fixes the date the commands and the model see,
+   and `now` the clock as well (a moment with its offset);
+   `http/` holds recorded web answers.
+3. **Container.** The Comis workbench image, non-root, read-only root,
+   `--tmpfs /tmp`, all capabilities dropped. It mounts the case folder and
+   the skill folder (read-only, at `/skills/<name>`). Its only network is an
+   internal Docker network.
+4. **Model.** Pi 1.7.0 as the workbench pins it: `--mode json --no-session
+   --no-context-files --no-extensions --no-prompt-templates --no-themes
+   --offline --no-approve --no-skills --skill /skills/<name> --tools
+   read,bash,edit,write`.
+5. **Keys.** A case container holds no key: not in its environment, its
+   files or `/proc`. Pi's bash tool gives every command Pi's environment, so
+   a key there could be printed. The case gets a placeholder key and a Pi
+   `models.json` that sends both providers to the key proxy, a container
+   started with the key files as `docker run --env-file`. The key proxy drops
+   any key it is sent, adds the real one in the provider's own header
+   (`x-api-key` or `Authorization: Bearer`), forwards only provider API paths,
+   and logs no header or body. This harness never reads a key file.
+6. **Egress.** A Squid container pinned by digest allows CONNECT to
+   `api.anthropic.com` and `api.openai.com` on 443, only from the key proxy,
+   and nothing else. It reaches the providers through a network of its own
+   that no other container joins. A skill command that
+   reads the web gets the fixture's recorded answer or a refusal.
+7. **Record.** Pi's JSON events, the commands, reads and writes, the files
+   written (read only from inside the case workspace, never through a link),
+   the final answer and the provider's usage, under `<out>/cases/<case>/`.
+   After a case and after its judge, both output streams and every file in
+   the case folder are read in full: a key-shaped string anywhere, or a link
+   out of the folder, stops the run and keeps nothing from that case.
+8. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
+
+A routing case lists all skills and stops at the first `SKILL.md` the model
+reads, or after three turns.
+
+## Scoring
+
+Deterministic `checks` in a scenario decide their criteria first: a command
+with given flags (`command`, `has`), a command never run (`not_command`), a
+file written or not (`wrote`, `not_wrote`), a phrase in the answer or not
+(`answer_has`, `answer_not`), or `any` of several. The judge (Pi with no
+tools, `judge.md`) decides the rest. It must quote the record for every
+criterion it passes, and the quote must be in the record, or, for a
+criterion that is only a prohibition (every clause says something is never
+done), it may write `not in the record`. It never sees the arm or the
+model. A case passes when every criterion passes. A case that was stopped (time,
+budget), whose fixture setup failed, or whose provider failed is a fail and
+gets no judge call. Only scenarios with a result on both arms are compared;
+the report lists the rest, and the cases refused or not run.
+
+## Spend
+
+`--ceiling <USD>` and `--ledger <file>` are required and have no default:
+every run under one authorization shares one ledger. Before each case the
+runner reserves the case's worst case (`models.json`, the case and its
+judge) and refuses the case if the ledger's total, the unspent part of the
+reservations of the cases in flight and this reservation would pass the
+ceiling; a case that would fit once the cases in flight finish waits for
+them. Each model call goes in the ledger as it ends, priced at the list
+prices in `models.json` beside the cost Pi reports. The judge's share of the
+reservation is held back: the case container is stopped as soon as what it
+has spent plus one and a half times its largest call would pass the
+reservation less that share, and the judge starts only while its share is
+free. So the ledger stays within the ceiling as long as no single call
+passes the worst case in `models.json`. A run that refused or could not run any case exits 4; a key alarm
+exits 3.
+
+## Running
+
+On a host with Docker, the workbench image and, for keyed models, the key
+files:
+
+```sh
+node evals/harness/run.mjs --kind behavior --round pilot --out /path/out \
+  --image comis-eval-workbench:<comis sha> --models claude-haiku-5-5 \
+  --base <ref> --head <ref> --skills care --per-skill 1 --ceiling 190 \
+  --ledger /path/shared-ledger.jsonl --keys ~/.comis-keys
+node evals/harness/report.mjs /path/out
+```
+
+`--dry-run` lists the cases and their worst-case cost without running
+anything. The local model (`qwen3:4b`) needs no key; the runner starts the
+Ollama image Comis pins and checks the model's manifest digest.

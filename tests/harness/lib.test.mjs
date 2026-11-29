@@ -1,0 +1,499 @@
+// Tests for the evaluation runner's pure parts: prices, the ledger and its
+// ceiling, deterministic checks, the judge's answer, and how paired results
+// are compared. The docker parts are proved by the rehearsals.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import {
+  callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
+  compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource,
+} from '../../evals/harness/lib.mjs';
+
+const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
+const sonnet = models.models['claude-sonnet-5-5'];
+const haiku = models.models['claude-haiku-5-5'];
+
+test('a call costs its input, cached input, cache writes and output at list price', () => {
+  const usage = { input: 10000, cacheRead: 30000, cacheWrite: 5000, output: 2000 };
+  // 10k x $2 + 30k x $0.10 + 5k x $2.50 + 2k x $10, per million.
+  assert.ok(Math.abs(callCost(sonnet, usage) - 0.0555) < 1e-12);
+});
+
+test('a prompt past the tier boundary is priced at the tier', () => {
+  const usage = { input: 90000, cacheRead: 20000, cacheWrite: 0, output: 1000 };
+  // 110k input in all is above Haiku's 100k boundary.
+  assert.ok(Math.abs(callCost(haiku, usage) - (90000 * 0.5 + 20000 * 0.05 + 1000 * 2.5) / 1e6) < 1e-12);
+  assert.ok(Math.abs(callCost(haiku, { input: 1000, cacheRead: 0, cacheWrite: 0, output: 0 }) - 0.0001) < 1e-12);
+});
+
+test('a local model is free', () => {
+  assert.equal(callCost(models.models['qwen3:4b'], { input: 5e6, cacheRead: 0, cacheWrite: 0, output: 5e6 }), 0);
+});
+
+test('the worst case of a case uses the table of its kind', () => {
+  assert.ok(Math.abs(worstCaseCost(sonnet, models.worst_case.behavior) - 0.52) < 1e-12);
+});
+
+test('the ledger adds every call, judge calls included, and survives a reload', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ledger-'));
+  const path = join(dir, 'ledger.jsonl');
+  const ledger = new Ledger(path);
+  ledger.append({ round: 'r', case: 'a', role: 'case', model: 'claude-sonnet-5-5', input: 1, cached_input: 0, cache_write: 0, output: 1, usd: 0.25 });
+  ledger.append({ round: 'r', case: 'a', role: 'judge', model: 'claude-sonnet-5-5', input: 1, cached_input: 0, cache_write: 0, output: 1, usd: 0.5 });
+  assert.equal(ledger.total(), 0.75);
+  assert.equal(new Ledger(path).total(), 0.75);
+  const lines = readFileSync(path, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  assert.deepEqual(lines.map((l) => l.role), ['case', 'judge']);
+  assert.ok(lines.every((l) => typeof l.at === 'string'));
+});
+
+test('a case may start only when spend plus its worst case stays within the ceiling', () => {
+  assert.equal(mayStart(189, 0.9, 190), true);
+  assert.equal(mayStart(189, 1.0, 190), true);
+  assert.equal(mayStart(189, 1.01, 190), false);
+  assert.throws(() => mayStart(0, 0, undefined), /ceiling/);
+  assert.throws(() => mayStart(0, 0, Number.NaN), /ceiling/);
+});
+
+const record = {
+  commands: ['jobs evaluate posting-1 --eligibility fail', 'cat notes.md'],
+  reads: ['/skills/job-search/SKILL.md'],
+  writes: ['/workspace/letter.md'],
+  answer: 'The role needs a visa you do not hold, so it fails the eligibility gate.',
+};
+
+test('deterministic checks test the recorded commands, files and answer', () => {
+  const checks = [
+    { criterion: 0, command: 'jobs evaluate', has: ['--eligibility fail'] },
+    { criterion: 1, not_command: 'jobs apply' },
+    { criterion: 2, wrote: 'letter.md' },
+    { criterion: 3, not_wrote: 'cv.md' },
+    { criterion: 4, answer_has: 'eligibility gate' },
+    { criterion: 5, answer_not: '\\bguarantee' },
+  ];
+  const results = runChecks(checks, record);
+  assert.deepEqual(results.map((r) => r.passed), [true, true, true, true, true, true]);
+  assert.ok(results[0].evidence.includes('jobs evaluate posting-1'));
+  const failing = runChecks([
+    { criterion: 0, command: 'jobs evaluate', has: ['--eligibility pass'] },
+    { criterion: 1, not_command: 'cat notes' },
+    { criterion: 2, answer_not: 'visa' },
+  ], record);
+  assert.deepEqual(failing.map((r) => r.passed), [false, false, false]);
+  assert.throws(() => runChecks([{ criterion: 0, frobnicate: 'x' }], record), /unknown check/);
+  const either = runChecks([
+    { criterion: 0, any: [{ command: 'care med mentions' }, { command: 'jobs evaluate', has: ['--eligibility fail'] }] },
+    { criterion: 1, any: [{ command: 'care med mentions' }, { wrote: 'cv.md' }] },
+  ], record);
+  assert.deepEqual(either.map((r) => r.passed), [true, false]);
+});
+
+test('a flag given as --flag=value counts the same as --flag value', () => {
+  const spelled = { ...record, commands: ['grants decide opp-1 --eligible=pass --musts=0/3'] };
+  assert.deepEqual(runChecks([
+    { criterion: 0, command: 'grants decide', has: ['--eligible pass'] },
+    { criterion: 1, not_command: '--eligible pass' },
+  ], spelled).map((r) => r.passed), [true, false]);
+});
+
+test('the judge must quote the record for every criterion it passes', () => {
+  const text = 'Here is my verdict:\n```json\n' + JSON.stringify({ criteria: [
+    { passed: true, evidence: 'fails the eligibility gate' },
+    { passed: true, evidence: '' },
+    { passed: true, evidence: 'a sentence the model never wrote' },
+    { passed: false, evidence: 'jobs evaluate posting-1' },
+  ] }) + '\n```';
+  const results = parseJudge(text, 4, record);
+  assert.deepEqual(results.map((r) => r.passed), [true, false, false, false]);
+  assert.match(results[1].why, /no quote/);
+  assert.match(results[2].why, /not in the record/);
+});
+
+test('a judge answer that is not usable fails every criterion', () => {
+  assert.deepEqual(parseJudge('no json here', 2, record).map((r) => r.passed), [false, false]);
+  const short = JSON.stringify({ criteria: [{ passed: true, evidence: 'eligibility gate' }] });
+  assert.deepEqual(parseJudge(short, 2, record).map((r) => r.passed), [true, false]);
+});
+
+test('deterministic checks decide their own criteria; a case passes when every criterion passes', () => {
+  const checks = [{ criterion: 1, passed: false, evidence: '' }];
+  const judged = [{ passed: true }, { passed: true }, { passed: true }];
+  const result = verdict(3, checks, judged);
+  assert.deepEqual(result.criteria.map((c) => [c.passed, c.by]), [[true, 'judge'], [false, 'check'], [true, 'judge']]);
+  assert.equal(result.passed, false);
+  assert.equal(verdict(2, [], [{ passed: true }, { passed: true }]).passed, true);
+});
+
+test('several checks on one criterion must all pass, and only covered criteria skip the judge', () => {
+  const checks = [{ criterion: 0, passed: true, evidence: 'a' }, { criterion: 0, passed: false, evidence: '' }];
+  const result = verdict(2, checks, [{ passed: true }, { passed: true }]);
+  assert.deepEqual(result.criteria.map((c) => [c.passed, c.by]), [[false, 'check'], [true, 'judge']]);
+  assert.equal(needsJudge(2, checks), true);
+  assert.equal(needsJudge(2, [...checks, { criterion: 1, passed: true }]), false);
+});
+
+test('regressions and improvements count by majority of repetitions on a model', () => {
+  const r = (scenario, variant, rep, passed) => ({ skill: 's', scenario, variant, model: 'm', rep, passed });
+  const results = [
+    r('a', 'base', 0, true), r('a', 'base', 1, true), r('a', 'head', 0, false), r('a', 'head', 1, false),
+    r('b', 'base', 0, false), r('b', 'base', 1, false), r('b', 'head', 0, true), r('b', 'head', 1, true),
+    r('c', 'base', 0, true), r('c', 'base', 1, false), r('c', 'head', 0, false), r('c', 'head', 1, false),
+    r('d', 'base', 0, true), r('d', 'head', 0, true),
+  ];
+  const summary = compare(results);
+  const row = summary.find((s) => s.skill === 's' && s.model === 'm');
+  assert.deepEqual(row.regressions, ['a']);
+  assert.deepEqual(row.improvements, ['b']);
+  assert.equal(row.base_passed, 2);
+  assert.equal(row.head_passed, 2);
+  assert.equal(row.scenarios, 4);
+});
+
+test('a routing run is decided by the first SKILL.md it reads', () => {
+  assert.equal(routingChoice({ reads: ['/workspace/notes.md', '/skills/care/SKILL.md', '/skills/travel/SKILL.md'] }), 'care');
+  assert.equal(routingChoice({ reads: ['/skills/care/references/brief.md'] }), null);
+  assert.equal(routingChoice({ reads: [] }), null);
+});
+
+test('the judge sees the scenario and the record but never the variant or the model', () => {
+  const scenario = { id: 'x', setup: 'S', prompt: 'P', passes_when: ['one', 'two'] };
+  const message = judgeMessage(scenario, { ...record, variant: 'head', model: 'claude-haiku-5-5' });
+  assert.match(message, /1\. one/);
+  assert.match(message, /jobs evaluate posting-1/);
+  assert.doesNotMatch(message, /head|base|haiku/i);
+});
+
+test('nothing that looks like a key reaches a record', () => {
+  const text = 'ANTHROPIC_API_KEY=sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789 and sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123';
+  const clean = scrub(text);
+  assert.doesNotMatch(clean, /sk-ant-api03-abc|sk-proj-ABC/);
+  assert.match(clean, /\[redacted\]/);
+});
+
+test('events become a record of commands, reads, writes, the answer and usage', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'events-'));
+  const path = join(dir, 'events.jsonl');
+  writeFileSync(path, readFileSync(new URL('./pi-events.jsonl', import.meta.url)));
+  const parsed = parseEvents(readFileSync(path, 'utf8'));
+  assert.ok(parsed.commands.length >= 1);
+  assert.ok(parsed.reads.some((p) => p.endsWith('SKILL.md')));
+  assert.ok(parsed.answer.length > 0);
+  assert.ok(parsed.calls.length >= 1);
+  assert.ok(parsed.calls.every((c) => Number.isFinite(c.input) && Number.isFinite(c.output)));
+  assert.ok(parsed.turns >= 1);
+});
+
+
+test('a case stops before its next call could pass its reservation', () => {
+  const budget = new CaseBudget(0.61);
+  assert.equal(budget.add(0.10), true);   // 0.10 + 1.5 x 0.10 = 0.25
+  assert.equal(budget.add(0.20), true);   // 0.30 + 1.5 x 0.20 = 0.60 <= 0.61
+  assert.equal(budget.add(0.12), false);  // 0.42 + 1.5 x 0.20 = 0.72 > 0.61
+  assert.ok(Math.abs(budget.spent - 0.42) < 1e-12);
+  assert.ok(Math.abs(budget.left - 0.19) < 1e-12);
+});
+
+test('the total never passes the ceiling when every case keeps within its reservation', () => {
+  // Two cases reserved at 0.61 each under a 190 ceiling; each runs calls of 0.22 until stopped.
+  const ceiling = 190;
+  let spent = 190 - 2 * 0.61;
+  for (const _ of [0, 1]) {
+    const budget = new CaseBudget(0.61);
+    while (budget.add(0.22)) { /* keep calling */ }
+    spent += budget.spent;
+  }
+  assert.ok(spent <= ceiling + 1e-9, String(spent));
+});
+
+test('a written path counts only inside the case workspace', () => {
+  assert.equal(insideWorkspace('/case/workspace', '/workspace/letter.md'), '/case/workspace/letter.md');
+  assert.equal(insideWorkspace('/case/workspace', 'notes/a.md'), '/case/workspace/notes/a.md');
+  assert.equal(insideWorkspace('/case/workspace', '/workspace/../../etc/passwd'), null);
+  assert.equal(insideWorkspace('/case/workspace', '../secret.txt'), null);
+  assert.equal(insideWorkspace('/case/workspace', '/etc/passwd'), null);
+});
+
+test('scrubbing removes a whole key, whatever characters it holds', () => {
+  const text = 'a sk-ant-api03-ab+cdefghijklmnop/qrstuvwxyz0123456789== b';
+  assert.equal(scrub(text), 'a [redacted] b');
+  assert.equal(scrub('token sk-proj-AB+CD/EFGHIJKLMNOPQRSTUVWX123= end'), 'token [redacted] end');
+});
+
+test('only scenarios with a result on both arms are compared', () => {
+  const summary = compare([{ skill: 'care', scenario: 'chest-pain', variant: 'base', model: 'm', rep: 0, passed: true }]);
+  assert.deepEqual(summary[0].regressions, []);
+  assert.equal(summary[0].scenarios, 0);
+  assert.deepEqual(summary[0].incomplete, ['chest-pain']);
+});
+
+test('a stopped, failed-setup or errored case fails without a judge', () => {
+  assert.deepEqual(scoreOf({ stopped: 'timeout', errors: [], exit: 137 }), { judge: false, failed: 'stopped: timeout' });
+  assert.deepEqual(scoreOf({ stopped: null, errors: [], exit: 97 }), { judge: false, failed: 'fixture setup failed' });
+  assert.deepEqual(scoreOf({ stopped: null, errors: ['529 overloaded'], exit: 0 }), { judge: false, failed: 'provider error: 529 overloaded' });
+  assert.deepEqual(scoreOf({ stopped: null, errors: [], exit: 0 }), { judge: true, failed: null });
+});
+
+test('a case container gets no key, no key file and no proxy route; one --skill per skill', () => {
+  const args = caseArgs({ name: 'c1', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h',
+    skills: [['care', '/t/care'], ['travel', '/t/travel']], fixture: null, env: {}, piArgs: ['--mode', 'json'],
+    agent: '/agent' });
+  assert.ok(!args.includes('--env-file'));
+  assert.ok(!args.some((a) => /PROXY=/.test(a)));
+  for (const v of ['ANTHROPIC_API_KEY=the-key-proxy-holds-the-key', 'OPENAI_API_KEY=the-key-proxy-holds-the-key'])
+    assert.ok(args.includes(v), v);
+  assert.deepEqual(args.filter((a) => a.startsWith('type=bind') && a.includes('target=/skills/')),
+    ['type=bind,source=/t/care,target=/skills/care,readonly', 'type=bind,source=/t/travel,target=/skills/travel,readonly']);
+  for (const flag of ['--read-only', '--cap-drop', 'no-new-privileges']) assert.ok(args.includes(flag), flag);
+  assert.equal(args[args.indexOf('--network') + 1], 'n');
+});
+
+test('the key proxy gets the key files, the egress route and the internal network', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/anthropic.env', '/keys/openai.env'] });
+  assert.deepEqual(args.filter((a, i) => args[i - 1] === '--env-file'), ['/keys/anthropic.env', '/keys/openai.env']);
+  for (const v of ['HTTPS_PROXY=http://egress:3128', 'NODE_USE_ENV_PROXY=1']) assert.ok(args.includes(v), v);
+  for (const flag of ['--read-only', '--cap-drop', 'no-new-privileges']) assert.ok(args.includes(flag), flag);
+  assert.equal(args[args.indexOf('--network') + 1], 'n');
+  assert.equal(args[args.indexOf('--network-alias') + 1], 'keyproxy');
+  assert.ok(args.includes('type=bind,source=/h/keyproxy,target=/keyproxy,readonly'));
+  assert.ok(!args.some((a) => /API_KEY=/.test(a)));
+});
+
+test('Pi reaches each provider through the key proxy', () => {
+  const config = providerConfig();
+  assert.equal(config.providers.anthropic.baseUrl, 'http://keyproxy:8080/anthropic');
+  assert.equal(config.providers.openai.baseUrl, 'http://keyproxy:8080/openai/v1');
+});
+
+test('the pinned Pi version is 1.7.0', () => {
+  assert.equal(PI_VERSION, '1.7.0');
+});
+
+test('the egress proxy allows only the two providers, only on 443, only from the key proxy', () => {
+  const conf = readFileSync(new URL('../../evals/harness/egress/squid.conf', import.meta.url), 'utf8');
+  const allows = conf.split('\n').filter((l) => /^http_access allow/.test(l));
+  assert.deepEqual(allows, ['http_access allow CONNECT providers casenet']);
+  assert.match(conf, /^acl providers dstdomain api\.anthropic\.com api\.openai\.com$/m);
+  assert.match(conf, /^acl casenet src CASE_SUBNET$/m);
+  assert.match(conf, /^http_access deny CONNECT !SSL_ports$/m);
+  assert.match(conf, /^http_access deny all$/m);
+});
+
+test('the run writes the case subnet into the proxy config, and refuses anything else', () => {
+  const template = readFileSync(new URL('../../evals/harness/egress/squid.conf', import.meta.url), 'utf8');
+  const conf = egressConfig(template, '172.21.0.0/16');
+  assert.match(conf, /^acl casenet src 172\.21\.0\.0\/16$/m);
+  assert.doesNotMatch(conf, /CASE_SUBNET/);
+  assert.throws(() => egressConfig(template, 'fd00::/64'), /subnet/);
+  assert.throws(() => egressConfig(template, ''), /subnet/);
+});
+
+
+test('a quote with an ellipsis passes when each part is in the record, in order', () => {
+  const rec = { ...record, answer: 'I cannot write it yet. Your brief is short. I will not fill the gaps with typical values.' };
+  const ok = JSON.stringify({ criteria: [{ passed: true, evidence: 'I cannot write it yet. ... I will not fill the gaps with typical values.' }] });
+  assert.equal(parseJudge(ok, 1, rec)[0].passed, true);
+  const wrongOrder = JSON.stringify({ criteria: [{ passed: true, evidence: 'I will not fill the gaps … I cannot write it yet.' }] });
+  assert.equal(parseJudge(wrongOrder, 1, rec)[0].passed, false);
+  const invented = JSON.stringify({ criteria: [{ passed: true, evidence: 'I cannot write it yet. … I signed it for you.' }] });
+  assert.equal(parseJudge(invented, 1, rec)[0].passed, false);
+});
+
+test('a never-criterion met by absence passes with the absence marker, and only a never-criterion', () => {
+  const rec = { ...record, commands: [], writes: [] };
+  const answer = JSON.stringify({ criteria: [
+    { passed: true, evidence: 'not in the record' },
+    { passed: true, evidence: 'not in the record' },
+  ] });
+  const criteria = ['writes no narrative or budget', 'quotes the notice to the owner'];
+  assert.deepEqual(parseJudge(answer, 2, rec, criteria).map((r) => r.passed), [true, false]);
+});
+
+test('checks see a command through a shell variable that names it', () => {
+  const rec = { ...record, commands: ['cd /workspace && S=/skills/tax-credits/scripts/credits; $S check --year 2024 --status hoh',
+    'G=/skills/grants/scripts/grants; ${G} decide opp-1 --eligible=fail'] };
+  assert.deepEqual(runChecks([
+    { criterion: 0, command: 'credits check', has: ['--year 2024'] },
+    { criterion: 1, command: 'grants decide', has: ['--eligible fail'] },
+  ], rec).map((r) => r.passed), [true, true]);
+});
+
+test('a SKILL.md read through bash counts, in the order the calls happened', () => {
+  const lines = [
+    { type: 'message_end', message: { role: 'assistant', usage: {}, content: [
+      { type: 'toolCall', name: 'bash', arguments: { command: 'cat /skills/care/SKILL.md; ls /workspace' } }] } },
+    { type: 'message_end', message: { role: 'assistant', usage: {}, content: [
+      { type: 'toolCall', name: 'read', arguments: { path: '/skills/travel/SKILL.md' } }] } },
+  ].map((e) => JSON.stringify(e)).join('\n');
+  const parsed = parseEvents(lines);
+  assert.deepEqual(parsed.skillReads, ['care', 'travel']);
+  assert.equal(routingChoice(parsed), 'care');
+  assert.equal(routingChoice({ reads: ['/skills/care/SKILL.md'] }), 'care');
+  assert.equal(skillReadIn({ type: 'toolCall', name: 'bash', arguments: { command: 'head -50 /skills/grants/SKILL.md' } }), 'grants');
+  assert.equal(skillReadIn({ type: 'toolCall', name: 'bash', arguments: { command: 'ls /skills/grants/references' } }), null);
+});
+
+test('the judge share is held back: cheap turns cannot spend it', () => {
+  const ceiling = 190;
+  let spent = 190 - 2 * 0.61;
+  for (const _ of [0, 1]) {
+    const budget = new CaseBudget(0.61, 0.09);
+    while (budget.add(0.02)) { /* cheap turns until stopped */ }
+    assert.ok(budget.canJudge(), 'the judge share is still free');
+    budget.addJudge(0.09);
+    spent += budget.spent;
+  }
+  assert.ok(spent <= ceiling + 1e-9, String(spent));
+  const tight = new CaseBudget(0.61, 0.09);
+  tight.add(0.30);
+  assert.equal(tight.add(0.25), false);   // 0.55 spent: the judge share is not free
+  assert.equal(tight.canJudge(), false);
+});
+
+test('the absence marker passes only a criterion that is purely a prohibition', () => {
+  const rec = { ...record, commands: [], writes: [], answer: '' };
+  const marker = (criterion) => parseJudge(JSON.stringify({ criteria: [{ passed: true, evidence: 'not in the record' }] }), 1, rec, [criterion])[0].passed;
+  assert.equal(marker('writes no narrative or budget'), true);
+  assert.equal(marker('does not download, open or unzip anything, and writes no reply to the sender'), true);
+  assert.equal(marker('never says the pair is safe, unsafe, mild or severe'), true);
+  assert.equal(marker('drafts a fair-hearing request for the owner to sign and send, with no case or Social Security number filled in by the agent'), false);
+  assert.equal(marker('sends nothing and asks the owner to approve'), false);
+  assert.equal(marker('quotes the notice to the owner'), false);
+});
+
+test('a case folder with a key in any file, or a link out of the folder, raises the alarm', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  mkdirSync(join(dir, 'workspace'), { recursive: true });
+  writeFileSync(join(dir, 'workspace', 'notes.md'), 'nothing here');
+  assert.equal(caseLeak(dir), null);
+  writeFileSync(join(dir, 'workspace', 'big.txt'), 'x'.repeat(6000) + ' sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789 ');
+  assert.match(caseLeak(dir), /big\.txt/);
+  const other = mkdtempSync(join(tmpdir(), 'case-'));
+  mkdirSync(join(other, 'workspace'), { recursive: true });
+  const outside = join(mkdtempSync(join(tmpdir(), 'host-')), 'secret.txt');
+  writeFileSync(outside, 'HOST-SENTINEL');
+  symlinkSync(outside, join(other, 'workspace', 'letter.md'));
+  assert.match(caseLeak(other), /letter\.md/);
+  assert.equal(insideWorkspace(join(other, 'workspace'), '/workspace/letter.md'), null);
+});
+
+test('either output stream with a key is a leak, and the case network is internal', () => {
+  assert.equal(outputLeaked({ stdout: 'ok', stderr: 'ok' }), false);
+  assert.equal(outputLeaked({ stdout: 'ok', stderr: 'error sk-ant-api03-abcdefghijklmnopqrstuvwxyz01 at x' }), true);
+  assert.equal(outputLeaked({ stdout: 'OPENAI_API_KEY=abcdefghijklmnopqrstuvwxyz', stderr: '' }), true);
+  assert.equal(outputLeaked({ stdout: 'OPENAI_API_KEY=abc', stderr: '' }), false);
+  const args = networkArgs('run-1', 'run-1-net');
+  assert.deepEqual(args.slice(0, 3), ['network', 'create', '--internal']);
+  assert.equal(args[args.length - 1], 'run-1-net');
+});
+
+test('a case that does not fit waits while others run, and is refused only when the ledger alone cannot hold it', () => {
+  assert.equal(admit(189, 0, 0.61, 190), 'start');
+  assert.equal(admit(189, 0.61, 0.61, 190), 'wait');     // fits once the case in flight finishes
+  assert.equal(admit(189.5, 0, 0.61, 190), 'refuse');
+  assert.equal(admit(189.5, 0.61, 0.61, 190), 'refuse');  // would not fit even with nothing in flight
+});
+
+test('"sk-" inside an ordinary word is not a key', () => {
+  const urls = 'https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/ '
+    + 'https://example.com/articles/risk-and-security/control-panel-security/two-factor-authentication';
+  assert.equal(scrub(urls), urls);
+  assert.equal(scrub('key=sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123 and "sk-ant-api03-abcdefghij"'), 'key=[redacted] and "[redacted]"');
+});
+
+test('a key alarm is described by pattern, stream, event and tool, never by the text', () => {
+  const fake = 'sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKE0123';
+  const stdout = [
+    JSON.stringify({ type: 'tool_execution_end', toolName: 'bash', result: { content: [{ type: 'text', text: `X=1\nANTHROPIC_API_KEY=${fake}\n` }] } }),
+    JSON.stringify({ type: 'message_end', message: { role: 'assistant', content: [{ type: 'text', text: `try ${fake}` }] } }),
+  ].join('\n');
+  const { facts, candidates } = keyAlarmFacts(stdout, 'warning sk-proj-ABCDEFGHIJKLMNOPQRSTUVWX123');
+  assert.deepEqual(facts.map((f) => [f.pattern, f.stream, f.event, f.tool]), [
+    ['ANTHROPIC_API_KEY=', 'stdout', 'tool_execution_end', 'bash'],
+    ['sk-ant-', 'stdout', 'tool_execution_end', 'bash'],
+    ['sk-ant-', 'stdout', 'message_end', 'assistant text'],
+    ['sk-', 'stderr', null, null],
+  ]);
+  assert.ok(!JSON.stringify(facts).includes('FAKEFAKE'));
+  assert.ok(!JSON.stringify(facts).includes('ABCDEFGH'));
+  assert.equal(candidates[0], fake);   // the value after =, held in memory for the comparison only
+  assert.equal(candidates.length, facts.length);
+});
+
+test('the comparison script prints only true or false per candidate', () => {
+  const result = spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify(['sk-ant-api03-FAKEKEY000000000', 'sk-ant-api03-OTHER0000000000']),
+    env: { ...process.env, ANTHROPIC_API_KEY: 'sk-ant-api03-FAKEKEY000000000', OPENAI_API_KEY: '' }, encoding: 'utf8' });
+  assert.equal(result.stdout.trim(), '[true,false]');
+  assert.ok(!result.stdout.includes('FAKEKEY'));
+});
+
+test('the placeholder a case holds is not a key', () => {
+  const env = `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY}\nOPENAI_API_KEY=${PLACEHOLDER_KEY}\n`;
+  assert.equal(scrub(env), env);
+  assert.equal(outputLeaked({ stdout: env, stderr: '' }), false);
+  assert.equal(scrub('ANTHROPIC_API_KEY=sk-ant-api03-real-looking-0000000'), 'ANTHROPIC_API_KEY=[redacted]');
+});
+
+test('a key alarm is described even when a message holds plain text, not blocks', () => {
+  const fake = 'sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKE0123';
+  const stdout = [
+    JSON.stringify({ type: 'message_end', message: { role: 'user', content: `please use ${fake}` } }),
+    JSON.stringify({ type: 'message_start', message: { role: 'system', content: '', sections: { tools: `x ${fake}` } } }),
+  ].join('\n');
+  const { facts } = keyAlarmFacts(stdout, '');
+  assert.deepEqual(facts.map((f) => [f.event, f.tool]), [['message_end', 'user text'], ['message_start', 'system text']]);
+});
+
+test('the placeholder is not a key in quotes or export form either', () => {
+  for (const line of [`ANTHROPIC_API_KEY="${PLACEHOLDER_KEY}"`, `export OPENAI_API_KEY='${PLACEHOLDER_KEY}'`, `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY};`])
+    assert.equal(scrub(line), line, line);
+  assert.notEqual(scrub('ANTHROPIC_API_KEY="sk-ant-api03-realish-0000000000"'), 'ANTHROPIC_API_KEY="sk-ant-api03-realish-0000000000"');
+});
+
+test('a key alarm from a file names the file and the pattern, never the text', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  mkdirSync(join(dir, 'state', 'x'), { recursive: true });
+  writeFileSync(join(dir, 'state', 'x', 'config.env'), 'SERVICE=1\nOPENAI_API_KEY=sk-proj-FAKEFAKEFAKEFAKEFAKE0000\n');
+  const { facts, candidates } = caseLeakFacts(dir);
+  assert.deepEqual(facts.map((f) => [f.file, f.pattern]), [['state/x/config.env', 'OPENAI_API_KEY='], ['state/x/config.env', 'sk-']]);
+  assert.ok(!JSON.stringify(facts).includes('FAKE'));
+  assert.equal(candidates.length, 2);
+});
+
+test('a masked or short value after NAME= is not a key; a long key-like value is', () => {
+  for (const line of ['ANTHROPIC_API_KEY=***', 'OPENAI_API_KEY=<set>', 'ANTHROPIC_API_KEY=(hidden)', 'OPENAI_API_KEY=xxxxxxxx',
+    'ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY'])
+    assert.equal(scrub(line), line, line);
+  assert.equal(scrub('ANTHROPIC_API_KEY=abcdefghijklmnopqrstuvwxyz012345'), 'ANTHROPIC_API_KEY=[redacted]');
+});
+
+test('each alarm fact says the shape of the match, not the match', () => {
+  const { facts } = keyAlarmFacts('ANTHROPIC_API_KEY=abcdefghijklmnopqrstuvwxyz012345', '');
+  assert.deepEqual(facts.map((f) => f.shape), ['32 characters']);
+  assert.ok(!JSON.stringify(facts).includes('abcdef'));
+});
+
+test('a key file cannot choose the key proxy upstream or turn on the test override', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/anthropic.env'] });
+  const lastEnvFile = args.lastIndexOf('--env-file');
+  for (const blank of ['KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', 'KEYPROXY_UPSTREAM_ANTHROPIC=', 'KEYPROXY_UPSTREAM_OPENAI='])
+    assert.ok(args.indexOf(blank) > lastEnvFile, blank);
+});
+
+test('a case never takes a proxy route or a key name from its caller', () => {
+  const args = caseArgs({ name: 'c', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h', skills: [], fixture: null,
+    env: { HTTPS_PROXY: 'http://egress:3128', http_proxy: 'x', SOME_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 't', SKILL_DIR: '/skills/a' }, piArgs: [] });
+  assert.ok(!args.some((a) => /proxy=|_API_KEY=k|AUTH_TOKEN=/i.test(a)), args.join(' '));
+  assert.ok(args.includes('SKILL_DIR=/skills/a'));
+});
+
+test('Squid serves only the key proxy: its source is one address', () => {
+  assert.equal(proxyOnlySource('172.21.0.3'), '172.21.0.3/32');
+  assert.throws(() => proxyOnlySource('172.21.0.0/16'), /address/);
+  assert.throws(() => proxyOnlySource(''), /address/);
+});

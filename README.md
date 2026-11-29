@@ -145,6 +145,7 @@ against this repository's last commit, changing only the Git transport.
 | `tests/` | Unit tests, with network reads replaced by fakes |
 | `templates/skill/` | A starting point for a new skill |
 | `evals/` | Scenarios a model run with each skill must pass |
+| `evals/harness/` | The paired evaluation runner, its egress proxy, judge and spend ledger; not imported into Comis |
 | `docs/` | The Harvey review, the research behind the job-search skill, and the plan |
 
 The rules every skill follows are in [CONTRIBUTING.md](CONTRIBUTING.md).
