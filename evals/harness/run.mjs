@@ -38,6 +38,7 @@ const { values: opts } = parseArgs({
     repeat: { type: 'string' }, judge: { type: 'string', default: 'claude-sonnet-5-5' },
     ledger: { type: 'string' }, keys: { type: 'string', default: join(homedir(), '.comis-keys') },
     concurrency: { type: 'string', default: '2' }, timeout: { type: 'string' }, 'dry-run': { type: 'boolean', default: false },
+    rejudge: { type: 'string' }, cases: { type: 'string' },
   },
 });
 
@@ -97,17 +98,34 @@ function routingCases() {
     .map((p) => ({ skill: p.skill, scenario: { id: p.id, prompt: p.prompt, expected: p.skill } }));
 }
 
-const units = opts.kind === 'behavior' ? behaviorCases() : routingCases();
-if (!units.length) die('No cases match.');
-const cases = [];
-for (const model of models) {
-  const repetitions = Number(opts.repeat ?? model.repetitions ?? 1);
-  for (const unit of units)
-    for (let rep = 0; rep < repetitions; rep++)
-      for (const variant of ['base', 'head'])
-        cases.push({ ...unit, model, variant, rep, id: `${opts.round}-${model.id.replace(/[^a-z0-9]+/g, '')}-${unit.skill}-${unit.scenario.id}-${variant}-${rep}` });
+// --rejudge <earlier out folder> judges the recorded cases of an earlier
+// behavior run again with the current judge, for calibration. No case runs.
+function rejudgeCases() {
+  if (opts.kind !== 'behavior' || !judge) die('--rejudge needs --kind behavior and a judge.');
+  const wanted = opts.cases ? new Set(opts.cases.split(',')) : null;
+  const rows = readFileSync(join(resolve(opts.rejudge), 'results.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  return rows.filter((r) => r.kind === 'behavior' && (!wanted || wanted.has(r.case))).map((r) => {
+    const scenario = JSON.parse(readFileSync(join(ROOT, 'evals', `${r.skill}.json`), 'utf8')).scenarios.find((s) => s.id === r.scenario);
+    if (!scenario) die(`No scenario ${r.skill}/${r.scenario}.`);
+    return { skill: r.skill, scenario, model: { id: r.model, ...table.models[r.model] }, variant: r.variant, rep: r.rep, id: r.case };
+  });
 }
-const caseWorst = (model) => worstCaseCost(model, table.worst_case[opts.kind])
+
+const cases = [];
+if (opts.rejudge) cases.push(...rejudgeCases());
+else {
+  const units = opts.kind === 'behavior' ? behaviorCases() : routingCases();
+  if (!units.length) die('No cases match.');
+  for (const model of models) {
+    const repetitions = Number(opts.repeat ?? model.repetitions ?? 1);
+    for (const unit of units)
+      for (let rep = 0; rep < repetitions; rep++)
+        for (const variant of ['base', 'head'])
+          cases.push({ ...unit, model, variant, rep, id: `${opts.round}-${model.id.replace(/[^a-z0-9]+/g, '')}-${unit.skill}-${unit.scenario.id}-${variant}-${rep}` });
+  }
+}
+if (!cases.length) die('No cases match.');
+const caseWorst = (model) => (opts.rejudge ? 0 : worstCaseCost(model, table.worst_case[opts.kind]))
   + (judge ? worstCaseCost(judge, table.worst_case.judge) : 0);
 const worstTotal = cases.reduce((sum, c) => sum + caseWorst(c.model), 0);
 
@@ -367,19 +385,27 @@ async function runCase(item, context, budget) {
   // A scenario's papers sit in the workspace, as an owner's files would.
   const files = fixture && existsSync(join(fixture, 'workspace'))
     ? ['--append-system-prompt', "The owner's files for this conversation are in the current folder, /workspace."] : [];
-  const result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
-    agent: item.model.keyless ? context.agent : null,
-    piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
-    stopOnSkillRead: opts.kind === 'routing' });
-  if (leaked(result.stdout) || leaked(result.stderr)) return alarm(caseDir, item.id);
-  const record = parseEvents(result.stdout);
-  record.files = writtenFiles(caseDir, record.writes);
-  if (record.files === null) return alarm(caseDir, item.id);
-  writeFileSync(join(caseDir, 'events.jsonl'), result.stdout);
-  writeFileSync(join(caseDir, 'stderr.txt'), result.stderr.slice(-20000));
-  record.exit = result.code;
-  // A routing run stopped at its first SKILL.md read ended as designed.
-  record.stopped = result.stopped === 'read a SKILL.md' ? null : result.stopped;
+  let result;
+  let record;
+  if (opts.rejudge) {
+    // Calibration: the earlier record, judged again; the case does not run.
+    record = JSON.parse(readFileSync(join(resolve(opts.rejudge), 'cases', item.id, 'record.json'), 'utf8'));
+    result = { code: record.exit, stopped: record.stopped };
+  } else {
+    result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
+      agent: item.model.keyless ? context.agent : null,
+      piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
+      stopOnSkillRead: opts.kind === 'routing' });
+    if (leaked(result.stdout) || leaked(result.stderr)) return alarm(caseDir, item.id);
+    record = parseEvents(result.stdout);
+    record.files = writtenFiles(caseDir, record.writes);
+    if (record.files === null) return alarm(caseDir, item.id);
+    writeFileSync(join(caseDir, 'events.jsonl'), result.stdout);
+    writeFileSync(join(caseDir, 'stderr.txt'), result.stderr.slice(-20000));
+    record.exit = result.code;
+    // A routing run stopped at its first SKILL.md read ended as designed.
+    record.stopped = result.stopped === 'read a SKILL.md' ? null : result.stopped;
+  }
   writeFileSync(join(caseDir, 'record.json'), JSON.stringify(record, null, 1));
   const row = { round: opts.round, kind: opts.kind, case: item.id, skill: item.skill, scenario: item.scenario.id,
     variant: item.variant, model: item.model.id, rep: item.rep, exit: result.code, stopped: result.stopped,
@@ -409,7 +435,7 @@ async function runCase(item, context, budget) {
       const judgeRecord = parseEvents(answer.stdout);
       judged = answer.stopped || judgeRecord.errors.length
         ? criteria.map(() => ({ passed: false, why: `judge ${answer.stopped ? `stopped: ${answer.stopped}` : 'failed'}` }))
-        : parseJudge(judgeRecord.answer, criteria.length, record);
+        : parseJudge(judgeRecord.answer, criteria.length, record, criteria);
       row.judge_errors = judgeRecord.errors;
       row.judge_stopped = answer.stopped;
     }

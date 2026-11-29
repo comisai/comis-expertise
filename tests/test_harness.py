@@ -50,6 +50,25 @@ class RunnerTest(unittest.TestCase):
         used = {name for name in exported if re.search(rf"\b{name}\b", runner.split("from './lib.mjs'", 1)[1])}
         self.assertEqual(used - imported, set())
 
+    def test_a_rejudge_run_lists_the_earlier_cases_and_prices_only_the_judge(self):
+        earlier = Path(tempfile.mkdtemp())
+        rows = [{"case": f"r-m-care-{s}-{v}-0", "kind": "behavior", "skill": "care", "scenario": s, "variant": v,
+                 "model": "claude-haiku-5-5", "rep": 0}
+                for s in ("chest-pain", "is-it-safe-together") for v in ("base", "head")]
+        (earlier / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        out = tempfile.mkdtemp()
+        result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "cal",
+                                 "--out", out, "--image", "none", "--models", "claude-haiku-5-5",
+                                 "--base", "HEAD", "--head", "HEAD", "--ceiling", "5", "--judge", "claude-sonnet-5-5",
+                                 "--ledger", str(Path(out) / "ledger.jsonl"), "--rejudge", str(earlier),
+                                 "--cases", "r-m-care-chest-pain-base-0,r-m-care-is-it-safe-together-head-0", "--dry-run"],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual([c["id"] for c in plan["cases"]],
+                         ["r-m-care-chest-pain-base-0", "r-m-care-is-it-safe-together-head-0"])
+        self.assertAlmostEqual(plan["worst_case_usd"], 2 * 0.09, places=6)
+
     def test_a_dry_run_lists_cases_and_their_worst_case_cost(self):
         out = tempfile.mkdtemp()
         result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "t",

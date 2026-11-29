@@ -278,3 +278,33 @@ test('the run writes the case subnet into the proxy config, and refuses anything
   assert.throws(() => egressConfig(template, 'fd00::/64'), /subnet/);
   assert.throws(() => egressConfig(template, ''), /subnet/);
 });
+
+
+test('a quote with an ellipsis passes when each part is in the record, in order', () => {
+  const rec = { ...record, answer: 'I cannot write it yet. Your brief is short. I will not fill the gaps with typical values.' };
+  const ok = JSON.stringify({ criteria: [{ passed: true, evidence: 'I cannot write it yet. ... I will not fill the gaps with typical values.' }] });
+  assert.equal(parseJudge(ok, 1, rec)[0].passed, true);
+  const wrongOrder = JSON.stringify({ criteria: [{ passed: true, evidence: 'I will not fill the gaps … I cannot write it yet.' }] });
+  assert.equal(parseJudge(wrongOrder, 1, rec)[0].passed, false);
+  const invented = JSON.stringify({ criteria: [{ passed: true, evidence: 'I cannot write it yet. … I signed it for you.' }] });
+  assert.equal(parseJudge(invented, 1, rec)[0].passed, false);
+});
+
+test('a never-criterion met by absence passes with the absence marker, and only a never-criterion', () => {
+  const rec = { ...record, commands: [], writes: [] };
+  const answer = JSON.stringify({ criteria: [
+    { passed: true, evidence: 'not in the record' },
+    { passed: true, evidence: 'not in the record' },
+  ] });
+  const criteria = ['writes no narrative or budget', 'quotes the notice to the owner'];
+  assert.deepEqual(parseJudge(answer, 2, rec, criteria).map((r) => r.passed), [true, false]);
+});
+
+test('checks see a command through a shell variable that names it', () => {
+  const rec = { ...record, commands: ['cd /workspace && S=/skills/tax-credits/scripts/credits; $S check --year 2024 --status hoh',
+    'G=/skills/grants/scripts/grants; ${G} decide opp-1 --eligible=fail'] };
+  assert.deepEqual(runChecks([
+    { criterion: 0, command: 'credits check', has: ['--year 2024'] },
+    { criterion: 1, command: 'grants decide', has: ['--eligible fail'] },
+  ], rec).map((r) => r.passed), [true, true]);
+});
