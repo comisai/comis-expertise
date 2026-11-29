@@ -150,6 +150,16 @@ class NoDeletionTest(unittest.TestCase):
         self.assertIn("Workflow", units)
         self.assertNotIn("name: example", " ".join(units))
 
+    def test_a_rule_sentence_must_stay_in_skill_md(self):
+        # A rule moved to references is not deleted, but a worker that never
+        # opens the reference loses it, so rules stay where they are read.
+        head = BASE.replace(" A source that names nothing is not a clean bill.", "")
+        self.assertEqual(check.rules_moved(BASE, head), ["A source that names nothing is not a clean bill."])
+        reflowed = BASE.replace("1. Never send or sign. Drafts go to the owner.", "1. Never send or sign.\n   Drafts go to the owner.")
+        self.assertEqual(check.rules_moved(BASE, reflowed), [])
+        moved_workflow = BASE.replace("Read the notice first. ", "")
+        self.assertEqual(check.rules_moved(BASE, moved_workflow), [])
+
     def test_a_sentence_moved_to_references_word_for_word_passes(self):
         head = BASE.replace("Read the notice first. Then run `example check` on the draft. Ask the owner\nbefore you save anything.",
                             "Read the notice, check the draft (`references/workflow.md`).")
