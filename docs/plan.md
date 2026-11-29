@@ -133,7 +133,7 @@ Skills with dated figures refuse dates outside them. Each skill's
 | `tax-credits` | tax years 2024 and 2025 | each year once the IRS publishes the figures and forms |
 | `accounting-firm` | tax years 2025 and 2026; 1099 thresholds for 2025 and 2026 payments | each January from Pub 509 and the form instructions |
 | `creator-office` | tax figures 2025 and 2026; disclosure rules to 2027-06-30 | each January |
-| `personal-finance` | Social Security rules 2026 and 2027 (earnings test 2026); CPI-U to 2026-09 | each autumn (SSA's notice); CPI-U monthly |
+| `personal-finance` | Social Security rules 2026 and 2027 (earnings test 2026); CPI-U to 2026-10 | each autumn (SSA's notice); CPI-U monthly |
 | `consumer-debt` | student-loan rules to 2027-06-30; other rules to 2027-12-31 | on each Education Department or court action; yearly |
 | `legal-self-help` | rules to 2027-12-31; CCPA threshold for 2026 | each January (CCPA thresholds); small-claims limits yearly |
 | `homeowner` | conforming limits 2025 to 2027; HMDA years to 2025 | each November (FHFA); yearly (HMDA) |

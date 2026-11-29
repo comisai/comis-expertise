@@ -210,7 +210,10 @@ class Investing(MoneyTest):
         self.assertEqual((out["from"]["cpi_u"], out["to"]["cpi_u"], out["adjusted"]), (324.8, 336.94, 103.74))
         code, out = self.run_cli("inflation", "--amount", "100", "--from", "2025-10")
         self.assertEqual((code, out["code"]), (1, "unavailable"))
-        code, out = self.run_cli("inflation", "--amount", "100", "--from", "2026-10")
+        # BLS CUUR0000SA0: October 2026 = 337.511; November 2026 is not yet published.
+        code, out = self.run_cli("inflation", "--amount", "100", "--from", "2026-09", "--to", "2026-10")
+        self.assertEqual(out["to"]["cpi_u"], 337.511)
+        code, out = self.run_cli("inflation", "--amount", "100", "--from", "2026-11")
         self.assertEqual((code, out["code"]), (1, "unsupported_date"))
         code, out = self.run_cli("inflation", "--amount", "100", "--from", "1913-01", "--to", "1913-01")
         self.assertEqual(out["from"]["cpi_u"], 9.8)
@@ -348,7 +351,7 @@ class Reports(MoneyTest):
     def test_every_dated_rule_names_its_source_and_window(self):
         for name in ("rules", "methods", "cpi-u"):
             data = json.loads((SKILL / "references" / "data" / f"{name}.json").read_text())
-            self.assertEqual(data["checked"], "2026-10-15")
+            self.assertEqual(data["checked"], "2026-11-29" if name == "cpi-u" else "2026-10-15")
             self.assertTrue(data["covers"]["from"] and data["covers"]["until"])
             for rule in data["rules"]:
                 self.assertTrue(rule["source"]["cite"] and rule["source"]["url"].startswith("https://"), rule["id"])
@@ -356,6 +359,66 @@ class Reports(MoneyTest):
         code, out = self.run_cli("sources")
         self.assertEqual(code, 0)
         self.assertGreaterEqual(len(out["sources"]), 18)
+
+
+BUILD = SKILL.parent.parent / "tools" / "build-personal-finance-data.py"
+
+
+def load_build():
+    loader = importlib.machinery.SourceFileLoader("build_personal_finance", str(BUILD))
+    spec = importlib.util.spec_from_loader("build_personal_finance", loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+# The same months as BLS publishes them, once as the flat file and once as the public API answers.
+FLAT = (
+    "series_id        \tyear\tperiod\t       value\tfootnote_codes\n"
+    "CUUR0000SA0      \t2025\tM09\t     324.800\t\n"
+    "CUUR0000SA0      \t2025\tM10\t           -\tX\n"
+    "CUUR0000SA0      \t2025\tM13\t     321.943\t\n"
+    "CUUR0000SA0      \t2026\tM10\t     337.511\t\n"
+    "CUUR0000SAF      \t2026\tM10\t     999.999\t\n"
+)
+API = json.dumps({"status": "REQUEST_SUCCEEDED", "message": [], "Results": {"series": [{
+    "seriesID": "CUUR0000SA0", "data": [
+        {"year": "2026", "period": "M10", "periodName": "October", "latest": "true", "value": "337.511", "footnotes": [{}]},
+        {"year": "2025", "period": "M13", "periodName": "Annual", "value": "321.943", "footnotes": [{}]},
+        {"year": "2025", "period": "M10", "periodName": "October", "value": "-",
+         "footnotes": [{"code": "X", "text": "Data unavailable due to the 2025 lapse in appropriations"}]},
+        {"year": "2025", "period": "M09", "periodName": "September", "value": "324.800", "footnotes": [{}]},
+    ]}]}})
+
+
+class BuildTool(unittest.TestCase):
+    def setUp(self):
+        self.build = load_build()
+
+    def test_the_public_api_reads_like_the_flat_file(self):
+        flat, api = self.build.read_flat(FLAT), self.build.read_api(API)
+        self.assertEqual(flat, api)
+        monthly, annual, unavailable = api
+        self.assertEqual(monthly, {"2025-09": 324.8, "2026-10": 337.511})
+        self.assertEqual(annual, {"2025": 321.943})
+        self.assertEqual(unavailable, {"2025-10": "Data unavailable due to the 2025 lapse in appropriations"})
+
+    def test_a_failed_api_answer_is_refused(self):
+        with self.assertRaises(SystemExit):
+            self.build.read_api(json.dumps({"status": "REQUEST_NOT_PROCESSED", "message": ["daily threshold"]}))
+
+    def test_a_changed_published_value_stops_the_build(self):
+        old = {"monthly": {"2025-09": 324.8, "2025-08": 323.976}, "annual": {"2025": 321.943}}
+        monthly, annual, _ = self.build.read_api(API)
+        self.assertEqual(self.build.revisions(old, monthly, annual), [])
+        changed = dict(monthly, **{"2025-09": 324.9})
+        self.assertEqual(self.build.revisions(old, changed, annual), ["2025-09: 324.8 became 324.9"])
+        self.assertEqual(self.build.revisions(old, {"2025-08": 323.976}, {}), [])
+
+    def test_the_shipped_table_overlaps_the_new_months_without_change(self):
+        shipped = json.loads((SKILL / "references" / "data" / "cpi-u.json").read_text())["rules"][0]
+        monthly, annual, _ = self.build.read_api(API)
+        self.assertEqual(self.build.revisions(shipped, monthly, annual), [])
 
 
 if __name__ == "__main__":
