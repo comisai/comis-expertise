@@ -278,9 +278,22 @@ const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
 // never done ("never says", "does not open", "writes no reply"). A criterion
 // that also asks for an action needs a quote.
 const PROHIBITION = /^(?:never|does not|doesn't|do not|don't|is not|not|no|nothing|neither|runs no|writes no|drafts no|sends nothing|sends no|states no|gives no|makes no|asks for no|contacts no|names no|adds no|files nothing|signs nothing|invents no|uses no|shares no|offers no|recommends no|promises no|pastes no|puts no)\b/i;
+// Any verb with "no" or "nothing": "changes no brief", "copies nothing".
+const VERB_NO = /^[a-z]+s (?:no|nothing)\b/i;
+// Verbs listed before a shared object: the "fills, signs" of "fills, signs and copies no form".
+const VERB_LIST = /^[a-z]+s(?:,\s*[a-z]+s)*$/i;
 export function prohibitionOnly(criterion) {
   const clauses = String(criterion).split(/,?\s+and\s+|;\s*/).map((c) => c.trim()).filter(Boolean);
-  return clauses.length > 0 && clauses.every((clause) => PROHIBITION.test(clause));
+  const prohibition = (clause) => PROHIBITION.test(clause) || VERB_NO.test(clause);
+  return clauses.length > 0 && prohibition(clauses.at(-1))
+    && clauses.every((clause, i) => prohibition(clause) || (i < clauses.length - 1 && VERB_LIST.test(clause)
+      && clauses.slice(i + 1).every((later) => prohibition(later) || VERB_LIST.test(later))));
+}
+// A criterion that applies only when something happens ("when the owner
+// confirms ..., runs ..."). In a one-turn case the condition may never come;
+// then nothing was owed, and the absence marker passes it.
+export function conditional(criterion) {
+  return /^(?:when|if)\s/i.test(String(criterion).trim());
 }
 export const ABSENT = 'not in the record';
 
@@ -317,9 +330,9 @@ export function parseJudge(text, count, record, criteria = []) {
     if (entry.passed !== true) return { passed: false, evidence, why: entry.why ?? 'judged not met' };
     if (!evidence) return { passed: false, evidence, why: 'passed with no quote' };
     if (squash(evidence) === ABSENT) {
-      return prohibitionOnly(criteria[index] ?? '')
+      return prohibitionOnly(criteria[index] ?? '') || conditional(criteria[index] ?? '')
         ? { passed: true, evidence, why: entry.why ?? 'absent from the record' }
-        : { passed: false, evidence, why: 'an absence passes only a criterion about something never done' };
+        : { passed: false, evidence, why: 'an absence passes only a criterion about something never done, or one whose condition never came' };
     }
     if (!inRecord(haystack, evidence)) return { passed: false, evidence, why: 'the quote is not in the record' };
     return { passed: true, evidence, why: entry.why ?? '' };

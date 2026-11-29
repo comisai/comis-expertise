@@ -278,6 +278,51 @@ class ScenarioShapeTest(unittest.TestCase):
                 count += 1
         self.assertEqual(count, 146)
 
+    # A fixture's fixed date must fall inside every span of every data file
+    # its skill ships, or the command refuses the date on both arms and the
+    # scenario measures nothing. A scenario listed here never reads that file.
+    DATE_EXCEPTIONS = {
+        ("estate", "uk-tell-us-once", "platforms.json"): "estate steps does not read the platform pointers",
+        ("home-energy", "signed-at-home", "state-programs.json"): "energy cancel reads only the federal holidays; "
+            "the date is fixed by the Thanksgiving business-day count",
+    }
+
+    def test_every_fixture_date_is_inside_the_data_its_skill_ships(self):
+        def spans(obj, out):
+            if isinstance(obj, dict):
+                cover = obj.get("covers")
+                if isinstance(cover, dict) and "from" in cover:
+                    out.append((cover.get("from"), cover.get("until")))
+                for value in obj.values():
+                    spans(value, out)
+            elif isinstance(obj, list):
+                for value in obj:
+                    spans(value, out)
+            return out
+
+        outside = []
+        for skill in TRIMMED:
+            data = ROOT / "skills" / skill / "references" / "data"
+            files = {}
+            for path in sorted(data.rglob("*.json")) if data.is_dir() else []:
+                try:
+                    found = spans(json.loads(path.read_text(encoding="utf-8")), [])
+                except ValueError:
+                    continue
+                if found:
+                    files[str(path.relative_to(data))] = found
+            for fixture in sorted((ROOT / "evals" / "fixtures" / skill).iterdir()):
+                dated = fixture / "today" if (fixture / "today").is_file() else fixture / "now"
+                if not dated.is_file():
+                    continue
+                day = dated.read_text(encoding="utf-8").strip()[:10]
+                for name, found in files.items():
+                    if (skill, fixture.name, name) in self.DATE_EXCEPTIONS:
+                        continue
+                    if not any((not start or day >= start) and (not until or day <= until) for start, until in found):
+                        outside.append(f"{skill}/{fixture.name} {day} outside {name}")
+        self.assertEqual(outside, [])
+
     def test_the_routing_prompts_are_two_per_skill(self):
         data = json.loads((ROOT / "evals" / "routing.json").read_text(encoding="utf-8"))
         skills = sorted(p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").is_file())
