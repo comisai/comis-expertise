@@ -60,3 +60,7 @@ on it.
 The owner decides who sees the brief. To share it with a sibling, a
 clinician or an aide, the owner sends it. If the person cares for someone
 else's information, check the authority first (`caregiving.md`).
+
+## Where the record lives
+
+The care record lives in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-care/`.

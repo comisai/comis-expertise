@@ -90,3 +90,10 @@ changes, reread each source above, update the file's `checked` date and
 in the Federal Register, 47 CFR 64.1200 amendments, Florida, Oklahoma and
 Washington telephone solicitation laws, NAR's practice rules, and the next
 IC3 annual report (usually each spring).
+
+## The command's rules and store
+
+Its rules ship in `references/data/`, checked on 2026-10-15 and
+covering 2026-01-01 to 2027-12-31; it refuses dates outside that span. It
+keeps leads, consents, deals and deadlines in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-real-estate/real-estate.db`.
