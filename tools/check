@@ -35,6 +35,13 @@ MAX_ENTRIES, MAX_DEPTH, MAX_BYTES, MAX_SKILL_MD = 512, 16, 8 * 1024 * 1024, 64 *
 # A pinned copy lives at /vault/skills/<64 hex>/SKILL.md, which Pi lists as
 # the skill's location.
 LOCATION = len("/vault/skills/") + 64 + len("/SKILL.md")
+# Every installed skill shares one rendered skill list. The expertise skills
+# get what Comis's character cap leaves after the shipped skills' worst case
+# (every pack mounted and every service connected), rounded down.
+DESCRIPTION_LIMIT = 90
+SHIPPED_WORST_CASE = 18470
+ALLOWANCE, ALLOWANCE_WARN = 11500, 10000
+CAP = re.compile(r"paths\.length >= (\d+) \|\| characters \+ skill\.size > (\d+)")
 
 # The importer's patterns, unchanged.
 CONTROLS = re.compile(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f-\x9f]")
@@ -163,6 +170,9 @@ def check_skill(directory: Path, builtins: set[str]) -> tuple[list[str], list[st
         errors.append(f"name {name!r} differs from its folder {directory.name!r}")
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
         errors.append("description must be 1 to 1,024 characters")
+    elif len(description) >= DESCRIPTION_LIMIT:
+        errors.append(f"description is {len(description)} characters; keep it under {DESCRIPTION_LIMIT}, "
+                      "because every installed skill shares one skill list")
     if name in builtins:
         errors.append(f"a shipped Comis skill is already named {name!r}")
 
@@ -193,6 +203,33 @@ def check_skill(directory: Path, builtins: set[str]) -> tuple[list[str], list[st
     return errors, findings, meta
 
 
+def comis_cap(comis: Path) -> tuple[int, int] | None:
+    """The entry and character caps Comis's skill filter applies, or None if they cannot be read."""
+    try:
+        match = CAP.search((comis / "images" / "workbench" / "skill-filter.mjs").read_text(encoding="utf-8"))
+    except OSError:
+        return None
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def budget(total: int, count: int, cap: tuple[int, int] | None = None) -> tuple[list[str], bool]:
+    """The expertise skills' share of the skill list against the allowance, and Comis's own cap when known."""
+    lines = [f"expertise skill list: {total} of {ALLOWANCE} characters ({count} skills); {ALLOWANCE - total} left"]
+    failed = total > ALLOWANCE
+    if failed:
+        lines.append(f"error: the expertise skill list is over its {ALLOWANCE}-character allowance by "
+                     f"{total - ALLOWANCE}; shorten descriptions")
+    elif total > ALLOWANCE_WARN:
+        lines.append(f"warning: the expertise skill list is past {ALLOWANCE_WARN} characters; "
+                     f"the allowance is {ALLOWANCE}")
+    if cap:
+        room = cap[1] - SHIPPED_WORST_CASE
+        over = f" ({total - room} over until Comis raises its cap)" if total > room else ""
+        lines.append(f"Comis's filter caps the skill list at {cap[0]} entries and {cap[1]} characters; after the "
+                     f"shipped worst case of {SHIPPED_WORST_CASE}, expertise skills fit in {room}{over}")
+    return lines, failed
+
+
 def main(argv: list[str]) -> int:
     builtins: set[str] = set()
     if argv[:1] == ["--comis"] and len(argv) == 2:
@@ -208,6 +245,7 @@ def main(argv: list[str]) -> int:
     expected = json.loads((ROOT / "tools" / "findings.json").read_text(encoding="utf-8"))
     cores = {name: (ROOT / "core" / name).read_bytes() for name in ("comis_core.py", "comis_net.py")}
     failed = False
+    total = 0
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     for directory in skills:
         errors, findings, meta = check_skill(directory, builtins)
@@ -233,6 +271,14 @@ def main(argv: list[str]) -> int:
         for error in errors:
             print(f"  error: {error}")
         failed = failed or bool(errors)
+        total += meta.get("list_characters", 0)
+    cap = comis_cap(Path(argv[1])) if builtins else None
+    if builtins and cap is None:
+        print(f"Could not read the skill list cap from {argv[1]}/images/workbench/skill-filter.mjs.")
+        failed = True
+    lines, over = budget(total, len(skills), cap)
+    print("\n".join(lines))
+    failed = failed or over
     stale = subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
                            capture_output=True, text=True)
     if stale.returncode:
