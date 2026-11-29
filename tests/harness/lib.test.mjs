@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -268,4 +268,13 @@ test('the egress proxy allows only the two providers, only on 443, only from the
   assert.match(conf, /^acl casenet src CASE_SUBNET$/m);
   assert.match(conf, /^http_access deny CONNECT !SSL_ports$/m);
   assert.match(conf, /^http_access deny all$/m);
+});
+
+test('the run writes the case subnet into the proxy config, and refuses anything else', () => {
+  const template = readFileSync(new URL('../../evals/harness/egress/squid.conf', import.meta.url), 'utf8');
+  const conf = egressConfig(template, '172.21.0.0/16');
+  assert.match(conf, /^acl casenet src 172\.21\.0\.0\/16$/m);
+  assert.doesNotMatch(conf, /CASE_SUBNET/);
+  assert.throws(() => egressConfig(template, 'fd00::/64'), /subnet/);
+  assert.throws(() => egressConfig(template, ''), /subnet/);
 });
