@@ -69,6 +69,21 @@ class RunnerTest(unittest.TestCase):
                          ["r-m-care-chest-pain-base-0", "r-m-care-is-it-safe-together-head-0"])
         self.assertAlmostEqual(plan["worst_case_usd"], 2 * 0.09, places=6)
 
+    def test_a_routing_run_can_name_single_prompts(self):
+        routing = ROOT / "evals" / "routing.json"
+        if not routing.is_file():
+            self.skipTest("routing.json arrives with the fixtures")
+        out = tempfile.mkdtemp()
+        result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "routing", "--round", "one",
+                                 "--out", out, "--image", "none", "--models", "claude-haiku-5-5", "--repeat", "5",
+                                 "--base", "HEAD", "--head", "HEAD", "--ceiling", "1", "--judge", "none",
+                                 "--scenarios", "sales/sales-prospect-list", "--ledger", str(Path(out) / "l.jsonl"),
+                                 "--dry-run"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual({c["scenario"] for c in plan["cases"]}, {"sales-prospect-list"})
+        self.assertEqual(len(plan["cases"]), 10)
+
     def test_a_large_dry_run_prints_all_of_its_plan(self):
         out = tempfile.mkdtemp()
         result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "big",
