@@ -46,3 +46,24 @@ owner. When the owner says one went, run `realty log <lead> contacted
    [--area <area>] --out facts.txt`, write the note from those facts, then
    `realty lint <note> --kind market-note --sources facts.txt`
    (`references/market-notes.md`).
+
+## Every command
+
+The full command table, as `SKILL.md` had it before its rows were combined:
+
+| Command | Does |
+| --- | --- |
+| `realty setup` | agent name, phone, state, time zone, follow-up cadence |
+| `realty leads import <files>` / `leads list`; `realty lead add` / `show` / `set` | leads from exports and inquiry emails; one lead |
+| `realty log <lead> <event>` | contacted, replied, tour, agreement, closed, lost |
+| `realty consent <lead> --channel C --kind K --how H` | consent, opt-out, Do Not Call match |
+| `realty check <lead> --channel text [--marketing]` | may this go now |
+| `realty today` | the daily brief |
+| `realty deal add` / `term` / `show` / `mark` / `extend` / `party` / `holiday` / `close` / `list` | the deadline clock |
+| `realty due [--within N]` | deadlines due or overdue |
+| `realty cd --closing D` | Closing Disclosure dates under Regulation Z |
+| `realty fair-housing <file> [--targeting T]` | fair-housing phrase and audience check |
+| `realty lint <draft> --kind K` | the pre-send check for any draft |
+| `realty agreement [<lead>] [--file F]` | buyer agreement checklist and wording check |
+| `realty wire scan <message>` / `wire notice <deal>` | fraud signals; the client warning |
+| `realty market <export>` | market numbers from the owner's MLS export |
