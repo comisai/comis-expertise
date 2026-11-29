@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -307,4 +307,19 @@ test('checks see a command through a shell variable that names it', () => {
     { criterion: 0, command: 'credits check', has: ['--year 2024'] },
     { criterion: 1, command: 'grants decide', has: ['--eligible fail'] },
   ], rec).map((r) => r.passed), [true, true]);
+});
+
+test('a SKILL.md read through bash counts, in the order the calls happened', () => {
+  const lines = [
+    { type: 'message_end', message: { role: 'assistant', usage: {}, content: [
+      { type: 'toolCall', name: 'bash', arguments: { command: 'cat /skills/care/SKILL.md; ls /workspace' } }] } },
+    { type: 'message_end', message: { role: 'assistant', usage: {}, content: [
+      { type: 'toolCall', name: 'read', arguments: { path: '/skills/travel/SKILL.md' } }] } },
+  ].map((e) => JSON.stringify(e)).join('\n');
+  const parsed = parseEvents(lines);
+  assert.deepEqual(parsed.skillReads, ['care', 'travel']);
+  assert.equal(routingChoice(parsed), 'care');
+  assert.equal(routingChoice({ reads: ['/skills/care/SKILL.md'] }), 'care');
+  assert.equal(skillReadIn({ type: 'toolCall', name: 'bash', arguments: { command: 'head -50 /skills/grants/SKILL.md' } }), 'grants');
+  assert.equal(skillReadIn({ type: 'toolCall', name: 'bash', arguments: { command: 'ls /skills/grants/references' } }), null);
 });
