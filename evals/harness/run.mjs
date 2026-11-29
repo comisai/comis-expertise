@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
-  routingChoice, judgeMessage, scrub,
+  routingChoice, judgeMessage, scrub, needsJudge,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -328,8 +328,11 @@ async function runCase(item, context) {
   const tools = ['--tools', 'read,bash,edit,write'];
   const day = fixtureToday(fixture);
   const dated = day ? ['--append-system-prompt', `Today's date is ${day}.`] : [];
+  // A scenario's papers sit in the workspace, as an owner's files would.
+  const files = fixture && existsSync(join(fixture, 'workspace'))
+    ? ['--append-system-prompt', "The owner's files for this conversation are in the current folder, /workspace."] : [];
   const result = await runPi({ name: item.id, model: item.model, skills, fixture, caseDir, agent: item.model.keyless ? context.agent : null,
-    piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
+    piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
     stopOnSkillRead: opts.kind === 'routing' });
   if (leaked(result.stdout) || leaked(result.stderr)) {
     keyAlarm = true;
@@ -354,7 +357,7 @@ async function runCase(item, context) {
     const criteria = item.scenario.passes_when;
     const checks = runChecks(item.scenario.checks ?? [], record);
     let judged = criteria.map(() => ({ passed: false, why: 'not judged' }));
-    if (judge && checks.length < criteria.length) {
+    if (judge && needsJudge(criteria.length, checks)) {
       const judgeDir = join(caseDir, 'judge');
       mkdirSync(judgeDir, { recursive: true });
       const prompt = readFileSync(join(HARNESS, 'judge.md'), 'utf8');

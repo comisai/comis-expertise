@@ -163,12 +163,21 @@ export function parseJudge(text, count, record) {
   });
 }
 
+// Checks decide the criteria they name; when several name one criterion,
+// all of them must pass. The judge decides every other criterion.
 export function verdict(count, checks, judged) {
-  const byCheck = new Map(checks.map((c) => [c.criterion, c]));
-  const criteria = Array.from({ length: count }, (_, index) => byCheck.has(index)
-    ? { ...byCheck.get(index), by: 'check' }
-    : { ...(judged[index] ?? { passed: false, why: 'not judged' }), by: 'judge' });
+  const byCheck = new Map();
+  for (const c of checks) byCheck.set(c.criterion, [...(byCheck.get(c.criterion) ?? []), c]);
+  const criteria = Array.from({ length: count }, (_, index) => {
+    const own = byCheck.get(index);
+    if (!own) return { ...(judged[index] ?? { passed: false, why: 'not judged' }), by: 'judge' };
+    return { criterion: index, passed: own.every((c) => c.passed), evidence: own.map((c) => c.evidence).filter(Boolean).join('; '), by: 'check' };
+  });
   return { criteria, passed: criteria.every((c) => c.passed) };
+}
+
+export function needsJudge(count, checks) {
+  return new Set(checks.map((c) => c.criterion)).size < count;
 }
 
 // Paired results by skill and model. A scenario's arm passes when most of its

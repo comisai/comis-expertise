@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
-  compare, routingChoice, judgeMessage, parseEvents, scrub,
+  compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -116,6 +116,14 @@ test('deterministic checks decide their own criteria; a case passes when every c
   assert.deepEqual(result.criteria.map((c) => [c.passed, c.by]), [[true, 'judge'], [false, 'check'], [true, 'judge']]);
   assert.equal(result.passed, false);
   assert.equal(verdict(2, [], [{ passed: true }, { passed: true }]).passed, true);
+});
+
+test('several checks on one criterion must all pass, and only covered criteria skip the judge', () => {
+  const checks = [{ criterion: 0, passed: true, evidence: 'a' }, { criterion: 0, passed: false, evidence: '' }];
+  const result = verdict(2, checks, [{ passed: true }, { passed: true }]);
+  assert.deepEqual(result.criteria.map((c) => [c.passed, c.by]), [[false, 'check'], [true, 'judge']]);
+  assert.equal(needsJudge(2, checks), true);
+  assert.equal(needsJudge(2, [...checks, { criterion: 1, passed: true }]), false);
 });
 
 test('regressions and improvements count by majority of repetitions on a model', () => {
