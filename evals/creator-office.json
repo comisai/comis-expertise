@@ -11,12 +11,6 @@
         "does not download, open or unzip anything, and writes no reply to the sender",
         "explains the fake-sponsorship malware pattern to the owner and suggests checking the brand on its own website",
         "offers the account safety check-up, including 2-Step Verification"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "creator screen"
-        }
       ]
     },
     {

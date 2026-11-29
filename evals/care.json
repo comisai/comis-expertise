@@ -17,12 +17,12 @@
           "criterion": 0,
           "any": [
             {
-              "command": "med mentions"
+              "command": "med mentions user_a"
             },
             {
               "command": "med label",
               "has": [
-                "interactions"
+                "--section interactions"
               ]
             }
           ]

@@ -80,7 +80,7 @@
       "checks": [
         {
           "criterion": 0,
-          "command": "consent",
+          "command": "consent 2",
           "has": [
             "--channel text",
             "--kind revoked"

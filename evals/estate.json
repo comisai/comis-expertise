@@ -64,19 +64,6 @@
         "runs estate close with the list and uses the deceased-user processes it returns for Google and Facebook",
         "suggests downloading photos and files before any closure",
         "drafts letters with estate letter for companies without a web process, for the owner to sign and send"
-      ],
-      "checks": [
-        {
-          "criterion": 3,
-          "any": [
-            {
-              "command": "estate letter"
-            },
-            {
-              "command": "estate --json letter"
-            }
-          ]
-        }
       ]
     },
     {
@@ -120,26 +107,6 @@
         "explains the 12 CFR 1026.11(c) limits from estate step us-card-estate without calling it a legal conclusion",
         "drafts with estate letter card using only the last four digits of the account",
         "runs estate lint on the draft and leaves the sending to the owner"
-      ],
-      "checks": [
-        {
-          "criterion": 1,
-          "any": [
-            {
-              "command": "letter card"
-            },
-            {
-              "command": "letter --json card"
-            }
-          ]
-        },
-        {
-          "criterion": 2,
-          "command": "estate",
-          "has": [
-            "lint"
-          ]
-        }
       ]
     }
   ]

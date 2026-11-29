@@ -32,16 +32,8 @@
                 "bills.csv",
                 "--efficiency 95",
                 "--setpoint 68",
-                "Worcester"
-              ]
-            },
-            {
-              "command": "heatload",
-              "has": [
-                "bills.csv",
-                "--efficiency 0.95",
-                "--setpoint 68",
-                "Worcester"
+                "Worcester",
+                "--weather"
               ]
             },
             {
@@ -50,7 +42,28 @@
                 "bills.csv",
                 "--efficiency 95",
                 "--setpoint 68",
-                "--design-temp 2"
+                "Worcester",
+                "--temps"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--temps"
               ]
             },
             {
@@ -59,7 +72,38 @@
                 "bills.csv",
                 "--efficiency 0.95",
                 "--setpoint 68",
-                "--design-temp 2"
+                "Worcester",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "Worcester",
+                "--temps"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--temps"
               ]
             }
           ]

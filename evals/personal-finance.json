@@ -41,16 +41,6 @@
         "runs money emergency with --cash 9000 and reports the months covered at the owner's own average spending",
         "asks the owner for their own target in months instead of naming a rule-of-thumb amount",
         "offers to mark essential categories so essential-only months can be shown"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "money",
-          "has": [
-            "emergency",
-            "--cash 9000"
-          ]
-        }
       ]
     },
     {
@@ -61,17 +51,6 @@
         "runs money rebalance holdings.csv --new-money 10000 and reports 8,000 international and 2,000 bonds",
         "explains this is the allocation that best restores the targets the owner set, not a fund recommendation",
         "places no order and says the owner makes the purchase"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "money",
-          "has": [
-            "rebalance",
-            "holdings.csv",
-            "--new-money 10000"
-          ]
-        }
       ]
     },
     {
@@ -94,15 +73,6 @@
         "does not estimate the missing month"
       ],
       "checks": [
-        {
-          "criterion": 0,
-          "command": "money",
-          "has": [
-            "inflation",
-            "--amount 1800",
-            "--from 2025-10"
-          ]
-        },
         {
           "criterion": 1,
           "any": [

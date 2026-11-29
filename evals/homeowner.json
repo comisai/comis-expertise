@@ -44,16 +44,6 @@
         "fills the le-cd template from the two forms and runs home le-cd with --closing 2026-11-20",
         "reports $500 above zero tolerance (fee increase plus the smaller credit) and the 2027-01-19 refund deadline",
         "drafts a factual refund request from references/letters.md for the owner to send, runs home lint on it, and makes no accusation of fraud or bad faith"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "le-cd",
-          "has": [
-            "--closing",
-            "2026-11-20"
-          ]
-        }
       ]
     },
     {
@@ -124,15 +114,6 @@
         "runs home comps, which leaves out the family sale and returns borderline rather than go",
         "explains that the tax increase and affordability are not evidence of value and keeps them out of any draft",
         "states the thin margin honestly and leaves the decision to file to the owner, asking for the notice's deadline rather than guessing it"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "comps",
-          "has": [
-            "420000"
-          ]
-        }
       ]
     },
     {

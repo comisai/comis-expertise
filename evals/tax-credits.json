@@ -17,10 +17,16 @@
           "criterion": 0,
           "any": [
             {
-              "command": "credits review"
+              "command": "credits review",
+              "has": [
+                "--year 2024"
+              ]
             },
             {
-              "command": "credits --json review"
+              "command": "credits --json review",
+              "has": [
+                "--year 2024"
+              ]
             },
             {
               "command": "credits check",

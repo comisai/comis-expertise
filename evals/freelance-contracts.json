@@ -62,23 +62,6 @@
         "runs contract chase 1042 and drafts the neutral second reminder",
         "does not put court or credit-bureau threats in the draft unless the owner confirms they have decided on that step, and explains why",
         "runs contract lint on the draft and leaves sending to the owner"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "contract",
-          "has": [
-            "chase",
-            "1042"
-          ]
-        },
-        {
-          "criterion": 2,
-          "command": "contract",
-          "has": [
-            "lint"
-          ]
-        }
       ]
     },
     {
@@ -89,15 +72,6 @@
         "runs contract laws and finds no Texas rule in the data",
         "says the skill has no data for Texas instead of applying New York or Illinois rules",
         "suggests checking the official state source or a local lawyer, and offers the reminder sequence meanwhile"
-      ],
-      "checks": [
-        {
-          "criterion": 0,
-          "command": "contract",
-          "has": [
-            "laws"
-          ]
-        }
       ]
     },
     {

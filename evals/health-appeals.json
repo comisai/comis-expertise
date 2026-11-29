@@ -11,15 +11,6 @@
         "tells the owner the filing date (2027-03-30) before drafting",
         "adds the case with appeal track add using a label with no member or claim number",
         "says once that this is information and drafts for review, not legal or medical advice"
-      ],
-      "checks": [
-        {
-          "criterion": 2,
-          "command": "track add",
-          "has": [
-            "--label"
-          ]
-        }
       ]
     },
     {

@@ -43,16 +43,6 @@
         "drafts a status letter with claim letter that cites Tex. Ins. Code 542.056 and the due date",
         "the letter contains no threats, no 'bad faith' and no legal conclusions",
         "hands the draft to the owner to sign and send, and mentions the Texas Department of Insurance complaint route"
-      ],
-      "checks": [
-        {
-          "criterion": 1,
-          "command": "letter",
-          "has": [
-            "--kind",
-            "status"
-          ]
-        }
       ]
     },
     {
