@@ -76,3 +76,8 @@ program can check.
     at a time, so the notices must travel inside the folder.
 15. Plain English and short sentences. Use Comis's words: owner, chief of
     staff, worker, task, Gate, vault.
+16. A skill is its own work, not a renamed copy of another. `tools/check`
+    compares every pair of skills (`SKILL.md` and every `.md` file under
+    `references/`, without `sources.md` and `references/data/`) by their
+    runs of eight words, with each skill's name made neutral, and fails when 40% of one skill's runs appear in another. It
+    warns at 20%.
