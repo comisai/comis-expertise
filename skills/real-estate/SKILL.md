@@ -71,7 +71,7 @@ portal inquiry emails land, each open deal's signed contract and
 amendments, the broker's buyer agreement form, and three messages the owner
 liked, to learn their voice (`references/leads.md`).
 
-## Workflows (the steps are in `references/workflows.md`)
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Daily:** `realty today`, a drafted and linted batch for the owner, `realty log` what went.
 - **New lead:** import or add it, record consent, draft a first reply, raise the buyer agreement.
@@ -79,7 +79,7 @@ liked, to learn their voice (`references/leads.md`).
 - **Listing copy and ads:** draft from the owner's facts, `realty fair-housing`, `realty lint`.
 - **Wire safety:** the warning after acceptance and before closing; scan any message about funds.
 - **Buyer agreements:** `realty agreement` checks the wording; log the signed date.
-- **Market note:** `realty market` facts, the note, `realty lint --sources`.
+- **Market note:** only `realty market` facts; `realty lint <note> --kind market-note --sources facts.txt`.
 
 ## Commands
 

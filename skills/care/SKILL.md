@@ -74,7 +74,7 @@ photos of every bottle or the pharmacy's list, allergies, clinicians, the
 next appointment, which documents exist, where to save the brief, and the
 person's full name for `--private`. A partial brief beats waiting.
 
-## Workflows (the steps are in `references/workflows.md`)
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Care brief:** record what the owner gives, questions, the checked brief, answers.
 - **Medication desk:** bottles as written, label quotes, recalls, refills, times.
