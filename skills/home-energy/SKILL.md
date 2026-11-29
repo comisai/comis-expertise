@@ -71,7 +71,8 @@ fuel bills (start, end, usage), the thermostat setting and any quotes.
 
 - **Incentives:** utility ids, then `energy incentives` and `energy federal` for the place and items.
   Explain `likely`, `check` (the `why` says what is missing) and `paused`, with each link.
-- **Heat pump sizing:** bills to a CSV, `energy heatload`, then the quoted unit against the load.
+- **Heat pump sizing:** bills to a CSV, `energy heatload`, then `energy heatpump --ahri` (or `--capacity`) for the
+  quoted unit against the load at the design temperature.
 - **Bills, payback and solar:** `energy switch`, `energy payback` and `energy solar` estimates.
 - **Quotes and rebates:** record and compare quotes, lint drafts, track rebate deadlines.
 

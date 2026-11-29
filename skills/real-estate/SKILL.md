@@ -19,9 +19,8 @@ Everything here is information and drafts for the owner's review, not legal
 advice; say so once, plainly. Who answers what: `references/workflows.md`.
 
 The command is `scripts/realty` in this skill's folder, the folder that
-holds this file. Run it by that full path. It prints compact TOON with a
-`help` footer naming likely next commands; add `--json` for JSON. It reads
-no network. Its dated rules and its store: `references/sources.md`.
+holds this file. Run it by that full path. It reads no network. Its output
+format, dated rules and store: `references/sources.md`.
 
 ## Rules
 
@@ -31,9 +30,11 @@ no network. Its dated rules and its store: `references/sources.md`.
 2. Speed matters, approval still rules. New inquiries and waiting replies
    come first every day. Draft the first reply within minutes of seeing the
    lead and put it in front of the owner.
-3. Before any text: `realty check <lead> --channel text`. Record consent
-   only from the lead's own act (a form, a message, a signed page) and say
-   how with `--how`. A reply like STOP, quit, end, cancel or unsubscribe is an
+3. Before any text: `realty check <lead> --channel text`. It refuses
+   without recorded consent, after an opt-out, outside quiet hours in the
+   lead's time zone and past state limits. Record consent only from the
+   lead's own act (a form, a message, a signed page) and say how with
+   `--how`. A reply like STOP, quit, end, cancel or unsubscribe is an
    opt-out: record it at once with `realty consent <lead> --channel text
    --kind revoked`.
 4. Describe the home, not the buyer. Run `realty fair-housing` on every
@@ -74,11 +75,10 @@ liked, to learn their voice (`references/leads.md`).
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Daily:** `realty today`, a drafted and linted batch for the owner, `realty log` what went.
-- **New lead:** import or add it, record consent, draft a first reply, raise the buyer agreement.
+- **New lead:** import or add it, record consent, draft a first reply; buyer agreement: `realty agreement`, log signed.
 - **Contract to close:** the deal and each deadline as the contract counts it; `realty due`.
 - **Listing copy and ads:** draft from the owner's facts, `realty fair-housing`, `realty lint`.
 - **Wire safety:** the warning after acceptance and before closing; scan any message about funds.
-- **Buyer agreements:** `realty agreement` checks the wording; log the signed date.
 - **Market note:** only `realty market` facts; `realty lint <note> --kind market-note --sources facts.txt`.
 
 ## Commands

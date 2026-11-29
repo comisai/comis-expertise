@@ -97,3 +97,8 @@ Its rules ship in `references/data/`, checked on 2026-10-15 and
 covering 2026-01-01 to 2027-12-31; it refuses dates outside that span. It
 keeps leads, consents, deals and deadlines in
 `${XDG_STATE_HOME:-$HOME/.local/state}/comis-real-estate/real-estate.db`.
+
+## The command's output
+
+It prints compact TOON with a
+`help` footer naming likely next commands; add `--json` for JSON.

@@ -20,6 +20,8 @@ Usage: tools/check [--comis <path to a Comis checkout>] [--base <git ref>]
 With --comis, a skill whose name a shipped Comis skill already uses fails.
 With --base, every sentence a SKILL.md had at that commit must still be in
 it, or word for word under its references/, or listed in tools/reworded.json.
+A sentence of a Rules, Never, Hard stops, Emergencies or Safety section must
+stay in SKILL.md itself: it may be reflowed, never moved.
 """
 
 from __future__ import annotations
@@ -271,6 +273,24 @@ def missing_units(base: str, head: str, references: str, reworded: list[str]) ->
     return missing
 
 
+RULE_SECTIONS = ("rules", "never", "hard stops", "emergencies", "safety")
+
+
+def rules_moved(base: str, head: str) -> list[str]:
+    """Units of the base SKILL.md's rule sections (Rules, Never, Hard stops,
+    Emergencies, Safety) that are no longer in the head SKILL.md itself. A
+    rule may be reflowed, never moved to references/: a worker that does not
+    open the reference would lose it."""
+    kept, section = [], False
+    for line in base.splitlines():
+        if line.startswith("## "):
+            section = line[3:].strip().lower().startswith(RULE_SECTIONS)
+        if section:
+            kept.append(line)
+    head_text = squash(head)
+    return [unit for unit in text_units("\n".join(kept)) if unit not in head_text]
+
+
 def length_warning(text: str) -> str | None:
     lines = len(text.splitlines())
     return f"SKILL.md is {lines} lines; keep it at {SKILL_LINES} or fewer" if lines > SKILL_LINES else None
@@ -417,6 +437,7 @@ def main(argv: list[str]) -> int:
             gone = missing_units(old, text, references, reworded.get(directory.name, []))
             moved += sum(1 for u in text_units(old) if squash(u) not in squash(text)) - len(gone)
             errors += [f"removed from SKILL.md and not under references/ word for word: {u}" for u in gone]
+            errors += [f"a rule left SKILL.md (rules stay where they are read): {u}" for u in rules_moved(old, text)]
         allowed = expected.get(directory.name, {})
         errors += [f"unexpected finding, which makes the owner type override: {f}" for f in findings if f not in allowed]
         errors += [f"tools/findings.json lists a finding that no longer occurs: {f}" for f in allowed if f not in findings]
