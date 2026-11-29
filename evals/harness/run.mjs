@@ -23,7 +23,7 @@ import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
-  keyproxyArgs, providerConfig,
+  keyproxyArgs, providerConfig, caseLeakFacts,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -397,17 +397,26 @@ function sameAsKey(candidates, model) {
 // and whether it is the real key are kept, never the text.
 function alarm(caseDir, id, output = null, model = null) {
   keyAlarm = true;
-  // The folder goes first, whatever describing the alarm does after it.
+  // What matched, in the output streams and in the case's files, is read in
+  // memory before the folder goes; describing it never stops the folder going.
+  let found = { facts: [], candidates: [] };
+  try {
+    const streams = output ? keyAlarmFacts(output.stdout, output.stderr) : { facts: [], candidates: [] };
+    const files = existsSync(caseDir) ? caseLeakFacts(caseDir) : { facts: [], candidates: [] };
+    found = { facts: [...streams.facts, ...files.facts], candidates: [...streams.candidates, ...files.candidates] };
+  } catch (error) {
+    found = { facts: [{ error: `the alarm could not be described: ${String(error?.message ?? error).slice(0, 200)}` }], candidates: [] };
+  }
   rmSync(caseDir, { recursive: true, force: true });
-  let facts = [];
-  if (output) {
-    try {
-      const found = keyAlarmFacts(output.stdout, output.stderr);
-      const equal = model ? sameAsKey(found.candidates, model) : found.candidates.map(() => null);
-      facts = found.facts.map((fact, index) => ({ ...fact, equals_key: equal[index] }));
-    } catch (error) {
-      facts = [{ error: `the alarm could not be described: ${String(error?.message ?? error).slice(0, 200)}` }];
-    }
+  let facts = found.facts;
+  try {
+    const keyed = model && !model.keyless ? model : models.find((m) => !m.keyless) ?? judge;
+    const equal = keyed ? sameAsKey(found.candidates, keyed) : found.candidates.map(() => null);
+    let at = 0;
+    facts = found.facts.map((fact) => (fact.pattern && fact.pattern.startsWith('a link') || fact.error ? fact
+      : { ...fact, equals_key: equal[at++] ?? null }));
+  } catch (error) {
+    facts = [...facts, { error: `the key comparison failed: ${String(error?.message ?? error).slice(0, 200)}` }];
   }
   mkdirSync(caseDir, { recursive: true });
   writeFileSync(join(caseDir, 'KEY-ALARM'), 'A key-shaped string appeared in this case. Nothing from it was kept.\n');
