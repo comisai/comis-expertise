@@ -85,8 +85,8 @@ export function mayStart(spent, worstCase, ceiling) {
 // Key-shaped strings never reach a record, a report or a log.
 // A key is redacted through the end of its token, whatever characters it holds.
 const SECRETS = [
-  /sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
-  /sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
+  /(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
+  /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
   /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=\S+/g,
 ];
 export function scrub(text) {
