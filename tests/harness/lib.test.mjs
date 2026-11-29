@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -476,4 +476,24 @@ test('each alarm fact says the shape of the match, not the match', () => {
   const { facts } = keyAlarmFacts('ANTHROPIC_API_KEY=abcdefghijklmnopqrstuvwxyz012345', '');
   assert.deepEqual(facts.map((f) => f.shape), ['32 characters']);
   assert.ok(!JSON.stringify(facts).includes('abcdef'));
+});
+
+test('a key file cannot choose the key proxy upstream or turn on the test override', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/anthropic.env'] });
+  const lastEnvFile = args.lastIndexOf('--env-file');
+  for (const blank of ['KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', 'KEYPROXY_UPSTREAM_ANTHROPIC=', 'KEYPROXY_UPSTREAM_OPENAI='])
+    assert.ok(args.indexOf(blank) > lastEnvFile, blank);
+});
+
+test('a case never takes a proxy route or a key name from its caller', () => {
+  const args = caseArgs({ name: 'c', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h', skills: [], fixture: null,
+    env: { HTTPS_PROXY: 'http://egress:3128', http_proxy: 'x', SOME_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 't', SKILL_DIR: '/skills/a' }, piArgs: [] });
+  assert.ok(!args.some((a) => /proxy=|_API_KEY=k|AUTH_TOKEN=/i.test(a)), args.join(' '));
+  assert.ok(args.includes('SKILL_DIR=/skills/a'));
+});
+
+test('Squid serves only the key proxy: its source is one address', () => {
+  assert.equal(proxyOnlySource('172.21.0.3'), '172.21.0.3/32');
+  assert.throws(() => proxyOnlySource('172.21.0.0/16'), /address/);
+  assert.throws(() => proxyOnlySource(''), /address/);
 });
