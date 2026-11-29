@@ -22,7 +22,8 @@ This script reads no network. It keeps every monthly value, every annual
 average (period M13), and every month BLS marks as unavailable, with the
 footnote text, so the command can refuse that month by name. A month or
 annual average the shipped table already holds must keep its value; a
-changed one stops the build, because BLS does not revise this series.
+changed one stops the build, because BLS does not revise this series, and
+so does one the new files leave out.
 """
 
 import json
@@ -91,6 +92,16 @@ def revisions(old: dict, monthly: dict[str, float], annual: dict[str, float]) ->
     return changed
 
 
+def omissions(old: dict, monthly: dict[str, float], annual: dict[str, float], unavailable: dict[str, str]) -> list[str]:
+    """Shipped months and annual averages the new files leave out. A month
+    BLS now marks unavailable counts as present."""
+    missing = [f"{key}: in the shipped table but in none of the new files"
+               for key in sorted(old.get("monthly", {})) if key not in monthly and key not in unavailable]
+    missing += [f"annual {key}: in the shipped table but in none of the new files"
+                for key in sorted(old.get("annual", {})) if key not in annual]
+    return missing
+
+
 def main(argv: list[str]) -> int:
     files = [a for a in argv if not a.startswith("--")]
     if "--checked" in argv:
@@ -117,9 +128,15 @@ def main(argv: list[str]) -> int:
         print(f"No {SERIES} rows in {', '.join(files)}.")
         return 1
     if OUT.exists():
-        changed = revisions(json.loads(OUT.read_text(encoding="utf-8"))["rules"][0], monthly, annual)
+        shipped = json.loads(OUT.read_text(encoding="utf-8"))["rules"][0]
+        changed = revisions(shipped, monthly, annual)
         if changed:
             print("Published values changed, so nothing was written:\n  " + "\n  ".join(changed))
+            return 1
+        missing = omissions(shipped, monthly, annual, unavailable)
+        if missing:
+            print("The new files leave out shipped figures, so nothing was written; save every ten-year "
+                  "answer from 1913:\n  " + "\n  ".join(missing[:20]) + (f"\n  ... {len(missing) - 20} more" if len(missing) > 20 else ""))
             return 1
     first, last = min(monthly), max(monthly)
     end_year, end_month = map(int, last.split("-"))

@@ -413,7 +413,32 @@ class BuildTool(unittest.TestCase):
         self.assertEqual(self.build.revisions(old, monthly, annual), [])
         changed = dict(monthly, **{"2025-09": 324.9})
         self.assertEqual(self.build.revisions(old, changed, annual), ["2025-09: 324.8 became 324.9"])
-        self.assertEqual(self.build.revisions(old, {"2025-08": 323.976}, {}), [])
+
+    def test_a_file_set_that_drops_shipped_figures_is_refused(self):
+        old = {"monthly": {"2025-08": 323.976, "2025-09": 324.8, "2025-10": 1.0}, "annual": {"2024": 313.689, "2025": 321.943}}
+        monthly, annual, unavailable = self.build.read_api(API)
+        # 2025-10 moved from published to unavailable: allowed. 2025-08 and the 2024 average are simply missing.
+        self.assertEqual(self.build.omissions(old, monthly, annual, unavailable),
+                         ["2025-08: in the shipped table but in none of the new files",
+                          "annual 2024: in the shipped table but in none of the new files"])
+        full = dict(monthly, **{"2025-08": 323.976})
+        self.assertEqual(self.build.omissions(old, full, dict(annual, **{"2024": 313.689}), unavailable), [])
+
+    def test_the_build_writes_nothing_when_months_are_missing(self):
+        folder = Path(tempfile.mkdtemp())
+        shipped = folder / "cpi-u.json"
+        shipped.write_text((SKILL / "references" / "data" / "cpi-u.json").read_text())
+        before = shipped.read_bytes()
+        answer = folder / "api.json"
+        answer.write_text(API)
+        self.build.OUT = shipped
+        self.build.ROOT = folder
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = self.build.main([str(answer), "--checked", "2026-11-29"])
+        self.assertEqual(code, 1)
+        self.assertIn("in none of the new files", out.getvalue())
+        self.assertEqual(shipped.read_bytes(), before)
 
     def test_the_shipped_table_overlaps_the_new_months_without_change(self):
         shipped = json.loads((SKILL / "references" / "data" / "cpi-u.json").read_text())["rules"][0]
