@@ -43,7 +43,7 @@
    "snapshot_programs": ["or_oregonDepartmentOfEnergy_homeEfficiencyRebateProgramHOMES", "or_oregonDepartmentOfEnergy_homeElectrificationAndApplianceRebateProgramHEAR"],
    "program": "Oregon Home Efficiency Rebates (HOMES) and Home Electrification and Appliance Rebates (HEAR)",
    "status": "not_available",
-   "detail": "No rebates are currently available, and there is no date for opening applications: the state needs the U.S. Department of Energy's approval to launch. Contractor enrollment opened on October 12, 2026.",
+   "detail": "No rebates are currently available, and there is no date for opening applications: the state needs the U.S. Department of Energy's approval to launch. Contractor enrollment for the Oregon home energy rebate programs opens on Monday, Oct. 12, 2026.",
    "in_force_from": "2026-10-15",
    "in_force_until": null,
    "source": {"cite": "Oregon Department of Energy, Home Energy Rebates page (read 2026-11-29)", "url": "https://www.oregon.gov/energy/Incentives/Pages/home-energy-rebates.aspx"}
