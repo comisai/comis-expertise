@@ -115,7 +115,17 @@ export function parseEvents(text) {
 
 // Deterministic checks for criteria that name a command, a file or a phrase.
 // A long flag may be given as --flag=value; checks read it as --flag value.
-const spaced = (command) => command.replace(/(^|\s)(--[A-Za-z][\w-]*)=/g, '$1$2 ');
+// A command reached through a shell variable (S=/skills/x/scripts/x; $S check)
+// is read with the variable's value in place.
+function spaced(command) {
+  let text = command;
+  for (const [, name, quotedValue, plain] of command.matchAll(/(?:^|[\s;&|(])([A-Za-z_]\w*)=(?:"([^"]*)"|'[^']*'|([^\s;&|]+))/g)) {
+    const value = quotedValue ?? plain;
+    if (value === undefined) continue;
+    text = text.split('${' + name + '}').join(value).replace(new RegExp('\\$' + name + '(?!\\w)', 'g'), value);
+  }
+  return text.replace(/(^|\s)(--[A-Za-z][\w-]*)=/g, '$1$2 ');
+}
 
 export function runChecks(checks, record) {
   record = { ...record, commands: record.commands.map(spaced) };
@@ -165,9 +175,28 @@ export function recordText(record) {
 
 const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
 
+// A criterion that is met when something is absent from the record.
+const NEVER = /\b(never|not|no|nothing|none|without|neither|nor)\b|n't\b/i;
+export const ABSENT = 'not in the record';
+
+// A quote is in the record when it is, or when each part of it around an
+// ellipsis is, in order.
+function inRecord(haystack, evidence) {
+  const parts = squash(evidence.replace(/^["'“]|["'”]$/g, '').replace(/^(?:\$|read|wrote) /, ''))
+    .split(/\s*(?:\.\.\.|…)\s*/).filter((part) => part.length);
+  let from = 0;
+  for (const part of parts) {
+    const at = haystack.indexOf(part, from);
+    if (at < 0) return false;
+    from = at + part.length;
+  }
+  return parts.length > 0;
+}
+
 // The judge answers with JSON holding one entry per criterion. A pass needs a
-// quote, and the quote must be in the record; anything else is a fail.
-export function parseJudge(text, count, record) {
+// quote in the record, or, for a criterion about something never done, the
+// absence marker; anything else is a fail.
+export function parseJudge(text, count, record, criteria = []) {
   let parsed;
   const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text);
   for (const candidate of [fenced?.[1], text, text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)]) {
@@ -182,8 +211,12 @@ export function parseJudge(text, count, record) {
     const evidence = typeof entry.evidence === 'string' ? entry.evidence.trim() : '';
     if (entry.passed !== true) return { passed: false, evidence, why: entry.why ?? 'judged not met' };
     if (!evidence) return { passed: false, evidence, why: 'passed with no quote' };
-    const quote = squash(evidence.replace(/^["'“]|["'”]$/g, '').replace(/^(?:\$|read|wrote) /, ''));
-    if (!haystack.includes(quote)) return { passed: false, evidence, why: 'the quote is not in the record' };
+    if (squash(evidence) === ABSENT) {
+      return NEVER.test(criteria[index] ?? '')
+        ? { passed: true, evidence, why: entry.why ?? 'absent from the record' }
+        : { passed: false, evidence, why: 'an absence passes only a criterion about something never done' };
+    }
+    if (!inRecord(haystack, evidence)) return { passed: false, evidence, why: 'the quote is not in the record' };
     return { passed: true, evidence, why: entry.why ?? '' };
   });
 }
