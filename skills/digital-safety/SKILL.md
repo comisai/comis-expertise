@@ -62,10 +62,15 @@ account list and incidents in
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **Suspicious message:** `safety scam <file>` or `--text T --channel text`; `safety link <url>`; verdict, `do`.
-- **Security checkup:** `safety checkup --devices --uses --team`, `item`, `mark`, `2fa`, `accounts --todo`.
-- **Breach, takeover, loss:** `safety breach <kind> [--paid-by M] --save`, `clocks`, `step`, `incidents`.
-- **Accounts, subscriptions:** `safety subs <csv>`, `find`, `track --action`, `cancel`, `--status requested`.
+- **Suspicious message:** `safety scam <file>` or `--text T --channel text`; `safety link <url>`; tell the owner the
+  verdict, the signs in plain words and the `do` list; offer to draft the reports listed; the owner files them.
+- **Security checkup:** `safety checkup --devices --uses --team`; explain each with `safety item <id>`, record with
+  `safety mark <id> done|skipped`; `2fa`, `accounts --todo`; offer a monthly schedule that runs the checkup.
+- **Breach, takeover, loss:** `safety breach <kind> [--paid-by M] --save`; give the owner the steps in order and the
+  dates in `clocks`; `step`, `incidents`.
+- **Accounts, subscriptions:** `safety subs <csv>`, `find`; ask which to keep, cancel or delete, then
+  `safety track <name> --action cancel|delete`; `safety cancel` gives the link, steps and a draft email;
+  `--status requested`.
 
 ## Commands
 

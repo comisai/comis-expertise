@@ -66,8 +66,10 @@ they get coverage. Save drafts in the owner's folder.
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **A denial:** `appeal scan`, `appeal deadline` (`--urgent` if health is at risk; tell the owner the
-  date), `appeal track add`, quick fixes, gather, draft with `appeal citations` and `appeal lint
-  <draft> --denial <letter> --records <file>`, hand over, `appeal due`, `appeal regulator <ST>`.
+  date), `appeal track add`, quick fixes; gather: draft the claim-file request and the request for a
+  letter of medical necessity; draft the appeal point by point with `appeal citations`, run `appeal lint
+  <draft> --denial <letter> --records <file>` until it passes; hand over the letter, enclosures list,
+  address or fax and deadline; `appeal due`; a complaint to the regulator from `appeal regulator <ST>`.
 - **A bill:** the itemized bill and EOB; `appeal bill <file> [--total N] [--first-statement D] [--gfe N
   --bill-date D]`; screen charity care before negotiating, the No Surprises Act before paying out of network;
   draft the dispute; `appeal track add --bill --notice-date <first statement> --label L`.

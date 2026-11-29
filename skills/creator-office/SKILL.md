@@ -69,13 +69,14 @@ open deals and unpaid invoices and record them (`creator deal add`,
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **Sponsor inbox:** `creator screen <file> --brand <brand>`; `scam-risk`: stop, tell why; `verify_first`: owner checks.
+- **Sponsor inbox:** `creator screen <file> --brand B`; `scam-risk`: stop, tell why; `verify_first`: owner checks; else
+  draft the reply from `references/inbox.md`, lint it, and record the lead with `creator deal add`.
 - **Rate card:** `creator rates --file <export> --last 10 --cpm <low-high>` (or `--views`), `--save`; owner picks CPM.
-- **Contract:** `creator contract <file> --deal <id>`; explain each flag and missing clause; owner negotiates, signs.
+- **Contract:** `creator contract <file> --deal <id>`; explain each flag and missing clause, then draft the reply
+  with the owner's questions and counters; the owner negotiates and signs.
 - **Deliverables:** `creator deliverable add <deal> --what ... --post-by <date>`; log events; tell on `over_rounds`.
 - **Disclosure:** `creator disclose <draft> --platform --kind --brand [--kids --ai --used]`; fix errors, give the flags.
-- **Getting paid:** `creator invoice add <deal> --number --amount --terms 30|60|90`; `creator chase`; lint reminders;
-  every week offer `creator due --within 14`, then `creator chase` (the chief of staff schedules it).
+- **Getting paid:** `invoice add <deal> --terms N`; `chase`, a linted reminder each; offer `due --within 14` weekly.
 - **Taxes:** `creator tax dates`, `tax setaside --year <y> --profit <n>`, `tax forms --year <y>`; `creator income add`.
 
 ## Commands
@@ -100,7 +101,6 @@ open deals and unpaid invoices and record them (`creator deal add`,
 
 | File | Read it when |
 | --- | --- |
-| `references/workflows.md` | the steps of each workflow |
 | `references/inbox.md` | triaging sponsor mail, scam signs, reply drafts, account safety |
 | `references/deals.md` | the pipeline, deliverables, invoices and the reminder ladder |
 | `references/contracts.md` | explaining a clause, questions to ask, counters, when to get a lawyer |
