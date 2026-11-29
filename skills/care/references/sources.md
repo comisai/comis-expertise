@@ -70,3 +70,10 @@ Once a year, or when a read starts failing:
    FDA guidance pages.
 4. Update `checked` and `covers` in both files, and the tests' expected
    dates.
+
+## What the lookups cover
+
+Lookups are keyless GETs to public U.S. registries (RxNorm, openFDA,
+DailyMed, the NPI Registry, CMS Care Compare data, ClinicalTrials.gov),
+checked 2026-10-15 and covered until 2027-10-31; the HIPAA and FDA rules
+cover 2026-01-06 to 2027-12-31. Dates outside those spans are refused.

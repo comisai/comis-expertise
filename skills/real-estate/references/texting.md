@@ -86,3 +86,9 @@ registry with their own account; the skill cannot.
 The owner's texting provider's registration rules, state laws not listed
 here, call recording laws, and email marketing law. When in doubt, the
 owner asks the broker.
+
+## What `realty check` refuses
+
+It refuses
+without recorded consent, after an opt-out, outside quiet hours in the
+lead's time zone and past state limits.

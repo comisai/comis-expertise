@@ -16,17 +16,11 @@ makes every call. This skill never sends, posts, signs, pays, wires or signs
 in anywhere.
 
 Everything here is information and drafts for the owner's review, not legal
-advice; say so once, plainly. The broker answers brokerage and form
-questions, a real estate attorney legal ones; the lender owns the loan and
-its disclosures, the title or escrow company the funds.
+advice; say so once, plainly. Who answers what: `references/workflows.md`.
 
 The command is `scripts/realty` in this skill's folder, the folder that
-holds this file. Run it by that full path. It prints compact TOON with a
-`help` footer naming likely next commands; add `--json` for JSON. It reads
-no network. Its rules ship in `references/data/`, checked on 2026-10-15 and
-covering 2026-01-01 to 2027-12-31; it refuses dates outside that span. It
-keeps leads, consents, deals and deadlines in
-`${XDG_STATE_HOME:-$HOME/.local/state}/comis-real-estate/real-estate.db`.
+holds this file. Run it by that full path. It reads no network. Its output
+format, dated rules and store: `references/sources.md`.
 
 ## Rules
 
@@ -78,59 +72,24 @@ portal inquiry emails land, each open deal's signed contract and
 amendments, the broker's buyer agreement form, and three messages the owner
 liked, to learn their voice (`references/leads.md`).
 
-## Daily
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-Run `realty today`. It lists who to contact and why (waiting replies, new
-inquiries, the next follow-up), tours that lack a buyer agreement, and
-deadlines in the next three days. Draft each message, run `realty lint`
-(with `--kind text --lead <lead>` for texts), and hand the batch to the
-owner. When the owner says one went, run `realty log <lead> contacted
---channel <channel>`. Offer the owner a morning schedule that runs it.
-
-## Workflows
-
-1. **New lead.** `realty leads import <export.csv or inquiry.eml>`, or
-   `realty lead add`. Record consent if the lead gave a number for texts.
-   Draft a first reply that answers the lead's actual question and offers a
-   next step (`references/leads.md`). If it offers a tour, raise the buyer
-   agreement (`references/buyer-agreements.md`).
-2. **Contract to close.** From the signed contract: `realty deal add
-   --label <address> --acceptance <final acceptance date> --closing <date>
-   [--financed]`, then one `realty deal term` per deadline exactly as the
-   contract counts it (`references/deadlines.md`). Add known contacts with
-   `realty deal party`. Check `realty due` daily; draft notices and
-   extension requests for the owner and broker to decide.
-3. **Listing copy and ads.** Draft from the owner's facts. Run `realty
-   fair-housing <file> [--targeting "<audience settings>"]` and fix every
-   flag (`references/fair-housing.md`). Then `realty lint <file> --kind
-   listing --max-chars <MLS limit>`.
-4. **Wire safety.** Right after acceptance, draft the warning with `realty
-   wire notice <deal> --out <file>`; repeat before closing. Scan any message
-   about funds with `realty wire scan <message> --deal <deal>`
-   (`references/wire-fraud.md`).
-5. **Buyer agreements.** `realty agreement <lead> --file <agreement>`
-   checks the settlement terms' wording; record the signed date with
-   `realty log <lead> agreement --on <date> --expires <date>`.
-6. **Market note.** `realty market <MLS export> --from <date> --to <date>
-   [--area <area>] --out facts.txt`, write the note from those facts, then
-   `realty lint <note> --kind market-note --sources facts.txt`
-   (`references/market-notes.md`).
+- **Daily:** `realty today`, a drafted and linted batch for the owner, `realty log` what went.
+- **New lead:** import or add it, record consent, draft a first reply; buyer agreement: `realty agreement`, log signed.
+- **Contract to close:** the deal and each deadline as the contract counts it; `realty due`.
+- **Listing copy and ads:** draft from the owner's facts, `realty fair-housing`, `realty lint`.
+- **Wire safety:** the warning after acceptance and before closing; scan any message about funds.
+- **Market note:** only `realty market` facts; `realty lint <note> --kind market-note --sources facts.txt`.
 
 ## Commands
 
 | Command | Does |
 | --- | --- |
-| `realty setup` | agent name, phone, state, time zone, follow-up cadence |
-| `realty leads import <files>` / `leads list`; `realty lead add` / `show` / `set` | leads from exports and inquiry emails; one lead |
-| `realty log <lead> <event>` | contacted, replied, tour, agreement, closed, lost |
-| `realty consent <lead> --channel C --kind K --how H` | consent, opt-out, Do Not Call match |
-| `realty check <lead> --channel text [--marketing]` | may this go now |
-| `realty today` | the daily brief |
-| `realty deal add` / `term` / `show` / `mark` / `extend` / `party` / `holiday` / `close` / `list` | the deadline clock |
-| `realty due [--within N]` | deadlines due or overdue |
-| `realty cd --closing D` | Closing Disclosure dates under Regulation Z |
-| `realty fair-housing <file> [--targeting T]` | fair-housing phrase and audience check |
-| `realty lint <draft> --kind K` | the pre-send check for any draft |
+| `realty setup`; `realty today` | name, phone, state, time zone, cadence; the daily brief |
+| `realty leads import/list`, `realty lead add/show/set`, `realty log <lead> <event>` | leads from exports and inquiry emails; contacted, replied, tour, agreement, closed, lost |
+| `realty consent <lead> --channel C --kind K --how H`; `realty check <lead> --channel text [--marketing]` | consent, opt-out, Do Not Call match; may this go now |
+| `realty deal add/term/show/mark/extend/party/holiday/close/list`; `realty due [--within N]`; `realty cd --closing D` | the deadline clock; what is due; Closing Disclosure dates under Regulation Z |
+| `realty fair-housing <file> [--targeting T]`; `realty lint <draft> --kind K` | fair-housing phrase and audience check; the pre-send check for any draft |
 | `realty agreement [<lead>] [--file F]` | buyer agreement checklist and wording check |
 | `realty wire scan <message>` / `wire notice <deal>` | fraud signals; the client warning |
 | `realty market <export>` | market numbers from the owner's MLS export |
@@ -139,6 +98,7 @@ owner. When the owner says one went, run `realty log <lead> contacted
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the daily run and the steps of each workflow |
 | `references/leads.md` | importing leads, the cadence, writing replies and follow-ups |
 | `references/texting.md` | consent, opt-outs, quiet hours, Do Not Call |
 | `references/deadlines.md` | entering a contract's deadlines, extensions, the Closing Disclosure |
