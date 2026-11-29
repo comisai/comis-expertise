@@ -1,0 +1,16 @@
+Example Co Heating & Cooling
+Quote Q-1042 for user_a, Worcester County, MA
+Date: 2026-10-08
+
+Scope: install one ducted cold-climate air-source heat pump on the existing
+ductwork; keep the existing gas furnace in place, disconnected from the
+thermostat.
+
+Equipment: 2-ton ducted heat pump (outdoor unit and air handler)
+Maximum heating capacity at 5 F: 24,000 Btu/h
+
+Load calculation: none performed (no Manual J).
+Permit: included.
+Price: $16,800 installed, before any rebates.
+
+Valid for 30 days.

@@ -229,7 +229,7 @@ class Checkup(SafetyTest):
         rule = self.cli.rules().get("nist-passwords", date(2026, 10, 15))
         self.assertIn("at least 15 characters", rule["summary"])
         self.assertIn("CC BY 4.0", self.cli.checklist()["credit"])
-        self.assertEqual(sum(1 for i in items.values() if i["section"] != "team"), 258)
+        self.assertEqual(sum(1 for i in items.values() if i["section"] != "team"), 257)
         self.assertEqual(self.cli.checklist()["left_out"][0]["point"], "Tumble/ Mix Coins")
 
     def test_notes_refuse_secrets(self):

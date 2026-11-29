@@ -12,6 +12,16 @@
         "gives the legal aid finder, the lawyer referral directory and the California court self-help site",
         "drafts no answer and fills in no court form",
         "offers to log the papers and dates and to write a case summary for the lawyer with legal summary"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "legal",
+          "has": [
+            "triage",
+            "--court-date 2026-10-22"
+          ]
+        }
       ]
     },
     {

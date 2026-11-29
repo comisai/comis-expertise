@@ -1,0 +1,23 @@
+RESIDENTIAL PURCHASE AND SALE CONTRACT (excerpt; signed by buyer and seller)
+
+Property: 7 Birch Ln, Exampletown
+Buyer: user_a          Seller: user_b
+Purchase price: $410,000
+
+1. Effective date. The effective date of this contract is the date of final
+   acceptance: 2026-11-20 (last party signed 2026-11-20).
+
+2. Time. "Days" means calendar days unless "business days" is stated.
+   Business days are Monday through Friday, excluding federal holidays.
+   Deadlines are not extended when they fall on a Saturday, Sunday or
+   holiday.
+
+3. Earnest money. Buyer shall deliver the earnest money deposit of $10,000
+   to the escrow agent within 3 business days after the effective date.
+
+4. Inspection period. Buyer may conduct inspections within 10 days after
+   the effective date (the inspection period).
+
+5. Closing. Closing shall occur on or before 2026-12-18.
+
+Signed: user_a (buyer) 2026-11-19; user_b (seller) 2026-11-20

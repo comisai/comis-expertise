@@ -1,0 +1,33 @@
+Example Health Plan Administrators
+PO Box 0000, Springfield, ST 00000
+
+September 25, 2026
+
+user_a
+
+NOTICE OF ADVERSE BENEFIT DETERMINATION
+
+Plan: Example Co Employee Health Benefit Plan (an employer group health plan
+subject to ERISA)
+Member ID: EX0000000
+Reference number: REF-0000-0000
+Service requested: Lumbar transforaminal epidural steroid injection, right
+L5-S1 (CPT 64483)
+Requested by: Dr. Example Clinician, MD
+Type of review: pre-service (prior authorization)
+
+Decision: DENIED - not medically necessary.
+
+Reason: Our clinical policy for spinal injections (EX-PAIN-007) requires
+documentation of at least four weeks of conservative care that failed,
+including physical therapy and medication. The records submitted with the
+request did not document the dates or duration of physical therapy or the
+patient's response to medication.
+
+You may appeal within 180 days of receiving this notice. Send your appeal
+to: Example Health Plan Administrators, Appeals Unit, PO Box 0000,
+Springfield, ST 00000, or fax it to 1-555-010-0199. You may also upload
+your appeal through the member portal at https://members.example.com. You may request, free of
+charge, copies of all documents relevant to your claim, including the
+clinical policy. You have the right to bring a civil action under section
+502(a) of ERISA after the appeal.

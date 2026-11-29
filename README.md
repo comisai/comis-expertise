@@ -1,11 +1,36 @@
 # Comis expertise
 
-Skills that give a [Comis](https://github.com/comisai/comis) worker the
-knowledge and the commands of a discipline. Each skill is a folder with a
-`SKILL.md`, reference files the agent reads when it needs them, and an
-optional command in `scripts/` that follows the AXI output style. The
-owner imports a skill at a pinned commit, reviews every file once, and can
-remove it at any time.
+Skills that give an AI assistant the knowledge and the commands of a
+discipline: appealing a health-insurance denial, screening a household for
+benefits, running a trades shop's back office, and twenty more. They are
+written for the workers of [Comis](#about-comis), a self-hosted assistant,
+in the open [Agent Skills](https://agentskills.io) format, so other hosts
+that read that format can load them too.
+
+Each skill is a folder with a `SKILL.md`, reference files the agent reads
+when it needs them, and an optional command in `scripts/` that needs only
+`python3`. The command does the arithmetic, counts the deadlines and checks
+the drafts, so the model does not do them from memory, and it prints short,
+structured output. The owner imports a skill at a pinned commit, reviews
+every file once, and can remove it at any time.
+
+> [!IMPORTANT]
+> **Information, not advice.** These skills cover tax, benefits, health
+> insurance, debt, legal deadlines and money. They explain rules and figures
+> from primary sources and draft letters for the owner to check, sign and
+> send. They are not legal, tax, medical or financial advice, and no skill
+> files, pays or sends anything itself. Most cover US federal rules and a
+> few states; the table says what each one covers.
+>
+> Every rule with legal or money effect sits in a dated rule file that cites
+> its source, and a command refuses a date its rules do not cover instead of
+> guessing. Some data expires and needs a refresh; the
+> [plan](docs/plan.md#data-that-expires) lists which.
+
+> [!NOTE]
+> **Status: early.** Every skill has unit tests and passes Comis's real
+> importer. Model evaluations are being built now. Until a skill's status says
+> otherwise, nobody has measured how well a model follows it.
 
 | Skill | What it does | Status |
 | --- | --- | --- |
@@ -25,7 +50,7 @@ remove it at any time.
 | [`digital-safety`](skills/digital-safety/SKILL.md) | Scam and link checks against FTC guidance and a dated phishing snapshot, a security checkup corrected to NIST SP 800-63B-4, two-factor lookup, breach steps with dated legal clocks, a Pwned Passwords check from a hash prefix, and subscription cleanup with cancellation drafts. Never signs in or sees a password. | Unit-tested; rules checked at primary sources on 2026-10-15; Comis import rehearsed locally; no model evaluation yet |
 | [`personal-finance`](skills/personal-finance/SKILL.md) | Transaction rules after Actual Budget, spending, cash flow and emergency months, FIRE and withdrawal projections under stated assumptions, SEC fee drag, 5/25 rebalancing, Social Security benefits by claiming age with break-even and spouse's benefits, and CPI-U inflation adjustment. Never moves money. | Unit-tested against CFR, SEC and BLS figures; Social Security rules cover 2026 and 2027; Comis import rehearsed locally; no model evaluation yet |
 | [`travel`](skills/travel/SKILL.md) | Advisories from the US, UK and Canada with a change watch, passport validity and Schengen checks, EU261 (with the 2027 reform), UK261 and US refund and bumping rights from dated rule files, claim letters with checks, a claims tracker and trip checklists. The owner books, pays and sends. | Unit-tested; rules checked at primary sources on 2026-10-15; Comis import rehearsed locally; no model evaluation yet; covers flights to 2027-12-31 |
-| [`home-energy`](skills/home-energy/SKILL.md) | Energy upgrades: incentives for the 50 states and DC from a dated Rewiring America snapshot with eligibility checks, federal credit status, heat-pump sizing from fuel bills with Code for Boston's HEAT method, payback and solar estimates, quote checks and rebate deadlines. The owner signs. | Unit-tested; the heat-load port matched all ten of HEAT's published examples; incentives cover dates to 2026-12-31 and need a monthly refresh; Comis import rehearsed locally; no model evaluation yet |
+| [`home-energy`](skills/home-energy/SKILL.md) | Energy upgrades: incentives for the 50 states and DC from a dated Rewiring America snapshot with eligibility checks, federal credit status, heat-pump sizing from fuel bills with Code for Boston's HEAT method, payback and solar estimates, quote checks and rebate deadlines. The owner signs. | Unit-tested; the heat-load port matched all ten of HEAT's published examples; incentives cover dates to 2027-01-15 and need a monthly refresh; Comis import rehearsed locally; no model evaluation yet |
 | [`freelance-contracts`](skills/freelance-contracts/SKILL.md) | Fills Common Paper's Professional Services Agreement, statement of work, Mutual NDA and DPA from the owner's answers, checks deliverables and payment schedules, flags risky clauses in a client's contract, works out a rate from the owner's numbers and drafts invoice reminders. The owner signs and sends. | Unit-tested; rules checked at primary sources on 2026-10-15; Comis import rehearsed locally; no model evaluation yet |
 | [`estate`](skills/estate/SKILL.md) | After a death: dated US and UK checklists, survivor benefits, account closing with deletion links, letters and a tracker. For the owner: a digital estate inventory that never stores passwords, and an executor brief. | Unit-tested; rules checked at primary sources on 2026-10-15; Comis import rehearsed locally; no model evaluation yet; covers deaths 2025 to 2027 |
 | [`claims`](skills/claims/SKILL.md) | Property insurance claims and disaster recovery: insurer response clocks from California, Florida, New York and Texas law and federal flood rules, inventory, photo and living-expense logs, offer comparison, dispute and complaint drafts, FEMA deadlines and declaration lookup. Other states are refused. | Unit-tested; rules checked at primary sources on 2026-10-15; Comis import rehearsed locally; no model evaluation yet; OpenFEMA and weather alerts read live once |
@@ -33,7 +58,9 @@ remove it at any time.
 | [`real-estate`](skills/real-estate/SKILL.md) | Back office for a solo agent or small team: lead import and follow-up cadence, texting consent and quiet-hours checks, contract deadlines counted as the contract says, fair-housing checks on listing copy, buyer-agreement checks, wire-fraud signals and client warnings, and market numbers from the owner's MLS export. No network. | Unit-tested; rules checked at primary sources on 2026-10-15; Comis import rehearsed locally; no model evaluation yet |
 | [`dating`](skills/dating/SKILL.md) | Consent-first dating help for adults: profile checks against the owner's own app limits, notes limited to what a match shared (forget on request), draft checks that block contact after a no and pressure or sexual content without a mutual yes, romance-scam checks from FTC and FBI IC3 guidance, first-date safety plans with a Comis check-in reminder, and dated help contacts. Never looks anyone up, sends or signs in; stops at any sign of a minor, threats or sextortion. | Unit-tested; sources checked on 2026-10-15, covering 2026-10-01 to 2027-06-30; Comis import rehearsed locally; no model evaluation yet |
 
-## Install a skill
+## Use a skill
+
+### In Comis
 
 On the Comis host, with the commit you reviewed:
 
@@ -50,6 +77,14 @@ that read the web need an agent whose Gate profile reads the open web:
 `small-business`, `care`, `claims`, `digital-safety`, `home-energy`,
 `homeowner`, `trades-office` and `travel`. The others read nothing from the
 network and import with a plain `approve`.
+
+### In another host
+
+Copy a skill's folder to wherever your host loads skills. The `comis.*`
+metadata in `SKILL.md` and the mentions of Comis commands only matter inside
+Comis. Outside Comis, nothing stands between a skill's command and the
+network, so read `scripts/` first; the table below lists every host each
+command reads.
 
 ### What the review shows
 
@@ -76,9 +111,18 @@ review never surprises the owner.
 
 ## Check a change
 
+These need only Python 3:
+
 ```sh
-tools/check --comis ../comis        # Comis's import and selection rules
-python3 -m unittest discover -s tests
+tools/check                            # Comis's import and selection rules
+python3 -m unittest discover -s tests  # network reads replaced by fakes
+```
+
+Two more need a Comis checkout. Comis's source is not public, so a
+maintainer runs them on each pull request:
+
+```sh
+tools/check --comis ../comis                 # also refuses a name a shipped Comis skill uses
 node tools/comis-import.mjs ../comis sales   # the real Comis importer, on HEAD
 ```
 
@@ -101,12 +145,34 @@ against this repository's last commit, changing only the Git transport.
 | `tests/` | Unit tests, with network reads replaced by fakes |
 | `templates/skill/` | A starting point for a new skill |
 | `evals/` | Scenarios a model run with each skill must pass |
+| `evals/harness/` | The paired evaluation runner, its egress proxy, judge and spend ledger; not imported into Comis |
 | `docs/` | The Harvey review, the research behind the job-search skill, and the plan |
 
 The rules every skill follows are in [CONTRIBUTING.md](CONTRIBUTING.md).
 The skills use the [Agent Skills](https://agentskills.io) format, so other
 hosts that read it can load them too; the `comis.*` metadata and the
 references to Comis commands only matter inside Comis.
+
+## Contributing
+
+Corrections are welcome, most of all to a rule, a figure or a deadline.
+Open an issue or a pull request that names the primary source and the date
+you read it. A new skill follows the rules in
+[CONTRIBUTING.md](CONTRIBUTING.md) and passes both checks above. Taking part
+means following the [code of conduct](CODE_OF_CONDUCT.md).
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) explains,
+never in a public issue.
+
+## About Comis
+
+Comis is a self-hosted AI personal assistant. The owner talks to one chief
+of staff on the chat apps they already use, and it hands the work to a team
+of workers. Credentials and every action with consequences stay under the
+owner's control, enforced outside the model: a skill is know-how, and what
+an agent may actually do is decided by the owner's rules. Comis has no
+public release yet and its source is not public, so the links into it from
+the notes in `docs/` open only for its maintainers.
 
 ## Licence
 

@@ -1,0 +1,30 @@
+PREPARED RETURN - SUMMARY OF FORM 1040 (2025)
+Prepared by: Example Tax Service (preparer copy for client review)
+Taxpayer: user_a
+Filing status: Single
+Dependents: none
+
+Income
+  Line 1a  Wages (Form W-2, Example Co)                      34,000
+  Line 1z  Total wages                                        34,000
+  Line 9   Total income                                       34,000
+  Line 11  Adjusted gross income                              34,000
+  Line 12  Standard deduction                                 15,750
+  Line 15  Taxable income                                     18,250
+
+Tax and credits
+  Line 16  Tax                                                 1,955
+  Line 17  Amount from Schedule 2, line 3                          0
+  Line 18  Add lines 16 and 17                                 1,955
+  Line 22  Subtract line 21 from line 18                       1,955
+  Line 24  Total tax                                           1,955
+
+Payments
+  Line 25a Federal income tax withheld (Form W-2)              2,300
+  Line 31  Amount from Schedule 3, line 15                         0
+  Line 33  Total payments                                      2,300
+
+Refund
+  Line 34  Overpaid                                              345
+
+Schedules and forms attached: none.

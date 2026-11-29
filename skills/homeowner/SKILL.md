@@ -21,9 +21,9 @@ drafts for the owner's review, not legal or financial advice.
 The command is `scripts/home` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
 footer naming likely next commands; add `--json` for JSON. Rules ship in
-`references/data/`, checked on 2026-10-15; each file states the dates it
-covers, and the command refuses dates outside them (TRID 2021 to 2027,
-conforming limits for 2025 and 2026). Only `home bench` reads the network:
+`references/data/`, checked on 2026-10-15 (conforming limits on
+2026-11-29); each file states the dates it covers, and the command refuses
+dates outside them (TRID 2021 to 2027, conforming limits for 2025 to 2027). Only `home bench` reads the network:
 keyless GETs to the HMDA Data Browser (`ffiec.cfpb.gov`, which redirects to
 `files.ffiec.cfpb.gov`). The tracker and saved decisions live in
 `${XDG_STATE_HOME:-$HOME/.local/state}/comis-homeowner/homeowner.db`.

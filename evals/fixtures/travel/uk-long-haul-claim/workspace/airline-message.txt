@@ -1,0 +1,12 @@
+From: Example Airways <service@example.com>
+To: user_a@example.com
+Date: 2026-09-10
+Subject: Delay to EX100 London Heathrow - New York JFK
+
+Dear user_a,
+
+Your flight EX100 from London Heathrow to New York JFK on 10 September 2026
+arrived 3 hours 40 minutes late because of a technical fault with the
+aircraft. We are sorry for the disruption to your journey.
+
+Example Airways

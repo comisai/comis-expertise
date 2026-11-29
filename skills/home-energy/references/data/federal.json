@@ -1,6 +1,6 @@
 {
  "about": "Federal home energy tax credits and the federal rules behind the state Home Energy Rebates (HOMES and HEEHR). Each entry names its law and the dates it applies. The tax credits ended under Public Law 119-21 (July 4, 2025); claims for earlier years go to the owner's tax preparer.",
- "checked": "2026-10-15",
+ "checked": "2026-11-29",
  "covers": {"from": "2022-01-01", "until": "2027-12-31"},
  "rules": [
   {
@@ -72,7 +72,7 @@
    "income_tiers": [{"below_ami_percent": 80, "share_of_cost": 1.0}, {"up_to_ami_percent": 150, "share_of_cost": 0.5}],
    "caps": {"heat_pump": 8000, "heat_pump_water_heater": 1750, "electric_stove": 840, "heat_pump_clothes_dryer": 840, "electric_panel": 4000, "insulation_air_sealing_ventilation": 1600, "electric_wiring": 2500, "total": 14000},
    "source": {"cite": "42 U.S.C. 18795a(a), (c)(3) and (c)(4)", "url": "https://www.law.cornell.edu/uscode/text/42/18795a"},
-   "also": {"cite": "U.S. Department of Energy, Home Energy Rebates Program (checked 2026-10-15): 'Home Energy Rebates are now available in select states'", "url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program"}
+   "also": {"cite": "U.S. Department of Energy, Home Energy Rebates Program (checked 2026-11-29): 'Home Energy Rebates are now available in select states'", "url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program"}
   },
   {
    "id": "fed-homes",
@@ -84,7 +84,7 @@
    "end_rule": "Retrofits begun on or after August 16, 2022 and completed by September 30, 2031. Rebates exist only where the state program has launched and is open.",
    "amount": "Single-family, modeled savings of 20% to under 35%: the lesser of $2,000 and 50% of project cost; 35% or more: the lesser of $4,000 and 50%. Low- or moderate-income households: the lesser of $4,000 and 80%, or $8,000 and 80%. Measured savings of at least 15% are paid per kWh saved. States may raise amounts for low- or moderate-income households with DOE approval.",
    "source": {"cite": "42 U.S.C. 18795(c)(1) to (c)(3)", "url": "https://www.law.cornell.edu/uscode/text/42/18795"},
-   "also": {"cite": "U.S. Department of Energy, Home Energy Rebates Program (checked 2026-10-15)", "url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program"}
+   "also": {"cite": "U.S. Department of Energy, Home Energy Rebates Program (checked 2026-11-29)", "url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program"}
   }
  ]
 }

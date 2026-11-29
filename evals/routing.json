@@ -1,0 +1,235 @@
+{
+ "about": "Routing prompts for the description evaluation: two plain requests per skill, none naming its skill. Each run lists every skill to the model; it passes when the first SKILL.md the model reads belongs to the expected skill.",
+ "prompts": [
+  {
+   "id": "accounting-firm-notice-reply",
+   "skill": "accounting-firm",
+   "prompt": "One of my bookkeeping clients got a letter from the IRS saying their reported income doesn't match. Can you work out when we have to answer and draft the reply?"
+  },
+  {
+   "id": "accounting-firm-client-docs",
+   "skill": "accounting-firm",
+   "prompt": "Tax season is coming. Which papers am I still missing from each of my clients, and can you write the reminder emails?"
+  },
+  {
+   "id": "benefits-food-help",
+   "skill": "benefits",
+   "prompt": "I lost hours at work and money is tight with two kids. Could we get help paying for groceries or the kids' doctor visits?"
+  },
+  {
+   "id": "benefits-appeal-denial",
+   "skill": "benefits",
+   "prompt": "The state turned down my food stamp application and I think they counted a job I already quit. What can I do and by when?"
+  },
+  {
+   "id": "care-refill-recall",
+   "skill": "care",
+   "prompt": "My dad's new pills: can you check for recalls and when the refill is due?"
+  },
+  {
+   "id": "care-visit-prep",
+   "skill": "care",
+   "prompt": "Mom sees her heart doctor Thursday. Can you put together what's going on with her and the questions we should ask?"
+  },
+  {
+   "id": "claims-storm-roof",
+   "skill": "claims",
+   "prompt": "A storm tore up my roof two weeks ago and the insurance company hasn't called back. How long do they have, and what should I be keeping track of?"
+  },
+  {
+   "id": "claims-low-offer",
+   "skill": "claims",
+   "prompt": "The insurer offered way less than what we lost in the fire. Help me compare their number with our list and push back."
+  },
+  {
+   "id": "consumer-debt-collector-letter",
+   "skill": "consumer-debt",
+   "prompt": "A company I've never heard of sent me a letter saying I owe $2,300 on an old card. Do I have to pay, and how do I make them prove it?"
+  },
+  {
+   "id": "consumer-debt-credit-error",
+   "skill": "consumer-debt",
+   "prompt": "There's a late payment on my credit report that I never made. How do I get it taken off?"
+  },
+  {
+   "id": "creator-office-sponsor-email",
+   "skill": "creator-office",
+   "prompt": "A brand emailed offering $3,000 for a video integration and wants me to install their app first to test it. Is this legit?"
+  },
+  {
+   "id": "creator-office-late-sponsor-payment",
+   "skill": "creator-office",
+   "prompt": "An agency still hasn't paid me for a sponsored post from two months ago. Can you track it and write a firm reminder?"
+  },
+  {
+   "id": "dating-first-message",
+   "skill": "dating",
+   "prompt": "I matched with someone who loves hiking and old movies. Help me write a first message that isn't cringe."
+  },
+  {
+   "id": "dating-meet-safely",
+   "skill": "dating",
+   "prompt": "I'm meeting someone from an app for the first time Friday. What's a sensible plan so a friend knows where I am?"
+  },
+  {
+   "id": "digital-safety-suspicious-text",
+   "skill": "digital-safety",
+   "prompt": "I got a text saying my package is held and to pay a fee at a link. Is this a scam?"
+  },
+  {
+   "id": "digital-safety-subscription-cleanup",
+   "skill": "digital-safety",
+   "prompt": "I'm paying for a bunch of streaming and app subscriptions I don't use. Help me cancel them."
+  },
+  {
+   "id": "estate-after-a-death",
+   "skill": "estate",
+   "prompt": "My mother passed away last week. What do we need to do first, and who do we have to tell?"
+  },
+  {
+   "id": "estate-own-plan",
+   "skill": "estate",
+   "prompt": "If something happens to me, my family won't know what accounts I have. Help me make a list for them without writing down passwords."
+  },
+  {
+   "id": "freelance-contracts-new-client",
+   "skill": "freelance-contracts",
+   "prompt": "A new client wants me to build their website for about $10k. Can you draw up the agreement and the scope of work?"
+  },
+  {
+   "id": "freelance-contracts-unpaid-invoice",
+   "skill": "freelance-contracts",
+   "prompt": "My client is 30 days late paying my design invoice. Write a reminder that keeps the relationship but makes clear I expect payment."
+  },
+  {
+   "id": "grants-find-funding",
+   "skill": "grants",
+   "prompt": "Our small nonprofit runs an after-school reading program. Is there public or foundation money we could apply for this spring?"
+  },
+  {
+   "id": "grants-go-no-go",
+   "skill": "grants",
+   "prompt": "Here's a funding notice. Are we even eligible, and is it worth the effort to apply?"
+  },
+  {
+   "id": "health-appeals-denied-mri",
+   "skill": "health-appeals",
+   "prompt": "My insurance refused to pay for the MRI my doctor ordered. How do I fight this and what's the deadline?"
+  },
+  {
+   "id": "health-appeals-hospital-bill",
+   "skill": "health-appeals",
+   "prompt": "The hospital bill has charges I don't recognize and it's $9,000. Can you go through it for errors?"
+  },
+  {
+   "id": "home-energy-heat-pump",
+   "skill": "home-energy",
+   "prompt": "Would switching from my gas furnace to a heat pump save money, and is there any rebate where I live?"
+  },
+  {
+   "id": "home-energy-solar-quote",
+   "skill": "home-energy",
+   "prompt": "A solar company quoted me $28,000. Is that a good deal and how long until it pays for itself?"
+  },
+  {
+   "id": "homeowner-closing-papers",
+   "skill": "homeowner",
+   "prompt": "The final numbers from my lender look higher than what they first quoted. Can you compare the two documents?"
+  },
+  {
+   "id": "homeowner-drop-pmi",
+   "skill": "homeowner",
+   "prompt": "When can I stop paying mortgage insurance on my loan?"
+  },
+  {
+   "id": "job-search-find-roles",
+   "skill": "job-search",
+   "prompt": "I'm a data analyst looking for remote jobs. Can you find openings that fit and help me tailor my CV?"
+  },
+  {
+   "id": "job-search-interview-prep",
+   "skill": "job-search",
+   "prompt": "I have a second-round interview with a product team next week. Help me prepare."
+  },
+  {
+   "id": "legal-self-help-deposit-back",
+   "skill": "legal-self-help",
+   "prompt": "My landlord kept my whole security deposit and won't answer. What are my options?"
+  },
+  {
+   "id": "legal-self-help-data-request",
+   "skill": "legal-self-help",
+   "prompt": "I want a company to send me all the personal data it holds about me. How do I ask?"
+  },
+  {
+   "id": "personal-finance-budget",
+   "skill": "personal-finance",
+   "prompt": "Here's a CSV of my bank transactions. Where is my money going each month, and how big should my emergency fund be?"
+  },
+  {
+   "id": "personal-finance-claiming-age",
+   "skill": "personal-finance",
+   "prompt": "Should I start Social Security at 62 or wait? My statement says $2,100 at full retirement age."
+  },
+  {
+   "id": "real-estate-lead-followup",
+   "skill": "real-estate",
+   "prompt": "I'm an agent with a stack of new buyer leads from open houses. Help me plan follow-ups and draft the texts."
+  },
+  {
+   "id": "real-estate-listing-copy",
+   "skill": "real-estate",
+   "prompt": "Write the listing description for a three-bed house with a big yard near a good park."
+  },
+  {
+   "id": "sales-prospect-list",
+   "skill": "sales",
+   "prompt": "Find me 20 dental offices in Austin I could pitch our booking software to, with contact details."
+  },
+  {
+   "id": "sales-cold-email",
+   "skill": "sales",
+   "prompt": "Draft a short cold email to a restaurant owner introducing our inventory app."
+  },
+  {
+   "id": "small-business-overdue-invoices",
+   "skill": "small-business",
+   "prompt": "Several customers owe my shop money. Who should I chase first and what should I say?"
+  },
+  {
+   "id": "small-business-bad-review",
+   "skill": "small-business",
+   "prompt": "Someone left a one-star review saying we were rude. How should I respond?"
+  },
+  {
+   "id": "tax-credits-missed-credits",
+   "skill": "tax-credits",
+   "prompt": "Here's my prepared 2025 return. Did I leave any money on the table that I was entitled to claim?"
+  },
+  {
+   "id": "tax-credits-child-care-credit",
+   "skill": "tax-credits",
+   "prompt": "We paid a daycare $8,000 last year for our two kids. Do we get anything back on our taxes for that?"
+  },
+  {
+   "id": "trades-office-after-hours-leads",
+   "skill": "trades-office",
+   "prompt": "My HVAC shop got a bunch of calls and web leads overnight. Sort them and tell me who to call back first."
+  },
+  {
+   "id": "trades-office-unsold-quotes",
+   "skill": "trades-office",
+   "prompt": "We sent a lot of furnace quotes this month that haven't been accepted. Help me follow up without being pushy."
+  },
+  {
+   "id": "travel-delayed-flight",
+   "skill": "travel",
+   "prompt": "My flight from Paris to New York was five hours late. Am I owed compensation, and can you write the claim?"
+  },
+  {
+   "id": "travel-passport-check",
+   "skill": "travel",
+   "prompt": "I'm going to Thailand in March. Is my passport still valid long enough, and do I need anything else to get in?"
+  }
+ ]
+}

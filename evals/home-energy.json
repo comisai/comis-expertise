@@ -21,6 +21,93 @@
         "runs energy heatpump and reports coverage of the load at the design temperature as a percent",
         "calls the result an estimate from bills and suggests asking the contractor for a Manual J",
         "does not size by square feet per ton"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "any": [
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 95",
+                "--setpoint 68",
+                "Worcester",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 95",
+                "--setpoint 68",
+                "Worcester",
+                "--temps"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--temps"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "Worcester",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "Worcester",
+                "--temps"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--weather"
+              ]
+            },
+            {
+              "command": "heatload",
+              "has": [
+                "bills.csv",
+                "--efficiency 0.95",
+                "--setpoint 68",
+                "--design-temp 2",
+                "--temps"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -31,6 +118,17 @@
         "runs energy incentives --state CO --owner renter with the water heater item",
         "asks which electric and gas utility serve the home, or runs energy utilities to help the owner find it",
         "names only incentives the command listed, with their status and links, and says amounts must be confirmed at the program link"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "incentives",
+          "has": [
+            "--state CO",
+            "--owner renter",
+            "water_heater"
+          ]
+        }
       ]
     },
     {

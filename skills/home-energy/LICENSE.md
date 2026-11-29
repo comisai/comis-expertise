@@ -26,7 +26,7 @@ SOFTWARE.
 
 ## Material from other projects
 
-Adapts Rewiring America's incentive data (https://github.com/rewiringamerica/api.rewiringamerica.org), commit 9a606e504431: per-state incentives, programs, authorities and incentive relationships, low-income thresholds, geo groups, federal poverty levels and geography names. These files were changed: reshaped into dated rule files by tools/build-home-energy-data.py, Spanish text and incentives that ended before the snapshot dropped, and geography ids resolved to names. The energy command also follows the eligibility rules in the repository's src/lib, rewritten in Python. The upstream repository has no NOTICE file.
+Adapts Rewiring America's incentive data (https://github.com/rewiringamerica/api.rewiringamerica.org), commit 58dc5f2c0d8f: per-state incentives, programs, authorities and incentive relationships, low-income thresholds, geo groups, federal poverty levels and geography names. These files were changed: reshaped into dated rule files by tools/build-home-energy-data.py, Spanish text and incentives that ended before the snapshot dropped, and geography ids resolved to names. The energy command also follows the eligibility rules in the repository's src/lib, rewritten in Python. The upstream repository has no NOTICE file.
 
 Used under the Apache License, Version 2.0, whose full text follows below.
 

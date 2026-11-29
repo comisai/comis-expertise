@@ -1,0 +1,33 @@
+OHIO DEPARTMENT OF JOB AND FAMILY SERVICES
+Example County Job and Family Services
+100 Main Street, Example City, OH 00000
+
+NOTICE OF DENIAL - FOOD ASSISTANCE (SNAP)
+
+Date of notice: October 5, 2026
+Case name: user_a
+Case number: EX-0000000
+Application date: September 22, 2026
+
+We have denied your application for Food Assistance (SNAP).
+
+Reason: Your household's gross monthly income is over the limit for your
+household size.
+
+How we figured your income:
+  Household size: 3
+  Earned income - Example Co (wages):            $3,250.00 a month
+  Total gross monthly income counted:            $3,250.00
+  Gross income limit for 3 people (130% FPL):    $2,960.00
+
+Rule: 7 CFR 273.9(a); Ohio Adm. Code 5101:4-4-11.
+
+YOUR RIGHT TO A STATE HEARING
+If you disagree with this decision, you may ask for a state hearing. You
+must ask within 90 days of the date this notice was mailed. You may ask by
+phone, in writing, or in person at your county agency. You may bring a
+friend, relative, or lawyer to help you. Free legal help may be available
+from your local legal aid office.
+
+To request a hearing, write to: Bureau of State Hearings, P.O. Box 0000,
+Example City, OH 00000, or call 1-800-555-0100.

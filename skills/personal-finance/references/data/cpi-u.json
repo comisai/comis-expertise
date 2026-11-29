@@ -1,9 +1,9 @@
 {
  "about": "CPI-U, U.S. city average, all items, not seasonally adjusted (1982-84=100), monthly and annual averages, for inflation adjustment. A month not listed is refused.",
- "checked": "2026-10-15",
+ "checked": "2026-11-29",
  "covers": {
   "from": "1913-01-01",
-  "until": "2026-09-30"
+  "until": "2026-10-31"
  },
  "rules": [
   {
@@ -12,10 +12,10 @@
    "in_force_until": null,
    "series": "CUUR0000SA0",
    "base": "1982-84=100",
-   "latest": "2026-09",
+   "latest": "2026-10",
    "source": {
-    "cite": "U.S. Bureau of Labor Statistics, Consumer Price Index, series CUUR0000SA0 (public domain), flat file cu.data.1.AllItems",
-    "url": "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems"
+    "cite": "U.S. Bureau of Labor Statistics, Consumer Price Index, series CUUR0000SA0 (public domain), public data API",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"
    },
    "unavailable": {
     "2025-10": "Data unavailable due to the 2025 lapse in appropriations"
@@ -1499,7 +1499,8 @@
     "2026-06": 333.952,
     "2026-07": 333.918,
     "2026-08": 334.98,
-    "2026-09": 336.94
+    "2026-09": 336.94,
+    "2026-10": 337.511
    }
   }
  ]

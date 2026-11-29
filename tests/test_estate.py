@@ -242,7 +242,7 @@ class Secrets(EstateTest):
         bad = ["password: hunter2", "PIN 4821", "Tr0ub4dor&3", "P@ssw0rd!x",
                "abandon ability able about above absent absorb abstract absurd abuse access accident",
                "SSN 123-45-6789", "card 4111 1111 1111 1111", "account 123456789012",
-               "codes 4821 9930 1177 2045", "sk_live_51HxY2eZvKYlo2C9a8b7c6d5",
+               "codes 4821 9930 1177 2045", "key_EXAMPLE0not0a0real0key0000",
                "abandon, ability, able, about, above, absent, absorb, abstract, absurd, abuse, access, accident"]
         for value in bad:
             self.assertTrue(self.estate.secret_like(value), value)

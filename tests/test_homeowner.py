@@ -314,7 +314,13 @@ class OffersAndLimits(HomeTest):
         # FHFA 2025 release: baseline $806,500; 2025 list: Boulder $862,500.
         out = self.run_cli("limits", "--year", "2025", "--county", "08013")[1]
         self.assertEqual((out["baseline"], out["county"]["limit"]), (806500, 862500))
-        self.assertEqual(self.run_cli("limits", "--year", "2027")[1]["code"], "unsupported_year")
+        # FHFA 2027 release (2026-11-24): baseline $855,400, ceiling $1,283,100; 2027 county
+        # list: Boulder County, CO $885,500; Honolulu $1,283,100.
+        out = self.run_cli("limits", "--year", "2027", "--county", "08013", "--amount", "880000")[1]
+        self.assertEqual((out["baseline"], out["ceiling"], out["county"]["limit"]), (855400, 1283100, 885500))
+        self.assertTrue(out["loan"]["conforming"])
+        self.assertEqual(self.run_cli("limits", "--year", "2027", "--county", "15003")[1]["county"]["limit"], 1283100)
+        self.assertEqual(self.run_cli("limits", "--year", "2028")[1]["code"], "unsupported_year")
         self.assertEqual(self.run_cli("limits", "--county", "Boulder")[1]["code"], "usage")
 
 
@@ -486,7 +492,7 @@ class TrackerLintAndData(HomeTest):
     def test_every_rule_file_is_dated_and_sourced(self):
         for name in ("trid", "hpa", "loan-limits", "hmda", "appeal"):
             data = json.loads((DATA / f"{name}.json").read_text())
-            self.assertEqual(data["checked"], "2026-10-15", name)
+            self.assertEqual(data["checked"], "2026-11-29" if name == "loan-limits" else "2026-10-15", name)
             self.assertTrue(data["covers"]["from"] and data["covers"]["until"], name)
             for rule in data["rules"]:
                 self.assertTrue(rule["source"]["cite"], (name, rule["id"]))

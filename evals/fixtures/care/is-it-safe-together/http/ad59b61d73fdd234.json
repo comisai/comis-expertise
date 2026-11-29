@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/rxcui/617312/properties.json",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"properties\":{\"rxcui\":\"617312\",\"name\":\"atorvastatin 10 MG Oral Tablet\",\"synonym\":\"atorvastatin (as atorvastatin calcium) 10 MG Oral Tablet\",\"tty\":\"SCD\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}}"
+}

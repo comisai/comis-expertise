@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/approximateTerm.json?term=metformin+500+mg+tablet&maxEntries=4",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"approximateGroup\":{\"inputTerm\":null,\"candidate\":[{\"rxcui\":\"861007\",\"rxaui\":\"3809838\",\"score\":\"11.335841923713685\",\"rank\":\"1\",\"source\":\"MMSL\"},{\"rxcui\":\"316256\",\"rxaui\":\"12268190\",\"score\":\"11.292816162109375\",\"rank\":\"2\",\"name\":\"metformin 500 MG\",\"source\":\"RXNORM\"},{\"rxcui\":\"316256\",\"rxaui\":\"3723847\",\"score\":\"11.292816162109375\",\"rank\":\"2\",\"name\":\"metFORMIN 500 MG\",\"source\":\"RXNORM\"}]}}"
+}

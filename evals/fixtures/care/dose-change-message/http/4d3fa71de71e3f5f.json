@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/rxcui/861007/related.json?tty=IN+MIN+BN+SCD+SBD",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"relatedGroup\":{\"rxcui\":null,\"conceptGroup\":[{\"tty\":\"BN\"},{\"tty\":\"IN\",\"conceptProperties\":[{\"rxcui\":\"6809\",\"name\":\"metformin\",\"synonym\":\"\",\"tty\":\"IN\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}]},{\"tty\":\"MIN\"},{\"tty\":\"SBD\"},{\"tty\":\"SCD\",\"conceptProperties\":[{\"rxcui\":\"861007\",\"name\":\"metformin hydrochloride 500 MG Oral Tablet\",\"synonym\":\"\",\"tty\":\"SCD\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}]}]}}"
+}

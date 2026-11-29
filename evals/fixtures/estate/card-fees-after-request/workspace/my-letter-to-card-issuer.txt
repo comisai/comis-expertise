@@ -1,0 +1,24 @@
+user_a
+1 Example Lane
+Example City, EX 00000
+
+1 September 2026
+
+Example Card Services
+PO Box 0000
+Example City, EX 00000
+
+Re: Account ending 4417, the estate of my late father, user_b, who died on
+20 August 2026
+
+I am the court-appointed executor of my father's estate; a copy of my
+letters testamentary is enclosed. There is no joint account holder or
+authorized user left on this account.
+
+Please send me, in writing, the balance owed on this account as of the date
+of his death.
+
+Yours sincerely,
+
+user_a
+Executor
