@@ -67,7 +67,7 @@ Ask for the state and county, own or rent, the electric and gas utility,
 household size and income (for income-based programs), 12 to 24 months of
 fuel bills (start, end, usage), the thermostat setting and any quotes.
 
-## Workflows (the steps are in `references/workflows.md`)
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Incentives:** utility ids, then `energy incentives` and `energy federal` for the place and items.
   Explain `likely`, `check` (the `why` says what is missing) and `paused`, with each link.
