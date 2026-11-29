@@ -617,4 +617,30 @@ test('a file the model wrote alarms on a hard key-shaped string, not on a signat
     content: [{ type: 'thinking', thinkingSignature: `Zq/${short}` }] } });
   assert.equal(hardKeyShaped(sig), false);
   assert.equal(hardKeyShaped(`token ${short}\n`), true);
+
+test('a long tool output keeps its first 20,000 and last 4,000 characters for the judge', () => {
+  const kept = (text) => parseEvents(JSON.stringify({ type: 'tool_execution_end', toolCallId: 't', toolName: 'bash',
+    result: { content: [{ type: 'text', text }] } })).tools[0].output;
+  // Short, and past the old 4,000-character cut, and exactly at the limit: whole.
+  assert.equal(kept('ok'), 'ok');
+  const mid = 'B'.repeat(5000);
+  assert.equal(kept(mid), mid);
+  const edge = 'C'.repeat(24000);
+  assert.equal(kept(edge), edge);
+  // One over the limit: one character left out.
+  const over = kept('D'.repeat(24001));
+  assert.match(over, /\[\.\.\. 1 characters left out \.\.\.\]/);
+  // A listing like home-energy's --json one (about 20,500 characters) stays whole.
+  const row = (i) => `GA-${i},paused,Georgia program ${i}`.padEnd(120, '.');
+  const listing = Array.from({ length: 170 }, (_, i) => row(i)).join('\n');
+  assert.ok(listing.length > 20000 && listing.length < 24000);
+  assert.equal(kept(listing), listing);
+  // A longer output keeps its exact head and tail, not its middle.
+  const long = 'H'.repeat(20000) + 'only-in-the-middle' + 'M'.repeat(10000) + 'T'.repeat(4000);
+  const clipped = kept(long);
+  assert.ok(clipped.startsWith('H'.repeat(20000) + '\n[... '));
+  assert.ok(clipped.endsWith('\n' + 'T'.repeat(4000)));
+  assert.ok(!clipped.includes('only-in-the-middle'));
+  assert.match(clipped, new RegExp(`\\[\\.\\.\\. ${long.length - 24000} characters left out \\.\\.\\.\\]`));
+});
 });
