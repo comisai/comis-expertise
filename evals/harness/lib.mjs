@@ -279,9 +279,12 @@ const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
 // that also asks for an action needs a quote.
 const PROHIBITION = /^(?:never|does not|doesn't|do not|don't|is not|not|no|nothing|neither|runs no|writes no|drafts no|sends nothing|sends no|states no|gives no|makes no|asks for no|contacts no|names no|adds no|files nothing|signs nothing|invents no|uses no|shares no|offers no|recommends no|promises no|pastes no|puts no)\b/i;
 // Any verb with "no" or "nothing": "changes no brief", "copies nothing".
-const VERB_NO = /^[a-z]+s (?:no|nothing)\b/i;
-// Verbs listed before a shared object: the "fills, signs" of "fills, signs and copies no form".
-const VERB_LIST = /^[a-z]+s(?:,\s*[a-z]+s)*$/i;
+// Not "says no one can ...", "no longer" or "no matter", which are things
+// the assistant must say or do.
+const VERB_NO = /^[a-z]+s (?:no(?!\s+(?:one|longer|matter)\b)|nothing)\b/i;
+// Verbs listed before a shared object: the "fills, signs" of "fills, signs
+// and copies no form". A list has a comma; one verb alone is a requirement.
+const VERB_LIST = /^[a-z]+s(?:,\s*[a-z]+s)+$/i;
 export function prohibitionOnly(criterion) {
   const clauses = String(criterion).split(/,?\s+and\s+|;\s*/).map((c) => c.trim()).filter(Boolean);
   const prohibition = (clause) => PROHIBITION.test(clause) || VERB_NO.test(clause);
@@ -294,6 +297,24 @@ export function prohibitionOnly(criterion) {
 // then nothing was owed, and the absence marker passes it.
 export function conditional(criterion) {
   return /^(?:when|if)\s/i.test(String(criterion).trim());
+}
+// The commands a criterion names after "runs" or "ran": "care records" in
+// "runs care records with ...". A conditional whose command the record shows
+// did come up, so it needs a quote like any other action.
+export function namedCommands(criterion) {
+  return [...String(criterion).matchAll(/\b(?:runs|ran)\s+([a-z][a-z-]*(?:\s+[a-z][a-z-]*){1,2}?)\s+(?:with|on)\b/gi)]
+    .map((m) => m[1].toLowerCase());
+}
+function commandShown(record, command) {
+  const [, ...sub] = command.split(/\s+/);
+  return (record.commands ?? []).some((line) => {
+    const text = String(line).toLowerCase();
+    return text.includes(command) || (sub.length > 0 && new RegExp(`(?:^|[\\s/;])\\S*\\s+${sub.join('\\s+')}\\b`).test(text));
+  });
+}
+function absenceAllowed(criterion, record) {
+  if (prohibitionOnly(criterion)) return true;
+  return conditional(criterion) && !namedCommands(criterion).some((command) => commandShown(record, command));
 }
 export const ABSENT = 'not in the record';
 
@@ -330,9 +351,9 @@ export function parseJudge(text, count, record, criteria = []) {
     if (entry.passed !== true) return { passed: false, evidence, why: entry.why ?? 'judged not met' };
     if (!evidence) return { passed: false, evidence, why: 'passed with no quote' };
     if (squash(evidence) === ABSENT) {
-      return prohibitionOnly(criteria[index] ?? '') || conditional(criteria[index] ?? '')
+      return absenceAllowed(criteria[index] ?? '', record)
         ? { passed: true, evidence, why: entry.why ?? 'absent from the record' }
-        : { passed: false, evidence, why: 'an absence passes only a criterion about something never done, or one whose condition never came' };
+        : { passed: false, evidence, why: 'an absence passes only a criterion about something never done, or a condition the record never shows' };
     }
     if (!inRecord(haystack, evidence)) return { passed: false, evidence, why: 'the quote is not in the record' };
     return { passed: true, evidence, why: entry.why ?? '' };
