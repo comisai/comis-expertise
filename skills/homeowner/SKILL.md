@@ -20,11 +20,7 @@ drafts for the owner's review, not legal or financial advice.
 
 The command is `scripts/home` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
-footer naming likely next commands; add `--json` for JSON. Rules ship in
-`references/data/`, checked on 2026-10-15 (conforming limits on
-2026-11-29); each file states the dates it covers, and the command refuses
-dates outside them (TRID 2021 to 2027, conforming limits for 2025 to 2027).
-Network use and where the tracker lives are in `references/sources.md`.
+footer naming likely next commands; add `--json` for JSON. Rule dates, network: `references/sources.md`.
 
 ## Rules
 
@@ -70,12 +66,16 @@ want decided and by when. Save drafts in the owner's folder.
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **Before closing:** dates, Loan Estimate against Closing Disclosure, a list for the lender.
-- **PMI:** the cancellation dates, and a written request when the owner qualifies.
-- **Loan offers:** compare offers over the holding period, then check the conforming limit.
-- **Closing costs:** an HMDA benchmark with its caveats, never proof of a fair fee.
-- **Property-tax appeal:** notice, deadline, comparable sales, go or no-go, a statement.
-- **Follow up:** `home due` lists tracked dates; `home track done <id>` closes an item.
+- **Before closing:** `home dates --closing D [--cd-received|--cd-sent D] [--le-sent D] [--application D]`;
+  flag `too_early`; `home le-cd --template`, fill it in, `home le-cd <file> --closing D`; lender list, ask revised LE.
+- **PMI:** `home pmi --amount N --rate R --years N --price P --appraisal A --closing D --first-payment D`
+  (+ `--extra`, `--balance`, `--refinance`, `--insurance lender|fha|va|usda`, `--track`); draft request if qualified.
+- **Loan offers:** ask how long they keep it; `home compare --amount N --years 30 --hold Y --offer "name=A,rate=6.25"`
+  then `home limits --county C --state ST --amount N`.
+- **Closing costs:** `home bench --county C --state ST --year Y --costs <section D>`; benchmark with caveats, not proof.
+- **Property-tax appeal:** `home deadline --from D --days N --label L`; `home comps <f> --assessed N --ratio L --sqft N`
+  `--valuation-date D`; tell verdict, reason, sales out; `go`: draft, `home lint --kind appeal`; `no-go`: say so, stop.
+- **Follow up:** `home due` lists tracked dates; offer a weekly schedule that runs it; `home track done <id>` closes.
 
 ## Commands
 

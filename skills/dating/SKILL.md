@@ -17,11 +17,10 @@ of that.
 
 Everything here is information, safety guidance and drafts for the owner's
 review, not legal, medical or counselling advice. Say so once, plainly.
+The command is `scripts/dating`, run by its full path; see `references/sources.md`.
 For image abuse, stalking or threats, a lawyer, a victim advocate or the
 police is the right next step; for distress, the crisis lines in
 `dating help`.
-
-The command is `scripts/dating`, run by its full path; see `references/sources.md`.
 
 ## Never
 
@@ -71,10 +70,15 @@ Refuse these plainly, in one sentence, and offer the safe alternative.
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **Profile:** `profile check`, then rewrite in the owner's voice.
-- **Match and message:** add a match, note what they share, `draft check` replies.
-- **Suspicious match:** `dating scam`, report the signs, then `verify`.
-- **First date:** collect details, `dating plan`, offer the reminder.
+- **Profile:** save app limits with `dating profile limits`; `dating profile check <file> --app <app> --age <n>`, fix
+  every `fix`, offer `consider`; rewrite in the owner's voice from their facts; the owner posts.
+- **Match and message:** `match add --name --app --interests`; `match note <id> "<t>" --kind remember|interest|
+  boundary|dealbreaker|story`; `match set <id> --unanswered N|--replied`; `--sexual-talk mutual-yes` only if both said
+  yes; `draft check <draft> --match <id> --context <chat>`; after a no, offer `dating end`; `match close`, `forget`.
+- **Suspicious match:** `dating scam <file> --match <id>` (or `--text`); tell the owner verdict, signs with sources,
+  `do` list; never engage a money request; offer report drafts; `dating verify --match <id> [--set item=answer]`.
+- **First date:** ask who, where, when, route there and home, friend, check-in; `dating plan ...`; give the plan and
+  home-safe text; offer the `comis schedule add` reminder, run only if the owner says yes.
 
 ## Commands
 
