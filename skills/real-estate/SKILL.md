@@ -1,6 +1,6 @@
 ---
 name: real-estate
-description: Back office for a real-estate agent - lead follow-up and drafts, contract deadline clock, fair-housing and texting checks, buyer agreements, wire-fraud flags. The agent sends.
+description: "Real-estate agent back office: leads, contract deadlines, fair housing, wire fraud."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

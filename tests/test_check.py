@@ -68,6 +68,12 @@ class CheckTest(unittest.TestCase):
         colon = GOOD.replace("Answer questions about example data.", "Answer: questions")
         self.assertTrue(any("front matter" in e for e in check.check_skill(self.skill(colon), set())[0]))
 
+    def test_a_description_must_stay_under_90_characters(self):
+        for length, fails in ((90, True), (89, False)):
+            text = GOOD.replace("Answer questions about example data.", "x" * length)
+            errors = check.check_skill(self.skill(text), set())[0]
+            self.assertEqual(any("90 characters" in e and str(length) in e for e in errors), fails, (length, errors))
+
     def test_metadata_the_filter_would_hide(self):
         for line, needle in (('  comis.trust: "high"', "hides the skill"),
                              ('  comis.roles: "main owner"', "may name only"),
@@ -107,6 +113,63 @@ class CheckTest(unittest.TestCase):
     def test_repository_skills_match_their_recorded_findings(self):
         result = subprocess.run([sys.executable, str(ROOT / "tools" / "check")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout)
+
+
+class BudgetTest(unittest.TestCase):
+    def costs(self, count, description_length):
+        """Made-up skills in a temporary folder, sized by the real check."""
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        total = 0
+        for index in range(count):
+            name = f"skill-{index:02d}"
+            directory = Path(root.name) / name
+            directory.mkdir()
+            text = GOOD.replace("name: example", f"name: {name}").replace(
+                "Answer questions about example data.", "d" * description_length)
+            (directory / "SKILL.md").write_text(text, encoding="utf-8")
+            total += check.check_skill(directory, set())[2]["list_characters"]
+        return total
+
+    def test_the_total_and_the_allowance_are_reported(self):
+        total = self.costs(23, 80)
+        lines, failed = check.budget(total, 23)
+        self.assertFalse(failed)
+        self.assertIn(f"expertise skill list: {total} of 11500 characters (23 skills); {11500 - total} left", lines)
+        self.assertFalse(any(line.startswith("warning") for line in lines))
+
+    def test_a_total_above_10000_warns(self):
+        total = self.costs(40, 80)
+        self.assertGreater(total, 10000)
+        self.assertLessEqual(total, 11500)
+        lines, failed = check.budget(total, 40)
+        self.assertFalse(failed)
+        self.assertTrue(any(line.startswith("warning:") and "10000" in line for line in lines), lines)
+
+    def test_a_total_above_11500_fails(self):
+        total = self.costs(45, 80)
+        self.assertGreater(total, 11500)
+        lines, failed = check.budget(total, 45)
+        self.assertTrue(failed)
+        self.assertTrue(any(line.startswith("error:") and "11500" in line for line in lines), lines)
+        self.assertEqual(check.budget(11500, 40)[1], False)
+        self.assertEqual(check.budget(11501, 40)[1], True)
+
+    def test_the_comis_cap_is_read_from_its_filter(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        source = Path(root.name) / "images" / "workbench" / "skill-filter.mjs"
+        source.parent.mkdir(parents=True)
+        source.write_text("    if (paths.length >= 150 || characters + skill.size > 20000) {\n", encoding="utf-8")
+        self.assertEqual(check.comis_cap(Path(root.name)), (150, 20000))
+        lines, failed = check.budget(6367, 23, (150, 20000))
+        self.assertFalse(failed)
+        self.assertIn("Comis's filter caps the skill list at 150 entries and 20000 characters; after the shipped "
+                      "worst case of 18470, expertise skills fit in 1530 (4837 over until Comis raises its cap)", lines)
+        lines, _ = check.budget(6367, 23, (200, 30000))
+        self.assertTrue(any("fit in 11530" in line and "over" not in line for line in lines), lines)
+        source.write_text("no cap here\n", encoding="utf-8")
+        self.assertIsNone(check.comis_cap(Path(root.name)))
 
 
 def words(prefix, count):

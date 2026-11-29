@@ -1,6 +1,6 @@
 ---
 name: freelance-contracts
-description: Helps a freelancer put work on paper - fills Common Paper agreements and SOWs, flags risky clauses in client contracts, sets a rate, chases late invoices. Owner signs and sends.
+description: "Freelance agreements and SOWs, risky clauses, rates, chasing late client invoices."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

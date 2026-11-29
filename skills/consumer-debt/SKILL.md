@@ -1,6 +1,6 @@
 ---
 name: consumer-debt
-description: Helps the owner with US debt collectors, credit-report errors and debt payoff - Regulation F and FCRA clocks, CFPB letters, scam checks, student-loan plans, a tracker. The owner sends.
+description: "US debt collectors, credit-report errors, student loans and debt payoff."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

@@ -1,6 +1,6 @@
 ---
 name: small-business
-description: Back office for a small business owner - chase unpaid invoices, triage customer messages, report and answer reviews, check local search basics. Drafts only; the owner sends.
+description: "Small business: unpaid invoices, customer messages, replying to reviews, local search."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

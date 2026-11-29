@@ -1,6 +1,6 @@
 ---
 name: tax-credits
-description: Finds US federal tax credits the owner likely qualifies for (earned income, child, child care, saver's) and checks a prepared return for missed ones. Tax years 2024 and 2025.
+description: "US federal tax credits a household may qualify for, and missed-credit checks on a return."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"

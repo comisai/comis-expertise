@@ -1,6 +1,6 @@
 ---
 name: health-appeals
-description: Helps the owner fight a US health-insurance denial and audit a medical bill - appeal deadlines by plan type, denial-letter checks, regulators, citable laws, letters and a tracker. The owner sends.
+description: "US health-insurance denials and medical-bill errors: appeals, deadlines, letters."
 metadata:
   comis.roles: "main reader"
   comis.requires.bins: "python3"
