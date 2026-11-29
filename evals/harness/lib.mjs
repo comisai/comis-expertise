@@ -93,7 +93,11 @@ export function parseEvents(text) {
 }
 
 // Deterministic checks for criteria that name a command, a file or a phrase.
+// A long flag may be given as --flag=value; checks read it as --flag value.
+const spaced = (command) => command.replace(/(^|\s)(--[A-Za-z][\w-]*)=/g, '$1$2 ');
+
 export function runChecks(checks, record) {
+  record = { ...record, commands: record.commands.map(spaced) };
   const found = (list, text) => list.find((item) => item.includes(text));
   return (checks ?? []).map((check) => {
     const { criterion } = check;

@@ -90,6 +90,14 @@ test('deterministic checks test the recorded commands, files and answer', () => 
   assert.deepEqual(either.map((r) => r.passed), [true, false]);
 });
 
+test('a flag given as --flag=value counts the same as --flag value', () => {
+  const spelled = { ...record, commands: ['grants decide opp-1 --eligible=pass --musts=0/3'] };
+  assert.deepEqual(runChecks([
+    { criterion: 0, command: 'grants decide', has: ['--eligible pass'] },
+    { criterion: 1, not_command: '--eligible pass' },
+  ], spelled).map((r) => r.passed), [true, false]);
+});
+
 test('the judge must quote the record for every criterion it passes', () => {
   const text = 'Here is my verdict:\n```json\n' + JSON.stringify({ criteria: [
     { passed: true, evidence: 'fails the eligibility gate' },
