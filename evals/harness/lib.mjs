@@ -89,6 +89,74 @@ const SECRETS = [
   /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
   /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=\S+/g,
 ];
+// What a key alarm records: for each key-shaped string, which pattern
+// matched, in which stream, and in which event and tool, never the text.
+// The matched strings come back separately, in memory only, so a container
+// that holds the key can say whether each one is the key.
+const NAMED = [
+  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(\S+)/g],
+  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(\S+)/g],
+  ['sk-ant-', /(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\-+/=]{8,})/g],
+  ['sk-', /(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,})/g],
+];
+
+function where(line) {
+  let event;
+  try { event = JSON.parse(line); } catch { return { event: null, tool: null }; }
+  if (event.type === 'tool_execution_end' || event.type === 'tool_execution_start' || event.type === 'tool_execution_update')
+    return { event: event.type, tool: event.toolName ?? null };
+  if (event.type === 'message_end' || event.type === 'message_update') {
+    const blocks = event.message?.content ?? [];
+    const kinds = [...new Set(blocks.map((b) => (b.type === 'toolCall' ? `toolCall ${b.name}` : b.type)))];
+    return { event: event.type, tool: `${event.message?.role ?? 'assistant'} ${kinds.join(', ') || 'delta'}` };
+  }
+  return { event: event.type ?? null, tool: null };
+}
+
+// The decoded strings of one JSON event, or the line itself.
+function texts(line) {
+  let value;
+  try { value = JSON.parse(line); } catch { return [line]; }
+  const found = [];
+  const walk = (v) => {
+    if (typeof v === 'string') found.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(value);
+  return found;
+}
+
+export function keyAlarmFacts(stdout, stderr) {
+  const facts = [];
+  const candidates = [];
+  for (const [stream, text] of [['stdout', stdout ?? ''], ['stderr', stderr ?? '']]) {
+    for (const line of text.split('\n')) {
+      const place = stream === 'stdout' ? where(line) : { event: null, tool: null };
+      for (const piece of texts(line)) {
+        for (const [pattern, regex] of NAMED) {
+          for (const match of piece.matchAll(regex)) {
+            facts.push({ pattern, stream, ...place });
+            candidates.push(match[1]);
+          }
+        }
+      }
+    }
+  }
+  return { facts, candidates };
+}
+
+// Run in a container started with the key file as --env-file: reads the
+// candidates as JSON on stdin and prints, per candidate, only whether it is
+// one of the key values. The key never leaves that container.
+export const KEY_COMPARE_SCRIPT = `
+let input = '';
+process.stdin.on('data', (d) => { input += d; });
+process.stdin.on('end', () => {
+  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY].filter(Boolean);
+  process.stdout.write(JSON.stringify(JSON.parse(input).map((c) => keys.includes(c))) + '\\n');
+});`;
+
 export function scrub(text) {
   return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, name) =>
     (typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]')), String(text));
