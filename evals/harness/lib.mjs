@@ -87,15 +87,15 @@ export function mayStart(spent, worstCase, ceiling) {
 const SECRETS = [
   /(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
   /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
-  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=\S+/g,
+  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!the-key-proxy-holds-the-key(?:\s|$))\S+/g,
 ];
 // What a key alarm records: for each key-shaped string, which pattern
 // matched, in which stream, and in which event and tool, never the text.
 // The matched strings come back separately, in memory only, so a container
 // that holds the key can say whether each one is the key.
 const NAMED = [
-  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(\S+)/g],
-  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(\S+)/g],
+  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!the-key-proxy-holds-the-key(?:\s|$))(\S+)/g],
+  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(?!the-key-proxy-holds-the-key(?:\s|$))(\S+)/g],
   ['sk-ant-', /(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\-+/=]{8,})/g],
   ['sk-', /(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,})/g],
 ];
@@ -442,8 +442,34 @@ export function scoreOf({ stopped, errors, exit }) {
   return { judge: true, failed: null };
 }
 
-// The docker run arguments of one case or judge container.
-export function caseArgs({ name, run, network, image, caseDir, harness, keyFile, skills, fixture, env, piArgs, agent = null }) {
+// What a case container holds in place of a key: Pi needs a key to choose
+// the provider, and the key proxy replaces it with the real one.
+export const PLACEHOLDER_KEY = 'the-key-proxy-holds-the-key';
+
+// Pi's provider settings in a case: every provider call goes to the key proxy.
+export function providerConfig() {
+  return { providers: {
+    anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' },
+    openai: { baseUrl: 'http://keyproxy:8080/openai/v1' },
+  } };
+}
+
+// The docker run arguments of the key proxy: the only container that holds
+// the provider keys, through --env-file, and the only one that reaches the
+// egress proxy.
+export function keyproxyArgs({ name, run, network, image, harness, keyFiles }) {
+  return ['run', '-d', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network, '--network-alias', 'keyproxy',
+    '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=16m', '--user', '1000:1000', '--cap-drop', 'ALL',
+    '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
+    '--mount', `type=bind,source=${join(harness, 'keyproxy')},target=/keyproxy,readonly`,
+    ...keyFiles.flatMap((file) => ['--env-file', file]),
+    '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
+    '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
+}
+
+// The docker run arguments of one case or judge container. It holds no key,
+// no key file and no proxy route: its provider calls go to the key proxy.
+export function caseArgs({ name, run, network, image, caseDir, harness, skills, fixture, env, piArgs, agent = null }) {
   const args = ['run', '--rm', '-i', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network,
     '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=512m', '--tmpfs', '/home/agent:rw,nosuid,nodev,size=256m,uid=1000,gid=1000',
     '--user', '1000:1000', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--pids-limit', '512', '--memory', '4g',
@@ -458,11 +484,7 @@ export function caseArgs({ name, run, network, image, caseDir, harness, keyFile,
   if (fixture) args.push('--mount', `type=bind,source=${fixture},target=/fixture,readonly`);
   for (const [key, value] of Object.entries(env)) args.push('-e', `${key}=${value}`);
   for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
-  if (keyFile) {
-    const proxy = 'http://egress:3128';
-    args.push('--env-file', keyFile, '-e', `HTTPS_PROXY=${proxy}`, '-e', `HTTP_PROXY=${proxy}`, '-e', `https_proxy=${proxy}`,
-      '-e', `http_proxy=${proxy}`, '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'NO_PROXY=', '-e', 'no_proxy=');
-  }
+  args.push('-e', `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY}`, '-e', `OPENAI_API_KEY=${PLACEHOLDER_KEY}`);
   args.push('--entrypoint', '/harness/case-entry.sh', image, ...piArgs);
   return args;
 }
