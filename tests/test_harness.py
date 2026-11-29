@@ -4,6 +4,7 @@ scenarios, fixtures and routing prompts it reads."""
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -39,6 +40,15 @@ class RunnerTest(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("--ledger", result.stderr)
+
+    def test_the_runner_imports_every_library_function_it_calls(self):
+        library = (HARNESS / "lib.mjs").read_text(encoding="utf-8")
+        runner = (HARNESS / "run.mjs").read_text(encoding="utf-8")
+        exported = re.findall(r"^export (?:async )?(?:function|class|const) (\w+)", library, re.M)
+        imports = re.search(r"import \{([^}]*)\} from './lib.mjs'", runner, re.S).group(1)
+        imported = {name.strip() for name in imports.split(",") if name.strip()}
+        used = {name for name in exported if re.search(rf"\b{name}\b", runner.split("from './lib.mjs'", 1)[1])}
+        self.assertEqual(used - imported, set())
 
     def test_a_dry_run_lists_cases_and_their_worst_case_cost(self):
         out = tempfile.mkdtemp()

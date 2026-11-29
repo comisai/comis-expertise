@@ -22,6 +22,7 @@ import { parseArgs } from 'node:util';
 import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
+  egressConfig,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
