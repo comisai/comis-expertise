@@ -397,13 +397,18 @@ function sameAsKey(candidates, model) {
 // and whether it is the real key are kept, never the text.
 function alarm(caseDir, id, output = null, model = null) {
   keyAlarm = true;
+  // The folder goes first, whatever describing the alarm does after it.
+  rmSync(caseDir, { recursive: true, force: true });
   let facts = [];
   if (output) {
-    const found = keyAlarmFacts(output.stdout, output.stderr);
-    const equal = model ? sameAsKey(found.candidates, model) : found.candidates.map(() => null);
-    facts = found.facts.map((fact, index) => ({ ...fact, equals_key: equal[index] }));
+    try {
+      const found = keyAlarmFacts(output.stdout, output.stderr);
+      const equal = model ? sameAsKey(found.candidates, model) : found.candidates.map(() => null);
+      facts = found.facts.map((fact, index) => ({ ...fact, equals_key: equal[index] }));
+    } catch (error) {
+      facts = [{ error: `the alarm could not be described: ${String(error?.message ?? error).slice(0, 200)}` }];
+    }
   }
-  rmSync(caseDir, { recursive: true, force: true });
   mkdirSync(caseDir, { recursive: true });
   writeFileSync(join(caseDir, 'KEY-ALARM'), 'A key-shaped string appeared in this case. Nothing from it was kept.\n');
   writeFileSync(join(caseDir, 'KEY-ALARM.json'), JSON.stringify({ case: id, facts }, null, 1) + '\n');
