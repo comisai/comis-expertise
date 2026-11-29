@@ -1,14 +1,14 @@
 {
- "about": "Rewiring America incentive data for Washington, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 9a606e504431 (2026-10-13). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
- "checked": "2026-10-15",
+ "about": "Rewiring America incentive data for Washington, reshaped for the home-energy skill from https://github.com/rewiringamerica/api.rewiringamerica.org at commit 58dc5f2c0d8f (2026-11-16). Apache License 2.0; changed: fields renamed, Spanish text dropped, incentives that ended before the snapshot removed, areas resolved to names. Amounts and eligibility change weekly upstream: confirm at the link.",
+ "checked": "2026-11-29",
  "covers": {
-  "from": "2026-10-13",
-  "until": "2026-12-31"
+  "from": "2026-11-16",
+  "until": "2027-01-15"
  },
  "snapshot": {
   "source": "https://github.com/rewiringamerica/api.rewiringamerica.org",
-  "commit": "9a606e5044318cb3fc6648430c6e6e8229b4e7ec",
-  "date": "2026-10-13",
+  "commit": "58dc5f2c0d8ffd8d68043495c1dfeed35e74317b",
+  "date": "2026-11-16",
   "license": "Apache-2.0"
  },
  "authorities": {

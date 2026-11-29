@@ -8,12 +8,12 @@ goes stale.
 
 | File | Source | Licence | Good until |
 | --- | --- | --- | --- |
-| `incentives/<ST>.json`, `incentives/common.json` | Rewiring America, https://github.com/rewiringamerica/api.rewiringamerica.org, commit 9a606e5044318cb3fc6648430c6e6e8229b4e7ec (2026-10-13): `data/<ST>/*.json`, `data/low_income_thresholds.json`, `data/geo_groups.json`, `data/federal_poverty_levels.json`, `scripts/data/geographies.csv` (names only) | Apache License 2.0; changed (reshaped, Spanish text and ended incentives dropped, areas resolved to names) | 2026-12-31; the command refuses later dates |
-| `federal.json` | 26 U.S.C. 25C and 25D as amended by Pub. L. 119-21 secs. 70505 and 70506 (Cornell LII); IRS FS-2025-05 (Aug. 21, 2025); 42 U.S.C. 18795 and 18795a; DOE Home Energy Rebates Program page | US government works | covers 2022 to 2027; read 2026-10-15 |
-| `state-programs.json` | the state program pages of California, Georgia, New Mexico, Oregon and Wisconsin, read 2026-10-15 | facts | 2026-12-31 |
+| `incentives/<ST>.json`, `incentives/common.json` | Rewiring America, https://github.com/rewiringamerica/api.rewiringamerica.org, commit 58dc5f2c0d8ffd8d68043495c1dfeed35e74317b (2026-11-16): `data/<ST>/*.json`, `data/low_income_thresholds.json`, `data/geo_groups.json`, `data/federal_poverty_levels.json`, `scripts/data/geographies.csv` (names only) | Apache License 2.0; changed (reshaped, Spanish text and ended incentives dropped, areas resolved to names) | 2027-01-15; the command refuses later dates |
+| `federal.json` | 26 U.S.C. 25C and 25D as amended by Pub. L. 119-21 secs. 70505 and 70506 (Cornell LII); IRS FS-2025-05 (Aug. 21, 2025); 42 U.S.C. 18795 and 18795a; DOE Home Energy Rebates Program page | US government works | covers 2022 to 2027; read 2026-10-15, rechecked against the IRS FAQ on Public Law 119-21 on 2026-11-29 |
+| `state-programs.json` | the state program pages of California, Georgia, New Mexico, Oregon and Wisconsin, read 2026-11-29 | facts | 2027-01-15 |
 | `consumer.json` | 16 CFR 429.0 and 429.1 (eCFR, as of 2026-10-01) | US government work | covers 2026 and 2027 |
 | `design-temps.json` | ENERGY STAR Certified Homes County-Level Design Temperature Reference Guide (EPA, 2015-06-24), parsed from the PDF and checked value by value against Code for Boston's `design_temp/design_temp_by_county.csv` (all 3,142 counties agree) | US government work | stable; ENERGY STAR has not reissued it |
-| `prices.json` | EIA Electric Power Monthly Table 5.6.B, year to date through July 2026, released 2026-09-24 | US government work | refresh monthly; a default only |
+| `prices.json` | EIA Electric Power Monthly Table 5.6.B, year to date through September 2026, released 2026-11-24 | US government work | refresh monthly; a default only |
 | `constants.json` | EIA Btu conversion factors; HEAT's method constants (MIT); ENERGY STAR cold-climate criteria as summarized by PNNL's Building America Solution Center | as stated | stable |
 
 ## Method
