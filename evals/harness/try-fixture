@@ -12,6 +12,8 @@ The fixture folder is evals/fixtures/<skill>/<scenario-id>/:
                skill's folder is $SKILL_DIR, its commands $SKILL_DIR/scripts/
   http/*.json  recorded web answers (see evals/harness/py/sitecustomize.py)
   today        one date, YYYY-MM-DD: the day the commands and the model see
+  now          one moment with its offset, 2026-10-15T20:40:00-04:00: the
+               clock as well, for rules about the time of day
 
 The command runs in the workspace with the same environment, so
 `sh -c '$SKILL_DIR/scripts/care med list user_a'` shows what the model would
@@ -62,6 +64,9 @@ def main(argv):
         env["COMIS_EVAL_HTTP"] = str(fixture / "http")
     if (fixture / "today").is_file():
         env["COMIS_EVAL_TODAY"] = (fixture / "today").read_text().strip()
+    env.pop("COMIS_EVAL_NOW", None)
+    if (fixture / "now").is_file():
+        env["COMIS_EVAL_NOW"] = (fixture / "now").read_text().strip()
     print(f"case folder: {case}")
     if (fixture / "setup.sh").is_file():
         setup = subprocess.run(["sh", str(fixture / "setup.sh")], cwd=workspace, env=env, capture_output=True, text=True)

@@ -27,7 +27,8 @@ describes.
    working tree.
 2. **Workspace.** The fixture's `workspace/` and `state/` are copied into a
    fresh case folder; `setup.sh` runs inside the container with the skill's
-   own commands; `today` fixes the date the commands and the model see;
+   own commands; `today` fixes the date the commands and the model see,
+   and `now` the clock as well (a moment with its offset);
    `http/` holds recorded web answers.
 3. **Container.** The Comis workbench image, non-root, read-only root,
    `--tmpfs /tmp`, all capabilities dropped. It mounts the case folder and

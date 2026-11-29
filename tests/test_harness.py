@@ -47,7 +47,7 @@ class RunnerTest(unittest.TestCase):
 
 
 class WebShimTest(unittest.TestCase):
-    def run_python(self, code, answers, today=None):
+    def run_python(self, code, answers, today=None, now=None):
         folder = tempfile.mkdtemp()
         for index, answer in enumerate(answers):
             Path(folder, f"{index}.json").write_text(json.dumps(answer), encoding="utf-8")
@@ -55,6 +55,8 @@ class WebShimTest(unittest.TestCase):
                "COMIS_EVAL_HTTP": folder, "https_proxy": "http://127.0.0.1:9", "HTTPS_PROXY": "http://127.0.0.1:9"}
         if today:
             env["COMIS_EVAL_TODAY"] = today
+        if now:
+            env["COMIS_EVAL_NOW"] = now
         result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout.strip()
@@ -106,6 +108,13 @@ class WebShimTest(unittest.TestCase):
         env = {**os.environ, "PYTHONPATH": str(HARNESS / "py"), "COMIS_EVAL_HTTP": folder}
         result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.stdout.strip(), "7", result.stderr)
+
+    def test_a_fixed_moment_sets_the_clock_and_the_date(self):
+        code = ("import datetime\n"
+                "now = datetime.datetime.now(datetime.timezone.utc)\n"
+                "print(now.strftime('%Y-%m-%dT%H:%M'), datetime.date.today())")
+        out = self.run_python(code, [], now="2026-10-15T20:40:00-04:00")
+        self.assertEqual(out, "2026-10-16T00:40 2026-10-15")
 
     def test_a_fixed_date_is_what_the_skill_core_sees(self):
         code = ("import argparse, comis_core, datetime\n"

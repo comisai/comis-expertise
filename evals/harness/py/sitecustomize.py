@@ -9,7 +9,9 @@ the evaluation harness, never of a skill.
 
 When COMIS_EVAL_TODAY holds a date (YYYY-MM-DD), date.today() and
 datetime.now() answer as of that day, so a scenario set on a past or
-future day sees the same day in both arms.
+future day sees the same day in both arms. COMIS_EVAL_NOW holds a moment
+with its offset (2026-10-15T20:40:00-04:00) and fixes the clock as well:
+the clock starts there and runs, and date.today() is that moment's date.
 
 When COMIS_EVAL_RECORD names a folder (only when a fixture is built, never
 in a case), every GET goes to the network and its answer is saved there as
@@ -33,6 +35,7 @@ import urllib.response
 
 _FOLDER = os.environ.get("COMIS_EVAL_HTTP")
 _TODAY = os.environ.get("COMIS_EVAL_TODAY")
+_NOW = os.environ.get("COMIS_EVAL_NOW")
 _RECORD = os.environ.get("COMIS_EVAL_RECORD")
 
 
@@ -113,14 +116,23 @@ def install():
     urllib.request.urlopen = urlopen
 
 
-def fix_today(day):
-    fixed = _datetime.date.fromisoformat(day)
+def fix_today(day, moment=None):
     real_date, real_datetime = _datetime.date, _datetime.datetime
-    shift = fixed - real_date.today()
+    if moment is not None:
+        utc = _datetime.timezone.utc
+        shift = moment - real_datetime.now(utc)
+        zone = moment.tzinfo
+    else:
+        fixed = real_date.fromisoformat(day)
+        shift = fixed - real_date.today()
+        zone = None
 
     class FixedDate(real_date):
         @classmethod
         def today(cls):
+            if zone is not None:
+                current = (real_datetime.now(_datetime.timezone.utc) + shift).astimezone(zone)
+                return cls(current.year, current.month, current.day)
             return cls(fixed.year, fixed.month, fixed.day)
 
     class FixedDateTime(real_datetime):
@@ -144,5 +156,7 @@ if _RECORD:
     record()
 elif _FOLDER:
     install()
-if _TODAY:
+if _NOW:
+    fix_today(None, _datetime.datetime.fromisoformat(_NOW))
+elif _TODAY:
     fix_today(_TODAY)

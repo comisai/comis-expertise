@@ -219,6 +219,8 @@ function runPi({ name, model, skills, fixture, caseDir, piArgs, stopOnSkillRead 
     if (existsSync(join(fixture, 'http'))) args.push('-e', 'COMIS_EVAL_HTTP=/fixture/http');
     const day = fixtureToday(fixture);
     if (day) args.push('-e', `COMIS_EVAL_TODAY=${day}`);
+    const moment = fixtureNow(fixture);
+    if (moment) args.push('-e', `COMIS_EVAL_NOW=${moment}`);
   }
   if (skills.length === 1) args.push('-e', `SKILL_DIR=/skills/${skills[0][0]}`);
   for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
@@ -274,6 +276,16 @@ function fixtureToday(fixture) {
   return day;
 }
 
+// A fixture's "now" file fixes the clock too, for rules about the time of day.
+function fixtureNow(fixture) {
+  const file = fixture && join(fixture, 'now');
+  if (!file || !existsSync(file)) return null;
+  const moment = readFileSync(file, 'utf8').trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?[+-]\d{2}:\d{2}$/.test(moment))
+    throw new Error(`${file} must hold one moment with its offset, such as 2026-10-15T20:40:00-04:00.`);
+  return moment;
+}
+
 const PI_FLAGS = ['--mode', 'json', '--no-session', '--no-context-files', '--no-extensions', '--no-prompt-templates',
   '--no-themes', '--offline', '--no-approve'];
 
@@ -327,7 +339,9 @@ async function runCase(item, context) {
   const skillArgs = ['--no-skills', ...skills.flatMap(([s]) => ['--skill', `/skills/${s}`])];
   const tools = ['--tools', 'read,bash,edit,write'];
   const day = fixtureToday(fixture);
-  const dated = day ? ['--append-system-prompt', `Today's date is ${day}.`] : [];
+  const moment = fixtureNow(fixture);
+  const dated = moment ? ['--append-system-prompt', `The current time is ${moment}.`]
+    : day ? ['--append-system-prompt', `Today's date is ${day}.`] : [];
   // A scenario's papers sit in the workspace, as an owner's files would.
   const files = fixture && existsSync(join(fixture, 'workspace'))
     ? ['--append-system-prompt', "The owner's files for this conversation are in the current folder, /workspace."] : [];
