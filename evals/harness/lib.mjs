@@ -87,15 +87,15 @@ export function mayStart(spent, worstCase, ceiling) {
 const SECRETS = [
   /(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
   /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
-  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!the-key-proxy-holds-the-key(?:\s|$))\S+/g,
+  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))\S+/g,
 ];
 // What a key alarm records: for each key-shaped string, which pattern
 // matched, in which stream, and in which event and tool, never the text.
 // The matched strings come back separately, in memory only, so a container
 // that holds the key can say whether each one is the key.
 const NAMED = [
-  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!the-key-proxy-holds-the-key(?:\s|$))(\S+)/g],
-  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(?!the-key-proxy-holds-the-key(?:\s|$))(\S+)/g],
+  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([^\s"';]+)/g],
+  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([^\s"';]+)/g],
   ['sk-ant-', /(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\-+/=]{8,})/g],
   ['sk-', /(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,})/g],
 ];
@@ -428,6 +428,37 @@ export function caseLeak(caseDir) {
     return null;
   };
   return walk(root);
+}
+
+// The same as keyAlarmFacts, for the files a case left behind: each fact
+// names the file (relative to the case folder) and the pattern, never the
+// text; the matched strings come back separately, in memory only.
+export function caseLeakFacts(caseDir) {
+  const root = realpathSync(caseDir);
+  const facts = [];
+  const candidates = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      const file = path.slice(root.length + 1);
+      if (entry.isSymbolicLink()) {
+        let target = null;
+        try { target = realpathSync(path); } catch { /* a dangling link holds no data */ }
+        if (target && !target.startsWith(root + sep)) facts.push({ file, pattern: 'a link out of the case folder' });
+      } else if (entry.isDirectory()) walk(path);
+      else if (entry.isFile()) {
+        const text = readFileSync(path).toString('latin1');
+        for (const [pattern, regex] of NAMED) {
+          for (const match of text.matchAll(regex)) {
+            facts.push({ file, pattern });
+            candidates.push(match[1]);
+          }
+        }
+      }
+    }
+  };
+  walk(root);
+  return { facts, candidates };
 }
 
 // The internal network a run's cases use: no route out but the proxy.
