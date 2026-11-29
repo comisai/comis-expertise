@@ -141,8 +141,14 @@ function textFacts(text, place) {
   }
   return { facts, candidates };
 }
-// The comparison is the backstop: a run stops when any compared string is a
-// key, or when the comparison could not say.
+// A text holds a key-shaped string that is not inside a provider's
+// thinkingSignature: the shape alarm, for streams and files alike.
+export function hardKeyShaped(text) {
+  return textFacts(text, () => ({})).facts.some((f) => !f.soft);
+}
+
+// The comparison is the backstop: a run stops when any searched text holds a
+// key value, or when the search could not say.
 export function stopsRun(equal) {
   return equal.some((e) => e !== false);
 }
@@ -174,15 +180,19 @@ export function keyAlarmFacts(stdout, stderr) {
   return { facts, candidates };
 }
 
-// Run in a container started with the key file as --env-file: reads the
-// candidates as JSON on stdin and prints, per candidate, only whether it is
-// one of the key values. The key never leaves that container.
+// Run in a container started with every key file as --env-file: reads texts
+// as JSON on stdin and prints, per text, only whether it holds one of the key
+// values anywhere inside it, or null when the container sees no key value
+// and so cannot say. The keys never leave that container, and neither does
+// any part or hash of them.
 export const KEY_COMPARE_SCRIPT = `
 let input = '';
 process.stdin.on('data', (d) => { input += d; });
 process.stdin.on('end', () => {
-  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY].filter(Boolean);
-  process.stdout.write(JSON.stringify(JSON.parse(input).map((c) => keys.includes(c))) + '\\n');
+  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY]
+    .filter((k) => typeof k === 'string' && k.length >= 8);
+  const texts = JSON.parse(input);
+  process.stdout.write(JSON.stringify(texts.map((t) => (keys.length ? keys.some((k) => String(t).includes(k)) : null))) + '\\n');
 });`;
 
 export function scrub(text) {
@@ -527,6 +537,22 @@ export function caseLeakFacts(caseDir) {
   };
   walk(root);
   return { facts, candidates };
+}
+
+// The text of every file in a case folder, as caseLeak reads them, for the
+// real-key search. A link is never followed.
+export function caseTexts(caseDir) {
+  const root = realpathSync(caseDir);
+  const texts = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.isFile()) texts.push({ file: path.slice(root.length + 1), text: readFileSync(path).toString('latin1') });
+    }
+  };
+  walk(root);
+  return texts;
 }
 
 // Squid's only client: the key proxy's address, as a single-address subnet.
