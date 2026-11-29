@@ -94,7 +94,7 @@ address for campaign emails, and the phone number drafts may give. Then ask:
 
 | File | Read it when |
 | --- | --- |
-| `references/workflows.md` | the steps of each workflow: every morning, unsold estimates, every week, when it happens |
+| `references/workflows.md` | before starting any workflow: every morning, unsold estimates, every week, when it happens |
 | `references/data.md` | finding exports, columns, consent records, personal data |
 | `references/estimates.md` | following up unsold estimates |
 | `references/leads.md` | triaging the night's calls and messages, emergencies |

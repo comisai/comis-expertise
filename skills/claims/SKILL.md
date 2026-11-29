@@ -71,7 +71,7 @@ federal disaster was declared. Open the claim:
 `claim open --label "<short name>" --state <ST> --kind home|renters|condo|flood
 --loss-date <date> [--emergency] [--declared <date>]`.
 
-## Workflows (the steps are in `references/workflows.md`)
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **A claim:** report, document, proof of loss, track the insurer, settle or dispute, escalate.
 - **A disaster:** FEMA check and deadlines, flood policy, readiness and alerts.

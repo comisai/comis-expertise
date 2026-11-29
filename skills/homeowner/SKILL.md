@@ -68,7 +68,7 @@ revised one), the Closing Disclosure, the note or servicer statement, the
 assessment notice, and the owner's list of comparable sales. Ask what they
 want decided and by when. Save drafts in the owner's folder.
 
-## Workflows (the steps are in `references/workflows.md`)
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Before closing:** dates, Loan Estimate against Closing Disclosure, a list for the lender.
 - **PMI:** the cancellation dates, and a written request when the owner qualifies.

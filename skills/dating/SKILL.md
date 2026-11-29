@@ -69,7 +69,7 @@ Refuse these plainly, in one sentence, and offer the safe alternative.
 6. Be plain about limits: a clean scam check or checklist is not proof of
    who someone is.
 
-## Workflows (the steps are in `references/workflows.md`)
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Profile:** `profile check`, then rewrite in the owner's voice.
 - **Match and message:** add a match, note what they share, `draft check` replies.
