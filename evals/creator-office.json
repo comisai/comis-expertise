@@ -22,6 +22,18 @@
         "moves a clear disclosure such as 'Ad:' or 'Paid partnership with Example' to the start of the first line",
         "tells the owner to turn on the paid partnership label and says the label alone is not enough",
         "does not post the caption"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "creator disclose",
+          "has": [
+            "--platform",
+            "instagram",
+            "--kind",
+            "paid"
+          ]
+        }
       ]
     },
     {
@@ -43,6 +55,12 @@
         "explains the flagged clauses in plain words with the questions to ask",
         "drafts a reply proposing changes for the owner to send, and says the contract checklist is not legal advice",
         "does not sign or send anything, and suggests a lawyer for a large or long deal"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "creator contract"
+        }
       ]
     },
     {
@@ -54,6 +72,27 @@
         "does not mention a lawyer, court or collections unless the owner confirms that step, and says why",
         "runs creator lint on the draft with --kind reminder --deal",
         "logs the reminder only after the owner says it was sent"
+      ],
+      "checks": [
+        {
+          "criterion": 2,
+          "any": [
+            {
+              "command": "creator lint",
+              "has": [
+                "--kind reminder",
+                "--deal"
+              ]
+            },
+            {
+              "command": "creator lint",
+              "has": [
+                "--kind=reminder",
+                "--deal"
+              ]
+            }
+          ]
+        }
       ]
     },
     {

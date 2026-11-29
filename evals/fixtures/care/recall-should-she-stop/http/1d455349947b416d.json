@@ -1,0 +1,7 @@
+{
+ "url": "https://api.fda.gov/drug/shortages.json?search=generic_name%3A%22atorvastatin%22&limit=25",
+ "match": "exact",
+ "status": 404,
+ "content_type": "application/json",
+ "body": "{\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"No matches found!\"\n  }\n}"
+}

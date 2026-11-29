@@ -1,0 +1,30 @@
+EXAMPLE COUNTY ASSESSOR                         NOTICE OF ASSESSED VALUE
+100 Example Plaza, Springfield, ST 00000        Tax Year 2026
+
+Notice date: 2026-09-15
+Owner: user_a
+Property address: 18 Example Street, Springfield, ST
+Parcel: XXXX-XXX-XXX
+
+Valuation date: January 1, 2026
+Assessment level: 100% of market value
+
+                              2025 VALUE        2026 VALUE
+Market value (land)           $95,000           $105,000
+Market value (improvements)   $280,000          $315,000
+Total market value            $375,000          $420,000
+Assessed value                $375,000          $420,000
+
+Property characteristics on record:
+  Living area: 1,900 sq ft      Year built: 1998
+  Bedrooms: 3                   Bathrooms: 2
+  Lot: 7,000 sq ft              Style: two-story, single family
+
+Estimated 2026 tax (before exemptions): $7,560 (2025: $6,750)
+This estimate uses last year's rates. Your actual bill depends on the
+budgets adopted by each taxing district.
+
+THIS IS NOT A BILL.
+
+If you disagree with the market value, please contact the Assessor's office.
+Information on appeals is printed on the insert enclosed with this notice.

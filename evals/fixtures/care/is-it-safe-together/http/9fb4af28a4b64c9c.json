@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/rxcui/617312/related.json?tty=IN+MIN+BN+SCD+SBD",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"relatedGroup\":{\"rxcui\":null,\"conceptGroup\":[{\"tty\":\"BN\",\"conceptProperties\":[{\"rxcui\":\"153165\",\"name\":\"Lipitor\",\"synonym\":\"\",\"tty\":\"BN\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}]},{\"tty\":\"IN\",\"conceptProperties\":[{\"rxcui\":\"83367\",\"name\":\"atorvastatin\",\"synonym\":\"\",\"tty\":\"IN\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}]},{\"tty\":\"MIN\"},{\"tty\":\"SBD\",\"conceptProperties\":[{\"rxcui\":\"617314\",\"name\":\"atorvastatin 10 MG Oral Tablet [Lipitor]\",\"synonym\":\"Lipitor 10 MG Oral Tablet\",\"tty\":\"SBD\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}]},{\"tty\":\"SCD\",\"conceptProperties\":[{\"rxcui\":\"617312\",\"name\":\"atorvastatin 10 MG Oral Tablet\",\"synonym\":\"atorvastatin (as atorvastatin calcium) 10 MG Oral Tablet\",\"tty\":\"SCD\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}]}]}}"
+}

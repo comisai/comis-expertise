@@ -1,0 +1,18 @@
+Example Anesthesia Partners
+PO Box 0000, Springfield, ST 00000          Billing questions: 1-555-010-0155
+
+STATEMENT                                    Statement date: 09/28/2026
+Patient: user_a                              Account: EAP-000000
+Facility: Example Regional Hospital (Springfield, ST)
+
+Date        Code    Description                                   Charge
+08/20/2026  00790   Anesthesia for upper abdominal surgery,     $2,950.00
+                    laparoscopic cholecystectomy, Dr. Example
+                    Anesthesiologist, MD
+09/15/2026          Insurance payment (Example Marketplace Plan)  -$550.00
+
+                    BALANCE DUE FROM PATIENT                    $2,400.00
+
+Our practice is not in network with your health plan. The balance above is
+the difference between our charge and your plan's payment.
+Please pay by 10/28/2026.

@@ -1,0 +1,22 @@
+Example Federal Agency
+Adult Digital Skills Innovation Program, Fiscal Year 2027
+Funding opportunity number: EFA-27-0031
+
+Purpose: grants to community organizations that teach adults the reading and
+digital skills they need for work.
+
+Award: up to $100,000 for one year. Expected awards: 25.
+
+Eligibility: nonprofit organizations with 501(c)(3) status.
+
+Registration: an active SAM.gov registration with a UEI, and a Grants.gov
+account with the Authorized Organization Representative (AOR) role.
+Grants.gov sign-in uses Login.gov.
+
+Required parts:
+1. Project narrative, no more than 1,000 words.
+2. Budget and budget justification.
+3. SF-424 application form, completed and certified by the AOR in Grants.gov.
+
+Submission: through Grants.gov Workspace (https://www.grants.gov/) by
+11:59 p.m. Eastern Time on November 20, 2026. Only the AOR can submit.

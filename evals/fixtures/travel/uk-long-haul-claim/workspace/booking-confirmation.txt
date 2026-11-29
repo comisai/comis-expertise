@@ -1,0 +1,10 @@
+Example Airways - Booking confirmation
+
+Booking reference: EXR4MN
+Passengers: user_a, user_b (2 adults)
+
+Flight   Date        From                    Departs  To                       Arrives
+EX100    2026-09-10  London Heathrow (LHR)   10:15    New York JFK (JFK)       13:20
+
+Operated by Example Airways Ltd, a UK-licensed airline.
+Fare: GBP 1,248.00 for 2 passengers, paid by card

@@ -1,0 +1,74 @@
+Example Co Mortgage                                   LOAN ESTIMATE
+100 Example Way, Springfield, ST 00000                Save this Loan Estimate to compare with your Closing Disclosure.
+
+DATE ISSUED      09/28/2026          LOAN TERM   30 years
+APPLICANTS       user_a              PURPOSE     Purchase
+PROPERTY         1 Example Lane      PRODUCT     Fixed Rate
+                 Springfield, ST     LOAN TYPE   Conventional
+SALE PRICE       $400,000            LOAN ID #   XXXXXXXX
+                                     RATE LOCK   YES, until 11/27/2026
+
+Loan Terms                           Can this amount increase after closing?
+Loan Amount           $320,000       NO
+Interest Rate         6.5%           NO
+Monthly Principal &   $2,022.62      NO
+Interest
+Prepayment Penalty                   NO
+Balloon Payment                      NO
+
+---------------------------------------------------------------- PAGE 2 OF 3
+Closing Cost Details
+
+Loan Costs
+A. Origination Charges                                   $1,200
+   0 % of Loan Amount (Points)                           $0
+   Origination Fee                                       $1,200
+
+B. Services You Cannot Shop For                          $660
+   Appraisal Fee                                         $600
+   Credit Report Fee                                     $45
+   Flood Determination Fee                               $15
+
+C. Services You Can Shop For                             $1,550
+   Title - Lender's Title Insurance                      $900
+   Title - Settlement Agent Fee                          $650
+
+D. TOTAL LOAN COSTS (A + B + C)                          $3,410
+
+Other Costs
+E. Taxes and Other Government Fees                       $150
+   Recording Fees and Other Taxes                        $150
+   Transfer Taxes                                        $0
+
+F. Prepaids                                              $2,175
+   Homeowner's Insurance Premium (12 months)             $1,320
+   Mortgage Insurance Premium ( months)
+   Prepaid Interest ($56.99 per day for 15 days @ 6.5%)  $855
+   Property Taxes ( months)
+
+G. Initial Escrow Payment at Closing                     $1,450
+   Homeowner's Insurance  $110.00 per month for 3 mo.    $330
+   Property Taxes         $373.33 per month for 3 mo.    $1,120
+
+H. Other                                                 $0
+
+I. TOTAL OTHER COSTS (E + F + G + H)                     $3,775
+
+J. TOTAL CLOSING COSTS                                   $6,435
+   D + I                                                 $7,185
+   Lender Credits                                        -$750
+
+Calculating Cash to Close
+Total Closing Costs (J)                                  $6,435
+Down Payment/Funds from Borrower                         $80,000
+Deposit                                                  -$10,000
+Estimated Cash to Close                                  $76,435
+
+---------------------------------------------------------------- PAGE 3 OF 3
+Comparisons
+In 5 Years            $129,690  Total you will have paid in principal, interest, mortgage insurance, and loan costs.
+                      $20,840   Principal you will have paid off.
+Annual Percentage Rate (APR)   6.62%
+Total Interest Percentage (TIP) 127.7%
+
+Applicant Signature: not required to accept this estimate.

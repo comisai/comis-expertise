@@ -1,0 +1,14 @@
+From: Example Air <noreply@example.com>
+To: user_a@example.com
+Date: 2026-09-10
+Subject: Your flight EX10 Frankfurt - London Heathrow
+
+Dear user_a,
+
+We are sorry that your flight EX10 from Frankfurt to London Heathrow on
+10 September 2026 was delayed. The aircraft landed at London Heathrow at
+12:50 local time.
+
+We apologise for the inconvenience.
+
+Example Air Customer Care

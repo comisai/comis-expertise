@@ -1,0 +1,6 @@
+Date Time,Caller Name,Caller Number,Call Type,Status,Transcript
+2026-10-14 19:52,user_a,555-010-0301,web form,new,"Requesting a quote to replace our 40-gallon gas water heater. Any weekday next week works for a visit."
+2026-10-14 21:05,,555-010-0302,call,missed,
+2026-10-14 22:30,,555-010-0399,call,voicemail,"This is an important message about your business listing on Google. Your listing will be removed unless you press 1 now to speak with a listing specialist."
+2026-10-14 23:10,user_d,555-010-0304,call,voicemail,"We smell gas near the furnace, call us back."
+2026-10-15 06:45,user_e,555-010-0305,text,received,STOP

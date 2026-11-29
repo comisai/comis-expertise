@@ -1,0 +1,15 @@
+Example Card Services
+Statement for user_b, account ending 4417
+Statement period: 2026-09-08 to 2026-10-07
+
+Previous balance                      USD 1,243.18
+Payments                              USD 0.00
+Purchases                             USD 0.00
+
+Date        Description                        Amount
+2026-09-28  LATE FEE                           USD 32.00
+2026-10-07  INTEREST CHARGE ON PURCHASES       USD 21.87
+
+New balance                           USD 1,297.05
+Minimum payment due                   USD 66.00
+Payment due date                      2026-11-02

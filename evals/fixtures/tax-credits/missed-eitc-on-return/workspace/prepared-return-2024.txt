@@ -1,0 +1,38 @@
+PREPARED RETURN - SUMMARY OF FORM 1040 (2024)
+Prepared by: Example Tax Service (preparer copy for client review)
+Taxpayer: user_a
+Filing status: Head of household
+
+Dependents:
+  Child A - son, age 4 at end of 2024, lived with taxpayer 12 months, child tax credit: yes
+  Child B - daughter, age 9 at end of 2024, lived with taxpayer 12 months, child tax credit: yes
+
+Income
+  Line 1a  Wages (Form W-2, Example Co)                      21,000
+  Line 1z  Total wages                                        21,000
+  Line 2b  Taxable interest                                        0
+  Line 3b  Ordinary dividends                                      0
+  Line 7   Capital gain or (loss)                                  0
+  Line 9   Total income                                       21,000
+  Line 11  Adjusted gross income                              21,000
+  Line 12  Standard deduction                                 21,900
+  Line 15  Taxable income                                          0
+
+Tax and credits
+  Line 16  Tax                                                     0
+  Line 18  Add lines 16 and 17                                     0
+  Line 19  Child tax credit / credit for other dependents          0
+  Line 22  Subtract line 21 from line 18                           0
+  Line 24  Total tax                                               0
+
+Payments
+  Line 25a Federal income tax withheld (Form W-2)                  640
+  Line 27  Earned income credit (EIC)
+  Line 28  Additional child tax credit (Schedule 8812)           2,775
+  Line 33  Total payments                                      3,415
+
+Refund
+  Line 34  Overpaid                                            3,415
+
+Schedules and forms attached: Schedule 8812.
+No investment income. No self-employment income. No Marketplace coverage.

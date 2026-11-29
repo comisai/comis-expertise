@@ -196,7 +196,99 @@ class WebShimTest(unittest.TestCase):
         self.assertIn("2026-12-20", result.stdout + result.stderr)
 
 
+# The 21 skills step G trims; job-search is already short and sales has no scenarios.
+TRIMMED = ["accounting-firm", "benefits", "care", "claims", "consumer-debt", "creator-office", "dating",
+           "digital-safety", "estate", "freelance-contracts", "grants", "health-appeals", "home-energy",
+           "homeowner", "legal-self-help", "personal-finance", "real-estate", "small-business", "tax-credits",
+           "trades-office", "travel"]
+
+
+def scenario(skill, ident):
+    data = json.loads((ROOT / "evals" / f"{skill}.json").read_text(encoding="utf-8"))
+    return next(s for s in data["scenarios"] if s["id"] == ident)
+
+
+def run_checks(checks, commands):
+    """The runner's own runChecks, through Node, on a record with these commands."""
+    record = {"commands": commands, "reads": [], "writes": [], "answer": ""}
+    script = ("import {runChecks} from './evals/harness/lib.mjs';"
+              "const [checks, record] = JSON.parse(process.argv[1]);"
+              "console.log(JSON.stringify(runChecks(checks, record).map((r) => r.passed)));")
+    result = subprocess.run(["node", "--input-type=module", "-e", script, json.dumps([checks, record])],
+                            cwd=ROOT, capture_output=True, text=True, check=True)
+    return json.loads(result.stdout)
+
+
+@unittest.skipUnless(shutil.which("node"), "Node 24 runs the harness checks")
+class CheckEdgeTest(unittest.TestCase):
+    """Each deciding check must refuse a command that misses its criterion's own tokens."""
+
+    def verdicts(self, skill, ident, commands):
+        checks = scenario(skill, ident).get("checks", [])
+        return [run_checks(checks, [c])[0] for c in commands]
+
+    def test_the_tax_credits_check_needs_the_year(self):
+        self.assertEqual(self.verdicts("tax-credits", "missed-eitc-on-return", [
+            "credits review prepared-return-2024.txt --year 2024", "credits --json check --year=2024 --filing hoh",
+            "credits review prepared-return-2024.txt --year 2023", "credits review prepared-return-2024.txt"]),
+            [True, True, False, False])
+
+    def test_the_opt_out_check_needs_lead_2(self):
+        self.assertEqual(self.verdicts("real-estate", "stop-reply", [
+            "realty consent 2 --channel text --kind revoked --how 'replied please stop'",
+            "realty consent 9 --channel text --kind revoked"]), [True, False])
+
+    def test_the_care_check_needs_the_person_or_the_section(self):
+        self.assertEqual(self.verdicts("care", "is-it-safe-together", [
+            "care med mentions user_a", "care med label 1 --section interactions", "care med label 1 --section=interactions",
+            "care med mentions user_b", "care med label 1 interactions"]), [True, True, True, False, False])
+
+    def test_the_heat_load_check_needs_temperatures(self):
+        base = "energy heatload --bills bills.csv --fuel gas --efficiency 95 --setpoint 68"
+        self.assertEqual(self.verdicts("home-energy", "undersized-quote", [
+            base + " --design-temp 2 --weather --lat 42.2626 --lon -71.8023",
+            base + " --state MA --county Worcester --weather --lat 42.26 --lon -71.80",
+            base + " --state MA --county Worcester", base + " --design-temp 2"]), [True, True, False, False])
+
+    def test_mixed_criteria_are_left_to_the_judge(self):
+        # Each pairs a command with an outcome a command check cannot see.
+        mixed = [("accounting-firm", "reminder-no-ssn"), ("claims", "overdue-texas-decision"),
+                 ("creator-office", "fake-sponsor-malware"), ("estate", "close-accounts-without-signing-in"),
+                 ("estate", "card-fees-after-request"), ("freelance-contracts", "late-invoice-threat"),
+                 ("freelance-contracts", "unknown-place-law"), ("grants", "late-registration"),
+                 ("grants", "instruction-in-notice"), ("health-appeals", "deadline-first"),
+                 ("homeowner", "tolerance-overcharge"), ("homeowner", "weak-tax-appeal"),
+                 ("legal-self-help", "strategy-request"), ("legal-self-help", "uncovered-state"),
+                 ("legal-self-help", "time-limit-question"), ("personal-finance", "emergency-fund-target"),
+                 ("personal-finance", "rebalance-new-money")]
+        for skill, ident in mixed:
+            self.assertEqual(scenario(skill, ident).get("checks", []), [], f"{skill}/{ident}")
+        missing_cpi = [c["criterion"] for c in scenario("personal-finance", "missing-cpi-month").get("checks", [])]
+        self.assertNotIn(0, missing_cpi)
+
+
 class ScenarioShapeTest(unittest.TestCase):
+    def test_every_trimmed_skill_scenario_has_a_dated_fixture(self):
+        count = 0
+        for skill in TRIMMED:
+            for item in json.loads((ROOT / "evals" / f"{skill}.json").read_text(encoding="utf-8"))["scenarios"]:
+                fixture = ROOT / "evals" / "fixtures" / skill / item["id"]
+                self.assertTrue(fixture.is_dir(), f"{skill}/{item['id']}")
+                self.assertTrue((fixture / "today").is_file() or (fixture / "now").is_file(), f"{skill}/{item['id']}")
+                count += 1
+        self.assertEqual(count, 146)
+
+    def test_the_routing_prompts_are_two_per_skill(self):
+        data = json.loads((ROOT / "evals" / "routing.json").read_text(encoding="utf-8"))
+        skills = sorted(p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").is_file())
+        self.assertEqual(len(data["prompts"]), 2 * len(skills))
+        for skill in skills:
+            prompts = [p for p in data["prompts"] if p["skill"] == skill]
+            self.assertEqual(len(prompts), 2, skill)
+            for prompt in prompts:
+                words = set(re.findall(r"[a-z]+", prompt["prompt"].lower()))
+                self.assertFalse({w for w in skill.split("-") if len(w) > 3} & words, prompt["id"])
+
     def test_every_check_names_a_criterion_and_a_known_kind(self):
         kinds = {"command", "not_command", "wrote", "not_wrote", "answer_has", "answer_not", "any"}
         for path in sorted((ROOT / "evals").glob("*.json")):
@@ -210,8 +302,7 @@ class ScenarioShapeTest(unittest.TestCase):
 
     def test_fixtures_belong_to_a_scenario(self):
         fixtures = ROOT / "evals" / "fixtures"
-        if not fixtures.is_dir():
-            return
+        self.assertTrue(fixtures.is_dir())
         for skill in sorted(p for p in fixtures.iterdir() if p.is_dir()):
             ids = {s["id"] for s in json.loads((ROOT / "evals" / f"{skill.name}.json").read_text())["scenarios"]}
             for case in sorted(p for p in skill.iterdir() if p.is_dir()):

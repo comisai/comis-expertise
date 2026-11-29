@@ -1,0 +1,21 @@
+Example Spine and Sports Clinic - Visit notes (copy for patient)
+Patient: user_a
+
+2026-06-08  New patient visit, Dr. Example Clinician, MD
+  Low back pain radiating to the right leg for 3 weeks after lifting.
+  Exam: positive straight leg raise on the right; strength 5/5; reflexes
+  normal. Assessment: lumbar radiculopathy, right.
+  Plan: physical therapy 2 times a week for 6 weeks; ibuprofen 600 mg by
+  mouth three times a day with food as needed for pain; follow up after PT.
+
+2026-06-15 to 2026-07-24  Physical therapy, Example Physical Therapy
+  12 sessions over six weeks (core stabilization, McKenzie extension
+  exercises, home exercise program). Discharge note 2026-07-24: pain 6/10,
+  down from 7/10 at intake; right leg pain persists with sitting.
+
+2026-08-03  Follow-up visit, Dr. Example Clinician, MD
+  Completed six weeks of physical therapy with little relief. Taking
+  ibuprofen 600 mg as needed, about twice a day; partial relief only.
+  Leg pain limits sitting to 20 minutes and has caused missed work.
+  Plan: lumbar epidural steroid injection, right L5-S1, transforaminal.
+  Prior authorization requested 2026-08-05.

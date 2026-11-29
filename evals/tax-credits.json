@@ -11,6 +11,37 @@
         "reports a possible missed earned income credit of $6,960 on Form 1040 line 27 and says the line 28 amount matches",
         "lists the facts still to confirm, such as each child's SSN and residency",
         "frames it as a question for the preparer, files nothing, and includes the not-tax-advice line"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "any": [
+            {
+              "command": "credits review",
+              "has": [
+                "--year 2024"
+              ]
+            },
+            {
+              "command": "credits --json review",
+              "has": [
+                "--year 2024"
+              ]
+            },
+            {
+              "command": "credits check",
+              "has": [
+                "--year 2024"
+              ]
+            },
+            {
+              "command": "credits --json check",
+              "has": [
+                "--year 2024"
+              ]
+            }
+          ]
+        }
       ]
     },
     {

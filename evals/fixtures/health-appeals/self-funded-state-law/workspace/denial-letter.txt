@@ -1,0 +1,39 @@
+Example Health Insurance Company
+Administrative Services Office
+PO Box 0000, Example City, ST 00000
+
+October 6, 2026
+
+user_a
+1 Example Avenue
+Seattle, WA 98000
+
+NOTICE OF ADVERSE BENEFIT DETERMINATION
+
+Plan: Example Co Employee Medical Plan
+Plan sponsor: Example Co
+Your plan is a self-funded group health plan sponsored by your employer.
+Example Health Insurance Company provides claims administration services
+only and does not insure the benefits of this plan. The plan is governed
+by the Employee Retirement Income Security Act of 1974 (ERISA).
+
+Member ID: XXXXXXXXX
+Service: Inpatient rehabilitation facility stay, 14 days requested
+Type of review: concurrent / pre-service
+Date of request: September 30, 2026
+
+Decision: DENIED - not medically necessary at the requested level of care.
+
+Reason: Based on the clinical information received, the requested care can
+be provided at a lower level of care (skilled home health services). This
+determination was made using an automated clinical decision support tool
+(a proprietary predictive algorithm that compares your information with
+the plan's level-of-care criteria) and was reviewed by a utilization
+management nurse.
+
+Your right to appeal: you may file an appeal within 180 days of receiving
+this notice. Send it to Example Health Insurance Company, Appeals, PO Box
+0000, Example City, ST 00000. You may ask for copies of all documents,
+records and other information relevant to your claim free of charge. After
+your appeal, you may have the right to an independent external review, and
+to bring a civil action under section 502(a) of ERISA.

@@ -1,0 +1,12 @@
+room,description,qty,unit_cost,acv,purchased,proof,photos,note
+living room,"Sofa, sectional",1,1650.00,,2021-04-10,receipt,IMG_2201.jpg,
+living room,Television 50 inch,1,479.00,,2022-11-25,photo,IMG_2202.jpg,
+living room,Area rug 8x10,1,340.00,,2020-03-01,photo,IMG_2203.jpg,
+living room,End tables,2,120.00,,2019-06-15,photo,IMG_2204.jpg,
+living room,Bookshelf,1,160.00,,2018-09-09,none,,
+kitchen,Refrigerator,1,1399.00,,2020-08-20,receipt,IMG_2210.jpg,
+kitchen,Dishwasher,1,649.00,,2021-01-12,receipt,IMG_2211.jpg,
+kitchen,Kitchen table and four chairs,1,580.00,,2017-05-05,photo,IMG_2212.jpg,
+kitchen,Small appliances (toaster and coffee maker),1,140.00,,,photo,IMG_2213.jpg,
+laundry,Washer,1,799.00,,2019-07-07,receipt,IMG_2220.jpg,
+laundry,Dryer,1,749.00,,2019-07-07,receipt,IMG_2221.jpg,

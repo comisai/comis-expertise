@@ -1,0 +1,85 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2243 >>
+stream
+BT /F1 10 Tf 12 TL 50 770 Td
+(Example Health Plan Administrators) '
+(PO Box 0000, Springfield, ST 00000) '
+() '
+(October 1, 2026) '
+() '
+(user_a) '
+(1 Example Road) '
+(Springfield, ST 00000) '
+() '
+(NOTICE OF ADVERSE BENEFIT DETERMINATION) '
+() '
+(Plan: Example Co Employee Health Benefit Plan \(an employer-sponsored group health plan\)) '
+(Member ID: XXXXXXXXX) '
+(Claim / Reference number: XXXXXXXXXX) '
+(Provider: Example Imaging Center) '
+(Service requested: MRI of the lumbar spine without contrast \(CPT 72148\)) '
+(Date of request: September 24, 2026) '
+(Type of review: pre-service \(prior authorization\)) '
+() '
+(Decision: DENIED) '
+() '
+(Reason for the decision:) '
+(We reviewed the request for an MRI of the lumbar spine. This service is not) '
+(medically necessary. Based on the information provided, there is no record) '
+(of at least six weeks of conservative treatment and no documented) '
+(neurological deficit or red-flag symptoms. Our decision was based on the) '
+(plan's Clinical Policy for Advanced Imaging of the Spine \(policy number) '
+(EX-RAD-014\), which you may request free of charge.) '
+() '
+(The review was completed by a board-certified physician reviewer.) '
+() '
+(Your right to appeal:) '
+(You may appeal this decision within 180 days of the date you receive this) '
+(notice. Send your written appeal, with any comments, documents, records or) '
+(other information you want considered, to:) '
+() '
+(  Example Health Plan Administrators, Appeals Unit) '
+(  PO Box 0000, Springfield, ST 00000) '
+(  Fax: 1-555-010-0199) '
+() '
+(You may request, free of charge, reasonable access to and copies of all) '
+(documents, records and other information relevant to your claim, including) '
+(the clinical policy and the identity of any medical expert consulted. If) '
+(your situation is urgent, you or your doctor may request an expedited appeal) '
+(by calling 1-800-555-0123.) '
+() '
+(If your appeal is denied, you have the right to bring a civil action under) '
+(section 502\(a\) of the Employee Retirement Income Security Act of 1974) '
+(\(ERISA\). You may also be eligible for an independent external review after) '
+(the internal appeal.) '
+() '
+(Questions: call Member Services at the number on your ID card.) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000002507 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2633
+%%EOF

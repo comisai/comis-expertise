@@ -1,0 +1,4 @@
+google.com
+facebookmail.com
+netflix.com
+example-bank.com

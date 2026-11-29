@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/approximateTerm.json?term=warfarin+5+mg+tablet&maxEntries=4",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"approximateGroup\":{\"inputTerm\":null,\"candidate\":[{\"rxcui\":\"855332\",\"rxaui\":\"1472238\",\"score\":\"11.14182334280014\",\"rank\":\"1\",\"source\":\"MMSL\"},{\"rxcui\":\"855332\",\"rxaui\":\"1472238\",\"score\":\"11.14182334280014\",\"rank\":\"1\",\"source\":\"MMSL\"},{\"rxcui\":\"855312\",\"rxaui\":\"1464430\",\"score\":\"10.768869921512367\",\"rank\":\"3\",\"source\":\"MMSL\"},{\"rxcui\":\"855312\",\"rxaui\":\"1464430\",\"score\":\"10.768869921512367\",\"rank\":\"3\",\"source\":\"MMSL\"}]}}"
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://rxnav.nlm.nih.gov/REST/rxcui/861007/properties.json",
+ "match": "exact",
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"properties\":{\"rxcui\":\"861007\",\"name\":\"metformin hydrochloride 500 MG Oral Tablet\",\"synonym\":\"\",\"tty\":\"SCD\",\"language\":\"ENG\",\"suppress\":\"N\",\"umlscui\":\"\"}}"
+}

@@ -1,0 +1,8 @@
+{
+ "url": "https://cadataapi.state.gov/api/CountryTravelInformation/TH",
+ "match": "exact",
+ "status": 403,
+ "reason": "Forbidden",
+ "content_type": "text/html",
+ "body": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access this resource on this server.<P>\n</BODY>\n</HTML>\n"
+}

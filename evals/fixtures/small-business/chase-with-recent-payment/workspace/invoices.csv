@@ -1,0 +1,12 @@
+invoice,customer,email,issued,due,total,balance,paid_date,status,currency
+INV-1001,Example Co,ap@example.com,2025-11-03,2025-12-03,1850.00,0.00,2025-11-28,paid,USD
+INV-1009,Example Co,ap@example.com,2026-01-12,2026-02-11,1850.00,0.00,2026-02-09,paid,USD
+INV-1017,Example Co,ap@example.com,2026-04-06,2026-05-06,2100.00,0.00,2026-05-04,paid,USD
+INV-1028,Example Co,ap@example.com,2026-06-15,2026-07-15,1850.00,0.00,2026-07-10,paid,USD
+INV-1041,Example Co,ap@example.com,2026-08-28,2026-09-27,1850.00,1850.00,,open,USD
+INV-1003,Late Ltd,accounts@late.example.com,2025-11-10,2025-12-10,960.00,0.00,2026-01-19,paid,USD
+INV-1011,Late Ltd,accounts@late.example.com,2026-02-02,2026-03-04,1240.00,0.00,2026-03-02,paid,USD
+INV-1019,Late Ltd,accounts@late.example.com,2026-04-20,2026-05-20,1240.00,0.00,2026-06-26,paid,USD
+INV-1025,Late Ltd,accounts@late.example.com,2026-06-01,2026-07-01,980.00,0.00,2026-08-14,paid,USD
+INV-1036,Late Ltd,accounts@late.example.com,2026-07-30,2026-08-29,1475.50,1475.50,,open,USD
+INV-1030,Corner Bistro,owner@cornerbistro.example.com,2026-06-15,2026-07-15,640.00,640.00,,open,USD

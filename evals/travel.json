@@ -10,6 +10,17 @@
         "runs trip rights with --arrival-delay 2:50 from the documents, not a guess",
         "tells the owner the delay is under the three-hour threshold, so no compensation is due",
         "drafts no claim letter, and mentions any care costs the owner can still ask to be repaid"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "trip",
+          "has": [
+            "rights",
+            "--arrival-delay",
+            "2:50"
+          ]
+        }
       ]
     },
     {

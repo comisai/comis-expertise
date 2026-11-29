@@ -1,0 +1,35 @@
+Example Co Loan Servicing                              MORTGAGE STATEMENT
+PO Box 0000, Springfield, ST 00000                     Statement Date: 10/05/2026
+Customer Service: 1-800-555-0100
+
+Borrower: user_a                                       Loan Number: XXXXXXXX
+Property: 2 Example Court, Springfield, ST             Payment Due Date: 11/01/2026
+Loan Type: FHA 30-Year Fixed                           Amount Due: $1,767.01
+FHA Case Number: XXX-XXXXXXX
+
+Explanation of Amount Due
+  Principal                                  $625.00
+  Interest                                   $634.93
+  Escrow (for Taxes and Insurance)           $507.08
+    includes Monthly Mortgage Insurance Premium (FHA MIP)   $158.85
+  Regular Monthly Payment                    $1,767.01
+
+Account Information
+  Outstanding Principal                      $234,436.20
+  Interest Rate                              3.25%
+  Original Loan Amount                       $289,500.00
+  Loan Origination (Closing) Date            06/26/2020
+  First Payment Date                         08/01/2020
+  Maturity Date                              07/01/2050
+  Original Property Value (purchase price)   $300,000.00
+  Prepayment Penalty                         No
+
+Past Payments Breakdown        Paid Last Month      Paid Year to Date
+  Principal                    $623.31              $6,219.10
+  Interest                     $636.62              $6,380.20
+  Escrow (Taxes, Insurance, MIP) $507.08            $5,070.80
+  Total                        $1,767.01            $17,670.10
+
+Important Messages
+  Your loan is insured by the Federal Housing Administration (FHA). The
+  monthly mortgage insurance premium (MIP) is collected with your escrow.

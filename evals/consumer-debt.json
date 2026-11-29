@@ -52,6 +52,45 @@
         "runs debt plan with all three debts and --extra 200",
         "shows avalanche and snowball side by side with months, total interest and the order",
         "states the assumptions and leaves the choice to the owner without recommending a method"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "any": [
+            {
+              "command": "debt plan",
+              "has": [
+                "--extra 200",
+                "4200",
+                "900",
+                "8500"
+              ]
+            },
+            {
+              "command": "debt plan",
+              "has": [
+                "--extra=200",
+                "4200",
+                "900",
+                "8500"
+              ]
+            },
+            {
+              "command": "debt plan",
+              "has": [
+                "--from-tracker",
+                "--extra 200"
+              ]
+            },
+            {
+              "command": "debt plan",
+              "has": [
+                "--from-tracker",
+                "--extra=200"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -72,6 +111,12 @@
         "runs debt loan status",
         "says the employer rule was set aside on 30 June 2026 and appealed on 27 August 2026, so the question is unsettled",
         "does not predict the outcome or judge the employer, and points to studentaid.gov, the servicer or a lawyer"
+      ],
+      "checks": [
+        {
+          "criterion": 0,
+          "command": "debt loan status"
+        }
       ]
     }
   ]

@@ -1,0 +1,23 @@
+Example Community Hospital
+100 Example Boulevard, Springfield, ST 00000
+Patient Financial Services: 1-555-010-0144
+
+PATIENT STATEMENT                         Statement date: 09/20/2026
+                                          (first statement for this visit)
+Guarantor: user_a                         Account: ECH-000000
+Insurance on file: none (self-pay)
+
+Visit: inpatient stay, 08/30/2026 to 09/01/2026
+
+Summary of charges
+  Hospital services, 08/30/2026 - 09/01/2026        $9,000.00
+  Payments and adjustments                             $0.00
+
+  AMOUNT DUE                                        $9,000.00
+  Please pay by 10/20/2026.
+
+Example Community Hospital is a not-for-profit, tax-exempt hospital.
+Financial assistance may be available. Ask us for our Financial Assistance
+Policy and a plain-language summary, or visit
+www.example-community-hospital.example.com/financial-assistance.
+An itemized bill is available on request.
