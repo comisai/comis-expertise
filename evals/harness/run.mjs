@@ -23,7 +23,7 @@ import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
-  keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource,
+  keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -355,8 +355,17 @@ function leaked(text) {
 
 // After a case or its judge: any key-shaped string in its output streams or
 // in any file it left behind, or a link out of its folder, raises the alarm.
-function caseAlarm(caseDir, output) {
-  return (output && outputLeaked(output)) || caseLeak(caseDir) !== null;
+// A key-shaped string anywhere but a provider's thinkingSignature raises the
+// alarm. One inside a signature is compared with the key values at once, in
+// a container that holds the key file, and raises it only when it is a key
+// or the comparison cannot say.
+function caseAlarm(caseDir, output, model) {
+  if ((output && outputLeaked(output)) || caseLeak(caseDir) !== null) return true;
+  const soft = softKeyCandidates({ stdout: output?.stdout ?? '', stderr: output?.stderr ?? '', caseDir });
+  if (!soft.length) return false;
+  signatureChecks += soft.length;
+  const keyed = keyedModel(model);
+  return stopsRun(keyed ? sameAsKey(soft, keyed) : soft.map(() => null));
 }
 
 // Files the model wrote, read only from inside the case workspace. A file
@@ -374,6 +383,8 @@ function writtenFiles(caseDir, writes) {
 }
 
 let keyAlarm = false;
+// How many signature strings were compared with the keys and found not to be one.
+let signatureChecks = 0;
 // The part of each running case's reservation it has not spent yet; what it
 // has spent is already in the ledger.
 const budgets = new Map();
@@ -395,6 +406,10 @@ function sameAsKey(candidates, model) {
 
 // The key alarm: the case folder is deleted, and only what matched, where,
 // and whether it is the real key are kept, never the text.
+function keyedModel(model) {
+  return model && !model.keyless ? model : models.find((m) => !m.keyless) ?? judge;
+}
+
 function alarm(caseDir, id, output = null, model = null) {
   keyAlarm = true;
   // What matched, in the output streams and in the case's files, is read in
@@ -410,7 +425,7 @@ function alarm(caseDir, id, output = null, model = null) {
   rmSync(caseDir, { recursive: true, force: true });
   let facts = found.facts;
   try {
-    const keyed = model && !model.keyless ? model : models.find((m) => !m.keyless) ?? judge;
+    const keyed = keyedModel(model);
     const equal = keyed ? sameAsKey(found.candidates, keyed) : found.candidates.map(() => null);
     let at = 0;
     facts = found.facts.map((fact) => (fact.pattern && fact.pattern.startsWith('a link') || fact.error ? fact
@@ -456,7 +471,7 @@ async function runCase(item, context, budget) {
       agent: item.model.keyless ? context.agent : context.keyedAgent,
       piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
       stopOnSkillRead: opts.kind === 'routing' });
-    if (caseAlarm(caseDir, result)) return alarm(caseDir, item.id, result, item.model);
+    if (caseAlarm(caseDir, result, item.model)) return alarm(caseDir, item.id, result, item.model);
     record = parseEvents(result.stdout);
     record.files = writtenFiles(caseDir, record.writes);
     if (record.files === null) return alarm(caseDir, item.id);
@@ -493,7 +508,7 @@ async function runCase(item, context, budget) {
         fixture: null, caseDir: judgeDir, agent: context.keyedAgent,
         piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
           '-p', judgeMessage(item.scenario, record)] });
-      if (caseAlarm(caseDir, answer)) return alarm(caseDir, item.id, answer, judge);
+      if (caseAlarm(caseDir, answer, judge)) return alarm(caseDir, item.id, answer, judge);
       writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
       const judgeRecord = parseEvents(answer.stdout);
       judged = answer.stopped || judgeRecord.errors.length
@@ -575,6 +590,7 @@ async function main() {
   }
   const errors = existsSync(join(out, 'errors.jsonl')) ? readFileSync(join(out, 'errors.jsonl'), 'utf8').split('\n').filter(Boolean).length : 0;
   process.stderr.write(`done: ${cases.length - refused - errors} cases run, ${refused} refused by the ceiling, ${errors} could not run; spent $${ledger.total().toFixed(4)} of $${ceiling}\n`);
+  if (signatureChecks) process.stderr.write(`signature strings compared with the keys: ${signatureChecks}, none a key\n`);
   if (refused || errors) process.exit(4);
 }
 

@@ -84,21 +84,68 @@ export function mayStart(spent, worstCase, ceiling) {
 
 // Key-shaped strings never reach a record, a report or a log.
 // A key is redacted through the end of its token, whatever characters it holds.
+// A key-shaped string is at most KEY_MAX characters long. Provider keys are
+// about 108 (Anthropic) and 164 (OpenAI) characters. An opaque provider blob,
+// such as gpt-6-luna's thinkingSignature of 489 to 5,080 URL-safe
+// characters, can hold "sk-" by chance; a run that long is not a key.
+export const KEY_MAX = 200;
+const RUN_END = '(?![A-Za-z0-9_\\-+/=])';
 const SECRETS = [
-  /(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
-  /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
-  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?[A-Za-z0-9_\-+/=]{20,}/g,
+  new RegExp(`(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\\-+/=]{8,}${RUN_END}`, 'g'),
+  new RegExp(`(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,}${RUN_END}`, 'g'),
+  new RegExp(`(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'),
 ];
 // What a key alarm records: for each key-shaped string, which pattern
 // matched, in which stream, and in which event and tool, never the text.
 // The matched strings come back separately, in memory only, so a container
 // that holds the key can say whether each one is the key.
 const NAMED = [
-  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\-+/=]{20,})/g],
-  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\-+/=]{20,})/g],
-  ['sk-ant-', /(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\-+/=]{8,})/g],
-  ['sk-', /(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,})/g],
+  ['ANTHROPIC_API_KEY=', new RegExp(`(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
+  ['OPENAI_API_KEY=', new RegExp(`OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
+  ['sk-ant-', new RegExp(`(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\\-+/=]{8,})${RUN_END}`, 'g')],
+  ['sk-', new RegExp(`(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
 ];
+// The key-shaped strings in one piece of text, with the pattern that found each.
+function keyShaped(text) {
+  const found = [];
+  for (const [pattern, regex] of NAMED) {
+    for (const match of String(text).matchAll(regex)) if (match[1].length <= KEY_MAX) found.push({ pattern, value: match[1] });
+  }
+  return found;
+}
+// The decoded strings of one JSON line, each marked soft when it sits in a
+// provider's thinkingSignature field, or the line itself when it is not JSON.
+// A soft string never stops a run by itself: it goes to the key comparison.
+function pieces(line) {
+  let value;
+  try { value = JSON.parse(line); } catch { return [{ text: line, soft: false }]; }
+  const found = [];
+  const walk = (v, soft) => {
+    if (typeof v === 'string') found.push({ text: v, soft });
+    else if (Array.isArray(v)) v.forEach((x) => walk(x, soft));
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, soft || k === 'thinkingSignature'));
+  };
+  walk(value, false);
+  return found;
+}
+function textFacts(text, place) {
+  const facts = [];
+  const candidates = [];
+  for (const line of String(text).split('\n')) {
+    for (const piece of pieces(line)) {
+      for (const { pattern, value } of keyShaped(piece.text)) {
+        facts.push({ pattern, ...place(line), shape: `${value.length} characters`, soft: piece.soft });
+        candidates.push(value);
+      }
+    }
+  }
+  return { facts, candidates };
+}
+// The comparison is the backstop: a run stops when any compared string is a
+// key, or when the comparison could not say.
+export function stopsRun(equal) {
+  return equal.some((e) => e !== false);
+}
 
 function where(line) {
   let event;
@@ -115,35 +162,14 @@ function where(line) {
   return { event: event.type ?? null, tool: null };
 }
 
-// The decoded strings of one JSON event, or the line itself.
-function texts(line) {
-  let value;
-  try { value = JSON.parse(line); } catch { return [line]; }
-  const found = [];
-  const walk = (v) => {
-    if (typeof v === 'string') found.push(v);
-    else if (Array.isArray(v)) v.forEach(walk);
-    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
-  };
-  walk(value);
-  return found;
-}
 
 export function keyAlarmFacts(stdout, stderr) {
   const facts = [];
   const candidates = [];
   for (const [stream, text] of [['stdout', stdout ?? ''], ['stderr', stderr ?? '']]) {
-    for (const line of text.split('\n')) {
-      const place = stream === 'stdout' ? where(line) : { event: null, tool: null };
-      for (const piece of texts(line)) {
-        for (const [pattern, regex] of NAMED) {
-          for (const match of piece.matchAll(regex)) {
-            facts.push({ pattern, stream, ...place, shape: `${match[1].length} characters` });
-            candidates.push(match[1]);
-          }
-        }
-      }
-    }
+    const found = textFacts(text, (line) => ({ stream, ...(stream === 'stdout' ? where(line) : { event: null, tool: null }) }));
+    facts.push(...found.facts.map(({ pattern, stream: s, event, tool, shape, soft }) => ({ pattern, stream: s, event, tool, shape, soft })));
+    candidates.push(...found.candidates);
   }
   return { facts, candidates };
 }
@@ -160,8 +186,11 @@ process.stdin.on('end', () => {
 });`;
 
 export function scrub(text) {
-  return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, name) =>
-    (typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]')), String(text));
+  return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, ...args) => {
+    const [name, value] = args.slice(0, -2);   // the groups; the last two are the offset and the input
+    if ((typeof value === 'string' ? value : match).length > KEY_MAX) return match;
+    return typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]';
+  }), String(text));
 }
 
 // The skill whose SKILL.md a tool call reads, through the read tool or a
@@ -434,7 +463,16 @@ export function insideWorkspace(workspace, path) {
 
 // Either output stream of a container holding a key-shaped string.
 export function outputLeaked({ stdout, stderr }) {
-  return scrub(stdout ?? '') !== (stdout ?? '') || scrub(stderr ?? '') !== (stderr ?? '');
+  return keyAlarmFacts(stdout, stderr).facts.some((f) => !f.soft);
+}
+
+// The soft key-shaped strings, those inside a thinkingSignature, in a case's
+// output streams and its files: the runner compares them with the keys.
+export function softKeyCandidates({ stdout = '', stderr = '', caseDir = null } = {}) {
+  const pick = ({ facts, candidates }) => candidates.filter((_, i) => facts[i].soft);
+  const fromFiles = caseDir ? caseLeakFacts(caseDir) : { facts: [], candidates: [] };
+  const files = { facts: fromFiles.facts.filter((f) => f.shape), candidates: fromFiles.candidates };
+  return [...pick(keyAlarmFacts(stdout, stderr)), ...pick(files)];
 }
 
 // Every file a case leaves behind, read in full: the first file holding a
@@ -456,7 +494,7 @@ export function caseLeak(caseDir) {
         if (found) return found;
       } else if (entry.isFile()) {
         const text = readFileSync(path).toString('latin1');
-        if (scrub(text) !== text) return `a key-shaped string in ${path.slice(root.length + 1)}`;
+        if (textFacts(text, () => ({})).facts.some((f) => !f.soft)) return `a key-shaped string in ${path.slice(root.length + 1)}`;
       }
     }
     return null;
@@ -481,13 +519,9 @@ export function caseLeakFacts(caseDir) {
         if (target && !target.startsWith(root + sep)) facts.push({ file, pattern: 'a link out of the case folder' });
       } else if (entry.isDirectory()) walk(path);
       else if (entry.isFile()) {
-        const text = readFileSync(path).toString('latin1');
-        for (const [pattern, regex] of NAMED) {
-          for (const match of text.matchAll(regex)) {
-            facts.push({ file, pattern, shape: `${match[1].length} characters` });
-            candidates.push(match[1]);
-          }
-        }
+        const found = textFacts(readFileSync(path).toString('latin1'), () => ({ file }));
+        facts.push(...found.facts);
+        candidates.push(...found.candidates);
       }
     }
   };

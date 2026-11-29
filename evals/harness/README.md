@@ -58,7 +58,12 @@ describes.
    the final answer and the provider's usage, under `<out>/cases/<case>/`.
    After a case and after its judge, both output streams and every file in
    the case folder are read in full: a key-shaped string anywhere, or a link
-   out of the folder, stops the run and keeps nothing from that case.
+   out of the folder, stops the run and keeps nothing from that case. A
+   key-shaped string is at most 200 characters long. One inside a
+   provider's `thinkingSignature` (gpt-6-luna's encrypted reasoning, which
+   can hold `sk-` by chance) is compared at once with the key values, in a
+   container that holds the key file, and stops the run only if it is a key
+   or the comparison cannot say. Any string equal to a key stops the run.
 8. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
 
 A routing case lists all skills and stops at the first `SKILL.md` the model
