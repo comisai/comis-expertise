@@ -180,8 +180,11 @@ function startNetwork() {
     docker(['network', 'connect', '--alias', 'egress', network, `${run}-egress`]);
     // A proxy that did not start fails the run before any case spends.
     spawnSync('sleep', ['3']);
-    if (docker(['inspect', '--format', '{{.State.Running}}', `${run}-egress`]) !== 'true')
-      throw new Error(`The egress proxy did not start: ${scrub(docker(['logs', '--tail', '20', `${run}-egress`], { allowFail: true }))}`);
+    if (docker(['inspect', '--format', '{{.State.Running}}', `${run}-egress`]) !== 'true') {
+      const logs = spawnSync('docker', ['logs', '--tail', '30', `${run}-egress`], { encoding: 'utf8' });
+      const state = docker(['inspect', '--format', 'exit {{.State.ExitCode}} {{.State.Error}}', `${run}-egress`], { allowFail: true });
+      throw new Error(`The egress proxy did not start (${state}): ${scrub(`${logs.stdout}${logs.stderr}`).slice(-3000)}`);
+    }
   }
 }
 
