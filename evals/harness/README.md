@@ -15,6 +15,7 @@ skill, and no skill import carries it.
 | `egress/squid.conf` | The egress proxy's allowlist |
 | `keyproxy/proxy.mjs` | The key proxy: the only container that holds the provider keys |
 | `keyproxy-proof.mjs` | A keyless proof, with fake keys, that a case container holds no key and the key proxy adds it |
+| `keysearch-proof.mjs` | A keyless proof, with fake key files, that the real-key search finds a key inside a long string, reads every key file, and prints only booleans |
 | `case-entry.sh` | Runs in each case container: Pi's agent folder, the fixture's setup, then Pi |
 | `py/sitecustomize.py` | Serves a case's recorded web answers and fixed date to the skill's commands |
 | `try-fixture` | Builds one fixture without a model, records its web answers, and runs a command in it |
