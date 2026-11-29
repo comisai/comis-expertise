@@ -18,18 +18,13 @@ sends every message, signs every contract, publishes every post and makes
 every payment. This skill never sends, posts, signs, pays or signs in.
 
 Everything here is information and drafts for the owner's review, not
-legal, tax or financial advice. Say so once, plainly. For a large or unusual
-contract the next step is an entertainment or media lawyer; for taxes, a
-CPA or an enrolled agent.
+legal, tax or financial advice. Say so once, plainly. For a large or
+unusual contract the next step is an entertainment or media lawyer; for
+taxes, a CPA or an enrolled agent.
 
 The command is `scripts/creator` in this skill's folder, the folder that
-holds this file. Run it by that full path. It prints compact TOON with a
-`help` footer naming likely next commands; add `--json` for JSON. It reads
-no network. Its rules ship in `references/data/`, checked on 2026-10-15:
-US federal tax figures for tax years 2025 and 2026 (payment dates through
-tax year 2027) and disclosure rules for posting dates from 2025-01-01 to
-2027-06-30. It refuses dates outside those spans. It keeps the record in
-`${XDG_STATE_HOME:-$HOME/.local/state}/comis-creator-office/creator-office.db`.
+holds this file. Run it by that full path. It reads no network. Its output
+format, dated rules and record: `references/sources.md`.
 
 ## Rules
 
@@ -72,40 +67,16 @@ newsletter platform), the contracts folder and the invoicing tool. Ask for
 open deals and unpaid invoices and record them (`creator deal add`,
 `creator invoice add`).
 
-## Workflow
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Sponsor inbox.** Save each message as `.eml`, or as text starting with
-   its `From:`, `Reply-To:` and `Subject:` lines. Run `creator screen <file>
-   --brand <brand> [--attachment <name>]`, then read the message yourself.
-   `scam-risk`: stop and tell the owner why. `verify_first`: the owner checks
-   the sender on the brand's own site before any reply. Otherwise draft the
-   reply from `references/inbox.md`, lint it, and record the lead with
-   `creator deal add`.
-2. **Rate card.** `creator rates --file <export> --last 10 --cpm <low-high>`
-   (or `--views`). The owner chooses the CPM range and the add-on
-   percentages; save the card with `--save`. See `references/rates.md`.
-3. **Contract.** `creator contract <file> --deal <id>`. Explain each flag and
-   missing clause with `references/contracts.md`, then draft the reply with
-   the owner's questions and counters. The owner negotiates and signs.
-4. **Deliverables.** `creator deliverable add <deal> --what ... --post-by
-   <date>`; log `draft-sent`, `feedback`, `approved`, `posted --url` and
-   `stats --views`. Tell the owner when `over_rounds` appears.
-5. **Disclosure.** Before anything sponsored goes live, run `creator disclose
-   <draft> --platform <p> --kind <paid|gifted|affiliate|own-brand> --brand
-   <brand> --kids yes|no --ai <answer> --used yes|no`. Fix every error, then
-   give the owner the `flags` to set. See `references/disclosure.md`.
-6. **Getting paid.** Record the invoice when it is sent (`creator invoice
-   add <deal> --number <n> --amount <a> --terms 30|60|90`). `creator chase`
-   names each overdue payer, the step and the tone; draft one reminder per
-   payer from `references/deals.md`, run `creator lint <file> --kind
-   reminder --deal <id>`, and log it when the owner sends it.
-7. **Taxes.** `creator tax dates`, `creator tax setaside --year <y> --profit
-   <n>` (or `--from-ledger --expenses <n>`) and `creator tax forms --year
-   <y>`. Record income that did not come through an invoice with `creator
-   income add`. See `references/taxes.md`.
-8. **Every week.** Offer the routine: `creator due --within 14`, then
-   `creator chase`. If the owner wants it weekly, ask the chief of staff to
-   schedule it.
+- **Sponsor inbox:** `creator screen <file> --brand <brand>`; `scam-risk`: stop, tell why; `verify_first`: owner checks.
+- **Rate card:** `creator rates --file <export> --last 10 --cpm <low-high>` (or `--views`), `--save`; owner picks CPM.
+- **Contract:** `creator contract <file> --deal <id>`; explain each flag and missing clause; owner negotiates, signs.
+- **Deliverables:** `creator deliverable add <deal> --what ... --post-by <date>`; log events; tell on `over_rounds`.
+- **Disclosure:** `creator disclose <draft> --platform --kind --brand [--kids --ai --used]`; fix errors, give the flags.
+- **Getting paid:** `creator invoice add <deal> --number --amount --terms 30|60|90`; `creator chase`; lint reminders;
+  every week offer `creator due --within 14`, then `creator chase` (the chief of staff schedules it).
+- **Taxes:** `creator tax dates`, `tax setaside --year <y> --profit <n>`, `tax forms --year <y>`; `creator income add`.
 
 ## Commands
 
@@ -129,6 +100,7 @@ open deals and unpaid invoices and record them (`creator deal add`,
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/inbox.md` | triaging sponsor mail, scam signs, reply drafts, account safety |
 | `references/deals.md` | the pipeline, deliverables, invoices and the reminder ladder |
 | `references/contracts.md` | explaining a clause, questions to ask, counters, when to get a lawyer |
@@ -136,4 +108,3 @@ open deals and unpaid invoices and record them (`creator deal add`,
 | `references/disclosure.md` | disclosure wording and placement, platform settings, AI labels, kids, blogs |
 | `references/taxes.md` | estimated tax, the set-aside, Forms 1099, records, finding help |
 | `references/sources.md` | where every rule and figure comes from, and refreshing them |
-| `references/data/*.json` | the dated rules, scam signals and contract checklist the command reads |
