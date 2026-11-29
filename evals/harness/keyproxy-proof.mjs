@@ -63,7 +63,11 @@ try {
   const result = docker(args);
   const output = `${result.stdout}${result.stderr}`;
   const section = (name) => (output.split(`== ${name}\n`)[1] ?? '').split('\n== ')[0];
-  check(!output.includes(FAKE.anthropic) && !output.includes(FAKE.openai), 'no fake key in printenv, env or /proc/*/environ of the case container');
+  // The fake upstream echoes the headers it received, so only the environment sections are searched.
+  const environment = ['printenv', 'env', 'proc'].map(section).join('\n');
+  check(environment.length > 0 && !environment.includes(FAKE.anthropic) && !environment.includes(FAKE.openai),
+    'no fake key in printenv, env or /proc/*/environ of the case container');
+  check(!environment.includes('FAKE'), 'no part of a fake key in the case environment');
   check(/ANTHROPIC_API_KEY=the-key-proxy-holds-the-key/.test(section('printenv')), 'the case holds only the placeholder');
   check(section('proc').length > 0, '/proc/*/environ was read');
   const anthropic = JSON.parse(section('anthropic').trim() || '{}');
