@@ -15,6 +15,7 @@ skill, and no skill import carries it.
 | `egress/squid.conf` | The egress proxy's allowlist |
 | `keyproxy/proxy.mjs` | The key proxy: the only container that holds the provider keys |
 | `keyproxy-proof.mjs` | A keyless proof, with fake keys, that a case container holds no key and the key proxy adds it |
+| `keysearch-proof.mjs` | A keyless proof, with fake key files, that the real-key search finds a key inside a long string, reads every key file, and prints only booleans |
 | `case-entry.sh` | Runs in each case container: Pi's agent folder, the fixture's setup, then Pi |
 | `py/sitecustomize.py` | Serves a case's recorded web answers and fixed date to the skill's commands |
 | `try-fixture` | Builds one fixture without a model, records its web answers, and runs a command in it |
@@ -58,7 +59,16 @@ describes.
    the final answer and the provider's usage, under `<out>/cases/<case>/`.
    After a case and after its judge, both output streams and every file in
    the case folder are read in full: a key-shaped string anywhere, or a link
-   out of the folder, stops the run and keeps nothing from that case.
+   out of the folder, stops the run and keeps nothing from that case. A
+   key-shaped string is at most 200 characters long, and one inside a
+   provider's `thinkingSignature` (gpt-6-luna's encrypted reasoning, which
+   can hold `sk-` by chance) is not key-shaped. Behind that shape check,
+   the real-key search reads both streams and every file of the case whole
+   and looks for every key value of the run anywhere inside them, in a
+   container that holds every key file and prints only true, false or null.
+   A key value anywhere, or a search that cannot say, stops the run before
+   anything from the case is saved. A re-judge searches the earlier record
+   the same way.
 8. **Pi's version.** The run stops unless the image's Pi is 1.7.0.
 
 A routing case lists all skills and stops at the first `SKILL.md` the model
