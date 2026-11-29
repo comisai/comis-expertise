@@ -174,6 +174,22 @@ class DuplicateTest(unittest.TestCase):
         }))
         self.assertEqual(self.pair(results, "home-energy", "lawn-care")["share"], 1.0)
 
+    def test_a_name_inside_a_longer_word_is_not_neutral(self):
+        # "alphaonly3" is its own word, not the skill name "alpha" followed by "only3".
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": " ".join(words("alphaonly", 40))},
+            "bravo": {"SKILL.md": " ".join(words("bravoonly", 40))},
+        }))
+        self.assertEqual(results, [])
+
+    def test_nested_references_count_too(self):
+        shared = " ".join(words("w", 200))
+        results = check.duplicates(self.skills({
+            "alpha": {"SKILL.md": " ".join(words("a", 200)), "references/terms/psa.md": shared},
+            "bravo": {"SKILL.md": " ".join(words("b", 200)), "references/terms/psa.md": shared},
+        }))
+        self.assertEqual(self.pair(results, "alpha", "bravo")["level"], "fail")
+
     def test_references_count_but_excluded_files_are_ignored(self):
         shared = " ".join(words("w", 200))
         own = lambda prefix: " ".join(words(prefix, 200))

@@ -205,15 +205,18 @@ DUPLICATE_FAIL, DUPLICATE_WARN = 0.40, 0.20
 
 
 def skill_words(directory: Path) -> list[str]:
-    """SKILL.md and the top-level references/*.md except sources.md, lowercase,
-    word characters only, with the skill's own name and its words neutral.
-    Licences, scripts and data files are left out: the shared core is the same
-    in every skill on purpose."""
-    paths = [directory / "SKILL.md"] + sorted(p for p in (directory / "references").glob("*.md")
-                                              if p.name != "sources.md")
+    """SKILL.md and every .md under references/ except sources.md and
+    references/data/, lowercase, word characters only, with the skill's own
+    name and its words neutral where they stand as whole words. Licences,
+    scripts and data files are left out: the shared core is the same in every
+    skill on purpose."""
+    references = directory / "references"
+    paths = [directory / "SKILL.md"] + sorted(
+        p for p in references.rglob("*.md")
+        if p.name != "sources.md" and "data" not in p.relative_to(references).parts[:-1])
     text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in paths if p.is_file()).lower()
     name = directory.name.lower()
-    text = text.replace(name, " skillname ")
+    text = re.sub(rf"(?<!\w){re.escape(name)}(?!\w)", " skillname ", text)
     own = set(re.findall(r"\w+", name))
     return ["skillname" if word in own else word for word in re.findall(r"\w+", text)]
 
@@ -305,7 +308,7 @@ def main(argv: list[str]) -> int:
         for passage in result["passages"]:
             print(f"    shared: {passage[:200]}{'…' if len(passage) > 200 else ''}")
         failed = failed or result["level"] == "fail"
-    stale =subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
+    stale = subprocess.run([sys.executable, str(ROOT / "tools" / "build-notices"), "--check"],
                            capture_output=True, text=True)
     if stale.returncode:
         print(stale.stdout.rstrip())
