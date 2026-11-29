@@ -528,3 +528,18 @@ test('Squid serves only the key proxy: its source is one address', () => {
   assert.throws(() => proxyOnlySource('172.21.0.0/16'), /address/);
   assert.throws(() => proxyOnlySource(''), /address/);
 });
+
+test('a long tool output keeps its first 10,000 and last 2,000 characters for the judge', () => {
+  const row = (i) => `GA-${i},paused,Georgia program ${i}`.padEnd(120, '.');
+  const output = Array.from({ length: 150 }, (_, i) => row(i)).join('\n');   // about 18,000 characters
+  const event = JSON.stringify({ type: 'tool_execution_end', toolCallId: 't1', toolName: 'bash',
+    result: { content: [{ type: 'text', text: output }] } });
+  const kept = parseEvents(event).tools[0].output;
+  assert.ok(kept.includes(row(60)), 'a row past the old 4,000-character cut is kept');
+  assert.ok(kept.includes(row(149)), 'the last row is kept');
+  assert.match(kept, /characters left out/);
+  assert.ok(kept.length < 12200);
+  const short = parseEvents(JSON.stringify({ type: 'tool_execution_end', toolCallId: 't2', toolName: 'bash',
+    result: { content: [{ type: 'text', text: 'ok' }] } })).tools[0].output;
+  assert.equal(short, 'ok');
+});
