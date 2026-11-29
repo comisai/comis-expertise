@@ -1,29 +1,30 @@
 {
- "about": "Status of state Home Energy Rebate programs (HOMES and HEEHR, which states often call HEAR), read on each state program's own page. Only states whose page was read are listed; for any other state the status is unknown here and the state energy office is the source. Status changes often, so confirm on the state page before the owner buys.",
- "checked": "2026-10-15",
- "covers": {"from": "2026-10-15", "until": "2026-12-31"},
+ "about": "Status of state Home Energy Rebate programs (HOMES and HEEHR, which states often call HEAR), read on each state program's own page. Only states whose page was read are listed; for any other state the status is unknown here and the state energy office is the source. A program that a page opens only for some items lists them in open_items; its other items count as paused. Status changes often, so confirm on the state page before the owner buys.",
+ "checked": "2026-11-29",
+ "covers": {"from": "2026-11-29", "until": "2027-01-15"},
  "rules": [
   {
    "id": "CA-heehra",
    "state": "CA",
    "snapshot_programs": [],
-   "program": "California Home Electrification and Appliance Rebates (HEEHRA), Phase I single-family",
+   "program": "California Home Electrification and Appliance Rebates (HEEHRA), Phase I",
    "status": "fully_reserved",
-   "detail": "As of February 24, 2026, HEEHRA rebates for single-family home retrofits are fully reserved statewide. Requests not yet approved are on a waitlist in case budget returns. No new income verification requests are being accepted. Multifamily HEEHRA rebates continue to be processed.",
-   "in_force_from": "2026-02-24",
+   "detail": "As of August 31, 2026, HEEHRA Phase I rebates are fully reserved, and no more reservations will be issued. Rebate applications for completed projects with approved reservations, single-family and multifamily, are still processed. Phase II is under development. HOMES rebates are available only through the Equitable Building Decarbonization Direct Install Program, which serves qualified low-income households in under-resourced communities; the HOMES Pay for Performance program has not launched.",
+   "in_force_from": "2026-08-31",
    "in_force_until": null,
-   "source": {"cite": "California Energy Commission, Inflation Reduction Act Residential Energy Rebate Programs (read 2026-10-15)", "url": "https://www.energy.ca.gov/programs-and-topics/programs/inflation-reduction-act-residential-energy-rebate-programs"}
+   "source": {"cite": "California Energy Commission, Inflation Reduction Act Residential Energy Rebate Programs (read 2026-11-29)", "url": "https://www.energy.ca.gov/programs-and-topics/programs/inflation-reduction-act-residential-energy-rebate-programs"}
   },
   {
    "id": "GA-hear",
    "state": "GA",
    "snapshot_programs": ["ga-hear"],
    "program": "Georgia Home Electrification and Appliance Rebates (HEAR)",
-   "status": "paused",
-   "detail": "Paused and not accepting new applications. It will reopen in October 2026 with limited measures for single-family applicants: rebates for electrical wiring and panel upgrades only, together with an eligible Home Efficiency Rebates (HER) project. HEAR will not reopen for the multifamily pathway.",
-   "in_force_from": "2026-10-15",
+   "status": "open_with_limits",
+   "detail": "Reopened for single-family homes with limited measures: rebates only for electrical wiring and panel upgrades done together with an eligible Home Efficiency Rebates (HER) project, and every application starts with a HER energy audit. Below 80% of area median income, up to 100% (wiring up to $2,500, panel up to $4,000); 80% to under 150%, up to 50%; 150% or more is not eligible. At most $14,000, counting HEAR funds already reserved or received. The multifamily and do-it-yourself pathways will not reopen.",
+   "in_force_from": "2026-11-29",
    "in_force_until": null,
-   "source": {"cite": "Georgia's Home Energy Rebates, Home Electrification and Appliance Rebates page (read 2026-10-15)", "url": "https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"}
+   "source": {"cite": "Georgia's Home Energy Rebates, Home Electrification and Appliance Rebates page (read 2026-11-29)", "url": "https://energyrebates.georgia.gov/home-electrification-and-appliance-rebates"},
+   "open_items": ["electric_panel", "electric_wiring"]
   },
   {
    "id": "NM-hear",
@@ -31,10 +32,10 @@
    "snapshot_programs": ["nm_ecam_homeElectrificationAndApplianceRebates"],
    "program": "New Mexico Home Electrification and Appliance Rebates (HEAR)",
    "status": "open_in_phases",
-   "detail": "Launched in phases; not all products are available yet. Income must be below 80% of the county's area median income, or the household takes part in specific state or federal benefit programs. The applicant must own and live in a single-family home, duplex, triplex, quadplex or townhome. At most $14,000 per address.",
+   "detail": "Launched in phases; not all products are available yet. Income must be below 80% of the county's area median income, or the household takes part in specific state or federal benefit programs. The applicant must own and live in a single-family detached home, duplex, triplex, quadplex, manufactured home or townhome. At most $14,000 per address. Installation must be by a program-approved contractor, except for select do-it-yourself rebates.",
    "in_force_from": "2026-10-15",
    "in_force_until": null,
-   "source": {"cite": "New Mexico Energy, Minerals and Natural Resources Department, HEAR program page (read 2026-10-15)", "url": "https://clean.energy.nm.gov/programs/hear/"}
+   "source": {"cite": "New Mexico Energy, Minerals and Natural Resources Department, HEAR program page (read 2026-11-29)", "url": "https://clean.energy.nm.gov/programs/hear/"}
   },
   {
    "id": "OR-homes-hear",
@@ -42,10 +43,10 @@
    "snapshot_programs": ["or_oregonDepartmentOfEnergy_homeEfficiencyRebateProgramHOMES", "or_oregonDepartmentOfEnergy_homeElectrificationAndApplianceRebateProgramHEAR"],
    "program": "Oregon Home Efficiency Rebates (HOMES) and Home Electrification and Appliance Rebates (HEAR)",
    "status": "not_available",
-   "detail": "No rebates are currently available. The state will set a launch date once the U.S. Department of Energy approves.",
+   "detail": "No rebates are currently available, and there is no date for opening applications: the state needs the U.S. Department of Energy's approval to launch. Contractor enrollment for the Oregon home energy rebate programs opens on Monday, Oct. 12, 2026.",
    "in_force_from": "2026-10-15",
    "in_force_until": null,
-   "source": {"cite": "Oregon Department of Energy, Home Energy Rebates page (read 2026-10-15)", "url": "https://www.oregon.gov/energy/Incentives/Pages/home-energy-rebates.aspx"}
+   "source": {"cite": "Oregon Department of Energy, Home Energy Rebates page (read 2026-11-29)", "url": "https://www.oregon.gov/energy/Incentives/Pages/home-energy-rebates.aspx"}
   },
   {
    "id": "WI-hear",
@@ -53,10 +54,10 @@
    "snapshot_programs": ["wi_focusOnEnergy_wIHomeElectrificationAndApplianceRebatesHEAR"],
    "program": "Wisconsin Home Electrification and Appliance Rebates (HEAR), Focus on Energy",
    "status": "open_with_limits",
-   "detail": "Since September 1, 2026, the program no longer accepts retail post-purchase or instant discount coupon requests for equipment that replaces fossil fuel appliances. Lowe's instant discount coupons received before that date may be used until their printed expiration date. A household may receive at most $14,000.",
+   "detail": "Since September 1, 2026, the program no longer accepts retail post-purchase or instant discount coupon requests for equipment that replaces fossil fuel appliances. Lowe's instant discount coupons received before that date may be used until their printed expiration date. A household may receive at most $14,000. Below 80% of area median income it pays 100% of project costs, and from 80% to 150% it pays 50%, each up to $14,000.",
    "in_force_from": "2026-09-01",
    "in_force_until": null,
-   "source": {"cite": "Focus on Energy, WI Home Electrification and Appliance Rebates page (read 2026-10-15)", "url": "https://focusonenergy.com/ira-hear"}
+   "source": {"cite": "Focus on Energy, WI Home Electrification and Appliance Rebates page (read 2026-11-29)", "url": "https://focusonenergy.com/ira-hear"}
   }
  ]
 }

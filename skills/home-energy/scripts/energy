@@ -379,17 +379,23 @@ def apply_relationships(rows: list[dict], data: dict) -> None:
 BLOCKING = {"paused": "paused", "not_available": "not available", "fully_reserved": "fully reserved"}
 
 
-def apply_state_status(rows: list[dict], code: str, day: date) -> None:
-    """A state program's own page, read more recently than the snapshot, wins."""
+def apply_state_status(rows: list[dict], code: str, day: date, items: dict[str, list[str]]) -> None:
+    """A state program's own page, read more recently than the snapshot, wins. A page that opens only
+    some items (open_items) pauses the program's rows for every other item."""
     programs = Rules(load_json("state-programs.json"), "state-programs")
     if (programs.start and day < programs.start) or (programs.end and day > programs.end):
         return
+    labels = constants()["items"]
     for entry in (r for r in programs.rules if r["state"] == code):
+        open_items = set(entry.get("open_items") or [])
         for row in rows:
             if row["program_id"] not in entry.get("snapshot_programs", []):
                 continue
             said = f"state page read {programs.checked}: {entry['status'].replace('_', ' ')}"
-            if entry["status"] in BLOCKING and row["status"] in ("likely", "check"):
+            closed = entry["status"] in BLOCKING or (open_items and not open_items & set(items.get(row["id"], [])))
+            if closed and row["status"] in ("likely", "check"):
+                if entry["status"] not in BLOCKING:
+                    said += f", open only for {', '.join(labels.get(i, i) for i in sorted(open_items))}"
                 row["status"], row["why"] = "paused", "; ".join(filter(None, [said, row["why"]]))
                 row["estimate"] = None
             else:
@@ -459,7 +465,7 @@ def cmd_incentives(args):
     rows = [assess(rule, data, args, code, day) for rule in data["rules"]
             if not items or set(items) & set(rule["items"])]
     apply_relationships(rows, data)
-    apply_state_status(rows, code, day)
+    apply_state_status(rows, code, day, {rule["id"]: rule["items"] for rule in data["rules"]})
     counts = {s: sum(r["status"] == s for r in rows) for s in STATUS_ORDER}
     shown = [r for r in rows if args.all or r["status"] in ("likely", "check", "paused", "upcoming")]
     shown.sort(key=lambda r: (STATUS_ORDER[r["status"]], -(r["estimate"] or 0), r["id"]))

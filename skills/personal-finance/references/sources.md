@@ -17,7 +17,7 @@ Everything here was checked on 2026-10-15.
 | WEP and GPO repeal | Social Security Fairness Act, Pub. L. 118-273 (govinfo.gov) |
 | 2026 earnings test and COLA | SSA notice, 90 FR 49047, 3 November 2025 (govinfo.gov) |
 | Fee drag example | SEC, "How Fees and Expenses Affect Your Investment Portfolio", Investor Bulletin, 23 July 2025 (investor.gov) |
-| CPI-U | BLS series CUUR0000SA0, download.bls.gov flat file `cu.data.1.AllItems` |
+| CPI-U | BLS series CUUR0000SA0, from BLS's public data API (api.bls.gov, keyless); the same values as the download.bls.gov flat file `cu.data.1.AllItems` |
 
 ssa.gov refused plain clients on the day of checking, so the rules were
 checked at the eCFR, the US Code (Cornell LII), govinfo.gov and the
@@ -46,7 +46,7 @@ All are MIT-licensed; none of their code is copied. See NOTICE.
 | File | Covers | Refresh |
 | --- | --- | --- |
 | `data/rules.json` | 2026-01-01 to 2027-12-31; earnings test 2026 only | each autumn when SSA's next "Cost-of-Living Increase and Other Determinations" notice appears in the Federal Register (add that year's earnings test); recheck 20 CFR 404 and 42 U.S.C. 402 for amendments; extend `covers` |
-| `data/cpi-u.json` | January 1913 to September 2026 | monthly, after each BLS CPI release: save `cu.data.1.AllItems` from download.bls.gov/pub/time.series/cu/ and run `tools/build-personal-finance-data.py <file>` from the repository |
+| `data/cpi-u.json` | January 1913 to October 2026 | monthly, after each BLS CPI release: save BLS's public API answers for CUUR0000SA0, one per ten years from 1913 (or the flat file `cu.data.1.AllItems` from download.bls.gov/pub/time.series/cu/), and run `tools/build-personal-finance-data.py <files> --checked <date>` from the repository; it stops if a published value changed |
 | `data/methods.json` | 2025-01-01 to 2030-12-31 | when a source project changes its method, or before the window ends |
 
 A refresh repeats the same checks against the same sources and updates

@@ -380,7 +380,7 @@ class Incentives(EnergyTest):
         total = 0
         for path in files:
             rules = energy.Rules.load(path)  # unique ids and a cited source for every rule
-            self.assertEqual((str(rules.start), str(rules.end)), ("2026-10-13", "2026-12-31"), path.name)
+            self.assertEqual((str(rules.start), str(rules.end)), ("2026-11-16", "2027-01-15"), path.name)
             self.assertTrue(all(r["source"]["url"].startswith("http") for r in rules.rules), path.name)
             for r in rules.rules:
                 self.assertTrue(set(r["items"]) <= set(energy.constants()["items"]), (path.name, r["id"]))
@@ -388,13 +388,45 @@ class Incentives(EnergyTest):
         self.assertGreater(total, 4000)
 
     def test_a_state_page_newer_than_the_snapshot_wins(self):
-        # Georgia's HEAR page, read 2026-10-15: "currently paused and not accepting new applications".
+        # Oregon's Home Energy Rebates page, read 2026-11-29: "No rebates are currently available."
         self.energy.DATA = DATA
-        code, out = self.run_cli("incentives", "--state", "GA", "--items", "heat_pump_water_heater",
-                                 "--owner", "homeowner", "--ami-percent", "60")
-        hear = [r for r in out["incentives"] if "Electrification and Appliance" in r["program"]]
-        self.assertTrue(hear)
-        self.assertTrue(all(r["status"] == "paused" and "state page" in r["why"] for r in hear))
+        code, out = self.run_cli("incentives", "--state", "OR", "--items", "heat_pump_water_heater",
+                                 "--owner", "homeowner", "--ami-percent", "60", today="2026-11-30")
+        state = [r for r in out["incentives"] if r["program"].endswith(("(HEAR)", "(HOMES)"))]
+        self.assertTrue(state)
+        self.assertTrue(all(r["status"] == "paused" and "not available" in r["why"] + r["notes"] for r in state), state)
+
+    def test_a_state_page_that_opens_only_some_items_pauses_the_rest(self):
+        # Georgia's HEAR page, read 2026-11-29: reopened for single-family homes, limited to
+        # electrical wiring and panel upgrades done with a Home Efficiency Rebates project.
+        self.energy.DATA = DATA
+        code, out = self.run_cli("incentives", "--state", "GA", "--items", "heat_pump_water_heater,electric_panel",
+                                 "--owner", "homeowner", "--ami-percent", "60", "--all", today="2026-11-30")
+        hear = {r["id"]: r for r in out["incentives"] if r["id"] in ("GA-23", "GA-26")}
+        self.assertEqual(hear["GA-23"]["status"], "paused")
+        self.assertIn("open only for", hear["GA-23"]["why"])
+        self.assertNotEqual(hear["GA-26"]["status"], "paused")
+        self.assertIn("open with limits", hear["GA-26"]["notes"])
+
+    def test_the_open_items_limit_on_a_fixture(self):
+        programs = {"about": "test", "checked": "2026-11-29", "covers": {"from": "2026-11-29", "until": "2027-01-15"},
+                    "rules": [{"id": "ZZ-state", "state": "ZZ", "snapshot_programs": ["zz-hear"], "program": "ZZ HEAR",
+                               "status": "open_with_limits", "open_items": ["electric_panel"], "detail": "panel only",
+                               "in_force_from": "2026-11-29", "in_force_until": None,
+                               "source": {"cite": "ZZ page", "url": "https://example.com"}}]}
+        rows = [{"id": "ZZ-1", "program_id": "zz-hear", "status": "likely", "why": "", "notes": "", "estimate": 10},
+                {"id": "ZZ-2", "program_id": "zz-hear", "status": "check", "why": "", "notes": "", "estimate": 10},
+                {"id": "ZZ-3", "program_id": "zz-other", "status": "likely", "why": "", "notes": "", "estimate": 10}]
+        items = {"ZZ-1": ["heat_pump_water_heater"], "ZZ-2": ["electric_panel", "electric_wiring"], "ZZ-3": ["electric_stove"]}
+        original = self.energy.load_json
+        self.energy.load_json = lambda name: programs if name == "state-programs.json" else original(name)
+        self.addCleanup(setattr, self.energy, "load_json", original)
+        self.energy.apply_state_status(rows, "ZZ", self.energy.date(2026, 12, 1), items)
+        self.assertEqual([r["status"] for r in rows], ["paused", "check", "likely"])
+        self.assertIn("open only for", rows[0]["why"])
+        self.assertIsNone(rows[0]["estimate"])
+        self.assertIn("open with limits", rows[1]["notes"])
+        self.assertEqual(rows[2]["notes"], "")
 
 
 class Federal(EnergyTest):
@@ -424,7 +456,7 @@ class Federal(EnergyTest):
         self.assertEqual([t["share_of_cost"] for t in heehr["income_tiers"]], [1.0, 0.5])
 
     def test_state_status_and_heat_pump_lines_in_incentives(self):
-        code, out = self.run_cli("federal", "--state", "OR")
+        code, out = self.run_cli("federal", "--state", "OR", today="2026-11-30")
         self.assertEqual(out["state_programs"][0]["status"], "not_available")
         rows, out = self.statuses("--items", "heat_pump")
         self.assertIn("fed-25c", [r["id"] for r in out["federal"]])
@@ -565,13 +597,13 @@ class Money(EnergyTest):
         self.assertAlmostEqual(out["annual_savings"], 1500 - 90e6 / (3412 * 3) * 0.20, places=1)
 
     def test_state_price_default_comes_from_eia(self):
-        # EIA Electric Power Monthly Table 5.6.B (released 2026-09-24): Massachusetts residential,
-        # year to date through July 2026, 30.14 cents per kWh.
+        # EIA Electric Power Monthly Table 5.6.B (released November 24, 2026): Massachusetts residential,
+        # year to date through September 2026, 30.27 cents per kWh.
         code, out = self.run_cli("prices", "--state", "MA")
-        self.assertEqual(out["prices"][0]["latest"], 30.14)
+        self.assertEqual(out["prices"][0]["latest"], 30.27)
         code, out = self.run_cli("switch", "--from", "gas", "--usage", "500", "--from-efficiency", "0.95",
                                  "--from-price", "2", "--to", "electric", "--to-hspf2", "9", "--state", "MA")
-        self.assertEqual(out["new"]["price"], 0.3014)
+        self.assertAlmostEqual(out["new"]["price"], 0.3027, places=6)
         self.assertAlmostEqual(out["new"]["efficiency"], 9 / 3.412, places=3)
         self.assertLess(out["annual_savings"], 0)
         self.assertTrue(out["summary"].endswith("a year more"))

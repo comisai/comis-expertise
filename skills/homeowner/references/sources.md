@@ -3,7 +3,7 @@
 Every rule the command applies sits in a file in `data/` with an `id`, its
 dates in force, a citation and a URL, a `covers` window and a `checked`
 date. The command refuses dates outside `covers`. All sources were read on
-2026-10-15.
+2026-10-15, and the conforming limits again on 2026-11-29.
 
 ## Rules and figures
 
@@ -11,7 +11,7 @@ date. The command refuses dates outside `covers`. All sources were read on
 | --- | --- | --- |
 | `trid.json` | 12 CFR 1026.19(e) and (f), 1026.2(a)(3) and (a)(6), 1026.22(a) on the eCFR (current to 2026-10-13), and the official interpretations in Supplement I to Part 1026 | disclosure dates, the two business-day definitions, the new-wait triggers, APR tolerance, the zero, ten percent and unlimited tolerance buckets, lender credits, the 60-day cure |
 | `hpa.json` | 12 U.S.C. 4901, 4902 and 4905, United States Code 2023 edition on govinfo.gov | PMI scope, original value, the 80, 78 and 77 percent dates, the midpoint, good payment history, the 30- and 45-day limits |
-| `loan-limits.json` | FHFA conforming loan limit news releases for 2025 (2024-11-26) and 2026 (2025-11-25) and FHFA's county lists for those years | baseline, ceiling and special-area limits; one- to four-unit limits for every county, with FIPS codes |
+| `loan-limits.json` | FHFA conforming loan limit news releases for 2025 (2024-11-26), 2026 (2025-11-25) and 2027 (2026-11-24) and FHFA's county lists for those years, read 2026-11-29 | baseline, ceiling and special-area limits; one- to four-unit limits for every county, with FIPS codes |
 | `hmda.json` | FFIEC HMDA Data Browser API documentation; Public HMDA LAR data fields; 12 CFR 1003.4(a)(17)-(21); 12 CFR 1026.38(f) and (g) | the two endpoints, the years published (2018 to 2025), the codes, what total loan costs include |
 | `appeal.json` | three MIT-licensed tools, below | the screening and decision method for comparable sales |
 

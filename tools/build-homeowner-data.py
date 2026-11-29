@@ -8,7 +8,7 @@ work, so public domain), linked from the year's news release:
 
 Save each year's file locally, then run:
 
-    tools/build-homeowner-data.py --year 2025=<file> --year 2026=<file> [--checked YYYY-MM-DD]
+    tools/build-homeowner-data.py --year 2025=<file> --year 2026=<file> --checked YYYY-MM-DD
 
 It reads the spreadsheets with the standard library, checks each year's
 baseline and ceiling against the values written below (copied from FHFA's
@@ -48,6 +48,13 @@ RELEASES = {
         "cite": "FHFA, Conforming Loan Limit Values for 2026 (news release of 2025-11-25 and county list)",
         "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
         "list": "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx",
+    },
+    2027: {
+        "baseline": 855400, "ceiling": 1283100, "special_baseline": 1283100, "special_ceiling": 1924650,
+        "announced": "2026-11-24",
+        "cite": "FHFA, Conforming Loan Limit for 2027 (news release of 2026-11-24 and county list)",
+        "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
+        "list": "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx",
     },
 }
 
@@ -107,7 +114,7 @@ def build_year(year: int, path: Path) -> tuple[dict, dict]:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--year", action="append", required=True, help="YEAR=path to that year's FHFA county list")
-    ap.add_argument("--checked", default="2026-10-15")
+    ap.add_argument("--checked", required=True)
     args = ap.parse_args(argv)
     rules, tables = [], {}
     for item in args.year:
