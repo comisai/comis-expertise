@@ -84,21 +84,74 @@ export function mayStart(spent, worstCase, ceiling) {
 
 // Key-shaped strings never reach a record, a report or a log.
 // A key is redacted through the end of its token, whatever characters it holds.
+// A key-shaped string is at most KEY_MAX characters long. Provider keys are
+// about 108 (Anthropic) and 164 (OpenAI) characters. An opaque provider blob,
+// such as gpt-6-luna's thinkingSignature of 489 to 5,080 URL-safe
+// characters, can hold "sk-" by chance; a run that long is not a key.
+export const KEY_MAX = 200;
+const RUN_END = '(?![A-Za-z0-9_\\-+/=])';
 const SECRETS = [
-  /(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\-+/=]{8,}/g,
-  /(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,}/g,
-  /(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?[A-Za-z0-9_\-+/=]{20,}/g,
+  new RegExp(`(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\\-+/=]{8,}${RUN_END}`, 'g'),
+  new RegExp(`(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,}${RUN_END}`, 'g'),
+  new RegExp(`(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'),
 ];
 // What a key alarm records: for each key-shaped string, which pattern
 // matched, in which stream, and in which event and tool, never the text.
 // The matched strings come back separately, in memory only, so a container
 // that holds the key can say whether each one is the key.
 const NAMED = [
-  ['ANTHROPIC_API_KEY=', /(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\-+/=]{20,})/g],
-  ['OPENAI_API_KEY=', /OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\-+/=]{20,})/g],
-  ['sk-ant-', /(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\-+/=]{8,})/g],
-  ['sk-', /(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-+/=]{20,})/g],
+  ['ANTHROPIC_API_KEY=', new RegExp(`(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
+  ['OPENAI_API_KEY=', new RegExp(`OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
+  ['sk-ant-', new RegExp(`(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\\-+/=]{8,})${RUN_END}`, 'g')],
+  ['sk-', new RegExp(`(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
 ];
+// The key-shaped strings in one piece of text, with the pattern that found each.
+function keyShaped(text) {
+  const found = [];
+  for (const [pattern, regex] of NAMED) {
+    for (const match of String(text).matchAll(regex)) if (match[1].length <= KEY_MAX) found.push({ pattern, value: match[1] });
+  }
+  return found;
+}
+// The decoded strings of one JSON line, each marked soft when it sits in a
+// provider's thinkingSignature field, or the line itself when it is not JSON.
+// A soft string never stops a run by itself: it goes to the key comparison.
+function pieces(line) {
+  let value;
+  try { value = JSON.parse(line); } catch { return [{ text: line, soft: false }]; }
+  const found = [];
+  const walk = (v, soft) => {
+    if (typeof v === 'string') found.push({ text: v, soft });
+    else if (Array.isArray(v)) v.forEach((x) => walk(x, soft));
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, soft || k === 'thinkingSignature'));
+  };
+  walk(value, false);
+  return found;
+}
+function textFacts(text, place) {
+  const facts = [];
+  const candidates = [];
+  for (const line of String(text).split('\n')) {
+    for (const piece of pieces(line)) {
+      for (const { pattern, value } of keyShaped(piece.text)) {
+        facts.push({ pattern, ...place(line), shape: `${value.length} characters`, soft: piece.soft });
+        candidates.push(value);
+      }
+    }
+  }
+  return { facts, candidates };
+}
+// A text holds a key-shaped string that is not inside a provider's
+// thinkingSignature: the shape alarm, for streams and files alike.
+export function hardKeyShaped(text) {
+  return textFacts(text, () => ({})).facts.some((f) => !f.soft);
+}
+
+// The comparison is the backstop: a run stops when any searched text holds a
+// key value, or when the search could not say.
+export function stopsRun(equal) {
+  return equal.some((e) => e !== false);
+}
 
 function where(line) {
   let event;
@@ -115,53 +168,39 @@ function where(line) {
   return { event: event.type ?? null, tool: null };
 }
 
-// The decoded strings of one JSON event, or the line itself.
-function texts(line) {
-  let value;
-  try { value = JSON.parse(line); } catch { return [line]; }
-  const found = [];
-  const walk = (v) => {
-    if (typeof v === 'string') found.push(v);
-    else if (Array.isArray(v)) v.forEach(walk);
-    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
-  };
-  walk(value);
-  return found;
-}
 
 export function keyAlarmFacts(stdout, stderr) {
   const facts = [];
   const candidates = [];
   for (const [stream, text] of [['stdout', stdout ?? ''], ['stderr', stderr ?? '']]) {
-    for (const line of text.split('\n')) {
-      const place = stream === 'stdout' ? where(line) : { event: null, tool: null };
-      for (const piece of texts(line)) {
-        for (const [pattern, regex] of NAMED) {
-          for (const match of piece.matchAll(regex)) {
-            facts.push({ pattern, stream, ...place, shape: `${match[1].length} characters` });
-            candidates.push(match[1]);
-          }
-        }
-      }
-    }
+    const found = textFacts(text, (line) => ({ stream, ...(stream === 'stdout' ? where(line) : { event: null, tool: null }) }));
+    facts.push(...found.facts.map(({ pattern, stream: s, event, tool, shape, soft }) => ({ pattern, stream: s, event, tool, shape, soft })));
+    candidates.push(...found.candidates);
   }
   return { facts, candidates };
 }
 
-// Run in a container started with the key file as --env-file: reads the
-// candidates as JSON on stdin and prints, per candidate, only whether it is
-// one of the key values. The key never leaves that container.
+// Run in a container started with every key file as --env-file: reads texts
+// as JSON on stdin and prints, per text, only whether it holds one of the key
+// values anywhere inside it, or null when the container sees no key value
+// and so cannot say. The keys never leave that container, and neither does
+// any part or hash of them.
 export const KEY_COMPARE_SCRIPT = `
 let input = '';
 process.stdin.on('data', (d) => { input += d; });
 process.stdin.on('end', () => {
-  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY].filter(Boolean);
-  process.stdout.write(JSON.stringify(JSON.parse(input).map((c) => keys.includes(c))) + '\\n');
+  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY]
+    .filter((k) => typeof k === 'string' && k.length >= 8);
+  const texts = JSON.parse(input);
+  process.stdout.write(JSON.stringify(texts.map((t) => (keys.length ? keys.some((k) => String(t).includes(k)) : null))) + '\\n');
 });`;
 
 export function scrub(text) {
-  return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, name) =>
-    (typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]')), String(text));
+  return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, ...args) => {
+    const [name, value] = args.slice(0, -2);   // the groups; the last two are the offset and the input
+    if ((typeof value === 'string' ? value : match).length > KEY_MAX) return match;
+    return typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]';
+  }), String(text));
 }
 
 // The skill whose SKILL.md a tool call reads, through the read tool or a
@@ -176,12 +215,13 @@ export function skillReadIn(block) {
 // Pi's JSON stream (docs/json.md in @earendil-works/pi-coding-agent 1.7.0):
 // completed messages arrive in message_end; an assistant message holds text,
 // thinking and toolCall blocks and the provider's usage.
-// A tool output as the judge sees it: whole up to 12,000 characters, else
-// its first 10,000 and last 2,000, so a command's listing and its summary
+// A tool output as the judge sees it: whole up to 24,000 characters (a
+// skill's longest listings, --json ones included, are about 21,000), else
+// its first 20,000 and last 4,000, so a command's listing and its summary
 // both stay in the record.
 function clip(output) {
-  if (output.length <= 12000) return output;
-  return `${output.slice(0, 10000)}\n[... ${output.length - 12000} characters left out ...]\n${output.slice(-2000)}`;
+  if (output.length <= 24000) return output;
+  return `${output.slice(0, 20000)}\n[... ${output.length - 24000} characters left out ...]\n${output.slice(-4000)}`;
 }
 
 export function parseEvents(text) {
@@ -442,7 +482,16 @@ export function insideWorkspace(workspace, path) {
 
 // Either output stream of a container holding a key-shaped string.
 export function outputLeaked({ stdout, stderr }) {
-  return scrub(stdout ?? '') !== (stdout ?? '') || scrub(stderr ?? '') !== (stderr ?? '');
+  return keyAlarmFacts(stdout, stderr).facts.some((f) => !f.soft);
+}
+
+// The soft key-shaped strings, those inside a thinkingSignature, in a case's
+// output streams and its files: the runner compares them with the keys.
+export function softKeyCandidates({ stdout = '', stderr = '', caseDir = null } = {}) {
+  const pick = ({ facts, candidates }) => candidates.filter((_, i) => facts[i].soft);
+  const fromFiles = caseDir ? caseLeakFacts(caseDir) : { facts: [], candidates: [] };
+  const files = { facts: fromFiles.facts.filter((f) => f.shape), candidates: fromFiles.candidates };
+  return [...pick(keyAlarmFacts(stdout, stderr)), ...pick(files)];
 }
 
 // Every file a case leaves behind, read in full: the first file holding a
@@ -464,7 +513,7 @@ export function caseLeak(caseDir) {
         if (found) return found;
       } else if (entry.isFile()) {
         const text = readFileSync(path).toString('latin1');
-        if (scrub(text) !== text) return `a key-shaped string in ${path.slice(root.length + 1)}`;
+        if (textFacts(text, () => ({})).facts.some((f) => !f.soft)) return `a key-shaped string in ${path.slice(root.length + 1)}`;
       }
     }
     return null;
@@ -489,18 +538,30 @@ export function caseLeakFacts(caseDir) {
         if (target && !target.startsWith(root + sep)) facts.push({ file, pattern: 'a link out of the case folder' });
       } else if (entry.isDirectory()) walk(path);
       else if (entry.isFile()) {
-        const text = readFileSync(path).toString('latin1');
-        for (const [pattern, regex] of NAMED) {
-          for (const match of text.matchAll(regex)) {
-            facts.push({ file, pattern, shape: `${match[1].length} characters` });
-            candidates.push(match[1]);
-          }
-        }
+        const found = textFacts(readFileSync(path).toString('latin1'), () => ({ file }));
+        facts.push(...found.facts);
+        candidates.push(...found.candidates);
       }
     }
   };
   walk(root);
   return { facts, candidates };
+}
+
+// The text of every file in a case folder, as caseLeak reads them, for the
+// real-key search. A link is never followed.
+export function caseTexts(caseDir) {
+  const root = realpathSync(caseDir);
+  const texts = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.isFile()) texts.push({ file: path.slice(root.length + 1), text: readFileSync(path).toString('latin1') });
+    }
+  };
+  walk(root);
+  return texts;
 }
 
 // Squid's only client: the key proxy's address, as a single-address subnet.

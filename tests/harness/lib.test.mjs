@@ -7,10 +7,11 @@ import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -529,17 +530,117 @@ test('Squid serves only the key proxy: its source is one address', () => {
   assert.throws(() => proxyOnlySource(''), /address/);
 });
 
-test('a long tool output keeps its first 10,000 and last 2,000 characters for the judge', () => {
+test('a key-shaped string longer than 200 characters, or inside a thinkingSignature, does not stop the run by itself', () => {
+  const sig = (value) => JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinking: 'plan', thinkingSignature: value }] } });
+  // gpt-6-luna's signature: opaque URL-safe base64 that can hold "sk-" after "/" by chance.
+  const blob = 'Ab3/sk-' + 'x9_Q-'.repeat(97) + 'Zz';
+  assert.deepEqual(keyAlarmFacts(sig(blob), '').facts, []);
+  assert.equal(outputLeaked({ stdout: sig(blob), stderr: '' }), false);
+  assert.deepEqual(softKeyCandidates({ stdout: sig(blob), stderr: '' }), []);
+  // Longer than 200 characters anywhere: not key-shaped.
+  const long = 'sk-proj-' + 'A'.repeat(250);
+  assert.equal(outputLeaked({ stdout: `echo ${long}`, stderr: '' }), false);
+  // A short key-shaped string inside a signature is soft: it goes to the key comparison.
+  const short = 'sk-proj-' + 'B7c8D9e0F1'.repeat(3);
+  const soft = keyAlarmFacts(sig(`Zq/${short}`), '');
+  assert.equal(soft.facts.length, 1);
+  assert.equal(soft.facts[0].soft, true);
+  assert.equal(outputLeaked({ stdout: sig(`Zq/${short}`), stderr: '' }), false);
+  assert.deepEqual(softKeyCandidates({ stdout: sig(`Zq/${short}`), stderr: '' }), [short]);
+  // The same string anywhere else stops the run.
+  const tool = JSON.stringify({ type: 'tool_execution_end', toolName: 'bash', result: `X=${short}` });
+  assert.equal(keyAlarmFacts(tool, '').facts[0].soft, false);
+  assert.equal(outputLeaked({ stdout: tool, stderr: '' }), true);
+  // Real-length provider keys are still caught.
+  for (const key of ['sk-proj-' + 'A1b2C3d4E5'.repeat(15) + 'Q', 'sk-ant-api03-' + 'k9L8m7N6p5'.repeat(9) + '-AA']) {
+    const line = JSON.stringify({ type: 'tool_execution_end', toolName: 'bash', result: `export X="${key}"` });
+    assert.equal(outputLeaked({ stdout: line, stderr: '' }), true, key.slice(0, 8));
+    assert.equal(scrub(`a ${key}\n`).includes(key), false);
+    assert.equal(scrub(`${'log line\n'.repeat(60)}a ${key}\n${'more\n'.repeat(60)}`).includes(key), false);
+  }
+});
+
+test('the key comparison is the backstop: a soft string equal to a key, or an unanswered comparison, stops the run', () => {
+  assert.equal(stopsRun([]), false);
+  assert.equal(stopsRun([false, false]), false);
+  assert.equal(stopsRun([false, true]), true);
+  assert.equal(stopsRun([null]), true);
+});
+
+test('a case file holding a signature is soft; the same string in any other file is an alarm', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  const short = 'sk-proj-' + 'B7c8D9e0F1'.repeat(3);
+  writeFileSync(join(dir, 'events.jsonl'), JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinkingSignature: `Zq/${short}` }] } }) + '\n');
+  assert.equal(caseLeak(dir), null);
+  assert.deepEqual(softKeyCandidates({ caseDir: dir }), [short]);
+  assert.equal(caseLeakFacts(dir).facts[0].soft, true);
+  writeFileSync(join(dir, 'notes.md'), `the key is ${short}\n`);
+  assert.match(caseLeak(dir), /notes\.md/);
+});
+
+test('the real-key search finds a key inside any longer string, in every stream and file, and prints only booleans', () => {
+  const key = 'sk-proj-' + 'FaKe01'.repeat(26);   // invented, 164 characters
+  const other = 'sk-ant-api03-' + 'OtHeR9'.repeat(16);
+  const signature = JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinkingSignature: 'Zm9v'.repeat(30) + key + 'YmFy'.repeat(30) }] } });
+  const plain = `log ${'Qw9x'.repeat(20)}${key}${'Qw9x'.repeat(20)} end`;
+  const clean = 'Zm9v'.repeat(80);
+  // The exemption still holds: the long blob is not key-shaped.
+  assert.equal(outputLeaked({ stdout: signature, stderr: '' }), false);
+  const search = (texts, env) => spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify(texts), env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+  // Both key files' values are searched, as the runner passes every key file.
+  const both = search([signature, plain, clean, `x${other}y`], { OPENAI_API_KEY: key, ANTHROPIC_API_KEY: other });
+  assert.equal(both.stdout.trim(), '[true,true,false,true]');
+  for (const secret of [key, other, createHash('sha256').update(key).digest('hex')]) {
+    assert.ok(!both.stdout.includes(secret) && !both.stderr.includes(secret));
+  }
+  // A container that sees no key value cannot say, which stops the run.
+  assert.equal(search([plain], {}).stdout.trim(), '[null]');
+  assert.equal(stopsRun(JSON.parse(search([plain], {}).stdout)), true);
+});
+
+test('every file of a case folder is in the real-key search, and links are not followed', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'case-'));
+  mkdirSync(join(dir, 'workspace'));
+  writeFileSync(join(dir, 'events.jsonl'), 'one');
+  writeFileSync(join(dir, 'workspace', 'draft.md'), 'two');
+  symlinkSync('/etc/hostname', join(dir, 'workspace', 'out'));
+  assert.deepEqual(caseTexts(dir).map((t) => `${t.file}=${t.text}`).sort(), ['events.jsonl=one', 'workspace/draft.md=two']);
+});
+
+test('a file the model wrote alarms on a hard key-shaped string, not on a signature', () => {
+  const short = 'sk-proj-' + 'B7c8D9e0F1'.repeat(3);
+  const sig = JSON.stringify({ type: 'message_end', message: { role: 'assistant',
+    content: [{ type: 'thinking', thinkingSignature: `Zq/${short}` }] } });
+  assert.equal(hardKeyShaped(sig), false);
+  assert.equal(hardKeyShaped(`token ${short}\n`), true);
+
+test('a long tool output keeps its first 20,000 and last 4,000 characters for the judge', () => {
+  const kept = (text) => parseEvents(JSON.stringify({ type: 'tool_execution_end', toolCallId: 't', toolName: 'bash',
+    result: { content: [{ type: 'text', text }] } })).tools[0].output;
+  // Short, and past the old 4,000-character cut, and exactly at the limit: whole.
+  assert.equal(kept('ok'), 'ok');
+  const mid = 'B'.repeat(5000);
+  assert.equal(kept(mid), mid);
+  const edge = 'C'.repeat(24000);
+  assert.equal(kept(edge), edge);
+  // One over the limit: one character left out.
+  const over = kept('D'.repeat(24001));
+  assert.match(over, /\[\.\.\. 1 characters left out \.\.\.\]/);
+  // A listing like home-energy's --json one (about 20,500 characters) stays whole.
   const row = (i) => `GA-${i},paused,Georgia program ${i}`.padEnd(120, '.');
-  const output = Array.from({ length: 150 }, (_, i) => row(i)).join('\n');   // about 18,000 characters
-  const event = JSON.stringify({ type: 'tool_execution_end', toolCallId: 't1', toolName: 'bash',
-    result: { content: [{ type: 'text', text: output }] } });
-  const kept = parseEvents(event).tools[0].output;
-  assert.ok(kept.includes(row(60)), 'a row past the old 4,000-character cut is kept');
-  assert.ok(kept.includes(row(149)), 'the last row is kept');
-  assert.match(kept, /characters left out/);
-  assert.ok(kept.length < 12200);
-  const short = parseEvents(JSON.stringify({ type: 'tool_execution_end', toolCallId: 't2', toolName: 'bash',
-    result: { content: [{ type: 'text', text: 'ok' }] } })).tools[0].output;
-  assert.equal(short, 'ok');
+  const listing = Array.from({ length: 170 }, (_, i) => row(i)).join('\n');
+  assert.ok(listing.length > 20000 && listing.length < 24000);
+  assert.equal(kept(listing), listing);
+  // A longer output keeps its exact head and tail, not its middle.
+  const long = 'H'.repeat(20000) + 'only-in-the-middle' + 'M'.repeat(10000) + 'T'.repeat(4000);
+  const clipped = kept(long);
+  assert.ok(clipped.startsWith('H'.repeat(20000) + '\n[... '));
+  assert.ok(clipped.endsWith('\n' + 'T'.repeat(4000)));
+  assert.ok(!clipped.includes('only-in-the-middle'));
+  assert.match(clipped, new RegExp(`\\[\\.\\.\\. ${long.length - 24000} characters left out \\.\\.\\.\\]`));
+});
 });
