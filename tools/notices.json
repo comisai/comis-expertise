@@ -169,21 +169,21 @@
           "Copyright (c) 2021 2factorauth (https://github.com/2factorauth) and Contributors.",
           "Copyright (c) 2014-2020 Josh Davis"
         ],
-        "text": "Ships selected fields of the 2FA Directory (https://github.com/2factorauth/twofactorauth), commit ac35c31b3332."
+        "text": "Ships selected fields of the 2FA Directory (https://github.com/2factorauth/twofactorauth), commit db6646a1113b."
       },
       {
         "license": "MIT",
         "copyright": [
           "Copyright (c) 2013-2020 Robb Lewis, The JDM Contrib Team, & various contributors"
         ],
-        "text": "Ships selected fields of jdm (https://github.com/jdm-contrib/jdm), commit 6566eb9523cf."
+        "text": "Ships selected fields of jdm (https://github.com/jdm-contrib/jdm), commit bcf114817b24."
       },
       {
         "license": "CC-BY-4.0",
         "copyright": [
           "(c) Alicia Sykes 2020"
         ],
-        "text": "Its checklist is adapted from the Personal Security Checklist by Alicia Sykes (https://github.com/Lissy93/personal-security-checklist), commit cc27041690e2, licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: ids added; the password length raised from 12+ to 15 characters per NIST SP 800-63B-4; the periodic password change item rewritten per NIST SP 800-63B-4; one item left out; small-team items added."
+        "text": "Its checklist is adapted from the Personal Security Checklist by Alicia Sykes (https://github.com/Lissy93/personal-security-checklist), commit 8b69087602f9, licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: ids added; the password length raised from 12+ to 15 characters per NIST SP 800-63B-4; the periodic password change item rewritten per NIST SP 800-63B-4; one item left out; small-team items added."
       }
     ],
     "personal-finance": [
