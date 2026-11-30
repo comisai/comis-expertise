@@ -20,13 +20,7 @@ drafts for the owner's review, not legal or financial advice.
 
 The command is `scripts/home` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
-footer naming likely next commands; add `--json` for JSON. Rules ship in
-`references/data/`, checked on 2026-10-15 (conforming limits on
-2026-11-29); each file states the dates it covers, and the command refuses
-dates outside them (TRID 2021 to 2027, conforming limits for 2025 to 2027). Only `home bench` reads the network:
-keyless GETs to the HMDA Data Browser (`ffiec.cfpb.gov`, which redirects to
-`files.ffiec.cfpb.gov`). The tracker and saved decisions live in
-`${XDG_STATE_HOME:-$HOME/.local/state}/comis-homeowner/homeowner.db`.
+footer naming likely next commands; add `--json` for JSON. Rule dates, network: `references/sources.md`.
 
 ## Rules
 
@@ -70,50 +64,18 @@ revised one), the Closing Disclosure, the note or servicer statement, the
 assessment notice, and the owner's list of comparable sales. Ask what they
 want decided and by when. Save drafts in the owner's folder.
 
-## Workflows
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-**Before closing: check the papers** (`references/mortgage-papers.md`).
-1. `home dates --closing <date>` and, when known, `--cd-received` or
-   `--cd-sent`, `--le-sent`, `--application`. Report any `too_early` check.
-2. `home le-cd --template`, fill it from the two forms (page 2, the
-   borrower-paid amounts; seller-paid and lender-paid are not the owner's
-   charges), then `home le-cd <file> --closing <date>`.
-3. Turn the result into a short list for the lender: charges over their
-   tolerance, lines needing a category, term changes, and the questions.
-   Ask about any revised Loan Estimate and its reason. Draft the request
-   from `references/letters.md`; the owner sends it.
-
-**PMI** (`references/pmi.md`). `home pmi --amount <n> --rate <r> --years
-<n> --price <p> --appraisal <a> --closing <date> --first-payment <date>`
-(add `--extra`, `--balance`, `--refinance`, `--insurance lender|fha|va|usda`
-as they apply; `--track` adds the dates to the tracker). Draft the written
-cancellation request when the owner qualifies.
-
-**Loan offers** (`references/loan-offers.md`). Ask how long the owner
-expects to keep the loan. `home compare --amount <n> --years 30 --hold
-<years> --offer "name=A,rate=6.25,points=1,fees=2500" --offer "..."`, then
-`home limits --county <name> --state <ST> --amount <n>` for the conforming
-limit.
-
-**Closing costs** (`references/closing-costs.md`). `home bench --county
-<name> --state <ST> --year <last full year> --costs <section D>`. Present
-it as a benchmark with its caveats, never as proof of a fair or unfair fee.
-
-**Property-tax appeal** (`references/property-tax.md`).
-1. Get the notice: assessed value, the market value or assessment level,
-   the valuation date, the appeal deadline and where to file. Run `home
-   deadline --from <notice date> --days <n> --label "<year> appeal"`.
-2. Help the owner gather 5 to 8 recent open-market sales near the home
-   into the CSV shape in the reference. Never invent a sale.
-3. `home comps <file> --assessed <n> --ratio <level> --sqft <n>
-   --valuation-date <date>` with any adjustment rates the owner can
-   support. Report the verdict, the reason, the sales left out and why.
-4. On `go`, draft the statement of value from `references/letters.md`
-   (market evidence only) and run `home lint --kind appeal`. On `no-go`,
-   say so plainly and stop. The owner files with the county.
-
-**Follow up.** `home due` lists tracked dates; offer the owner a weekly
-schedule that runs it. `home track done <id>` closes an item.
+- **Before closing:** `home dates --closing D [--cd-received|--cd-sent D] [--le-sent D] [--application D]`;
+  flag `too_early`; `home le-cd --template`, fill it in, `home le-cd <file> --closing D`; a list for the lender;
+  ask about any revised LE; draft the request from `references/letters.md`, run `home lint`; the owner sends it.
+- **PMI:** `home pmi --amount N --rate R --years N --price P --appraisal A --closing D --first-payment D`
+  (+ `--extra`, `--balance`, `--refinance`, `--insurance lender|fha|va|usda`, `--track`); draft request if qualified.
+- **Loan offers:** ask the holding period; `home compare --amount N --hold Y --offer name=A,rate=R ...`; `home limits`.
+- **Closing costs:** `home bench --county C --state ST --year Y --costs <section D>`; benchmark with caveats, not proof.
+- **Property-tax appeal:** `home deadline --from D --days N --label L`; `home comps <f> --assessed N --ratio L --sqft N`
+  `--valuation-date D`; tell verdict, reason, sales out; `go`: draft, `home lint --kind appeal`; `no-go`: say so, stop.
+- **Follow up:** `home due` lists tracked dates; offer a weekly schedule that runs it; `home track done <id>` closes.
 
 ## Commands
 
@@ -136,6 +98,7 @@ schedule that runs it. `home track done <id>` closes an item.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/mortgage-papers.md` | reading a Loan Estimate or Closing Disclosure, the TRID dates and tolerances |
 | `references/pmi.md` | PMI removal, original value, FHA and lender-paid insurance |
 | `references/loan-offers.md` | comparing offers, points, APR, conforming limits |

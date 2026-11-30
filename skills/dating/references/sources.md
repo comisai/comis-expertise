@@ -103,3 +103,12 @@ which the command refuses to answer.
 
 Contacts and guidance change. Before 2027-06-30, reread each page above,
 update `checked`, the entries and `covers`, and rerun the tests.
+
+## The command, its data and its store
+
+The command is `scripts/dating` in this skill's folder, the folder that
+holds this file. Run it by that full path. It prints compact TOON with a
+`help` footer; add `--json` for JSON. It reads no network. Its data ships
+in `references/data/`, checked on 2026-10-15 and covering 2026-10-01 to
+2027-06-30; it refuses other dates. It keeps match notes in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-dating/dating.db`.

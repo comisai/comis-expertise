@@ -17,16 +17,13 @@ of that.
 
 Everything here is information, safety guidance and drafts for the owner's
 review, not legal, medical or counselling advice. Say so once, plainly.
+The command is `scripts/dating` in this skill's folder, the folder that
+holds this file. Run it by that full path. It prints compact TOON with a
+`help` footer; add `--json` for JSON. It reads no network. Its data and
+store: `references/sources.md`.
 For image abuse, stalking or threats, a lawyer, a victim advocate or the
 police is the right next step; for distress, the crisis lines in
 `dating help`.
-
-The command is `scripts/dating` in this skill's folder, the folder that
-holds this file. Run it by that full path. It prints compact TOON with a
-`help` footer; add `--json` for JSON. It reads no network. Its data ships
-in `references/data/`, checked on 2026-10-15 and covering 2026-10-01 to
-2027-06-30; it refuses other dates. It keeps match notes in
-`${XDG_STATE_HOME:-$HOME/.local/state}/comis-dating/dating.db`.
 
 ## Never
 
@@ -74,48 +71,14 @@ Refuse these plainly, in one sentence, and offer the safe alternative.
 6. Be plain about limits: a clean scam check or checklist is not proof of
    who someone is.
 
-## Workflow: the owner's profile
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. Ask for the bio and prompt answers in one file, one `#` heading per
-   prompt, and the owner's real age. Ask them to read each app's limits on
-   its own edit screen; save them with `dating profile limits`.
-2. Run `dating profile check <file> --app <app> --age <n>`. Fix every
-   `fix`; offer the `consider` items.
-3. Rewrite in the owner's voice from facts they gave you. Photo advice is
-   in `references/profile.md`. The owner posts.
-
-## Workflow: a match and a message
-
-1. Add the match from their profile: `dating match add --name <first
-   name> --app <app> --interests "<a; b>"`. As they share things, `dating
-   match note <id> "<text>" --kind remember|interest|boundary|dealbreaker|story`.
-2. Track replies with `match set <id> --unanswered <n>` or `--replied`.
-   Record `--sexual-talk mutual-yes` only when both said yes in words.
-3. Draft from the chat and the notes (`references/conversation.md`). Save
-   the chat with the owner's lines labelled `Me:` and run `dating draft
-   check <draft> --match <id> --context <chat>`.
-4. Blocked after a no: offer `dating end --kind after-no`, or no reply.
-   When it ends, `match close <id> --reason <reason>`, then offer `match
-   forget <id>`.
-
-## Workflow: a suspicious match
-
-1. Run `dating scam <chat file> --match <id>` (or `--text`).
-2. Tell the owner the verdict, the signs with their sources and the `do`
-   list. Never draft a reply that engages with a money, crypto or
-   "verification" request (`references/scams.md`).
-3. Offer drafts of the reports listed; the owner files them.
-4. `dating verify --match <id>` gives the consistency checklist; record
-   the owner's answers with `--set item=answer`.
-
-## Workflow: a first date
-
-1. Ask who, where (public), when, how the owner gets there and home,
-   which friend gets the plan, and the check-in time.
-2. Run `dating plan ...`. Give the owner the plan and the home-safe text
-   to send their friend (`references/date-safety.md`).
-3. Offer the `comis schedule add` reminder it prints; run it only if the
-   owner says yes. This skill schedules nothing itself.
+- **Profile:** `dating profile limits`; `profile check <file> --app A --age N`, fix every `fix`; rewrite in their voice.
+- **Match and message:** `match add --name --app --interests`; `match note <id> "<t>" --kind remember|interest|
+  boundary|dealbreaker|story`; `match set <id> --unanswered N|--replied`; `--sexual-talk mutual-yes` only if both said
+  yes; `draft check <draft> --match <id> --context <chat>`; after a no, offer `dating end`; `match close`, `forget`.
+- **Suspicious match:** `dating scam <file> --match <id>`: verdict, signs, `do`; never engage a money request; `verify`.
+- **First date:** who, where, when, route, friend, check-in; `dating plan`; offer the reminder, set only on a yes.
 
 ## Commands
 
@@ -135,6 +98,7 @@ Refuse these plainly, in one sentence, and offer the safe alternative.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/profile.md` | writing or checking a bio, prompts or photos |
 | `references/conversation.md` | drafting messages; consent; a no or silence |
 | `references/scams.md` | a match feels off, asks for money, crypto or photos |

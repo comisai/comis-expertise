@@ -20,12 +20,9 @@ advice. Say so once, plainly, at the start.
 
 The command is `scripts/claim` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
-footer naming likely next commands; add `--json` for JSON. Its rules ship in
-`references/data/`, checked on 2026-10-15 and covering dates from 2024-07-01
-to 2027-12-31; it refuses dates outside that span. Only `claim fema check`
+footer naming likely next commands; add `--json` for JSON. Only `claim fema check`
 (OpenFEMA) and `claim alerts` (National Weather Service) read the network,
-keyless and read-only. Claims live in
-`${XDG_STATE_HOME:-$HOME/.local/state}/comis-claims/claims.db`.
+keyless and read-only.
 
 ## Rules
 
@@ -73,45 +70,12 @@ the cause, the state, the policy type, and whether a state of emergency or
 federal disaster was declared. Open the claim:
 `claim open --label "<short name>" --state <ST> --kind home|renters|condo|flood --loss-date <date> [--emergency] [--declared <date>]`.
 
-## Workflow: a claim
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Report and date it.** If the owner has not reported the claim, help
-   them do it in writing (`references/letters.md`). Log every step:
-   `claim log <n> notice --on <date>`, then `acknowledged`, `proof`,
-   `inspection`, `estimate`, `more-time`, `accepted`, `partial`, `denied`,
-   `paid` as they happen. `claim show <n>` lists every clock and its status.
-2. **Document the loss** (`references/inventory.md`). Photos first
-   (`claim photo add`), then the room-by-room inventory (`claim item add`
-   or `claim item import <n> <csv>`; `claim template inventory` gives the
-   columns), then additional living expenses (`claim ale add`). `claim
-   items` and `claim ale list` give exact totals and show what lacks proof.
-3. **Proof of loss.** Help the owner assemble it from the inventory, the
-   estimates and the expense log (`claim export <n> --out <file>`). The owner
-   signs and swears to it.
-4. **Track the insurer.** `claim due` lists what is due or overdue. Offer
-   the owner a weekly schedule that runs it. When a clock is overdue, draft
-   `claim letter <n> --kind status --out <file>`.
-5. **Settle or dispute** (`references/dispute.md`). Compare the offer with
-   `claim compare <n> --offer <amount> [--estimate <n>] [--deductible <n>]`.
-   For more damage found later, `claim letter <n> --kind supplement --since
-   <date>`. For a low offer, `--kind dispute`. Explain appraisal and, in
-   Florida, state mediation; the owner decides.
-6. **Escalate.** Draft `claim letter <n> --kind complaint` for the state
-   department named in `claim states`; the owner files it on the
-   department's site.
-
-## Workflow: a disaster
-
-1. `claim fema check --state <ST> --county <name>` shows declarations and
-   whether individual assistance is open, with FEMA's last date to apply.
-2. `claim fema deadlines --declared <date> [--decision <date>]` gives the
-   registration, late registration and appeal deadlines and the IHP
-   maximum. File with insurance first; FEMA covers only what insurance does
-   not (`references/fema.md`). The owner applies at DisasterAssistance.gov.
-3. Flood damage needs a flood policy: `claim clock --kind flood --loss
-   <date>` (`references/flood.md`).
-4. Before a disaster: `claim ready --people <n> --days <n>` and `claim
-   alerts --state <ST>` (`references/readiness.md`).
+- **A claim:** log every step as it happens (`claim log <n> notice --on D`, then `proof`, `more-time`, `paid` ...);
+  `claim photo add`, `item add|import`, `ale add`; `claim export` for proof of loss; `claim due`; when a clock is
+  overdue, draft `claim letter <n> --kind status`; `claim compare <n> --offer N`; `--kind supplement|dispute|complaint`.
+- **A disaster:** `fema check --state ST --county C`, `fema deadlines`; insurer first; flood `claim clock --kind flood`.
 
 ## Commands
 
