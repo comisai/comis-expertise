@@ -2,6 +2,7 @@
 the store and every command run for real in a temporary state directory."""
 
 import contextlib
+import gc
 import importlib.machinery
 import importlib.util
 import io
@@ -199,6 +200,22 @@ class People(CareTest):
         db = sqlite3.connect(Path(self.state.name) / "comis-care" / "care.db")
         self.assertEqual([db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in ("meds", "entries", "cache")],
                          [0, 0, 0])
+
+    def test_an_error_leaves_the_store_usable(self):
+        # Collecting the leaked connection would release the lock and hide
+        # a purge that was left uncommitted.
+        self.run_cli("person", "add", "user_a", "--relation", "parent")
+        gc.disable()
+        try:
+            code, out = self.run_cli("add", "user_a", "note", "SSN 123-45-6789")
+            self.assertEqual((code, out["code"]), (1, "identifier"), out)
+            code, out = self.run_cli("add", "user_a", "note", "member id 12345678")
+            self.assertEqual((code, out["code"]), (1, "identifier"), out)
+            code, out = self.run_cli("person", "remove", "user_a")
+            self.assertEqual((code, out["code"]), (2, "usage"), out)
+            self.assertEqual(self.run_cli("person", "remove", "user_a", "--confirm")[0], 0)
+        finally:
+            gc.enable()
 
 
 class Medicines(CareTest):
