@@ -71,7 +71,17 @@ output; every import finding listed and explained.
 - An evaluation harness in `evals/harness/`: paired base and head runs in
   containers that reach only the model providers, deterministic checks and
   a judge that must quote the record, and a spend ledger that refuses to
-  pass a ceiling.
+  pass a ceiling. Keys stay in a key proxy; every case and judgment is
+  searched for the real key values before anything is kept.
+- Shorter `SKILL.md` bodies: the 21 skills over 110 lines are at 110 or
+  fewer. Each workflow's steps moved word for word to
+  `references/workflows.md`, and `SKILL.md` keeps the rules, the opening,
+  the command table, the reference index and a summary of each workflow.
+  `tools/check --base <ref>` fails when a sentence leaves `SKILL.md` without
+  being in a reference, or when a rule sentence leaves `SKILL.md` at all.
+  A paired behavior evaluation passed for every one of the 21 (G.1 to G.5
+  reports in `docs/evals/`, summed up in
+  `docs/evals/2026-11-30-close.md`).
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
@@ -129,6 +139,16 @@ literature review, employer-side recruiting and college aid.
 Every skill that drafts outward messages uses the shared core's fact check
 and lint, and every rule with legal or money effect sits in a dated rule
 file that refuses dates outside its window.
+
+### When the skill list nears its allowance
+
+The expertise skills' share of the skill list is 6,383 of 11,500
+characters (`tools/check` reports it; it warns past 10,000). Comis's own
+filter now allows 200 entries and 30,000 characters (comisai/comis#5120),
+which leaves 11,530 characters after its shipped skills. Before a new skill
+takes the list past 10,000, choose between shorter descriptions, an
+on-demand catalog skill that lists the rarely used skills by name, and
+asking Comis to raise the allowance again.
 
 ### Data that expires
 
