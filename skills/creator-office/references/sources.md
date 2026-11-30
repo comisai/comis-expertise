@@ -89,3 +89,20 @@ Facts only, summarized in this skill's words.
 - Instagram's and TikTok's in-app wording for each step: their help pages
   did not render for automated reads; the settings come from their
   developer documentation.
+
+## Data coverage and where the record lives
+
+| File | Read it when |
+| --- | --- |
+| `references/data/*.json` | the dated rules, scam signals and contract checklist the command reads |
+
+Its rules ship in `references/data/`, checked on 2026-10-15:
+US federal tax figures for tax years 2025 and 2026 (payment dates through
+tax year 2027) and disclosure rules for posting dates from 2025-01-01 to
+2027-06-30. It refuses dates outside those spans. It keeps the record in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-creator-office/creator-office.db`.
+
+## The command's output
+
+It prints compact TOON with a
+`help` footer naming likely next commands; add `--json` for JSON.
