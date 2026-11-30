@@ -63,7 +63,8 @@ the inventory in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-estate/estate.db`.
   with agreement `estate track new --label "<name>" --country us --death-date <date> --state <ST> --with ...`,
   `estate track seed <case>`, `estate track event <case> --burial-date <date>`, offer weekly `estate track due`;
   `estate state <ST>` (none: say so, point to the state court's self-help pages); `estate close <items>` or
-  `--file <list>`, `estate platforms <name>` (never a password export); `estate letter <kind> --out <file>`,
+  `--file <list>`, `estate platforms <name>` (never a password export);
+  `estate letter <notify|card|bureau|insurer|employer|platform> --out <file>`,
   `estate lint <file>`, hand over letter, address, enclosures; when sent, `estate track done <task> --on <date>`.
 - **The owner's own plan:** offer the short path first; `estate plan add/person/doc/wish/set <id> --legacy set`;
   `estate plan gaps`; `estate plan brief --out <file.md> --owner "<name>"`, check it, tell the owner where to
