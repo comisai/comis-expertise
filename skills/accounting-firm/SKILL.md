@@ -24,7 +24,9 @@ plainly. The preparer signs, not the skill.
 The command is `scripts/firm` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
 footer; add `--json` for JSON (drafts then include their full text). It
-reads no network. Data dates and the state folder are in `references/sources.md`.
+reads no network. Its rules ship in `references/data/`, checked on
+2026-10-15, and it refuses dates they do not cover: tax years 2025 and
+2026, Form 1099 payments made in 2025 and 2026, notices dated 2026 and 2027. State folder: `references/sources.md`.
 
 ## Rules
 
@@ -70,8 +72,7 @@ the answers in `firm.md` in the state folder (references/onboarding.md).
   `firm extend`/`filed` only after the preparer acts; `firm postpone add`; `firm thresholds --year`; `firm boi`.
 - **IRS notices:** `firm notice scan <file>` or `show <number> --date [--due]`; `notice log`;
   `notice draft <number> --client --date [--to client]`; the preparer completes every `<<marker>>` and signs.
-- **WISP:** `firm wisp init`, fill the answers with the owner, `wisp build <answers>`, `wisp review`, `wisp reviewed`.
-- **Consents and engagement letters:** `firm consent draft` and `consent check` (7216); `firm engagement <service>`.
+- **WISP, consents:** `wisp init`, `build`, `review`, `reviewed` with the owner; `consent draft`/`check`; `engagement`.
 - **Month-end close:** `firm close start <id> --month <YYYY-MM>`, `close rec --bank <csv> --ledger <csv>`, `close done`.
 
 ## Commands
@@ -96,7 +97,6 @@ the answers in `firm.md` in the state folder (references/onboarding.md).
 
 | File | Read it when |
 | --- | --- |
-| `references/workflows.md` | the steps of each workflow |
 | `references/onboarding.md` | setting up the firm, clients, engagements and the engagement letter |
 | `references/documents.md` | building checklists and chasing documents |
 | `references/deadlines.md` | due dates, extensions, holidays, postponements, 1099 thresholds, BOI |

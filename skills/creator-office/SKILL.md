@@ -68,15 +68,15 @@ open deals and unpaid invoices and record them (`creator deal add`,
 `creator invoice add`).
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
-
 - **Sponsor inbox:** `creator screen <file> --brand B`; `scam-risk`: stop, tell why; `verify_first`: owner checks; else
   draft the reply from `references/inbox.md`, lint it, and record the lead with `creator deal add`.
-- **Rate card:** `creator rates --file <export> --last 10 --cpm <low-high>` (or `--views`), `--save`; owner picks CPM.
+- **Rate card:** `creator rates --file F --last 10 --cpm L-H` (or `--views`); the owner chooses CPM range and add-ons.
 - **Contract:** `creator contract <file> --deal <id>`; explain each flag and missing clause, then draft the reply
   with the owner's questions and counters; the owner negotiates and signs.
 - **Deliverables:** `creator deliverable add <deal> --what ... --post-by <date>`; log events; tell on `over_rounds`.
 - **Disclosure:** `creator disclose <draft> --platform --kind --brand [--kids --ai --used]`; fix errors, give the flags.
-- **Getting paid:** `invoice add <deal> --terms N`; `chase`, a linted reminder each; offer `due --within 14` weekly.
+- **Getting paid:** `invoice add <deal> --terms N`; `creator chase`, then a reminder per payer (`references/deals.md`),
+  `creator lint <file> --kind reminder --deal <id>`; offer `creator due --within 14` weekly.
 - **Taxes:** `creator tax dates`, `tax setaside --year <y> --profit <n>`, `tax forms --year <y>`; `creator income add`.
 
 ## Commands
