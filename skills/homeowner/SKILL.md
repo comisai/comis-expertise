@@ -67,11 +67,11 @@ want decided and by when. Save drafts in the owner's folder.
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
 - **Before closing:** `home dates --closing D [--cd-received|--cd-sent D] [--le-sent D] [--application D]`;
-  flag `too_early`; `home le-cd --template`, fill it in, `home le-cd <file> --closing D`; lender list, ask revised LE.
+  flag `too_early`; `home le-cd --template`, fill it in, `home le-cd <file> --closing D`; a list for the lender;
+  ask about any revised LE; draft the request from `references/letters.md`, run `home lint`; the owner sends it.
 - **PMI:** `home pmi --amount N --rate R --years N --price P --appraisal A --closing D --first-payment D`
   (+ `--extra`, `--balance`, `--refinance`, `--insurance lender|fha|va|usda`, `--track`); draft request if qualified.
-- **Loan offers:** ask how long they keep it; `home compare --amount N --years 30 --hold Y --offer "name=A,rate=6.25"`
-  then `home limits --county C --state ST --amount N`.
+- **Loan offers:** ask the holding period; `home compare --amount N --hold Y --offer name=A,rate=R ...`; `home limits`.
 - **Closing costs:** `home bench --county C --state ST --year Y --costs <section D>`; benchmark with caveats, not proof.
 - **Property-tax appeal:** `home deadline --from D --days N --label L`; `home comps <f> --assessed N --ratio L --sqft N`
   `--valuation-date D`; tell verdict, reason, sales out; `go`: draft, `home lint --kind appeal`; `no-go`: say so, stop.
