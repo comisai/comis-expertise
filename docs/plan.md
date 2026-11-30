@@ -159,7 +159,7 @@ Skills with dated figures refuse dates outside them. Each skill's
 | --- | --- | --- |
 | `benefits` | screens dated 2026-10-01 to 2026-12-31 | each January (poverty guidelines) and October (SNAP, SSI) |
 | `home-energy` | incentive snapshot of 2026-11-16, to 2027-01-15 | monthly from Rewiring America's data, then the state pages |
-| `digital-safety` | phishing snapshot of 2026-10-02 (stale after 45 days; its source stopped publishing then, so it waits for a new source); 2FA, jdm and checklist of 2026-11; rules to 2027-06-30 | phishing list monthly; 2FA and account lists twice a year |
+| `digital-safety` | phishing snapshot of 2026-11-30 (PhishDestroy Destroylist Primary Live); 2FA, jdm and checklist of 2026-11; rules to 2027-06-30 | phishing list monthly; 2FA and account lists twice a year |
 | `tax-credits` | tax years 2024 and 2025 | each year once the IRS publishes the figures and forms |
 | `accounting-firm` | tax years 2025 and 2026; 1099 thresholds for 2025 and 2026 payments | each January from Pub 509 and the form instructions |
 | `creator-office` | tax figures 2025 and 2026; disclosure rules to 2027-06-30 | each January |
