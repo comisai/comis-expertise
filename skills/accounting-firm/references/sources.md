@@ -62,3 +62,10 @@ US government works are in the public domain (17 U.S.C. 105).
 | `safeguards.json`, `consent.json` | plans and consents dated after 31 December 2027 | eCFR Title 16 part 314; eCFR Title 26 section 301.7216-3; the Internal Revenue Bulletin |
 | `boi.json` | dates after 31 December 2027, or any new FinCEN rule | the Federal Register |
 | core holiday table | 2035 | the shared core |
+
+## Data coverage and state folder
+
+Its rules ship in `references/data/`, checked on
+2026-10-15, and it refuses dates they do not cover: tax years 2025 and
+2026, Form 1099 payments made in 2025 and 2026, notices dated 2026 and 2027.
+State and drafts live in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-accounting-firm/`.

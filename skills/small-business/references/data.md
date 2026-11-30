@@ -121,3 +121,9 @@ knowledge-work-plugins (`small-business/shared/untrusted-content.md`,
 `currency-and-locale.md`), https://github.com/anthropics/knowledge-work-plugins,
 commit e6b5053, Apache-2.0. Changed: shortened, rewritten for Comis's
 connectors and the `biz` command.
+
+## Where the store lives
+
+It keeps the
+owner's settings and the record of reminders, promises and disputes in
+`${XDG_STATE_HOME:-$HOME/.local/state}/comis-small-business/biz.db`.

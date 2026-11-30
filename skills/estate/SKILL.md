@@ -55,49 +55,20 @@ the inventory in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-estate/estate.db`.
 7. Keep identity numbers out of the tracker, notes and drafts; use the last
    four digits of accounts. Never paste personal details into a web search.
 
-## Workflow: after a death
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **First message.** Express sympathy briefly. Ask the date of death,
-   the country (US or UK), the US state, and who the owner is to the
-   person. Ask the questions in `references/after-a-death-us.md` (or `-uk`)
-   that pick conditions.
-2. **Checklist.** `estate steps --country us --death-date <date> --with
-   <conditions>`. Give the first-days items first. `estate step <id>`
-   shows any item in full with its source.
-3. **Benefits.** `estate benefits --country us --death-date <date> --with
-   spouse veteran ...`. Give the time limits.
-4. **Track.** With the owner's agreement: `estate track new --label "<name>"
-   --country us --death-date <date> --state <ST> --with ...`, then `estate
-   track seed <case>`. As events happen: `estate track event <case>
-   --burial-date <date>` (or `--notice-date`, `--funeral-date`,
-   `--reference-date`, `--confirmation-date`). Offer a weekly schedule
-   running `estate track due`.
-5. **State.** `estate state <ST>`. With no bundled facts, say so and point
-   to the state court's self-help pages.
-6. **Accounts.** Build a plain list of services, websites or senders (never
-   a password export) and run `estate close <items>` or `--file <list>`;
-   `estate platforms <name>` for legacy and deceased-user processes. See
-   `references/accounts.md`: download first, then the company's process.
-7. **Letters.** `estate letter <notify|card|bureau|insurer|employer|platform>
-   --out <file> ...`, then `estate lint <file>`. Hand the owner the letter,
-   the address and the enclosures list. When they say it is sent, run
-   `estate track done <task> --on <date>`.
-
-## Workflow: the owner's own plan
-
-1. Offer the short path first: the keys to everything (password manager
-   and its emergency kit, primary email, phone, devices) and one executor.
-   See `references/plan.md`.
-2. Record accounts with `estate plan add --service <name> --category
-   <category> --credentials-at "<where it is kept>" --wish <wish>`; people
-   with `estate plan person`; document locations with `estate plan doc`;
-   wishes with `estate plan wish`. Set up legacy contacts the command
-   suggests, then `estate plan set <id> --legacy set`.
-3. `estate plan gaps` lists what is missing. Work through it.
-4. `estate plan brief --out <file.md> --owner "<name>"` writes the executor
-   brief. Check it against `references/executor-brief.md`, and tell the
-   owner where to keep it and to tell the executor.
-5. Offer a yearly reminder to review, then `estate plan reviewed`.
+- **After a death:** sympathy, ask date of death, country, state, relation, then the condition questions;
+  `estate steps --country us --death-date <date> --with <conditions>` (give first-days items first; `estate step <id>`);
+  `estate benefits --country us --death-date <date> --with spouse veteran ...` (give the time limits);
+  with agreement `estate track new --label "<name>" --country us --death-date <date> --state <ST> --with ...`,
+  `estate track seed <case>`, `estate track event <case> --burial-date <date>`, offer weekly `estate track due`;
+  `estate state <ST>` (none: say so, point to the state court's self-help pages); `estate close <items>` or
+  `--file <list>`, `estate platforms <name>` (never a password export);
+  `estate letter <notify|card|bureau|insurer|employer|platform> --out <file>`,
+  `estate lint <file>`, hand over letter, address, enclosures; when sent, `estate track done <task> --on <date>`.
+- **The owner's own plan:** offer the short path first; `estate plan add/person/doc/wish/set <id> --legacy set`;
+  `estate plan gaps`; `estate plan brief --out <file.md> --owner "<name>"`, check it, tell the owner where to
+  keep it and to tell the executor; offer a yearly reminder, then `estate plan reviewed`.
 
 ## Commands
 
@@ -118,6 +89,7 @@ the inventory in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-estate/estate.db`.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/after-a-death-us.md` | a death in the US: pace, questions, the checklist explained |
 | `references/after-a-death-uk.md` | a death in the UK: GOV.UK's ten steps |
 | `references/accounts.md` | closing accounts, legacy contacts, platforms |
