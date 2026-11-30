@@ -17,7 +17,10 @@ of that.
 
 Everything here is information, safety guidance and drafts for the owner's
 review, not legal, medical or counselling advice. Say so once, plainly.
-The command is `scripts/dating`, run by its full path; see `references/sources.md`.
+The command is `scripts/dating` in this skill's folder, the folder that
+holds this file. Run it by that full path. It prints compact TOON with a
+`help` footer; add `--json` for JSON. It reads no network. Its data and
+store: `references/sources.md`.
 For image abuse, stalking or threats, a lawyer, a victim advocate or the
 police is the right next step; for distress, the crisis lines in
 `dating help`.
@@ -70,15 +73,12 @@ Refuse these plainly, in one sentence, and offer the safe alternative.
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **Profile:** save app limits with `dating profile limits`; `dating profile check <file> --app <app> --age <n>`, fix
-  every `fix`, offer `consider`; rewrite in the owner's voice from their facts; the owner posts.
+- **Profile:** `dating profile limits`; `profile check <file> --app A --age N`, fix every `fix`; rewrite in their voice.
 - **Match and message:** `match add --name --app --interests`; `match note <id> "<t>" --kind remember|interest|
   boundary|dealbreaker|story`; `match set <id> --unanswered N|--replied`; `--sexual-talk mutual-yes` only if both said
   yes; `draft check <draft> --match <id> --context <chat>`; after a no, offer `dating end`; `match close`, `forget`.
-- **Suspicious match:** `dating scam <file> --match <id>` (or `--text`); tell the owner verdict, signs with sources,
-  `do` list; never engage a money request; offer report drafts; `dating verify --match <id> [--set item=answer]`.
-- **First date:** ask who, where, when, route there and home, friend, check-in; `dating plan ...`; give the plan and
-  home-safe text; offer the `comis schedule add` reminder, run only if the owner says yes.
+- **Suspicious match:** `dating scam <file> --match <id>`: verdict, signs, `do`; never engage a money request; `verify`.
+- **First date:** who, where, when, route, friend, check-in; `dating plan`; offer the reminder, set only on a yes.
 
 ## Commands
 
