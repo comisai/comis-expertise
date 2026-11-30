@@ -71,7 +71,7 @@ open deals and unpaid invoices and record them (`creator deal add`,
 
 - **Sponsor inbox:** `creator screen <file> --brand B`; `scam-risk`: stop, tell why; `verify_first`: owner checks; else
   draft the reply from `references/inbox.md`, lint it, and record the lead with `creator deal add`.
-- **Rate card:** `creator rates --file <export> --last 10 --cpm <low-high>` (or `--views`), `--save`; owner picks CPM.
+- **Rate card:** owner picks a CPM range and add-ons first, then `creator rates --file F --last 10 --cpm L-H --save`.
 - **Contract:** `creator contract <file> --deal <id>`; explain each flag and missing clause, then draft the reply
   with the owner's questions and counters; the owner negotiates and signs.
 - **Deliverables:** `creator deliverable add <deal> --what ... --post-by <date>`; log events; tell on `over_rounds`.
