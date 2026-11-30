@@ -3,16 +3,19 @@
 their public sources.
 
     tools/build-digital-safety-data.py \
-        --phishing <folder holding phishing-domains-ACTIVE.txt> --phishing-commit <sha> --phishing-date <date> \
+        --phishing <active_domains.txt, or a folder holding it> --phishing-commit <sha> --phishing-date <date> \
         --twofa <twofactorauth checkout> --jdm <jdm checkout> \
         --checklist <personal-security-checklist.yml> --checklist-commit <sha> --checklist-date <date>
 
 Sources, all read from files the caller downloaded (this tool reads no
 network):
-- Phishing.Database (https://github.com/Phishing-Database/Phishing.Database,
-  MIT): phishing-domains-ACTIVE.txt, filtered to hosts that use the name of
-  a brand in brands.json, because the whole list is larger than a skill may
+- PhishDestroy Destroylist (https://github.com/phishdestroy/destroylist,
+  MIT): dns/active_domains.txt, the curated Primary Live feed of phishing
+  domains that resolve in DNS. Filtered to hosts that use the name of a
+  brand in brands.json, because the whole list is larger than a skill may
   be. Brands' own domains and shared platforms themselves are dropped.
+  The community feed is not read: it aggregates OpenPhish and other lists
+  whose terms do not allow this skill to ship a copy.
 - 2FA Directory (https://github.com/2factorauth/twofactorauth, MIT):
   entries/*/*.json, the fields the skill shows.
 - jdm (https://github.com/jdm-contrib/jdm, MIT): _data/sites.json, the
@@ -65,6 +68,67 @@ def flagged(text: str) -> bool:
 def git_version(checkout: Path) -> tuple[str, str]:
     run = lambda *a: subprocess.run(["git", *a], cwd=checkout, capture_output=True, text=True, check=True).stdout.strip()
     return run("rev-parse", "HEAD"), run("log", "-1", "--format=%cs")
+
+
+# PhishDestroy Destroylist, Primary Live: curated phishing domains that still
+# resolve. The file at a pinned commit is dns/active_domains.txt.
+PHISH_NAME = "PhishDestroy Destroylist"
+PHISH_URL = "https://github.com/phishdestroy/destroylist"
+PHISH_FILE = "active_domains.txt"
+PHISH_FEED = "dns/active_domains.txt"
+PHISH_LICENSE = "MIT, Copyright (c) 2019 PhishDestroy"
+
+
+def read_phishing_hosts(path: Path) -> list[str]:
+    """Hosts from a Destroylist domain file, one per line.
+
+    `path` may be that file or a directory holding active_domains.txt.
+    Blank lines and comments are skipped. Nothing is downloaded.
+    """
+    if path.is_dir():
+        path = path / PHISH_FILE
+    if not path.is_file():
+        raise SystemExit(f"No phishing domain list at {path}. Download {PHISH_FEED} from {PHISH_URL}.")
+    hosts = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip().lower()
+        if line and not line.startswith("#") and not line.startswith("!"):
+            hosts.append(line)
+    return hosts
+
+
+def select_phishing_hosts(hosts: list[str], script=None) -> tuple[list[str], int]:
+    """Hosts that use a brand name, minus the brands' own domains and the
+    shared platforms themselves. The second value counts hosts left out
+    because they would trip the importer's checks."""
+    if script is None:
+        script = load("safety_cli", ROOT / "skills" / "digital-safety" / "scripts" / "safety")
+    script._CACHE.clear()
+    official = {d for b in script.brands() for d in b["domains"]}
+    kept, dropped = [], 0
+    for host in sorted(set(hosts)):
+        if host in SHARED or script.registrable(host) in official or not script.brand_mentions(host):
+            continue
+        if flagged(host):
+            dropped += 1
+            continue
+        kept.append(host)
+    return kept, dropped
+
+
+def phishing_header(commit: str, day: str, raw: int, kept: list[str], dropped: int) -> list[str]:
+    return [
+        "# Phishing domains that use the name of a brand in brands.json.",
+        f"# name: {PHISH_NAME}",
+        f"# source: {PHISH_URL}",
+        f"# feed: {PHISH_FEED}",
+        f"# commit: {commit}",
+        f"# snapshot: {day}",
+        f"# license: {PHISH_LICENSE}",
+        f"# filter: {PHISH_FEED} ({raw} hosts) cut to {len(kept)} that use a brand name; "
+        f"brands' own domains and shared platforms left out; {dropped} left out for the importer's checks",
+        f"# entries: {len(kept)}",
+    ]
 
 
 # Platforms where anyone can publish under a subdomain. Counts come from the
@@ -396,16 +460,15 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--checklist-date", required=True)
     args = ap.parse_args(argv)
 
-    phish = [line.strip().lower() for line in (args.phishing / "phishing-domains-ACTIVE.txt").read_text(
-        encoding="utf-8", errors="replace").splitlines() if line.strip() and not line.startswith("#")]
+    phish = read_phishing_hosts(args.phishing)
     counts = {p: sum(1 for h in phish if h.endswith("." + p)) for p in SHARED}
     write("hosts.json", {
         "about": "Lists the link check uses: platforms where anyone can publish under a subdomain (snapshot_hosts counts "
                  "the phishing snapshot's hosts on each), link shorteners, free mail providers, and the second-level "
                  "labels that make a country-code suffix two labels long. Written here from general knowledge; the "
-                 "counts come from Phishing.Database.",
+                 "counts come from the PhishDestroy Destroylist snapshot.",
         "built": BUILT,
-        "shared": [{"host": h, "kind": SHARED[h], "snapshot_hosts": counts[h]} for h in sorted(SHARED) if counts[h]],
+        "shared": [{"host": h, "kind": SHARED[h], "snapshot_hosts": counts[h]} for h in sorted(SHARED)],
         "shorteners": SHORTENERS, "free_mail": FREE_MAIL, "second_level": SECOND_LEVEL,
     })
 
@@ -446,26 +509,8 @@ def main(argv: list[str]) -> int:
         "brands": brands,
     })
 
-    script._CACHE.clear()
-    official = {d for b in brands for d in b["domains"]}
-    kept, dropped = [], 0
-    for host in sorted(set(phish)):
-        if host in SHARED or script.registrable(host) in official or not script.brand_mentions(host):
-            continue
-        if flagged(host):
-            dropped += 1
-            continue
-        kept.append(host)
-    header = [
-        "# Phishing domains that use the name of a brand in brands.json.",
-        "# source: https://github.com/Phishing-Database/Phishing.Database",
-        f"# commit: {args.phishing_commit}",
-        f"# snapshot: {args.phishing_date}",
-        "# license: MIT, Copyright (c) 2018-2025 Mitchell Krog, Nissar Chababy and Phishing.Database Contributors",
-        f"# filter: phishing-domains-ACTIVE.txt ({len(set(phish))} hosts) cut to {len(kept)} that use a brand name; "
-        f"brands' own domains and shared platforms left out; {dropped} left out for the importer's checks",
-        f"# entries: {len(kept)}",
-    ]
+    kept, dropped = select_phishing_hosts(phish, script)
+    header = phishing_header(args.phishing_commit, args.phishing_date, len(set(phish)), kept, dropped)
     write("phishing-domains.txt", "\n".join(header + kept) + "\n")
 
     entries, notes_dropped = [], 0

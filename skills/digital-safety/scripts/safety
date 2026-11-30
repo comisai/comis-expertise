@@ -339,7 +339,8 @@ def check_link(link: str) -> dict:
     labels = ascii_host.split(".")
     if any(".".join(labels[i:]) in listed for i in range(len(labels) - 1)):
         danger = True
-        reasons.append((5, f"listed as an active phishing domain in Phishing.Database (snapshot {meta.get('snapshot', '?')})"))
+        reasons.append((5, f"listed as an active phishing domain in {meta.get('name', 'the phishing snapshot')} "
+                           f"(snapshot {meta.get('snapshot', '?')})"))
     uni, decodes = unicode_host(host)
     reg = registrable(host)
     owner = official(host)

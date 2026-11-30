@@ -103,8 +103,8 @@ class Links(SafetyTest):
         for link in (listed, "login." + listed):
             row = self.cli.check_link("https://" + link + "/x")
             self.assertEqual(row["verdict"], "danger")
-            self.assertIn("Phishing.Database", " ".join(row["why"]))
-        self.assertEqual(meta["snapshot"], "2026-10-02")
+            self.assertIn("PhishDestroy Destroylist", " ".join(row["why"]))
+        self.assertEqual(meta["snapshot"], "2026-11-30")
 
     def test_hiding_tricks_and_ordinary_names(self):
         self.assertIn("before the real host", " ".join(self.cli.check_link("https://user_a@example.com/")["why"]))
@@ -404,7 +404,7 @@ class RulesAndData(SafetyTest):
     def test_shipped_data_is_dated_licensed_and_small(self):
         code, out = self.run_cli("sources")
         rows = {r["data"]: r for r in out["sources"]}
-        self.assertEqual(rows["phishing-domains.txt"]["date"], "2026-10-02")
+        self.assertEqual(rows["phishing-domains.txt"]["date"], "2026-11-30")
         self.assertEqual(rows["checklist.json"]["license"], "CC BY 4.0")
         for name in ("twofa.json", "jdm.json", "phishing-domains.txt"):
             self.assertIn("MIT", rows[name]["license"])

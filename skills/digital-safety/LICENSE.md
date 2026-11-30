@@ -26,11 +26,9 @@ SOFTWARE.
 
 ## Material from other projects
 
-Ships a filtered snapshot of Phishing.Database (https://github.com/Phishing-Database/Phishing.Database), commit 12a20bf8dd2b: active hosts that use a commonly imitated brand's name.
+Ships a filtered snapshot of the PhishDestroy Destroylist primary live feed (https://github.com/phishdestroy/destroylist), commit 4990c594b20a: DNS-resolving phishing domains that use a commonly imitated brand's name.
 
-Copyright (c) 2018-2025 Mitchell Krog - github.com/mitchellkrogza
-Copyright (c) 2018-2025 Nissar Chababy - github.com/funilrys
-Copyright (c) 2018-2025 Phishing.Database Contributors - github.com/Phishing-Database
+Copyright (c) 2019 PhishDestroy
 
 Used under the MIT License; its permission notice is the one above.
 

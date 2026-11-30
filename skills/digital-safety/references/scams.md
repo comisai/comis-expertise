@@ -77,8 +77,8 @@ Header signs, from an `.eml` file:
 
 `safety link` and the links inside `safety scam` check, from shipped data:
 
-- **The phishing snapshot.** Active phishing hosts from Phishing.Database
-  that use the name of a commonly imitated brand. A hit is strong
+- **The phishing snapshot.** DNS-resolving phishing hosts from PhishDestroy
+  Destroylist that use the name of a commonly imitated brand. A hit is strong
   evidence. A miss means little: phishing sites live for hours or days and
   the snapshot is dated (`safety sources`).
 - **Look-alikes.** International letters that look Latin (`xn--` names),
