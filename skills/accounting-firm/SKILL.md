@@ -24,10 +24,7 @@ plainly. The preparer signs, not the skill.
 The command is `scripts/firm` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
 footer; add `--json` for JSON (drafts then include their full text). It
-reads no network. Its rules ship in `references/data/`, checked on
-2026-10-15, and it refuses dates they do not cover: tax years 2025 and
-2026, Form 1099 payments made in 2025 and 2026, notices dated 2026 and 2027.
-State and drafts live in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-accounting-firm/`.
+reads no network. Data dates and the state folder are in `references/sources.md`.
 
 ## Rules
 
@@ -65,43 +62,17 @@ professionals, the client portal, who approves messages, the services and
 states, whether a WISP exists, and where the assistant's model runs. Save
 the answers in `firm.md` in the state folder (references/onboarding.md).
 
-## Workflows
-
-**Season setup.** `firm client add <id> --name "<name>" --entity <entity>`;
-`firm engage <id> <kind> --year <year> --tags <tags>` from last year's
-return; `firm doc add` for each specific payer. Kinds: 1040, 1120-S, 1065,
-1120, 990, payroll, 1099.
-
-**Chasing documents.** `firm missing` lists what is missing. `firm remind
-<id> <kind> --year <y> --firm "<firm>" --portal "<portal>" [--channel
-message]` drafts the next stage of a four-step ladder. After the owner
-sends: `firm sent <reminder-id>`. When a document arrives: `firm doc
-received`. Offer the owner a weekly schedule that runs `firm due` and
-`firm missing`.
-
-**Deadlines.** `firm deadlines --client <id>` or `--kind <k> --year <y>`.
-`firm due --within 30` across all clients, with notices, close tasks and the
-WISP review. Record extensions and filings only after the preparer acts:
-`firm extend`, `firm filed`. Enter an IRS disaster postponement with
-`firm postpone add`. `firm thresholds --year <y>` gives Form 1099
-thresholds; `firm boi` the federal BOI status (references/deadlines.md).
-
-**IRS notices.** `firm notice scan <file>` or `firm notice show <number>
---date <notice date> [--due <printed date>]`; `firm notice log`; `firm
-notice draft <number> --client <id> --date <d> [--to client]`. The preparer
-completes every `<<marker>>` and signs (references/notices.md).
-
-**WISP.** `firm wisp init`, fill the answers with the owner, `firm wisp
-build <answers>`, then `firm wisp review` each year and `firm wisp
-reviewed` (references/wisp-and-safeguards.md).
-
-**Consents and engagement letters.** `firm consent draft` and `firm consent
-check` for section 7216; `firm engagement <service>` for an outline
-(references/consent-and-ai.md, references/onboarding.md).
-
-**Month-end close.** `firm close start <id> --month <YYYY-MM>`, `firm close
-rec --bank <csv> --ledger <csv>`, `firm close done`
-(references/month-end-close.md).
+## Workflows (read the steps in `references/workflows.md` before starting one)
+- **Season setup:** `firm client add`, `firm engage <id> <kind> --year --tags`, `firm doc add` per payer.
+- **Chasing documents:** `firm missing`; `firm remind <id> <kind> --year --firm --portal [--channel]` drafts a
+  ladder step; owner sends, then `firm sent`; `firm doc received`; offer a weekly `firm due` + `firm missing`.
+- **Deadlines:** `firm deadlines --client <id>` or `--kind --year`; `firm due --within 30`; record
+  `firm extend`/`filed` only after the preparer acts; `firm postpone add`; `firm thresholds --year`; `firm boi`.
+- **IRS notices:** `firm notice scan <file>` or `show <number> --date [--due]`; `notice log`;
+  `notice draft <number> --client --date [--to client]`; the preparer completes every `<<marker>>` and signs.
+- **WISP:** `firm wisp init`, fill the answers with the owner, `wisp build <answers>`, `wisp review`, `wisp reviewed`.
+- **Consents and engagement letters:** `firm consent draft` and `consent check` (7216); `firm engagement <service>`.
+- **Month-end close:** `firm close start <id> --month <YYYY-MM>`, `close rec --bank <csv> --ledger <csv>`, `close done`.
 
 ## Commands
 
@@ -125,6 +96,7 @@ rec --bank <csv> --ledger <csv>`, `firm close done`
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/onboarding.md` | setting up the firm, clients, engagements and the engagement letter |
 | `references/documents.md` | building checklists and chasing documents |
 | `references/deadlines.md` | due dates, extensions, holidays, postponements, 1099 thresholds, BOI |
