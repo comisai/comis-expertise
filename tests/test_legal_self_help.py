@@ -198,6 +198,17 @@ class Triage(LegalTest):
         self.assertEqual(self.run_cli("triage", "--issue", "data-rights", "--where", "DE")[1]["where"], "US-DE")
         code, out = self.run_cli("triage", "--issue", "small-claims", "--where", "OH")
         self.assertIn("No verified rules for US-OH", out["where_note"])
+        # A missing text file is unreadable without an optional parser.
+        # PDF reading needs pypdf, which the documents environment has and
+        # a plain host may not; that case is its own test.
+        code, out = self.run_cli("triage", "--text", str(self.dir / "missing.txt"))
+        self.assertEqual((code, out["code"]), (1, "unreadable"))
+
+    def test_a_missing_pdf_is_unreadable_when_pypdf_is_installed(self):
+        try:
+            import pypdf  # noqa: F401
+        except ImportError:
+            self.skipTest("pypdf is not installed")
         code, out = self.run_cli("triage", "--text", str(self.dir / "missing.pdf"))
         self.assertEqual((code, out["code"]), (1, "unreadable"))
 

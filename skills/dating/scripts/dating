@@ -25,12 +25,12 @@ import os
 import re
 import shlex
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from comis_core import (CLICHES, Failure, Rules, Usage, count, emit, lint, now, open_store,  # noqa: E402
+from comis_core import (CLICHES, Failure, Rules, Usage, count, emit, lint, open_store,  # noqa: E402
                         parse_date, parser, read_document, run, today, unbacked)
 
 DATA = Path(__file__).resolve().parent.parent / "references" / "data"
@@ -142,18 +142,36 @@ class Stop(Exception):
         self.code, self.steps, self.topics = code, steps, topics
 
 
+# Stored timestamps use this day when a command passed --today, so a close
+# age follows that day instead of the wall clock.
+_clock: date | None = None
+
+
+def now() -> str:
+    wall = datetime.now(timezone.utc)
+    if _clock is None:
+        return wall.isoformat(timespec="seconds")
+    return wall.replace(year=_clock.year, month=_clock.month, day=_clock.day).isoformat(timespec="seconds")
+
+
 def guard(handler):
     def wrapped(args):
+        global _clock
+        previous = _clock
         try:
-            return handler(args)
-        except Stop as stop:
-            data = {"message": str(stop), "code": stop.code, "do": stop.steps}
+            _clock = today(args)
             try:
-                data["contacts"] = contacts(stop.topics, getattr(args, "country", None) or "US", today(args))
-            except Failure as error:
-                data["contacts"] = f"none listed: {error}"
-            emit(args, data, [f"{CMD} help --topic {stop.topics[0]}"])
-            return 1
+                return handler(args)
+            except Stop as stop:
+                data = {"message": str(stop), "code": stop.code, "do": stop.steps}
+                try:
+                    data["contacts"] = contacts(stop.topics, getattr(args, "country", None) or "US", today(args))
+                except Failure as error:
+                    data["contacts"] = f"none listed: {error}"
+                emit(args, data, [f"{CMD} help --topic {stop.topics[0]}"])
+                return 1
+        finally:
+            _clock = previous
     wrapped.__name__ = handler.__name__
     return wrapped
 

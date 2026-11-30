@@ -11,7 +11,6 @@ import re
 import sys
 import tempfile
 import unittest
-from unittest import mock
 from datetime import date
 from pathlib import Path
 
@@ -178,14 +177,15 @@ class Matches(DatingTest):
         self.assertEqual((out["summary"], out["matches"]), ("0 matches; 0 closed not shown", "no open matches"))
         self.add_match("Alex", "--interests", "climbing; jazz")
         closed = self.add_match("Robin")
-        # A close records the clock's time, not --today; pin it so the age is the same on any day.
-        with mock.patch.object(self.dating, "now", return_value="2026-10-15T12:00:00+00:00"):
-            self.run_cli("match", "close", closed, "--reason", "faded")
+        # Close records --today (2026-10-15), so the age is the same on any wall-clock day.
+        self.run_cli("match", "close", closed, "--reason", "faded")
         code, out = self.run_cli("match", "list")
         self.assertEqual(out["summary"], "1 match; 1 closed not shown")
         self.assertEqual(out["matches"][0]["notes"], 2)
         code, out = self.run_cli("match", "list", "--all", today="2026-12-01")
         self.assertEqual(len(out["matches"]), 2)
+        closed_row = next(m for m in out["matches"] if str(m["id"]) == closed)
+        self.assertEqual(closed_row["updated"], "2026-10-15")
         self.assertIn(closed, out["forget"])
 
     def test_forget_deletes_everything_about_a_match(self):
