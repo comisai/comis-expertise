@@ -68,7 +68,8 @@ and deadlines in
 - **A credit report error:** `debt letter bureau` and `debt letter furnisher`; then
   `debt deadline bureau --received D [--new-info|--free-report]`; log `bureau-dispute`.
 - **Payoff plan:** `debt plan --debt "label,balance,apr,minimum" --extra <n>`; present both.
-- **Relief offers:** `debt scan <offer> --kind relief` checks it for scam signs.
+- **Relief offers:** `debt scan <offer> --kind relief` checks it against the FTC's advance-fee ban and scam
+  signs (`references/relief-and-scams.md`).
 - **Student loans:** `debt loan status`, then `debt loan plans --new-loans yes|no`, `debt loan compare`.
 
 ## Commands
