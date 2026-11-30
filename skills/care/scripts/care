@@ -93,8 +93,12 @@ def document_rules() -> list[dict]:
 
 def store():
     con = open_store("care", SCHEMA)
+    # The purge is a write. Commit it before the command continues: leaving
+    # it open keeps the database locked, and the next command fails as
+    # "store" (database is locked) instead of its own error.
     stale = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat(timespec="seconds")
     con.execute("DELETE FROM cache WHERE fetched < ?", (stale,))
+    con.commit()
     return con
 
 
