@@ -50,50 +50,21 @@ command refuses other dates. It keeps contracts and invoices in
 9. Client contracts and invoices are confidential. Do not paste them into a
    web search or another task.
 
-## Workflow: a new client
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Pick.** `contract agreements`; match the work to `psa` (first
-   project), `sow` (later project), `mnda` (talks first) or `dpa` (EU or UK
-   personal data). See `references/agreements.md`.
-2. **Ask.** `contract fields <agreement>` lists every field;
-   `contract fields <agreement> --skeleton > answers.json` gives a file to
-   fill. Ask the decisions in plain words: Governing Law, the General Cap
-   Amount, Time of Assignment, payment days, publicity.
-3. **Shape the SOW.** Every deliverable gets an acceptance criterion the
-   client can check and a date; list what is not included and the rounds
-   of revisions (`references/sow.md`).
-4. **Check.** `contract check answers.json --place <NYC|NY|IL|UK> --home
-   "<where the owner works>"`. Fix every error; tell the owner each
-   warning and let them decide.
-5. **Write.** `contract new <agreement> --answers answers.json --out
-   <file>.md [--docx]`. Show the owner the cover page and the warnings. Run
-   `contract lint <file>.md --kind document`.
-6. **Hand over** the file and a short cover email the owner can send.
-
-## Workflow: the client sends its own contract
-
-1. Get the whole contract and every exhibit it mentions.
-2. `contract review <file> --home "<state or country>"`.
-3. Explain the "read closely" clauses first, then the rest, then what was
-   not found. Use `references/client-paper.md` for the plain-language
-   meaning and the questions.
-4. Draft the owner's reply as a short list of requested changes with
-   reasons. Recommend a lawyer when the stakes call for it.
-
-## Workflow: rates and getting paid
-
-- **Rate.** `contract rate --take-home <n> --tax-rate <owner's estimate>
-  --expenses <n> --billable-share <share>` (or `--billable-hours`). Ask for
-  every input; the defaults for hours and weeks off are shown as
-  assumptions. `--check <rate>` tests a rate (`references/rates.md`).
-- **Invoices.** `contract invoice add --number <n> --contract <id>
-  --amount <n> --issued <date>`; `contract invoice list` shows what is due
-  a reminder. `contract chase <n> --name "<owner>" --pay-link <link>`
-  drafts the next reminder; show it to the owner; after they send it,
-  `contract invoice log <n> reminder`. Log promises, disputes and payments
-  (`references/getting-paid.md`).
-- **Laws.** `contract laws --place <NYC|NY|IL|UK>` lists freelance-payment
-  laws with sources.
+- **A new client:** `contract agreements`; `contract fields <agreement> --skeleton > answers.json`; ask the
+  decisions in plain words; shape the SOW with acceptance criteria; `contract check answers.json --place
+  <NYC|NY|IL|UK> --home "<where>"` (fix errors, tell the owner each warning); `contract new <agreement>
+  --answers answers.json --out <file>.md [--docx]`, show the cover page and warnings, `contract lint <file>.md
+  --kind document`; hand over the file and a short cover email.
+- **The client sends its own contract:** get every exhibit; `contract review <file> --home "<where>"`;
+  explain the "read closely" clauses first, then the rest, then what was not found; draft the owner's reply
+  as requested changes with reasons; recommend a lawyer when the stakes call for it.
+- **Rates and getting paid:** `contract rate --take-home <n> --tax-rate <n> --expenses <n> --billable-share
+  <share>` (ask for every input; `--check <rate>`); `contract invoice add --number <n> --contract <id>
+  --amount <n> --issued <date>`, `contract invoice list`; `contract chase <n> --name "<owner>" --pay-link
+  <link>` drafts a reminder, show it to the owner, after they send it `contract invoice log <n> reminder`;
+  log promises, disputes and payments; `contract laws --place <NYC|NY|IL|UK>`.
 
 ## Commands
 
@@ -115,6 +86,7 @@ command refuses other dates. It keeps contracts and invoices in
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/agreements.md` | choosing an agreement and explaining each cover-page decision |
 | `references/sow.md` | writing or checking a statement of work |
 | `references/client-paper.md` | reviewing a client's contract and drafting the reply |

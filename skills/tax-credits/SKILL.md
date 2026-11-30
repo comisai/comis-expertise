@@ -49,34 +49,18 @@ reads no network and keeps no state, except the return summary that
    income, a Marketplace repayment, or a dispute over who claims a child
    goes to a professional or a free VITA or TCE site.
 
-## Workflow
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Year and household.** Ask which tax year. Run `credits years` if
-   unsure what is supported. Confirm the filing status and who lives in
-   the home with `references/qualifying-child.md`.
-2. **Facts.** Ask for the documents in `references/review.md` (Documents
-   to gather). Take amounts from the documents, not from memory.
-3. **Screen.** Run `credits check --year <y> --status <s> --earned <n>
-   --agi <n>` with whatever else is known: `--children` (ages at year end,
-   `s` for a full-time student, `d` for disabled, such as `4,9,20s`),
-   `--investment`, `--care-expenses`, `--retirement-contributions`,
-   `--tax`, `--age`. Each credit comes back `likely`, `check` (a deciding
-   fact is missing), `ask` or `no`, with a low and high estimate, the form
-   line and the rule. Turn the `unknown` list into short questions for the
-   owner, then run it again with the answers.
-4. **Explain.** For each credit worth having, run its command (`credits
-   eitc`, `credits ctc`, `credits care`, `credits saver`, `credits ptc`)
-   with the same flags. It shows the working line by line. Read the
-   matching reference before explaining it.
-5. **Review a prepared return.** Run `credits template --year <y>`, fill
-   the file from the owner's facts and the return's credit lines (the
-   template names each line for that year), then `credits review <file>`.
-   Present each finding as a question for the preparer, never as an error.
-   See `references/review.md`.
-6. **Hand over.** Give the owner the credits table, the open questions and,
-   if they want one, a short draft note to their preparer that they send
-   themselves. If a credit was missed on a filed return, say that Form
-   1040-X can claim it (`references/help.md`).
+- **Year and household:** ask the tax year (`credits years`); confirm filing status and household.
+- **Facts:** ask for the documents in `references/review.md`; take amounts from them, not memory.
+- **Screen:** `credits check --year <y> --status <s> --earned <n> --agi <n>` plus `--children`
+  (`4,9,20s`), `--investment`, `--care-expenses`, `--retirement-contributions`, `--tax`, `--age`;
+  ask short questions for the `unknown` list, rerun; explain `likely`, `check`, `ask`, `no`.
+- **Explain:** `credits eitc|ctc|care|saver|ptc` with the same flags; read the reference first.
+- **Review a prepared return:** `credits template --year <y>`, fill it, `credits review <file>`;
+  present each finding as a question for the preparer, never as an error.
+- **Hand over:** give the owner the credits table, open questions, and if wanted a draft note to
+  their preparer; tell them Form 1040-X can claim a credit missed on a filed return.
 
 Estimates are whole dollars. The earned income credit reproduces the IRS
 EIC Table exactly. Nonrefundable credits (care, saver's, and the part of
@@ -104,6 +88,7 @@ ceiling.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/eitc.md` | the earned income credit: who qualifies, the table, common mistakes |
 | `references/child-tax-credit.md` | the child tax credit, its refundable part, the credit for other dependents |
 | `references/care-credit.md` | paying for child or dependent care so the owner could work |

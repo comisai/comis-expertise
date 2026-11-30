@@ -63,42 +63,23 @@ the store and register the files the owner approves as evidence:
 `grants evidence add profile.md <files> --kind <kind>`. Then set the search:
 `grants targets --entity <type> --keywords "<a,b>" --agencies "<codes>"`.
 
-## Workflow
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Find.** `grants feed grants-gov` reads the Grants.gov daily extract,
-   every federal grant opportunity, at most once a day. `grants feed nsf-due`
-   and `grants feed nsf` read NSF. For foundations run
-   `grants funder "<name>"`, then `grants funder <EIN>`; for research,
-   `grants awards "<words>"` shows what NSF funded and at what size. Add
-   anything else with `grants add <url> --title ... --funder ... --deadline
-   ... --text <notice file>`. See `references/sources.md`. Offer the owner
-   a weekly schedule whose check is `grants feed grants-gov --check`, which
-   prints only new matches, so a quiet week costs nothing.
-2. **Triage.** `grants new` lists unreviewed opportunities, soonest deadline
-   first. Read each with `grants show <id> --full`. Tell the owner how many
-   were filtered out and why.
-3. **Decide.** Work through `references/go-no-go.md`, then record it:
-   `grants decide <id> --eligible ... --registration ... --musts
-   <met>/<total>`, naming each `--unmet` item, with `--fit`, `--effort` and
-   `--capacity` when known. Show the owner the verdict and its reason. Only
-   a `go` the owner agrees with moves on.
-4. **Plan.** Build the compliance matrix from the notice
-   (`references/writing.md`). Record every date with `grants date <id>
-   "<milestone>" --on <date>`: questions, letter of intent, partner letters,
-   internal review. Check registration with `references/registration.md`.
-5. **Draft.** `grants status <id> drafting`. Write each section from the
-   evidence (`references/writing.md`), as `.docx` with the `documents`
-   skill when the owner wants files. Run `grants check <draft>
-   --opportunity <id>`, with `--max-words` or `--max-chars` for the
-   funder's limits, until it passes. See `references/evidence.md`.
-6. **Hand over.** Give the owner the files, the compliance matrix with a
-   status per row, the submission link, the questions only they can answer
-   and what submission commits them to. When they say it is sent, run
-   `grants status <id> submitted-by-owner --note "<confirmation>"`.
-7. **After.** Record `awarded` or `declined`. On an award, add every report,
-   drawdown and renewal date with `grants date`; see
-   `references/deadlines.md`. On a decline, suggest asking for the
-   reviewers' comments. Record a no-go's reason: calls recur.
+- **Find:** `grants feed grants-gov` (once a day), `grants feed nsf-due|nsf`, `grants funder "<name>"` then
+  `<EIN>`, `grants awards "<words>"`, `grants add <url> --title --funder --deadline --text`; offer a
+  weekly schedule whose check is `grants feed grants-gov --check`.
+- **Triage:** `grants new`, `grants show <id> --full`; tell the owner how many were filtered out and why.
+- **Decide:** `references/go-no-go.md`, then `grants decide <id> --eligible --registration --musts <met>/<total>`
+  (name each `--unmet`; `--fit`, `--effort`, `--capacity`); show the owner the verdict and reason;
+  only a `go` the owner agrees with moves on.
+- **Plan:** compliance matrix (`references/writing.md`); `grants date <id> "<milestone>" --on <date>`;
+  check registration (`references/registration.md`).
+- **Draft:** `grants status <id> drafting`; write from evidence, `.docx` via `documents` skill if wanted;
+  `grants check <draft> --opportunity <id>` (`--max-words`/`--max-chars`) until it passes.
+- **Hand over:** give the owner the files, matrix, submission link, owner-only questions, what
+  submission commits them to; when sent, `grants status <id> submitted-by-owner --note "<confirmation>"`.
+- **After:** record `awarded` or `declined`; on award `grants date` every report, drawdown, renewal;
+  on decline suggest asking for reviewers' comments; record a no-go's reason.
 
 `grants due` lists what is coming or overdue; `grants pipeline` shows every
 pursuit; `grants export --out grants.csv` gives the owner the tracker.
@@ -107,6 +88,7 @@ pursuit; `grants export --out grants.csv` gives the owner the tracker.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/profile.md` | building the organization profile and choosing evidence files |
 | `references/sources.md` | finding funding: federal, state, foundations, corporate, EU, and what the command cannot read |
 | `references/go-no-go.md` | deciding whether to apply, and recording the decision |

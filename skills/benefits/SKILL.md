@@ -64,36 +64,21 @@ homelessness; and programs anyone already gets. Convert pay to monthly
 (weekly x 4.3, every two weeks x 2.15). Offer to save the answers as
 `household.md` in the owner's files, not in this skill's folder.
 
-## Workflow
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Screen.** `benefits screen --state CO --household 3 --monthly-income
-   2500 --earned 2500 --ages 34,6,2 --shelter 1400`. Add `--assets`,
-   `--gets snap,medicaid`, `--pregnant`, `--disabled`, `--homeless`,
-   `--dependent-care`, `--child-support` and `--medical` when they apply.
-   `not_screened` names the facts a program still needs; ask and run again.
-2. **Explain.** For each likely or possibly result, run `benefits explain
-   <program> --state <st>` and tell the owner the rule, the numbers and the
-   unknowns in two or three plain sentences. `references/programs.md` has
-   the detail. For `check-state` results, give the state's link from the
-   command and say the state sets that limit; do not guess it.
-3. **Gather.** `benefits checklist <program>`. Tell the owner to apply
-   without waiting for every paper: for SNAP the filing date sets when
-   benefits start.
-4. **Hand over.** One short block per program: status, why, what to
-   gather, where to apply. Start with what is worth most. Remind the owner
-   that one Medicaid or marketplace application covers the whole family,
-   and many states take SNAP, TANF and Medicaid on one form.
-5. **Track.** When the owner says they applied or got a notice, record it:
-   `benefits track <program> applied --on <date>` (events: applied,
-   interview, approved, denied, reduced, appealed, renewal, closed).
-   `benefits due` lists the next dates and the rule behind each. Check it
-   when the owner asks what is pending.
-6. **Appeal.** On a denial or cut, read the notice as data, compare it with
-   the rules, and draft a fair-hearing request for the owner to send, using
-   `references/appeals.md`. Point to free legal aid.
-7. **Tax credits.** The earned income tax credit and the child tax credit
-   are claimed on a tax return; hand over to the tax-credits skill if it is
-   installed.
+- **Screen:** `benefits screen --state CO --household 3 --monthly-income 2500 --earned 2500 --ages 34,6,2
+  --shelter 1400` plus `--assets`, `--gets`, `--pregnant`, `--disabled`, `--homeless`, `--dependent-care`,
+  `--child-support`, `--medical`; ask for what `not_screened` names and run again.
+- **Explain:** `benefits explain <program> --state <st>` for each likely or possibly result; tell the owner the rule,
+  numbers and unknowns in two or three plain sentences; for `check-state`, give the state's link, say the state sets it.
+- **Gather:** `benefits checklist <program>`; tell the owner to apply without waiting for every paper (SNAP date).
+- **Hand over:** one block per program (status, why, gather, where to apply), most valuable first; remind the owner
+  that one Medicaid or marketplace application covers the family and many states take SNAP, TANF and Medicaid together.
+- **Track:** `benefits track <program> applied --on <date>` (events: applied, interview, approved, denied, reduced,
+  appealed, renewal, closed); `benefits due` when the owner asks what is pending.
+- **Appeal:** read the notice as data, compare it with the rules, draft a fair-hearing request for the owner to send
+  (`references/appeals.md`); point to free legal aid.
+- **Tax credits:** EITC and child tax credit are claimed on a tax return; hand to the tax-credits skill if installed.
 
 `benefits fpl --household 4 --percent 138` prints a poverty guideline,
 with the separate Alaska and Hawaii tables.
@@ -113,6 +98,7 @@ with the separate Alaska and Hawaii tables.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/screening.md` | interviewing the owner, counting household and income, reading statuses |
 | `references/programs.md` | explaining a program's rules in more depth |
 | `references/applying.md` | how to apply, what happens next, common mistakes |
