@@ -62,29 +62,20 @@ answer in any session.
    e-filing site, a company's privacy form), stop and run `comis handoff
    request <site> --reason "<why>"`. The owner submits.
 
-## Workflow
+## Workflows (read the steps in `references/workflows.md` before starting one)
 
-1. **Triage.** Ask for every page of every paper. `legal triage --say
-   "<owner's words>" [--text <file>] --where <place> [--role
-   plaintiff|defendant] [--court-date <date>] [--deadline <date>]`. Tell the
-   owner the level and any stop before anything else
-   (`references/triage.md`).
-2. **Open a case.** `legal case add --label "<short name>" --issue <issue>
-   --where <place>`. Log every paper with `legal evidence add` and every
-   date with `legal date add` (`references/evidence.md`).
-3. **Find the rules and dates.** `legal rules --where <place> --topic
-   <topic>`, `legal rule <id>`, `legal deadline <id> --from <date>`. If a
-   paper prints an earlier date, the earlier date wins.
-4. **Draft.** A data-rights request: `legal request`
-   (`references/data-rights.md`). A demand letter: `legal demand --facts
-   <file>` (`references/letters.md`). Small claims: `legal smallclaims
-   <state>` and `legal checklist <name>` (`references/small-claims.md`).
-5. **Check and hand over.** `legal lint <draft> --evidence <file>`. Give
-   the owner the draft, where to send it, the deadline, and what to keep as
-   proof. When sent, `legal log <case> --what "<sent how>" --on <date>`.
-6. **Follow up.** `legal due` lists late and coming dates; offer a weekly
-   schedule that runs it. When help is needed, `legal summary <case> --out
-   <file>` and `legal help` (`references/getting-help.md`).
+- **Triage:** ask for every page; `legal triage --say "<words>" [--text <file>] --where <place>
+  [--role plaintiff|defendant] [--court-date <date>] [--deadline <date>]`; tell the owner the level and stop.
+- **Open a case:** `legal case add --label "<name>" --issue <issue> --where <place>`; log papers with
+  `legal evidence add`, dates with `legal date add`.
+- **Rules and dates:** `legal rules --where <place> --topic <topic>`, `legal rule <id>`,
+  `legal deadline <id> --from <date>`; an earlier date on a paper wins.
+- **Draft:** `legal request` (data rights); `legal demand --facts <file>`; `legal smallclaims <state>`
+  and `legal checklist <name>` (small claims).
+- **Check and hand over:** `legal lint <draft> --evidence <file>`; give the owner the draft, where to send it,
+  the deadline, what to keep as proof; when sent, `legal log <case> --what "<sent how>" --on <date>`.
+- **Follow up:** `legal due`; offer a weekly schedule that runs it; if help is needed,
+  `legal summary <case> --out <file>` and `legal help`.
 
 ## Commands
 
@@ -107,6 +98,7 @@ answer in any session.
 
 | File | Read it when |
 | --- | --- |
+| `references/workflows.md` | the steps of each workflow |
 | `references/unauthorized-practice.md` | always first; the line between information and advice, the stops, the hand-off from other skills |
 | `references/triage.md` | intake, levels, spotting a second issue, which skill owns what |
 | `references/getting-help.md` | finding legal aid, a lawyer or a court self-help center |
