@@ -1,1 +1,5 @@
-{}
+{
+  "creator-office": [
+    "| `references/data/*.json` | the dated rules, scam signals and contract checklist the command reads |"
+  ]
+}
