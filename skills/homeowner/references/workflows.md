@@ -45,6 +45,5 @@ it as a benchmark with its caveats, never as proof of a fair or unfair fee.
    (market evidence only) and run `home lint --kind appeal`. On `no-go`,
    say so plainly and stop. The owner files with the county.
 
-
 **Follow up.** `home due` lists tracked dates; offer the owner a weekly
 schedule that runs it. `home track done <id>` closes an item.

@@ -24,6 +24,8 @@ decide.
 
 The command is `scripts/care` in this skill's folder; run it by that full
 path. It prints compact TOON with a `help` footer; add `--json` for JSON.
+Its lookups are keyless reads of public registries (`references/sources.md`);
+the record stays on this computer (`references/privacy.md`).
 
 ## Emergencies first
 

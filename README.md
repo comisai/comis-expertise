@@ -66,7 +66,11 @@ every file once, and can remove it at any time.
 
 ### In Comis
 
-On the Comis host, with the commit you reviewed:
+In the console, the Expertise tab of the Skills screen adds or removes a
+skill the running release offers, at the commit that release reviewed. The
+host checks each add against the release's own copy before it pins anything.
+
+On the Comis host, for any commit you reviewed:
 
 ```sh
 comis skills add 'https://github.com/comisai/comis-expertise.git#<commit>:skills/sales'
@@ -75,7 +79,8 @@ comis skills remove sales
 ```
 
 The skill appears to workers (not the chief of staff) once its requirements
-are met. Every skill needs only `python3`, which the workbench has. Skills
+are met; the chief of staff sees each added skill's name and description and
+hands a question in its field to a worker. Every skill needs only `python3`, which the workbench has. Skills
 that read the web need an agent whose Gate profile reads the open web:
 `sales`, `job-search`, `grants`, and the optional lookups in
 `small-business`, `care`, `claims`, `digital-safety`, `home-energy`,
