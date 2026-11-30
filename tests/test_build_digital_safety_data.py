@@ -61,3 +61,20 @@ class PhishingFeed(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SnapshotDates(unittest.TestCase):
+    """One builder run writes the phishing list and the host table's counts,
+    so the builder, the table and the sources page name the list's day."""
+
+    def test_the_host_table_and_its_sources_row_carry_the_phishing_snapshot_day(self):
+        data = ROOT / "skills" / "digital-safety" / "references" / "data"
+        header = (data / "phishing-domains.txt").read_text(encoding="utf-8")
+        day = next(line.split(":", 1)[1].strip() for line in header.splitlines()
+                   if line.startswith("# snapshot:"))
+        import json
+        self.assertEqual(json.loads((data / "hosts.json").read_text(encoding="utf-8"))["built"], day)
+        self.assertEqual(load().BUILT, day)
+        sources = (ROOT / "skills" / "digital-safety" / "references" / "sources.md").read_text(encoding="utf-8")
+        row = next(line for line in sources.splitlines() if line.startswith("| `hosts.json` |"))
+        self.assertIn(day, row)

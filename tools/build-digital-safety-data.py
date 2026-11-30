@@ -46,7 +46,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "skills" / "digital-safety" / "references" / "data"
-BUILT = "2026-11-29"
+BUILT = "2026-11-30"
 sys.dont_write_bytecode = True
 
 

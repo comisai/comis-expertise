@@ -14,7 +14,7 @@ part of this skill.
 | `jdm.json` | jdm (justdeleteme), https://github.com/jdm-contrib/jdm | commit bcf114817b24, 2026-11-27 | MIT | per service: name, deletion link, domains, difficulty, English notes, deletion email and subject |
 | `checklist.json` | Personal Security Checklist by Alicia Sykes, https://github.com/Lissy93/personal-security-checklist | commit 8b69087602f9, 2026-11-01 | CC BY 4.0 | 257 of its 258 items (point, priority, details), adapted as listed below, plus 8 Small Team items written here |
 | `brands.json` | 2FA Directory and jdm entries named in each brand's `from` | as above | MIT | each brand's domains; the brand list, name tokens and a few hand-added domains are this skill's own |
-| `hosts.json` | written here; counts from the PhishDestroy Destroylist snapshot | 2026-11-29 | - | shared hosting platforms, link shorteners, free mail providers |
+| `hosts.json` | written here; counts from the PhishDestroy Destroylist snapshot | 2026-11-30 | - | shared hosting platforms, link shorteners, free mail providers |
 | `rules.json` | US Code, eCFR, Federal Register, NIST, FTC | checked 2026-10-15 | US government works; text written here | dated legal rules with citations |
 | `signs.json` | FTC consumer guidance | checked 2026-10-15 | US government works; text written here | scam signs; the patterns and weights are this skill's own |
 | `steps.json` | FTC, US Code, eCFR, USA.gov | checked 2026-10-15 | US government works; text written here | breach and loss steps, credit bureau freeze pages |
