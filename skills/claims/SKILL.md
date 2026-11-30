@@ -68,13 +68,14 @@ letter and email from the insurer, the adjuster's estimate, contractor
 estimates, receipts, and photos or video of the damage. Ask the loss date,
 the cause, the state, the policy type, and whether a state of emergency or
 federal disaster was declared. Open the claim:
-`claim open --label "<short name>" --state <ST> --kind home|renters|condo|flood
---loss-date <date> [--emergency] [--declared <date>]`.
+`claim open --label "<short name>" --state <ST> --kind home|renters|condo|flood --loss-date <date> [--emergency] [--declared <date>]`.
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **A claim:** report, document, proof of loss, track the insurer, settle or dispute, escalate.
-- **A disaster:** FEMA check and deadlines, flood policy, readiness and alerts.
+- **A claim:** log every step as it happens (`claim log <n> notice --on D`, then `proof`, `more-time`, `paid` ...);
+  `claim photo add`, `item add|import`, `ale add`; `claim export` for proof of loss; `claim due`; when a clock is
+  overdue, draft `claim letter <n> --kind status`; `claim compare <n> --offer N`; `--kind supplement|dispute|complaint`.
+- **A disaster:** `fema check --state ST --county C`, `fema deadlines`; insurer first; flood `claim clock --kind flood`.
 
 ## Commands
 
@@ -97,7 +98,6 @@ federal disaster was declared. Open the claim:
 
 | File | Read it when |
 | --- | --- |
-| `references/workflows.md` | the steps of each workflow |
 | `references/claim-process.md` | the first days after a loss, the adjuster, proof of loss, payments |
 | `references/inventory.md` | building the inventory, photo log, proof of value, living expenses |
 | `references/clocks.md` | how each state's clocks count, and the NAIC model |

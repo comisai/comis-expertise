@@ -258,6 +258,9 @@ class BudgetTest(unittest.TestCase):
                       "worst case of 18470, expertise skills fit in 1530 (4837 over until Comis raises its cap)", lines)
         lines, _ = check.budget(6367, 23, (200, 30000))
         self.assertTrue(any("fit in 11530" in line and "over" not in line for line in lines), lines)
+        # Comis after comisai/comis#5120 declares its limits as one object.
+        source.write_text("export const listLimits = { entries: 200, chars: 30000, wrapper: 304 };\n", encoding="utf-8")
+        self.assertEqual(check.comis_cap(Path(root.name)), (200, 30000))
         source.write_text("no cap here\n", encoding="utf-8")
         self.assertIsNone(check.comis_cap(Path(root.name)))
 
