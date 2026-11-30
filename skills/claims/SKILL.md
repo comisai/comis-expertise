@@ -72,10 +72,10 @@ federal disaster was declared. Open the claim:
 
 ## Workflows (read the steps in `references/workflows.md` before starting one)
 
-- **A claim:** `claim log <n> notice --on D`; `claim photo add`, `item add|import`, `ale add`; `claim export`
-  for proof of loss; `claim due`; `claim compare <n> --offer N`; `claim letter <n> --kind status|supplement|dispute`.
-- **A disaster:** `claim fema check --state ST --county C`, `claim fema deadlines --declared D`; insurance first; flood
-  `claim clock --kind flood --loss D`; before one, `claim ready` and `claim alerts --state ST`.
+- **A claim:** log every step as it happens (`claim log <n> notice --on D`, then `proof`, `more-time`, `paid` ...);
+  `claim photo add`, `item add|import`, `ale add`; `claim export` for proof of loss; `claim due`; when a clock is
+  overdue, draft `claim letter <n> --kind status`; `claim compare <n> --offer N`; `--kind supplement|dispute|complaint`.
+- **A disaster:** `fema check --state ST --county C`, `fema deadlines`; insurer first; flood `claim clock --kind flood`.
 
 ## Commands
 
