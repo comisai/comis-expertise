@@ -425,6 +425,135 @@ export function needsJudge(count, checks) {
   return new Set(checks.map((c) => c.criterion)).size < count;
 }
 
+// ── The judge panel ─────────────────────────────────────────────────────
+
+// A model's family: who made it, whatever route serves it. The ChatGPT
+// plan's route (openai-codex) is the same family as the API's.
+const FAMILIES = { anthropic: 'claude', openai: 'gpt', 'openai-codex': 'gpt', ollama: 'local' };
+export function familyOf(model) {
+  return model.family ?? FAMILIES[model.provider] ?? FAMILIES[model.pi_provider] ?? model.provider ?? 'unknown';
+}
+
+// The families a panel needs whenever one family's judge would judge
+// another family's answers.
+export const PANEL_FAMILIES = ['claude', 'gpt'];
+const familyName = { claude: 'Claude', gpt: 'GPT' };
+
+// Why these judges may not judge this run, or null. A judge calibrated on
+// one family's answers may judge only that family: a judge set of one
+// family judges only models of that family. Any other run (a model of
+// another family, models of several families, or a parity run) needs a
+// panel with a Claude and a GPT judge, so neither family's style is scored
+// by the other alone.
+export function judgePanelProblem(kind, tested, judges) {
+  if (kind === 'routing' || !judges.length) return null;
+  const ids = judges.map((j) => j.id);
+  const twice = ids.find((id, i) => ids.indexOf(id) !== i);
+  if (twice) return `The judge ${twice} is named twice; a panel needs different judges.`;
+  const judging = new Set(judges.map(familyOf));
+  if (PANEL_FAMILIES.every((family) => judging.has(family))) return null;
+  const testedFamilies = [...new Set(tested.map(familyOf))];
+  const only = [...judging].map((f) => familyName[f] ?? f).join(' and ');
+  if (kind === 'parity')
+    return `A parity run compares model families, so it needs a Claude and a GPT judge (--judge <claude>,<gpt>); ${only} alone would score both.`;
+  const foreign = testedFamilies.filter((f) => !judging.has(f));
+  if (foreign.length || testedFamilies.length > 1)
+    return `A ${only} judge alone may judge only ${only} models; this run tests ${testedFamilies.map((f) => familyName[f] ?? f).join(' and ')}. `
+      + 'Use a panel with a Claude and a GPT judge (--judge <claude>,<gpt>).';
+  return null;
+}
+
+// Merges each judge's verdicts on one case. A criterion passes only when
+// every judge passes it. A criterion the judges split on is disputed and
+// queued for the builder; a judge whose call failed fails the criterion but
+// is no disagreement. One judge's verdicts come back as they were.
+export function mergePanel(panel, count) {
+  if (panel.length === 1) return { criteria: panel[0].criteria, disputes: [] };
+  const disputes = [];
+  const criteria = Array.from({ length: count }, (_, index) => {
+    const votes = panel.map((p) => {
+      const c = p.criteria[index] ?? { passed: false, evidence: '', why: 'the judge gave no answer for this criterion' };
+      return { judge: p.judge, passed: c.passed === true, evidence: c.evidence ?? '', why: c.why ?? '' };
+    });
+    const passed = votes.every((v) => v.passed);
+    const disputed = !panel.some((p) => p.failed_call) && votes.some((v) => v.passed) && !passed;
+    if (disputed) disputes.push(index);
+    const failing = votes.filter((v) => !v.passed);
+    return {
+      passed, disputed, panel: votes,
+      evidence: passed ? votes[0].evidence : (failing[0].evidence || ''),
+      why: passed ? votes[0].why : failing.map((v) => `${v.judge}: ${v.why}`).join('; '),
+    };
+  });
+  return { criteria, disputes };
+}
+
+// How often the panel's judges split, per model under test, over the
+// criteria the panel judged.
+export function panelDisputes(rows) {
+  const by = new Map();
+  for (const row of rows) {
+    if (row.kind !== 'behavior') continue;
+    for (const c of row.criteria ?? []) {
+      if (c.by !== 'judge' || !Array.isArray(c.panel)) continue;
+      const entry = by.get(row.model) ?? { model: row.model, judged: 0, disputed: 0 };
+      entry.judged += 1;
+      entry.disputed += c.disputed ? 1 : 0;
+      by.set(row.model, entry);
+    }
+  }
+  return [...by.values()].sort((a, b) => a.model.localeCompare(b.model))
+    .map((e) => ({ ...e, rate: e.judged ? e.disputed / e.judged : 0 }));
+}
+
+// ── Judge calibration ───────────────────────────────────────────────────
+
+// A judge is calibrated on a family when it agrees with the builder's case
+// verdicts on at least 9 of every 10 of that family's records, over at
+// least 10 records, and on every panel family.
+export const CALIBRATION_BAR = { records: 10, agree: 0.9 };
+
+// Agreement per family of the model under test, from pairs of
+// { case, family, builder, judge } case verdicts.
+export function agreementByFamily(pairs) {
+  const by = {};
+  for (const pair of pairs) {
+    const entry = by[pair.family] ?? (by[pair.family] = { records: 0, agree: 0, rate: 0, disagreements: [], meets: false });
+    entry.records += 1;
+    if (pair.builder === pair.judge) entry.agree += 1;
+    else entry.disagreements.push(pair.case);
+  }
+  for (const entry of Object.values(by)) {
+    entry.rate = entry.agree / entry.records;
+    entry.meets = entry.records >= CALIBRATION_BAR.records && entry.rate >= CALIBRATION_BAR.agree - 1e-12;
+  }
+  return by;
+}
+
+export function calibrated(byFamily, families = PANEL_FAMILIES) {
+  return families.every((family) => byFamily[family]?.meets === true);
+}
+
+// The builder's case verdicts count only when written before the judge ran
+// (each carries its time, at), so the judge's answer cannot lead them. A
+// later verdict counts only as a correction with its reason.
+export function builderVerdicts(entries, started) {
+  const verdicts = new Map();
+  const refused = [];
+  const corrections = [];
+  const start = Date.parse(started);
+  for (const entry of entries) {
+    const at = Date.parse(entry.at ?? '');
+    if (Number.isNaN(at) || (at > start && !entry.correction)) {
+      refused.push(entry);
+      continue;
+    }
+    if (at > start) corrections.push(entry);
+    verdicts.set(entry.case, entry.passed === true);
+  }
+  return { verdicts, refused, corrections };
+}
+
 // Paired results by skill and model. A scenario's arm passes when most of its
 // repetitions pass; a regression passes on base and fails on head.
 export function compare(results) {
