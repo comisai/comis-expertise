@@ -9,7 +9,7 @@ skill, and no skill import carries it.
 | --- | --- |
 | `run.mjs` | The runner (Node 24, standard library) |
 | `lib.mjs` | Its pure parts: prices, the ledger and ceiling, the case record, checks, the judge's answer, the paired comparison |
-| `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/` |
+| `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/`: paired results, absolute results per model, the parity and change gates |
 | `calibrate.mjs` | The judge's, or judge panel's, agreement with the builder per model family |
 | `models.json` | Models, their providers and routes, list prices with source and date, repetitions, and the worst case per kind of call |
 | `judge.md` | The judge's pinned instructions |
@@ -146,6 +146,40 @@ budget), whose fixture setup failed, or whose provider failed is a fail and
 gets no judge call. Only scenarios with a result on both arms are compared;
 the report lists the rest, and the cases refused or not run.
 
+## Parity and the gates
+
+A paired run shows whether a change made one model worse. It cannot show
+that two models do equally well: a skill that fails on one model on both
+arms passes it. So a run also reports absolute results per model, and two
+gates decide.
+
+- `--kind parity` runs one arm, the skill text at `--head`, of the
+  behavior scenarios on every model named. It is scored like a behavior
+  run and needs the two-family judge panel.
+- Every scored row records `read_files`: whether the run listed or read
+  the owner's files, when its scenario gives some (`null` when it gives
+  none).
+- `report.mjs` prints, per skill, model and arm, the scenarios passed (by
+  majority of repetitions), runs passed, criteria met and file reads, and
+  the totals per model. Then it prints two gates.
+
+**The parity gate.** For each skill, on each arm both models ran, the
+candidate passes at least as many scenarios as the reference, less the
+slack. The comparison covers only the scenarios both ran, at the same
+repetitions. A skill one model did not run, or ran at other repetitions,
+gets no verdict. The defaults:
+
+- candidate: `--candidate chatgpt-plan` (gpt-6.2-sol on the ChatGPT plan,
+  the model owners run);
+- reference: `--reference claude-opus-5-5`;
+- slack: `--slack 1`.
+
+**The change gate.** A change to a skill passes only when neither the
+reference nor the candidate regresses on it: no scenario that passes on
+base fails on head. So neither model's count of passed scenarios falls.
+This replaces the G rounds' rule (no regression on Sonnet or gpt-6-luna,
+at most one on Haiku) for every skill change from now on.
+
 ## The judge panel
 
 `--judge` names one judge or a panel (`--judge claude-opus-5-5,gpt-6.2-sol`
@@ -232,6 +266,24 @@ On the ChatGPT plan, on the plan host, under its first-come plan queue:
   --ceiling 1 --plan-calls 200 --plan-lock /home/ubuntu/comis-plan/firstmate-run.lock \
   --ledger /path/shared-ledger.jsonl --keys ~/.comis-keys --judge none
 ```
+
+A parity run names both models and the two-family panel; on a host that
+holds both routes, under the plan queue:
+
+```sh
+/home/ubuntu/comis-plan/fifo-run.sh -- node evals/harness/run.mjs --kind parity \
+  --round sol-opus --out /path/out --image comis-eval-workbench:<comis sha> \
+  --models claude-opus-5-5,chatgpt-plan --judge claude-opus-5-5,chatgpt-plan \
+  --head <ref> --repeat 3 --ceiling 190 --plan-calls 2000 \
+  --plan-lock /home/ubuntu/comis-plan/firstmate-run.lock \
+  --ledger /path/shared-ledger.jsonl --keys ~/.comis-keys
+node evals/harness/report.mjs /path/out [--reference claude-opus-5-5] [--candidate chatgpt-plan]
+```
+
+When the models run on different hosts or at different times, run each
+with `--judge none`, judge each folder afterwards with `--rejudge <folder>`
+and the panel, and give `report.mjs` every folder: it reports them
+together.
 
 `--dry-run` lists the cases and their worst-case cost without running
 anything. The local model (`qwen3:4b`) needs no key; the runner starts the
