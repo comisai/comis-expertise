@@ -12,6 +12,7 @@ import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
   CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
+  ROUTES, routeOf, PLAN_PLACEHOLDER, planAgentFiles, piModelArgs, planTlsSteps, planCallCount, planRunProblem, planExpired, runKeyFiles,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -238,12 +239,15 @@ test('a stopped, failed-setup or errored case fails without a judge', () => {
   assert.deepEqual(scoreOf({ stopped: null, errors: [], exit: 0 }), { judge: true, failed: null });
 });
 
-test('a case container gets no key, no key file and no proxy route; one --skill per skill', () => {
+test('a case container gets no key, no key file and no proxy but the key proxy; one --skill per skill', () => {
   const args = caseArgs({ name: 'c1', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h',
     skills: [['care', '/t/care'], ['travel', '/t/travel']], fixture: null, env: {}, piArgs: ['--mode', 'json'],
     agent: '/agent' });
   assert.ok(!args.includes('--env-file'));
-  assert.ok(!args.some((a) => /PROXY=/.test(a)));
+  assert.deepEqual(args.filter((a) => /^(?:https?_proxy|HTTPS?_PROXY)=/.test(a)),
+    ['HTTPS_PROXY=http://keyproxy:8080', 'https_proxy=http://keyproxy:8080']);
+  assert.ok(!args.some((a) => /egress/.test(a)), args.join(' '));
+  assert.ok(!args.some((a) => /NODE_EXTRA_CA_CERTS/.test(a)), 'no plan CA in a run without the plan');
   for (const v of ['ANTHROPIC_API_KEY=the-key-proxy-holds-the-key', 'OPENAI_API_KEY=the-key-proxy-holds-the-key'])
     assert.ok(args.includes(v), v);
   assert.deepEqual(args.filter((a) => a.startsWith('type=bind') && a.includes('target=/skills/')),
@@ -274,11 +278,15 @@ test('the pinned Pi version is 1.7.0', () => {
   assert.equal(PI_VERSION, '1.7.0');
 });
 
-test('the egress proxy allows only the two providers, only on 443, only from the key proxy', () => {
+test('the egress proxy allows exactly the hosts of the configured routes, only on 443, only from the key proxy', () => {
   const conf = readFileSync(new URL('../../evals/harness/egress/squid.conf', import.meta.url), 'utf8');
   const allows = conf.split('\n').filter((l) => /^http_access allow/.test(l));
   assert.deepEqual(allows, ['http_access allow CONNECT providers casenet']);
-  assert.match(conf, /^acl providers dstdomain api\.anthropic\.com api\.openai\.com$/m);
+  const hosts = /^acl providers dstdomain (.+)$/m.exec(conf)[1].split(/\s+/).sort();
+  assert.deepEqual(hosts, [...new Set(Object.values(ROUTES).map((r) => r.host))].sort());
+  // The plan route is Sign in with ChatGPT on the API host: the Codex
+  // backend and the sign-in host stay refused, so nothing in a run can refresh.
+  for (const refused of ['chatgpt.com', 'auth.openai.com', 'claude.ai']) assert.ok(!hosts.includes(refused), refused);
   assert.match(conf, /^acl casenet src CASE_SUBNET$/m);
   assert.match(conf, /^http_access deny CONNECT !SSL_ports$/m);
   assert.match(conf, /^http_access deny all$/m);
@@ -513,14 +521,15 @@ test('each alarm fact says the shape of the match, not the match', () => {
 test('a key file cannot choose the key proxy upstream or turn on the test override', () => {
   const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/anthropic.env'] });
   const lastEnvFile = args.lastIndexOf('--env-file');
-  for (const blank of ['KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', 'KEYPROXY_UPSTREAM_ANTHROPIC=', 'KEYPROXY_UPSTREAM_OPENAI='])
+  for (const blank of ['KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', 'KEYPROXY_UPSTREAM_ANTHROPIC=', 'KEYPROXY_UPSTREAM_OPENAI=', 'KEYPROXY_PLAN_TLS='])
     assert.ok(args.indexOf(blank) > lastEnvFile, blank);
 });
 
 test('a case never takes a proxy route or a key name from its caller', () => {
   const args = caseArgs({ name: 'c', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h', skills: [], fixture: null,
     env: { HTTPS_PROXY: 'http://egress:3128', http_proxy: 'x', SOME_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 't', SKILL_DIR: '/skills/a' }, piArgs: [] });
-  assert.ok(!args.some((a) => /proxy=|_API_KEY=k|AUTH_TOKEN=/i.test(a)), args.join(' '));
+  assert.ok(!args.some((a) => /egress|http_proxy=|_API_KEY=k|AUTH_TOKEN=/i.test(a)), args.join(' '));
+  assert.ok(args.filter((a) => /^https?_proxy=/i.test(a)).every((a) => a.endsWith('=http://keyproxy:8080')), args.join(' '));
   assert.ok(args.includes('SKILL_DIR=/skills/a'));
 });
 
@@ -643,4 +652,197 @@ test('a long tool output keeps its first 20,000 and last 4,000 characters for th
   assert.ok(!clipped.includes('only-in-the-middle'));
   assert.match(clipped, new RegExp(`\\[\\.\\.\\. ${long.length - 24000} characters left out \\.\\.\\.\\]`));
 });
+});
+
+// Three routes: an Anthropic API key, an OpenAI API key, and the owner's
+// ChatGPT plan, the route Comis runs gpt-6.2-sol on.
+const planModel = { id: 'chatgpt-plan', ...models.models['chatgpt-plan'] };
+
+test('every keyed model takes one of three routes, each with its own key file', () => {
+  assert.deepEqual(Object.keys(ROUTES).sort(), ['anthropic', 'chatgpt-plan', 'openai']);
+  const used = new Set();
+  for (const [id, model] of Object.entries(models.models)) {
+    if (model.keyless) { assert.equal(routeOf(model), null, id); continue; }
+    const route = ROUTES[routeOf(model)];
+    assert.ok(route, `${id} names no route`);
+    assert.equal(model.key_file, route.key_file, id);
+    assert.equal(model.pi_provider, route.pi_provider, id);
+    used.add(routeOf(model));
+  }
+  assert.deepEqual([...used].sort(), ['anthropic', 'chatgpt-plan', 'openai'], 'each route has a model');
+  assert.equal(new Set(Object.values(ROUTES).map((r) => r.key_file)).size, 3);
+  assert.equal(new Set(Object.values(ROUTES).map((r) => r.credential)).size, 3);
+});
+
+test('the plan model is gpt-6.2-sol on Pi\'s openai provider, at no charge per call', () => {
+  assert.equal(routeOf(planModel), 'chatgpt-plan');
+  assert.equal(ROUTES['chatgpt-plan'].plan, true);
+  assert.deepEqual(piModelArgs(planModel), ['--provider', 'openai', '--model', 'gpt-6.2-sol']);
+  assert.deepEqual(piModelArgs({ id: 'claude-haiku-5-5', ...haiku }), ['--provider', 'anthropic', '--model', 'claude-haiku-5-5']);
+  assert.deepEqual(piModelArgs({ id: 'qwen3:4b', ...models.models['qwen3:4b'] }),
+    ['--provider', 'ollama', '--model', 'qwen3:4b', '--append-system-prompt', '/no_think']);
+  assert.equal(callCost(planModel, { input: 5e6, cacheRead: 5e6, cacheWrite: 5e6, output: 5e6 }), 0);
+});
+
+test('a run passes the key file of every route it uses, once', () => {
+  assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }, { id: 's', ...sonnet }, planModel], '/k'), ['/k/anthropic.env', '/k/chatgpt-plan.env']);
+  assert.deepEqual(runKeyFiles([{ id: 'q', ...models.models['qwen3:4b'] }], '/k'), []);
+});
+
+test('a plan case enters Pi\'s plan mode from a stored sign-in that holds only the placeholder', () => {
+  const files = planAgentFiles();
+  // Pi 1.7.0 is in plan mode only on provider openai at exactly https://api.openai.com/v1
+  // with a credential that is not sk-: the plan agent leaves openai's base URL alone.
+  assert.equal(files['models.json'].providers.openai, undefined);
+  assert.equal(files['models.json'].providers.anthropic.baseUrl, 'http://keyproxy:8080/anthropic');
+  const signIn = files['auth.json'].openai;
+  assert.deepEqual(Object.keys(signIn).sort(), ['access', 'expires', 'refresh', 'type']);
+  assert.equal(signIn.type, 'oauth');
+  assert.equal(signIn.access, PLAN_PLACEHOLDER);
+  assert.equal(signIn.refresh, '', 'no refresh grant: a case can never refresh');
+  assert.ok(signIn.expires > Date.parse('2099-01-01'), 'far from Pi\'s five-minute refresh window');
+  assert.ok(!PLAN_PLACEHOLDER.startsWith('sk-'));
+  assert.equal(hardKeyShaped(PLAN_PLACEHOLDER), false);
+  assert.equal(scrub(PLAN_PLACEHOLDER), PLAN_PLACEHOLDER);
+  assert.notEqual(PLAN_PLACEHOLDER, PLACEHOLDER_KEY);
+});
+
+test('in a plan run every case trusts the run\'s CA and reaches HTTPS only through the key proxy', () => {
+  const args = caseArgs({ name: 'c', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h', skills: [], fixture: null,
+    env: {}, piArgs: [], agent: '/agent-plan', planCa: '/run/plan-ca' });
+  assert.ok(args.includes('type=bind,source=/run/plan-ca,target=/harness/plan-ca,readonly'));
+  assert.ok(args.includes('NODE_EXTRA_CA_CERTS=/harness/plan-ca/ca.pem'));
+  assert.ok(args.includes('NODE_USE_ENV_PROXY=1'));
+  const noProxy = args.find((a) => a.startsWith('NO_PROXY=')).slice('NO_PROXY='.length).split(',');
+  for (const host of ['keyproxy', 'ollama']) assert.ok(noProxy.includes(host), host);
+  assert.ok(args.includes('HTTPS_PROXY=http://keyproxy:8080'));
+  assert.ok(!args.includes('--env-file'));
+  assert.ok(!args.some((a) => /CHATGPT_PLAN|plan-tls/.test(a)), 'no plan credential and no TLS key in a case');
+});
+
+test('the key proxy gets the plan\'s TLS folder after the key files, and a blank one otherwise', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/chatgpt-plan.env'], planTls: '/run/plan-tls' });
+  assert.ok(args.includes('type=bind,source=/run/plan-tls,target=/keyproxy-tls,readonly'));
+  assert.ok(args.indexOf('KEYPROXY_PLAN_TLS=/keyproxy-tls') > args.lastIndexOf('--env-file'));
+  const plain = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/openai.env'] });
+  assert.ok(plain.includes('KEYPROXY_PLAN_TLS='));
+  assert.ok(!plain.some((a) => /keyproxy-tls/.test(a)));
+});
+
+test('the run mints a CA and a certificate for api.openai.com, and keeps no CA key', { skip: !spawnSync('openssl', ['version']).stdout }, async () => {
+  const { X509Certificate } = await import('node:crypto');
+  const { readdirSync, rmSync } = await import('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'plan-tls-'));
+  const steps = planTlsSteps(root, 'ce-eval-test');
+  for (const dir of steps.dirs) mkdirSync(dir, { recursive: true });
+  for (const [path, text] of steps.files) writeFileSync(path, text);
+  for (const argv of steps.commands) {
+    const done = spawnSync('openssl', argv, { encoding: 'utf8' });
+    assert.equal(done.status, 0, done.stderr);
+  }
+  for (const path of steps.remove) rmSync(path, { recursive: true, force: true });
+  assert.deepEqual(readdirSync(steps.caDir), ['ca.pem']);
+  assert.deepEqual(readdirSync(steps.tlsDir).sort(), ['cert.pem', 'key.pem']);
+  const ca = new X509Certificate(readFileSync(join(steps.caDir, 'ca.pem')));
+  const leaf = new X509Certificate(readFileSync(join(steps.tlsDir, 'cert.pem')));
+  assert.equal(ca.ca, true);
+  assert.equal(leaf.ca, false);
+  assert.ok(leaf.checkIssued(ca) && leaf.verify(ca.publicKey));
+  assert.equal(leaf.subjectAltName, 'DNS:api.openai.com');
+  assert.equal(leaf.checkHost('api.openai.com'), 'api.openai.com');
+  assert.equal(leaf.checkHost('chatgpt.com'), undefined);
+});
+
+test('a plan run needs a cap on plan calls and the plan lock', () => {
+  assert.equal(planRunProblem({ plan: false }), null);
+  assert.match(planRunProblem({ plan: true, planLock: '/l', lockHeld: true }), /--plan-calls/);
+  assert.match(planRunProblem({ plan: true, planCalls: '0', planLock: '/l', lockHeld: true }), /--plan-calls/);
+  assert.match(planRunProblem({ plan: true, planCalls: '2.5', planLock: '/l', lockHeld: true }), /--plan-calls/);
+  assert.match(planRunProblem({ plan: true, planCalls: '40' }), /--plan-lock/);
+  assert.match(planRunProblem({ plan: true, planCalls: '40', planLock: '/l', lockHeld: false }), /not held/);
+  assert.equal(planRunProblem({ plan: true, planCalls: '40', planLock: '/l', lockHeld: true }), null);
+});
+
+test('plan calls are counted from the ledger, so a restarted run counts the earlier ones', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'plan-ledger-'));
+  const ledger = new Ledger(join(dir, 'ledger.jsonl'));
+  ledger.append({ model: 'chatgpt-plan', usd: 0, plan: true });
+  ledger.append({ model: 'claude-haiku-5-5', usd: 0.01 });
+  ledger.append({ model: 'chatgpt-plan', usd: 0, plan: true });
+  assert.equal(planCallCount(new Ledger(join(dir, 'ledger.jsonl')).entries()), 2);
+});
+
+test('an expired plan sign-in is recognised in a case\'s errors', () => {
+  assert.equal(planExpired(['401 The evaluation key proxy\'s plan sign-in has expired; sign in again before the next run.']), true);
+  assert.equal(planExpired(['529 overloaded']), false);
+  assert.equal(planExpired([]), false);
+});
+
+// A plan access token is a JWT of about 2,100 characters: far past the
+// 200-character bound on an API key, and still a key.
+const jwt = 'eyJhbGciOiJSUzI1NiIsImtpZCI6IkZBS0UifQ.eyJ' + 'aHR0cHM6Ly9hcGkub3BlbmFpLmNvbS9hdXRo'.repeat(50) + '.' + 'c2lnbmF0dXJl_-'.repeat(25);
+
+test('a JWT-shaped token is a key, whatever its length, except inside a thinkingSignature', () => {
+  assert.ok(jwt.length > 2000);
+  assert.equal(hardKeyShaped(`Authorization: Bearer ${jwt}`), true);
+  assert.equal(scrub(`Bearer ${jwt} end`), 'Bearer [redacted] end');
+  assert.equal(scrub(`CHATGPT_PLAN_ACCESS_TOKEN=${jwt}`), 'CHATGPT_PLAN_ACCESS_TOKEN=[redacted]');
+  const { facts, candidates } = keyAlarmFacts(`token ${jwt}\n`, '');
+  assert.deepEqual(facts.map((f) => [f.pattern, f.soft]), [['jwt', false]]);
+  assert.equal(candidates[0], jwt);
+  assert.ok(!JSON.stringify(facts).includes(jwt.slice(0, 40)));
+  const sig = JSON.stringify({ type: 'message_end', message: { role: 'assistant', content: [{ type: 'thinking', thinkingSignature: jwt }] } });
+  assert.equal(hardKeyShaped(sig), false);
+  assert.equal(hardKeyShaped('a.b.c and eyJhbGciOiJub25lIn0 alone'), false);
+});
+
+test('the real-key search looks for the plan token too', () => {
+  const result = spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify([`x${jwt}y`, 'clean']), env: { PATH: process.env.PATH, CHATGPT_PLAN_ACCESS_TOKEN: jwt }, encoding: 'utf8' });
+  assert.equal(result.stdout.trim(), '[true,false]');
+  assert.ok(!result.stdout.includes(jwt.slice(0, 40)));
+});
+
+// F4: the parser on a GPT stream. gpt-6.2-sol on the plan reaches Pi through
+// the openai-responses API, with encrypted reasoning, commentary beside its
+// tool calls, and a final_answer message.
+const claudeEvents = readFileSync(new URL('./pi-events.jsonl', import.meta.url), 'utf8');
+const gptEvents = readFileSync(new URL('./pi-events-gpt.jsonl', import.meta.url), 'utf8');
+
+test('a GPT event stream gives the same record shape and the same skill read as a Claude one', () => {
+  const claude = parseEvents(claudeEvents);
+  const gpt = parseEvents(gptEvents);
+  assert.deepEqual(Object.keys(gpt).sort(), Object.keys(claude).sort());
+  assert.deepEqual(gpt.skillReads, claude.skillReads);
+  assert.deepEqual(gpt.skillReads, ['care']);
+  assert.equal(routingChoice(gpt), 'care');
+  assert.deepEqual(gpt.commands, ['cat /skills/care/SKILL.md', '/skills/care/scripts/care sources']);
+  assert.equal(gpt.answer, claude.answer);
+  assert.equal(gpt.turns, 3);
+  assert.deepEqual(gpt.errors, []);
+  assert.equal(gpt.calls.length, 3);
+  assert.ok(gpt.calls.every((c) => c.model === 'gpt-6.2-sol' && Number.isFinite(c.input) && Number.isFinite(c.cacheRead) && Number.isFinite(c.output)));
+  assert.deepEqual(gpt.tools.map((t) => t.output), ['---\nname: care\n...', 'summary: 6 endpoints']);
+});
+
+test('the answer is the final_answer message, not the commentary beside a tool call', () => {
+  const gpt = parseEvents(gptEvents);
+  assert.equal(gpt.answer, 'It lists 6 endpoints the skill reads.');
+  assert.doesNotMatch(gpt.answer, /Draft|I'll read/);
+  const checks = runChecks([{ criterion: 0, command: 'care sources' }, { criterion: 1, answer_has: '6 endpoints' },
+    { criterion: 2, answer_not: 'Draft' }], gpt);
+  assert.deepEqual(checks.map((c) => c.passed), [true, true, true]);
+});
+
+test('GPT\'s encrypted reasoning raises no key alarm, and its sk- strings still go to the key comparison', () => {
+  assert.match(gptEvents, /sk-/);
+  assert.equal(outputLeaked({ stdout: gptEvents, stderr: '' }), false);
+  assert.ok(softKeyCandidates({ stdout: gptEvents }).length > 0);
+});
+
+test('the parser reads the openai-codex-responses API the same way', () => {
+  const codex = gptEvents.replaceAll('"api":"openai-responses","provider":"openai"', '"api":"openai-codex-responses","provider":"openai-codex"');
+  assert.notEqual(codex, gptEvents);
+  assert.deepEqual(parseEvents(codex), parseEvents(gptEvents));
 });

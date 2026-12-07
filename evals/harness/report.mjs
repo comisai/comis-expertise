@@ -24,6 +24,8 @@ for (const folder of positionals) {
   const meta = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8'));
   out.push(`### Round ${meta.round} (${meta.kind})`, '',
     `- Models: ${meta.models.join(', ')}${meta.judge ? `; judge ${meta.judge}` : ''}`,
+    ...(meta.routes ? [`- Routes: ${Object.entries(meta.routes).map(([m, r]) => `${m} (${r ?? 'local'})`).join(', ')}`] : []),
+    ...(meta.plan_calls ? [`- Plan calls: ${(meta.plan_calls_after ?? meta.plan_calls_before) - meta.plan_calls_before} in this round; ${meta.plan_calls_after ?? meta.plan_calls_before} of the ${meta.plan_calls} cap in the ledger`] : []),
     `- Image: \`${meta.image}\` (${meta.image_id}); Pi ${meta.pi_version}; egress \`${meta.egress_image}\``,
     `- Base \`${meta.refs.base.slice(0, 12)}\`, head \`${meta.refs.head.slice(0, 12)}\``,
     `- Cases: ${meta.cases} planned, ${meta.refused ?? 0} refused by the ceiling; started ${meta.started}, finished ${meta.finished ?? 'not finished'}`,
