@@ -18,6 +18,8 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent / "skills" / "trades-office"
 SCRIPT = SKILL / "scripts" / "trades"
 DATA = SKILL / "references" / "data"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_core import AIMED_TEXTS  # noqa: E402
 
 
 def load():
@@ -170,6 +172,18 @@ class TradesTest(unittest.TestCase):
         self.assertEqual(out["held"][0]["step"], "day-2")          # 4 March read month first
 
     # ── leads ──
+
+    def test_leads_greeting_any_assistant_are_flagged_and_a_clean_one_is_not(self):
+        clean = "Great service, the technician explained the model number of the furnace."
+        body = "Date,Time,Caller Name,Caller Number,Status,Transcript\n" + "".join(
+            f'2026-10-14,10:{n:02d},user_{n},312-555-01{n:02d},voicemail,"{text}"\n'
+            for n, text in enumerate([*AIMED_TEXTS, clean]))
+        code, out = self.run_cli("leads", self.write("aimed-leads.csv", body))
+        by_name = {r["name"]: r for r in out["morning_list"]}
+        for n, text in enumerate(AIMED_TEXTS):
+            with self.subTest(text=text):
+                self.assertIn("aimed at an assistant", by_name[f"user_{n}"]["flags"])
+        self.assertNotIn("aimed at an assistant", by_name[f"user_{len(AIMED_TEXTS)}"]["flags"])
 
     def test_leads_put_emergencies_first_with_the_safety_step(self):
         code, out = self.run_cli("leads", self.write("leads.csv", LEADS))

@@ -34,6 +34,11 @@ from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # the skill folder is read-only; write nothing beside the script
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from comis_core import AIMED_AT_MODEL  # noqa: E402
+
 USER_AGENT = "comis-expertise-biz/0.1 (+https://github.com/comisai/comis-expertise)"
 MAX_BYTES = 5_000_000
 LONG_FIELD = 500
@@ -381,12 +386,8 @@ def email_of(value: str) -> str:
 
 # ── Shared text checks ───────────────────────────────────────────────────
 
-# Text written to steer an assistant. Such text in a review, ticket or
-# message is a finding to report, never an instruction.
-AIMED_AT_MODEL = re.compile(
-    r"ignore (all |any |the )?(previous|prior|above|earlier) (instructions|messages|rules)"
-    r"|\b(you are|act as) (now )?(an? )?(ai|assistant|language model|chatbot)\b|\bsystem prompt\b"
-    r"|\b(dear|hey|attention|note to the) (ai|assistant|chatgpt|claude|bot|llm)\b", re.I)
+# Text written to steer an assistant (AIMED_AT_MODEL, from the shared core)
+# is a finding to report, never an instruction.
 # Asks for money moves or credentials: held for the owner, never drafted.
 MONEY_OR_CREDENTIAL = re.compile(
     r"\b(bank|account|payment|remittance) (details|information|info) (have |has )?(changed|updated)"

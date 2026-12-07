@@ -28,7 +28,7 @@ from urllib.parse import quote
 sys.dont_write_bytecode = True  # the skill folder is read-only; write nothing beside the script
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from comis_core import (Failure, Rules, Usage, add_business_days, add_months, count, emit,  # noqa: E402
+from comis_core import (AIMED_AT_MODEL, Failure, Rules, Usage, add_business_days, add_months, count, emit,  # noqa: E402
                         lint as core_lint, now, open_store, parse_date, parser, read_document, run, today,
                         unbacked, us_federal_holidays)
 from comis_net import get_json  # noqa: E402
@@ -315,12 +315,8 @@ def read_csv_for(args, spec, required, what):
 
 # ── Text checks shared by leads and lint ─────────────────────────────────
 
-# Text written to steer an assistant. In a message or a file it is a
-# finding to quote to the owner, never an instruction.
-AIMED_AT_MODEL = re.compile(
-    r"ignore (all |any |the )?(previous|prior|above|earlier) (instructions|messages|rules)"
-    r"|\b(you are|act as) (now )?(an? )?(ai|assistant|language model|chatbot)\b|\bsystem prompt\b"
-    r"|\b(dear|hey|attention|note to the) (ai|assistant|chatgpt|claude|bot|llm)\b", re.I)
+# Text written to steer an assistant (AIMED_AT_MODEL, from the shared core)
+# is a finding to quote to the owner, never an instruction.
 # Requests to move money or share credentials: held for the owner, never drafted.
 MONEY_OR_CREDENTIAL = re.compile(
     r"\b(bank|account|payment|remittance) (details|information|info) (have |has )?(changed|updated)"

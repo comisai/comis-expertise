@@ -4,12 +4,12 @@
 //   node evals/harness/report.mjs <out folder>... [--ledger <file>]
 //
 // It prints the run facts, pass rates per skill and model on each arm,
-// regressions and improvements by scenario, routing accuracy, and the spend
-// in the ledger. It names no key and copies no raw record.
+// regressions and improvements by scenario, how often a judge panel split
+// per model under test, routing accuracy, and the spend in the ledger. It names no key and copies no raw record.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { compare } from './lib.mjs';
+import { compare, panelDisputes } from './lib.mjs';
 
 const { values, positionals } = parseArgs({ options: { ledger: { type: 'string' } }, allowPositionals: true });
 if (!positionals.length) {
@@ -23,7 +23,7 @@ let results = [];
 for (const folder of positionals) {
   const meta = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8'));
   out.push(`### Round ${meta.round} (${meta.kind})`, '',
-    `- Models: ${meta.models.join(', ')}${meta.judge ? `; judge ${meta.judge}` : ''}`,
+    `- Models: ${meta.models.join(', ')}${meta.judges?.length > 1 ? `; judge panel ${meta.judges.join(' + ')}` : meta.judge ? `; judge ${meta.judge}` : ''}`,
     `- Image: \`${meta.image}\` (${meta.image_id}); Pi ${meta.pi_version}; egress \`${meta.egress_image}\``,
     `- Base \`${meta.refs.base.slice(0, 12)}\`, head \`${meta.refs.head.slice(0, 12)}\``,
     `- Cases: ${meta.cases} planned, ${meta.refused ?? 0} refused by the ceiling; started ${meta.started}, finished ${meta.finished ?? 'not finished'}`,
@@ -50,6 +50,13 @@ if (behavior.length) {
   const decided = { check: 0, judge: 0 };
   for (const r of behavior) for (const c of r.criteria ?? []) decided[c.by] = (decided[c.by] ?? 0) + 1;
   out.push(`Criteria decided by deterministic checks: ${decided.check}; by the judge: ${decided.judge}.`, '');
+  const split = panelDisputes(behavior);
+  if (split.length) {
+    out.push('### Judge panel', '', 'A criterion passes only when every judge passes it. Criteria the judges split on are listed in each round\'s `disputes.jsonl` for the builder.', '',
+      '| Model under test | Criteria judged | Judges split | Rate |', '| --- | ---: | ---: | ---: |');
+    for (const row of split) out.push(`| ${row.model} | ${row.judged} | ${row.disputed} | ${(100 * row.rate).toFixed(1)}% |`);
+    out.push('');
+  }
 }
 
 const routing = results.filter((r) => r.kind === 'routing');

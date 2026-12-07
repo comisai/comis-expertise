@@ -10,6 +10,7 @@ skill, and no skill import carries it.
 | `run.mjs` | The runner (Node 24, standard library) |
 | `lib.mjs` | Its pure parts: prices, the ledger and ceiling, the case record, checks, the judge's answer, the paired comparison |
 | `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/` |
+| `calibrate.mjs` | The judge's, or judge panel's, agreement with the builder per model family |
 | `models.json` | Models, their providers, list prices with source and date, repetitions, and the worst case per kind of call |
 | `judge.md` | The judge's pinned instructions |
 | `egress/squid.conf` | The egress proxy's allowlist |
@@ -91,6 +92,44 @@ marker when the record shows a command the criterion names after "runs" or
 budget), whose fixture setup failed, or whose provider failed is a fail and
 gets no judge call. Only scenarios with a result on both arms are compared;
 the report lists the rest, and the cases refused or not run.
+
+## The judge panel
+
+`--judge` names one judge or a panel (`--judge claude-opus-5-5,gpt-6.2-sol`
+once the plan route is in `models.json`). Each judge of a panel answers on
+its own from the same record, and a criterion passes only when every judge
+passes it. A criterion the judges split on fails, and goes to
+`<out>/disputes.jsonl` with each judge's verdict for the builder; a judge
+whose call failed fails the criterion without counting as a split. Each
+row keeps every judge's verdict on the whole case (`by_judge`), and the
+report gives the split rate per model under test.
+
+A judge's style is its family's, so one family never judges another alone.
+A judge set of one family judges only models of that family. Any other run
+(a model of another family, models of several families, or a parity run)
+is refused unless the panel holds a Claude and a GPT judge. The family is
+the model's maker, whatever route serves it: `anthropic` is Claude,
+`openai` and `openai-codex` are GPT. A panel reserves every judge's worst
+case and doubles the judge calls.
+
+## Calibration
+
+A judge is calibrated per family of the model under test. The builder
+writes a verdict on each whole case of a mixed set, at least ten Claude and
+ten GPT records, before the judges run: one line per case,
+`{"case", "passed", "at"}`, and `"correction"` with the reason on a
+verdict changed afterwards. Then `--rejudge` judges the same records again
+with no case run, and
+
+```sh
+node evals/harness/calibrate.mjs --builder verdicts.jsonl /path/rejudge-out
+```
+
+prints the agreement of the panel and of each of its judges, per family. A
+family passes at 9 of 10 or better over at least ten records; the command
+exits 1 unless the panel and every judge pass on both families. The first
+calibration (`docs/evals/2026-11-29-rehearsals.md`, 18 of 20) read Haiku
+records only, so it calibrates Sonnet for Claude answers and nothing else.
 
 ## Spend
 
