@@ -7,12 +7,17 @@
 //   node evals/harness/run.mjs --kind behavior|routing --round <name> --out <folder>
 //     --image <workbench image> --models <id,...> --base <ref> --head <ref> --ceiling <USD>
 //     [--skills a,b] [--scenarios skill/id,...] [--per-skill N] [--repeat N]
-//     --ledger <file> [--judge <model>|none] [--keys <folder>] [--concurrency N]
+//     --ledger <file> [--judge <model>[,<model>]|none] [--keys <folder>] [--concurrency N]
 //     [--timeout <seconds>] [--plan-calls N --plan-lock <file>] [--dry-run]
 //
 // A model takes one of three routes (lib.mjs ROUTES): an Anthropic API key,
 // an OpenAI API key, or the owner's ChatGPT plan (chatgpt-plan, gpt-6.2-sol).
 // A run that uses the plan caps its plan calls and runs under the plan lock.
+//
+// --judge names one judge or a panel. A judge of one model family judges only
+// that family's models; any other run needs a Claude and a GPT judge, and a
+// criterion passes only when every judge passes it. Criteria the judges
+// split on go to <out>/disputes.jsonl for the builder.
 //
 // Results go to <out>/results.jsonl, records to <out>/cases/<case>/, and the
 // spend to the ledger. Every run of one authorization shares one ledger, so
@@ -28,6 +33,7 @@ import {
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
   keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource, stopsRun, caseTexts, hardKeyShaped,
+  judgePanelProblem, mergePanel,
   ROUTES, routeOf, runKeyFiles, piModelArgs, planAgentFiles, planTlsSteps, planCallCount, planRunProblem,
   planExpired,
 } from './lib.mjs';
@@ -61,7 +67,6 @@ if (opts.ceiling === undefined) die('A run needs a ceiling in USD (--ceiling); t
 if (!opts.ledger) die('A run needs the one ledger every run under this ceiling shares (--ledger); there is no default.');
 const ceiling = Number(opts.ceiling);
 if (!Number.isFinite(ceiling) || ceiling <= 0) die('--ceiling must be a positive number of USD.');
-if (!['behavior', 'routing'].includes(opts.kind)) die('--kind is behavior or routing.');
 if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(opts.round)) die('--round is lowercase letters, digits and hyphens.');
 
 const table = JSON.parse(readFileSync(join(HARNESS, 'models.json'), 'utf8'));
@@ -70,12 +75,23 @@ const models = opts.models.split(',').map((id) => {
   if (!model) die(`Unknown model ${id}; add it to evals/harness/models.json.`);
   return { id, ...model };
 });
-const judge = opts.kind === 'behavior' && opts.judge !== 'none' ? { id: opts.judge, ...table.models[opts.judge] } : null;
-if (judge && !judge.prices) die(`Unknown judge model ${opts.judge}.`);
-for (const model of [...models, ...(judge ? [judge] : [])])
+// The judge, or the panel of judges, of every judged kind.
+const judges = opts.kind !== 'routing' && opts.judge !== 'none'
+  ? opts.judge.split(',').map((id) => id.trim()).filter(Boolean).map((id) => {
+    if (!table.models[id]?.prices) die(`Unknown judge model ${id}.`);
+    return { id, ...table.models[id] };
+  }) : [];
+// A run whose judges are of one family and whose models are not is refused
+// before anything else, so a parity run never starts with one family judging.
+if (!opts.rejudge) {
+  const problem = judgePanelProblem(opts.kind, models, judges);
+  if (problem) die(problem);
+}
+if (!['behavior', 'routing'].includes(opts.kind)) die('--kind is behavior or routing.');
+for (const model of [...models, ...judges])
   if (!model.keyless && !ROUTES[routeOf(model)]) die(`Model ${model.id} names no known route; see ROUTES in evals/harness/lib.mjs.`);
 const onPlan = (model) => Boolean(model && ROUTES[routeOf(model)]?.plan);
-const planRun = models.some(onPlan) || onPlan(judge);
+const planRun = models.some(onPlan) || judges.some(onPlan);
 const planCap = planRun ? Number(opts['plan-calls']) : null;
 
 // Whether the caller holds the plan lock: flock cannot take it here.
@@ -125,9 +141,10 @@ function routingCases() {
 }
 
 // --rejudge <earlier out folder> judges the recorded cases of an earlier
-// behavior run again with the current judge, for calibration. No case runs.
+// behavior run again with the current judge or panel, for calibration. No
+// case runs.
 function rejudgeCases() {
-  if (opts.kind !== 'behavior' || !judge) die('--rejudge needs --kind behavior and a judge.');
+  if (opts.kind !== 'behavior' || !judges.length) die('--rejudge needs --kind behavior and a judge.');
   const wanted = opts.cases ? new Set(opts.cases.split(',')) : null;
   const rows = readFileSync(join(resolve(opts.rejudge), 'results.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   return rows.filter((r) => r.kind === 'behavior' && (!wanted || wanted.has(r.case))).map((r) => {
@@ -151,15 +168,21 @@ else {
   }
 }
 if (!cases.length) die('No cases match.');
+if (opts.rejudge) {
+  const problem = judgePanelProblem(opts.kind, [...new Map(cases.map((c) => [c.model.id, c.model])).values()], judges);
+  if (problem) die(problem);
+}
+const judgeWorst = judges.reduce((sum, j) => sum + worstCaseCost(j, table.worst_case.judge), 0);
 const caseWorst = (model) => (opts.rejudge ? 0 : worstCaseCost(model, table.worst_case[opts.kind]))
-  + (judge ? worstCaseCost(judge, table.worst_case.judge) : 0);
+  + judgeWorst;
 const worstTotal = cases.reduce((sum, c) => sum + caseWorst(c.model), 0);
 
 if (opts['dry-run']) {
   // A synchronous write: process.exit would cut a large plan short on a pipe.
   writeFileSync(1, JSON.stringify({
     round: opts.round, kind: opts.kind, refs, ceiling, spent: ledger.total(), worst_case_usd: worstTotal,
-    routes: Object.fromEntries([...models, ...(judge ? [judge] : [])].map((m) => [m.id, routeOf(m)])),
+    judges: judges.map((j) => j.id),
+    routes: Object.fromEntries([...models, ...judges].map((m) => [m.id, routeOf(m)])),
     plan_calls: planCap, plan_calls_spent: planRun ? planCallCount(ledger.entries()) : null,
     cases: cases.map((c) => ({ id: c.id, skill: c.skill, scenario: c.scenario.id, model: c.model.id, variant: c.variant, rep: c.rep })),
   }, null, 1) + '\n');
@@ -207,7 +230,7 @@ for (const variant of ['base', 'head']) {
 function startNetwork() {
   docker(networkArgs(run, network));
   cleanup.push(() => docker(['network', 'rm', network], { allowFail: true }));
-  if (!models.some((m) => !m.keyless) && !judge) return;
+  if (!models.some((m) => !m.keyless) && !judges.length) return;
   const keyFiles = allKeyFiles();
   for (const file of keyFiles) if (!existsSync(file)) throw new Error(`No key file ${file.split('/').pop()} in ${opts.keys}.`);
   docker(keyproxyArgs({ name: `${run}-keyproxy`, run, network, image: opts.image, harness: HARNESS, keyFiles,
@@ -439,9 +462,9 @@ const keySearches = { cases: 0, texts: 0 };
 const budgets = new Map();
 const spentNow = () => ledger.total() + [...budgets.values()].reduce((sum, b) => sum + Math.max(0, b.left), 0);
 
-// Every key file of the run: the case models' and the judge's, the plan
+// Every key file of the run: the case models' and the judges', the plan
 // sign-in's included.
-const allKeyFiles = () => runKeyFiles([...models, ...(judge ? [judge] : [])], opts.keys);
+const allKeyFiles = () => runKeyFiles([...models, ...judges], opts.keys);
 // Set once a case meets an expired plan sign-in: no plan case starts after it.
 let planSignInExpired = false;
 const PLAN_EXPIRED_NOTE = 'the plan sign-in expired: not run, not scored';
@@ -562,31 +585,45 @@ async function runCase(item, context, budget) {
     const criteria = item.scenario.passes_when;
     const checks = runChecks(item.scenario.checks ?? [], record);
     let judged = criteria.map(() => ({ passed: false, why: 'not judged' }));
-    if (judge && needsJudge(criteria.length, checks) && !budget.canJudge()) {
+    if (judges.length && needsJudge(criteria.length, checks) && !budget.canJudge()) {
       judged = criteria.map(() => ({ passed: false, why: 'stopped: the judge share of the budget was spent' }));
       row.failed = 'stopped: budget';
-    } else if (judge && needsJudge(criteria.length, checks)) {
-      const judgeDir = join(caseDir, 'judge');
-      mkdirSync(judgeDir, { recursive: true });
+    } else if (judges.length && needsJudge(criteria.length, checks)) {
       const prompt = readFileSync(join(HARNESS, 'judge.md'), 'utf8');
-      const answer = await runPi({ name: `${item.id}-judge`, caseId: item.id, role: 'judge', model: judge, budget, skills: [],
-        fixture: null, caseDir: judgeDir, agent: onPlan(judge) ? context.planAgent : context.keyedAgent,
-        piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
-          '-p', judgeMessage(item.scenario, record)] });
-      const judgeHits = caseAlarm(caseDir, answer);
-      if (judgeHits) return alarm(caseDir, item.id, answer, judgeHits);
-      writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
-      const judgeRecord = parseEvents(answer.stdout);
-      if (planExpired(judgeRecord.errors)) {
-        planSignInExpired = true;
-        throw new Error(PLAN_EXPIRED_NOTE);
+      const message = judgeMessage(item.scenario, record);
+      // Each judge of a panel answers on its own, from the same record.
+      const panel = [];
+      for (const [n, judge] of judges.entries()) {
+        const judgeDir = join(caseDir, judges.length > 1 ? `judge-${judge.id.replace(/[^a-z0-9.-]+/gi, '')}` : 'judge');
+        mkdirSync(judgeDir, { recursive: true });
+        const answer = await runPi({ name: `${item.id}-judge${judges.length > 1 ? `-${n}` : ''}`, caseId: item.id, role: 'judge',
+          model: judge, budget, skills: [], fixture: null, caseDir: judgeDir,
+          agent: onPlan(judge) ? context.planAgent : context.keyedAgent,
+          piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge), '-p', message] });
+        const judgeHits = caseAlarm(caseDir, answer);
+        if (judgeHits) return alarm(caseDir, item.id, answer, judgeHits);
+        writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
+        const judgeRecord = parseEvents(answer.stdout);
+        if (planExpired(judgeRecord.errors)) {
+          planSignInExpired = true;
+          throw new Error(PLAN_EXPIRED_NOTE);
+        }
+        if (answer.stopped === 'plan calls') throw new Error(PLAN_CAP_NOTE);
+        const failedCall = Boolean(answer.stopped || judgeRecord.errors.length);
+        panel.push({ judge: judge.id, failed_call: failedCall, errors: judgeRecord.errors, stopped: answer.stopped,
+          criteria: failedCall
+            ? criteria.map(() => ({ passed: false, why: `judge ${answer.stopped ? `stopped: ${answer.stopped}` : 'failed'}` }))
+            : parseJudge(judgeRecord.answer, criteria.length, record, criteria) });
       }
-      if (answer.stopped === 'plan calls') throw new Error(PLAN_CAP_NOTE);
-      judged = answer.stopped || judgeRecord.errors.length
-        ? criteria.map(() => ({ passed: false, why: `judge ${answer.stopped ? `stopped: ${answer.stopped}` : 'failed'}` }))
-        : parseJudge(judgeRecord.answer, criteria.length, record, criteria);
-      row.judge_errors = judgeRecord.errors;
-      row.judge_stopped = answer.stopped;
+      const merged = mergePanel(panel, criteria.length);
+      judged = merged.criteria;
+      row.judge_errors = panel.flatMap((p) => p.errors);
+      row.judge_stopped = panel.find((p) => p.stopped)?.stopped ?? null;
+      // Each judge's verdict on the whole case, for calibration per judge.
+      row.by_judge = Object.fromEntries(panel.map((p) => [p.judge, verdict(criteria.length, checks, p.criteria).passed]));
+      for (const index of merged.disputes)
+        appendFileSync(join(out, 'disputes.jsonl'), JSON.stringify({ case: item.id, skill: item.skill, scenario: item.scenario.id,
+          model: item.model.id, variant: item.variant, criterion: index, text: criteria[index], panel: merged.criteria[index].panel }) + '\n');
     }
     const result2 = verdict(criteria.length, checks, judged);
     Object.assign(row, { passed: result2.passed, criteria: result2.criteria });
@@ -598,12 +635,13 @@ async function runCase(item, context, budget) {
 
 async function main() {
   const meta = {
-    round: opts.round, kind: opts.kind, refs, models: models.map((m) => m.id), judge: judge?.id ?? null,
+    round: opts.round, kind: opts.kind, refs, models: models.map((m) => m.id), judge: judges.map((j) => j.id).join(', ') || null,
+    judges: judges.map((j) => j.id),
     image: opts.image, image_id: docker(['image', 'inspect', '--format', '{{.Id}}', opts.image]),
     pi_version: docker(['run', '--rm', '--network', 'none', '--entrypoint', 'pi', opts.image, '--version']).split('\n').pop(),
     egress_image: EGRESS_IMAGE, ceiling, started: new Date().toISOString(), spent_before: ledger.total(), cases: cases.length,
     worst_case_usd: worstTotal,
-    routes: Object.fromEntries([...models, ...(judge ? [judge] : [])].map((m) => [m.id, routeOf(m)])),
+    routes: Object.fromEntries([...models, ...judges].map((m) => [m.id, routeOf(m)])),
     plan_calls: planCap, plan_calls_before: planRun ? planCallCount(ledger.entries()) : null,
   };
   writeFileSync(join(out, 'run.json'), JSON.stringify(meta, null, 1));
@@ -613,17 +651,17 @@ async function main() {
   const context = {};
   const local = models.find((m) => m.keyless);
   if (local) Object.assign(context, startLocalModel(local));
-  if (models.some((m) => !m.keyless) || judge) context.keyedAgent = keyedAgent();
+  if (models.some((m) => !m.keyless) || judges.length) context.keyedAgent = keyedAgent();
   if (planRun) context.planAgent = planAgent();
   const queue = [...cases];
   let refused = 0;
-  const judgeShare = judge ? worstCaseCost(judge, table.worst_case.judge) : 0;
+  const judgeShare = judgeWorst;
   let waiters = [];
   const finished = () => new Promise((resolveWait) => waiters.push(resolveWait));
   const workers = Array.from({ length: Math.max(1, Number(opts.concurrency)) }, async () => {
     while (queue.length && !keyAlarm) {
       const item = queue.shift();
-      const usesPlan = onPlan(item.model) || (onPlan(judge) && opts.kind === 'behavior');
+      const usesPlan = onPlan(item.model) || (judges.some(onPlan) && opts.kind === 'behavior');
       if (usesPlan && planSignInExpired) {
         appendFileSync(join(out, 'errors.jsonl'), JSON.stringify({ case: item.id, error: PLAN_EXPIRED_NOTE }) + '\n');
         continue;

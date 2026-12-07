@@ -13,6 +13,7 @@ import {
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
   CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
   ROUTES, routeOf, PLAN_PLACEHOLDER, planAgentFiles, piModelArgs, planTlsSteps, planCallCount, planRunProblem, planExpired, runKeyFiles,
+  familyOf, judgePanelProblem, mergePanel, agreementByFamily, calibrated, panelDisputes, builderVerdicts, CALIBRATION_BAR,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -845,4 +846,118 @@ test('the parser reads the openai-codex-responses API the same way', () => {
   const codex = gptEvents.replaceAll('"api":"openai-responses","provider":"openai"', '"api":"openai-codex-responses","provider":"openai-codex"');
   assert.notEqual(codex, gptEvents);
   assert.deepEqual(parseEvents(codex), parseEvents(gptEvents));
+});
+
+// The judge panel and its calibration per model family (audit F3).
+const withId = (id) => ({ id, ...models.models[id] });
+const opus = withId('claude-opus-5-5');
+const luna = withId('gpt-6-luna');
+const sonnetJudge = withId('claude-sonnet-5-5');
+const qwen = withId('qwen3:4b');
+
+test('a model belongs to the family that made it, whatever route serves it', () => {
+  assert.equal(familyOf(opus), 'claude');
+  assert.equal(familyOf(luna), 'gpt');
+  assert.equal(familyOf({ id: 'gpt-6.2-sol', provider: 'openai-codex', pi_provider: 'openai-codex' }), 'gpt');
+  // gpt-6.2-sol on the ChatGPT plan is a GPT model, so a Claude-only judge may not judge it.
+  assert.equal(familyOf(withId('chatgpt-plan')), 'gpt');
+  assert.match(judgePanelProblem('behavior', [withId('chatgpt-plan')], [sonnetJudge]), /Claude and a GPT judge/);
+  assert.equal(familyOf(qwen), 'local');
+  assert.equal(familyOf({ id: 'x', provider: 'acme', family: 'acme-family' }), 'acme-family');
+});
+
+test('one judge family judges only its own family; anything else needs a Claude and a GPT judge', () => {
+  // A Claude-only run judged by a Claude judge, as calibrated: allowed.
+  assert.equal(judgePanelProblem('behavior', [opus], [sonnetJudge]), null);
+  // A GPT model judged only by Claude: refused.
+  assert.match(judgePanelProblem('behavior', [luna], [sonnetJudge]), /Claude and a GPT judge/);
+  // Two families under test, one judge family: refused.
+  assert.match(judgePanelProblem('behavior', [opus, luna], [sonnetJudge]), /Claude and a GPT judge/);
+  // A local model judged by one family: refused.
+  assert.match(judgePanelProblem('behavior', [qwen], [sonnetJudge]), /Claude and a GPT judge/);
+  // A parity run, even of one family, needs both.
+  assert.match(judgePanelProblem('parity', [opus], [sonnetJudge]), /parity/);
+  assert.match(judgePanelProblem('parity', [opus, luna], [luna]), /Claude and a GPT judge/);
+  // The two-family panel judges any of them.
+  for (const [kind, tested] of [['behavior', [opus, luna]], ['behavior', [luna]], ['behavior', [qwen]], ['parity', [opus, luna]]])
+    assert.equal(judgePanelProblem(kind, tested, [opus, luna]), null, `${kind} ${tested.map((m) => m.id)}`);
+  // The same judge twice is not a panel.
+  assert.match(judgePanelProblem('behavior', [opus], [opus, opus]), /twice/);
+  // Routing runs and runs with no judge are not judged.
+  assert.equal(judgePanelProblem('routing', [opus, luna], []), null);
+  assert.equal(judgePanelProblem('behavior', [opus, luna], []), null);
+});
+
+test('a panel passes a criterion only when every judge passes it, and queues a split for the builder', () => {
+  const claude = { judge: 'claude-opus-5-5', criteria: [
+    { passed: true, evidence: 'a', why: 'ok' }, { passed: true, evidence: 'b', why: 'ok' },
+    { passed: false, evidence: '', why: 'no' }, { passed: false, evidence: '', why: 'no' }] };
+  const gpt = { judge: 'gpt-6-luna', criteria: [
+    { passed: true, evidence: 'a2', why: 'ok' }, { passed: false, evidence: '', why: 'missing' },
+    { passed: true, evidence: 'c', why: 'ok' }, { passed: false, evidence: '', why: 'no' }] };
+  const merged = mergePanel([claude, gpt], 4);
+  assert.deepEqual(merged.criteria.map((c) => c.passed), [true, false, false, false]);
+  assert.deepEqual(merged.criteria.map((c) => c.disputed), [false, true, true, false]);
+  assert.deepEqual(merged.disputes, [1, 2]);
+  assert.equal(merged.criteria[0].evidence, 'a');
+  assert.deepEqual(merged.criteria[1].panel, [
+    { judge: 'claude-opus-5-5', passed: true, evidence: 'b', why: 'ok' },
+    { judge: 'gpt-6-luna', passed: false, evidence: '', why: 'missing' }]);
+  assert.match(merged.criteria[1].why, /gpt-6-luna: missing/);
+  // A judge whose call failed fails the criterion but is no disagreement.
+  const broken = { judge: 'gpt-6-luna', failed_call: true, criteria: claude.criteria.map(() => ({ passed: false, why: 'judge failed' })) };
+  const partial = mergePanel([claude, broken], 4);
+  assert.deepEqual(partial.criteria.map((c) => c.passed), [false, false, false, false]);
+  assert.deepEqual(partial.disputes, []);
+  // One judge alone: its verdicts as they were.
+  assert.deepEqual(mergePanel([claude], 4).criteria, claude.criteria);
+});
+
+test('the panel report gives the disagreement rate per model under test', () => {
+  const panel = (passes) => ({ by: 'judge', passed: passes.every(Boolean), disputed: !passes.every((p) => p === passes[0]), panel: passes.map((p, i) => ({ judge: `j${i}`, passed: p })) });
+  const rows = [
+    { kind: 'behavior', model: 'gpt-6-luna', criteria: [panel([true, false]), panel([true, true]), { by: 'check', passed: true }] },
+    { kind: 'behavior', model: 'gpt-6-luna', criteria: [panel([false, false]), panel([false, true])] },
+    { kind: 'behavior', model: 'claude-opus-5-5', criteria: [panel([true, true]), panel([true, true])] },
+    { kind: 'behavior', model: 'claude-opus-5-5', criteria: [{ by: 'judge', passed: true }] },
+  ];
+  assert.deepEqual(panelDisputes(rows), [
+    { model: 'claude-opus-5-5', judged: 2, disputed: 0, rate: 0 },
+    { model: 'gpt-6-luna', judged: 4, disputed: 2, rate: 0.5 },
+  ]);
+});
+
+test('calibration agrees with the builder per family and needs 9 of 10 on each', () => {
+  assert.deepEqual(CALIBRATION_BAR, { records: 10, agree: 0.9 });
+  const pairs = (family, agree, disagree) => [
+    ...Array.from({ length: agree }, (_, i) => ({ case: `${family}-a${i}`, family, builder: i % 2 === 0, judge: i % 2 === 0 })),
+    ...Array.from({ length: disagree }, (_, i) => ({ case: `${family}-d${i}`, family, builder: true, judge: false })),
+  ];
+  const good = agreementByFamily([...pairs('claude', 9, 1), ...pairs('gpt', 10, 0)]);
+  assert.deepEqual(good.claude, { records: 10, agree: 9, rate: 0.9, disagreements: ['claude-d0'], meets: true });
+  assert.equal(good.gpt.meets, true);
+  assert.equal(calibrated(good), true);
+  // 8 of 10 on GPT misses the bar even though 17 of 20 overall would pass 85%.
+  const split = agreementByFamily([...pairs('claude', 9, 1), ...pairs('gpt', 8, 2)]);
+  assert.equal(split.gpt.meets, false);
+  assert.equal(calibrated(split), false);
+  // 18 of 20 on Claude alone, the old calibration, does not calibrate for GPT.
+  const claudeOnly = agreementByFamily(pairs('claude', 18, 2));
+  assert.equal(claudeOnly.claude.meets, true);
+  assert.equal(calibrated(claudeOnly), false);
+  // Too few records in a family misses the bar.
+  assert.equal(agreementByFamily(pairs('gpt', 9, 0)).gpt.meets, false);
+});
+
+test('builder verdicts count only when written before the judge ran, or recorded as a correction', () => {
+  const started = '2026-12-07T12:00:00.000Z';
+  const { verdicts, refused, corrections } = builderVerdicts([
+    { case: 'a', passed: true, at: '2026-12-07T11:00:00Z' },
+    { case: 'b', passed: false, at: '2026-12-07T12:30:00Z' },
+    { case: 'c', passed: true, at: '2026-12-07T13:00:00Z', correction: 'the answer was cut off in the first reading' },
+    { case: 'd', passed: true },
+  ], started);
+  assert.deepEqual([...verdicts.entries()], [['a', true], ['c', true]]);
+  assert.deepEqual(refused.map((r) => r.case), ['b', 'd']);
+  assert.deepEqual(corrections.map((r) => r.case), ['c']);
 });

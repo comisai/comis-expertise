@@ -144,7 +144,7 @@ against this repository's last commit, changing only the Git transport.
 | Path | Holds |
 | --- | --- |
 | `skills/<name>/` | One skill per discipline: `SKILL.md`, `references/`, `scripts/` |
-| `core/` | The shared core every new command copies: output, errors, store, dated rules, deadline clock, draft checks (`comis_core.py`) and network reads (`comis_net.py`) |
+| `core/` | The shared core every new command copies: output, errors, store, dated rules, deadline clock, draft checks, text aimed at any assistant (`comis_core.py`) and network reads (`comis_net.py`) |
 | `tools/check`, `tools/findings.json` | The rule check and the findings each skill is expected to show |
 | `tools/sync-core` | Copies the core into skills; `tools/check` fails on a drifted copy |
 | `tools/notices.json`, `tools/build-notices` | Each skill's third-party notices; writes every skill's `LICENSE.md` and the root `NOTICE` |

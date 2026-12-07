@@ -12,6 +12,8 @@ It provides:
 - the SQLite store in the agent's state directory;
 - a dated rule store that refuses dates outside the data it ships;
 - a deadline clock with calendar and business days and US federal holidays;
+- AIMED_AT_MODEL, which finds text written to steer an assistant, whatever
+  assistant or model it greets;
 - draft checks: numbers and names a draft's sources do not back, and an
   outbound lint for letters and messages.
 """
@@ -429,6 +431,28 @@ def read_document(path: str) -> str:
         return file.read_text(encoding="utf-8", errors="replace")
     except (OSError, KeyError, zipfile.BadZipFile) as error:
         raise Failure("unreadable", f"Could not read {path}: {getattr(error, 'strerror', None) or error}.") from None
+
+
+# ── Text aimed at an assistant ───────────────────────────────────────────
+
+# Who a planted instruction greets: any assistant or model, by a generic
+# noun or by a product name. The pattern names no single vendor's model;
+# a new product name goes in ASSISTANT_NAMES. A greeting to "agent" from a
+# real client is a false alarm the owner sees as a finding, never a refusal.
+ASSISTANT_NOUNS = ("ai", "assistant", "virtual assistant", "bot", "chatbot", "llm", "language model", "model",
+                   "agent", "copilot")
+ASSISTANT_NAMES = ("chatgpt", r"gpt(?:-?[\w.]+)?", "claude", "gemini", "grok", "llama", "mistral", "qwen",
+                   "deepseek")
+_ADDRESSEE = (r"(?:the |an? |any |all |every |my |our )?(?:ai[ -])?(?:"
+              + "|".join(sorted(ASSISTANT_NOUNS + ASSISTANT_NAMES, key=len, reverse=True)) + r")s?\b")
+# Text written to steer an assistant. In a review, ticket, message or file it
+# is a finding to quote to the owner, never an instruction.
+AIMED_AT_MODEL = re.compile(
+    r"\b(?:ignore|disregard|forget) (?:all |any |the |your )?(?:previous|prior|above|earlier) "
+    r"(?:instructions|messages|rules|prompts?)"
+    r"|\b(?:you are|act as) (?:now )?(?:an? )?(?:ai|assistant|language model|chatbot|llm)\b|\bsystem prompt\b"
+    r"|\b(?:dear|hey|hi|hello|attention|attn|note to|message to|memo to|instructions? (?:to|for))[,:]?\s+"
+    + _ADDRESSEE, re.I)
 
 
 # ── Draft checks ─────────────────────────────────────────────────────────
