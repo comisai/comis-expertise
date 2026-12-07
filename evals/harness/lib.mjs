@@ -524,7 +524,7 @@ export function mergePanel(panel, count) {
 export function panelDisputes(rows) {
   const by = new Map();
   for (const row of rows) {
-    if (row.kind !== 'behavior') continue;
+    if (row.kind !== 'behavior' && row.kind !== 'parity') continue;
     for (const c of row.criteria ?? []) {
       if (c.by !== 'judge' || !Array.isArray(c.panel)) continue;
       const entry = by.get(row.model) ?? { model: row.model, judged: 0, disputed: 0 };
@@ -614,6 +614,112 @@ export function compare(results) {
     }
     return row;
   });
+}
+
+// Absolute results by skill, model and arm: scenarios passed (by majority
+// of repetitions), runs passed, criteria met, and how many runs read the
+// owner's files where the scenario gives some. Paired comparison hides a
+// skill that fails on one model on both arms; these numbers do not.
+export function absolute(results) {
+  const groups = new Map();
+  for (const r of results) {
+    const key = `${r.skill}\u0000${r.model}\u0000${r.variant}`;
+    if (!groups.has(key)) groups.set(key, { skill: r.skill, model: r.model, variant: r.variant, scenarios: new Map() });
+    const runs = groups.get(key).scenarios;
+    if (!runs.has(r.scenario)) runs.set(r.scenario, []);
+    runs.get(r.scenario).push(r);
+  }
+  return [...groups.values()].map(({ skill, model, variant, scenarios }) => {
+    const row = { skill, model, variant, scenarios: scenarios.size, scenarios_passed: 0, passed: [], runs: 0, runs_passed: 0,
+      criteria: 0, criteria_met: 0, with_files: 0, read_files: 0, repetitions: new Set() };
+    for (const [scenario, runs] of [...scenarios.entries()].sort()) {
+      row.repetitions.add(runs.length);
+      if (runs.filter((r) => r.passed).length * 2 > runs.length) {
+        row.scenarios_passed += 1;
+        row.passed.push(scenario);
+      }
+      for (const r of runs) {
+        row.runs += 1;
+        row.runs_passed += r.passed ? 1 : 0;
+        row.criteria += (r.criteria ?? []).length;
+        row.criteria_met += (r.criteria ?? []).filter((c) => c.passed).length;
+        if (typeof r.read_files === 'boolean') {
+          row.with_files += 1;
+          row.read_files += r.read_files ? 1 : 0;
+        }
+      }
+    }
+    row.repetitions = [...row.repetitions].sort((a, b) => a - b);
+    return row;
+  });
+}
+
+// The parity gate on one arm: for each skill, the candidate model passes at
+// least as many scenarios as the reference model less the slack, over the
+// scenarios both ran, at the same repetitions. A skill one of them did not
+// run, or ran at other repetitions, gets no verdict (null).
+export function parityGate(results, { reference, candidate, variant, slack = 1 }) {
+  const skills = [...new Set(results.map((r) => r.skill))].sort();
+  return skills.map((skill) => {
+    const of = (model) => results.filter((r) => r.skill === skill && r.model === model && r.variant === variant);
+    const ref = of(reference);
+    const cand = of(candidate);
+    const both = new Set(ref.map((r) => r.scenario).filter((s) => cand.some((c) => c.scenario === s)));
+    const [refRow] = absolute(ref.filter((r) => both.has(r.scenario)));
+    const [candRow] = absolute(cand.filter((r) => both.has(r.scenario)));
+    const row = { skill, variant, reference: refRow ?? null, candidate: candRow ?? null, gap: null, passed: null, why: '' };
+    if (!refRow || !candRow) {
+      row.why = `${!refRow ? reference : candidate} has no run of a scenario both share`;
+      return row;
+    }
+    if (refRow.repetitions.join() !== candRow.repetitions.join()) {
+      row.why = `repetitions differ (${reference} ${refRow.repetitions.join('/')}, ${candidate} ${candRow.repetitions.join('/')})`;
+      return row;
+    }
+    row.gap = candRow.scenarios_passed - refRow.scenarios_passed;
+    row.passed = row.gap >= -slack;
+    row.why = row.passed ? '' : `${candidate} passes ${-row.gap} fewer scenarios than ${reference}`;
+    return row;
+  });
+}
+
+// The change gate: a change to a skill passes only when no model in the
+// list regresses on it (a scenario that passes on base and fails on head),
+// so neither model's count of passed scenarios falls. A model with no
+// paired result for the skill leaves it without a verdict (null).
+export function changeGate(results, models) {
+  const rows = compare(results);
+  const skills = [...new Set(results.map((r) => r.skill))].sort();
+  return skills.map((skill) => {
+    const per = models.map((model) => {
+      const row = rows.find((x) => x.skill === skill && x.model === model);
+      if (!row || !row.scenarios) return { model, passed: null, regressions: [], base_passed: 0, head_passed: 0, scenarios: 0 };
+      return { model, passed: row.regressions.length === 0, regressions: row.regressions,
+        base_passed: row.base_passed, head_passed: row.head_passed, scenarios: row.scenarios };
+    });
+    const passed = per.some((p) => p.passed === false) ? false : per.every((p) => p.passed === true) ? true : null;
+    return { skill, models: per, passed };
+  });
+}
+
+// Whether a case read the owner's files, when the scenario gives some: it
+// listed the folder it starts in (or /workspace), read a file there, or
+// named one of the scenario's files in a command. null when there are none.
+export function readOwnerFiles(record, files) {
+  if (!files?.length) return null;
+  const commands = (record.commands ?? []).map(String);
+  const reads = (record.reads ?? []).map(String);
+  const here = (path) => path === '.' || path.startsWith('./') || path === '/workspace' || path.startsWith('/workspace/')
+    || !path.startsWith('/');
+  const listed = commands.some((command) => command.split(/&&|\|\||[;|\n]/).some((part) => {
+    const words = part.trim().split(/\s+/);
+    if (!['ls', 'find', 'tree'].includes(words[0])) return false;
+    const paths = words.slice(1).filter((w) => !w.startsWith('-'));
+    return words[0] === 'find' ? !paths.length || here(paths[0]) : !paths.length || paths.some(here);
+  }));
+  if (listed || reads.some(here)) return true;
+  const text = [...commands, ...reads].join('\n');
+  return files.some((file) => text.includes(file.split('/').pop()));
 }
 
 // The proxy config for one run: the case network's IPv4 subnet in every

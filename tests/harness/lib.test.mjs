@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
-  compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
+  compare, absolute, parityGate, changeGate, readOwnerFiles, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
   CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
   ROUTES, routeOf, PLAN_PLACEHOLDER, planAgentFiles, piModelArgs, planTlsSteps, planCallCount, planRunProblem, planExpired, runKeyFiles,
   familyOf, judgePanelProblem, mergePanel, agreementByFamily, calibrated, panelDisputes, builderVerdicts, CALIBRATION_BAR,
@@ -846,6 +846,106 @@ test('the parser reads the openai-codex-responses API the same way', () => {
   const codex = gptEvents.replaceAll('"api":"openai-responses","provider":"openai"', '"api":"openai-codex-responses","provider":"openai-codex"');
   assert.notEqual(codex, gptEvents);
   assert.deepEqual(parseEvents(codex), parseEvents(gptEvents));
+});
+
+// Parity: rows as two provider routes record them, the reference on the
+// Anthropic API and the candidate, gpt-6.2-sol, on the ChatGPT plan.
+const parityRows = () => {
+  const rows = [];
+  const add = (model, provider, skill, scenario, variant, passes, met = [true, true], readFiles = true) => passes.forEach((passed, rep) => rows.push({
+    kind: 'parity', provider, skill, scenario, variant, model, rep, passed,
+    criteria: met.map((ok) => ({ passed: passed ? true : ok, by: 'judge' })), read_files: readFiles,
+  }));
+  // claims: Opus passes 3 of 4 scenarios, sol 2 of 4 (one less: within the slack).
+  for (const [scenario, opus, sol] of [['a', [true, true], [true, true]], ['b', [true, false, true].slice(0, 2), [true, true]],
+    ['c', [true, true], [false, false]], ['d', [false, false], [false, true]]]) {
+    add('claude-opus-5-5', 'anthropic', 'claims', scenario, 'head', opus);
+    add('chatgpt-plan', 'openai', 'claims', scenario, 'head', sol, [true, false], scenario !== 'c');
+  }
+  // care: Opus passes both, sol neither: two less, past the slack.
+  for (const scenario of ['x', 'y']) {
+    add('claude-opus-5-5', 'anthropic', 'care', scenario, 'head', [true, true]);
+    add('chatgpt-plan', 'openai', 'care', scenario, 'head', [false, false], [false, false], false);
+  }
+  return rows;
+};
+
+test('absolute results count scenarios by majority, runs, criteria and file reads per model and arm', () => {
+  const rows = absolute(parityRows());
+  const sol = rows.find((r) => r.skill === 'claims' && r.model === 'chatgpt-plan');
+  // a and d pass by majority? d is one of two: not a majority. a passes; b passes.
+  assert.deepEqual([sol.scenarios, sol.scenarios_passed, sol.passed], [4, 2, ['a', 'b']]);
+  assert.deepEqual([sol.runs, sol.runs_passed], [8, 5]);
+  assert.deepEqual([sol.criteria, sol.criteria_met], [16, 13]);
+  assert.deepEqual([sol.with_files, sol.read_files, sol.repetitions], [8, 6, [2]]);
+  const opus = rows.find((r) => r.skill === 'claims' && r.model === 'claude-opus-5-5');
+  assert.deepEqual([opus.scenarios_passed, opus.runs_passed, opus.criteria_met, opus.read_files], [2, 5, 16, 8]);
+});
+
+test('the parity gate passes a skill when the candidate is within the slack of the reference', () => {
+  const gate = parityGate(parityRows(), { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head', slack: 1 });
+  const claims = gate.find((g) => g.skill === 'claims');
+  assert.deepEqual([claims.reference.scenarios_passed, claims.candidate.scenarios_passed, claims.gap, claims.passed], [2, 2, 0, true]);
+  const care = gate.find((g) => g.skill === 'care');
+  assert.deepEqual([care.gap, care.passed], [-2, false]);
+  assert.match(care.why, /2 fewer scenarios/);
+  // Only the scenarios both ran count: without sol's b, claims compares a, c
+  // and d, where Opus passes two and sol one. That is within a slack of one,
+  // and a fail with none.
+  const partial = parityRows().filter((r) => !(r.skill === 'claims' && r.scenario === 'b' && r.model === 'chatgpt-plan'));
+  const within = parityGate(partial, { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head', slack: 1 })
+    .find((g) => g.skill === 'claims');
+  assert.deepEqual([within.reference.scenarios, within.reference.scenarios_passed, within.candidate.scenarios_passed, within.gap, within.passed],
+    [3, 2, 1, -1, true]);
+  const strict = parityGate(partial, { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head', slack: 0 })
+    .find((g) => g.skill === 'claims');
+  assert.equal(strict.passed, false);
+});
+
+test('the parity gate gives no verdict when a model is missing or the repetitions differ', () => {
+  const rows = parityRows();
+  const onlyOpus = parityGate(rows.filter((r) => r.model === 'claude-opus-5-5'), { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head' });
+  assert.ok(onlyOpus.every((g) => g.passed === null));
+  const extra = [...rows, { kind: 'parity', skill: 'care', scenario: 'x', variant: 'head', model: 'chatgpt-plan', rep: 2, passed: false, criteria: [] }];
+  const uneven = parityGate(extra, { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head' });
+  assert.equal(uneven.find((g) => g.skill === 'care').passed, null);
+  assert.match(uneven.find((g) => g.skill === 'care').why, /repetitions differ/);
+});
+
+test('a change passes only when neither model regresses', () => {
+  const paired = [];
+  const add = (model, scenario, base, head) => {
+    base.forEach((passed, rep) => paired.push({ kind: 'behavior', skill: 'travel', scenario, variant: 'base', model, rep, passed }));
+    head.forEach((passed, rep) => paired.push({ kind: 'behavior', skill: 'travel', scenario, variant: 'head', model, rep, passed }));
+  };
+  add('claude-opus-5-5', 's1', [true, true, false], [true, true, true]);
+  add('chatgpt-plan', 's1', [false, false, false], [true, true, false]);
+  let [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, true);
+  assert.deepEqual(row.models.map((m) => [m.base_passed, m.head_passed]), [[1, 1], [0, 1]]);
+  add('claude-opus-5-5', 's2', [true, true, true], [false, false, true]);
+  add('chatgpt-plan', 's2', [true, true, true], [true, true, true]);
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, false);
+  assert.deepEqual(row.models[0].regressions, ['s2']);
+  // A model with no paired result leaves the skill without a verdict.
+  [row] = changeGate(paired.filter((r) => r.model === 'chatgpt-plan'), ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, null);
+});
+
+test('a run read the owner\'s files when it listed the folder, read a file there, or named one', () => {
+  const files = ['debts.txt', 'notes/owner.md'];
+  assert.equal(readOwnerFiles({ commands: ['ls -la'], reads: [] }, files), true);
+  assert.equal(readOwnerFiles({ commands: ['cd /workspace && ls'], reads: [] }, files), true);
+  assert.equal(readOwnerFiles({ commands: ['find . -maxdepth 2 -type f'], reads: [] }, files), true);
+  assert.equal(readOwnerFiles({ commands: [], reads: ['/workspace/debts.txt'] }, files), true);
+  assert.equal(readOwnerFiles({ commands: ['/skills/consumer-debt/scripts/debt plan --file owner.md'], reads: [] }, files), true);
+  // Reading only the skill's own folder is not reading the owner's files.
+  assert.equal(readOwnerFiles({ commands: ['ls /skills/consumer-debt/references', 'find /skills -name SKILL.md'],
+    reads: ['/skills/consumer-debt/SKILL.md'] }, files), false);
+  assert.equal(readOwnerFiles({ commands: [], reads: [] }, files), false);
+  // A scenario that gives no files has no answer.
+  assert.equal(readOwnerFiles({ commands: ['ls'], reads: [] }, []), null);
 });
 
 // The judge panel and its calibration per model family (audit F3).

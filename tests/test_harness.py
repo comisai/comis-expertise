@@ -214,6 +214,30 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual({c["variant"] for c in plan["cases"]}, {"base", "head"})
         self.assertAlmostEqual(plan["worst_case_usd"], 4 * (0.52 + 0.09), places=6)
 
+    def test_a_parity_run_has_one_arm_on_every_model_and_takes_no_base(self):
+        out = tempfile.mkdtemp()
+        common = ["node", str(HARNESS / "run.mjs"), "--kind", "parity", "--round", "p", "--out", out,
+                  "--image", "none", "--models", "claude-sonnet-5-5,gpt-6-luna", "--skills", "care",
+                  "--per-skill", "2", "--head", "HEAD", "--ceiling", "5", "--repeat", "1",
+                  "--ledger", str(Path(out) / "ledger.jsonl"), "--dry-run"]
+        result = subprocess.run(common + ["--judge", "claude-sonnet-5-5,gpt-6-luna"], cwd=ROOT,
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual(len(plan["cases"]), 4)  # two scenarios, two models, one arm
+        self.assertEqual({c["variant"] for c in plan["cases"]}, {"head"})
+        self.assertEqual(set(plan["refs"]), {"head"})
+        # A behavior case's worst case on each model, and both judges' on every case.
+        judges = 0.09 + 0.0045
+        self.assertAlmostEqual(plan["worst_case_usd"], 2 * (0.52 + judges) + 2 * (0.026 + judges), places=6)
+        refused = subprocess.run(common + ["--judge", "claude-sonnet-5-5,gpt-6-luna", "--base", "HEAD"], cwd=ROOT,
+                                 capture_output=True, text=True)
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("takes no --base", refused.stderr)
+        one_family = subprocess.run(common + ["--judge", "claude-sonnet-5-5"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(one_family.returncode, 2)
+        self.assertIn("parity run compares model families", one_family.stderr)
+
 
 class WebShimTest(unittest.TestCase):
     def run_python(self, code, answers, today=None, now=None):
