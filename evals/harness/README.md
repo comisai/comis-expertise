@@ -122,6 +122,18 @@ node evals/harness/run.mjs --kind behavior --round pilot --out /path/out \
 node evals/harness/report.mjs /path/out
 ```
 
+Every case pins its model's thinking level with Pi's `--thinking`, on the one
+scale Comis uses for every provider: `off`, `minimal`, `low`, `medium`,
+`high`, `xhigh` or `max`. Pi maps the name to each model's own control from
+its catalog: an OpenAI effort, Anthropic's adaptive thinking effort, and so on.
+`--thinking <level>` sets it for every case model. Without it, a model runs at
+its own `thinking` in `models.json`, else at `medium`, the level a Comis worker
+thinks at unless a skill it uses declares more. The judge runs at its own
+`models.json` level, else `medium`, whatever `--thinking` says, so scores stay
+comparable across runs. Each `results.jsonl` row records `thinking`, and
+`judge_thinking` when a judge ran; `run.json` and the report name both. A name
+outside the scale is refused before any case starts.
+
 `--dry-run` lists the cases and their worst-case cost without running
 anything. The local model (`qwen3:4b`) needs no key; the runner starts the
 Ollama image Comis pins and checks the model's manifest digest.

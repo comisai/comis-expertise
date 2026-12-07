@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
   compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
-  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
+  CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, THINKING_LEVELS, DEFAULT_THINKING, thinkingOf, piModelArgs, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
 } from '../../evals/harness/lib.mjs';
 
 const models = JSON.parse(readFileSync(new URL('../../evals/harness/models.json', import.meta.url)));
@@ -643,4 +643,32 @@ test('a long tool output keeps its first 20,000 and last 4,000 characters for th
   assert.ok(!clipped.includes('only-in-the-middle'));
   assert.match(clipped, new RegExp(`\\[\\.\\.\\. ${long.length - 24000} characters left out \\.\\.\\.\\]`));
 });
+});
+
+test("every case pins Pi's thinking level, named on one scale for every provider, so no run takes Pi's own default", () => {
+  assert.deepEqual(THINKING_LEVELS, ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max']);
+  // A Comis worker thinks at medium unless a skill it uses declares more.
+  assert.equal(DEFAULT_THINKING, 'medium');
+  for (const id of ['claude-opus-5-5', 'gpt-6-luna', 'qwen3:4b']) {
+    const model = { id, ...models.models[id] };
+    const args = piModelArgs(model, thinkingOf(model));
+    assert.deepEqual(args.slice(0, 6), ['--provider', model.pi_provider, '--model', id, '--thinking', 'medium'], id);
+    assert.deepEqual(piModelArgs(model, thinkingOf(model, 'xhigh')).slice(4, 6), ['--thinking', 'xhigh'], id);
+  }
+  const args = caseArgs({ name: 'c1', run: 'r', network: 'n', image: 'img', caseDir: '/c', harness: '/h', skills: [],
+    fixture: null, env: {}, piArgs: piModelArgs({ id: 'gpt-6-luna', ...models.models['gpt-6-luna'] }, 'high') });
+  assert.deepEqual(args.slice(args.indexOf('--thinking'), args.indexOf('--thinking') + 2), ['--thinking', 'high']);
+});
+
+test("a run's --thinking names every case model's level; else a model's own thinking in models.json; a name Pi lacks is refused", () => {
+  const model = { id: 'm', pi_provider: 'anthropic', thinking: 'high' };
+  assert.equal(thinkingOf(model), 'high');
+  assert.equal(thinkingOf(model, 'low'), 'low');
+  assert.equal(thinkingOf({ id: 'm', pi_provider: 'anthropic' }), 'medium');
+  for (const level of ['ultra', 'XHIGH', 'none', 'highest', ''])
+    assert.throws(() => thinkingOf(model, level), /thinking level/);
+  assert.throws(() => thinkingOf({ ...model, thinking: 'none' }), /thinking level/);
+  // Every model the runner may use names a level Pi knows, or none.
+  for (const [id, entry] of Object.entries(models.models))
+    assert.ok(entry.thinking === undefined || THINKING_LEVELS.includes(entry.thinking), id);
 });

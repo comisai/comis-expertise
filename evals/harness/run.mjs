@@ -8,8 +8,12 @@
 //     --image <workbench image> --models <id,...> --base <ref> --head <ref> --ceiling <USD>
 //     [--skills a,b] [--scenarios skill/id,...] [--per-skill N] [--repeat N]
 //     --ledger <file> [--judge <model>|none] [--keys <folder>] [--concurrency N]
-//     [--timeout <seconds>] [--dry-run]
+//     [--timeout <seconds>] [--thinking <level>] [--dry-run]
 //
+// --thinking pins every case model's thinking level on Pi's scale, off to
+// max; without it a model runs at its own thinking in models.json, else at
+// medium, a Comis worker's default. The judge runs at its own models.json
+// level, else medium, whatever --thinking says. Both are recorded.
 // Results go to <out>/results.jsonl, records to <out>/cases/<case>/, and the
 // spend to the ledger. Every run of one authorization shares one ledger, so
 // --ledger is required. report.mjs summarizes them.
@@ -24,6 +28,7 @@ import {
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
   keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource, stopsRun, caseTexts, hardKeyShaped,
+  thinkingOf, piModelArgs,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -39,7 +44,7 @@ const { values: opts } = parseArgs({
     repeat: { type: 'string' }, judge: { type: 'string', default: 'claude-sonnet-5-5' },
     ledger: { type: 'string' }, keys: { type: 'string', default: join(homedir(), '.comis-keys') },
     concurrency: { type: 'string', default: '2' }, timeout: { type: 'string' }, 'dry-run': { type: 'boolean', default: false },
-    rejudge: { type: 'string' }, cases: { type: 'string' },
+    rejudge: { type: 'string' }, cases: { type: 'string' }, thinking: { type: 'string' },
   },
 });
 
@@ -65,6 +70,13 @@ const models = opts.models.split(',').map((id) => {
 });
 const judge = opts.kind === 'behavior' && opts.judge !== 'none' ? { id: opts.judge, ...table.models[opts.judge] } : null;
 if (judge && !judge.prices) die(`Unknown judge model ${opts.judge}.`);
+// Each level is checked before any case starts.
+try {
+  for (const model of models) thinkingOf(model, opts.thinking);
+  if (judge) thinkingOf(judge);
+} catch (error) {
+  die(error.message);
+}
 const out = resolve(opts.out);
 mkdirSync(out, { recursive: true });
 const ledger = new Ledger(resolve(opts.ledger));
@@ -342,12 +354,6 @@ function fixtureNow(fixture) {
 const PI_FLAGS = ['--mode', 'json', '--no-session', '--no-context-files', '--no-extensions', '--no-prompt-templates',
   '--no-themes', '--offline', '--no-approve'];
 
-// A local model may need a switch in its prompt (Qwen's /no_think keeps a
-// CPU run short); both arms get it.
-function piModelArgs(model) {
-  return ['--provider', model.pi_provider, '--model', model.id,
-    ...(model.system_prompt_note ? ['--append-system-prompt', model.system_prompt_note] : [])];
-}
 
 // After a case or its judge, two checks, both before anything is saved:
 // - the shape alarm: a key-shaped string in its output streams or in any file
@@ -473,7 +479,7 @@ async function runCase(item, context, budget) {
   } else {
     result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
       agent: item.model.keyless ? context.agent : context.keyedAgent,
-      piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
+      piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model, thinkingOf(item.model, opts.thinking)), ...tools, '-p', item.scenario.prompt],
       stopOnSkillRead: opts.kind === 'routing' });
     const caseHits = caseAlarm(caseDir, result);
     if (caseHits) return alarm(caseDir, item.id, result, caseHits);
@@ -488,7 +494,8 @@ async function runCase(item, context, budget) {
   }
   writeFileSync(join(caseDir, 'record.json'), JSON.stringify(record, null, 1));
   const row = { round: opts.round, kind: opts.kind, case: item.id, skill: item.skill, scenario: item.scenario.id,
-    variant: item.variant, model: item.model.id, rep: item.rep, exit: result.code, stopped: result.stopped,
+    variant: item.variant, model: item.model.id, thinking: thinkingOf(item.model, opts.thinking), rep: item.rep,
+    exit: result.code, stopped: result.stopped,
     errors: record.errors, turns: record.turns };
   const score = scoreOf({ stopped: record.stopped, errors: record.errors, exit: opts.kind === 'routing' ? 0 : result.code });
   if (opts.kind === 'routing') {
@@ -511,7 +518,7 @@ async function runCase(item, context, budget) {
       const prompt = readFileSync(join(HARNESS, 'judge.md'), 'utf8');
       const answer = await runPi({ name: `${item.id}-judge`, caseId: item.id, role: 'judge', model: judge, budget, skills: [],
         fixture: null, caseDir: judgeDir, agent: context.keyedAgent,
-        piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge),
+        piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge, thinkingOf(judge)),
           '-p', judgeMessage(item.scenario, record)] });
       const judgeHits = caseAlarm(caseDir, answer);
       if (judgeHits) return alarm(caseDir, item.id, answer, judgeHits);
@@ -520,6 +527,7 @@ async function runCase(item, context, budget) {
       judged = answer.stopped || judgeRecord.errors.length
         ? criteria.map(() => ({ passed: false, why: `judge ${answer.stopped ? `stopped: ${answer.stopped}` : 'failed'}` }))
         : parseJudge(judgeRecord.answer, criteria.length, record, criteria);
+      row.judge_thinking = thinkingOf(judge);
       row.judge_errors = judgeRecord.errors;
       row.judge_stopped = answer.stopped;
     }
@@ -534,6 +542,8 @@ async function runCase(item, context, budget) {
 async function main() {
   const meta = {
     round: opts.round, kind: opts.kind, refs, models: models.map((m) => m.id), judge: judge?.id ?? null,
+    thinking: Object.fromEntries(models.map((m) => [m.id, thinkingOf(m, opts.thinking)])),
+    judge_thinking: judge ? thinkingOf(judge) : null,
     image: opts.image, image_id: docker(['image', 'inspect', '--format', '{{.Id}}', opts.image]),
     pi_version: docker(['run', '--rm', '--network', 'none', '--entrypoint', 'pi', opts.image, '--version']).split('\n').pop(),
     egress_image: EGRESS_IMAGE, ceiling, started: new Date().toISOString(), spent_before: ledger.total(), cases: cases.length,

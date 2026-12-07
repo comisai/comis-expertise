@@ -23,7 +23,7 @@ let results = [];
 for (const folder of positionals) {
   const meta = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8'));
   out.push(`### Round ${meta.round} (${meta.kind})`, '',
-    `- Models: ${meta.models.join(', ')}${meta.judge ? `; judge ${meta.judge}` : ''}`,
+    `- Models: ${meta.models.map((m) => (meta.thinking?.[m] ? `${m} (thinking ${meta.thinking[m]})` : m)).join(', ')}${meta.judge ? `; judge ${meta.judge}${meta.judge_thinking ? ` (thinking ${meta.judge_thinking})` : ''}` : ''}`,
     `- Image: \`${meta.image}\` (${meta.image_id}); Pi ${meta.pi_version}; egress \`${meta.egress_image}\``,
     `- Base \`${meta.refs.base.slice(0, 12)}\`, head \`${meta.refs.head.slice(0, 12)}\``,
     `- Cases: ${meta.cases} planned, ${meta.refused ?? 0} refused by the ceiling; started ${meta.started}, finished ${meta.finished ?? 'not finished'}`,
