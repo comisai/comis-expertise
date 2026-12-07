@@ -178,9 +178,16 @@ not fit that pattern:
   | luna | 11 of 12 | one too strict |
   | Claude | 10 of 12 | two too strict, both a conditional criterion whose condition never came |
 
-  So the sample shows no sign that the judge favoured Claude. The
-  two-family panel and per-family calibration (#34) now cover this for
-  every future run.
+  I also judged 20 whole records blind, 10 per family, half of them
+  passed by the old judge and half failed, drawn one per skill at random.
+  I wrote my verdicts without the old judge's. The old judge agreed with me
+  on 9 of 10 records in each family. Both disagreements were cases I
+  passed and the old judge failed: one luna, one Sonnet.
+
+  So neither sample shows a judge that favoured Claude. The two-family
+  panel and per-family calibration (#34) now cover this for every future
+  run. These 20 records and verdicts are the calibration set for the
+  parity run's panel.
 - **The event parser.** luna wrote commentary-phase text of more than 300
   characters outside its final message in 10 of 932 runs. The judge reads
   only the final message, so this is not a material loss.
