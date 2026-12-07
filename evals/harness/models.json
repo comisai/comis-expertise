@@ -48,6 +48,16 @@
                  "tier": {"above_input_tokens": 272000, "input": 0.20, "output": 0.75, "cache_read": 0.02, "cache_write": 0.25}},
       "price_source": "genai-prices 0.2.4, the Gate's pinned price data in comisai/comis packages/gate/uv.lock, read 2026-11-29 (Pi 1.7.0's catalog lists output at 0, which is wrong)",
       "repetitions": 1
+    },
+    "chatgpt-plan": {
+      "provider": "openai",
+      "pi_provider": "openai",
+      "pi_model": "gpt-6.2-sol",
+      "route": "chatgpt-plan",
+      "key_file": "chatgpt-plan.env",
+      "prices": {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0},
+      "price_source": "the owner's ChatGPT plan through Sign in with ChatGPT, as Comis's COMIS_LIVE_MODEL=chatgpt-plan runs gpt-6.2-sol: no charge per call, so a run caps its plan calls (--plan-calls) instead",
+      "repetitions": 1
     }
   },
   "worst_case": {

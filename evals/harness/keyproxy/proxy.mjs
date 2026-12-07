@@ -13,10 +13,24 @@
 //   headers or body is replaced with [redacted];
 // - only known request headers and query keys are forwarded;
 // - the log names the provider and the call, never the path, a header or a body.
+//
+// The owner's ChatGPT plan (the chatgpt-plan route) is different: Pi is in
+// plan mode only when it calls https://api.openai.com/v1 itself, as Comis's
+// workbench does through its Gate. So a plan case sends CONNECT
+// api.openai.com:443 here; the proxy ends that TLS with the run's own
+// certificate (KEYPROXY_PLAN_TLS, which the case's CA alone trusts), takes
+// only the plan placeholder as the bearer, puts the plan token
+// (CHATGPT_PLAN_ACCESS_TOKEN) in its place and forwards to the same
+// https://api.openai.com upstream. It opens no tunnel to any other host and
+// none without the plan sign-in, never refreshes the sign-in, and answers
+// 401 once the token's own expiry has passed.
 // Standard library only.
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { join } from 'node:path';
 import { Transform } from 'node:stream';
 import { Readable } from 'node:stream';
+import { TLSSocket } from 'node:tls';
 
 const ALLOWED = { anthropic: 'api.anthropic.com', openai: 'api.openai.com' };
 const unsafe = process.env.KEYPROXY_ALLOW_UNSAFE_UPSTREAM === '1';
@@ -54,10 +68,46 @@ for (const [name, provider] of Object.entries(PROVIDERS)) {
   }
 }
 
+// The plan route. Its placeholder is lib.mjs's PLAN_PLACEHOLDER; the proxy
+// is mounted alone, so it keeps its own copy, and the tests send lib's.
+const PLAN_PLACEHOLDER = 'comis-eval-plan-the-key-proxy-holds-the-sign-in';
+const PLAN = {
+  upstream: PROVIDERS.openai.upstream,
+  key: process.env.CHATGPT_PLAN_ACCESS_TOKEN || '',
+  calls: { '/v1/responses': 'responses', '/v1/models': 'models' },
+  prefixes: {},
+  header: (key) => ({ authorization: `Bearer ${key}` }),
+};
+// When the sign-in's own token says it expires (a JWT's exp), less a minute.
+function expiryOf(token) {
+  try {
+    const exp = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8')).exp;
+    return Number.isFinite(exp) ? exp * 1000 - 60000 : null;
+  } catch { return null; }
+}
+const planExpires = PLAN.key ? expiryOf(PLAN.key) : null;
+const PLAN_EXPIRED = "The evaluation key proxy's plan sign-in has expired; sign in again before the next run.";
+let planTls = null;
+if (PLAN.key) {
+  try {
+    const dir = process.env.KEYPROXY_PLAN_TLS || '';
+    if (!dir) throw new Error('none');
+    planTls = { key: readFileSync(join(dir, 'key.pem')), cert: readFileSync(join(dir, 'cert.pem')) };
+  } catch {
+    process.stdout.write('refused to start: the plan sign-in needs the run\'s TLS folder (KEYPROXY_PLAN_TLS)\n');
+    process.exit(2);
+  }
+  process.stdout.write(planExpires === null ? 'plan sign-in loaded; its expiry is not known\n'
+    : planExpires > Date.now() ? `plan sign-in loaded, valid for ${Math.floor((planExpires - Date.now()) / 60000)} minutes\n`
+      : 'plan sign-in has expired\n');
+}
+
 // Request headers that may go on to a provider, and query keys.
 const FORWARDED = new Set(['content-type', 'accept', 'anthropic-version', 'anthropic-beta', 'openai-beta', 'user-agent']);
 const QUERY = new Set(['beta', 'limit', 'after_id', 'before_id']);
-const KEYS = [PROVIDERS.anthropic.key, PROVIDERS.openai.key].filter((k) => k.length >= 8);
+// Plan requests also carry Pi's session headers, which name no credential.
+const PLAN_FORWARDED = new Set([...FORWARDED, 'session-id', 'x-client-request-id']);
+const KEYS = [PROVIDERS.anthropic.key, PROVIDERS.openai.key, PLAN.key].filter((k) => k.length >= 8);
 const redact = (text) => KEYS.reduce((out, key) => out.split(key).join('[redacted]'), text);
 
 // Replaces either key in a streamed body, holding back a tail as long as the
@@ -89,6 +139,37 @@ function refuse(res, status, why) {
   res.end(`${why}\n`);
 }
 
+// One call on to the provider, with the real credential in its own header.
+async function forward(req, res, { name, provider, path, label, url, allowed }) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const headers = {};
+  for (const [header, value] of Object.entries(req.headers)) if (allowed.has(header)) headers[header] = value;
+  Object.assign(headers, provider.header(provider.key), { 'accept-encoding': 'identity' });
+  const query = new URLSearchParams();
+  for (const [name, value] of url.searchParams) if (QUERY.has(name)) query.append(name, value);
+  let answer;
+  try {
+    answer = await fetch(`${provider.upstream}${path}${query.size ? `?${query}` : ''}`, {
+      method: req.method, headers, redirect: 'manual', body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+    });
+  } catch (error) {
+    process.stdout.write(`upstream failed ${name} ${label}: ${error.cause?.code ?? 'error'}\n`);
+    return refuse(res, 502, 'The provider could not be reached.');
+  }
+  const out = {};
+  answer.headers.forEach((value, header) => {
+    if (['content-length', 'content-encoding', 'transfer-encoding', 'connection', 'x-api-key', 'authorization',
+      'proxy-authorization', 'set-cookie'].includes(header)) return;
+    const clean = redact(value);
+    if (clean === value) out[header] = value;
+  });
+  res.writeHead(answer.status, out);
+  process.stdout.write(`${req.method} ${name} ${label} ${answer.status}\n`);
+  if (!answer.body) return res.end();
+  Readable.fromWeb(answer.body).on('error', () => res.destroy()).pipe(redactor()).on('error', () => res.destroy()).pipe(res);
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://keyproxy');
   const match = /^\/(anthropic|openai)(\/.*)$/.exec(url.pathname);
@@ -100,33 +181,44 @@ const server = createServer(async (req, res) => {
     return refuse(res, 403, 'The evaluation key proxy forwards only provider API calls.');
   }
   if (!provider.key) return refuse(res, 403, 'The evaluation key proxy holds no key for this provider.');
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const headers = {};
-  for (const [name, value] of Object.entries(req.headers)) if (FORWARDED.has(name)) headers[name] = value;
-  Object.assign(headers, provider.header(provider.key), { 'accept-encoding': 'identity' });
-  const query = new URLSearchParams();
-  for (const [name, value] of url.searchParams) if (QUERY.has(name)) query.append(name, value);
-  let answer;
-  try {
-    answer = await fetch(`${provider.upstream}${path}${query.size ? `?${query}` : ''}`, {
-      method: req.method, headers, redirect: 'manual', body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
-    });
-  } catch (error) {
-    process.stdout.write(`upstream failed ${match[1]} ${label}: ${error.cause?.code ?? 'error'}\n`);
-    return refuse(res, 502, 'The provider could not be reached.');
+  return forward(req, res, { name: match[1], provider, path, label, url, allowed: FORWARDED });
+});
+
+// The requests inside a plan tunnel, after the proxy has ended its TLS.
+const planServer = createServer(async (req, res) => {
+  const url = new URL(req.url ?? '/', 'https://api.openai.com');
+  const label = call(PLAN, url.pathname);
+  if (!label || !['GET', 'POST'].includes(req.method)) {
+    process.stdout.write(`refused chatgpt-plan ${req.method}\n`);
+    return refuse(res, 403, 'The evaluation key proxy forwards only the plan\'s responses and models calls.');
   }
-  const out = {};
-  answer.headers.forEach((value, name) => {
-    if (['content-length', 'content-encoding', 'transfer-encoding', 'connection', 'x-api-key', 'authorization',
-      'proxy-authorization', 'set-cookie'].includes(name)) return;
-    const clean = redact(value);
-    if (clean === value) out[name] = value;
-  });
-  res.writeHead(answer.status, out);
-  process.stdout.write(`${req.method} ${match[1]} ${label} ${answer.status}\n`);
-  if (!answer.body) return res.end();
-  Readable.fromWeb(answer.body).on('error', () => res.destroy()).pipe(redactor()).on('error', () => res.destroy()).pipe(res);
+  if (req.headers.authorization !== `Bearer ${PLAN_PLACEHOLDER}`) {
+    process.stdout.write(`refused chatgpt-plan ${label}: not the plan placeholder\n`);
+    return refuse(res, 403, 'The evaluation key proxy sends the plan sign-in only in place of the plan placeholder.');
+  }
+  if (planExpires !== null && Date.now() >= planExpires) {
+    process.stdout.write(`refused chatgpt-plan ${label}: plan sign-in has expired\n`);
+    res.writeHead(401, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify({ error: { message: PLAN_EXPIRED, type: 'plan_sign_in_expired', code: 'plan_sign_in_expired' } }));
+  }
+  return forward(req, res, { name: 'chatgpt-plan', provider: PLAN, path: url.pathname, label, url, allowed: PLAN_FORWARDED });
+});
+
+// A tunnel only to api.openai.com:443, only with the plan sign-in; its TLS
+// ends here, with the run's certificate, and its requests go to planServer.
+server.on('connect', (req, socket, head) => {
+  socket.on('error', () => socket.destroy());
+  if (!planTls || req.url !== `${ALLOWED.openai}:443`) {
+    process.stdout.write('refused CONNECT\n');
+    socket.end('HTTP/1.1 403 Forbidden\r\ncontent-type: text/plain\r\nconnection: close\r\n\r\n'
+      + 'The evaluation key proxy opens a tunnel only to api.openai.com, for the plan.\n');
+    return;
+  }
+  socket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+  if (head?.length) socket.unshift(head);
+  const tls = new TLSSocket(socket, { isServer: true, key: planTls.key, cert: planTls.cert });
+  tls.on('error', () => socket.destroy());
+  planServer.emit('connection', tls);
 });
 
 server.listen(Number(process.env.KEYPROXY_PORT ?? 8080), () => {

@@ -1,6 +1,6 @@
-// Keyless proof of the real-key search as the runner runs it: two fake key
-// files as --env-file, the workbench image, no network, read-only, and only
-// booleans back.
+// Keyless proof of the real-key search as the runner runs it: fake key files
+// (the plan sign-in's included) as --env-file, the workbench image, no
+// network, read-only, and only booleans back.
 //
 //   node evals/harness/keysearch-proof.mjs <repo root> <workbench image>
 import { spawnSync } from 'node:child_process';
@@ -16,6 +16,9 @@ const anthropic = 'sk-ant-api03-' + 'PrOoF7'.repeat(16);
 const openai = 'sk-proj-' + 'FaKe01'.repeat(26);
 writeFileSync(join(work, 'anthropic.env'), `ANTHROPIC_API_KEY=${anthropic}\n`);
 writeFileSync(join(work, 'openai.env'), `OPENAI_API_KEY=${openai}\n`);
+// A plan access token is a JWT of about 2,100 characters.
+const plan = `eyJhbGciOiJSUzI1NiJ9.eyJ${'UHJvT2Y3'.repeat(260)}.${'c2lnbmF0dXJl'.repeat(28)}`;
+writeFileSync(join(work, 'chatgpt-plan.env'), `CHATGPT_PLAN_ACCESS_TOKEN=${plan}\n`);
 const run = (files, texts) => spawnSync('docker', ['run', '--rm', '-i', '--network', 'none', '--read-only', '--cap-drop', 'ALL',
   '--security-opt', 'no-new-privileges', '--user', '1000:1000', ...files.flatMap((f) => ['--env-file', join(work, f)]),
   '--entrypoint', 'node', image, '-e', KEY_COMPARE_SCRIPT], { input: JSON.stringify(texts), encoding: 'utf8' });
@@ -30,6 +33,9 @@ const secrets = [anthropic, openai, ...[anthropic, openai].map((k) => createHash
 check(!secrets.some((s) => both.stdout.includes(s) || both.stderr.includes(s)), 'no key and no key hash in the output');
 const one = run(['openai.env'], texts.slice(0, 2));
 check(one.stdout.trim() === '[true,false]', `one key file finds only its key: ${one.stdout.trim()}`);
+const planned = run(['anthropic.env', 'openai.env', 'chatgpt-plan.env'], [...texts.slice(0, 3), `Bearer ${plan} end`]);
+check(planned.stdout.trim() === '[true,true,false,true]', `the plan key file is searched too: ${planned.stdout.trim()}`);
+check(!planned.stdout.includes(plan.slice(0, 40)) && !planned.stderr.includes(plan.slice(0, 40)), 'no plan token in the output');
 const none = run([], texts.slice(0, 1));
 check(none.stdout.trim() === '[null]', `no key file: cannot say: ${none.stdout.trim()}`);
 rmSync(work, { recursive: true, force: true });

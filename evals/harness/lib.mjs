@@ -82,34 +82,65 @@ export function mayStart(spent, worstCase, ceiling) {
   return spent + worstCase <= ceiling + 1e-9;
 }
 
+// The routes a case model takes to its provider, each with its own key file
+// and credential. Both OpenAI routes reach api.openai.com: the plan route is
+// the owner's ChatGPT plan through Sign in with ChatGPT, the route Comis runs
+// gpt-6.2-sol on (Pi's openai provider in plan mode), never the Codex
+// backend at chatgpt.com.
+export const ROUTES = {
+  anthropic: { host: 'api.anthropic.com', pi_provider: 'anthropic', key_file: 'anthropic.env', credential: 'ANTHROPIC_API_KEY' },
+  openai: { host: 'api.openai.com', pi_provider: 'openai', key_file: 'openai.env', credential: 'OPENAI_API_KEY' },
+  'chatgpt-plan': { host: 'api.openai.com', pi_provider: 'openai', key_file: 'chatgpt-plan.env', credential: 'CHATGPT_PLAN_ACCESS_TOKEN', plan: true },
+};
+
+// A model's route: its own, or its provider's; a local model has none.
+export function routeOf(model) {
+  return model.keyless ? null : model.route ?? model.provider;
+}
+
+// Every key file a run's models (the judge included) need, once each.
+export function runKeyFiles(runModels, keysDir) {
+  return [...new Set(runModels.filter((m) => !m.keyless).map((m) => ROUTES[routeOf(m)]?.key_file ?? m.key_file))]
+    .map((file) => join(resolve(keysDir), file));
+}
+
 // Key-shaped strings never reach a record, a report or a log.
 // A key is redacted through the end of its token, whatever characters it holds.
-// A key-shaped string is at most KEY_MAX characters long. Provider keys are
-// about 108 (Anthropic) and 164 (OpenAI) characters. An opaque provider blob,
-// such as gpt-6-luna's thinkingSignature of 489 to 5,080 URL-safe
+// An API key-shaped string is at most KEY_MAX characters long. Provider keys
+// are about 108 (Anthropic) and 164 (OpenAI) characters. An opaque provider
+// blob, such as gpt-6-luna's thinkingSignature of 489 to 5,080 URL-safe
 // characters, can hold "sk-" by chance; a run that long is not a key.
+// A plan access token is a JWT of about 2,100 characters, so a JWT shape is
+// a key up to JWT_MAX characters.
 export const KEY_MAX = 200;
+export const JWT_MAX = 16384;
 const RUN_END = '(?![A-Za-z0-9_\\-+/=])';
+const NOT_PLACEHOLDER = `(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))`;
+const JWT = 'eyJ[A-Za-z0-9_-]{8,}\\.eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}';
 const SECRETS = [
-  new RegExp(`(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\\-+/=]{8,}${RUN_END}`, 'g'),
-  new RegExp(`(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,}${RUN_END}`, 'g'),
-  new RegExp(`(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'),
+  [new RegExp(`(?<![A-Za-z0-9])sk-ant-[A-Za-z0-9_\\-+/=]{8,}${RUN_END}`, 'g'), KEY_MAX],
+  [new RegExp(`(?<![A-Za-z0-9])sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,}${RUN_END}`, 'g'), KEY_MAX],
+  [new RegExp(`(ANTHROPIC_API_KEY|OPENAI_API_KEY|ANTHROPIC_AUTH_TOKEN)=${NOT_PLACEHOLDER}["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'), KEY_MAX],
+  [new RegExp(`(CHATGPT_PLAN_ACCESS_TOKEN)=["']?([A-Za-z0-9_\\-+/=.]{20,})${RUN_END}`, 'g'), JWT_MAX],
+  [new RegExp(`(?<![A-Za-z0-9_-])${JWT}${RUN_END}`, 'g'), JWT_MAX],
 ];
 // What a key alarm records: for each key-shaped string, which pattern
 // matched, in which stream, and in which event and tool, never the text.
 // The matched strings come back separately, in memory only, so a container
 // that holds the key can say whether each one is the key.
 const NAMED = [
-  ['ANTHROPIC_API_KEY=', new RegExp(`(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
-  ['OPENAI_API_KEY=', new RegExp(`OPENAI_API_KEY=(?!["']?the-key-proxy-holds-the-key(?![A-Za-z0-9_-]))["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
-  ['sk-ant-', new RegExp(`(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\\-+/=]{8,})${RUN_END}`, 'g')],
-  ['sk-', new RegExp(`(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g')],
+  ['ANTHROPIC_API_KEY=', new RegExp(`(?:ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN)=${NOT_PLACEHOLDER}["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'), KEY_MAX],
+  ['OPENAI_API_KEY=', new RegExp(`OPENAI_API_KEY=${NOT_PLACEHOLDER}["']?([A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'), KEY_MAX],
+  ['CHATGPT_PLAN_ACCESS_TOKEN=', new RegExp(`CHATGPT_PLAN_ACCESS_TOKEN=["']?([A-Za-z0-9_\\-+/=.]{20,})${RUN_END}`, 'g'), JWT_MAX],
+  ['sk-ant-', new RegExp(`(?<![A-Za-z0-9])(sk-ant-[A-Za-z0-9_\\-+/=]{8,})${RUN_END}`, 'g'), KEY_MAX],
+  ['sk-', new RegExp(`(?<![A-Za-z0-9])(sk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\\-+/=]{20,})${RUN_END}`, 'g'), KEY_MAX],
+  ['jwt', new RegExp(`(?<![A-Za-z0-9_-]|CHATGPT_PLAN_ACCESS_TOKEN=["']?)(${JWT})${RUN_END}`, 'g'), JWT_MAX],
 ];
 // The key-shaped strings in one piece of text, with the pattern that found each.
 function keyShaped(text) {
   const found = [];
-  for (const [pattern, regex] of NAMED) {
-    for (const match of String(text).matchAll(regex)) if (match[1].length <= KEY_MAX) found.push({ pattern, value: match[1] });
+  for (const [pattern, regex, max] of NAMED) {
+    for (const match of String(text).matchAll(regex)) if (match[1].length <= max) found.push({ pattern, value: match[1] });
   }
   return found;
 }
@@ -189,16 +220,16 @@ export const KEY_COMPARE_SCRIPT = `
 let input = '';
 process.stdin.on('data', (d) => { input += d; });
 process.stdin.on('end', () => {
-  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY]
-    .filter((k) => typeof k === 'string' && k.length >= 8);
+  const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY,
+    process.env.CHATGPT_PLAN_ACCESS_TOKEN].filter((k) => typeof k === 'string' && k.length >= 8);
   const texts = JSON.parse(input);
   process.stdout.write(JSON.stringify(texts.map((t) => (keys.length ? keys.some((k) => String(t).includes(k)) : null))) + '\\n');
 });`;
 
 export function scrub(text) {
-  return SECRETS.reduce((out, pattern) => out.replace(pattern, (match, ...args) => {
+  return SECRETS.reduce((out, [pattern, max]) => out.replace(pattern, (match, ...args) => {
     const [name, value] = args.slice(0, -2);   // the groups; the last two are the offset and the input
-    if ((typeof value === 'string' ? value : match).length > KEY_MAX) return match;
+    if ((typeof value === 'string' ? value : match).length > max) return match;
     return typeof name === 'string' && match.startsWith(name) ? `${name}=[redacted]` : '[redacted]';
   }), String(text));
 }
@@ -725,25 +756,111 @@ export function providerConfig() {
   } };
 }
 
+// What a plan case holds in place of the plan sign-in. Pi 1.7.0 is in plan
+// mode only on provider openai at exactly https://api.openai.com/v1 with a
+// credential that does not start with "sk-"; the key proxy swaps this one
+// placeholder, and nothing else, for the plan token.
+export const PLAN_PLACEHOLDER = 'comis-eval-plan-the-key-proxy-holds-the-sign-in';
+// 2100-01-01: far from Pi's five-minute refresh window.
+const PLAN_PLACEHOLDER_EXPIRES = 4102444800000;
+
+// Pi's agent folder for plan cases, as Comis's workbench delivers the plan:
+// a stored openai sign-in in auth.json with the placeholder, no refresh grant
+// and no client ID, so Pi never refreshes; openai keeps its own base URL,
+// which the case reaches through the key proxy's tunnel.
+export function planAgentFiles() {
+  return {
+    'models.json': { providers: { anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' } } },
+    'auth.json': { openai: { type: 'oauth', access: PLAN_PLACEHOLDER, refresh: '', expires: PLAN_PLACEHOLDER_EXPIRES } },
+  };
+}
+
+// The text an expired plan sign-in leaves in a case's errors: the key proxy
+// answers with it, and the runner counts such a case as not run, not failed.
+export const PLAN_EXPIRED = 'plan sign-in has expired';
+export function planExpired(errors) {
+  return (errors ?? []).some((e) => String(e).includes(PLAN_EXPIRED));
+}
+
+// The plan calls a ledger holds: the plan has no price, so a run caps calls.
+export function planCallCount(entries) {
+  return entries.filter((e) => e.plan === true).length;
+}
+
+// Why a run with a plan model may not start, or null. A plan run caps its
+// plan calls (--plan-calls, no default) and runs under the plan lock the
+// caller holds (--plan-lock, as fifo-run.sh holds it), so it never shares
+// the plan with a Comis campaign.
+export function planRunProblem({ plan, planCalls, planLock, lockHeld }) {
+  if (!plan) return null;
+  if (!/^[1-9]\d*$/.test(String(planCalls ?? '')))
+    return 'A run on the ChatGPT plan needs a cap on its plan calls (--plan-calls <N>, a positive whole number); there is no default.';
+  if (!planLock) return 'A run on the ChatGPT plan runs under the plan lock: --plan-lock <file>, held by the caller (fifo-run.sh holds it).';
+  if (!lockHeld) return `The plan lock ${planLock} is not held: start the run under it, for example through fifo-run.sh.`;
+  return null;
+}
+
+// Pi's model arguments. A local model may need a switch in its prompt
+// (Qwen's /no_think keeps a CPU run short); both arms get it.
+export function piModelArgs(model) {
+  return ['--provider', model.pi_provider, '--model', model.pi_model ?? model.id,
+    ...(model.system_prompt_note ? ['--append-system-prompt', model.system_prompt_note] : [])];
+}
+
+// The steps that mint a run's plan TLS: a CA whose certificate the cases
+// trust, and a certificate for api.openai.com that only the key proxy holds.
+// The CA key and the request sit in a work folder the runner deletes once
+// the certificate is signed, so nothing can sign another.
+export function planTlsSteps(root, label) {
+  const caDir = join(root, 'ca');
+  const tlsDir = join(root, 'tls');
+  const work = join(root, 'work');
+  const ext = join(work, 'leaf.ext');
+  const ec = ['-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes'];
+  return {
+    caDir, tlsDir, dirs: [caDir, tlsDir, work],
+    files: [[ext, 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:api.openai.com\n']],
+    commands: [
+      ['req', '-x509', ...ec, '-keyout', join(work, 'ca.key'), '-out', join(caDir, 'ca.pem'), '-days', '3',
+        '-subj', `/CN=${label} evaluation plan CA`, '-addext', 'basicConstraints=critical,CA:TRUE', '-addext', 'keyUsage=critical,keyCertSign'],
+      ['req', '-new', ...ec, '-keyout', join(tlsDir, 'key.pem'), '-out', join(work, 'leaf.csr'), '-subj', '/CN=api.openai.com'],
+      ['x509', '-req', '-in', join(work, 'leaf.csr'), '-CA', join(caDir, 'ca.pem'), '-CAkey', join(work, 'ca.key'),
+        '-set_serial', `0x${Date.now().toString(16)}`, '-days', '3', '-extfile', ext, '-out', join(tlsDir, 'cert.pem')],
+    ],
+    remove: [work],
+  };
+}
+
 // The docker run arguments of the key proxy: the only container that holds
-// the provider keys, through --env-file, and the only one that reaches the
-// egress proxy.
-export function keyproxyArgs({ name, run, network, image, harness, keyFiles }) {
+// the provider keys and the plan sign-in, through --env-file, and the only
+// one that reaches the egress proxy. A plan run also gives it the folder
+// with its api.openai.com certificate and key.
+export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null }) {
   return ['run', '-d', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network, '--network-alias', 'keyproxy',
     '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=16m', '--user', '1000:1000', '--cap-drop', 'ALL',
     '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
     '--mount', `type=bind,source=${join(harness, 'keyproxy')},target=/keyproxy,readonly`,
+    ...(planTls ? ['--mount', `type=bind,source=${planTls},target=/keyproxy-tls,readonly`] : []),
     ...keyFiles.flatMap((file) => ['--env-file', file]),
     // After the key files, so a key file cannot set them: the proxy's own
-    // default upstreams, and no test override.
+    // default upstreams, no test override, and the run's own TLS folder.
     '-e', 'KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', '-e', 'KEYPROXY_UPSTREAM_ANTHROPIC=', '-e', 'KEYPROXY_UPSTREAM_OPENAI=',
+    '-e', `KEYPROXY_PLAN_TLS=${planTls ? '/keyproxy-tls' : ''}`,
     '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
     '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
 }
 
+// Every case reaches HTTPS only through the key proxy, which opens a tunnel
+// to api.openai.com alone, and only in a plan run; any other host is
+// refused, as a skill command's unrecorded web read always was. The same
+// setting in every case, whatever its route, keeps the cases alike.
+const CASE_PROXY = 'http://keyproxy:8080';
+const CASE_NO_PROXY = 'keyproxy,ollama,localhost,127.0.0.1';
+
 // The docker run arguments of one case or judge container. It holds no key,
-// no key file and no proxy route: its provider calls go to the key proxy.
-export function caseArgs({ name, run, network, image, caseDir, harness, skills, fixture, env, piArgs, agent = null }) {
+// no key file and no proxy route but the key proxy: its provider calls go
+// there. In a plan run it also trusts the run's CA, and holds nothing else of it.
+export function caseArgs({ name, run, network, image, caseDir, harness, skills, fixture, env, piArgs, agent = null, planCa = null }) {
   const args = ['run', '--rm', '-i', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network,
     '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=512m', '--tmpfs', '/home/agent:rw,nosuid,nodev,size=256m,uid=1000,gid=1000',
     '--user', '1000:1000', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--pids-limit', '512', '--memory', '4g',
@@ -762,6 +879,10 @@ export function caseArgs({ name, run, network, image, caseDir, harness, skills, 
     args.push('-e', `${key}=${value}`);
   }
   for (const [skill, path] of skills) args.push('--mount', `type=bind,source=${path},target=/skills/${skill},readonly`);
+  args.push('-e', `HTTPS_PROXY=${CASE_PROXY}`, '-e', `https_proxy=${CASE_PROXY}`, '-e', `NO_PROXY=${CASE_NO_PROXY}`,
+    '-e', `no_proxy=${CASE_NO_PROXY}`, '-e', 'NODE_USE_ENV_PROXY=1');
+  if (planCa) args.push('--mount', `type=bind,source=${planCa},target=/harness/plan-ca,readonly`,
+    '-e', 'NODE_EXTRA_CA_CERTS=/harness/plan-ca/ca.pem');
   args.push('-e', `ANTHROPIC_API_KEY=${PLACEHOLDER_KEY}`, '-e', `OPENAI_API_KEY=${PLACEHOLDER_KEY}`);
   args.push('--entrypoint', '/harness/case-entry.sh', image, ...piArgs);
   return args;

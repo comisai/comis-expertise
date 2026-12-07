@@ -158,3 +158,140 @@ test('only known request headers and query keys go on to the provider', async (t
   assert.equal(seen.headers['x-other'], undefined);
   assert.equal(seen.headers['anthropic-beta'], 'x');
 });
+
+// The ChatGPT plan route. Pi is in plan mode only when it calls
+// https://api.openai.com/v1 itself, so a plan case reaches the key proxy by
+// CONNECT to api.openai.com:443; the proxy ends the TLS with the run's own
+// certificate, swaps the plan placeholder for the plan token, and forwards.
+import { connect as tlsConnect } from 'node:tls';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { PLAN_PLACEHOLDER, planTlsSteps } from '../../evals/harness/lib.mjs';
+
+const hasOpenssl = Boolean(spawnSync('openssl', ['version']).stdout?.length);
+const jwtPart = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+const fakePlanToken = (exp) => `${jwtPart({ alg: 'RS256', kid: 'FAKE' })}.${jwtPart({ exp, 'https://api.openai.com/auth': { chatgpt_plan_type: 'plus' }, note: 'FAKE-plan-token-for-tests' })}.${'RkFLRS1zaWduYXR1cmU'.repeat(8)}`;
+const FAKE_PLAN = fakePlanToken(Math.floor(Date.now() / 1000) + 3600);
+
+function planTls() {
+  const root = mkdtempSync(join(tmpdir(), 'kp-plan-'));
+  const steps = planTlsSteps(root, 'kp-test');
+  for (const dir of steps.dirs) mkdirSync(dir, { recursive: true });
+  for (const [path, text] of steps.files) writeFileSync(path, text);
+  for (const argv of steps.commands) {
+    const done = spawnSync('openssl', argv, { encoding: 'utf8' });
+    if (done.status !== 0) throw new Error(done.stderr);
+  }
+  for (const path of steps.remove) rmSync(path, { recursive: true, force: true });
+  return { root, ca: readFileSync(join(steps.caDir, 'ca.pem')), tlsDir: steps.tlsDir };
+}
+
+// One request through a CONNECT tunnel, as Node's fetch sends it with
+// HTTPS_PROXY: CONNECT, then TLS for the named host, then HTTP inside.
+function viaTunnel(port, { host = 'api.openai.com', ca, method = 'POST', path = '/v1/responses', headers = {}, body = '{"stream":true}' }) {
+  return new Promise((resolve, reject) => {
+    const req = request({ host: '127.0.0.1', port, method: 'CONNECT', path: `${host}:443` });
+    req.on('connect', (res, socket) => {
+      if (res.statusCode !== 200) { socket.destroy(); return resolve({ connect: res.statusCode }); }
+      const tls = tlsConnect({ socket, servername: host, ca }, () => {
+        const lines = [`${method} ${path} HTTP/1.1`, `host: ${host}`, 'connection: close', 'content-type: application/json',
+          `content-length: ${Buffer.byteLength(body)}`, ...Object.entries(headers).map(([k, v]) => `${k}: ${v}`), '', body];
+        tls.write(lines.join('\r\n'));
+      });
+      let text = '';
+      tls.on('data', (d) => { text += d; });
+      tls.on('end', () => {
+        const [head, ...rest] = text.split('\r\n\r\n');
+        resolve({ connect: 200, status: Number(/^HTTP\/1\.1 (\d+)/.exec(head)?.[1]), head, text: rest.join('\r\n\r\n') });
+      });
+      tls.on('error', reject);
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+test('a plan call goes through the tunnel with the plan token in place of the placeholder', { skip: !hasOpenssl }, async (t) => {
+  const tls = planTls();
+  t.after(() => rmSync(tls.root, { recursive: true, force: true }));
+  const up = await upstream();
+  t.after(() => up.server.close());
+  const p = await proxy(testEnv(up, { CHATGPT_PLAN_ACCESS_TOKEN: FAKE_PLAN, KEYPROXY_PLAN_TLS: tls.tlsDir }));
+  t.after(() => p.child.kill());
+  assert.ok(p.port, p.output());
+  const answer = await viaTunnel(p.port, { ca: tls.ca, headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}`, 'session-id': 's1', 'x-other': 'y' } });
+  assert.equal(answer.status, 200, answer.head);
+  assert.match(answer.text, /event: one[\s\S]*event: two/);
+  assert.equal(up.seen.length, 1);
+  assert.equal(up.seen[0].url, '/v1/responses');
+  assert.equal(up.seen[0].headers.authorization, `Bearer ${FAKE_PLAN}`);
+  assert.equal(up.seen[0].headers['session-id'], 's1');
+  assert.equal(up.seen[0].headers['x-other'], undefined);
+  assert.equal(up.seen[0].headers['x-api-key'], undefined);
+  assert.equal(up.seen[0].body, '{"stream":true}');
+  assert.ok(!answer.head.includes('FAKE') && !answer.text.includes(FAKE_PLAN));
+  assert.ok(!p.output().includes('FAKE'), p.output());
+  assert.match(p.output(), /POST chatgpt-plan responses 200/);
+});
+
+test('the tunnel opens only to api.openai.com, only with the plan credential, and passes only the placeholder', { skip: !hasOpenssl }, async (t) => {
+  const tls = planTls();
+  t.after(() => rmSync(tls.root, { recursive: true, force: true }));
+  const up = await upstream();
+  t.after(() => up.server.close());
+  const p = await proxy(testEnv(up, { CHATGPT_PLAN_ACCESS_TOKEN: FAKE_PLAN, KEYPROXY_PLAN_TLS: tls.tlsDir }));
+  t.after(() => p.child.kill());
+  for (const host of ['chatgpt.com', 'auth.openai.com', 'api.anthropic.com', 'evil.example'])
+    assert.equal((await viaTunnel(p.port, { host, ca: tls.ca })).connect, 403, host);
+  // The OpenAI API key never answers a tunnel call, and only the plan's two calls pass.
+  assert.equal((await viaTunnel(p.port, { ca: tls.ca, headers: { authorization: `Bearer ${FAKE_OPENAI}` } })).status, 403);
+  assert.equal((await viaTunnel(p.port, { ca: tls.ca, headers: { authorization: 'Bearer sk-placeholder' } })).status, 403);
+  assert.equal((await viaTunnel(p.port, { ca: tls.ca })).status, 403);
+  assert.equal((await viaTunnel(p.port, { ca: tls.ca, path: '/v1/chat/completions', headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}` } })).status, 403);
+  assert.equal((await viaTunnel(p.port, { ca: tls.ca, path: '/v1/responses/../files', headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}` } })).status, 403);
+  assert.equal(up.seen.length, 0);
+  const models = await viaTunnel(p.port, { ca: tls.ca, method: 'GET', path: '/v1/models', body: '', headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}` } });
+  assert.equal(models.status, 200);
+  assert.ok(!p.output().includes('FAKE'), p.output());
+
+  // Without a plan credential, no tunnel opens at all.
+  const keyed = await proxy(testEnv(up));
+  t.after(() => keyed.child.kill());
+  assert.equal((await viaTunnel(keyed.port, { ca: tls.ca })).connect, 403);
+});
+
+test('an expired plan sign-in answers 401 and never reaches the provider', { skip: !hasOpenssl }, async (t) => {
+  const tls = planTls();
+  t.after(() => rmSync(tls.root, { recursive: true, force: true }));
+  const up = await upstream();
+  t.after(() => up.server.close());
+  const p = await proxy(testEnv(up, { CHATGPT_PLAN_ACCESS_TOKEN: fakePlanToken(Math.floor(Date.now() / 1000) - 60), KEYPROXY_PLAN_TLS: tls.tlsDir }));
+  t.after(() => p.child.kill());
+  assert.ok(p.port, p.output());
+  const answer = await viaTunnel(p.port, { ca: tls.ca, headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}` } });
+  assert.equal(answer.status, 401);
+  assert.match(answer.text, /plan sign-in has expired/);
+  assert.equal(up.seen.length, 0);
+  assert.match(p.output(), /plan sign-in has expired/);
+  assert.ok(!p.output().includes('FAKE'));
+});
+
+test('the plan token is redacted from an answer, and a plan credential without the TLS folder stops the proxy', { skip: !hasOpenssl }, async (t) => {
+  const tls = planTls();
+  t.after(() => rmSync(tls.root, { recursive: true, force: true }));
+  const up = await upstream((req, res) => { res.writeHead(200, { 'x-echo': req.headers.authorization }); res.end(`{"echo":"${req.headers.authorization}"}`); });
+  t.after(() => up.server.close());
+  const p = await proxy(testEnv(up, { CHATGPT_PLAN_ACCESS_TOKEN: FAKE_PLAN, KEYPROXY_PLAN_TLS: tls.tlsDir }));
+  t.after(() => p.child.kill());
+  const echoed = await viaTunnel(p.port, { ca: tls.ca, headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}` } });
+  assert.ok(!echoed.head.includes(FAKE_PLAN) && !echoed.text.includes(FAKE_PLAN), echoed.text);
+  assert.match(echoed.text, /\[redacted\]/);
+
+  const broken = await proxy({ CHATGPT_PLAN_ACCESS_TOKEN: FAKE_PLAN, KEYPROXY_PLAN_TLS: join(tls.root, 'missing') });
+  if (broken.child.exitCode === null && broken.child.signalCode === null) await once(broken.child, 'exit');
+  assert.ok(!broken.port);
+  assert.match(broken.output(), /refused to start/);
+  assert.ok(!broken.output().includes('FAKE'));
+});
