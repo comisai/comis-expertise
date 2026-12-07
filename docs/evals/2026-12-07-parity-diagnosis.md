@@ -229,6 +229,33 @@ not fit that pattern:
   The harness README states the rule, and it replaces the G rounds'
   within-model rule for skill changes from now on.
 
+## What the Opus records predict
+
+The G rounds ran Opus once per arm on five skills (claims, home-energy,
+homeowner, real-estate and trades-office; 70 runs). They show what the
+change asks of the reference model:
+
+- **Reading the files.** Opus read the owner's files in 63 of the 64 runs
+  that had them. The paragraph's first instruction asks Opus for what it
+  already does.
+- **The first session.** One of Opus's failed criteria was asking instead
+  of acting, so the narrower first session has little to change for it.
+- **What Opus failed:**
+
+  | Failed because | Criteria |
+  | --- | ---: |
+  | answer content specific to the skill (a missed condition, a step, a referral) | 31 |
+  | a missing offer or request for approval | 14 |
+  | the answer's order | 2 |
+  | the harness refused the judge's quote | 2 |
+  | it asked instead of acting | 1 |
+
+  The paragraph's last sentence names the second row. It does not touch
+  the first.
+
+So the change should cost Opus nothing on reading files or on the first
+session, and may help it on offers. The paired run below decides.
+
 ## Next
 
 A paired run of the change, the current text against the new, on
