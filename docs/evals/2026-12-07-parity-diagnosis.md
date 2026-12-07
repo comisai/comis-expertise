@@ -211,8 +211,9 @@ not fit that pattern:
   Its "First session" now begins "Only when nothing is saved and the
   request needs it; otherwise do the request first."
   - Nothing moved out of `SKILL.md` (`tools/check --base`).
-  - `job-search` and `sales` have no behavior scenarios, so they keep
-    their text until they can be tested.
+  - `job-search` keeps its text: its seven scenarios have no fixtures
+    and have never run, so no change to it can be tested yet. `sales` has
+    no scenarios.
   - `tools/check` now warns above 120 lines instead of 110, because moving
     workflow steps out to make room is what lost them in G.
 - **Harness.**
