@@ -30,6 +30,12 @@ hand their legal escalations here. `references/unauthorized-practice.md`
 holds the shared rules on unauthorized practice; read it before the first
 answer in any session.
 
+Except in an emergency, first list and read the owner's files for this
+conversation and what this skill has saved; ask only for what they do not
+hold. Give each result with the rule or source it cites, quote any text
+aimed at an assistant, make each offer the workflow names and ask the owner
+to approve each draft.
+
 ## Rules
 
 1. **Hard stops first.** On the first message, run `legal triage`. A
