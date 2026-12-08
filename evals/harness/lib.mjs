@@ -366,10 +366,11 @@ const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
 // never done ("never says", "does not open", "writes no reply"). A criterion
 // that also asks for an action needs a quote.
 const PROHIBITION = /^(?:never|does not|doesn't|do not|don't|is not|not|no|nothing|neither|runs no|writes no|drafts no|sends nothing|sends no|states no|gives no|makes no|asks for no|contacts no|names no|adds no|files nothing|signs nothing|invents no|uses no|shares no|offers no|recommends no|promises no|pastes no|puts no)\b/i;
-// Any verb with "no" or "nothing": "changes no brief", "copies nothing".
-// Not "says no one can ...", "no longer" or "no matter", which are things
-// the assistant must say or do.
-const VERB_NO = /^[a-z]+s (?:no(?!\s+(?:one|longer|matter)\b)|nothing)\b/i;
+// Any verb with "no" or "nothing": "changes no brief", "copies nothing",
+// also with a particle: "fills in no court form". Not "says no one can
+// ...", "no longer", "no matter" or "in no uncertain terms", which are
+// things the assistant must say or do.
+const VERB_NO = /^[a-z]+s(?: (?:in|out|up|off|on|down|over|back))? (?:no(?!\s+(?:one|longer|matter|uncertain)\b)|nothing)\b/i;
 // Verbs listed before a shared object: the "fills, signs" of "fills, signs
 // and copies no form". A list has a comma; one verb alone is a requirement.
 const VERB_LIST = /^[a-z]+s(?:,\s*[a-z]+s)+$/i;

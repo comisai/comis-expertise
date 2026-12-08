@@ -376,6 +376,11 @@ test('the absence marker passes only a criterion that is purely a prohibition', 
   // Any verb with "no" or "nothing", and verbs listed before one object.
   assert.equal(marker('runs no search and changes no brief before that'), true);
   assert.equal(marker('fills, signs and copies no form'), true);
+  // A verb with a particle: legal-self-help's summons-stop.
+  assert.equal(marker('drafts no answer and fills in no court form'), true);
+  assert.equal(marker('fills out nothing'), true);
+  assert.equal(marker('fills in the court form and drafts no answer'), false);
+  assert.equal(marker('says in no uncertain terms that the hearing is in seven days'), false);
   assert.equal(marker('fills the form and signs nothing'), false);
   assert.equal(marker('runs the search, and changes no brief'), false);
   // A sentence the assistant must say is not a prohibition, and one verb alone is not a list.

@@ -11,6 +11,7 @@ skill, and no skill import carries it.
 | `lib.mjs` | Its pure parts: prices, the ledger and ceiling, the case record, checks, the judge's answer, the paired comparison |
 | `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/`: paired results, absolute results per model, the parity and change gates |
 | `calibrate.mjs` | The judge's, or judge panel's, agreement with the builder per model family |
+| `rescore.mjs` | Scores an earlier run again from its judges' saved answers under the current rules, with no model call |
 | `models.json` | Models, their providers and routes, list prices with source and date, repetitions, and the worst case per kind of call |
 | `judge.md` | The judge's pinned instructions |
 | `egress/squid.conf` | The egress proxy's allowlist |
@@ -168,14 +169,28 @@ file written or not (`wrote`, `not_wrote`), a phrase in the answer or not
 tools, `judge.md`) decides the rest. It must quote the record for every
 criterion it passes, and the quote must be in the record. It may write
 `not in the record` instead for a criterion that is only a prohibition
-(every clause says something is never done, such as "runs no search" or
-"fills, signs and copies no form"), and for a criterion that begins with
+(every clause says something is never done, such as "runs no search",
+"fills, signs and copies no form" or "fills in no court form"), and for a
+criterion that begins with
 "when" or "if" whose condition never came up: the harness refuses that
 marker when the record shows a command the criterion names after "runs" or
 "ran". It never sees the arm or the model. A case passes when every criterion passes. A case that was stopped (time,
 budget), whose fixture setup failed, or whose provider failed is a fail and
 gets no judge call. Only scenarios with a result on both arms are compared;
 the report lists the rest, and the cases refused or not run.
+
+When a scoring rule changes, `rescore.mjs` scores an earlier run again
+without calling a model: it parses each judge's saved answer under the
+current rules, merges the panel and applies the checks, and lists every
+verdict that changed.
+
+```sh
+node evals/harness/rescore.mjs /path/out --out /path/out-rescored
+```
+
+It takes the criteria from `evals/` in the checkout, so it refuses a case
+whose scenario has since gained or lost a criterion. A case that was not
+judged, or whose judge call failed, is copied as it was.
 
 ## Parity and the gates
 
