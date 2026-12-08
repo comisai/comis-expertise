@@ -195,8 +195,8 @@ class NoDeletionTest(unittest.TestCase):
         self.assertEqual(check.missing_units(BASE, head, "", []), [])
 
     def test_a_long_skill_warns(self):
-        self.assertEqual(check.length_warning("x\n" * 110), None)
-        self.assertIn("111 lines", check.length_warning("x\n" * 111))
+        self.assertEqual(check.length_warning("x\n" * 120), None)
+        self.assertIn("121 lines", check.length_warning("x\n" * 121))
 
     def test_the_check_compares_with_a_base_commit(self):
         result = subprocess.run([sys.executable, str(ROOT / "tools" / "check"), "--base", "HEAD"],

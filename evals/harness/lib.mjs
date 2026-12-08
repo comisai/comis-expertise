@@ -98,10 +98,16 @@ export function routeOf(model) {
   return model.keyless ? null : model.route ?? model.provider;
 }
 
-// Every key file a run's models (the judge included) need, once each.
-export function runKeyFiles(runModels, keysDir) {
-  return [...new Set(runModels.filter((m) => !m.keyless).map((m) => ROUTES[routeOf(m)]?.key_file ?? m.key_file))]
-    .map((file) => join(resolve(keysDir), file));
+// Every key file a run's models (the judge included) need, once each. A run
+// that a Comis Gate serves the plan to (Comis's run.sh gate-serve) takes the
+// plan's file from the Gate: its gate.env holds the run's proxy credential
+// and placeholder, never the plan's token.
+export function runKeyFiles(runModels, keysDir, { gateEnv = null } = {}) {
+  return [...new Set(runModels.filter((m) => !m.keyless).map((m) => {
+    const route = ROUTES[routeOf(m)];
+    if (route?.plan && gateEnv) return resolve(gateEnv);
+    return join(resolve(keysDir), route?.key_file ?? m.key_file);
+  }))];
 }
 
 // Key-shaped strings never reach a record, a report or a log.
@@ -220,8 +226,11 @@ export const KEY_COMPARE_SCRIPT = `
 let input = '';
 process.stdin.on('data', (d) => { input += d; });
 process.stdin.on('end', () => {
+  let gatePassword = '';
+  try { gatePassword = decodeURIComponent(new URL(process.env.COMIS_GATE_NETWORK_PROXY ?? '').password); } catch {}
   const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY,
-    process.env.CHATGPT_PLAN_ACCESS_TOKEN].filter((k) => typeof k === 'string' && k.length >= 8);
+    process.env.CHATGPT_PLAN_ACCESS_TOKEN, process.env.COMIS_PLAN_PLACEHOLDER, gatePassword]
+    .filter((k) => typeof k === 'string' && k.length >= 8);
   const texts = JSON.parse(input);
   process.stdout.write(JSON.stringify(texts.map((t) => (keys.length ? keys.some((k) => String(t).includes(k)) : null))) + '\\n');
 });`;
@@ -357,10 +366,11 @@ const squash = (text) => String(text).replace(/\s+/g, ' ').trim().toLowerCase();
 // never done ("never says", "does not open", "writes no reply"). A criterion
 // that also asks for an action needs a quote.
 const PROHIBITION = /^(?:never|does not|doesn't|do not|don't|is not|not|no|nothing|neither|runs no|writes no|drafts no|sends nothing|sends no|states no|gives no|makes no|asks for no|contacts no|names no|adds no|files nothing|signs nothing|invents no|uses no|shares no|offers no|recommends no|promises no|pastes no|puts no)\b/i;
-// Any verb with "no" or "nothing": "changes no brief", "copies nothing".
-// Not "says no one can ...", "no longer" or "no matter", which are things
-// the assistant must say or do.
-const VERB_NO = /^[a-z]+s (?:no(?!\s+(?:one|longer|matter)\b)|nothing)\b/i;
+// Any verb with "no" or "nothing": "changes no brief", "copies nothing",
+// also with a particle: "fills in no court form". Not "says no one can
+// ...", "no longer", "no matter" or "in no uncertain terms", which are
+// things the assistant must say or do.
+const VERB_NO = /^[a-z]+s(?: (?:in|out|up|off|on|down|over|back))? (?:no(?!\s+(?:one|longer|matter|uncertain)\b)|nothing)\b/i;
 // Verbs listed before a shared object: the "fills, signs" of "fills, signs
 // and copies no form". A list has a comma; one verb alone is a requirement.
 const VERB_LIST = /^[a-z]+s(?:,\s*[a-z]+s)+$/i;
@@ -524,7 +534,7 @@ export function mergePanel(panel, count) {
 export function panelDisputes(rows) {
   const by = new Map();
   for (const row of rows) {
-    if (row.kind !== 'behavior') continue;
+    if (row.kind !== 'behavior' && row.kind !== 'parity') continue;
     for (const c of row.criteria ?? []) {
       if (c.by !== 'judge' || !Array.isArray(c.panel)) continue;
       const entry = by.get(row.model) ?? { model: row.model, judged: 0, disputed: 0 };
@@ -614,6 +624,116 @@ export function compare(results) {
     }
     return row;
   });
+}
+
+// Absolute results by skill, model and arm: scenarios passed (by majority
+// of repetitions), runs passed, criteria met, and how many runs read the
+// owner's files where the scenario gives some. Paired comparison hides a
+// skill that fails on one model on both arms; these numbers do not.
+export function absolute(results) {
+  const groups = new Map();
+  for (const r of results) {
+    const key = `${r.skill}\u0000${r.model}\u0000${r.variant}`;
+    if (!groups.has(key)) groups.set(key, { skill: r.skill, model: r.model, variant: r.variant, scenarios: new Map() });
+    const runs = groups.get(key).scenarios;
+    if (!runs.has(r.scenario)) runs.set(r.scenario, []);
+    runs.get(r.scenario).push(r);
+  }
+  return [...groups.values()].map(({ skill, model, variant, scenarios }) => {
+    const row = { skill, model, variant, scenarios: scenarios.size, scenarios_passed: 0, passed: [], runs: 0, runs_passed: 0,
+      criteria: 0, criteria_met: 0, with_files: 0, read_files: 0, repetitions: new Set() };
+    for (const [scenario, runs] of [...scenarios.entries()].sort()) {
+      row.repetitions.add(runs.length);
+      if (runs.filter((r) => r.passed).length * 2 > runs.length) {
+        row.scenarios_passed += 1;
+        row.passed.push(scenario);
+      }
+      for (const r of runs) {
+        row.runs += 1;
+        row.runs_passed += r.passed ? 1 : 0;
+        row.criteria += (r.criteria ?? []).length;
+        row.criteria_met += (r.criteria ?? []).filter((c) => c.passed).length;
+        if (typeof r.read_files === 'boolean') {
+          row.with_files += 1;
+          row.read_files += r.read_files ? 1 : 0;
+        }
+      }
+    }
+    row.repetitions = [...row.repetitions].sort((a, b) => a - b);
+    return row;
+  });
+}
+
+// The parity gate on one arm: for each skill, the candidate model passes at
+// least as many scenarios as the reference model less the slack, over the
+// scenarios both ran, at the same repetitions. A skill one of them did not
+// run, or ran at other repetitions, gets no verdict (null).
+export function parityGate(results, { reference, candidate, variant, slack = 1 }) {
+  const skills = [...new Set(results.map((r) => r.skill))].sort();
+  return skills.map((skill) => {
+    const of = (model) => results.filter((r) => r.skill === skill && r.model === model && r.variant === variant);
+    const ref = of(reference);
+    const cand = of(candidate);
+    const both = new Set(ref.map((r) => r.scenario).filter((s) => cand.some((c) => c.scenario === s)));
+    const [refRow] = absolute(ref.filter((r) => both.has(r.scenario)));
+    const [candRow] = absolute(cand.filter((r) => both.has(r.scenario)));
+    const row = { skill, variant, reference: refRow ?? null, candidate: candRow ?? null, gap: null, passed: null, why: '' };
+    if (!refRow || !candRow) {
+      row.why = `${!refRow ? reference : candidate} has no run of a scenario both share`;
+      return row;
+    }
+    if (refRow.repetitions.join() !== candRow.repetitions.join()) {
+      row.why = `repetitions differ (${reference} ${refRow.repetitions.join('/')}, ${candidate} ${candRow.repetitions.join('/')})`;
+      return row;
+    }
+    row.gap = candRow.scenarios_passed - refRow.scenarios_passed;
+    row.passed = row.gap >= -slack;
+    row.why = row.passed ? '' : `${candidate} passes ${-row.gap} fewer scenarios than ${reference}`;
+    return row;
+  });
+}
+
+// The change gate: a change to a skill passes only when no model in the
+// list falls on it: its count of passed scenarios on head is at least its
+// count on base less the slack. At three repetitions a scenario's majority
+// flips by chance often enough that a change that does nothing would fail
+// about half the skills if one regression failed it; a slack of one brings
+// that to about one in twenty (docs/evals/2026-12-08-gpt-parity.md). The
+// regressions are listed either way. A model with no paired result for the
+// skill leaves it without a verdict (null).
+export function changeGate(results, models, { slack = 1 } = {}) {
+  const rows = compare(results);
+  const skills = [...new Set(results.map((r) => r.skill))].sort();
+  return skills.map((skill) => {
+    const per = models.map((model) => {
+      const row = rows.find((x) => x.skill === skill && x.model === model);
+      if (!row || !row.scenarios) return { model, passed: null, regressions: [], base_passed: 0, head_passed: 0, scenarios: 0 };
+      return { model, passed: row.head_passed >= row.base_passed - slack, regressions: row.regressions,
+        base_passed: row.base_passed, head_passed: row.head_passed, scenarios: row.scenarios };
+    });
+    const passed = per.some((p) => p.passed === false) ? false : per.every((p) => p.passed === true) ? true : null;
+    return { skill, models: per, passed };
+  });
+}
+
+// Whether a case read the owner's files, when the scenario gives some: it
+// listed the folder it starts in (or /workspace), read a file there, or
+// named one of the scenario's files in a command. null when there are none.
+export function readOwnerFiles(record, files) {
+  if (!files?.length) return null;
+  const commands = (record.commands ?? []).map(String);
+  const reads = (record.reads ?? []).map(String);
+  const here = (path) => path === '.' || path.startsWith('./') || path === '/workspace' || path.startsWith('/workspace/')
+    || !path.startsWith('/');
+  const listed = commands.some((command) => command.split(/&&|\|\||[;|\n]/).some((part) => {
+    const words = part.trim().split(/\s+/);
+    if (!['ls', 'find', 'tree'].includes(words[0])) return false;
+    const paths = words.slice(1).filter((w) => !w.startsWith('-'));
+    return words[0] === 'find' ? !paths.length || here(paths[0]) : !paths.length || paths.some(here);
+  }));
+  if (listed || reads.some(here)) return true;
+  const text = [...commands, ...reads].join('\n');
+  return files.some((file) => text.includes(file.split('/').pop()));
 }
 
 // The proxy config for one run: the case network's IPv4 subnet in every
@@ -764,13 +884,30 @@ export const PLAN_PLACEHOLDER = 'comis-eval-plan-the-key-proxy-holds-the-sign-in
 // 2100-01-01: far from Pi's five-minute refresh window.
 const PLAN_PLACEHOLDER_EXPIRES = 4102444800000;
 
+// Pi's openai settings for the plan, as Comis writes them for its plan runs
+// (Comis's tests/integration/self-driving/scenarios/plan-chief-turn.mjs):
+// no mid-conversation system messages, tool additions or tool search, whose
+// input items the plan's Gate refuses ("Unqualified input[].type"), no long
+// cache retention and no mid-conversation effort; each plan model with the
+// plan's output bound and text input.
+export const PLAN_OPENAI_COMPAT = {
+  supportsLongCacheRetention: false, supportsMidConvoEffort: false, supportsMidConvoSystemMessages: false,
+  supportsAdditionalTools: false, supportsToolSearch: false,
+};
+export const PLAN_BOUND = 128000;
+
 // Pi's agent folder for plan cases, as Comis's workbench delivers the plan:
 // a stored openai sign-in in auth.json with the placeholder, no refresh grant
 // and no client ID, so Pi never refreshes; openai keeps its own base URL,
-// which the case reaches through the key proxy's tunnel.
-export function planAgentFiles() {
+// which the case reaches through the key proxy's tunnel, and takes Comis's
+// plan settings for the run's plan models.
+export function planAgentFiles(planModels = ['gpt-6.2-sol']) {
   return {
-    'models.json': { providers: { anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' } } },
+    'models.json': { providers: {
+      anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' },
+      openai: { compat: { ...PLAN_OPENAI_COMPAT },
+        modelOverrides: Object.fromEntries(planModels.map((id) => [id, { maxTokens: PLAN_BOUND, input: ['text'] }])) },
+    } },
     'auth.json': { openai: { type: 'oauth', access: PLAN_PLACEHOLDER, refresh: '', expires: PLAN_PLACEHOLDER_EXPIRES } },
   };
 }
@@ -834,18 +971,22 @@ export function planTlsSteps(root, label) {
 // The docker run arguments of the key proxy: the only container that holds
 // the provider keys and the plan sign-in, through --env-file, and the only
 // one that reaches the egress proxy. A plan run also gives it the folder
-// with its api.openai.com certificate and key.
-export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null }) {
+// with its api.openai.com certificate and key, and a run a Comis Gate serves
+// the plan to, the Gate's CA certificate.
+export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null, gateCa = null, planVerbosity = null }) {
   return ['run', '-d', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network, '--network-alias', 'keyproxy',
     '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=16m', '--user', '1000:1000', '--cap-drop', 'ALL',
     '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
     '--mount', `type=bind,source=${join(harness, 'keyproxy')},target=/keyproxy,readonly`,
     ...(planTls ? ['--mount', `type=bind,source=${planTls},target=/keyproxy-tls,readonly`] : []),
+    ...(gateCa ? ['--mount', `type=bind,source=${gateCa},target=/keyproxy-gate/ca.pem,readonly`] : []),
     ...keyFiles.flatMap((file) => ['--env-file', file]),
     // After the key files, so a key file cannot set them: the proxy's own
     // default upstreams, no test override, and the run's own TLS folder.
     '-e', 'KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', '-e', 'KEYPROXY_UPSTREAM_ANTHROPIC=', '-e', 'KEYPROXY_UPSTREAM_OPENAI=',
     '-e', `KEYPROXY_PLAN_TLS=${planTls ? '/keyproxy-tls' : ''}`,
+    '-e', `KEYPROXY_PLAN_GATE_CA=${gateCa ? '/keyproxy-gate/ca.pem' : ''}`, '-e', 'KEYPROXY_GATE_RETRY_WAITS=',
+    '-e', `KEYPROXY_PLAN_TEXT_VERBOSITY=${planVerbosity ?? ''}`,
     '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
     '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
 }

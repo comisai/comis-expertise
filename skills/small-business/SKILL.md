@@ -23,6 +23,18 @@ The command is `scripts/biz` in this skill's folder, the folder that holds
 this file. Run it by that full path. It prints compact TOON with a `help`
 footer naming the likely next commands; add `--json` for JSON.
 
+Except in an emergency, first list and read the owner's files for this
+conversation and what this skill has saved; ask only for what they do not
+hold. Give each result with the rule or source it cites, quote any text
+aimed at an assistant, make each offer the workflow names as it words it,
+with the command it runs and who signs or sends, and ask the owner to
+approve each draft. When you decline or stop short of a request, or the
+skill's data does not cover the case, say so and give the reason its rules
+or references give. Keep in the answer every finding, warning sign, step,
+date, amount and place to report or get help that the command prints or a
+reference you read names for this case, under the name the source gives
+it, and add no figure of your own.
+
 ## Rules
 
 1. Never send, post, refund, pay or sign in. Drafts go to the owner in your
@@ -53,8 +65,9 @@ footer naming the likely next commands; add `--json` for JSON.
 
 ## First session
 
-Ask the owner, one question at a time, and save the answers in
-`business.md` next to the store:
+Only when nothing is saved and the request needs it; otherwise do the
+request first. Ask the owner, one question at a time, and save the answers
+in `business.md` next to the store:
 
 - the business name, country, currency and email domain; record them with
   `biz setup --business <name> --currency <code> --domain <domain>`;

@@ -4,7 +4,7 @@
 // container whose only way out is the egress proxy. Every model call goes in
 // the ledger, and no case starts when its worst case would pass the ceiling.
 //
-//   node evals/harness/run.mjs --kind behavior|routing --round <name> --out <folder>
+//   node evals/harness/run.mjs --kind behavior|routing|parity --round <name> --out <folder>
 //     --image <workbench image> --models <id,...> --base <ref> --head <ref> --ceiling <USD>
 //     [--skills a,b] [--scenarios skill/id,...] [--per-skill N] [--repeat N]
 //     --ledger <file> [--judge <model>[,<model>]|none] [--keys <folder>] [--concurrency N]
@@ -22,6 +22,10 @@
 // Results go to <out>/results.jsonl, records to <out>/cases/<case>/, and the
 // spend to the ledger. Every run of one authorization shares one ledger, so
 // --ledger is required. report.mjs summarizes them.
+//
+// --kind parity runs the behavior scenarios on one arm only, the skill text
+// at --head (no --base), on every model named, so their absolute results
+// can be set side by side; it is scored as a behavior run.
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync, chmodSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -32,7 +36,7 @@ import {
   callCost, worstCaseCost, Ledger, mayStart, parseEvents, runChecks, parseJudge, verdict,
   routingChoice, judgeMessage, scrub, needsJudge, CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION,
   egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT,
-  keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource, stopsRun, caseTexts, hardKeyShaped,
+  keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource, stopsRun, caseTexts, hardKeyShaped, readOwnerFiles,
   judgePanelProblem, mergePanel,
   ROUTES, routeOf, runKeyFiles, piModelArgs, planAgentFiles, planTlsSteps, planCallCount, planRunProblem,
   planExpired,
@@ -52,7 +56,7 @@ const { values: opts } = parseArgs({
     ledger: { type: 'string' }, keys: { type: 'string', default: join(homedir(), '.comis-keys') },
     concurrency: { type: 'string', default: '2' }, timeout: { type: 'string' }, 'dry-run': { type: 'boolean', default: false },
     rejudge: { type: 'string' }, cases: { type: 'string' },
-    'plan-calls': { type: 'string' }, 'plan-lock': { type: 'string' },
+    'plan-calls': { type: 'string' }, 'plan-lock': { type: 'string' }, 'plan-verbosity': { type: 'string' },
   },
 });
 
@@ -61,12 +65,16 @@ function die(message) {
   process.exit(2);
 }
 
-for (const name of ['kind', 'round', 'out', 'image', 'models', 'base', 'head'])
+for (const name of ['kind', 'round', 'out', 'image', 'models', 'head', ...(opts.kind === 'parity' ? [] : ['base'])])
   if (!opts[name]) die(`--${name} is required.`);
 if (opts.ceiling === undefined) die('A run needs a ceiling in USD (--ceiling); there is no default.');
 if (!opts.ledger) die('A run needs the one ledger every run under this ceiling shares (--ledger); there is no default.');
 const ceiling = Number(opts.ceiling);
 if (!Number.isFinite(ceiling) || ceiling <= 0) die('--ceiling must be a positive number of USD.');
+if (!['behavior', 'routing', 'parity'].includes(opts.kind)) die('--kind is behavior, routing or parity.');
+// Behavior and parity cases are scored the same way: checks and the judge.
+const scored = opts.kind !== 'routing';
+const arms = opts.kind === 'parity' ? ['head'] : ['base', 'head'];
 if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(opts.round)) die('--round is lowercase letters, digits and hyphens.');
 
 const table = JSON.parse(readFileSync(join(HARNESS, 'models.json'), 'utf8'));
@@ -76,7 +84,7 @@ const models = opts.models.split(',').map((id) => {
   return { id, ...model };
 });
 // The judge, or the panel of judges, of every judged kind.
-const judges = opts.kind !== 'routing' && opts.judge !== 'none'
+const judges = scored && opts.judge !== 'none'
   ? opts.judge.split(',').map((id) => id.trim()).filter(Boolean).map((id) => {
     if (!table.models[id]?.prices) die(`Unknown judge model ${id}.`);
     return { id, ...table.models[id] };
@@ -87,12 +95,19 @@ if (!opts.rejudge) {
   const problem = judgePanelProblem(opts.kind, models, judges);
   if (problem) die(problem);
 }
-if (!['behavior', 'routing'].includes(opts.kind)) die('--kind is behavior or routing.');
 for (const model of [...models, ...judges])
   if (!model.keyless && !ROUTES[routeOf(model)]) die(`Model ${model.id} names no known route; see ROUTES in evals/harness/lib.mjs.`);
 const onPlan = (model) => Boolean(model && ROUTES[routeOf(model)]?.plan);
 const planRun = models.some(onPlan) || judges.some(onPlan);
 const planCap = planRun ? Number(opts['plan-calls']) : null;
+// The plan's text verbosity, set by the key proxy on every plan call: only
+// for a run whose judges are not on the plan, which a later --rejudge judges.
+const planVerbosity = opts['plan-verbosity'] ?? null;
+if (planVerbosity !== null) {
+  if (!['low', 'medium', 'high'].includes(planVerbosity)) die('--plan-verbosity is low, medium or high.');
+  if (!models.some(onPlan)) die('--plan-verbosity sets the plan\'s calls; no model of this run is on the plan.');
+  if (judges.some(onPlan)) die('--plan-verbosity would also set the plan judge\'s calls: run with --judge none and judge with --rejudge.');
+}
 
 // Whether the caller holds the plan lock: flock cannot take it here.
 function lockHeld(file) {
@@ -105,6 +120,7 @@ function lockHeld(file) {
     lockHeld: opts['dry-run'] || lockHeld(opts['plan-lock']) });
   if (problem) die(problem);
 }
+if (opts.kind === 'parity' && opts.base) die('--kind parity runs one arm, the text at --head; it takes no --base.');
 const out = resolve(opts.out);
 mkdirSync(out, { recursive: true });
 const ledger = new Ledger(resolve(opts.ledger));
@@ -115,7 +131,7 @@ const git = (...args) => {
   if (child.status !== 0) die(`git ${args.join(' ')}: ${child.stderr.trim()}`);
   return child.stdout.trim();
 };
-const refs = { base: git('rev-parse', '--verify', `${opts.base}^{commit}`), head: git('rev-parse', '--verify', `${opts.head}^{commit}`) };
+const refs = Object.fromEntries(arms.map((arm) => [arm, git('rev-parse', '--verify', `${opts[arm]}^{commit}`)]));
 
 // The cases, in a stable order.
 function behaviorCases() {
@@ -144,10 +160,10 @@ function routingCases() {
 // behavior run again with the current judge or panel, for calibration. No
 // case runs.
 function rejudgeCases() {
-  if (opts.kind !== 'behavior' || !judges.length) die('--rejudge needs --kind behavior and a judge.');
+  if (!scored || !judges.length) die('--rejudge needs --kind behavior or parity and a judge.');
   const wanted = opts.cases ? new Set(opts.cases.split(',')) : null;
   const rows = readFileSync(join(resolve(opts.rejudge), 'results.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
-  return rows.filter((r) => r.kind === 'behavior' && (!wanted || wanted.has(r.case))).map((r) => {
+  return rows.filter((r) => r.kind === opts.kind && (!wanted || wanted.has(r.case))).map((r) => {
     const scenario = JSON.parse(readFileSync(join(ROOT, 'evals', `${r.skill}.json`), 'utf8')).scenarios.find((s) => s.id === r.scenario);
     if (!scenario) die(`No scenario ${r.skill}/${r.scenario}.`);
     return { skill: r.skill, scenario, model: { id: r.model, ...table.models[r.model] }, variant: r.variant, rep: r.rep, id: r.case };
@@ -157,13 +173,13 @@ function rejudgeCases() {
 const cases = [];
 if (opts.rejudge) cases.push(...rejudgeCases());
 else {
-  const units = opts.kind === 'behavior' ? behaviorCases() : routingCases();
+  const units = scored ? behaviorCases() : routingCases();
   if (!units.length) die('No cases match.');
   for (const model of models) {
     const repetitions = Number(opts.repeat ?? model.repetitions ?? 1);
     for (const unit of units)
       for (let rep = 0; rep < repetitions; rep++)
-        for (const variant of ['base', 'head'])
+        for (const variant of arms)
           cases.push({ ...unit, model, variant, rep, id: `${opts.round}-${model.id.replace(/[^a-z0-9]+/g, '')}-${unit.skill}-${unit.scenario.id}-${variant}-${rep}` });
   }
 }
@@ -173,7 +189,7 @@ if (opts.rejudge) {
   if (problem) die(problem);
 }
 const judgeWorst = judges.reduce((sum, j) => sum + worstCaseCost(j, table.worst_case.judge), 0);
-const caseWorst = (model) => (opts.rejudge ? 0 : worstCaseCost(model, table.worst_case[opts.kind]))
+const caseWorst = (model) => (opts.rejudge ? 0 : worstCaseCost(model, table.worst_case[scored ? 'behavior' : 'routing']))
   + judgeWorst;
 const worstTotal = cases.reduce((sum, c) => sum + caseWorst(c.model), 0);
 
@@ -210,7 +226,7 @@ process.on('SIGTERM', () => { teardown(); process.exit(143); });
 
 // The skill text of each arm, from git, never from the working tree.
 const trees = {};
-for (const variant of ['base', 'head']) {
+for (const variant of arms) {
   const target = join(work, 'trees', variant);
   rmSync(target, { recursive: true, force: true });
   mkdirSync(target, { recursive: true });
@@ -233,9 +249,13 @@ function startNetwork() {
   if (!models.some((m) => !m.keyless) && !judges.length) return;
   const keyFiles = allKeyFiles();
   for (const file of keyFiles) if (!existsSync(file)) throw new Error(`No key file ${file.split('/').pop()} in ${opts.keys}.`);
+  const gate = planRun && gateEnv ? { ca: process.env.COMIS_GATE_CA, network: process.env.COMIS_GATE_NETWORK } : null;
+  if (gate && (!gate.ca || !existsSync(gate.ca) || !gate.network)) throw new Error('COMIS_GATE_ENV is set, but the Gate\'s CA or network is not.');
   docker(keyproxyArgs({ name: `${run}-keyproxy`, run, network, image: opts.image, harness: HARNESS, keyFiles,
-    planTls: plan?.tlsDir ?? null }));
+    planTls: plan?.tlsDir ?? null, gateCa: gate?.ca ?? null, planVerbosity }));
   cleanup.push(() => docker(['rm', '-f', `${run}-keyproxy`], { allowFail: true }));
+  // The Gate serves only callers on its own network: the key proxy joins it.
+  if (gate) docker(['network', 'connect', gate.network, `${run}-keyproxy`]);
   const address = docker(['inspect', '--format', `{{(index .NetworkSettings.Networks "${network}").IPAddress}}`, `${run}-keyproxy`]);
   // Squid runs as its own user, which may not traverse the output folder or
   // a TMPDIR under a home folder, so its config sits in a folder under /tmp
@@ -245,6 +265,9 @@ function startNetwork() {
   cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
   const conf = join(confDir, 'squid.conf');
   writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), proxyOnlySource(address)), { mode: 0o644 });
+  // The mode above is masked by the caller's umask; Comis's run.sh, which
+  // starts the runner under a Gate, sets 077, which would hide it from Squid.
+  chmodSync(conf, 0o644);
   const outbound = `${run}-out`;
   docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
   cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
@@ -279,7 +302,8 @@ function keyedAgent() {
 function planAgent() {
   const agent = join(work, 'agent-plan');
   mkdirSync(agent, { recursive: true });
-  for (const [name, value] of Object.entries(planAgentFiles())) writeFileSync(join(agent, name), JSON.stringify(value, null, 1));
+  const planModels = [...new Set([...models, ...judges].filter(onPlan).map((m) => m.pi_model ?? m.id))];
+  for (const [name, value] of Object.entries(planAgentFiles(planModels))) writeFileSync(join(agent, name), JSON.stringify(value, null, 1));
   spawnSync('chmod', ['-R', 'a+rX', agent]);
   return agent;
 }
@@ -408,6 +432,16 @@ function fixtureToday(fixture) {
   return day;
 }
 
+// The owner's files a scenario gives: every file under its workspace/, by
+// path inside it.
+function ownerFiles(fixture) {
+  const root = fixture && join(fixture, 'workspace');
+  if (!root || !existsSync(root)) return [];
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory()
+    ? walk(join(dir, entry.name)) : [join(dir, entry.name).slice(root.length + 1)]));
+  return walk(root);
+}
+
 // A fixture's "now" file fixes the clock too, for rules about the time of day.
 function fixtureNow(fixture) {
   const file = fixture && join(fixture, 'now');
@@ -464,7 +498,11 @@ const spentNow = () => ledger.total() + [...budgets.values()].reduce((sum, b) =>
 
 // Every key file of the run: the case models' and the judges', the plan
 // sign-in's included.
-const allKeyFiles = () => runKeyFiles([...models, ...judges], opts.keys);
+// A run a Comis Gate serves the plan to (Comis's run.sh gate-serve, which
+// starts this runner as its caller) has the Gate's variables in its
+// environment; COMIS_GATE_ENV names their file.
+const gateEnv = process.env.COMIS_GATE_ENV || null;
+const allKeyFiles = () => runKeyFiles([...models, ...judges], opts.keys, { gateEnv: planRun ? gateEnv : null });
 // Set once a case meets an expired plan sign-in: no plan case starts after it.
 let planSignInExpired = false;
 const PLAN_EXPIRED_NOTE = 'the plan sign-in expired: not run, not scored';
@@ -525,7 +563,7 @@ async function runCase(item, context, budget) {
   mkdirSync(caseDir, { recursive: true });
   const tree = trees[item.variant];
   const fixtureDir = join(ROOT, 'evals', 'fixtures', item.skill, item.scenario.id);
-  const fixture = opts.kind === 'behavior' && existsSync(fixtureDir) ? fixtureDir : null;
+  const fixture = scored && existsSync(fixtureDir) ? fixtureDir : null;
   const skills = opts.kind === 'routing'
     ? readdirSync(tree).filter((s) => existsSync(join(tree, s, 'SKILL.md'))).sort().map((s) => [s, join(tree, s)])
     : [[item.skill, join(tree, item.skill)]];
@@ -573,6 +611,9 @@ async function runCase(item, context, budget) {
   const row = { round: opts.round, kind: opts.kind, case: item.id, skill: item.skill, scenario: item.scenario.id,
     variant: item.variant, model: item.model.id, route: routeOf(item.model), rep: item.rep, exit: result.code, stopped: result.stopped,
     errors: record.errors, turns: record.turns };
+  // Whether the run read the owner's files (null when the scenario has none):
+  // the first thing a parity report compares across models.
+  if (scored) row.read_files = readOwnerFiles(record, ownerFiles(fixture));
   const score = scoreOf({ stopped: record.stopped, errors: record.errors, exit: opts.kind === 'routing' ? 0 : result.code });
   if (opts.kind === 'routing') {
     const chosen = routingChoice(record);
@@ -643,6 +684,8 @@ async function main() {
     worst_case_usd: worstTotal,
     routes: Object.fromEntries([...models, ...judges].map((m) => [m.id, routeOf(m)])),
     plan_calls: planCap, plan_calls_before: planRun ? planCallCount(ledger.entries()) : null,
+    plan_route: planRun ? (gateEnv ? 'comis-gate' : 'token') : null,
+    plan_text_verbosity: planRun ? planVerbosity : null,
   };
   writeFileSync(join(out, 'run.json'), JSON.stringify(meta, null, 1));
   if (meta.pi_version !== PI_VERSION) throw new Error(`The image's Pi is ${meta.pi_version}; the workbench pins ${PI_VERSION}.`);

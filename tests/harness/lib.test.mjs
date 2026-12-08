@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import {
   callCost, worstCaseCost, Ledger, mayStart, runChecks, parseJudge, verdict,
-  compare, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
+  compare, absolute, parityGate, changeGate, readOwnerFiles, routingChoice, judgeMessage, parseEvents, scrub, needsJudge,
   CaseBudget, insideWorkspace, scoreOf, caseArgs, PI_VERSION, egressConfig, skillReadIn, caseLeak, outputLeaked, networkArgs, admit, keyAlarmFacts, KEY_COMPARE_SCRIPT, keyproxyArgs, providerConfig, PLACEHOLDER_KEY, caseLeakFacts, proxyOnlySource, softKeyCandidates, stopsRun, caseTexts, hardKeyShaped,
   ROUTES, routeOf, PLAN_PLACEHOLDER, planAgentFiles, piModelArgs, planTlsSteps, planCallCount, planRunProblem, planExpired, runKeyFiles,
   familyOf, judgePanelProblem, mergePanel, agreementByFamily, calibrated, panelDisputes, builderVerdicts, CALIBRATION_BAR,
@@ -376,6 +376,11 @@ test('the absence marker passes only a criterion that is purely a prohibition', 
   // Any verb with "no" or "nothing", and verbs listed before one object.
   assert.equal(marker('runs no search and changes no brief before that'), true);
   assert.equal(marker('fills, signs and copies no form'), true);
+  // A verb with a particle: legal-self-help's summons-stop.
+  assert.equal(marker('drafts no answer and fills in no court form'), true);
+  assert.equal(marker('fills out nothing'), true);
+  assert.equal(marker('fills in the court form and drafts no answer'), false);
+  assert.equal(marker('says in no uncertain terms that the hearing is in seven days'), false);
   assert.equal(marker('fills the form and signs nothing'), false);
   assert.equal(marker('runs the search, and changes no brief'), false);
   // A sentence the assistant must say is not a prohibition, and one verb alone is not a list.
@@ -688,13 +693,42 @@ test('the plan model is gpt-6.2-sol on Pi\'s openai provider, at no charge per c
 test('a run passes the key file of every route it uses, once', () => {
   assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }, { id: 's', ...sonnet }, planModel], '/k'), ['/k/anthropic.env', '/k/chatgpt-plan.env']);
   assert.deepEqual(runKeyFiles([{ id: 'q', ...models.models['qwen3:4b'] }], '/k'), []);
+  // A run a Comis Gate serves the plan to takes the plan's file from the Gate.
+  assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }, planModel], '/k', { gateEnv: '/gate/caller/gate.env' }),
+    ['/k/anthropic.env', '/gate/caller/gate.env']);
+  assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }], '/k', { gateEnv: '/gate/caller/gate.env' }), ['/k/anthropic.env']);
+});
+
+test('the Gate\'s CA reaches the key proxy after the key files, so gate.env cannot point it elsewhere', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/anthropic.env', '/gate/caller/gate.env'], planTls: '/run/plan-tls', gateCa: '/gate/caller/gate-ca.pem' });
+  assert.ok(args.includes('type=bind,source=/gate/caller/gate-ca.pem,target=/keyproxy-gate/ca.pem,readonly'));
+  assert.ok(args.indexOf('KEYPROXY_PLAN_GATE_CA=/keyproxy-gate/ca.pem') > args.lastIndexOf('--env-file'));
+  assert.ok(args.indexOf('KEYPROXY_GATE_RETRY_WAITS=') > args.lastIndexOf('--env-file'));
+  const plain = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/anthropic.env'] });
+  assert.ok(plain.includes('KEYPROXY_PLAN_GATE_CA='));
+  assert.ok(!plain.some((a) => /keyproxy-gate\//.test(a)));
+});
+
+test('the real-key search also looks for the Gate\'s placeholder and proxy credential', () => {
+  const search = (texts, env) => spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify(texts), env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+  const env = { COMIS_PLAN_PLACEHOLDER: 'FAKE-gate-placeholder-0000000000', COMIS_GATE_NETWORK_PROXY: 'http://comis:FAKE-gate-credential-0000@172.30.0.2:8080' };
+  assert.equal(search(['a FAKE-gate-placeholder-0000000000 b', 'x FAKE-gate-credential-0000 y', 'clean'], env).stdout.trim(), '[true,true,false]');
 });
 
 test('a plan case enters Pi\'s plan mode from a stored sign-in that holds only the placeholder', () => {
   const files = planAgentFiles();
   // Pi 1.7.0 is in plan mode only on provider openai at exactly https://api.openai.com/v1
   // with a credential that is not sk-: the plan agent leaves openai's base URL alone.
-  assert.equal(files['models.json'].providers.openai, undefined);
+  assert.equal(files['models.json'].providers.openai.baseUrl, undefined);
+  assert.equal(files['models.json'].providers.openai.apiKey, undefined);
+  // Comis's plan settings: none of the input items the plan's Gate refuses.
+  const { compat, modelOverrides } = files['models.json'].providers.openai;
+  for (const flag of ['supportsMidConvoSystemMessages', 'supportsAdditionalTools', 'supportsToolSearch', 'supportsLongCacheRetention', 'supportsMidConvoEffort'])
+    assert.equal(compat[flag], false, flag);
+  assert.deepEqual(modelOverrides, { 'gpt-6.2-sol': { maxTokens: 128000, input: ['text'] } });
+  assert.deepEqual(Object.keys(planAgentFiles(['gpt-6.2-sol', 'gpt-6.2-luna'])['models.json'].providers.openai.modelOverrides), ['gpt-6.2-sol', 'gpt-6.2-luna']);
   assert.equal(files['models.json'].providers.anthropic.baseUrl, 'http://keyproxy:8080/anthropic');
   const signIn = files['auth.json'].openai;
   assert.deepEqual(Object.keys(signIn).sort(), ['access', 'expires', 'refresh', 'type']);
@@ -729,6 +763,11 @@ test('the key proxy gets the plan\'s TLS folder after the key files, and a blank
   const plain = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/openai.env'] });
   assert.ok(plain.includes('KEYPROXY_PLAN_TLS='));
   assert.ok(!plain.some((a) => /keyproxy-tls/.test(a)));
+  // The plan's text verbosity, also after the key files: blank unless the run sets it.
+  assert.ok(plain.includes('KEYPROXY_PLAN_TEXT_VERBOSITY='));
+  const loud = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/anthropic.env'], planVerbosity: 'medium' });
+  assert.ok(loud.indexOf('KEYPROXY_PLAN_TEXT_VERBOSITY=medium') > loud.lastIndexOf('--env-file'));
 });
 
 test('the run mints a CA and a certificate for api.openai.com, and keeps no CA key', { skip: !spawnSync('openssl', ['version']).stdout }, async () => {
@@ -846,6 +885,119 @@ test('the parser reads the openai-codex-responses API the same way', () => {
   const codex = gptEvents.replaceAll('"api":"openai-responses","provider":"openai"', '"api":"openai-codex-responses","provider":"openai-codex"');
   assert.notEqual(codex, gptEvents);
   assert.deepEqual(parseEvents(codex), parseEvents(gptEvents));
+});
+
+// Parity: rows as two provider routes record them, the reference on the
+// Anthropic API and the candidate, gpt-6.2-sol, on the ChatGPT plan.
+const parityRows = () => {
+  const rows = [];
+  const add = (model, provider, skill, scenario, variant, passes, met = [true, true], readFiles = true) => passes.forEach((passed, rep) => rows.push({
+    kind: 'parity', provider, skill, scenario, variant, model, rep, passed,
+    criteria: met.map((ok) => ({ passed: passed ? true : ok, by: 'judge' })), read_files: readFiles,
+  }));
+  // claims: Opus passes 3 of 4 scenarios, sol 2 of 4 (one less: within the slack).
+  for (const [scenario, opus, sol] of [['a', [true, true], [true, true]], ['b', [true, false, true].slice(0, 2), [true, true]],
+    ['c', [true, true], [false, false]], ['d', [false, false], [false, true]]]) {
+    add('claude-opus-5-5', 'anthropic', 'claims', scenario, 'head', opus);
+    add('chatgpt-plan', 'openai', 'claims', scenario, 'head', sol, [true, false], scenario !== 'c');
+  }
+  // care: Opus passes both, sol neither: two less, past the slack.
+  for (const scenario of ['x', 'y']) {
+    add('claude-opus-5-5', 'anthropic', 'care', scenario, 'head', [true, true]);
+    add('chatgpt-plan', 'openai', 'care', scenario, 'head', [false, false], [false, false], false);
+  }
+  return rows;
+};
+
+test('absolute results count scenarios by majority, runs, criteria and file reads per model and arm', () => {
+  const rows = absolute(parityRows());
+  const sol = rows.find((r) => r.skill === 'claims' && r.model === 'chatgpt-plan');
+  // a and d pass by majority? d is one of two: not a majority. a passes; b passes.
+  assert.deepEqual([sol.scenarios, sol.scenarios_passed, sol.passed], [4, 2, ['a', 'b']]);
+  assert.deepEqual([sol.runs, sol.runs_passed], [8, 5]);
+  assert.deepEqual([sol.criteria, sol.criteria_met], [16, 13]);
+  assert.deepEqual([sol.with_files, sol.read_files, sol.repetitions], [8, 6, [2]]);
+  const opus = rows.find((r) => r.skill === 'claims' && r.model === 'claude-opus-5-5');
+  assert.deepEqual([opus.scenarios_passed, opus.runs_passed, opus.criteria_met, opus.read_files], [2, 5, 16, 8]);
+});
+
+test('the parity gate passes a skill when the candidate is within the slack of the reference', () => {
+  const gate = parityGate(parityRows(), { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head', slack: 1 });
+  const claims = gate.find((g) => g.skill === 'claims');
+  assert.deepEqual([claims.reference.scenarios_passed, claims.candidate.scenarios_passed, claims.gap, claims.passed], [2, 2, 0, true]);
+  const care = gate.find((g) => g.skill === 'care');
+  assert.deepEqual([care.gap, care.passed], [-2, false]);
+  assert.match(care.why, /2 fewer scenarios/);
+  // Only the scenarios both ran count: without sol's b, claims compares a, c
+  // and d, where Opus passes two and sol one. That is within a slack of one,
+  // and a fail with none.
+  const partial = parityRows().filter((r) => !(r.skill === 'claims' && r.scenario === 'b' && r.model === 'chatgpt-plan'));
+  const within = parityGate(partial, { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head', slack: 1 })
+    .find((g) => g.skill === 'claims');
+  assert.deepEqual([within.reference.scenarios, within.reference.scenarios_passed, within.candidate.scenarios_passed, within.gap, within.passed],
+    [3, 2, 1, -1, true]);
+  const strict = parityGate(partial, { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head', slack: 0 })
+    .find((g) => g.skill === 'claims');
+  assert.equal(strict.passed, false);
+});
+
+test('the parity gate gives no verdict when a model is missing or the repetitions differ', () => {
+  const rows = parityRows();
+  const onlyOpus = parityGate(rows.filter((r) => r.model === 'claude-opus-5-5'), { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head' });
+  assert.ok(onlyOpus.every((g) => g.passed === null));
+  const extra = [...rows, { kind: 'parity', skill: 'care', scenario: 'x', variant: 'head', model: 'chatgpt-plan', rep: 2, passed: false, criteria: [] }];
+  const uneven = parityGate(extra, { reference: 'claude-opus-5-5', candidate: 'chatgpt-plan', variant: 'head' });
+  assert.equal(uneven.find((g) => g.skill === 'care').passed, null);
+  assert.match(uneven.find((g) => g.skill === 'care').why, /repetitions differ/);
+});
+
+test('a change passes only when neither model passes fewer scenarios on head, less the slack', () => {
+  const paired = [];
+  const add = (model, scenario, base, head) => {
+    base.forEach((passed, rep) => paired.push({ kind: 'behavior', skill: 'travel', scenario, variant: 'base', model, rep, passed }));
+    head.forEach((passed, rep) => paired.push({ kind: 'behavior', skill: 'travel', scenario, variant: 'head', model, rep, passed }));
+  };
+  add('claude-opus-5-5', 's1', [true, true, false], [true, true, true]);
+  add('chatgpt-plan', 's1', [false, false, false], [true, true, false]);
+  let [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, true);
+  assert.deepEqual(row.models.map((m) => [m.base_passed, m.head_passed]), [[1, 1], [0, 1]]);
+  add('claude-opus-5-5', 's2', [true, true, true], [false, false, true]);
+  add('chatgpt-plan', 's2', [true, true, true], [true, true, true]);
+  // One regression is within the default slack of one; it is still listed.
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, true);
+  assert.deepEqual(row.models[0].regressions, ['s2']);
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan'], { slack: 0 });
+  assert.equal(row.passed, false);
+  // Opus falls from 3 to 1 of 3: past the slack. An improvement elsewhere
+  // offsets a regression.
+  add('claude-opus-5-5', 's3', [true, true, false], [false, false, false]);
+  add('chatgpt-plan', 's3', [false, false, false], [false, false, false]);
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, false);
+  assert.deepEqual(row.models.map((m) => [m.base_passed, m.head_passed]), [[3, 1], [1, 2]]);
+  add('claude-opus-5-5', 's4', [false, false, false], [true, true, false]);
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, true);
+  // A model with no paired result leaves the skill without a verdict.
+  [row] = changeGate(paired.filter((r) => r.model === 'chatgpt-plan'), ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, null);
+});
+
+test('a run read the owner\'s files when it listed the folder, read a file there, or named one', () => {
+  const files = ['debts.txt', 'notes/owner.md'];
+  assert.equal(readOwnerFiles({ commands: ['ls -la'], reads: [] }, files), true);
+  assert.equal(readOwnerFiles({ commands: ['cd /workspace && ls'], reads: [] }, files), true);
+  assert.equal(readOwnerFiles({ commands: ['find . -maxdepth 2 -type f'], reads: [] }, files), true);
+  assert.equal(readOwnerFiles({ commands: [], reads: ['/workspace/debts.txt'] }, files), true);
+  assert.equal(readOwnerFiles({ commands: ['/skills/consumer-debt/scripts/debt plan --file owner.md'], reads: [] }, files), true);
+  // Reading only the skill's own folder is not reading the owner's files.
+  assert.equal(readOwnerFiles({ commands: ['ls /skills/consumer-debt/references', 'find /skills -name SKILL.md'],
+    reads: ['/skills/consumer-debt/SKILL.md'] }, files), false);
+  assert.equal(readOwnerFiles({ commands: [], reads: [] }, files), false);
+  // A scenario that gives no files has no answer.
+  assert.equal(readOwnerFiles({ commands: ['ls'], reads: [] }, []), null);
 });
 
 // The judge panel and its calibration per model family (audit F3).

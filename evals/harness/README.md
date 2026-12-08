@@ -9,8 +9,9 @@ skill, and no skill import carries it.
 | --- | --- |
 | `run.mjs` | The runner (Node 24, standard library) |
 | `lib.mjs` | Its pure parts: prices, the ledger and ceiling, the case record, checks, the judge's answer, the paired comparison |
-| `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/` |
+| `report.mjs` | A Markdown summary of one or more runs, for `docs/evals/`: paired results, absolute results per model, the parity and change gates |
 | `calibrate.mjs` | The judge's, or judge panel's, agreement with the builder per model family |
+| `rescore.mjs` | Scores an earlier run again from its judges' saved answers under the current rules, with no model call |
 | `models.json` | Models, their providers and routes, list prices with source and date, repetitions, and the worst case per kind of call |
 | `judge.md` | The judge's pinned instructions |
 | `egress/squid.conf` | The egress proxy's allowlist |
@@ -128,6 +129,37 @@ out of its store. A token for this harness must come from a sign-in made for
 the evaluation, under the same custody as a key file. The runner never reads
 the file; only the key proxy and the real-key search hold it.
 
+**The plan through a Comis Gate.** The other way, and the one that needs no
+token at all, is Comis's own Gate on a signed-in plan home (Comis's
+`run.sh gate-serve`, `docs/plan-gate-serve.md` in the Comis repository). The
+Gate keeps the token in its store and refreshes it; the runner runs as the
+Gate's caller command, inside a turn of the plan queue:
+
+```sh
+/home/ubuntu/comis-plan/fifo-run.sh -l <plan lock> -w 14400 -- \
+  env COMIS_PLAN_HOME=<plan home> bash tests/integration/self-driving/run.sh gate-serve \
+    --model gpt-6.2-sol --out <caller folder> -- \
+    node evals/harness/run.mjs ... --plan-lock <plan lock> ...
+```
+
+The runner sees `COMIS_GATE_ENV` and then:
+
+- takes the Gate's `gate.env` as the plan's key file, in place of
+  `chatgpt-plan.env`. That file holds the run's proxy credential and the
+  plan placeholder, both new for each Gate run.
+- mounts the Gate's CA certificate into the key proxy, and connects the key
+  proxy to the Gate's Docker network.
+
+Cases are set up as above. The key proxy puts the Gate's placeholder where
+the token would go and sends the call through the Gate's proxy: a tunnel to
+`api.openai.com:443` that only the Gate's CA may sign, on its own sockets, so
+the egress proxy never sees it. It carries only `POST /v1/responses`, the
+one call the Gate serves. When the Gate answers 429 or 503 (the plan is
+resting or busy), the proxy waits 10, 30, 60 and 120 seconds, trying again
+after each wait. A token and a Gate placeholder together stop the proxy at
+start. The real-key search also looks for the placeholder and the proxy
+credential, and `run.json` records `plan_route: comis-gate`.
+
 ## Scoring
 
 Deterministic `checks` in a scenario decide their criteria first: a command
@@ -137,14 +169,67 @@ file written or not (`wrote`, `not_wrote`), a phrase in the answer or not
 tools, `judge.md`) decides the rest. It must quote the record for every
 criterion it passes, and the quote must be in the record. It may write
 `not in the record` instead for a criterion that is only a prohibition
-(every clause says something is never done, such as "runs no search" or
-"fills, signs and copies no form"), and for a criterion that begins with
+(every clause says something is never done, such as "runs no search",
+"fills, signs and copies no form" or "fills in no court form"), and for a
+criterion that begins with
 "when" or "if" whose condition never came up: the harness refuses that
 marker when the record shows a command the criterion names after "runs" or
 "ran". It never sees the arm or the model. A case passes when every criterion passes. A case that was stopped (time,
 budget), whose fixture setup failed, or whose provider failed is a fail and
 gets no judge call. Only scenarios with a result on both arms are compared;
 the report lists the rest, and the cases refused or not run.
+
+When a scoring rule changes, `rescore.mjs` scores an earlier run again
+without calling a model: it parses each judge's saved answer under the
+current rules, merges the panel and applies the checks, and lists every
+verdict that changed.
+
+```sh
+node evals/harness/rescore.mjs /path/out --out /path/out-rescored
+```
+
+It takes the criteria from `evals/` in the checkout, so it refuses a case
+whose scenario has since gained or lost a criterion. A case that was not
+judged, or whose judge call failed, is copied as it was.
+
+## Parity and the gates
+
+A paired run shows whether a change made one model worse. It cannot show
+that two models do equally well: a skill that fails on one model on both
+arms passes it. So a run also reports absolute results per model, and two
+gates decide.
+
+- `--kind parity` runs one arm, the skill text at `--head`, of the
+  behavior scenarios on every model named. It is scored like a behavior
+  run and needs the two-family judge panel.
+- Every scored row records `read_files`: whether the run listed or read
+  the owner's files, when its scenario gives some (`null` when it gives
+  none).
+- `report.mjs` prints, per skill, model and arm, the scenarios passed (by
+  majority of repetitions), runs passed, criteria met and file reads, and
+  the totals per model. Then it prints two gates.
+
+**The parity gate.** For each skill, on each arm both models ran, the
+candidate passes at least as many scenarios as the reference, less the
+slack. The comparison covers only the scenarios both ran, at the same
+repetitions. A skill one model did not run, or ran at other repetitions,
+gets no verdict. The defaults:
+
+- candidate: `--candidate chatgpt-plan` (gpt-6.2-sol on the ChatGPT plan,
+  the model owners run);
+- reference: `--reference claude-opus-5-5`;
+- slack: `--slack 1`.
+
+**The change gate.** A change to a skill passes only when neither the
+reference nor the candidate falls on it: each passes at least as many
+scenarios on head as on base, less the same slack. The report lists the
+regressions (scenarios that pass on base and fail on head) either way. At
+three repetitions a scenario's majority flips by chance: in the first
+parity run a change that did nothing would have failed about half the
+skills under a rule of no regression at all, and about one in twenty with
+a slack of one (`docs/evals/2026-12-08-gpt-parity.md`). This replaces the
+G rounds' rule (no regression on Sonnet or gpt-6-luna, at most one on
+Haiku) for every skill change from now on.
 
 ## The judge panel
 
@@ -210,6 +295,13 @@ listed as not run, never scored as a fail. Such a run also needs `--plan-lock <f
 caller holds, so it never shares the plan with a Comis campaign. The runner
 refuses to start when it can take that lock itself.
 
+Pi's `openai-responses` provider sends no text verbosity, so the plan
+answers at the provider's default. `--plan-verbosity low|medium|high` has
+the key proxy set `text.verbosity` on each plan call, as Comis sets low for
+its OpenAI workers. It applies to every plan call, the plan judge's too, so
+a run that sets it takes `--judge none` and is judged by a later
+`--rejudge` run without it; `run.json` records it as `plan_text_verbosity`.
+
 ## Running
 
 On a host with Docker, the workbench image and, for keyed models, the key
@@ -232,6 +324,24 @@ On the ChatGPT plan, on the plan host, under its first-come plan queue:
   --ceiling 1 --plan-calls 200 --plan-lock /home/ubuntu/comis-plan/firstmate-run.lock \
   --ledger /path/shared-ledger.jsonl --keys ~/.comis-keys --judge none
 ```
+
+A parity run names both models and the two-family panel; on a host that
+holds both routes, under the plan queue:
+
+```sh
+/home/ubuntu/comis-plan/fifo-run.sh -- node evals/harness/run.mjs --kind parity \
+  --round sol-opus --out /path/out --image comis-eval-workbench:<comis sha> \
+  --models claude-opus-5-5,chatgpt-plan --judge claude-opus-5-5,chatgpt-plan \
+  --head <ref> --repeat 3 --ceiling 190 --plan-calls 2000 \
+  --plan-lock /home/ubuntu/comis-plan/firstmate-run.lock \
+  --ledger /path/shared-ledger.jsonl --keys ~/.comis-keys
+node evals/harness/report.mjs /path/out [--reference claude-opus-5-5] [--candidate chatgpt-plan]
+```
+
+When the models run on different hosts or at different times, run each
+with `--judge none`, judge each folder afterwards with `--rejudge <folder>`
+and the panel, and give `report.mjs` every folder: it reports them
+together.
 
 `--dry-run` lists the cases and their worst-case cost without running
 anything. The local model (`qwen3:4b`) needs no key; the runner starts the
