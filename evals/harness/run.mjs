@@ -294,7 +294,8 @@ function keyedAgent() {
 function planAgent() {
   const agent = join(work, 'agent-plan');
   mkdirSync(agent, { recursive: true });
-  for (const [name, value] of Object.entries(planAgentFiles())) writeFileSync(join(agent, name), JSON.stringify(value, null, 1));
+  const planModels = [...new Set([...models, ...judges].filter(onPlan).map((m) => m.pi_model ?? m.id))];
+  for (const [name, value] of Object.entries(planAgentFiles(planModels))) writeFileSync(join(agent, name), JSON.stringify(value, null, 1));
   spawnSync('chmod', ['-R', 'a+rX', agent]);
   return agent;
 }

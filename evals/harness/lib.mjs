@@ -879,13 +879,30 @@ export const PLAN_PLACEHOLDER = 'comis-eval-plan-the-key-proxy-holds-the-sign-in
 // 2100-01-01: far from Pi's five-minute refresh window.
 const PLAN_PLACEHOLDER_EXPIRES = 4102444800000;
 
+// Pi's openai settings for the plan, as Comis writes them for its plan runs
+// (Comis's tests/integration/self-driving/scenarios/plan-chief-turn.mjs):
+// no mid-conversation system messages, tool additions or tool search, whose
+// input items the plan's Gate refuses ("Unqualified input[].type"), no long
+// cache retention and no mid-conversation effort; each plan model with the
+// plan's output bound and text input.
+export const PLAN_OPENAI_COMPAT = {
+  supportsLongCacheRetention: false, supportsMidConvoEffort: false, supportsMidConvoSystemMessages: false,
+  supportsAdditionalTools: false, supportsToolSearch: false,
+};
+export const PLAN_BOUND = 128000;
+
 // Pi's agent folder for plan cases, as Comis's workbench delivers the plan:
 // a stored openai sign-in in auth.json with the placeholder, no refresh grant
 // and no client ID, so Pi never refreshes; openai keeps its own base URL,
-// which the case reaches through the key proxy's tunnel.
-export function planAgentFiles() {
+// which the case reaches through the key proxy's tunnel, and takes Comis's
+// plan settings for the run's plan models.
+export function planAgentFiles(planModels = ['gpt-6.2-sol']) {
   return {
-    'models.json': { providers: { anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' } } },
+    'models.json': { providers: {
+      anthropic: { baseUrl: 'http://keyproxy:8080/anthropic' },
+      openai: { compat: { ...PLAN_OPENAI_COMPAT },
+        modelOverrides: Object.fromEntries(planModels.map((id) => [id, { maxTokens: PLAN_BOUND, input: ['text'] }])) },
+    } },
     'auth.json': { openai: { type: 'oauth', access: PLAN_PLACEHOLDER, refresh: '', expires: PLAN_PLACEHOLDER_EXPIRES } },
   };
 }

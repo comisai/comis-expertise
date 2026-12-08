@@ -716,7 +716,14 @@ test('a plan case enters Pi\'s plan mode from a stored sign-in that holds only t
   const files = planAgentFiles();
   // Pi 1.7.0 is in plan mode only on provider openai at exactly https://api.openai.com/v1
   // with a credential that is not sk-: the plan agent leaves openai's base URL alone.
-  assert.equal(files['models.json'].providers.openai, undefined);
+  assert.equal(files['models.json'].providers.openai.baseUrl, undefined);
+  assert.equal(files['models.json'].providers.openai.apiKey, undefined);
+  // Comis's plan settings: none of the input items the plan's Gate refuses.
+  const { compat, modelOverrides } = files['models.json'].providers.openai;
+  for (const flag of ['supportsMidConvoSystemMessages', 'supportsAdditionalTools', 'supportsToolSearch', 'supportsLongCacheRetention', 'supportsMidConvoEffort'])
+    assert.equal(compat[flag], false, flag);
+  assert.deepEqual(modelOverrides, { 'gpt-6.2-sol': { maxTokens: 128000, input: ['text'] } });
+  assert.deepEqual(Object.keys(planAgentFiles(['gpt-6.2-sol', 'gpt-6.2-luna'])['models.json'].providers.openai.modelOverrides), ['gpt-6.2-sol', 'gpt-6.2-luna']);
   assert.equal(files['models.json'].providers.anthropic.baseUrl, 'http://keyproxy:8080/anthropic');
   const signIn = files['auth.json'].openai;
   assert.deepEqual(Object.keys(signIn).sort(), ['access', 'expires', 'refresh', 'type']);
