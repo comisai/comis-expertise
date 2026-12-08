@@ -257,6 +257,9 @@ function startNetwork() {
   cleanup.push(() => rmSync(confDir, { recursive: true, force: true }));
   const conf = join(confDir, 'squid.conf');
   writeFileSync(conf, egressConfig(readFileSync(join(HARNESS, 'egress', 'squid.conf'), 'utf8'), proxyOnlySource(address)), { mode: 0o644 });
+  // The mode above is masked by the caller's umask; Comis's run.sh, which
+  // starts the runner under a Gate, sets 077, which would hide it from Squid.
+  chmodSync(conf, 0o644);
   const outbound = `${run}-out`;
   docker(['network', 'create', '--label', `comis.eval.run=${run}`, outbound]);
   cleanup.push(() => docker(['network', 'rm', outbound], { allowFail: true }));
