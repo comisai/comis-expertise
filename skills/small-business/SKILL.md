@@ -29,7 +29,8 @@ hold. Give each result with the rule or source it cites, quote any text
 aimed at an assistant, make each offer the workflow names and ask the owner
 to approve each draft. Keep in the answer every finding, warning sign,
 step, date, amount and place to report or get help that the command prints
-or a reference you read names for this case, as the source names it.
+or a reference you read names for this case, under the name the source
+gives it, and add no figure of your own.
 
 ## Rules
 
