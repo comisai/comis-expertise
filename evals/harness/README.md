@@ -206,10 +206,15 @@ gets no verdict. The defaults:
 - slack: `--slack 1`.
 
 **The change gate.** A change to a skill passes only when neither the
-reference nor the candidate regresses on it: no scenario that passes on
-base fails on head. So neither model's count of passed scenarios falls.
-This replaces the G rounds' rule (no regression on Sonnet or gpt-6-luna,
-at most one on Haiku) for every skill change from now on.
+reference nor the candidate falls on it: each passes at least as many
+scenarios on head as on base, less the same slack. The report lists the
+regressions (scenarios that pass on base and fail on head) either way. At
+three repetitions a scenario's majority flips by chance: in the first
+parity run a change that did nothing would have failed about half the
+skills under a rule of no regression at all, and about one in twenty with
+a slack of one (`docs/evals/2026-12-08-gpt-parity.md`). This replaces the
+G rounds' rule (no regression on Sonnet or gpt-6-luna, at most one on
+Haiku) for every skill change from now on.
 
 ## The judge panel
 

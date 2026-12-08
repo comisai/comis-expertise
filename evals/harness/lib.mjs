@@ -693,17 +693,21 @@ export function parityGate(results, { reference, candidate, variant, slack = 1 }
 }
 
 // The change gate: a change to a skill passes only when no model in the
-// list regresses on it (a scenario that passes on base and fails on head),
-// so neither model's count of passed scenarios falls. A model with no
-// paired result for the skill leaves it without a verdict (null).
-export function changeGate(results, models) {
+// list falls on it: its count of passed scenarios on head is at least its
+// count on base less the slack. At three repetitions a scenario's majority
+// flips by chance often enough that a change that does nothing would fail
+// about half the skills if one regression failed it; a slack of one brings
+// that to about one in twenty (docs/evals/2026-12-08-gpt-parity.md). The
+// regressions are listed either way. A model with no paired result for the
+// skill leaves it without a verdict (null).
+export function changeGate(results, models, { slack = 1 } = {}) {
   const rows = compare(results);
   const skills = [...new Set(results.map((r) => r.skill))].sort();
   return skills.map((skill) => {
     const per = models.map((model) => {
       const row = rows.find((x) => x.skill === skill && x.model === model);
       if (!row || !row.scenarios) return { model, passed: null, regressions: [], base_passed: 0, head_passed: 0, scenarios: 0 };
-      return { model, passed: row.regressions.length === 0, regressions: row.regressions,
+      return { model, passed: row.head_passed >= row.base_passed - slack, regressions: row.regressions,
         base_passed: row.base_passed, head_passed: row.head_passed, scenarios: row.scenarios };
     });
     const passed = per.some((p) => p.passed === false) ? false : per.every((p) => p.passed === true) ? true : null;

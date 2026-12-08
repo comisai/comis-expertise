@@ -9,9 +9,9 @@
 // per model under test, the absolute results of every model, the parity
 // gate (the candidate model against the reference model, by default
 // chatgpt-plan, gpt-6.2-sol on the ChatGPT plan, against claude-opus-5-5),
-// the change gate (no regression on
-// either of them), routing accuracy, and the spend in the ledger. It names
-// no key and copies no raw record.
+// the change gate (neither of them passes fewer scenarios on head than on
+// base, less the slack), routing accuracy, and the spend in the ledger. It
+// names no key and copies no raw record.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -127,9 +127,9 @@ if (scored.length) {
   // The change gate: no regression on either model, for paired runs.
   const gateModels = [reference, candidate].filter((m) => behavior.some((r) => r.model === m));
   if (gateModels.length) {
-    const gate = changeGate(behavior, [reference, candidate]);
+    const gate = changeGate(behavior, [reference, candidate], { slack });
     out.push('### Change gate', '',
-      `A change to a skill passes only when neither \`${reference}\` nor \`${candidate}\` regresses on it (passes on base, fails on head), so neither model's count falls.`, '',
+      `A change to a skill passes only when neither \`${reference}\` nor \`${candidate}\` passes fewer scenarios on head than on base less ${slack}. Regressions are the scenarios that pass on base and fail on head.`, '',
       `| Skill | ${reference} base → head | ${candidate} base → head | Verdict |`, '| --- | --- | --- | --- |');
     for (const row of gate) {
       const cell = (m) => (m.passed === null ? 'not run' : `${m.base_passed} → ${m.head_passed} of ${m.scenarios}${m.regressions.length ? `; regressed: ${m.regressions.join(', ')}` : ''}`);

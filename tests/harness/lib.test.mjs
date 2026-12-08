@@ -946,7 +946,7 @@ test('the parity gate gives no verdict when a model is missing or the repetition
   assert.match(uneven.find((g) => g.skill === 'care').why, /repetitions differ/);
 });
 
-test('a change passes only when neither model regresses', () => {
+test('a change passes only when neither model passes fewer scenarios on head, less the slack', () => {
   const paired = [];
   const add = (model, scenario, base, head) => {
     base.forEach((passed, rep) => paired.push({ kind: 'behavior', skill: 'travel', scenario, variant: 'base', model, rep, passed }));
@@ -959,9 +959,22 @@ test('a change passes only when neither model regresses', () => {
   assert.deepEqual(row.models.map((m) => [m.base_passed, m.head_passed]), [[1, 1], [0, 1]]);
   add('claude-opus-5-5', 's2', [true, true, true], [false, false, true]);
   add('chatgpt-plan', 's2', [true, true, true], [true, true, true]);
+  // One regression is within the default slack of one; it is still listed.
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, true);
+  assert.deepEqual(row.models[0].regressions, ['s2']);
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan'], { slack: 0 });
+  assert.equal(row.passed, false);
+  // Opus falls from 3 to 1 of 3: past the slack. An improvement elsewhere
+  // offsets a regression.
+  add('claude-opus-5-5', 's3', [true, true, false], [false, false, false]);
+  add('chatgpt-plan', 's3', [false, false, false], [false, false, false]);
   [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
   assert.equal(row.passed, false);
-  assert.deepEqual(row.models[0].regressions, ['s2']);
+  assert.deepEqual(row.models.map((m) => [m.base_passed, m.head_passed]), [[3, 1], [1, 2]]);
+  add('claude-opus-5-5', 's4', [false, false, false], [true, true, false]);
+  [row] = changeGate(paired, ['claude-opus-5-5', 'chatgpt-plan']);
+  assert.equal(row.passed, true);
   // A model with no paired result leaves the skill without a verdict.
   [row] = changeGate(paired.filter((r) => r.model === 'chatgpt-plan'), ['claude-opus-5-5', 'chatgpt-plan']);
   assert.equal(row.passed, null);

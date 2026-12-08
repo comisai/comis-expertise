@@ -92,7 +92,7 @@ output; every import finding listed and explained.
   two gates, which replace the G rule for every skill change:
   - **change gate:** a change passes only when neither `chatgpt-plan`
     (gpt-6.2-sol on the ChatGPT plan, the model owners run) nor
-    `claude-opus-5-5` regresses;
+    `claude-opus-5-5` passes fewer scenarios with it, less one;
   - **parity gate:** `chatgpt-plan` passes at least Opus's scenario count
     less one, per skill.
 
