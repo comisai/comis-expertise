@@ -968,7 +968,7 @@ export function planTlsSteps(root, label) {
 // one that reaches the egress proxy. A plan run also gives it the folder
 // with its api.openai.com certificate and key, and a run a Comis Gate serves
 // the plan to, the Gate's CA certificate.
-export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null, gateCa = null }) {
+export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null, gateCa = null, planVerbosity = null }) {
   return ['run', '-d', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network, '--network-alias', 'keyproxy',
     '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=16m', '--user', '1000:1000', '--cap-drop', 'ALL',
     '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
@@ -981,6 +981,7 @@ export function keyproxyArgs({ name, run, network, image, harness, keyFiles, pla
     '-e', 'KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', '-e', 'KEYPROXY_UPSTREAM_ANTHROPIC=', '-e', 'KEYPROXY_UPSTREAM_OPENAI=',
     '-e', `KEYPROXY_PLAN_TLS=${planTls ? '/keyproxy-tls' : ''}`,
     '-e', `KEYPROXY_PLAN_GATE_CA=${gateCa ? '/keyproxy-gate/ca.pem' : ''}`, '-e', 'KEYPROXY_GATE_RETRY_WAITS=',
+    '-e', `KEYPROXY_PLAN_TEXT_VERBOSITY=${planVerbosity ?? ''}`,
     '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
     '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
 }

@@ -131,6 +131,24 @@ if (PLAN.key) {
       : 'plan sign-in has expired\n');
 }
 
+// A run may set the text verbosity of the plan's responses calls (low,
+// medium or high), which Pi's openai-responses provider never sends; Comis
+// sends low for its OpenAI workers. It applies to every plan call, so a run
+// that sets it judges its cases in a later --rejudge run without it.
+const PLAN_VERBOSITY = process.env.KEYPROXY_PLAN_TEXT_VERBOSITY || '';
+if (PLAN_VERBOSITY && !['low', 'medium', 'high'].includes(PLAN_VERBOSITY)) {
+  process.stdout.write('refused to start: KEYPROXY_PLAN_TEXT_VERBOSITY is low, medium or high\n');
+  process.exit(2);
+}
+if (PLAN_VERBOSITY) process.stdout.write(`plan text verbosity ${PLAN_VERBOSITY}\n`);
+function withVerbosity(body) {
+  try {
+    const request = JSON.parse(body.toString('utf8'));
+    request.text = { ...(request.text ?? {}), verbosity: PLAN_VERBOSITY };
+    return Buffer.from(JSON.stringify(request));
+  } catch { return body; }
+}
+
 // Request headers that may go on to a provider, and query keys.
 const FORWARDED = new Set(['content-type', 'accept', 'anthropic-version', 'anthropic-beta', 'openai-beta', 'user-agent']);
 const QUERY = new Set(['beta', 'limit', 'after_id', 'before_id']);
@@ -225,7 +243,8 @@ async function forward(req, res, { name, provider, path, label, url, allowed }) 
   const query = new URLSearchParams();
   for (const [name, value] of url.searchParams) if (QUERY.has(name)) query.append(name, value);
   let answer;
-  const body = req.method === 'POST' ? Buffer.concat(chunks) : undefined;
+  let body = req.method === 'POST' ? Buffer.concat(chunks) : undefined;
+  if (body && provider === PLAN && PLAN_VERBOSITY && path === '/v1/responses') body = withVerbosity(body);
   try {
     answer = provider.gate
       ? await gateCallRetrying(provider.gate, { method: req.method, target: `${path}${query.size ? `?${query}` : ''}`, headers, body }, label)

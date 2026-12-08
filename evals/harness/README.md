@@ -275,6 +275,13 @@ listed as not run, never scored as a fail. Such a run also needs `--plan-lock <f
 caller holds, so it never shares the plan with a Comis campaign. The runner
 refuses to start when it can take that lock itself.
 
+Pi's `openai-responses` provider sends no text verbosity, so the plan
+answers at the provider's default. `--plan-verbosity low|medium|high` has
+the key proxy set `text.verbosity` on each plan call, as Comis sets low for
+its OpenAI workers. It applies to every plan call, the plan judge's too, so
+a run that sets it takes `--judge none` and is judged by a later
+`--rejudge` run without it; `run.json` records it as `plan_text_verbosity`.
+
 ## Running
 
 On a host with Docker, the workbench image and, for keyed models, the key

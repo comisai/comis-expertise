@@ -56,7 +56,7 @@ const { values: opts } = parseArgs({
     ledger: { type: 'string' }, keys: { type: 'string', default: join(homedir(), '.comis-keys') },
     concurrency: { type: 'string', default: '2' }, timeout: { type: 'string' }, 'dry-run': { type: 'boolean', default: false },
     rejudge: { type: 'string' }, cases: { type: 'string' },
-    'plan-calls': { type: 'string' }, 'plan-lock': { type: 'string' },
+    'plan-calls': { type: 'string' }, 'plan-lock': { type: 'string' }, 'plan-verbosity': { type: 'string' },
   },
 });
 
@@ -100,6 +100,14 @@ for (const model of [...models, ...judges])
 const onPlan = (model) => Boolean(model && ROUTES[routeOf(model)]?.plan);
 const planRun = models.some(onPlan) || judges.some(onPlan);
 const planCap = planRun ? Number(opts['plan-calls']) : null;
+// The plan's text verbosity, set by the key proxy on every plan call: only
+// for a run whose judges are not on the plan, which a later --rejudge judges.
+const planVerbosity = opts['plan-verbosity'] ?? null;
+if (planVerbosity !== null) {
+  if (!['low', 'medium', 'high'].includes(planVerbosity)) die('--plan-verbosity is low, medium or high.');
+  if (!models.some(onPlan)) die('--plan-verbosity sets the plan\'s calls; no model of this run is on the plan.');
+  if (judges.some(onPlan)) die('--plan-verbosity would also set the plan judge\'s calls: run with --judge none and judge with --rejudge.');
+}
 
 // Whether the caller holds the plan lock: flock cannot take it here.
 function lockHeld(file) {
@@ -244,7 +252,7 @@ function startNetwork() {
   const gate = planRun && gateEnv ? { ca: process.env.COMIS_GATE_CA, network: process.env.COMIS_GATE_NETWORK } : null;
   if (gate && (!gate.ca || !existsSync(gate.ca) || !gate.network)) throw new Error('COMIS_GATE_ENV is set, but the Gate\'s CA or network is not.');
   docker(keyproxyArgs({ name: `${run}-keyproxy`, run, network, image: opts.image, harness: HARNESS, keyFiles,
-    planTls: plan?.tlsDir ?? null, gateCa: gate?.ca ?? null }));
+    planTls: plan?.tlsDir ?? null, gateCa: gate?.ca ?? null, planVerbosity }));
   cleanup.push(() => docker(['rm', '-f', `${run}-keyproxy`], { allowFail: true }));
   // The Gate serves only callers on its own network: the key proxy joins it.
   if (gate) docker(['network', 'connect', gate.network, `${run}-keyproxy`]);
@@ -677,6 +685,7 @@ async function main() {
     routes: Object.fromEntries([...models, ...judges].map((m) => [m.id, routeOf(m)])),
     plan_calls: planCap, plan_calls_before: planRun ? planCallCount(ledger.entries()) : null,
     plan_route: planRun ? (gateEnv ? 'comis-gate' : 'token') : null,
+    plan_text_verbosity: planRun ? planVerbosity : null,
   };
   writeFileSync(join(out, 'run.json'), JSON.stringify(meta, null, 1));
   if (meta.pi_version !== PI_VERSION) throw new Error(`The image's Pi is ${meta.pi_version}; the workbench pins ${PI_VERSION}.`);

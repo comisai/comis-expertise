@@ -445,6 +445,28 @@ test('through the Gate, a resting or busy plan is tried again, and a wrong crede
   assert.ok(!bad.output().includes('FAKE'), bad.output());
 });
 
+test('a run\'s plan text verbosity is set on each responses call, and only low, medium or high starts', { skip: !hasOpenssl }, async (t) => {
+  const { runTls, gateTls } = twoTls(t);
+  const up = await upstream();
+  t.after(() => up.server.close());
+  const gate = await fakeGate(gateTls);
+  t.after(() => gate.server.close());
+  const p = await proxy(gateEnv(up, runTls, gateTls, gate, { KEYPROXY_PLAN_TEXT_VERBOSITY: 'high' }));
+  t.after(() => p.child.kill());
+  assert.ok(p.port, p.output());
+  assert.match(p.output(), /plan text verbosity high/);
+  const body = '{"stream":true,"text":{"format":{"type":"text"},"verbosity":"low"},"input":"é"}';
+  const answer = await viaTunnel(p.port, { ca: runTls.ca, headers: { authorization: `Bearer ${PLAN_PLACEHOLDER}` }, body });
+  assert.equal(answer.status, 200, answer.head);
+  const sent = JSON.parse(gate.seen.calls[0].body);
+  assert.deepEqual(sent.text, { format: { type: 'text' }, verbosity: 'high' });
+  assert.equal(sent.input, 'é');
+  assert.equal(Number(gate.seen.calls[0].headers['content-length']), Buffer.byteLength(gate.seen.calls[0].body));
+  const bad = await proxy(gateEnv(up, runTls, gateTls, gate, { KEYPROXY_PLAN_TEXT_VERBOSITY: 'max' }));
+  t.after(() => bad.child.kill());
+  assert.match(bad.output(), /refused to start: KEYPROXY_PLAN_TEXT_VERBOSITY is low, medium or high/);
+});
+
 test('the plan has one route: a token and a Gate placeholder together, or a placeholder without the Gate, stop the proxy', { skip: !hasOpenssl }, async (t) => {
   const { runTls, gateTls } = twoTls(t);
   const up = await upstream();

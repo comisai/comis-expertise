@@ -758,6 +758,11 @@ test('the key proxy gets the plan\'s TLS folder after the key files, and a blank
   const plain = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/openai.env'] });
   assert.ok(plain.includes('KEYPROXY_PLAN_TLS='));
   assert.ok(!plain.some((a) => /keyproxy-tls/.test(a)));
+  // The plan's text verbosity, also after the key files: blank unless the run sets it.
+  assert.ok(plain.includes('KEYPROXY_PLAN_TEXT_VERBOSITY='));
+  const loud = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/anthropic.env'], planVerbosity: 'medium' });
+  assert.ok(loud.indexOf('KEYPROXY_PLAN_TEXT_VERBOSITY=medium') > loud.lastIndexOf('--env-file'));
 });
 
 test('the run mints a CA and a certificate for api.openai.com, and keeps no CA key', { skip: !spawnSync('openssl', ['version']).stdout }, async () => {
