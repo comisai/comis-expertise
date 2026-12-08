@@ -688,6 +688,28 @@ test('the plan model is gpt-6.2-sol on Pi\'s openai provider, at no charge per c
 test('a run passes the key file of every route it uses, once', () => {
   assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }, { id: 's', ...sonnet }, planModel], '/k'), ['/k/anthropic.env', '/k/chatgpt-plan.env']);
   assert.deepEqual(runKeyFiles([{ id: 'q', ...models.models['qwen3:4b'] }], '/k'), []);
+  // A run a Comis Gate serves the plan to takes the plan's file from the Gate.
+  assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }, planModel], '/k', { gateEnv: '/gate/caller/gate.env' }),
+    ['/k/anthropic.env', '/gate/caller/gate.env']);
+  assert.deepEqual(runKeyFiles([{ id: 'h', ...haiku }], '/k', { gateEnv: '/gate/caller/gate.env' }), ['/k/anthropic.env']);
+});
+
+test('the Gate\'s CA reaches the key proxy after the key files, so gate.env cannot point it elsewhere', () => {
+  const args = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h',
+    keyFiles: ['/keys/anthropic.env', '/gate/caller/gate.env'], planTls: '/run/plan-tls', gateCa: '/gate/caller/gate-ca.pem' });
+  assert.ok(args.includes('type=bind,source=/gate/caller/gate-ca.pem,target=/keyproxy-gate/ca.pem,readonly'));
+  assert.ok(args.indexOf('KEYPROXY_PLAN_GATE_CA=/keyproxy-gate/ca.pem') > args.lastIndexOf('--env-file'));
+  assert.ok(args.indexOf('KEYPROXY_GATE_RETRY_WAITS=') > args.lastIndexOf('--env-file'));
+  const plain = keyproxyArgs({ name: 'kp', run: 'r', network: 'n', image: 'img', harness: '/h', keyFiles: ['/keys/anthropic.env'] });
+  assert.ok(plain.includes('KEYPROXY_PLAN_GATE_CA='));
+  assert.ok(!plain.some((a) => /keyproxy-gate\//.test(a)));
+});
+
+test('the real-key search also looks for the Gate\'s placeholder and proxy credential', () => {
+  const search = (texts, env) => spawnSync('node', ['-e', KEY_COMPARE_SCRIPT], {
+    input: JSON.stringify(texts), env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+  const env = { COMIS_PLAN_PLACEHOLDER: 'FAKE-gate-placeholder-0000000000', COMIS_GATE_NETWORK_PROXY: 'http://comis:FAKE-gate-credential-0000@172.30.0.2:8080' };
+  assert.equal(search(['a FAKE-gate-placeholder-0000000000 b', 'x FAKE-gate-credential-0000 y', 'clean'], env).stdout.trim(), '[true,true,false]');
 });
 
 test('a plan case enters Pi\'s plan mode from a stored sign-in that holds only the placeholder', () => {

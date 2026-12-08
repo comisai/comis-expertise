@@ -241,9 +241,13 @@ function startNetwork() {
   if (!models.some((m) => !m.keyless) && !judges.length) return;
   const keyFiles = allKeyFiles();
   for (const file of keyFiles) if (!existsSync(file)) throw new Error(`No key file ${file.split('/').pop()} in ${opts.keys}.`);
+  const gate = planRun && gateEnv ? { ca: process.env.COMIS_GATE_CA, network: process.env.COMIS_GATE_NETWORK } : null;
+  if (gate && (!gate.ca || !existsSync(gate.ca) || !gate.network)) throw new Error('COMIS_GATE_ENV is set, but the Gate\'s CA or network is not.');
   docker(keyproxyArgs({ name: `${run}-keyproxy`, run, network, image: opts.image, harness: HARNESS, keyFiles,
-    planTls: plan?.tlsDir ?? null }));
+    planTls: plan?.tlsDir ?? null, gateCa: gate?.ca ?? null }));
   cleanup.push(() => docker(['rm', '-f', `${run}-keyproxy`], { allowFail: true }));
+  // The Gate serves only callers on its own network: the key proxy joins it.
+  if (gate) docker(['network', 'connect', gate.network, `${run}-keyproxy`]);
   const address = docker(['inspect', '--format', `{{(index .NetworkSettings.Networks "${network}").IPAddress}}`, `${run}-keyproxy`]);
   // Squid runs as its own user, which may not traverse the output folder or
   // a TMPDIR under a home folder, so its config sits in a folder under /tmp
@@ -482,7 +486,11 @@ const spentNow = () => ledger.total() + [...budgets.values()].reduce((sum, b) =>
 
 // Every key file of the run: the case models' and the judges', the plan
 // sign-in's included.
-const allKeyFiles = () => runKeyFiles([...models, ...judges], opts.keys);
+// A run a Comis Gate serves the plan to (Comis's run.sh gate-serve, which
+// starts this runner as its caller) has the Gate's variables in its
+// environment; COMIS_GATE_ENV names their file.
+const gateEnv = process.env.COMIS_GATE_ENV || null;
+const allKeyFiles = () => runKeyFiles([...models, ...judges], opts.keys, { gateEnv: planRun ? gateEnv : null });
 // Set once a case meets an expired plan sign-in: no plan case starts after it.
 let planSignInExpired = false;
 const PLAN_EXPIRED_NOTE = 'the plan sign-in expired: not run, not scored';
@@ -664,6 +672,7 @@ async function main() {
     worst_case_usd: worstTotal,
     routes: Object.fromEntries([...models, ...judges].map((m) => [m.id, routeOf(m)])),
     plan_calls: planCap, plan_calls_before: planRun ? planCallCount(ledger.entries()) : null,
+    plan_route: planRun ? (gateEnv ? 'comis-gate' : 'token') : null,
   };
   writeFileSync(join(out, 'run.json'), JSON.stringify(meta, null, 1));
   if (meta.pi_version !== PI_VERSION) throw new Error(`The image's Pi is ${meta.pi_version}; the workbench pins ${PI_VERSION}.`);

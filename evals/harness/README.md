@@ -128,6 +128,37 @@ out of its store. A token for this harness must come from a sign-in made for
 the evaluation, under the same custody as a key file. The runner never reads
 the file; only the key proxy and the real-key search hold it.
 
+**The plan through a Comis Gate.** The other way, and the one that needs no
+token at all, is Comis's own Gate on a signed-in plan home (Comis's
+`run.sh gate-serve`, `docs/plan-gate-serve.md` in the Comis repository). The
+Gate keeps the token in its store and refreshes it; the runner runs as the
+Gate's caller command, inside a turn of the plan queue:
+
+```sh
+/home/ubuntu/comis-plan/fifo-run.sh -l <plan lock> -w 14400 -- \
+  env COMIS_PLAN_HOME=<plan home> bash tests/integration/self-driving/run.sh gate-serve \
+    --model gpt-6.2-sol --out <caller folder> -- \
+    node evals/harness/run.mjs ... --plan-lock <plan lock> ...
+```
+
+The runner sees `COMIS_GATE_ENV` and then:
+
+- takes the Gate's `gate.env` as the plan's key file, in place of
+  `chatgpt-plan.env`. That file holds the run's proxy credential and the
+  plan placeholder, both new for each Gate run.
+- mounts the Gate's CA certificate into the key proxy, and connects the key
+  proxy to the Gate's Docker network.
+
+Cases are set up as above. The key proxy puts the Gate's placeholder where
+the token would go and sends the call through the Gate's proxy: a tunnel to
+`api.openai.com:443` that only the Gate's CA may sign, on its own sockets, so
+the egress proxy never sees it. It carries only `POST /v1/responses`, the
+one call the Gate serves. When the Gate answers 429 or 503 (the plan is
+resting or busy), the proxy waits 10, 30, 60 and 120 seconds, trying again
+after each wait. A token and a Gate placeholder together stop the proxy at
+start. The real-key search also looks for the placeholder and the proxy
+credential, and `run.json` records `plan_route: comis-gate`.
+
 ## Scoring
 
 Deterministic `checks` in a scenario decide their criteria first: a command

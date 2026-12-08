@@ -98,10 +98,16 @@ export function routeOf(model) {
   return model.keyless ? null : model.route ?? model.provider;
 }
 
-// Every key file a run's models (the judge included) need, once each.
-export function runKeyFiles(runModels, keysDir) {
-  return [...new Set(runModels.filter((m) => !m.keyless).map((m) => ROUTES[routeOf(m)]?.key_file ?? m.key_file))]
-    .map((file) => join(resolve(keysDir), file));
+// Every key file a run's models (the judge included) need, once each. A run
+// that a Comis Gate serves the plan to (Comis's run.sh gate-serve) takes the
+// plan's file from the Gate: its gate.env holds the run's proxy credential
+// and placeholder, never the plan's token.
+export function runKeyFiles(runModels, keysDir, { gateEnv = null } = {}) {
+  return [...new Set(runModels.filter((m) => !m.keyless).map((m) => {
+    const route = ROUTES[routeOf(m)];
+    if (route?.plan && gateEnv) return resolve(gateEnv);
+    return join(resolve(keysDir), route?.key_file ?? m.key_file);
+  }))];
 }
 
 // Key-shaped strings never reach a record, a report or a log.
@@ -220,8 +226,11 @@ export const KEY_COMPARE_SCRIPT = `
 let input = '';
 process.stdin.on('data', (d) => { input += d; });
 process.stdin.on('end', () => {
+  let gatePassword = '';
+  try { gatePassword = decodeURIComponent(new URL(process.env.COMIS_GATE_NETWORK_PROXY ?? '').password); } catch {}
   const keys = [process.env.ANTHROPIC_API_KEY, process.env.ANTHROPIC_AUTH_TOKEN, process.env.OPENAI_API_KEY,
-    process.env.CHATGPT_PLAN_ACCESS_TOKEN].filter((k) => typeof k === 'string' && k.length >= 8);
+    process.env.CHATGPT_PLAN_ACCESS_TOKEN, process.env.COMIS_PLAN_PLACEHOLDER, gatePassword]
+    .filter((k) => typeof k === 'string' && k.length >= 8);
   const texts = JSON.parse(input);
   process.stdout.write(JSON.stringify(texts.map((t) => (keys.length ? keys.some((k) => String(t).includes(k)) : null))) + '\\n');
 });`;
@@ -940,18 +949,21 @@ export function planTlsSteps(root, label) {
 // The docker run arguments of the key proxy: the only container that holds
 // the provider keys and the plan sign-in, through --env-file, and the only
 // one that reaches the egress proxy. A plan run also gives it the folder
-// with its api.openai.com certificate and key.
-export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null }) {
+// with its api.openai.com certificate and key, and a run a Comis Gate serves
+// the plan to, the Gate's CA certificate.
+export function keyproxyArgs({ name, run, network, image, harness, keyFiles, planTls = null, gateCa = null }) {
   return ['run', '-d', '--name', name, '--label', `comis.eval.run=${run}`, '--network', network, '--network-alias', 'keyproxy',
     '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,size=16m', '--user', '1000:1000', '--cap-drop', 'ALL',
     '--security-opt', 'no-new-privileges', '--pids-limit', '64', '--memory', '256m',
     '--mount', `type=bind,source=${join(harness, 'keyproxy')},target=/keyproxy,readonly`,
     ...(planTls ? ['--mount', `type=bind,source=${planTls},target=/keyproxy-tls,readonly`] : []),
+    ...(gateCa ? ['--mount', `type=bind,source=${gateCa},target=/keyproxy-gate/ca.pem,readonly`] : []),
     ...keyFiles.flatMap((file) => ['--env-file', file]),
     // After the key files, so a key file cannot set them: the proxy's own
     // default upstreams, no test override, and the run's own TLS folder.
     '-e', 'KEYPROXY_ALLOW_UNSAFE_UPSTREAM=', '-e', 'KEYPROXY_UPSTREAM_ANTHROPIC=', '-e', 'KEYPROXY_UPSTREAM_OPENAI=',
     '-e', `KEYPROXY_PLAN_TLS=${planTls ? '/keyproxy-tls' : ''}`,
+    '-e', `KEYPROXY_PLAN_GATE_CA=${gateCa ? '/keyproxy-gate/ca.pem' : ''}`, '-e', 'KEYPROXY_GATE_RETRY_WAITS=',
     '-e', 'HTTPS_PROXY=http://egress:3128', '-e', 'NODE_USE_ENV_PROXY=1', '-e', 'KEYPROXY_PORT=8080',
     '--entrypoint', 'node', image, '/keyproxy/proxy.mjs'];
 }
