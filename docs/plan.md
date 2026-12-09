@@ -82,6 +82,31 @@ output; every import finding listed and explained.
   A paired behavior evaluation passed for every one of the 21 (G.1 to G.5
   reports in `docs/evals/`, summed up in
   `docs/evals/2026-11-30-close.md`).
+- Parity across model families. The paired rule compared each model with
+  itself. Across models, gpt-6-luna passed 11% of runs and Claude 27% to
+  44%, mostly because luna did not read the owner's files
+  (`docs/evals/2026-12-07-parity-diagnosis.md`). The 21 skills now open
+  with one paragraph, the same for every model: read the owner's files and
+  what the skill has saved first, ask only for what is missing, and answer
+  in full. The harness gained a parity run, absolute rates per model and
+  two gates, which replace the G rule for every skill change:
+  - **change gate:** a change passes only when neither `chatgpt-plan`
+    (gpt-6.2-sol on the ChatGPT plan, the model owners run) nor
+    `claude-opus-5-5` passes fewer scenarios with it, less one;
+  - **parity gate:** `chatgpt-plan` passes at least Opus's scenario count
+    less one, per skill.
+
+  The judge is the two-family panel. `tools/check` warns above 120 lines.
+- The parity run (`docs/evals/2026-12-08-gpt-parity.md`). The paragraph
+  lifted gpt-6.2-sol on the ChatGPT plan from 17% to 26% of runs. Two more
+  sentences followed, each passing the change gate before it shipped:
+  - every item the command prints or a reference names, in all 21 skills;
+  - the skill's reason when the model declines, and the workflow's offer as
+    it words it, in 18.
+
+  On the shipped text sol passes 32% of runs and Opus 47%. The parity gate
+  passes on 14 of 21 skills. `evals/harness/rescore.mjs` scores a run
+  again from its judges' saved answers.
 - The `job-search` skill, adapted from ai-job-search and career-ops after the
   research in [research/job-search-and-expert-agent-repos.md](research/job-search-and-expert-agent-repos.md),
   with 18 unit tests, a live read of all ten board types and seven feeds,
@@ -89,6 +114,10 @@ output; every import finding listed and explained.
 
 ### 2. Prove it on a real stack (next)
 
+0. Close the parity gate on the 7 skills where it still fails
+   (consumer-debt, homeowner, legal-self-help, personal-finance,
+   small-business, tax-credits, travel). Each revision must pass the change
+   gate on both models. The next steps are in the report's Next section.
 1. Publish the repository. The owner chooses its name, organization and
    visibility; it must be HTTPS-reachable for `comis skills add`.
 2. Import every skill on a running Comis stack (the web-reading ones on an
@@ -114,6 +143,7 @@ output; every import finding listed and explained.
 | Some public listings need POST | Narrow read rules for Workday's job list (`*.myworkdayjobs.com/wday/cxs/*`), Grants.gov `search2` and TED search | Workday employers, grants and tenders |
 | One worker cannot both browse and read mail | Document the split for each skill: an open-web worker discovers and drafts; a connected worker reads replies and proposes tracker changes | Reading application replies from mail |
 | A CV carries personal data on the open web | Put phone number, national ID, date of birth and home address on the owner's never-send list | Safer open-web drafting |
+| A vague message opens nothing | When the owner's message points at something it does not name ("they said no", "that letter"), the worker prompt lists and reads the conversation's files before it asks, then opens the matching skill (`docs/evals/2026-12-08-gpt-parity.md`) | gpt-6.2-sol answering such messages from the owner's files |
 
 Each proposal goes to Comis as its own pull request with tests first, as
 Comis's rules require. None is needed for the repository to be useful.

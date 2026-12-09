@@ -217,8 +217,11 @@ def check_skill(directory: Path, builtins: set[str]) -> tuple[list[str], list[st
 # A SKILL.md keeps rules, the workflow in brief and an index; depth moves to
 # references/. Nothing is deleted on the way: every sentence removed from a
 # SKILL.md must appear word for word under references/, or be listed as
-# deliberately reworded in tools/reworded.json.
-SKILL_LINES = 110
+# deliberately reworded in tools/reworded.json. The G rounds trimmed every
+# body to 110 lines; the parity paragraph every skill opens with (read the
+# owner's files first, a complete answer) adds up to eight, and moving
+# workflow steps out to make room loses them (docs/evals/2026-11-30-close.md).
+SKILL_LINES = 120
 LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9`\"(\[*])")
 

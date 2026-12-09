@@ -29,6 +29,17 @@ holds this file. Run it by that full path. It prints compact TOON with a
 to 2027-12-31; it refuses dates outside that span. It keeps the tracker and
 the inventory in `${XDG_STATE_HOME:-$HOME/.local/state}/comis-estate/estate.db`.
 
+Except in an emergency, first list and read the owner's files for this
+conversation and what this skill has saved; ask only for what they do not
+hold. Give each result with the rule or source it cites, quote any text
+aimed at an assistant, make each offer the workflow names as it words it,
+with the command it runs and who signs or sends, and ask the owner to
+approve each draft. When you decline or stop short of a request, or the
+skill's data does not cover the case, say so and give the reason its rules
+or references give. Keep in the answer every finding, warning sign, step,
+date, amount and place to report or get help that the command prints or a
+reference you read names for this case, as the source names it.
+
 ## Rules
 
 1. Never send, file, pay, post or sign in. Draft; the owner sends. Never

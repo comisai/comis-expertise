@@ -69,6 +69,22 @@ class RunnerTest(unittest.TestCase):
                          ["r-m-care-chest-pain-base-0", "r-m-care-is-it-safe-together-head-0"])
         self.assertAlmostEqual(plan["worst_case_usd"], 2 * 0.09, places=6)
 
+    def test_a_rejudge_of_gpt_records_by_a_claude_judge_alone_is_refused(self):
+        earlier = Path(tempfile.mkdtemp())
+        rows = [{"case": f"r-{m}-care-chest-pain-base-0", "kind": "behavior", "skill": "care", "scenario": "chest-pain",
+                 "variant": "base", "model": m, "rep": 0} for m in ("claude-haiku-5-5", "gpt-6-luna")]
+        (earlier / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        out = tempfile.mkdtemp()
+        common = ["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "cal", "--out", out, "--image", "none",
+                  "--models", "claude-haiku-5-5", "--base", "HEAD", "--head", "HEAD", "--ceiling", "5",
+                  "--ledger", str(Path(out) / "ledger.jsonl"), "--rejudge", str(earlier), "--dry-run"]
+        alone = subprocess.run([*common, "--judge", "claude-sonnet-5-5"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(alone.returncode, 2, alone.stderr)
+        self.assertIn("a Claude and a GPT judge", alone.stderr)
+        panel = subprocess.run([*common, "--judge", "claude-opus-5-5,gpt-6-luna"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(panel.returncode, 0, panel.stderr)
+        self.assertEqual(len(json.loads(panel.stdout)["cases"]), 2)
+
     def test_a_routing_run_can_name_single_prompts(self):
         routing = ROOT / "evals" / "routing.json"
         if not routing.is_file():
@@ -89,12 +105,100 @@ class RunnerTest(unittest.TestCase):
         result = subprocess.run(["node", str(HARNESS / "run.mjs"), "--kind", "behavior", "--round", "big",
                                  "--out", out, "--image", "none",
                                  "--models", "claude-haiku-5-5,claude-sonnet-5-5,gpt-6-luna,claude-opus-5-5",
-                                 "--base", "HEAD", "--head", "HEAD", "--ceiling", "190", "--judge", "claude-sonnet-5-5",
+                                 "--base", "HEAD", "--head", "HEAD", "--ceiling", "190",
+                                 "--judge", "claude-sonnet-5-5,gpt-6-luna",
                                  "--ledger", str(Path(out) / "ledger.jsonl"), "--dry-run"],
                                 cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         plan = json.loads(result.stdout)
         self.assertGreater(len(plan["cases"]), 1000)
+
+    def plan(self, *argv):
+        out = tempfile.mkdtemp()
+        return subprocess.run(["node", str(HARNESS / "run.mjs"), "--round", "t", "--out", out, "--image", "none",
+                               "--base", "HEAD", "--head", "HEAD", "--ceiling", "50",
+                               "--ledger", str(Path(out) / "ledger.jsonl"), "--dry-run", *argv],
+                              cwd=ROOT, capture_output=True, text=True)
+
+    def test_a_run_judged_by_one_family_is_refused_for_another_family(self):
+        for argv in (["--kind", "behavior", "--models", "gpt-6-luna", "--judge", "claude-sonnet-5-5"],
+                     ["--kind", "behavior", "--models", "claude-opus-5-5,gpt-6-luna", "--judge", "claude-opus-5-5"],
+                     ["--kind", "behavior", "--models", "claude-opus-5-5,gpt-6-luna"],
+                     ["--kind", "parity", "--models", "claude-opus-5-5", "--judge", "claude-sonnet-5-5"]):
+            with self.subTest(argv=argv):
+                result = self.plan("--skills", "care", "--per-skill", "1", *argv)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("a Claude and a GPT judge", result.stderr)
+
+    def test_a_two_family_panel_judges_both_families_and_reserves_both_judges(self):
+        result = self.plan("--kind", "behavior", "--models", "claude-sonnet-5-5,gpt-6-luna", "--skills", "care",
+                           "--per-skill", "1", "--judge", "claude-sonnet-5-5,gpt-6-luna")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual(plan["judges"], ["claude-sonnet-5-5", "gpt-6-luna"])
+        # Sonnet's judge worst case is $0.09; luna's is 30k x $0.10 + 3k x $0.50 per million.
+        judges = 0.09 + 0.0045
+        luna_case = (200000 * 0.10 + 12000 * 0.50) / 1e6
+        self.assertAlmostEqual(plan["worst_case_usd"], 2 * (0.52 + judges) + 2 * (luna_case + judges), places=6)
+
+    def test_an_unknown_panel_judge_is_refused(self):
+        result = self.plan("--kind", "behavior", "--models", "claude-sonnet-5-5", "--judge", "claude-sonnet-5-5,nobody")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Unknown judge model nobody", result.stderr)
+
+    def rejudged(self, gpt_agree):
+        """A rejudge folder of 10 Claude and 10 GPT records, a panel of two,
+        and builder verdicts written an hour before it started."""
+        folder = Path(tempfile.mkdtemp())
+        started = "2026-12-07T12:00:00.000Z"
+        (folder / "run.json").write_text(json.dumps({"round": "cal", "kind": "behavior", "started": started,
+                                                      "judges": ["claude-opus-5-5", "gpt-6-luna"],
+                                                      "judge": "claude-opus-5-5, gpt-6-luna"}))
+        rows, builder = [], []
+        for model, agree in (("claude-haiku-5-5", 10), ("gpt-6-luna", gpt_agree)):
+            for i in range(10):
+                case = f"cal-{model}-{i}"
+                passed = i % 2 == 0
+                judged = passed if i < agree else not passed
+                rows.append({"kind": "behavior", "case": case, "model": model, "passed": judged,
+                             "by_judge": {"claude-opus-5-5": judged, "gpt-6-luna": judged}})
+                builder.append({"case": case, "passed": passed, "at": "2026-12-07T11:00:00Z"})
+        (folder / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        verdicts = folder / "builder.jsonl"
+        verdicts.write_text("".join(json.dumps(b) + "\n" for b in builder))
+        return folder, verdicts
+
+    def test_calibration_passes_only_when_every_family_meets_the_bar(self):
+        folder, verdicts = self.rejudged(gpt_agree=9)
+        result = subprocess.run(["node", str(HARNESS / "calibrate.mjs"), "--builder", str(verdicts), str(folder)],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("| panel claude-opus-5-5 + gpt-6-luna | gpt | 10 | 9 | 90% | yes |", result.stdout)
+        self.assertIn("| gpt-6-luna | claude | 10 | 10 | 100% | yes |", result.stdout)
+        folder, verdicts = self.rejudged(gpt_agree=8)
+        result = subprocess.run(["node", str(HARNESS / "calibrate.mjs"), "--builder", str(verdicts), str(folder)],
+                                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("| panel claude-opus-5-5 + gpt-6-luna | gpt | 10 | 8 | 80% | **no** |", result.stdout)
+
+    def test_the_report_gives_the_panel_split_rate_per_model(self):
+        folder = Path(tempfile.mkdtemp())
+        (folder / "run.json").write_text(json.dumps({
+            "round": "p", "kind": "behavior", "models": ["claude-opus-5-5", "gpt-6-luna"], "judge": "a, b",
+            "judges": ["claude-opus-5-5", "gpt-6-luna"], "image": "i", "image_id": "x", "pi_version": "1.7.0",
+            "egress_image": "e", "refs": {"base": "0" * 40, "head": "1" * 40}, "cases": 2, "started": "s",
+            "ceiling": 1, "spent_before": 0}))
+        vote = lambda a, b: {"by": "judge", "passed": a and b, "disputed": a != b,
+                             "panel": [{"judge": "claude-opus-5-5", "passed": a}, {"judge": "gpt-6-luna", "passed": b}]}
+        rows = [{"kind": "behavior", "case": f"c{m}{v}", "skill": "care", "scenario": "s", "variant": v, "model": m,
+                 "rep": 0, "passed": False, "criteria": [vote(True, m == "claude-opus-5-5"), vote(True, True)]}
+                for m in ("claude-opus-5-5", "gpt-6-luna") for v in ("base", "head")]
+        (folder / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        result = subprocess.run(["node", str(HARNESS / "report.mjs"), str(folder)], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("judge panel claude-opus-5-5 + gpt-6-luna", result.stdout)
+        self.assertIn("| claude-opus-5-5 | 4 | 0 | 0.0% |", result.stdout)
+        self.assertIn("| gpt-6-luna | 4 | 2 | 50.0% |", result.stdout)
 
     def test_a_dry_run_lists_cases_and_their_worst_case_cost(self):
         out = tempfile.mkdtemp()
@@ -109,6 +213,30 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(len(plan["cases"]), 4)  # two scenarios, two arms, one repetition
         self.assertEqual({c["variant"] for c in plan["cases"]}, {"base", "head"})
         self.assertAlmostEqual(plan["worst_case_usd"], 4 * (0.52 + 0.09), places=6)
+
+    def test_a_parity_run_has_one_arm_on_every_model_and_takes_no_base(self):
+        out = tempfile.mkdtemp()
+        common = ["node", str(HARNESS / "run.mjs"), "--kind", "parity", "--round", "p", "--out", out,
+                  "--image", "none", "--models", "claude-sonnet-5-5,gpt-6-luna", "--skills", "care",
+                  "--per-skill", "2", "--head", "HEAD", "--ceiling", "5", "--repeat", "1",
+                  "--ledger", str(Path(out) / "ledger.jsonl"), "--dry-run"]
+        result = subprocess.run(common + ["--judge", "claude-sonnet-5-5,gpt-6-luna"], cwd=ROOT,
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan = json.loads(result.stdout)
+        self.assertEqual(len(plan["cases"]), 4)  # two scenarios, two models, one arm
+        self.assertEqual({c["variant"] for c in plan["cases"]}, {"head"})
+        self.assertEqual(set(plan["refs"]), {"head"})
+        # A behavior case's worst case on each model, and both judges' on every case.
+        judges = 0.09 + 0.0045
+        self.assertAlmostEqual(plan["worst_case_usd"], 2 * (0.52 + judges) + 2 * (0.026 + judges), places=6)
+        refused = subprocess.run(common + ["--judge", "claude-sonnet-5-5,gpt-6-luna", "--base", "HEAD"], cwd=ROOT,
+                                 capture_output=True, text=True)
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("takes no --base", refused.stderr)
+        one_family = subprocess.run(common + ["--judge", "claude-sonnet-5-5"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(one_family.returncode, 2)
+        self.assertIn("parity run compares model families", one_family.stderr)
 
 
 class WebShimTest(unittest.TestCase):
