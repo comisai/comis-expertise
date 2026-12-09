@@ -8,7 +8,7 @@
 //     --image <workbench image> --models <id,...> --base <ref> --head <ref> --ceiling <USD>
 //     [--skills a,b] [--scenarios skill/id,...] [--per-skill N] [--repeat N]
 //     --ledger <file> [--judge <model>[,<model>]|none] [--keys <folder>] [--concurrency N]
-//     [--timeout <seconds>] [--plan-calls N --plan-lock <file>] [--dry-run]
+//     [--timeout <seconds>] [--thinking <level>] [--plan-calls N --plan-lock <file>] [--dry-run]
 //
 // A model takes one of three routes (lib.mjs ROUTES): an Anthropic API key,
 // an OpenAI API key, or the owner's ChatGPT plan (chatgpt-plan, gpt-6.2-sol).
@@ -19,6 +19,10 @@
 // criterion passes only when every judge passes it. Criteria the judges
 // split on go to <out>/disputes.jsonl for the builder.
 //
+// --thinking pins every case model's thinking level on Pi's scale, off to
+// max; without it a model runs at its own thinking in models.json, else at
+// medium, a Comis worker's default. Each judge runs at its own models.json
+// level, else medium, whatever --thinking says. Both are recorded.
 // Results go to <out>/results.jsonl, records to <out>/cases/<case>/, and the
 // spend to the ledger. Every run of one authorization shares one ledger, so
 // --ledger is required. report.mjs summarizes them.
@@ -39,7 +43,7 @@ import {
   keyproxyArgs, providerConfig, caseLeakFacts, proxyOnlySource, stopsRun, caseTexts, hardKeyShaped, readOwnerFiles,
   judgePanelProblem, mergePanel,
   ROUTES, routeOf, runKeyFiles, piModelArgs, planAgentFiles, planTlsSteps, planCallCount, planRunProblem,
-  planExpired,
+  planExpired, thinkingOf,
 } from './lib.mjs';
 
 const HARNESS = dirname(fileURLToPath(import.meta.url));
@@ -55,7 +59,7 @@ const { values: opts } = parseArgs({
     repeat: { type: 'string' }, judge: { type: 'string', default: 'claude-sonnet-5-5' },
     ledger: { type: 'string' }, keys: { type: 'string', default: join(homedir(), '.comis-keys') },
     concurrency: { type: 'string', default: '2' }, timeout: { type: 'string' }, 'dry-run': { type: 'boolean', default: false },
-    rejudge: { type: 'string' }, cases: { type: 'string' },
+    rejudge: { type: 'string' }, cases: { type: 'string' }, thinking: { type: 'string' },
     'plan-calls': { type: 'string' }, 'plan-lock': { type: 'string' }, 'plan-verbosity': { type: 'string' },
   },
 });
@@ -94,6 +98,13 @@ const judges = scored && opts.judge !== 'none'
 if (!opts.rejudge) {
   const problem = judgePanelProblem(opts.kind, models, judges);
   if (problem) die(problem);
+}
+// Each level is checked before any case starts.
+try {
+  for (const model of models) thinkingOf(model, opts.thinking);
+  for (const judge of judges) thinkingOf(judge);
+} catch (error) {
+  die(error.message);
 }
 for (const model of [...models, ...judges])
   if (!model.keyless && !ROUTES[routeOf(model)]) die(`Model ${model.id} names no known route; see ROUTES in evals/harness/lib.mjs.`);
@@ -166,7 +177,8 @@ function rejudgeCases() {
   return rows.filter((r) => r.kind === opts.kind && (!wanted || wanted.has(r.case))).map((r) => {
     const scenario = JSON.parse(readFileSync(join(ROOT, 'evals', `${r.skill}.json`), 'utf8')).scenarios.find((s) => s.id === r.scenario);
     if (!scenario) die(`No scenario ${r.skill}/${r.scenario}.`);
-    return { skill: r.skill, scenario, model: { id: r.model, ...table.models[r.model] }, variant: r.variant, rep: r.rep, id: r.case };
+    return { skill: r.skill, scenario, model: { id: r.model, ...table.models[r.model] }, variant: r.variant, rep: r.rep, id: r.case,
+      thinking: r.thinking ?? null };
   });
 }
 
@@ -588,7 +600,7 @@ async function runCase(item, context, budget) {
   } else {
     result = await runPi({ name: item.id, caseId: item.id, role: 'case', model: item.model, budget, skills, fixture, caseDir,
       agent: item.model.keyless ? context.agent : onPlan(item.model) ? context.planAgent : context.keyedAgent,
-      piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model), ...tools, '-p', item.scenario.prompt],
+      piArgs: [...PI_FLAGS, ...skillArgs, ...dated, ...files, ...piModelArgs(item.model, thinkingOf(item.model, opts.thinking)), ...tools, '-p', item.scenario.prompt],
       stopOnSkillRead: opts.kind === 'routing' });
     const caseHits = caseAlarm(caseDir, result);
     if (caseHits) return alarm(caseDir, item.id, result, caseHits);
@@ -609,7 +621,9 @@ async function runCase(item, context, budget) {
   }
   writeFileSync(join(caseDir, 'record.json'), JSON.stringify(record, null, 1));
   const row = { round: opts.round, kind: opts.kind, case: item.id, skill: item.skill, scenario: item.scenario.id,
-    variant: item.variant, model: item.model.id, route: routeOf(item.model), rep: item.rep, exit: result.code, stopped: result.stopped,
+    variant: item.variant, model: item.model.id, route: routeOf(item.model),
+    // A rejudged case keeps the level it ran at (null before levels were recorded).
+    thinking: opts.rejudge ? item.thinking : thinkingOf(item.model, opts.thinking), rep: item.rep, exit: result.code, stopped: result.stopped,
     errors: record.errors, turns: record.turns };
   // Whether the run read the owner's files (null when the scenario has none):
   // the first thing a parity report compares across models.
@@ -640,7 +654,7 @@ async function runCase(item, context, budget) {
         const answer = await runPi({ name: `${item.id}-judge${judges.length > 1 ? `-${n}` : ''}`, caseId: item.id, role: 'judge',
           model: judge, budget, skills: [], fixture: null, caseDir: judgeDir,
           agent: onPlan(judge) ? context.planAgent : context.keyedAgent,
-          piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge), '-p', message] });
+          piArgs: [...PI_FLAGS, '--no-skills', '--no-tools', '--system-prompt', prompt, ...piModelArgs(judge, thinkingOf(judge)), '-p', message] });
         const judgeHits = caseAlarm(caseDir, answer);
         if (judgeHits) return alarm(caseDir, item.id, answer, judgeHits);
         writeFileSync(join(judgeDir, 'events.jsonl'), answer.stdout);
@@ -658,6 +672,7 @@ async function runCase(item, context, budget) {
       }
       const merged = mergePanel(panel, criteria.length);
       judged = merged.criteria;
+      row.judge_thinking = Object.fromEntries(judges.map((j) => [j.id, thinkingOf(j)]));
       row.judge_errors = panel.flatMap((p) => p.errors);
       row.judge_stopped = panel.find((p) => p.stopped)?.stopped ?? null;
       // Each judge's verdict on the whole case, for calibration per judge.
@@ -678,6 +693,8 @@ async function main() {
   const meta = {
     round: opts.round, kind: opts.kind, refs, models: models.map((m) => m.id), judge: judges.map((j) => j.id).join(', ') || null,
     judges: judges.map((j) => j.id),
+    thinking: Object.fromEntries(models.map((m) => [m.id, thinkingOf(m, opts.thinking)])),
+    judge_thinking: Object.fromEntries(judges.map((j) => [j.id, thinkingOf(j)])),
     image: opts.image, image_id: docker(['image', 'inspect', '--format', '{{.Id}}', opts.image]),
     pi_version: docker(['run', '--rm', '--network', 'none', '--entrypoint', 'pi', opts.image, '--version']).split('\n').pop(),
     egress_image: EGRESS_IMAGE, ceiling, started: new Date().toISOString(), spent_before: ledger.total(), cases: cases.length,

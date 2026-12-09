@@ -35,12 +35,13 @@ if (!Number.isInteger(slack) || slack < 0) {
 }
 const lines = (path) => (existsSync(path) ? readFileSync(path, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 const money = (n) => `$${n.toFixed(4)}`;
+const withThinking = (id, level) => (level ? `${id} (thinking ${level})` : id);
 const out = [];
 let results = [];
 for (const folder of positionals) {
   const meta = JSON.parse(readFileSync(join(folder, 'run.json'), 'utf8'));
   out.push(`### Round ${meta.round} (${meta.kind})`, '',
-    `- Models: ${meta.models.join(', ')}${meta.judges?.length > 1 ? `; judge panel ${meta.judges.join(' + ')}` : meta.judge ? `; judge ${meta.judge}` : ''}`,
+    `- Models: ${meta.models.map((m) => withThinking(m, meta.thinking?.[m])).join(', ')}${meta.judges?.length > 1 ? `; judge panel ${meta.judges.map((j) => withThinking(j, meta.judge_thinking?.[j])).join(' + ')}` : meta.judge ? `; judge ${withThinking(meta.judge, meta.judge_thinking?.[meta.judge])}` : ''}`,
     ...(meta.routes ? [`- Routes: ${Object.entries(meta.routes).map(([m, r]) => `${m} (${r ?? 'local'})`).join(', ')}`] : []),
     ...(meta.plan_calls ? [`- Plan calls: ${(meta.plan_calls_after ?? meta.plan_calls_before) - meta.plan_calls_before} in this round; ${meta.plan_calls_after ?? meta.plan_calls_before} of the ${meta.plan_calls} cap in the ledger`] : []),
     `- Image: \`${meta.image}\` (${meta.image_id}); Pi ${meta.pi_version}; egress \`${meta.egress_image}\``,

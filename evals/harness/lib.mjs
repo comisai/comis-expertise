@@ -41,6 +41,30 @@ export class Ledger {
 
 export const PI_VERSION = '1.7.0';
 
+// Pi's thinking levels: the one scale Comis names a level on for every
+// provider. Pi maps a name to each model's own control from its catalog.
+export const THINKING_LEVELS = ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+// The level a Comis worker thinks at unless a skill it uses declares more.
+export const DEFAULT_THINKING = 'medium';
+
+// The level a case model runs at: the run's --thinking, else the model's own
+// thinking in models.json, else a worker's default.
+export function thinkingOf(model, run) {
+  const level = run ?? model.thinking ?? DEFAULT_THINKING;
+  if (!THINKING_LEVELS.includes(level))
+    throw new Error(`Unknown thinking level ${JSON.stringify(level)} for ${model.id}; use one of ${THINKING_LEVELS.join(', ')}.`);
+  return level;
+}
+
+// Pi's model flags. Pi's model name is pi_model where a route names one (the
+// plan model chatgpt-plan is gpt-6.2-sol), else the id. The level is pinned,
+// so no case takes Pi's own default. A local model may need a switch in its
+// prompt (Qwen's /no_think keeps a CPU run short); both arms get it.
+export function piModelArgs(model, thinking) {
+  return ['--provider', model.pi_provider, '--model', model.pi_model ?? model.id, '--thinking', thinking,
+    ...(model.system_prompt_note ? ['--append-system-prompt', model.system_prompt_note] : [])];
+}
+
 // One case's share of the ceiling. Its worst case, the case and its judge,
 // is reserved before it starts. The judge's share is held back: after every
 // model call the case may go on only while what it has spent, plus one and a
@@ -935,13 +959,6 @@ export function planRunProblem({ plan, planCalls, planLock, lockHeld }) {
   if (!planLock) return 'A run on the ChatGPT plan runs under the plan lock: --plan-lock <file>, held by the caller (fifo-run.sh holds it).';
   if (!lockHeld) return `The plan lock ${planLock} is not held: start the run under it, for example through fifo-run.sh.`;
   return null;
-}
-
-// Pi's model arguments. A local model may need a switch in its prompt
-// (Qwen's /no_think keeps a CPU run short); both arms get it.
-export function piModelArgs(model) {
-  return ['--provider', model.pi_provider, '--model', model.pi_model ?? model.id,
-    ...(model.system_prompt_note ? ['--append-system-prompt', model.system_prompt_note] : [])];
 }
 
 // The steps that mint a run's plan TLS: a CA whose certificate the cases
